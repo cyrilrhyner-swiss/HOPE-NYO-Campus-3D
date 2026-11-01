@@ -25,9 +25,9 @@ SOURCE_SUFFIXES = {
     ".json", ".jsonl", ".md", ".txt", ".xml", ".vue", ".svelte",
 }
 PATTERNS = [
-    (re.compile(rb"data\\s*:\\s*image/", re.I), "embedded data:image payload"),
-    (re.compile(rb"image/(?:jpeg|png|webp|gif|svg\\+xml)", re.I), "embedded image reference/type"),
-    (re.compile(rb"data\\s*:\\s*application/octet-stream\\s*;\\s*base64", re.I),
+    (re.compile(rb"data\s*:\s*image/", re.I), "embedded data:image payload"),
+    (re.compile(rb"image/(?:jpeg|png|webp|gif|svg\+xml)", re.I), "embedded image reference/type"),
+    (re.compile(rb"data\s*:\s*application/octet-stream\s*;\s*base64", re.I),
      "embedded binary data URI"),
 ]
 CHUNK_SIZE = 1024 * 1024
