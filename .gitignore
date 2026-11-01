@@ -1,0 +1,18 @@
+# Local development and temporary output
+node_modules/
+dist/
+build/
+.cache/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+
+# Personal/private content: review before any repository import
+private/
+secrets/
+raw-photos/
