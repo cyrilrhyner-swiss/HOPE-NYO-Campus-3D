@@ -1,0 +1,120 @@
+{
+  "passed": true,
+  "checks": [
+    "default existing",
+    "idempotent lazy construction",
+    "exact R15 floor/roof/canopy footprints",
+    "source roof heights retained",
+    "six true two-sided wall door openings in both variants",
+    "outward nominal 1.10m leaves",
+    "finite complete triangles",
+    "current tree intersections reported",
+    "all trees/source input unchanged",
+    "legacy proposals hidden",
+    "only selected variant visible",
+    "actual source runtime roof buffers unchanged",
+    "proposal entity follows selection",
+    "pick footprint and extension view update even without entities metadata"
+  ],
+  "options": [
+    {
+      "option": "A",
+      "meshCount": 200,
+      "vertices": 7146,
+      "wallBounds": [
+        24.4,
+        1.8225284187099875,
+        47.2,
+        9.872528418709988
+      ],
+      "mainRoofBounds": [
+        23.69999885559082,
+        1.1225284337997437,
+        47.89999771118164,
+        10.572528839111328
+      ],
+      "ridgeHeight": 5.119999885559082,
+      "doorOpenings": 6,
+      "treeConflicts": [
+        {
+          "id": "TR02",
+          "x": 36.3,
+          "z": 6.6,
+          "region": "classroom block",
+          "positionStatus": "photo-estimated; field verification required"
+        },
+        {
+          "id": "TR03",
+          "x": 35.5,
+          "z": 10.8,
+          "region": "veranda",
+          "positionStatus": "photo-estimated; field verification required"
+        },
+        {
+          "id": "TR10",
+          "x": 39.5,
+          "z": 4.5,
+          "region": "classroom block",
+          "positionStatus": "photo-estimated; field verification required"
+        },
+        {
+          "id": "TR11",
+          "x": 38.9,
+          "z": 10.2,
+          "region": "veranda",
+          "positionStatus": "photo-estimated; field verification required"
+        }
+      ]
+    },
+    {
+      "option": "B",
+      "meshCount": 200,
+      "vertices": 7146,
+      "wallBounds": [
+        23.35,
+        4.1,
+        48.150000000000006,
+        11.5
+      ],
+      "mainRoofBounds": [
+        22.649999618530273,
+        3.4000000953674316,
+        48.849998474121094,
+        12.199999809265137
+      ],
+      "ridgeHeight": 5.119999885559082,
+      "doorOpenings": 6,
+      "treeConflicts": [
+        {
+          "id": "TR02",
+          "x": 36.3,
+          "z": 6.6,
+          "region": "classroom block",
+          "positionStatus": "photo-estimated; field verification required"
+        },
+        {
+          "id": "TR03",
+          "x": 35.5,
+          "z": 10.8,
+          "region": "classroom block",
+          "positionStatus": "photo-estimated; field verification required"
+        },
+        {
+          "id": "TR10",
+          "x": 39.5,
+          "z": 4.5,
+          "region": "classroom block",
+          "positionStatus": "photo-estimated; field verification required"
+        },
+        {
+          "id": "TR11",
+          "x": 38.9,
+          "z": 10.2,
+          "region": "classroom block",
+          "positionStatus": "photo-estimated; field verification required"
+        }
+      ]
+    }
+  ],
+  "sourceExistingChanged": false
+}

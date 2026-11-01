@@ -1,0 +1,14 @@
+{
+  "format": "hope-nyo-hosted-assets",
+  "version": 1,
+  "sourceVersion": 83,
+  "privacySafe": true,
+  "assets": [
+    {
+      "url": "assets/media/privacy-photo-omitted.svg",
+      "sha256": "7e8f1cb61c300771500d1dbd94455b3d9c1f7910c2f3b4ca42a830f6694f8264",
+      "bytes": 645,
+      "mime": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "sourceSha256": "016e6bb5877b233a1be2b312eb24f49f3e1931b18e49d1726ac49c0380821af9",
+  "requests": 223,
+  "assetCount": 223,
+  "photosVerified": 109,
+  "realVideoFramePhotos": 8,
+  "sourceHashIdentitiesPreserved": true,
+  "embeddedRawSavedViews": 45,
+  "embeddedCalibrationUnchanged": true,
+  "portableBytes": 95956196,
+  "manifestRemoved": true,
+  "relativeAssetReferences": 0,
+  "maxAssetBytes": 5854433,
+  "allFilesBelow25MiB": true
+}

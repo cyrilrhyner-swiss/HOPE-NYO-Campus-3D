@@ -1,0 +1,596 @@
+{
+  "version": "V33",
+  "sourceSHA256": "9c64675b23bd9e535278e18f81482139de8372b032a4a474e00449b0ba8842e5",
+  "outputSHA256": "016e6bb5877b233a1be2b312eb24f49f3e1931b18e49d1726ac49c0380821af9",
+  "outputBytes": 95950647,
+  "originalCalibrationUnchanged": true,
+  "savedOriginalViews": 45,
+  "sourceGeometryArraysUnchanged": true,
+  "scriptsChecked": 3,
+  "photos": {
+    "applied": true,
+    "mode": "append-only runtime metadata/default correction inside app IIFE",
+    "existingOctoberKeys": [
+      "oct26_a_overview",
+      "oct26_a_baby",
+      "oct26_a_middle",
+      "oct26_b_overview",
+      "oct26_b_p1",
+      "oct26_b_p2",
+      "oct26_b_p3",
+      "oct26_garden",
+      "oct26_office_tank",
+      "oct26_a_corner",
+      "oct26_passage",
+      "oct26_storage_tank",
+      "oct26_storage_wide",
+      "oct26_b_tank",
+      "oct26_kitchen",
+      "oct26_a_oblique",
+      "oct26_b_oblique"
+    ],
+    "existingOctoberCount": 17,
+    "newPhotoRecordsAppended": 0,
+    "originalByteRegionsPreserved": true,
+    "savedCalibrationJSONUnchanged": true,
+    "savedCalibrationCount": 45,
+    "savedCalibrationSHA256": "50972cbb85e89238a0b49d7caf60a1d1ea2155938ce96a5a434018bef87d7c27",
+    "estimatedCameraKeysChanged": [
+      "oct26_a_baby"
+    ],
+    "allOtherExistingEstimatedPosesUnchanged": true,
+    "babyOldDefaultEye": [
+      50.25,
+      1.65,
+      26.2
+    ],
+    "babyCorrectedDefaultEye": [
+      50.25,
+      1.65,
+      9.925
+    ],
+    "coordinateFrame": "old unshifted V32/R10 frame; apply root A registration transform after this module",
+    "AAnchoredKeys": [
+      "oct26_a_overview",
+      "oct26_a_baby",
+      "oct26_a_middle",
+      "oct26_garden",
+      "oct26_office_tank",
+      "oct26_a_corner",
+      "oct26_passage",
+      "oct26_storage_tank",
+      "oct26_storage_wide",
+      "oct26_a_oblique"
+    ],
+    "canonicalRoomNames": {
+      "A1": "Baby Class",
+      "A2": "Middle Class",
+      "A3": "Top Class",
+      "B1": "Primary 1",
+      "B2": "Primary 2",
+      "B3": "Primary 3"
+    },
+    "projectionPolicy": "No global reflection change. Five existing new interior keys remain standard; exterior keys retain inherited mirrored projection.",
+    "runtimePatchBytes": 11089,
+    "evidence": {
+      "oct26_a_overview": {
+        "canonicalSubjectId": "blockA",
+        "canonicalRoomId": null,
+        "location": "Block A courtyard facade overview; office/garden end at left, Baby/former-store construction end at right",
+        "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+        "cameraStatus": "estimated default; preserve user-saved correction when available",
+        "dateLabel": "October 2026"
+      },
+      "oct26_a_baby": {
+        "canonicalSubjectId": "blockA",
+        "canonicalRoomId": "A1",
+        "location": "A1 Baby Class, nearest the construction / former-kitchen end; doorway view diagonally across the room",
+        "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+        "cameraStatus": "estimated default; preserve user-saved correction when available",
+        "dateLabel": "October 2026",
+        "poseOverride": {
+          "eye": [
+            50.25,
+            1.65,
+            9.925
+          ],
+          "yaw": -2.2761519646320862,
+          "el": -0.20079468174339868,
+          "dist": 6.768677862034799,
+          "fovDeg": 82,
+          "rollDeg": 0
+        },
+        "entityOverride": "blockA",
+        "titleOverride": "Block A \u00b7 Baby Class (construction end)",
+        "oldDefaultRoom": "A3",
+        "newDefaultRoom": "A1",
+        "cameraChangeReason": "Paulina explicitly places Baby nearest the former kitchen/construction end; V32 placed its default eye in garden-end A3."
+      },
+      "oct26_a_middle": {
+        "canonicalSubjectId": "blockA",
+        "canonicalRoomId": "A2",
+        "location": "A2 Middle Class, between Baby and Top; doorway view diagonally across the room",
+        "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+        "cameraStatus": "estimated default; preserve user-saved correction when available",
+        "dateLabel": "October 2026"
+      },
+      "oct26_b_overview": {
+        "canonicalSubjectId": "blockB",
+        "canonicalRoomId": null,
+        "location": "Block B courtyard facade overview; RT01/Primary 1 at entrance end and current kitchen near Primary 3 end",
+        "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+        "cameraStatus": "estimated default; preserve user-saved correction when available",
+        "dateLabel": "October 2026"
+      },
+      "oct26_b_p1": {
+        "canonicalSubjectId": "blockB",
+        "canonicalRoomId": "B1",
+        "location": "B1 Primary 1 at entrance/fence end; rear-side doorway towards courtyard-facing windows",
+        "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+        "cameraStatus": "estimated default; preserve user-saved correction when available",
+        "dateLabel": "October 2026"
+      },
+      "oct26_b_p2": {
+        "canonicalSubjectId": "blockB",
+        "canonicalRoomId": "B2",
+        "location": "B2 Primary 2 in the middle; rear-side doorway towards courtyard-facing windows",
+        "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+        "cameraStatus": "estimated default; preserve user-saved correction when available",
+        "dateLabel": "October 2026"
+      },
+      "oct26_b_p3": {
+        "canonicalSubjectId": "blockB",
+        "canonicalRoomId": "B3",
+        "location": "B3 Primary 3 nearest the current kitchen; rear-side doorway towards courtyard-facing windows",
+        "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+        "cameraStatus": "estimated default; preserve user-saved correction when available",
+        "dateLabel": "October 2026"
+      },
+      "oct26_garden": {
+        "canonicalSubjectId": "garden",
+        "canonicalRoomId": null,
+        "location": "Beside A office / RT03, facing into garden towards T02; RT03 cropped at foreground-right and path at left",
+        "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+        "cameraStatus": "estimated default; preserve user-saved correction when available",
+        "dateLabel": "October 2026"
+      },
+      "oct26_office_tank": {
+        "canonicalSubjectId": "rt03",
+        "canonicalRoomId": null,
+        "location": "A office garden end and RT03, opposite the proposed construction side",
+        "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+        "cameraStatus": "estimated default; preserve user-saved correction when available",
+        "dateLabel": "October 2026"
+      },
+      "oct26_a_corner": {
+        "canonicalSubjectId": "blockA",
+        "canonicalRoomId": "A1",
+        "location": "A Baby Class construction-end courtyard corner, nearest former kitchen / storage-workshop",
+        "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+        "cameraStatus": "estimated default; preserve user-saved correction when available",
+        "dateLabel": "October 2026",
+        "titleOverride": "Block A \u00b7 Baby-side construction corner"
+      },
+      "oct26_passage": {
+        "canonicalSubjectId": "blockA",
+        "canonicalRoomId": "A1",
+        "location": "Narrow passage between the A Baby Class construction end and the separate former-kitchen storage/workshop",
+        "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+        "cameraStatus": "estimated default; preserve user-saved correction when available",
+        "dateLabel": "October 2026",
+        "titleOverride": "Block A \u00b7 Baby / storage passage"
+      },
+      "oct26_storage_tank": {
+        "canonicalSubjectId": "rt02",
+        "canonicalRoomId": null,
+        "location": "Former kitchen / storage-workshop construction-end tank RT02",
+        "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+        "cameraStatus": "estimated default; preserve user-saved correction when available",
+        "dateLabel": "October 2026"
+      },
+      "oct26_storage_wide": {
+        "canonicalSubjectId": "rt02",
+        "canonicalRoomId": null,
+        "location": "A Baby-side construction end, former kitchen / storage-workshop and RT02 wider context",
+        "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+        "cameraStatus": "estimated default; preserve user-saved correction when available",
+        "dateLabel": "October 2026"
+      },
+      "oct26_b_tank": {
+        "canonicalSubjectId": "rt01",
+        "canonicalRoomId": "B1",
+        "location": "B Primary 1 entrance/road-end corner, RT01 and perimeter fence",
+        "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+        "cameraStatus": "estimated default; preserve user-saved correction when available",
+        "dateLabel": "October 2026"
+      },
+      "oct26_kitchen": {
+        "canonicalSubjectId": "current-kitchen",
+        "canonicalRoomId": null,
+        "location": "Separate current school kitchen near Block B Primary 3 / woodland end",
+        "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+        "cameraStatus": "estimated default; preserve user-saved correction when available",
+        "dateLabel": "October 2026"
+      },
+      "oct26_a_oblique": {
+        "canonicalSubjectId": "blockA",
+        "canonicalRoomId": null,
+        "location": "A overview from garden/office end of courtyard towards the Baby-side construction end",
+        "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+        "cameraStatus": "estimated default; preserve user-saved correction when available",
+        "dateLabel": "October 2026"
+      },
+      "oct26_b_oblique": {
+        "canonicalSubjectId": "blockB",
+        "canonicalRoomId": null,
+        "location": "B overview taken in front of the toilet building, as explicitly described by Paulina",
+        "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+        "cameraStatus": "estimated default; preserve user-saved correction when available",
+        "dateLabel": "October 2026"
+      }
+    }
+  },
+  "frames": {
+    "applied": true,
+    "newPhotoCount": 8,
+    "existingOctoberOriginalStills": 17,
+    "resultingOctoberCount": 25,
+    "expectedRuntimeReferenceCount": 109,
+    "expectedRuntimeReviewCount": 69,
+    "expectedEarlierCount": 44,
+    "newStandardInteriorCount": 7,
+    "newInheritedMirroredExteriorCount": 1,
+    "metadataRegisteredBeforeStore": true,
+    "geometryFrame": "V33",
+    "ARegistrationMustSkipNewSeeds": true,
+    "savedCalibrationJSONUnchanged": true,
+    "savedCalibrationCount": 45,
+    "savedCalibrationSHA256": "50972cbb85e89238a0b49d7caf60a1d1ea2155938ce96a5a434018bef87d7c27",
+    "allOriginalHTMLBytesPreserved": true,
+    "frameImageBytesUnaltered": true,
+    "newKeys": [
+      "oct26_video_a_baby",
+      "oct26_video_a_middle",
+      "oct26_video_a_top_door",
+      "oct26_video_a_top_room",
+      "oct26_video_b_p1",
+      "oct26_video_b_p2",
+      "oct26_video_b_p3",
+      "oct26_video_rt02_trees"
+    ],
+    "selected": [
+      {
+        "index": 0,
+        "key": "oct26_video_a_baby",
+        "id": "oct2026-video-01",
+        "room": "A1",
+        "sha256": "ec09fc1255515b5a933573f986e24df6201a147fb6eab65b971f9f34e119e4ef",
+        "framePath": "analysis_oct26/classroom_audit_frames/02_2_4.47.jpg",
+        "video": "WhatsApp Video 2026-10-26 at 12.23.56 (1).mp4",
+        "timestamp": "00:04.47",
+        "standardProjection": true,
+        "pose": {
+          "eye": [
+            53.1,
+            1.6,
+            12.2
+          ],
+          "yaw": -1.650626312507134,
+          "el": -0.11905216750520378,
+          "dist": 5.0517323761260355,
+          "fovDeg": 60,
+          "rollDeg": 0,
+          "geometryFrame": "V33",
+          "cameraStatus": "estimated; user review required"
+        },
+        "cameraSeedCorrection": null
+      },
+      {
+        "index": 2,
+        "key": "oct26_video_a_middle",
+        "id": "oct2026-video-03",
+        "room": "A2",
+        "sha256": "a6bd4d32d3fc9e1a9d00c4d7cb235c231720a61c6d491e1ff0f0df0428c0c997",
+        "framePath": "analysis_oct26/classroom_audit_frames/04_1_2.46.jpg",
+        "video": "WhatsApp Video 2026-10-26 at 12.23.57.mp4",
+        "timestamp": "00:02.46",
+        "standardProjection": true,
+        "pose": {
+          "eye": [
+            53.0,
+            1.6,
+            20.4
+          ],
+          "yaw": -1.6902252528132353,
+          "el": -0.11858619571369058,
+          "dist": 5.071488933242387,
+          "fovDeg": 60,
+          "rollDeg": 0,
+          "geometryFrame": "V33",
+          "cameraStatus": "estimated; user review required"
+        },
+        "cameraSeedCorrection": null
+      },
+      {
+        "index": 4,
+        "key": "oct26_video_a_top_door",
+        "id": "oct2026-video-05",
+        "room": "A3",
+        "sha256": "bcda43918ed99d7a53f340117eb019f96c5d4ec2843cbde512a7061ddef00e47",
+        "framePath": "analysis_oct26/classroom_audit_frames/05_0_0.93.jpg",
+        "video": "WhatsApp Video 2026-10-26 at 12.23.58.mp4",
+        "timestamp": "00:00.93",
+        "standardProjection": true,
+        "pose": {
+          "eye": [
+            53.2,
+            1.6,
+            26.113785
+          ],
+          "yaw": -1.9784005979219166,
+          "el": -0.03989504457845233,
+          "dist": 5.014484023927581,
+          "fovDeg": 60,
+          "rollDeg": 0,
+          "geometryFrame": "V33",
+          "cameraStatus": "estimated; user review required"
+        },
+        "cameraSeedCorrection": {
+          "eye": [
+            53.2,
+            1.6,
+            26.113785
+          ],
+          "target": [
+            57.8,
+            1.8,
+            28.1
+          ],
+          "reason": "Browser QA: move from outside the wall to the clear inside edge of the actual Top Class courtyard doorway.",
+          "clearInteriorBoundsXZ": [
+            52.713709,
+            58.753709,
+            25.455,
+            33.675
+          ],
+          "doorApertureZ": [
+            25.60077,
+            26.6268
+          ]
+        }
+      },
+      {
+        "index": 5,
+        "key": "oct26_video_a_top_room",
+        "id": "oct2026-video-06",
+        "room": "A3",
+        "sha256": "f5ba58e725f571cb97b58a38bd3ff3ce36bd06aa4c6ef66d6cfa854b1544e40e",
+        "framePath": "analysis_oct26/classroom_audit_frames/05_2_5.79.jpg",
+        "video": "WhatsApp Video 2026-10-26 at 12.23.58.mp4",
+        "timestamp": "00:05.79",
+        "standardProjection": true,
+        "pose": {
+          "eye": [
+            53.2,
+            1.6,
+            28.3
+          ],
+          "yaw": -2.3428619468981995,
+          "el": -0.11264811225623185,
+          "dist": 5.337602458033005,
+          "fovDeg": 60,
+          "rollDeg": 0,
+          "geometryFrame": "V33",
+          "cameraStatus": "estimated; user review required"
+        },
+        "cameraSeedCorrection": null
+      },
+      {
+        "index": 6,
+        "key": "oct26_video_b_p1",
+        "id": "oct2026-video-07",
+        "room": "B1",
+        "sha256": "38da0328654fb48856fd6ef05e3abdaee936a57e41ba80e2585cf7e4ad3ef0c2",
+        "framePath": "analysis_oct26/classroom_audit_frames/06_1_3.82.jpg",
+        "video": "WhatsApp Video 2026-10-26 at 12.24.00.mp4",
+        "timestamp": "00:03.82",
+        "standardProjection": true,
+        "pose": {
+          "eye": [
+            21.4,
+            1.6,
+            14.5
+          ],
+          "yaw": 1.8238719789594988,
+          "el": -0.09982026285219443,
+          "dist": 6.020797289396147,
+          "fovDeg": 60,
+          "rollDeg": 0,
+          "geometryFrame": "V33",
+          "cameraStatus": "estimated; user review required"
+        },
+        "cameraSeedCorrection": null
+      },
+      {
+        "index": 8,
+        "key": "oct26_video_b_p2",
+        "id": "oct2026-video-09",
+        "room": "B2",
+        "sha256": "ffcf64ce803dc77f62cd00260388a474fd78a280f09cf8c207879cce13f0439c",
+        "framePath": "analysis_oct26/classroom_audit_frames/07_1_3.99.jpg",
+        "video": "WhatsApp Video 2026-10-26 at 12.24.01.mp4",
+        "timestamp": "00:03.99",
+        "standardProjection": true,
+        "pose": {
+          "eye": [
+            21.4,
+            1.6,
+            22.8
+          ],
+          "yaw": 1.8037755658719994,
+          "el": -0.09862637697637856,
+          "dist": 6.093439094632847,
+          "fovDeg": 60,
+          "rollDeg": 0,
+          "geometryFrame": "V33",
+          "cameraStatus": "estimated; user review required"
+        },
+        "cameraSeedCorrection": null
+      },
+      {
+        "index": 10,
+        "key": "oct26_video_b_p3",
+        "id": "oct2026-video-11",
+        "room": "B3",
+        "sha256": "04e01e0b3261b090a5dd60a317378ac859015159d630a81695be02ff7caf5d21",
+        "framePath": "analysis_oct26/classroom_audit_frames/08_2_4.72.jpg",
+        "video": "WhatsApp Video 2026-10-26 at 12.24.03.mp4",
+        "timestamp": "00:04.72",
+        "standardProjection": true,
+        "pose": {
+          "eye": [
+            21.1,
+            1.6,
+            31.0
+          ],
+          "yaw": 1.9100889412489408,
+          "el": -0.11048823237874393,
+          "dist": 5.441507144165117,
+          "fovDeg": 60,
+          "rollDeg": 0,
+          "geometryFrame": "V33",
+          "cameraStatus": "estimated; user review required"
+        },
+        "cameraSeedCorrection": null
+      },
+      {
+        "index": 13,
+        "key": "oct26_video_rt02_trees",
+        "id": "oct2026-video-14",
+        "room": null,
+        "sha256": "23564451a6c452adf6d3db7d856ff81dea41e59e18f9e2bc0d36491da0386da2",
+        "framePath": "analysis_oct26/classroom_audit_frames/01_2_8.72.jpg",
+        "video": "WhatsApp Video 2026-10-26 at 12.23.55.mp4",
+        "timestamp": "00:08.72",
+        "standardProjection": false,
+        "pose": {
+          "eye": [
+            35.0,
+            1.6,
+            18.0
+          ],
+          "yaw": -0.8198672643969563,
+          "el": -0.04383521765631963,
+          "dist": 20.538013535880243,
+          "fovDeg": 65,
+          "rollDeg": 0,
+          "geometryFrame": "V33",
+          "cameraStatus": "estimated; user review required"
+        },
+        "cameraSeedCorrection": null
+      }
+    ],
+    "earlyPatchBytes": 3021,
+    "latePatchBytes": 1136277
+  },
+  "geometry": {
+    "version": "V33",
+    "deltaX": 2.6837090326446678,
+    "implementation": "Late live-buffer transformation; original MODEL_MESHES, MODEL_LINES and raw calibration JSON retained",
+    "runtimeAPI": "window.hopeGeometryV33.getReport()/getBounds(id)/getTreeInventory()/shiftAViewPose(key, pose)",
+    "A_registration": {
+      "wallX": [
+        52.533709032644666,
+        58.93370903264467
+      ],
+      "tankRT02": [
+        49.783709032644666,
+        1.7
+      ],
+      "tankRT03": [
+        55.73370903264467,
+        40.5
+      ]
+    },
+    "walkwayA": 2.46,
+    "walkwayB": 0.67,
+    "forestSideBVerandaRetained": true,
+    "reportedMeasurements": [
+      {
+        "id": "M1",
+        "value": 1.73,
+        "status": "recorded; tank edge and wall endpoints pending"
+      },
+      {
+        "id": "M2",
+        "value": 0.67,
+        "status": "working courtyard-side width; facade-long extent/level estimated"
+      },
+      {
+        "id": "M3",
+        "value": 5.6,
+        "status": "recorded; fence point pending"
+      },
+      {
+        "id": "M4",
+        "value": 30.8,
+        "status": "recorded; building endpoints pending; working R13 corner distance about30.7488"
+      },
+      {
+        "id": "M5",
+        "value": 30.7,
+        "status": "working fit using nearest source A/B corners; A registration +2.683709 X"
+      },
+      {
+        "id": "M6",
+        "value": 2.46,
+        "status": "working courtyard veranda width; original 3.10m scene width reconciled"
+      },
+      {
+        "id": "M7",
+        "value": 12,
+        "status": "recorded; exact A corner/fence point pending"
+      },
+      {
+        "id": "M8",
+        "value": 5,
+        "status": "recorded; storage/fence endpoints pending"
+      },
+      {
+        "id": "M9",
+        "value": 2.8,
+        "status": "recorded; near/far edge pending; inherited tank/store separation retained"
+      }
+    ],
+    "safeChanges": [
+      "A assembly, interiors, office, former store and associated RT02/03 translated together in X",
+      "Mixed tank/slab batches transformed by triangle rather than whole batch",
+      "A paving edge and canopy support posts follow new width; photo-refined canopy extent preserved",
+      "Estimated entrance fence and road/campus wedge adjusted; garden fence retained",
+      "Furniture collision/picking metadata and named A views follow registration"
+    ],
+    "photoPolicy": {
+      "raw45Records": "preserved unchanged",
+      "helper": "window.v33ShiftAViewPose(key, pose) clones old-frame A-subject views and adds v33CoordinateFrame marker",
+      "parentTask": "Apply helper only to legacy derived display poses; new-frame saves must not be re-shifted"
+    },
+    "frontFence": {
+      "slope": -0.067886367294,
+      "intercept": 1.474352519323,
+      "status": "estimated; field endpoints await confirmation"
+    },
+    "noTankRelocationProposal": true,
+    "all70TreeRecordsRetained": true,
+    "unapprovedProposalsUnchanged": true,
+    "legacyCADOverlayUnchanged": true,
+    "sourceSHA256": "8fd27014457ff4c8301abc56817786bf12817c2332ed90d99ba74864de4f93c7",
+    "outputSHA256": "1be2f27ab5bda14cc9492d4b3fb72232f93aa48558630930540fe892e462f416",
+    "validation": "Runtime fixture and browser checks are separate; inspect hopeGeometryV33.getReport() in assembled application",
+    "limitations": [
+      "M1/M3/M4/M7/M8/M9 endpoints unresolved; recorded values do not force geometry",
+      "B .67m strip extent/height inherited/estimated",
+      "A photo-refined canopy retained, so HTML clearances differ from R15 CAD canopy clearances",
+      "Current HTML tree inventory must be used for proposal conflict review"
+    ]
+  }
+}

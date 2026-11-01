@@ -1,0 +1,516 @@
+{
+  "passed": true,
+  "checks": 23,
+  "runtimeReport": {
+    "version": "V33",
+    "coordinateSystem": "CAD X/Y → scene X/Z; scene Y is height",
+    "sourceGeometry": "V32 / R10 photo-refined geometry",
+    "aRegistration": {
+      "deltaX": 2.6837090326446678,
+      "reason": "Working M5 30.7 m interpreted as nearest A/B wall corners, with inherited 1 m offset in Z",
+      "tankPolicy": "RT02 and RT03 remain registered to their inherited A-side context; this is a coordinate correction, not an approved physical relocation"
+    },
+    "walkways": {
+      "A": {
+        "oldWidth": 3.1,
+        "width": 2.46,
+        "sourceOuterX": 46.75,
+        "registeredOuterX": 50.07370903264467,
+        "status": "Reported width; interpreted as courtyard-facing veranda"
+      },
+      "B": {
+        "width": 0.67,
+        "status": "Reported width; courtyard-side strip extent and level inherited/estimated",
+        "forestVerandaWidth": 3.1,
+        "forestVerandaChanged": false
+      }
+    },
+    "frontFence": {
+      "slope": -0.067886367294,
+      "intercept": 1.474352519323,
+      "status": "Estimated diagonal following user-described 1–2 m near RT01 and approximately 4 m beside former storage; endpoints await survey",
+      "rearGardenBoundaryChanged": false
+    },
+    "changedMeshes": [
+      {
+        "id": "site-P_SLAB",
+        "reason": "A-side measurement registration; local paving/support width reconciled where applicable",
+        "units": 8,
+        "hidden": false
+      },
+      {
+        "id": "EX-Afoundation",
+        "reason": "A-side measurement registration",
+        "units": 12,
+        "hidden": false
+      },
+      {
+        "id": "EX-Afloor",
+        "reason": "A-side measurement registration",
+        "units": 12,
+        "hidden": false
+      },
+      {
+        "id": "EX-Awall",
+        "reason": "A-side measurement registration",
+        "units": 48,
+        "hidden": false
+      },
+      {
+        "id": "EX-Apartition",
+        "reason": "A-side measurement registration",
+        "units": 36,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-0-east--1.5glass",
+        "reason": "A-side measurement registration",
+        "units": 2,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-0-east--1.5frame",
+        "reason": "A-side measurement registration",
+        "units": 60,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-0-east-1.45glass",
+        "reason": "A-side measurement registration",
+        "units": 2,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-0-east-1.45frame",
+        "reason": "A-side measurement registration",
+        "units": 60,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-0door",
+        "reason": "A-side measurement registration",
+        "units": 12,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-0handle",
+        "reason": "A-side measurement registration",
+        "units": 24,
+        "hidden": false
+      },
+      {
+        "id": "EX-Alintel",
+        "reason": "A-side measurement registration",
+        "units": 48,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-1-east--1.5glass",
+        "reason": "A-side measurement registration",
+        "units": 2,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-1-east--1.5frame",
+        "reason": "A-side measurement registration",
+        "units": 60,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-1-east-1.45glass",
+        "reason": "A-side measurement registration",
+        "units": 2,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-1-east-1.45frame",
+        "reason": "A-side measurement registration",
+        "units": 60,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-1door",
+        "reason": "A-side measurement registration",
+        "units": 12,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-1handle",
+        "reason": "A-side measurement registration",
+        "units": 24,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-2-east--1.5glass",
+        "reason": "A-side measurement registration",
+        "units": 2,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-2-east--1.5frame",
+        "reason": "A-side measurement registration",
+        "units": 60,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-2-east-1.45glass",
+        "reason": "A-side measurement registration",
+        "units": 2,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-2-east-1.45frame",
+        "reason": "A-side measurement registration",
+        "units": 60,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-2door",
+        "reason": "A-side measurement registration",
+        "units": 12,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-2handle",
+        "reason": "A-side measurement registration",
+        "units": 24,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-3-east-0glass",
+        "reason": "A-side measurement registration",
+        "units": 2,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-3-east-0frame",
+        "reason": "A-side measurement registration",
+        "units": 60,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-3door",
+        "reason": "A-side measurement registration",
+        "units": 12,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-3handle",
+        "reason": "A-side measurement registration",
+        "units": 24,
+        "hidden": false
+      },
+      {
+        "id": "EX-Averanda_floor",
+        "reason": "A-side measurement registration; local paving/support width reconciled where applicable",
+        "units": 12,
+        "hidden": false
+      },
+      {
+        "id": "EX-Averanda_nosing",
+        "reason": "A-side measurement registration; local paving/support width reconciled where applicable",
+        "units": 12,
+        "hidden": false
+      },
+      {
+        "id": "EX-Averandapost",
+        "reason": "A-side measurement registration; local paving/support width reconciled where applicable",
+        "units": 72,
+        "hidden": false
+      },
+      {
+        "id": "EX-Averanda_roof",
+        "reason": "A-side measurement registration; local paving/support width reconciled where applicable",
+        "units": 2,
+        "hidden": false
+      },
+      {
+        "id": "EX-kitchenfoundation",
+        "reason": "A-side measurement registration",
+        "units": 12,
+        "hidden": false
+      },
+      {
+        "id": "EX-kitchenmain",
+        "reason": "A-side measurement registration",
+        "units": 12,
+        "hidden": false
+      },
+      {
+        "id": "EX-kitchen_L",
+        "reason": "A-side measurement registration",
+        "units": 2,
+        "hidden": false
+      },
+      {
+        "id": "EX-kitchen_R",
+        "reason": "A-side measurement registration",
+        "units": 2,
+        "hidden": false
+      },
+      {
+        "id": "EX-kitchen_fascial",
+        "reason": "A-side measurement registration",
+        "units": 2,
+        "hidden": false
+      },
+      {
+        "id": "EX-kitchen_fasciar",
+        "reason": "A-side measurement registration",
+        "units": 2,
+        "hidden": false
+      },
+      {
+        "id": "tanks-body",
+        "reason": "A-side measurement registration",
+        "units": 108,
+        "hidden": false
+      },
+      {
+        "id": "tanks-base",
+        "reason": "A-side measurement registration",
+        "units": 108,
+        "hidden": false
+      },
+      {
+        "id": "tanks-rim",
+        "reason": "A-side measurement registration",
+        "units": 108,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-PULT-MAIN",
+        "reason": "A-side measurement registration",
+        "units": 594,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-ROOF-SOFFIT",
+        "reason": "A-side measurement registration",
+        "units": 594,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-ROOF-EDGES",
+        "reason": "A-side measurement registration",
+        "units": 8,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-HIGH-WALL-TRAPEZOIDS",
+        "reason": "A-side measurement registration",
+        "units": 8,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-ROOF-CORRUGATION",
+        "reason": "A-side measurement registration",
+        "units": 130,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-RAIN-GUTTERS",
+        "reason": "A-side measurement registration",
+        "units": 20,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-VERANDA-EDGES",
+        "reason": "A-side measurement registration",
+        "units": 6,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-VERANDA-GUTTER",
+        "reason": "A-side measurement registration",
+        "units": 20,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-PAINTED-BANDS",
+        "reason": "A-side measurement registration",
+        "units": 168,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-BRICK-JOINTS",
+        "reason": "A-side measurement registration",
+        "units": 3936,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-POST-BASES",
+        "reason": "A-side measurement registration; local paving/support width reconciled where applicable",
+        "units": 48,
+        "hidden": false
+      },
+      {
+        "id": "EX-A-VERANDA-STEP-STUDIES",
+        "reason": "A-side measurement registration",
+        "units": 48,
+        "hidden": false
+      },
+      {
+        "id": "PHOTO-RIBBED-TANK-SHELLS",
+        "reason": "A-side measurement registration",
+        "units": 960,
+        "hidden": false
+      },
+      {
+        "id": "PHOTO-TANK-LIDS",
+        "reason": "A-side measurement registration",
+        "units": 96,
+        "hidden": false
+      },
+      {
+        "id": "V3-A-PHOTO-FACADE-GLAZING",
+        "reason": "A-side measurement registration",
+        "units": 12,
+        "hidden": false
+      },
+      {
+        "id": "V3-A-PHOTO-FACADE-FRAMES",
+        "reason": "A-side measurement registration",
+        "units": 48,
+        "hidden": false
+      },
+      {
+        "id": "V3-A-PHOTO-FACADE-MUNTINS",
+        "reason": "A-side measurement registration",
+        "units": 24,
+        "hidden": false
+      },
+      {
+        "id": "V3-A-PHOTO-FACADE-HIGHVENT",
+        "reason": "A-side measurement registration",
+        "units": 60,
+        "hidden": false
+      },
+      {
+        "id": "V3-A-SYMBOLIC-MURAL-DETAIL",
+        "reason": "A-side measurement registration",
+        "units": 24,
+        "hidden": false
+      },
+      {
+        "id": "V10-A-OFFICE-VENT-TEST",
+        "reason": "A-side measurement registration",
+        "units": 1,
+        "hidden": false
+      },
+      {
+        "id": "site-P_SLAB-V30-RETAINED",
+        "reason": "A-side measurement registration; local paving/support width reconciled where applicable",
+        "units": 8,
+        "hidden": false
+      },
+      {
+        "id": "V33-B-COURTYARD-WALKWAY",
+        "reason": "Reported M2 width .67 m; facade-long extent and level are inherited/estimated",
+        "units": 1,
+        "added": true
+      },
+      {
+        "id": "fence-posts",
+        "reason": "Estimated diagonal entrance boundary; rear garden run unchanged",
+        "units": 252,
+        "hidden": false
+      },
+      {
+        "id": "V18-BOUNDARY-TEST",
+        "reason": "Estimated diagonal entrance boundary; rear garden run unchanged",
+        "units": 1,
+        "hidden": false
+      },
+      {
+        "id": "site-P_CAMPUS",
+        "reason": "Ground/road front edge follows estimated diagonal boundary",
+        "units": 2,
+        "hidden": false
+      },
+      {
+        "id": "site-P_ROAD",
+        "reason": "Ground/road front edge follows estimated diagonal boundary",
+        "units": 2,
+        "hidden": false
+      }
+    ],
+    "changedLines": [
+      {
+        "id": "tanks-circumference",
+        "reason": "A-side measurement registration",
+        "units": 24,
+        "hidden": false
+      },
+      {
+        "id": "RT02-conflict",
+        "reason": "A-side measurement registration",
+        "units": 72,
+        "hidden": false
+      },
+      {
+        "id": "fence-lines",
+        "reason": "Estimated diagonal entrance boundary; rear garden run unchanged",
+        "units": 2,
+        "hidden": false
+      }
+    ],
+    "viewKeys": [
+      "photoA",
+      "nurseryInside"
+    ],
+    "aPhotoKeys": [
+      "a",
+      "aRear",
+      "aVideo",
+      "aVideoMarked",
+      "campus",
+      "nursery74",
+      "nursery76",
+      "nursery78",
+      "office"
+    ],
+    "preserved": {
+      "originalSourceArrays": true,
+      "rawSavedCameraJSON": true,
+      "treeInventoryRecords": 2,
+      "treePositions": true,
+      "BandRT01": true,
+      "legacyProposal": true,
+      "legacyCADOverlay": true
+    },
+    "uncertain": [
+      "M1 1.73 m: tank edge and wall endpoints unresolved",
+      "M3 5.6 m: fence segment and endpoints unresolved",
+      "M4 30.8 m: precise building endpoints unresolved",
+      "M7 12 m: Block A corner and fence point unresolved",
+      "M8 5 m: storage wall and fence point unresolved",
+      "M9 2.8 m: tank near/far edge unresolved",
+      "The unchanged photo-refined A canopy projects 0.30 m farther than the R15 CAD canopy; do not copy CAD canopy clearances into this scene",
+      "Trees remain photo-registered estimates; proposals require rechecking against the current 70-record scene inventory"
+    ],
+    "checks": {
+      "AfrontWallX": 52.533709032644666,
+      "AbackWallX": 58.93370903264467,
+      "formerStorageWallX": 52.533709032644666,
+      "RT01": [
+        20.35,
+        3.2
+      ],
+      "RT02": [
+        49.783709032644666,
+        1.7
+      ],
+      "RT03": [
+        55.73370903264467,
+        40.5
+      ],
+      "M5": 30.699999999999996,
+      "APathWidth": 2.460000000000001,
+      "BPathWidth": 0.6699999999999982,
+      "frontFenceAtRT01": 0.0928649448901,
+      "frontFenceAtStorage": -2.3092065227240406,
+      "legacyProposalUnchanged": true
+    }
+  }
+}

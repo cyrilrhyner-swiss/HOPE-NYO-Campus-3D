@@ -1,11 +1,12 @@
-# Import checklist
+# V83 import checklist
 
-- [ ] Obtain the latest complete source and assets of the ChatGPT Site.
-- [ ] Check whether its dependencies are embedded or externally hosted.
-- [ ] Verify whether photos include children or other personal information; obtain appropriate permissions and exclude non-essential originals.
-- [ ] Place web assets under `site/` without changing the live website.
-- [ ] Test the imported model locally: navigation, keyboard controls, overlays, simulations and mobile usability.
-- [ ] Capture the baseline revision in CHANGELOG.
-- [ ] Establish any automated synchronisation only after confirming that the site platform supports it.
+- [x] Retrieve exact historical V83 source from Work Git history and document the Site-side source commit.
+- [x] Exclude original raster assets, embedded image copies and private-source links; review remaining text and the authored SVG placeholder.
+- [x] Place source, model data, safe dependencies and original regression tools under `site/`.
+- [x] Verify unchanged model geometry and locally present app dependencies.
+- [x] Run source bootstrap, simulation integration and photo-navigation regressions.
+- [x] Load the model and photo placeholder in a browser; smoke-check evacuation playback.
+- [x] Record baseline provenance and verification limits in `CHANGELOG.md` and `docs/IMPORT_V83_COMPLETE.md`.
+- [x] Preserve existing GitHub repository history and private visibility; no live deployment or automatic synchronisation.
 
-Keep BOQ spreadsheets and high-resolution raw plans in the designated HOPE Drive where appropriate. Avoid putting sensitive contacts, beneficiary lists, passwords or private documents in version control.
+Full mobile/manual interaction testing, complete V83 evacuation replay and real-photo alignment remain outside the completed source-import checks. V83 is historical; this import does not mirror the newer live V86 model. Engineering simulations remain conceptual.

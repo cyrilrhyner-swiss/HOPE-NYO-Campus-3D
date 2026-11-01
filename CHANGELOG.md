@@ -1,6 +1,14 @@
 # Changelog
 
+## 2026-11-01 — Privacy-safe V83 source import
+- Imported the exact Site V83 source baseline, `56b3fc5627582f82bf0ac3d6555c1e8660d5d6df`, under `site/`.
+- Excluded all 255 original raster images (90,133,595 bytes), embedded image content in the old asset manifest, direct private Drive links, production binding and Git history.
+- Kept model meshes and lines unchanged; original photographic/reference views use a labelled SVG placeholder.
+- Preserved the repository's existing history. No live Site deployment or automatic synchronisation is configured.
+- Validation and limitations are recorded in `docs/IMPORT_V83_COMPLETE.md`.
+
 ## 2026-11-01 — Repository setup
 - Created initial project documentation and version-control guidance.
 - Live 3D site source not yet imported or synchronised.
 - No changes made to the existing ChatGPT Site.
+

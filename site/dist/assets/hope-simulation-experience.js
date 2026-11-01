@@ -1,0 +1,50 @@
+/* Presentation only: keep the original simulation controls, state and calculations. */
+(function(root){
+ 'use strict';
+ const doc=root.document,el=id=>doc.getElementById(id);
+ if(!doc||el('hopeSimulationExperience'))return;
+ const marker=doc.createElement('meta');marker.id='hopeSimulationExperience';doc.head.appendChild(marker);
+ const svg=body=>'<svg viewBox="0 0 240 130" fill="none" aria-hidden="true">'+body+'</svg>';
+ const drawings={
+  desks:'<path d="m40 55 110-27 54 32-109 30Z" fill="#d9b68b" stroke="#9c7551" stroke-width="2"/><path d="M40 55v42m55-8v26m109-55v39m-54-71v26" stroke="#92684c" stroke-width="5"/><path d="m59 93 105-26 23 14-105 27Z" fill="#cb9d6e" stroke="#9c7551" stroke-width="2"/><path d="M82 108v14m105-41v22" stroke="#92684c" stroke-width="4"/>',
+  teacher:'<path d="m35 51 93-23 57 32-95 26Z" fill="#d9b68b" stroke="#9c7551" stroke-width="2"/><path d="M35 51v49m55-14v33m95-59v48" stroke="#92684c" stroke-width="5"/><path d="M159 83V46l29-8 14 8v38l-30 9Z" fill="#a88361" stroke="#77583f" stroke-width="2"/><path d="m159 83 14 10 29-9-12-10Z" fill="#cba178"/><path d="M173 93v24m29-33v25" stroke="#77583f" stroke-width="4"/>',
+  boards:'<path d="m37 30 155-12 17 8v84l-158 9-14-8Z" fill="#a07d55"/><path d="m47 38 151-11v74L47 110Z" fill="#315b4a"/><path d="m67 61 89-7m-89 20 67-5m-67 19 106-8" stroke="#d9e4c8" stroke-width="3" stroke-linecap="round"/><path d="m51 116 158-10 8 6-158 10Z" fill="#c7a67b"/>',
+  shelves:'<path d="m63 20 110-8 15 9v96l-111 7-14-9Z" fill="#b68e62" stroke="#8d6b49" stroke-width="2"/><path d="m74 30 103-7v83l-103 6Z" fill="#7f6047"/><path d="m74 57 103-7m-103 35 103-7" stroke="#d4ae7f" stroke-width="6"/><path d="m84 31 6 22m6-23 5 22m7-24 5 23m12-25 3 24m8-25 5 24m10-25 5 23" stroke="#739685" stroke-width="7"/><path d="m87 66 4 15m7-17 3 16m10-17 5 17m15-18 4 16m15-18 3 17" stroke="#c7a252" stroke-width="8"/><path d="m145 92 18-1v13l-18 2Z" fill="#6799a1"/><path d="m148 91-2-10m9 9 1-13m4 12 5-10" stroke="#e0c879" stroke-width="3"/>',
+  classrooms:'<path d="m35 68 83-35 91 33-83 36Z" fill="#dbc6a8"/><path d="M35 68V34l83-25v24M209 66V32L118 9" stroke="#bca88b" stroke-width="5"/><path d="m49 40 20-6v24l-20 7Zm32-10 20-6v24l-20 7Z" fill="#9dc9d1" stroke="#3c798a" stroke-width="3"/><path d="m142 28 41 15v22l-41-14Z" fill="#315b4a"/><path d="m69 73 36-14 27 10-37 15Zm57 20 34-14 24 9-35 16Z" fill="#b48b60" stroke="#8e6b47" stroke-width="2"/><path d="M69 73v15m26-4v14m31-5v17m23-6v15" stroke="#8e6b47" stroke-width="3"/>',
+  services:'<path d="M51 68V37c0-13 45-13 45 0v31c0 13-45 13-45 0Z" fill="#98babe" stroke="#507c82" stroke-width="2"/><ellipse cx="73.5" cy="37" rx="22.5" ry="9" fill="#bed4d0" stroke="#507c82" stroke-width="2"/><path d="M96 57h28v27h24" stroke="#568ba6" stroke-width="5" stroke-linejoin="round"/><path d="M155 27h30m-15 0v16" stroke="#8f784f" stroke-width="3"/><path d="m151 58 10-16h18l10 16Z" fill="#d0af61"/><ellipse cx="170" cy="61" rx="14" ry="5" fill="#fae5a6"/><path d="m164 75-10 19m16-17v24m7-26 10 18" stroke="#e5c777" stroke-width="3" stroke-linecap="round"/>'
+ };
+ // Give the school model more room while a simulation is open; the toggle is reversible.
+ const caption=doc.createElement('aside');caption.id='hopeSimSceneCaption';caption.hidden=true;
+ caption.innerHTML='<div><span class="simSceneEyebrow">EXPLORE IN 3D</span><strong></strong><span class="simSceneHint"></span></div><button type="button" aria-pressed="false">Show model tools</button>';
+ doc.body.appendChild(caption);
+ const tools=caption.querySelector('button');
+ tools.addEventListener('click',()=>{const shown=doc.body.classList.toggle('simModelToolsVisible');tools.setAttribute('aria-pressed',String(shown));tools.textContent=shown?'Hide model tools':'Show model tools';});
+ const panels=[['hopeSunPanel','Simulation studio','Choose an experience to begin.'],['hopeEvacPanel','Evacuation','Follow the pupils to the assembly square.'],['hopeAirPanel','Airflow & CO₂','Tap windows and doors to compare openings.'],['hopeConstructionPanel','Construction','Explore the building, one phase at a time.'],['hopeLivingPanel','Living school','See the courtyard come to life.'],['hopeRainPanel','Rainwater','Follow rainfall from the roof to the tanks.'],['hopeLightPanel','Lighting','Explore daylight and classroom lighting.'],['hopeSupportPanel','Support our school','Take a closer look at the proposed classrooms.']];
+ let activeId='';
+ function syncScene(){const active=panels.find(([id])=>el(id)&&!el(id).hidden);doc.body.classList.toggle('simExperienceOpen',!!active);caption.hidden=!active;if(!active){doc.body.classList.remove('simModelToolsVisible');activeId='';return;}if(active[0]!==activeId){doc.body.classList.remove('simModelToolsVisible');tools.setAttribute('aria-pressed','false');tools.textContent='Show model tools';activeId=active[0];}caption.querySelector('strong').textContent=active[1];caption.querySelector('.simSceneHint').textContent=active[2];}
+ const panelObserver=new MutationObserver(syncScene);for(const [id]of panels)if(el(id))panelObserver.observe(el(id),{attributes:true,attributeFilter:['hidden']});syncScene();
+ // A schematic room plan uses the very same four window / two door buttons.
+ const air=el('hopeAirPanel');
+ if(air){
+  const first=air.querySelector('.openingCaption'),plan=doc.createElement('div');plan.className='simAirPlan';
+  plan.innerHTML='<div class="simPlanHeading"><strong>Open the classroom</strong><span>Tap a window or door</span></div><span class="simPlanSide">REAR SIDE</span><div class="simPlanOpenings simRearOpenings"></div><div class="simPlanRoom">'+svg('<path d="M29 99V31h181v68Z" stroke="#d7e2d5" stroke-width="3" stroke-dasharray="5 5"/><path d="M53 50h40v13H53Zm0 30h40v13H53Zm94-30h40v13h-40Zm0 30h40v13h-40Z" fill="#d8c6a8"/><path d="M53 63v7m40-7v7m54-7v7m40-7v7M53 93v7m40-7v7m54-7v7m40-7v7" stroke="#b7a17e" stroke-width="2"/><path d="M113 45h14v49h-14Z" fill="#e6efeb"/>')+'<span>Schematic opening layout</span></div><div class="simPlanOpenings simCourtOpenings"></div><span class="simPlanSide">COURTYARD SIDE</span><div class="simPlanActions"></div>';
+  first?.before(plan);
+  for(const [selector,ids]of [['.simRearOpenings',['hopeAirWindow0','hopeAirDoor0','hopeAirWindow1']],['.simCourtOpenings',['hopeAirWindow2','hopeAirDoor1','hopeAirWindow3']],['.simPlanActions',['hopeAirOpenAll','hopeAirCloseAll']]])for(const id of ids){const button=el(id);if(button){button.dataset.openingKind=id.includes('Window')?'window':'door';plan.querySelector(selector).appendChild(button);}}
+  air.querySelectorAll('.openingCaption,.openingGrid').forEach(node=>node.remove());
+  const setup=doc.createElement('div');setup.className='simAirSetup';const occupants=el('hopeAirOccupants')?.closest('label'),activity=el('hopeAirActivity')?.closest('label');if(occupants&&activity){occupants.before(setup);setup.append(occupants,activity);}
+  const views=doc.createElement('details');views.className='simSceneOptions';views.innerHTML='<summary>3D display options</summary>';const direction=el('hopeAirDirection')?.closest('label');if(direction){direction.before(views);for(const id of ['hopeAirDirection','hopeAirParticles','hopeAirCutaway']){const row=el(id)?.closest('label');if(row)views.appendChild(row);}}
+ }
+ // The assembly indicator derives from the existing arrival count, not elapsed time.
+ const arrivals=el('hopeEvacArrived');
+ if(arrivals){const card=doc.createElement('div');card.className='simAssemblyProgress';card.innerHTML='<div><strong>Assembly progress</strong><output>0%</output></div><progress max="100" value="0" aria-label="People at the assembly point"></progress>';el('hopeEvacPanel').querySelector('.simEvacStats')?.after(card);const sync=()=>{const [done,total]=(arrivals.textContent.match(/\d+/g)||['0','0']).map(Number),percent=total?Math.round(100*done/total):0;card.querySelector('output').textContent=percent+'%';card.querySelector('progress').value=percent;};new MutationObserver(sync).observe(arrivals,{childList:true,characterData:true,subtree:true});sync();}
+ // Attendance cards read the actual rendered population.
+ const living=el('hopeLivingPanel'),status=el('hopeLivingStatus');
+ if(living&&status){const counts=doc.createElement('div');counts.className='simAttendance';counts.innerHTML='<div><strong>0</strong><span>Children</span></div><div><strong>0</strong><span>Teachers</span></div><div><strong>0</strong><span>Visitors</span></div>';living.querySelector('.simPlayback')?.after(counts);function sync(){const agents=root.hopeLivingSchool?.get?.().model?.agents||[],values=[agents.filter(a=>!a.teacher&&!a.visitor).length,agents.filter(a=>a.teacher).length,agents.filter(a=>a.visitor).length];counts.querySelectorAll('strong').forEach((node,i)=>{const value=String(values[i]);if(node.textContent!==value)node.textContent=value;});}new MutationObserver(sync).observe(status,{childList:true,characterData:true,subtree:true});sync();}
+ const support=el('hopeSupportPanel');
+ if(support){
+  for(const button of support.querySelectorAll('[data-support-item]')){const key=button.dataset.supportItem,title=button.textContent.replace(/^[^A-Za-z]+/,'');button.replaceChildren();const art=doc.createElement('span');art.className='simFurnitureArt';art.innerHTML=svg(drawings[key]);const label=doc.createElement('span');label.textContent=title;button.append(art,label);}
+  const art=doc.createElement('div');art.className='simSupportArt';art.innerHTML=svg(drawings.classrooms);support.querySelector('.supportTopics')?.before(art);
+  function sync(){const topic=support.querySelector('[data-support-topic][aria-pressed="true"]')?.dataset.supportTopic||'classrooms',item=support.querySelector('[data-support-item][aria-pressed="true"]')?.dataset.supportItem||'desks',key=topic==='furniture'?item:topic;if(art.dataset.art!==key){art.dataset.art=key;art.innerHTML=svg(drawings[key]||drawings.classrooms);}}
+  support.addEventListener('click',sync);new MutationObserver(sync).observe(support,{attributes:true,attributeFilter:['hidden']});sync();
+ }
+})(window);

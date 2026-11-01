@@ -1,0 +1,524 @@
+{
+  "format": "hope-nyo-privacy-export",
+  "source_version": 83,
+  "source_commit": "56b3fc5627582f82bf0ac3d6555c1e8660d5d6df",
+  "source_repository": "ChatGPT Sites project appgprj_6ae031064a0c8191b170ef79fd438b08",
+  "export_date": "2026-11-01",
+  "original_image_files_omitted": 255,
+  "original_image_bytes_omitted": 90133595,
+  "direct_google_drive_links_removed": 157,
+  "raster_images_in_export": 0,
+  "embedded_image_payloads_in_export": 0,
+  "long_base64_literals_checked_for_image_signatures": 125,
+  "geometry_sha256_unchanged": {
+    "MODEL_MESHES": "25cee66ea4b348b7860a9c5a8e5015d99c23c4f6b99ddf7cfd98ba70d686e4a0",
+    "MODEL_LINES": "805dc6004f81dcadb86382514cbde7915f5dbd3c8b13444f45fef1ef8c5c1d51"
+  },
+  "modified_source_files": [
+    "README.md",
+    "dist/assets/externalization-summary.json",
+    "dist/assets/manifest.json",
+    "dist/index.html"
+  ],
+  "production_hosting_binding_omitted": true,
+  "git_history_included": false,
+  "placeholder": {
+    "url": "assets/media/privacy-photo-omitted.svg",
+    "sha256": "7e8f1cb61c300771500d1dbd94455b3d9c1f7910c2f3b4ca42a830f6694f8264",
+    "bytes": 645,
+    "mime": "image/svg+xml"
+  },
+  "limitations": [
+    "Original photographs and reference drawings are omitted; photo alignment cannot be visually verified against originals.",
+    "V83 is a historical baseline; live V86 fixes are not represented.",
+    "Project georeference and documented architectural estimates are retained.",
+    "No live deployment or automatic synchronisation is configured by this import."
+  ],
+  "files": [
+    {
+      "path": "site/README.md",
+      "bytes": 7321,
+      "sha256": "a508ca296b85ad98297c3fdbe1881f149e88382accc0ff5787ccbc14cfda9d53"
+    },
+    {
+      "path": "site/dist/assets/externalization-summary.json",
+      "bytes": 158,
+      "sha256": "d3886dfafbb24c4e72f5b56523b9b2fa7012c6ca2bb761a7b325ce3a6afe15ad"
+    },
+    {
+      "path": "site/dist/assets/hope-airflow-co2.js",
+      "bytes": 18512,
+      "sha256": "1b6f6f7069aff68fe0590e1aa40691961836a1abfb536a21685e5864a69e20b5"
+    },
+    {
+      "path": "site/dist/assets/hope-construction-stages.css",
+      "bytes": 3216,
+      "sha256": "439003b0e26e94e2e064e97b478d29d1259274da5697802df0ba712bb1fc59a8"
+    },
+    {
+      "path": "site/dist/assets/hope-construction-timeline.js",
+      "bytes": 18613,
+      "sha256": "3040322d0c853a923bfa688d8b7dd7daf6ad51e606e12a86aa35e4fde91d590a"
+    },
+    {
+      "path": "site/dist/assets/hope-environment-visuals.css",
+      "bytes": 3263,
+      "sha256": "b81d7c5184eeec785cf0e3546704220959137ca0d62e82fcf3085ca8eee88ae7"
+    },
+    {
+      "path": "site/dist/assets/hope-environment-visuals.js",
+      "bytes": 9896,
+      "sha256": "185af986103ef29113eaaca82c6dd8ed329bc1cba21bacc12eef16fff36f4432"
+    },
+    {
+      "path": "site/dist/assets/hope-evacuation.js",
+      "bytes": 26497,
+      "sha256": "c4d136499806e36a6114f6c5868679b324d267d00a50ffdc27b8b4ee09cd504d"
+    },
+    {
+      "path": "site/dist/assets/hope-geo-reference.js",
+      "bytes": 3216,
+      "sha256": "90ac7b357080ded7d67d09b350a202112bf91d56f527bcc4a5e9b4d6cbd5d2ef"
+    },
+    {
+      "path": "site/dist/assets/hope-living-school.js",
+      "bytes": 16080,
+      "sha256": "2b74f5292b2ca796148c378d39fbdffabab79d81fd7321d341159412a7d25bd4"
+    },
+    {
+      "path": "site/dist/assets/hope-simulation-design.css",
+      "bytes": 17685,
+      "sha256": "f5660bbe682792ff250868afef127c1c9e7391772c47b50db0410799be5f5981"
+    },
+    {
+      "path": "site/dist/assets/hope-simulation-design.js",
+      "bytes": 8406,
+      "sha256": "0a525191d06350655b13bb31d73de5dc2a7660f51a1173e0d5c2548b0d98e8bf"
+    },
+    {
+      "path": "site/dist/assets/hope-simulation-experience.css",
+      "bytes": 7698,
+      "sha256": "03bedadd850a9f49d93de3fd14537d0fe09f4553f598dcbf9ca85f0a9dfb875f"
+    },
+    {
+      "path": "site/dist/assets/hope-simulation-experience.js",
+      "bytes": 10021,
+      "sha256": "74e96f3ae92edaf24aa582fe8cec6da6a61acac570cf158a12b697392c93e4cf"
+    },
+    {
+      "path": "site/dist/assets/hope-simulation-sessions.js",
+      "bytes": 1050,
+      "sha256": "7307c532c5321ad3b629ed6d4b8d2510c9f2842f2d0e6d21faf4bec465c1ffcf"
+    },
+    {
+      "path": "site/dist/assets/hope-solar-math.js",
+      "bytes": 6893,
+      "sha256": "3a082e4d0154d77b37d489bb3f34154bdb2eb9fadc632757ffdb04b10eca14d8"
+    },
+    {
+      "path": "site/dist/assets/hope-sun-simulation.js",
+      "bytes": 16981,
+      "sha256": "71ebc7b7152c4cc034b90b0e33e0f2b14ffc70322c5c889bbcf1297f94c549be"
+    },
+    {
+      "path": "site/dist/assets/hope-support-school.js",
+      "bytes": 11772,
+      "sha256": "f8f3fc204cc02196d1a373da4e8e5ac46aa7391dfeb0d3289685c819b32b5d20"
+    },
+    {
+      "path": "site/dist/assets/manifest.json",
+      "bytes": 323,
+      "sha256": "0fb32d9b7cb5cf80b488f848b7e4936cbcfde0c0fab836d08be79f2da3f4540e"
+    },
+    {
+      "path": "site/dist/assets/media/privacy-photo-omitted.svg",
+      "bytes": 645,
+      "sha256": "7e8f1cb61c300771500d1dbd94455b3d9c1f7910c2f3b4ca42a830f6694f8264"
+    },
+    {
+      "path": "site/dist/index.html",
+      "bytes": 4268466,
+      "sha256": "c9574b52fd635632b656096d77e855fa5d12a5c6bfe87be436b50752d84aa8df"
+    },
+    {
+      "path": "site/docs/simulation-roadmap.md",
+      "bytes": 34991,
+      "sha256": "f7eb423c4aee16e6f6542a6dfa55928473579a3499ba3db1abaec37261d65839"
+    },
+    {
+      "path": "site/tools/add_video_photos_v33.py",
+      "bytes": 21464,
+      "sha256": "becd848bdeb3af65ca461645256a88dcb2e0bfeafd76ecd65dbc6866c980a612"
+    },
+    {
+      "path": "site/tools/build_report.json",
+      "bytes": 22944,
+      "sha256": "e37400857420eedcfb32b85bbc0707511056ec45927353a4d82556662502c991"
+    },
+    {
+      "path": "site/tools/build_v33.py",
+      "bytes": 3378,
+      "sha256": "410d67add5f52a00a49252804489943bae395b1ad1aff0de4fdf28502a15ae4b"
+    },
+    {
+      "path": "site/tools/correct_october_photos_v33.py",
+      "bytes": 12318,
+      "sha256": "c09de22a4c00c77d8788da35caded5c8dc4a0f9ed6b693130ed81fc73f58c31d"
+    },
+    {
+      "path": "site/tools/externalize_assets.py",
+      "bytes": 11182,
+      "sha256": "ec42b331898d2cca9b7a666e9bc018a092f7b17bdd958e08c900f4a69acdc5f3"
+    },
+    {
+      "path": "site/tools/externalizer_v33_functional_test.json",
+      "bytes": 458,
+      "sha256": "d3a1079b612f0291297abaf068fff0f01a99a1b8505be69a990039ccc4f51d6a"
+    },
+    {
+      "path": "site/tools/geometry_integration_review.json",
+      "bytes": 3979,
+      "sha256": "ee49cbe77a3a32c44198ecd7efcedc65dc639eb3b4dedeed859666347791839a"
+    },
+    {
+      "path": "site/tools/geometry_v33_fixture_report.json",
+      "bytes": 14104,
+      "sha256": "8a71af5533ffe1b7627721f76d9d772dd681f073977bd5cc898f021a4e8124db"
+    },
+    {
+      "path": "site/tools/geometry_v33_runtime.js",
+      "bytes": 13553,
+      "sha256": "b492488c7b5415fdfcc6a222ae2b6d2b6352de7ccfdf548f30c6e82ca9910831"
+    },
+    {
+      "path": "site/tools/october_photo_corrections_v33_report.json",
+      "bytes": 10404,
+      "sha256": "768a657663b3bf55649fe9ef74e0cec498a5029f043eed2ea98eed08ba20415e"
+    },
+    {
+      "path": "site/tools/october_video_frames.json",
+      "bytes": 31470,
+      "sha256": "36666fd9b67da755f14adb3d2b739e429cd90dc0b04eb641b9490d5dfec1b249"
+    },
+    {
+      "path": "site/tools/october_video_photos_v33_report.json",
+      "bytes": 8278,
+      "sha256": "f242d4866cea88074c16ef5ffb3cb521b23566e8882f0b505c670d9d0e72dfb6"
+    },
+    {
+      "path": "site/tools/proposal_variants_review.json",
+      "bytes": 3137,
+      "sha256": "bf80979e73bbbedc0b8e33a1789fdbce18f2d24914b45ab1c82817aa8711a5d2"
+    },
+    {
+      "path": "site/tools/proposal_variants_v33.js",
+      "bytes": 15558,
+      "sha256": "93467558fe505c799b2dd70799e2370d0bac213bec274587cbf3ee08d95c926b"
+    },
+    {
+      "path": "site/tools/root_controls_v33.js",
+      "bytes": 12453,
+      "sha256": "0013d29181d76eaa1be40fff931299af99d5d9bed8087a4ef2457ec21a3b8ac2"
+    },
+    {
+      "path": "site/tools/test_airflow_co2_v68.cjs",
+      "bytes": 15052,
+      "sha256": "1d2381f7e514b709e1136a30a511d905642b6a8cf7e0a46c8d1dd2e8264d28b8"
+    },
+    {
+      "path": "site/tools/test_architecture_v46.cjs",
+      "bytes": 14762,
+      "sha256": "259705479067e7129bcec77a5c4cca654bd46ad33674162f81daeb667b8cbf12"
+    },
+    {
+      "path": "site/tools/test_construction_engine_v65.cjs",
+      "bytes": 16395,
+      "sha256": "02fdacb4c6f0694bc5cc3f2639e874ed4a3e935c188106ae6b5f2bb16f416900"
+    },
+    {
+      "path": "site/tools/test_construction_ui_v65.cjs",
+      "bytes": 8910,
+      "sha256": "03472c941bb2f4b41107668ff1581b9c8985d962a8082ab7f7398394b0cd4a1f"
+    },
+    {
+      "path": "site/tools/test_door_roof_repair.cjs",
+      "bytes": 8970,
+      "sha256": "a882ac947a592ee49c0aaf914264c0183c30968b2ce25f67029039b516d54987"
+    },
+    {
+      "path": "site/tools/test_door_vents_v58.cjs",
+      "bytes": 8328,
+      "sha256": "e6818a103dc6e87cfbe3508008666e57f9e102704b109a007f42fbf57da24c49"
+    },
+    {
+      "path": "site/tools/test_evacuation_180s.cjs",
+      "bytes": 8061,
+      "sha256": "db4354cebd67678f411d657142ea3c010aa1da0275f21229297563bebc1cdb79"
+    },
+    {
+      "path": "site/tools/test_evacuation_campus.cjs",
+      "bytes": 8120,
+      "sha256": "cee390092ccb44a234d506d8dded5dad0481c3dc0feaec64cb7877f84a3f5bad"
+    },
+    {
+      "path": "site/tools/test_evacuation_density.cjs",
+      "bytes": 8079,
+      "sha256": "ee9bf09b7db5659f8605494ef2a44de8c1dcea370318fc1ebd5ad7864b13a7d6"
+    },
+    {
+      "path": "site/tools/test_evacuation_illustration.cjs",
+      "bytes": 8422,
+      "sha256": "cc93e8a6842924bae86b8d8edf5afa71047052c0b1d87194ebbe0b9709a383bf"
+    },
+    {
+      "path": "site/tools/test_evacuation_spacing.cjs",
+      "bytes": 9007,
+      "sha256": "d27add3029ccd26a76841e70d4c262d3cb98700abbf61dedd7edb2ec126a4d36"
+    },
+    {
+      "path": "site/tools/test_evacuation_v66.cjs",
+      "bytes": 10202,
+      "sha256": "f38885c363ef1bd06c6ef6c3109c0f893be0c6b9980573bb0fe9837aa5f00162"
+    },
+    {
+      "path": "site/tools/test_export_failures_v73.cjs",
+      "bytes": 9974,
+      "sha256": "4a0836cfc9a4a3baeea341140430cddbc969a5bcfc7060f2c0566e6d98ce1e84"
+    },
+    {
+      "path": "site/tools/test_fly_v50.cjs",
+      "bytes": 8072,
+      "sha256": "b7250dee1ea412a3f113cffe6a9d6d9b07606f9226c8156fd404c32e8d63b0dc"
+    },
+    {
+      "path": "site/tools/test_furniture_review_v64.cjs",
+      "bytes": 2106,
+      "sha256": "d171e0e17f2e6911df08c7ed332b056647f50ff761ddb925a97d84dbf2ab5dcc"
+    },
+    {
+      "path": "site/tools/test_gate_v48.cjs",
+      "bytes": 10117,
+      "sha256": "1c5957fc80e244289f6d9140c1137fae381ae7e72093fd05eba330b36b0fb022"
+    },
+    {
+      "path": "site/tools/test_light_switch_v56.cjs",
+      "bytes": 7597,
+      "sha256": "3bfb564df5a003e374c329296b56cfa297a3d674f2c9c0e86a7b219361d9da47"
+    },
+    {
+      "path": "site/tools/test_lighting_controls_v44.cjs",
+      "bytes": 5620,
+      "sha256": "5f6e989e0d054495aa3dd95304a9ffca0a31b0d5e24a703ec5ff0cc480e7f50f"
+    },
+    {
+      "path": "site/tools/test_lighting_paths_v45.cjs",
+      "bytes": 12414,
+      "sha256": "b2e163c709a6d2dc1ca3d0e2e0b3f75ccd2524c9d00a1c1fe07a32c965ddeba1"
+    },
+    {
+      "path": "site/tools/test_living_campus.cjs",
+      "bytes": 8126,
+      "sha256": "8775afc8d63c143b065c6493ecd77aa9c214cba77e89098e26ee64f5f4cc584f"
+    },
+    {
+      "path": "site/tools/test_living_school_v67.cjs",
+      "bytes": 9484,
+      "sha256": "861de7b3e3a07d25bd98e7036f96933a99cdd2a789149a7aeb016aa68986978f"
+    },
+    {
+      "path": "site/tools/test_mobile_controls_v45.cjs",
+      "bytes": 3319,
+      "sha256": "846fa908cfabc4e1b59e549bcf0f52314cf8af0c49fcf27fef6d75f0708bdd22"
+    },
+    {
+      "path": "site/tools/test_mouse_v49.cjs",
+      "bytes": 10090,
+      "sha256": "b822753294f4672d3ef0d2e65f775f77563f4f547c65f9362d0a741acbd6317b"
+    },
+    {
+      "path": "site/tools/test_north_compass_v64.cjs",
+      "bytes": 7857,
+      "sha256": "900b427143c9d55d872df548a60679ff4ae6278781e6151e35d27130b0ea8e8d"
+    },
+    {
+      "path": "site/tools/test_nursery_photo_v56.cjs",
+      "bytes": 6924,
+      "sha256": "35198847dff380093fe374f952222e2350b46a3639cfce4b90c51e88048514ab"
+    },
+    {
+      "path": "site/tools/test_orbit_click_vs_hold.cjs",
+      "bytes": 8076,
+      "sha256": "a285720aeb6b56375ce397099b373681cf1e6555f90f34a5401386f51b2e8f7c"
+    },
+    {
+      "path": "site/tools/test_people_visuals.cjs",
+      "bytes": 3032,
+      "sha256": "211ffe9f6fc7ba05a0fb55cc66ab8d715a76e79d504972c78f15c15693e8bb9b"
+    },
+    {
+      "path": "site/tools/test_photo_angles.cjs",
+      "bytes": 8304,
+      "sha256": "bb7b15c8ed3ddcf3d9e98020521e86baa3710f3f3b8f6ce8cc8d499dea1c03bd"
+    },
+    {
+      "path": "site/tools/test_photo_drafts_v74.cjs",
+      "bytes": 9684,
+      "sha256": "8a1235fc2850418afef99349fa25bae5ac22695f55364778791e654d1c216bb6"
+    },
+    {
+      "path": "site/tools/test_photo_navigation.cjs",
+      "bytes": 9010,
+      "sha256": "fce9a4fde5bcf8ac94ce267de1f63cadc7b3f2305bd5fab44e0e8030a9b77cf6"
+    },
+    {
+      "path": "site/tools/test_photo_overlay_shortcuts.cjs",
+      "bytes": 9705,
+      "sha256": "c88c665ed11e0f4ad5fe4c2965b660e48c2e3235b6e67569bf8dc8fd3d86765a"
+    },
+    {
+      "path": "site/tools/test_photo_view_undo.cjs",
+      "bytes": 10122,
+      "sha256": "56be836360044503b9b9a6ca4c85ecc8815e00c88372e4fb00a97180f09fd75a"
+    },
+    {
+      "path": "site/tools/test_portable_export_v71.cjs",
+      "bytes": 11788,
+      "sha256": "1d74c23168c0d939c782b45e0ff1be0a0594fe00b730c33a2b46ffc779ed5b21"
+    },
+    {
+      "path": "site/tools/test_proposal_variants_v33.cjs",
+      "bytes": 6688,
+      "sha256": "85729ad0cf171360765f066994193c501512c34b8c6f80a0efd5f968279cc72b"
+    },
+    {
+      "path": "site/tools/test_rain_clock_v45.cjs",
+      "bytes": 3891,
+      "sha256": "1194ae57b1140aa4b6067c1d6b746f791d8cdc7533f938adf72900fc053fde6c"
+    },
+    {
+      "path": "site/tools/test_rain_v44.cjs",
+      "bytes": 3727,
+      "sha256": "26e590da69c9de4e58f925a538acf0cac0983e18f901b80100e9ada7b91d375e"
+    },
+    {
+      "path": "site/tools/test_road_detail_v47.cjs",
+      "bytes": 8753,
+      "sha256": "5785370e681242bb1c887268633485565626299f1b25631b756cf9434ad5bc59"
+    },
+    {
+      "path": "site/tools/test_road_fence_v46.cjs",
+      "bytes": 7675,
+      "sha256": "ef86db2de2b8afef4836e272491284d301622c0223f55acc049ad746fe8ff683"
+    },
+    {
+      "path": "site/tools/test_road_v48.cjs",
+      "bytes": 10234,
+      "sha256": "2c56e79182af102d0cb8878236586b293139c5568789c0284f145107a0f6e84c"
+    },
+    {
+      "path": "site/tools/test_roof_tree_v59.cjs",
+      "bytes": 7663,
+      "sha256": "ed0ba6ac481ef2537d6cc664776483661bf890e86353d1d30eb12224ce55f796"
+    },
+    {
+      "path": "site/tools/test_rt03_v56.cjs",
+      "bytes": 7154,
+      "sha256": "28a237968fee936a2b2e0b006647fde97624cf1595aa1a3a44c5482a06d547dc"
+    },
+    {
+      "path": "site/tools/test_scene_bootstrap_v44.cjs",
+      "bytes": 9903,
+      "sha256": "7a6fdfa5be552605180fd03337d3224692e638d415c8e6c27f2f5ac65584e125"
+    },
+    {
+      "path": "site/tools/test_select_navigation_v59.cjs",
+      "bytes": 8052,
+      "sha256": "d09e143b7daa5103f3959c0dd229827a45e6702471e3952719c75794812df646"
+    },
+    {
+      "path": "site/tools/test_simulation_idle_v71.cjs",
+      "bytes": 9586,
+      "sha256": "f1904503254d9e526f10293af4ea8cd6a64e9654e6f6c9ae915987ebae4fb8fb"
+    },
+    {
+      "path": "site/tools/test_simulation_integration_v70.cjs",
+      "bytes": 10401,
+      "sha256": "c38230a4b40c053660cf961f9fad432d07f05f2fba51f3bc30e88cab22a8fa36"
+    },
+    {
+      "path": "site/tools/test_simulation_keyboard_v72.cjs",
+      "bytes": 10066,
+      "sha256": "69f61fa2a0abf66d38b85cb49807aff94daef38a3f721e84259bbc134e36cc03"
+    },
+    {
+      "path": "site/tools/test_solar_math_v62.cjs",
+      "bytes": 7240,
+      "sha256": "d049f4f0dfc45f8ec4ce60d7bf5aaed706459d6fd2e051ff512d8b06481a3e56"
+    },
+    {
+      "path": "site/tools/test_storage_partition_v46.cjs",
+      "bytes": 8001,
+      "sha256": "8ff3149be68bbc1c5ab290fd3259d495215c37863b7dff202bccf2d5a4ef7d07"
+    },
+    {
+      "path": "site/tools/test_sun_render_v62.cjs",
+      "bytes": 10874,
+      "sha256": "109763fe4d5af6dc0a4475bbb871a4fe5d1b9cd1b54436e7a7025370db3c5d3f"
+    },
+    {
+      "path": "site/tools/test_sun_simulation_v62.cjs",
+      "bytes": 7255,
+      "sha256": "1ace463f408e519399620a2cc40488ba3923889e5a3deaf841cbf7161de56c0d"
+    },
+    {
+      "path": "site/tools/test_support_school_v69.cjs",
+      "bytes": 10316,
+      "sha256": "42448e915580ac4a6f66dfd706ecd47cf994ad56897a7be50839ed31b06b5df6"
+    },
+    {
+      "path": "site/tools/test_t02_relocation_v57.cjs",
+      "bytes": 7513,
+      "sha256": "9c95e7c746782da46179a49aefd0e9a258b178eddf99923a2f0aed93ee304b73"
+    },
+    {
+      "path": "site/tools/test_tree_filters_v55.cjs",
+      "bytes": 9272,
+      "sha256": "111739f56d259e33e2673a0032f0e0a7c141eb02a7ba272be0ef425f67cf629d"
+    },
+    {
+      "path": "site/tools/test_trees_v49.cjs",
+      "bytes": 7319,
+      "sha256": "043c3a4ef66b152cfd40c9ba76d3aebeb442d1cb50166a9b741abbbfa39e7fe5"
+    },
+    {
+      "path": "site/tools/test_walk_doorways_v56.cjs",
+      "bytes": 8085,
+      "sha256": "7625c4b60d583ac963a59f0bf610b3d3501db6132e25c2909c658cff62c3a6ce"
+    },
+    {
+      "path": "site/tools/test_walk_v49.cjs",
+      "bytes": 7874,
+      "sha256": "3a1103fdecce63aa61d892e2299bf65b871f6738226c917b5507d1f6f90d46b4"
+    },
+    {
+      "path": "site/tools/test_west_boundary_v60.cjs",
+      "bytes": 7685,
+      "sha256": "2f3f795e4e84b3407e8381e5c33df26d4889d0309d65434468a515207c0914c6"
+    },
+    {
+      "path": "site/tools/transform_geometry_v33.py",
+      "bytes": 4540,
+      "sha256": "ee3ae2bdb23cdafe04d64502126353f7bb804374d86f4f0aa1872ee1fd3b3a0e"
+    },
+    {
+      "path": "site/tools/v33_camera_frame_fixture_test.json",
+      "bytes": 196,
+      "sha256": "0d8ba8a918cef7d4a53ff0c92fed7ca6fae8d8cdfa75bcfd98821cdd54834baf"
+    },
+    {
+      "path": "site/tools/v33_metadata_identity_test.json",
+      "bytes": 85,
+      "sha256": "f21c5b64b1fbf4c9a1671e0ffbc4bfb9fe3a7263fc7152487d9de8c3b8806429"
+    }
+  ]
+}

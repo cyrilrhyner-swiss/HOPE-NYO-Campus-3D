@@ -1,51 +1,23 @@
-# Live V83 source import — transfer plan (2026-11-01)
+# V83 source import workflow — 2026-11-01
 
-## Source reported by the HOPE Work workspace
-- Live model: https://hope-nyo-campus-3d.cyrilrhyner.chatgpt.site/
-- Work-reported version: **83**
-- Work-reported **Site-side** source commit: `56b3fc5627582f82bf0ac3d6555c1e8660d5d6df`
-- Work-reported validation: simulation integration and figure-geometry checks passed.
-- Status: **NOT IMPORTED**. This commit is a Site source identifier, **not** a commit in this GitHub repository.
-- No live deployment changes; no automatic synchronisation.
+The V83 import is now completed; the verification record is [IMPORT_V83_COMPLETE.md](IMPORT_V83_COMPLETE.md).
 
-The source is accessible within the Work workspace, but not through the files available to the separate GitHub-connected chat. Do not substitute archived V40 source for V83.
+## Source and scope
 
-## Data privacy — mandatory before any push
-1. Exclude all identifiable photographs of children, including image assets, image data URLs and embedded base64 image payloads inside HTML, JavaScript, JSON or CSS.
-2. Audit other personal data, geolocation metadata, passwords, API keys and contact lists.
-3. For photo-comparison views, replace disallowed images with placeholders or privacy-safe images only if their use is authorised. Document any loss of functionality.
-4. The repo being private does NOT exempt it from this privacy review.
-5. Run `python scripts/audit_export.py <sanitised-source-directory>` as an early conservative check, followed by manual review. The script cannot identify every photograph, person or hidden data payload.
+- Exact Site-side V83 source commit: `56b3fc5627582f82bf0ac3d6555c1e8660d5d6df`.
+- Destination: private `cyrilrhyner-swiss/HOPE-NYO-Campus-3D`, under `site/`.
+- This is historical V83 source with media exclusions, not a mirror of live V86.
 
-## Preferred upload: GitHub connector (no terminal Git authentication)
-If GitHub connector operations are accessible **from the same Work execution context as the local source files**:
+## Repeatable procedure
 
-1. Audit/sanitise a copy of the V83 source and confirm no excluded assets remain.
-2. Use `mcp__GitHub__create_blob` for each file (text UTF-8, binary if necessary as base64); record returned blob SHAs.
-3. Read the current GitHub `main` head/tree. Use `mcp__GitHub__create_tree` with `base_tree_sha` and the blob entries (paths `site/...`, mode `100644`, type `blob`, sha values).
-4. Use `mcp__GitHub__create_commit` with parent equal to the **current GitHub** head commit, then `mcp__GitHub__update_ref` on `main` without force.
-5. Verify the new GitHub commit, file count and source-tree content. Log the imported Site-side source version and any omitted features.
+1. Run `python3 scripts/sanitise_work_export.py SOURCE_GIT_DIRECTORY EMPTY_OUTPUT_DIRECTORY` in a Work context that can read the source commit. It exports a separate copy, excludes all original raster assets and the production binding, regenerates media manifests, removes direct Google Drive links and checks geometry invariance.
+2. Inspect `site/PRIVACY_EXPORT.json`. Review code that mentions image MIME types or contains image-generation test stubs; these are not original photographs.
+3. Run `python3 scripts/audit_export.py site` as a conservative indicator scan, then manually classify its findings. A MIME reference alone does not establish that a payload is present. Never bypass an actual photo finding.
+4. Run the source bootstrap, simulation integration and photo-navigation checks. Use a clean browser profile/context to check loading and the placeholder before committing.
+5. Use GitHub connector blob/tree/commit operations and a non-forced, expected-head update. Preserve existing repository files and history. Verify the new head and complete tree against local file hashes.
+6. Keep the live ChatGPT Site unchanged. No deployment or automatic synchronisation is part of this workflow.
 
-The GitHub connector also supports `create_file` for importing a small number of UTF-8 source files individually. This is an API-based import; it does not require `git push` from the Work shell. If these tools are not available in Work, request a source export to this conversation, or follow the interactive authorisation alternative below.
+## Limitations
 
-## Alternative: GitHub CLI with interactive authentication
-Only if the GitHub connector route is unavailable, in a trusted local/Work terminal:
+Original photo/reference images are intentionally absent. Real-photo alignment and photographic textures cannot be judged from this snapshot. Architectural and engineering simulations remain conceptual.
 
-```bash
-gh auth login --hostname github.com --git-protocol https --web
-gh auth setup-git
-```
-
-Complete the browser-based GitHub authorisation yourself; do not paste access tokens, recovery codes or passwords into ChatGPT. Then sanitise, stage and verify files before any push. In ephemeral cloud environments, confirm the authentication method and avoid leaving credentials behind.
-
-## Acceptance checks after import
-- Repository is still private.
-- GitHub `site/` contains the actual V83 source and relevant safe dependencies.
-- Work source revision `56b3fc5...` is documented as provenance; it is not misrepresented as the GitHub commit.
-- No identifiable child photos or personal information are committed (including embedded images).
-- Interactive model loads from a checked-out copy.
-- Evacuation/simulation behaviors and photo-comparison mode are checked again after removing photos.
-- The live ChatGPT Site is untouched.
-- No automatic deployment is enabled.
-
-**Baseline is completed only after these checks are satisfied.**

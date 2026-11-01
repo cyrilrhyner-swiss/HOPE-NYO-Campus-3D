@@ -1,0 +1,286 @@
+{
+  "applied": true,
+  "newPhotoCount": 8,
+  "existingOctoberOriginalStills": 17,
+  "resultingOctoberCount": 25,
+  "expectedRuntimeReferenceCount": 109,
+  "expectedRuntimeReviewCount": 69,
+  "expectedEarlierCount": 44,
+  "newStandardInteriorCount": 7,
+  "newInheritedMirroredExteriorCount": 1,
+  "metadataRegisteredBeforeStore": true,
+  "geometryFrame": "V33",
+  "ARegistrationMustSkipNewSeeds": true,
+  "savedCalibrationJSONUnchanged": true,
+  "savedCalibrationCount": 45,
+  "savedCalibrationSHA256": "50972cbb85e89238a0b49d7caf60a1d1ea2155938ce96a5a434018bef87d7c27",
+  "allOriginalHTMLBytesPreserved": true,
+  "frameImageBytesUnaltered": true,
+  "newKeys": [
+    "oct26_video_a_baby",
+    "oct26_video_a_middle",
+    "oct26_video_a_top_door",
+    "oct26_video_a_top_room",
+    "oct26_video_b_p1",
+    "oct26_video_b_p2",
+    "oct26_video_b_p3",
+    "oct26_video_rt02_trees"
+  ],
+  "selected": [
+    {
+      "index": 0,
+      "key": "oct26_video_a_baby",
+      "id": "oct2026-video-01",
+      "room": "A1",
+      "sha256": "ec09fc1255515b5a933573f986e24df6201a147fb6eab65b971f9f34e119e4ef",
+      "framePath": "analysis_oct26/classroom_audit_frames/02_2_4.47.jpg",
+      "video": "WhatsApp Video 2026-10-26 at 12.23.56 (1).mp4",
+      "timestamp": "00:04.47",
+      "standardProjection": true,
+      "pose": {
+        "eye": [
+          53.1,
+          1.6,
+          12.2
+        ],
+        "yaw": -1.650626312507134,
+        "el": -0.11905216750520378,
+        "dist": 5.0517323761260355,
+        "fovDeg": 60,
+        "rollDeg": 0,
+        "geometryFrame": "V33",
+        "cameraStatus": "estimated; user review required"
+      },
+      "cameraSeedCorrection": null
+    },
+    {
+      "index": 2,
+      "key": "oct26_video_a_middle",
+      "id": "oct2026-video-03",
+      "room": "A2",
+      "sha256": "a6bd4d32d3fc9e1a9d00c4d7cb235c231720a61c6d491e1ff0f0df0428c0c997",
+      "framePath": "analysis_oct26/classroom_audit_frames/04_1_2.46.jpg",
+      "video": "WhatsApp Video 2026-10-26 at 12.23.57.mp4",
+      "timestamp": "00:02.46",
+      "standardProjection": true,
+      "pose": {
+        "eye": [
+          53.0,
+          1.6,
+          20.4
+        ],
+        "yaw": -1.6902252528132353,
+        "el": -0.11858619571369058,
+        "dist": 5.071488933242387,
+        "fovDeg": 60,
+        "rollDeg": 0,
+        "geometryFrame": "V33",
+        "cameraStatus": "estimated; user review required"
+      },
+      "cameraSeedCorrection": null
+    },
+    {
+      "index": 4,
+      "key": "oct26_video_a_top_door",
+      "id": "oct2026-video-05",
+      "room": "A3",
+      "sha256": "bcda43918ed99d7a53f340117eb019f96c5d4ec2843cbde512a7061ddef00e47",
+      "framePath": "analysis_oct26/classroom_audit_frames/05_0_0.93.jpg",
+      "video": "WhatsApp Video 2026-10-26 at 12.23.58.mp4",
+      "timestamp": "00:00.93",
+      "standardProjection": true,
+      "pose": {
+        "eye": [
+          53.2,
+          1.6,
+          26.113785
+        ],
+        "yaw": -1.9784005979219166,
+        "el": -0.03989504457845233,
+        "dist": 5.014484023927581,
+        "fovDeg": 60,
+        "rollDeg": 0,
+        "geometryFrame": "V33",
+        "cameraStatus": "estimated; user review required"
+      },
+      "cameraSeedCorrection": {
+        "eye": [
+          53.2,
+          1.6,
+          26.113785
+        ],
+        "target": [
+          57.8,
+          1.8,
+          28.1
+        ],
+        "reason": "Browser QA: move from outside the wall to the clear inside edge of the actual Top Class courtyard doorway.",
+        "clearInteriorBoundsXZ": [
+          52.713709,
+          58.753709,
+          25.455,
+          33.675
+        ],
+        "doorApertureZ": [
+          25.60077,
+          26.6268
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "key": "oct26_video_a_top_room",
+      "id": "oct2026-video-06",
+      "room": "A3",
+      "sha256": "f5ba58e725f571cb97b58a38bd3ff3ce36bd06aa4c6ef66d6cfa854b1544e40e",
+      "framePath": "analysis_oct26/classroom_audit_frames/05_2_5.79.jpg",
+      "video": "WhatsApp Video 2026-10-26 at 12.23.58.mp4",
+      "timestamp": "00:05.79",
+      "standardProjection": true,
+      "pose": {
+        "eye": [
+          53.2,
+          1.6,
+          28.3
+        ],
+        "yaw": -2.3428619468981995,
+        "el": -0.11264811225623185,
+        "dist": 5.337602458033005,
+        "fovDeg": 60,
+        "rollDeg": 0,
+        "geometryFrame": "V33",
+        "cameraStatus": "estimated; user review required"
+      },
+      "cameraSeedCorrection": null
+    },
+    {
+      "index": 6,
+      "key": "oct26_video_b_p1",
+      "id": "oct2026-video-07",
+      "room": "B1",
+      "sha256": "38da0328654fb48856fd6ef05e3abdaee936a57e41ba80e2585cf7e4ad3ef0c2",
+      "framePath": "analysis_oct26/classroom_audit_frames/06_1_3.82.jpg",
+      "video": "WhatsApp Video 2026-10-26 at 12.24.00.mp4",
+      "timestamp": "00:03.82",
+      "standardProjection": true,
+      "pose": {
+        "eye": [
+          21.4,
+          1.6,
+          14.5
+        ],
+        "yaw": 1.8238719789594988,
+        "el": -0.09982026285219443,
+        "dist": 6.020797289396147,
+        "fovDeg": 60,
+        "rollDeg": 0,
+        "geometryFrame": "V33",
+        "cameraStatus": "estimated; user review required"
+      },
+      "cameraSeedCorrection": null
+    },
+    {
+      "index": 8,
+      "key": "oct26_video_b_p2",
+      "id": "oct2026-video-09",
+      "room": "B2",
+      "sha256": "ffcf64ce803dc77f62cd00260388a474fd78a280f09cf8c207879cce13f0439c",
+      "framePath": "analysis_oct26/classroom_audit_frames/07_1_3.99.jpg",
+      "video": "WhatsApp Video 2026-10-26 at 12.24.01.mp4",
+      "timestamp": "00:03.99",
+      "standardProjection": true,
+      "pose": {
+        "eye": [
+          21.4,
+          1.6,
+          22.8
+        ],
+        "yaw": 1.8037755658719994,
+        "el": -0.09862637697637856,
+        "dist": 6.093439094632847,
+        "fovDeg": 60,
+        "rollDeg": 0,
+        "geometryFrame": "V33",
+        "cameraStatus": "estimated; user review required"
+      },
+      "cameraSeedCorrection": null
+    },
+    {
+      "index": 10,
+      "key": "oct26_video_b_p3",
+      "id": "oct2026-video-11",
+      "room": "B3",
+      "sha256": "04e01e0b3261b090a5dd60a317378ac859015159d630a81695be02ff7caf5d21",
+      "framePath": "analysis_oct26/classroom_audit_frames/08_2_4.72.jpg",
+      "video": "WhatsApp Video 2026-10-26 at 12.24.03.mp4",
+      "timestamp": "00:04.72",
+      "standardProjection": true,
+      "pose": {
+        "eye": [
+          21.1,
+          1.6,
+          31.0
+        ],
+        "yaw": 1.9100889412489408,
+        "el": -0.11048823237874393,
+        "dist": 5.441507144165117,
+        "fovDeg": 60,
+        "rollDeg": 0,
+        "geometryFrame": "V33",
+        "cameraStatus": "estimated; user review required"
+      },
+      "cameraSeedCorrection": null
+    },
+    {
+      "index": 13,
+      "key": "oct26_video_rt02_trees",
+      "id": "oct2026-video-14",
+      "room": null,
+      "sha256": "23564451a6c452adf6d3db7d856ff81dea41e59e18f9e2bc0d36491da0386da2",
+      "framePath": "analysis_oct26/classroom_audit_frames/01_2_8.72.jpg",
+      "video": "WhatsApp Video 2026-10-26 at 12.23.55.mp4",
+      "timestamp": "00:08.72",
+      "standardProjection": false,
+      "pose": {
+        "eye": [
+          35.0,
+          1.6,
+          18.0
+        ],
+        "yaw": -0.8198672643969563,
+        "el": -0.04383521765631963,
+        "dist": 20.538013535880243,
+        "fovDeg": 65,
+        "rollDeg": 0,
+        "geometryFrame": "V33",
+        "cameraStatus": "estimated; user review required"
+      },
+      "cameraSeedCorrection": null
+    }
+  ],
+  "earlyPatchBytes": 3021,
+  "latePatchBytes": 1136277,
+  "selfTest": {
+    "idempotent": true,
+    "originalByteRegionsPreserved": true,
+    "calibration45Preserved": true,
+    "metadataBeforeStore": true,
+    "javascriptSyntax": true,
+    "sourceFileUnchanged": true,
+    "saveViewSourceSHAAndExportRoundTrip": {
+      "savedBefore": 45,
+      "savedAfter": 53,
+      "newSHAValidated": 8,
+      "roundTrip": true
+    },
+    "runtimeRoutingAndProjection": {
+      "count": 8,
+      "octoberCount": 25,
+      "totalReferences": 109,
+      "allReviewCount": 69,
+      "earlierCount": 44,
+      "standardInteriorCount": 7,
+      "geometryFrame": "V33"
+    }
+  }
+}

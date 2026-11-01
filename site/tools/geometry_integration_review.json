@@ -1,0 +1,108 @@
+{
+  "version": "V33",
+  "deltaX": 2.6837090326446678,
+  "implementation": "Late live-buffer transformation; original MODEL_MESHES, MODEL_LINES and raw calibration JSON retained",
+  "runtimeAPI": "window.hopeGeometryV33.getReport()/getBounds(id)/getTreeInventory()/shiftAViewPose(key, pose)",
+  "A_registration": {
+    "wallX": [
+      52.533709032644666,
+      58.93370903264467
+    ],
+    "tankRT02": [
+      49.783709032644666,
+      1.7
+    ],
+    "tankRT03": [
+      55.73370903264467,
+      40.5
+    ]
+  },
+  "walkwayA": 2.46,
+  "walkwayB": 0.67,
+  "forestSideBVerandaRetained": true,
+  "reportedMeasurements": [
+    {
+      "id": "M1",
+      "value": 1.73,
+      "status": "recorded; tank edge and wall endpoints pending"
+    },
+    {
+      "id": "M2",
+      "value": 0.67,
+      "status": "working courtyard-side width; facade-long extent/level estimated"
+    },
+    {
+      "id": "M3",
+      "value": 5.6,
+      "status": "recorded; fence point pending"
+    },
+    {
+      "id": "M4",
+      "value": 30.8,
+      "status": "recorded; building endpoints pending; working R13 corner distance about30.7488"
+    },
+    {
+      "id": "M5",
+      "value": 30.7,
+      "status": "working fit using nearest source A/B corners; A registration +2.683709 X"
+    },
+    {
+      "id": "M6",
+      "value": 2.46,
+      "status": "working courtyard veranda width; original 3.10m scene width reconciled"
+    },
+    {
+      "id": "M7",
+      "value": 12,
+      "status": "recorded; exact A corner/fence point pending"
+    },
+    {
+      "id": "M8",
+      "value": 5,
+      "status": "recorded; storage/fence endpoints pending"
+    },
+    {
+      "id": "M9",
+      "value": 2.8,
+      "status": "recorded; near/far edge pending; inherited tank/store separation retained"
+    }
+  ],
+  "safeChanges": [
+    "A assembly, interiors, office, former store and associated RT02/03 translated together in X",
+    "Mixed tank/slab batches transformed by triangle rather than whole batch",
+    "A paving edge and canopy support posts follow new width; photo-refined canopy extent preserved",
+    "Estimated entrance fence and road/campus wedge adjusted; garden fence retained",
+    "Furniture collision/picking metadata and named A views follow registration"
+  ],
+  "photoPolicy": {
+    "raw45Records": "preserved unchanged",
+    "helper": "window.v33ShiftAViewPose(key, pose) clones old-frame A-subject views and adds v33CoordinateFrame marker",
+    "parentTask": "Apply helper only to legacy derived display poses; new-frame saves must not be re-shifted"
+  },
+  "frontFence": {
+    "slope": -0.067886367294,
+    "intercept": 1.474352519323,
+    "status": "estimated; field endpoints await confirmation"
+  },
+  "noTankRelocationProposal": true,
+  "all70TreeRecordsRetained": true,
+  "unapprovedProposalsUnchanged": true,
+  "legacyCADOverlayUnchanged": true,
+  "sourceSHA256": "9c64675b23bd9e535278e18f81482139de8372b032a4a474e00449b0ba8842e5",
+  "outputSHA256": "20f1d7758811929d53dbc4b5bbd3404b65168816b54355769fbc0bca4640ae39",
+  "validation": "Runtime fixture and browser checks are separate; inspect hopeGeometryV33.getReport() in assembled application",
+  "limitations": [
+    "M1/M3/M4/M7/M8/M9 endpoints unresolved; recorded values do not force geometry",
+    "B .67m strip extent/height inherited/estimated",
+    "A photo-refined canopy retained, so HTML clearances differ from R15 CAD canopy clearances",
+    "Current HTML tree inventory must be used for proposal conflict review"
+  ],
+  "checks": {
+    "fullJavaScriptSyntax": "passed",
+    "sourceMODELScriptUnchanged": true,
+    "rawCalibrationScriptUnchanged": true,
+    "fixture": "23 checks passed, including legacy/new-frame view and pose guards; see geometry_v33_fixture_report.json"
+  },
+  "runtimePatchSHA256": "b492488c7b5415fdfcc6a222ae2b6d2b6352de7ccfdf548f30c6e82ca9910831",
+  "newFrameGuard": "geometryFrame === 'V33' or v33CoordinateFrame === 'M5-A-registered' skips coordinate translation in named views and cloned poses"
+}

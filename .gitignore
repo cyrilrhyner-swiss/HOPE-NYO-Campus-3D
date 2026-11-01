@@ -16,3 +16,10 @@ Thumbs.db
 private/
 secrets/
 raw-photos/
+
+# The imported buildless application is source, despite the historical dist name.
+!site/dist/
+!site/dist/**
+# Preview-only Site binding; never import production project identity.
+site/.openai/
+

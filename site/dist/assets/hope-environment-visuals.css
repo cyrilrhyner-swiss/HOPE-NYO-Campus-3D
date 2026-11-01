@@ -1,0 +1,24 @@
+/* Small explanatory diagrams share the controls' existing simulation colours. */
+.hopeSimPanel .hopeEnvVisual{margin:12px 0 17px;padding:13px 14px 11px;background:var(--sim-soft,#f5f1e5);border:1px solid color-mix(in srgb,var(--sim-accent,#8b7c50) 15%,transparent);border-radius:15px;color:var(--sim-accent,#8b7c50);overflow:hidden}
+.hopeSimPanel .hopeEnvVisual *{box-sizing:border-box}
+.hopeSimPanel .hopeEnvVisual .envVisualEyebrow{font-size:8px;font-weight:750;letter-spacing:1.45px;line-height:1.4;opacity:.8}
+.hopeSimPanel .hopeEnvVisual svg{display:block;width:100%;height:auto;max-height:132px;margin:3px 0 0;overflow:visible}
+.hopeSimPanel .hopeEnvVisual .envVisualNumbers{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:1px}
+.hopeSimPanel .hopeEnvVisual .envVisualNumbers strong{font-size:17px;line-height:1.25;letter-spacing:-.4px;font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hopeSimPanel .hopeEnvVisual .envVisualNumbers strong span{font-size:10px;font-weight:500;letter-spacing:0}
+.hopeSimPanel .hopeEnvVisual .envVisualPill{display:inline-block;flex-shrink:0;background:#ffffffa6;border:1px solid #ffffffad;border-radius:20px;padding:4px 7px;font-size:9px;font-weight:650;white-space:nowrap}
+.hopeSimPanel .hopeEnvVisual .envVisualCaption{font-size:9px;line-height:1.55;opacity:.72;margin-top:7px}
+.hopeSimPanel .envRainVisual{padding-bottom:12px}
+.hopeSimPanel .envTankGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 9px}
+.hopeSimPanel .envTank{text-align:center;min-width:0}
+.hopeSimPanel .envTankName{font-size:10px;letter-spacing:.4px;font-weight:750;margin-bottom:6px}
+.hopeSimPanel .envTankBody{height:57px;width:53px;margin:auto;border:1.5px solid #8eabbc;border-radius:9px;background:#ffffff9c;overflow:hidden;position:relative;isolation:isolate;box-shadow:inset 0 0 0 3px #ffffff3b}
+.hopeSimPanel .envTankBody::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 13px,#b4c8d369 13px 14px);z-index:1}
+.hopeSimPanel .envTankWater{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(#7cb9ce,#428cae);opacity:.76}
+.hopeSimPanel .envTankBody>span{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;font-weight:750;color:#315c73;z-index:2;text-shadow:0 1px 2px #ffffffa8;font-variant-numeric:tabular-nums}
+.hopeSimPanel .envTank>strong{display:block;font-size:15px;font-weight:750;letter-spacing:-.5px;margin:7px 0 1px;font-variant-numeric:tabular-nums}
+.hopeSimPanel .envTank>strong>span{font-size:9px;font-weight:500;letter-spacing:0}
+.hopeSimPanel .envTank>small{display:block;font-size:8px;line-height:1.4;opacity:.68;white-space:normal}
+#hopeSunPanel.hopeSimPanel .envSunVisual{--sim-accent:#a7752c;--sim-soft:#fcf3df;margin:1px 0 15px;background:#fcf3df;border-color:#e9dec7}
+@media(prefers-reduced-motion:no-preference){.hopeSimPanel .envTankWater{transition:height .22s linear}}
+@media(max-width:360px){.hopeSimPanel .hopeEnvVisual{padding-left:10px;padding-right:10px}.hopeSimPanel .hopeEnvVisual .envVisualNumbers strong{font-size:15px}.hopeSimPanel .hopeEnvVisual .envVisualNumbers strong span{font-size:9px}.hopeSimPanel .envTankGrid{gap:5px}}

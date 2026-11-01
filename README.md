@@ -10,12 +10,14 @@ Private source-control repository for the interactive campus model of Help Organ
 - HOPE covers administrative costs privately, so 100% of donations support project work.
 
 ## Status
-**Repository initialised — the live site's source code has NOT yet been imported.** Do not assume the repository mirrors the live site or that updates are automatically synchronised.
+**Historical V83 source imported under `site/` with photographs removed.** The source baseline is Site commit `56b3fc5627582f82bf0ac3d6555c1e8660d5d6df`. This is a privacy-safe historical snapshot, not a mirror of the later live V86 model. There is no automatic synchronisation or deployment.
 
-## Proposed structure
-- `site/` — exported HTML, CSS, JavaScript, assets and model data (once available).
+Serve the model with `python3 -m http.server 8000 --directory site/dist`, then open `http://localhost:8000`. Original photo/reference images appear as labelled placeholders. See [import and privacy review](docs/IMPORT_V83_COMPLETE.md).
+
+## Structure
+- `site/` — V83 HTML, CSS, JavaScript, procedural model data, original test tools and a privacy placeholder.
 - `docs/` — engineering notes, simulation assumptions and reviewed technical decisions.
-- `plans/` — lightweight versioned plans or pointers to authoritative DXF/PDF drawings.
+- `site/PRIVACY_EXPORT.json` — source provenance, exclusions and SHA-256 checksums.
 - `CHANGELOG.md` — recorded releases and validated improvements.
 
 Large photographs, BOQs and original drawing files can remain in the controlled HOPE Google Drive. Do not include identifiable child photos, personal data, private correspondence, or sensitive project documents without deliberate review.
@@ -29,3 +31,4 @@ Large photographs, BOQs and original drawing files can remain in the controlled 
 6. Keep the existing live ChatGPT Site unchanged until a replacement is independently tested.
 
 **Engineering safety:** Conceptual structural, wind, drainage and electrical simulations are not signed engineering calculations. Actual design and permit documents require review by appropriately licensed local professionals.
+

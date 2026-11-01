@@ -1,0 +1,230 @@
+{
+  "applied": true,
+  "mode": "append-only runtime metadata/default correction inside app IIFE",
+  "existingOctoberKeys": [
+    "oct26_a_overview",
+    "oct26_a_baby",
+    "oct26_a_middle",
+    "oct26_b_overview",
+    "oct26_b_p1",
+    "oct26_b_p2",
+    "oct26_b_p3",
+    "oct26_garden",
+    "oct26_office_tank",
+    "oct26_a_corner",
+    "oct26_passage",
+    "oct26_storage_tank",
+    "oct26_storage_wide",
+    "oct26_b_tank",
+    "oct26_kitchen",
+    "oct26_a_oblique",
+    "oct26_b_oblique"
+  ],
+  "existingOctoberCount": 17,
+  "newPhotoRecordsAppended": 0,
+  "originalByteRegionsPreserved": true,
+  "savedCalibrationJSONUnchanged": true,
+  "savedCalibrationCount": 45,
+  "savedCalibrationSHA256": "50972cbb85e89238a0b49d7caf60a1d1ea2155938ce96a5a434018bef87d7c27",
+  "estimatedCameraKeysChanged": [
+    "oct26_a_baby"
+  ],
+  "allOtherExistingEstimatedPosesUnchanged": true,
+  "babyOldDefaultEye": [
+    50.25,
+    1.65,
+    26.2
+  ],
+  "babyCorrectedDefaultEye": [
+    50.25,
+    1.65,
+    9.925
+  ],
+  "coordinateFrame": "old unshifted V32/R10 frame; apply root A registration transform after this module",
+  "AAnchoredKeys": [
+    "oct26_a_overview",
+    "oct26_a_baby",
+    "oct26_a_middle",
+    "oct26_garden",
+    "oct26_office_tank",
+    "oct26_a_corner",
+    "oct26_passage",
+    "oct26_storage_tank",
+    "oct26_storage_wide",
+    "oct26_a_oblique"
+  ],
+  "canonicalRoomNames": {
+    "A1": "Baby Class",
+    "A2": "Middle Class",
+    "A3": "Top Class",
+    "B1": "Primary 1",
+    "B2": "Primary 2",
+    "B3": "Primary 3"
+  },
+  "projectionPolicy": "No global reflection change. Five existing new interior keys remain standard; exterior keys retain inherited mirrored projection.",
+  "runtimePatchBytes": 11089,
+  "evidence": {
+    "oct26_a_overview": {
+      "canonicalSubjectId": "blockA",
+      "canonicalRoomId": null,
+      "location": "Block A courtyard facade overview; office/garden end at left, Baby/former-store construction end at right",
+      "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+      "cameraStatus": "estimated default; preserve user-saved correction when available",
+      "dateLabel": "October 2026"
+    },
+    "oct26_a_baby": {
+      "canonicalSubjectId": "blockA",
+      "canonicalRoomId": "A1",
+      "location": "A1 Baby Class, nearest the construction / former-kitchen end; doorway view diagonally across the room",
+      "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+      "cameraStatus": "estimated default; preserve user-saved correction when available",
+      "dateLabel": "October 2026",
+      "poseOverride": {
+        "eye": [
+          50.25,
+          1.65,
+          9.925
+        ],
+        "yaw": -2.2761519646320862,
+        "el": -0.20079468174339868,
+        "dist": 6.768677862034799,
+        "fovDeg": 82,
+        "rollDeg": 0
+      },
+      "entityOverride": "blockA",
+      "titleOverride": "Block A \u00b7 Baby Class (construction end)",
+      "oldDefaultRoom": "A3",
+      "newDefaultRoom": "A1",
+      "cameraChangeReason": "Paulina explicitly places Baby nearest the former kitchen/construction end; V32 placed its default eye in garden-end A3."
+    },
+    "oct26_a_middle": {
+      "canonicalSubjectId": "blockA",
+      "canonicalRoomId": "A2",
+      "location": "A2 Middle Class, between Baby and Top; doorway view diagonally across the room",
+      "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+      "cameraStatus": "estimated default; preserve user-saved correction when available",
+      "dateLabel": "October 2026"
+    },
+    "oct26_b_overview": {
+      "canonicalSubjectId": "blockB",
+      "canonicalRoomId": null,
+      "location": "Block B courtyard facade overview; RT01/Primary 1 at entrance end and current kitchen near Primary 3 end",
+      "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+      "cameraStatus": "estimated default; preserve user-saved correction when available",
+      "dateLabel": "October 2026"
+    },
+    "oct26_b_p1": {
+      "canonicalSubjectId": "blockB",
+      "canonicalRoomId": "B1",
+      "location": "B1 Primary 1 at entrance/fence end; rear-side doorway towards courtyard-facing windows",
+      "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+      "cameraStatus": "estimated default; preserve user-saved correction when available",
+      "dateLabel": "October 2026"
+    },
+    "oct26_b_p2": {
+      "canonicalSubjectId": "blockB",
+      "canonicalRoomId": "B2",
+      "location": "B2 Primary 2 in the middle; rear-side doorway towards courtyard-facing windows",
+      "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+      "cameraStatus": "estimated default; preserve user-saved correction when available",
+      "dateLabel": "October 2026"
+    },
+    "oct26_b_p3": {
+      "canonicalSubjectId": "blockB",
+      "canonicalRoomId": "B3",
+      "location": "B3 Primary 3 nearest the current kitchen; rear-side doorway towards courtyard-facing windows",
+      "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+      "cameraStatus": "estimated default; preserve user-saved correction when available",
+      "dateLabel": "October 2026"
+    },
+    "oct26_garden": {
+      "canonicalSubjectId": "garden",
+      "canonicalRoomId": null,
+      "location": "Beside A office / RT03, facing into garden towards T02; RT03 cropped at foreground-right and path at left",
+      "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+      "cameraStatus": "estimated default; preserve user-saved correction when available",
+      "dateLabel": "October 2026"
+    },
+    "oct26_office_tank": {
+      "canonicalSubjectId": "rt03",
+      "canonicalRoomId": null,
+      "location": "A office garden end and RT03, opposite the proposed construction side",
+      "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+      "cameraStatus": "estimated default; preserve user-saved correction when available",
+      "dateLabel": "October 2026"
+    },
+    "oct26_a_corner": {
+      "canonicalSubjectId": "blockA",
+      "canonicalRoomId": "A1",
+      "location": "A Baby Class construction-end courtyard corner, nearest former kitchen / storage-workshop",
+      "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+      "cameraStatus": "estimated default; preserve user-saved correction when available",
+      "dateLabel": "October 2026",
+      "titleOverride": "Block A \u00b7 Baby-side construction corner"
+    },
+    "oct26_passage": {
+      "canonicalSubjectId": "blockA",
+      "canonicalRoomId": "A1",
+      "location": "Narrow passage between the A Baby Class construction end and the separate former-kitchen storage/workshop",
+      "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+      "cameraStatus": "estimated default; preserve user-saved correction when available",
+      "dateLabel": "October 2026",
+      "titleOverride": "Block A \u00b7 Baby / storage passage"
+    },
+    "oct26_storage_tank": {
+      "canonicalSubjectId": "rt02",
+      "canonicalRoomId": null,
+      "location": "Former kitchen / storage-workshop construction-end tank RT02",
+      "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+      "cameraStatus": "estimated default; preserve user-saved correction when available",
+      "dateLabel": "October 2026"
+    },
+    "oct26_storage_wide": {
+      "canonicalSubjectId": "rt02",
+      "canonicalRoomId": null,
+      "location": "A Baby-side construction end, former kitchen / storage-workshop and RT02 wider context",
+      "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+      "cameraStatus": "estimated default; preserve user-saved correction when available",
+      "dateLabel": "October 2026"
+    },
+    "oct26_b_tank": {
+      "canonicalSubjectId": "rt01",
+      "canonicalRoomId": "B1",
+      "location": "B Primary 1 entrance/road-end corner, RT01 and perimeter fence",
+      "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+      "cameraStatus": "estimated default; preserve user-saved correction when available",
+      "dateLabel": "October 2026"
+    },
+    "oct26_kitchen": {
+      "canonicalSubjectId": "current-kitchen",
+      "canonicalRoomId": null,
+      "location": "Separate current school kitchen near Block B Primary 3 / woodland end",
+      "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+      "cameraStatus": "estimated default; preserve user-saved correction when available",
+      "dateLabel": "October 2026"
+    },
+    "oct26_a_oblique": {
+      "canonicalSubjectId": "blockA",
+      "canonicalRoomId": null,
+      "location": "A overview from garden/office end of courtyard towards the Baby-side construction end",
+      "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+      "cameraStatus": "estimated default; preserve user-saved correction when available",
+      "dateLabel": "October 2026"
+    },
+    "oct26_b_oblique": {
+      "canonicalSubjectId": "blockB",
+      "canonicalRoomId": null,
+      "location": "B overview taken in front of the toilet building, as explicitly described by Paulina",
+      "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
+      "cameraStatus": "estimated default; preserve user-saved correction when available",
+      "dateLabel": "October 2026"
+    }
+  },
+  "selfTest": {
+    "appendOnly": true,
+    "calibration45Preserved": true,
+    "idempotent": true,
+    "javascriptSyntax": true,
+    "sourceFileUnchanged": true
+  }
+}

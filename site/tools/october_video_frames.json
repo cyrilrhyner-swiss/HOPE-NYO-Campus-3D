@@ -1,0 +1,662 @@
+{
+  "scope": "16 real representative October 2026 video frames, visually reviewed at contact-sheet and full-frame resolution. No HTML/source media edited.",
+  "dateMonth": "2026-10",
+  "reviewed_contact_sheets": [
+    "12.23.56_1_sheet.jpg",
+    "12.23.57_sheet.jpg",
+    "12.23.58_sheet.jpg",
+    "12.24.00_sheet.jpg",
+    "12.24.01_sheet.jpg",
+    "12.24.03_sheet.jpg",
+    "12.23.55_sheet.jpg",
+    "12.23.56_sheet.jpg"
+  ],
+  "count": 16,
+  "frames": [
+    {
+      "id": "oct2026-video-01",
+      "source_kind": "real_video_frame",
+      "candidate_path": "/workspace/scratch/519c5d2b14e8/analysis_oct26/classroom_audit_frames/02_2_4.47.jpg",
+      "relative_path": "analysis_oct26/classroom_audit_frames/02_2_4.47.jpg",
+      "sha256": "ec09fc1255515b5a933573f986e24df6201a147fb6eab65b971f9f34e119e4ef",
+      "source_video": "WhatsApp Video 2026-10-26 at 12.23.56 (1).mp4",
+      "source_video_path": "/workspace/scratch/519c5d2b14e8/upload/WhatsApp Video 2026-10-26 at 12.23.56 (1).mp4",
+      "timestamp_s": 4.47,
+      "dateMonth": "2026-10",
+      "canonical_location_id": "A1",
+      "canonical_location": "Block A / Nursery Baby Class",
+      "title": "Round tables, teacher area and stacked chairs",
+      "direction_description": "entrance side looking across the room towards opposite windows",
+      "visually_confirmed_details": [
+        "Mint green plaster",
+        "Long entry-side chalkboard",
+        "Round timber tables at the side",
+        "Teacher desk below opposite windows",
+        "Rows of coloured small chairs stacked below far windows",
+        "Translucent roof strip and red-brown trusses"
+      ],
+      "placement_confidence": "high room/location identity; low metric camera fit",
+      "camera_seed_R13_plan": {
+        "camera_plan_XY": [
+          53.1,
+          12.2
+        ],
+        "target_plan_XY": [
+          58.1,
+          12.6
+        ],
+        "assumed_eye_height_m": 1.6,
+        "coordinate_rule": "R13 CAD-plan coordinates only; parent must apply actual model transform, including Z sign. These are editable initial guesses, not surveyed camera positions."
+      },
+      "camera_requires_user_review": true,
+      "geometry_edit_confidence": "high for visible material/type facts only; counts/metric positions unverified",
+      "contains_children": true,
+      "construction_state": "finished existing campus",
+      "recommended": true
+    },
+    {
+      "id": "oct2026-video-02",
+      "source_kind": "real_video_frame",
+      "candidate_path": "/workspace/scratch/519c5d2b14e8/analysis_oct26/classroom_audit_frames/02_3_6.43.jpg",
+      "relative_path": "analysis_oct26/classroom_audit_frames/02_3_6.43.jpg",
+      "sha256": "77e51455e8d765f0f361c5d0c005e446326d7d8244c82b99e4d8c733e3b0fc0a",
+      "source_video": "WhatsApp Video 2026-10-26 at 12.23.56 (1).mp4",
+      "source_video_path": "/workspace/scratch/519c5d2b14e8/upload/WhatsApp Video 2026-10-26 at 12.23.56 (1).mp4",
+      "timestamp_s": 6.43,
+      "dateMonth": "2026-10",
+      "canonical_location_id": "A1",
+      "canonical_location": "Block A / Nursery Baby Class",
+      "title": "Far teaching wall and open floor",
+      "direction_description": "inside entrance side, panned towards the far end teaching wall",
+      "visually_confirmed_details": [
+        "Far-end chalkboard",
+        "Coloured chairs lining the perimeter",
+        "Open floor used for floor activity",
+        "Gray corrugated sheets and exposed red-brown triangulated trusses"
+      ],
+      "placement_confidence": "high room/location identity; low metric camera fit",
+      "camera_seed_R13_plan": {
+        "camera_plan_XY": [
+          53.3,
+          12.2
+        ],
+        "target_plan_XY": [
+          56.4,
+          16.4
+        ],
+        "assumed_eye_height_m": 1.6,
+        "coordinate_rule": "R13 CAD-plan coordinates only; parent must apply actual model transform, including Z sign. These are editable initial guesses, not surveyed camera positions."
+      },
+      "camera_requires_user_review": true,
+      "geometry_edit_confidence": "high for visible material/type facts only; counts/metric positions unverified",
+      "contains_children": true,
+      "construction_state": "finished existing campus",
+      "recommended": true
+    },
+    {
+      "id": "oct2026-video-03",
+      "source_kind": "real_video_frame",
+      "candidate_path": "/workspace/scratch/519c5d2b14e8/analysis_oct26/classroom_audit_frames/04_1_2.46.jpg",
+      "relative_path": "analysis_oct26/classroom_audit_frames/04_1_2.46.jpg",
+      "sha256": "a6bd4d32d3fc9e1a9d00c4d7cb235c231720a61c6d491e1ff0f0df0428c0c997",
+      "source_video": "WhatsApp Video 2026-10-26 at 12.23.57.mp4",
+      "source_video_path": "/workspace/scratch/519c5d2b14e8/upload/WhatsApp Video 2026-10-26 at 12.23.57.mp4",
+      "timestamp_s": 2.46,
+      "dateMonth": "2026-10",
+      "canonical_location_id": "A2",
+      "canonical_location": "Block A / Nursery Middle Class",
+      "title": "Round tables along the long board",
+      "direction_description": "at the courtyard door looking across to opposite windows",
+      "visually_confirmed_details": [
+        "Round tables along entrance-side chalkboard",
+        "Plain teacher desk opposite",
+        "Blue barred door and windows",
+        "Translucent roof strip beside teaching wall"
+      ],
+      "placement_confidence": "high room/location identity; low metric camera fit",
+      "camera_seed_R13_plan": {
+        "camera_plan_XY": [
+          53.0,
+          20.4
+        ],
+        "target_plan_XY": [
+          58.0,
+          21.0
+        ],
+        "assumed_eye_height_m": 1.6,
+        "coordinate_rule": "R13 CAD-plan coordinates only; parent must apply actual model transform, including Z sign. These are editable initial guesses, not surveyed camera positions."
+      },
+      "camera_requires_user_review": true,
+      "geometry_edit_confidence": "high for visible material/type facts only; counts/metric positions unverified",
+      "contains_children": true,
+      "construction_state": "finished existing campus",
+      "recommended": true
+    },
+    {
+      "id": "oct2026-video-04",
+      "source_kind": "real_video_frame",
+      "candidate_path": "/workspace/scratch/519c5d2b14e8/analysis_oct26/classroom_audit_frames/04_3_6.34.jpg",
+      "relative_path": "analysis_oct26/classroom_audit_frames/04_3_6.34.jpg",
+      "sha256": "f828e7c86d2ac6fe5429078468f27b6daf6de8fb89f6b51a7261a52f9b3b3e20",
+      "source_video": "WhatsApp Video 2026-10-26 at 12.23.57.mp4",
+      "source_video_path": "/workspace/scratch/519c5d2b14e8/upload/WhatsApp Video 2026-10-26 at 12.23.57.mp4",
+      "timestamp_s": 6.34,
+      "dateMonth": "2026-10",
+      "canonical_location_id": "A2",
+      "canonical_location": "Block A / Nursery Middle Class",
+      "title": "Far board, stacked chairs and windows",
+      "direction_description": "inside entrance side panning along classroom perimeter",
+      "visually_confirmed_details": [
+        "Coloured chairs stacked below far chalkboard",
+        "Open central activity floor",
+        "Side windows and high ventilation blocks",
+        "Exposed red-brown trusses"
+      ],
+      "placement_confidence": "high room/location identity; low metric camera fit",
+      "camera_seed_R13_plan": {
+        "camera_plan_XY": [
+          53.3,
+          20.4
+        ],
+        "target_plan_XY": [
+          56.7,
+          24.5
+        ],
+        "assumed_eye_height_m": 1.6,
+        "coordinate_rule": "R13 CAD-plan coordinates only; parent must apply actual model transform, including Z sign. These are editable initial guesses, not surveyed camera positions."
+      },
+      "camera_requires_user_review": true,
+      "geometry_edit_confidence": "high for visible material/type facts only; counts/metric positions unverified",
+      "contains_children": true,
+      "construction_state": "finished existing campus",
+      "recommended": true
+    },
+    {
+      "id": "oct2026-video-05",
+      "source_kind": "real_video_frame",
+      "candidate_path": "/workspace/scratch/519c5d2b14e8/analysis_oct26/classroom_audit_frames/05_0_0.93.jpg",
+      "relative_path": "analysis_oct26/classroom_audit_frames/05_0_0.93.jpg",
+      "sha256": "bcda43918ed99d7a53f340117eb019f96c5d4ec2843cbde512a7061ddef00e47",
+      "source_video": "WhatsApp Video 2026-10-26 at 12.23.58.mp4",
+      "source_video_path": "/workspace/scratch/519c5d2b14e8/upload/WhatsApp Video 2026-10-26 at 12.23.58.mp4",
+      "timestamp_s": 0.93,
+      "dateMonth": "2026-10",
+      "canonical_location_id": "A3",
+      "canonical_location": "Block A / Nursery Top Class",
+      "title": "Classroom 3 doorway and resting mats",
+      "direction_description": "on courtyard veranda facing into the labelled doorway",
+      "visually_confirmed_details": [
+        "Exterior CLASSROOM 3 label",
+        "Blue metal barred upper door and solid lower panel",
+        "Shoes by doorway",
+        "Resting mats inside"
+      ],
+      "placement_confidence": "high room/location identity; low metric camera fit",
+      "camera_seed_R13_plan": {
+        "camera_plan_XY": [
+          51.7,
+          28.4
+        ],
+        "target_plan_XY": [
+          56.4,
+          29.2
+        ],
+        "assumed_eye_height_m": 1.6,
+        "coordinate_rule": "R13 CAD-plan coordinates only; parent must apply actual model transform, including Z sign. These are editable initial guesses, not surveyed camera positions."
+      },
+      "camera_requires_user_review": true,
+      "geometry_edit_confidence": "high for visible material/type facts only; counts/metric positions unverified",
+      "contains_children": true,
+      "construction_state": "finished existing campus",
+      "recommended": true
+    },
+    {
+      "id": "oct2026-video-06",
+      "source_kind": "real_video_frame",
+      "candidate_path": "/workspace/scratch/519c5d2b14e8/analysis_oct26/classroom_audit_frames/05_2_5.79.jpg",
+      "relative_path": "analysis_oct26/classroom_audit_frames/05_2_5.79.jpg",
+      "sha256": "f5ba58e725f571cb97b58a38bd3ff3ce36bd06aa4c6ef66d6cfa854b1544e40e",
+      "source_video": "WhatsApp Video 2026-10-26 at 12.23.58.mp4",
+      "source_video_path": "/workspace/scratch/519c5d2b14e8/upload/WhatsApp Video 2026-10-26 at 12.23.58.mp4",
+      "timestamp_s": 5.79,
+      "dateMonth": "2026-10",
+      "canonical_location_id": "A3",
+      "canonical_location": "Block A / Nursery Top Class",
+      "title": "Rectangular desks, mats and cupboard",
+      "direction_description": "inside entrance side looking diagonally towards opposite board and windows",
+      "visually_confirmed_details": [
+        "Multiple long rectangular timber desks and bench backs",
+        "Gray patterned mats on floor",
+        "Tall reddish cupboard beside far board",
+        "Mint plaster and gray corrugated roof",
+        "Translucent light strip beside wall"
+      ],
+      "placement_confidence": "high room/location identity; low metric camera fit",
+      "camera_seed_R13_plan": {
+        "camera_plan_XY": [
+          53.2,
+          28.3
+        ],
+        "target_plan_XY": [
+          57.0,
+          32.0
+        ],
+        "assumed_eye_height_m": 1.6,
+        "coordinate_rule": "R13 CAD-plan coordinates only; parent must apply actual model transform, including Z sign. These are editable initial guesses, not surveyed camera positions."
+      },
+      "camera_requires_user_review": true,
+      "geometry_edit_confidence": "high for visible material/type facts only; counts/metric positions unverified",
+      "contains_children": true,
+      "construction_state": "finished existing campus",
+      "recommended": true
+    },
+    {
+      "id": "oct2026-video-07",
+      "source_kind": "real_video_frame",
+      "candidate_path": "/workspace/scratch/519c5d2b14e8/analysis_oct26/classroom_audit_frames/06_1_3.82.jpg",
+      "relative_path": "analysis_oct26/classroom_audit_frames/06_1_3.82.jpg",
+      "sha256": "38da0328654fb48856fd6ef05e3abdaee936a57e41ba80e2585cf7e4ad3ef0c2",
+      "source_video": "WhatsApp Video 2026-10-26 at 12.24.00.mp4",
+      "source_video_path": "/workspace/scratch/519c5d2b14e8/upload/WhatsApp Video 2026-10-26 at 12.24.00.mp4",
+      "timestamp_s": 3.82,
+      "dateMonth": "2026-10",
+      "canonical_location_id": "B1",
+      "canonical_location": "Block B / Primary 1",
+      "title": "Long board, cabinet and teacher corner",
+      "direction_description": "at courtyard doorway looking across beside long teaching wall",
+      "visually_confirmed_details": [
+        "Long chalkboard",
+        "Tall two-tone cupboard near opposite window",
+        "Teacher desk beside window",
+        "Gray floor and mint plaster",
+        "High ventilation blocks"
+      ],
+      "placement_confidence": "high room/location identity; low metric camera fit",
+      "camera_seed_R13_plan": {
+        "camera_plan_XY": [
+          21.4,
+          14.5
+        ],
+        "target_plan_XY": [
+          15.6,
+          16.0
+        ],
+        "assumed_eye_height_m": 1.6,
+        "coordinate_rule": "R13 CAD-plan coordinates only; parent must apply actual model transform, including Z sign. These are editable initial guesses, not surveyed camera positions."
+      },
+      "camera_requires_user_review": true,
+      "geometry_edit_confidence": "high for visible material/type facts only; counts/metric positions unverified",
+      "contains_children": false,
+      "construction_state": "finished existing campus",
+      "recommended": true
+    },
+    {
+      "id": "oct2026-video-08",
+      "source_kind": "real_video_frame",
+      "candidate_path": "/workspace/scratch/519c5d2b14e8/analysis_oct26/classroom_audit_frames/06_2_6.82.jpg",
+      "relative_path": "analysis_oct26/classroom_audit_frames/06_2_6.82.jpg",
+      "sha256": "3edd18367d4e54459f9f155c907efc19f2c3b2413aa03f0c5c19749191cb39b1",
+      "source_video": "WhatsApp Video 2026-10-26 at 12.24.00.mp4",
+      "source_video_path": "/workspace/scratch/519c5d2b14e8/upload/WhatsApp Video 2026-10-26 at 12.24.00.mp4",
+      "timestamp_s": 6.82,
+      "dateMonth": "2026-10",
+      "canonical_location_id": "B1",
+      "canonical_location": "Block B / Primary 1",
+      "title": "Desk rows and opposite teaching wall",
+      "direction_description": "inside entrance side panning towards desk banks and far board",
+      "visually_confirmed_details": [
+        "Long timber desk-and-bench units in rows",
+        "Large far board",
+        "Red-brown steel roof trusses",
+        "Mint plaster and barred windows"
+      ],
+      "placement_confidence": "high room/location identity; low metric camera fit",
+      "camera_seed_R13_plan": {
+        "camera_plan_XY": [
+          21.2,
+          14.5
+        ],
+        "target_plan_XY": [
+          17.0,
+          18.5
+        ],
+        "assumed_eye_height_m": 1.6,
+        "coordinate_rule": "R13 CAD-plan coordinates only; parent must apply actual model transform, including Z sign. These are editable initial guesses, not surveyed camera positions."
+      },
+      "camera_requires_user_review": true,
+      "geometry_edit_confidence": "high for visible material/type facts only; counts/metric positions unverified",
+      "contains_children": true,
+      "construction_state": "finished existing campus",
+      "recommended": true
+    },
+    {
+      "id": "oct2026-video-09",
+      "source_kind": "real_video_frame",
+      "candidate_path": "/workspace/scratch/519c5d2b14e8/analysis_oct26/classroom_audit_frames/07_1_3.99.jpg",
+      "relative_path": "analysis_oct26/classroom_audit_frames/07_1_3.99.jpg",
+      "sha256": "ffcf64ce803dc77f62cd00260388a474fd78a280f09cf8c207879cce13f0439c",
+      "source_video": "WhatsApp Video 2026-10-26 at 12.24.01.mp4",
+      "source_video_path": "/workspace/scratch/519c5d2b14e8/upload/WhatsApp Video 2026-10-26 at 12.24.01.mp4",
+      "timestamp_s": 3.99,
+      "dateMonth": "2026-10",
+      "canonical_location_id": "B2",
+      "canonical_location": "Block B / Primary 2",
+      "title": "Long board and opposite window",
+      "direction_description": "at doorway looking across along the long teaching wall",
+      "visually_confirmed_details": [
+        "Very long entry-side chalkboard",
+        "Mint walls with dark lower skirting",
+        "Opposite barred window and high vents",
+        "A dark metal panel rests below the window; function unconfirmed"
+      ],
+      "placement_confidence": "high room/location identity; low metric camera fit",
+      "camera_seed_R13_plan": {
+        "camera_plan_XY": [
+          21.4,
+          22.8
+        ],
+        "target_plan_XY": [
+          15.5,
+          24.2
+        ],
+        "assumed_eye_height_m": 1.6,
+        "coordinate_rule": "R13 CAD-plan coordinates only; parent must apply actual model transform, including Z sign. These are editable initial guesses, not surveyed camera positions."
+      },
+      "camera_requires_user_review": true,
+      "geometry_edit_confidence": "high for visible material/type facts only; counts/metric positions unverified",
+      "contains_children": false,
+      "construction_state": "finished existing campus",
+      "recommended": true
+    },
+    {
+      "id": "oct2026-video-10",
+      "source_kind": "real_video_frame",
+      "candidate_path": "/workspace/scratch/519c5d2b14e8/analysis_oct26/classroom_audit_frames/07_2_7.12.jpg",
+      "relative_path": "analysis_oct26/classroom_audit_frames/07_2_7.12.jpg",
+      "sha256": "6053c683e86f821c3fc2fba09e65d4af965a57b0093c44553c3ace2b580dbbf3",
+      "source_video": "WhatsApp Video 2026-10-26 at 12.24.01.mp4",
+      "source_video_path": "/workspace/scratch/519c5d2b14e8/upload/WhatsApp Video 2026-10-26 at 12.24.01.mp4",
+      "timestamp_s": 7.12,
+      "dateMonth": "2026-10",
+      "canonical_location_id": "B2",
+      "canonical_location": "Block B / Primary 2",
+      "title": "Teacher desk and loose panel",
+      "direction_description": "inside door area looking toward opposite window corner",
+      "visually_confirmed_details": [
+        "Plain timber teacher desk",
+        "Long timber pupil desks at side",
+        "Dark blue-gray metal panel leaning beneath a window",
+        "High vents and hanging bulb"
+      ],
+      "placement_confidence": "high room/location identity; low metric camera fit",
+      "camera_seed_R13_plan": {
+        "camera_plan_XY": [
+          21.0,
+          23.0
+        ],
+        "target_plan_XY": [
+          15.6,
+          24.7
+        ],
+        "assumed_eye_height_m": 1.6,
+        "coordinate_rule": "R13 CAD-plan coordinates only; parent must apply actual model transform, including Z sign. These are editable initial guesses, not surveyed camera positions."
+      },
+      "camera_requires_user_review": true,
+      "geometry_edit_confidence": "high for visible material/type facts only; counts/metric positions unverified",
+      "contains_children": false,
+      "construction_state": "finished existing campus",
+      "recommended": true
+    },
+    {
+      "id": "oct2026-video-11",
+      "source_kind": "real_video_frame",
+      "candidate_path": "/workspace/scratch/519c5d2b14e8/analysis_oct26/classroom_audit_frames/08_2_4.72.jpg",
+      "relative_path": "analysis_oct26/classroom_audit_frames/08_2_4.72.jpg",
+      "sha256": "04e01e0b3261b090a5dd60a317378ac859015159d630a81695be02ff7caf5d21",
+      "source_video": "WhatsApp Video 2026-10-26 at 12.24.03.mp4",
+      "source_video_path": "/workspace/scratch/519c5d2b14e8/upload/WhatsApp Video 2026-10-26 at 12.24.03.mp4",
+      "timestamp_s": 4.72,
+      "dateMonth": "2026-10",
+      "canonical_location_id": "B3",
+      "canonical_location": "Block B / Primary 3",
+      "title": "Pupil desks and round teacher-area table",
+      "direction_description": "inside entrance side panning towards windows and teacher area",
+      "visually_confirmed_details": [
+        "Rows of timber desks and benches",
+        "A round table beside the window/teacher area",
+        "Adult-sized chairs near round table",
+        "Blue windows and metal door",
+        "High ventilation openings"
+      ],
+      "placement_confidence": "high room/location identity; low metric camera fit",
+      "camera_seed_R13_plan": {
+        "camera_plan_XY": [
+          21.1,
+          31.0
+        ],
+        "target_plan_XY": [
+          16.0,
+          32.8
+        ],
+        "assumed_eye_height_m": 1.6,
+        "coordinate_rule": "R13 CAD-plan coordinates only; parent must apply actual model transform, including Z sign. These are editable initial guesses, not surveyed camera positions."
+      },
+      "camera_requires_user_review": true,
+      "geometry_edit_confidence": "high for visible material/type facts only; counts/metric positions unverified",
+      "contains_children": true,
+      "construction_state": "finished existing campus",
+      "recommended": true
+    },
+    {
+      "id": "oct2026-video-12",
+      "source_kind": "real_video_frame",
+      "candidate_path": "/workspace/scratch/519c5d2b14e8/analysis_oct26/classroom_audit_frames/08_3_6.79.jpg",
+      "relative_path": "analysis_oct26/classroom_audit_frames/08_3_6.79.jpg",
+      "sha256": "1db22df75a2686bd5a5848bdb5e01c4144b677b45e1f861bbdaf8bd0f0830bc5",
+      "source_video": "WhatsApp Video 2026-10-26 at 12.24.03.mp4",
+      "source_video_path": "/workspace/scratch/519c5d2b14e8/upload/WhatsApp Video 2026-10-26 at 12.24.03.mp4",
+      "timestamp_s": 6.79,
+      "dateMonth": "2026-10",
+      "canonical_location_id": "B3",
+      "canonical_location": "Block B / Primary 3",
+      "title": "Roof truss, wiring and high vents",
+      "direction_description": "inside entrance side tilted upward along courtyard wall",
+      "visually_confirmed_details": [
+        "Exposed red-brown triangulated trusses and gray roof sheets",
+        "Surface light wire",
+        "High ventilation blocks above windows",
+        "Far teaching board at edge"
+      ],
+      "placement_confidence": "high room/location identity; low metric camera fit",
+      "camera_seed_R13_plan": {
+        "camera_plan_XY": [
+          21.0,
+          31.2
+        ],
+        "target_plan_XY": [
+          18.1,
+          34.0
+        ],
+        "assumed_eye_height_m": 1.6,
+        "coordinate_rule": "R13 CAD-plan coordinates only; parent must apply actual model transform, including Z sign. These are editable initial guesses, not surveyed camera positions."
+      },
+      "camera_requires_user_review": true,
+      "geometry_edit_confidence": "high for visible material/type facts only; counts/metric positions unverified",
+      "contains_children": false,
+      "construction_state": "finished existing campus",
+      "recommended": true
+    },
+    {
+      "id": "oct2026-video-13",
+      "source_kind": "real_video_frame",
+      "candidate_path": "/workspace/scratch/519c5d2b14e8/analysis_oct26/classroom_audit_frames/01_0_1.39.jpg",
+      "relative_path": "analysis_oct26/classroom_audit_frames/01_0_1.39.jpg",
+      "sha256": "6fc4696db6fc1a4b90bef903401b3aa6e157a9c03486235bfd042bb2dfe46655",
+      "source_video": "WhatsApp Video 2026-10-26 at 12.23.55.mp4",
+      "source_video_path": "/workspace/scratch/519c5d2b14e8/upload/WhatsApp Video 2026-10-26 at 12.23.55.mp4",
+      "timestamp_s": 1.39,
+      "dateMonth": "2026-10",
+      "canonical_location_id": "EX-A",
+      "canonical_location": "Block A courtyard facade",
+      "title": "Nursery facade, murals and planting",
+      "direction_description": "courtyard looking towards the nursery facade",
+      "visually_confirmed_details": [
+        "Finished nursery brick facade with mint framing",
+        "Blue barred doors/windows",
+        "Murals and low planted islands",
+        "Lower veranda roof and higher main roof"
+      ],
+      "placement_confidence": "high room/location identity; low metric camera fit",
+      "camera_seed_R13_plan": {
+        "camera_plan_XY": [
+          35.0,
+          25.0
+        ],
+        "target_plan_XY": [
+          55.7,
+          25.0
+        ],
+        "assumed_eye_height_m": 1.6,
+        "coordinate_rule": "R13 CAD-plan coordinates only; parent must apply actual model transform, including Z sign. These are editable initial guesses, not surveyed camera positions."
+      },
+      "camera_requires_user_review": true,
+      "geometry_edit_confidence": "high for visible material/type facts only; counts/metric positions unverified",
+      "contains_children": false,
+      "construction_state": "finished existing campus",
+      "recommended": true
+    },
+    {
+      "id": "oct2026-video-14",
+      "source_kind": "real_video_frame",
+      "candidate_path": "/workspace/scratch/519c5d2b14e8/analysis_oct26/classroom_audit_frames/01_2_8.72.jpg",
+      "relative_path": "analysis_oct26/classroom_audit_frames/01_2_8.72.jpg",
+      "sha256": "23564451a6c452adf6d3db7d856ff81dea41e59e18f9e2bc0d36491da0386da2",
+      "source_video": "WhatsApp Video 2026-10-26 at 12.23.55.mp4",
+      "source_video_path": "/workspace/scratch/519c5d2b14e8/upload/WhatsApp Video 2026-10-26 at 12.23.55.mp4",
+      "timestamp_s": 8.72,
+      "dateMonth": "2026-10",
+      "canonical_location_id": "EX-RT02",
+      "canonical_location": "Block A former kitchen / RT02 / entrance tree stand",
+      "title": "RT02 and irregular staggered tree stand",
+      "direction_description": "central courtyard panning towards former kitchen and entrance-side trees",
+      "visually_confirmed_details": [
+        "Black ribbed RT02 on broad round base",
+        "Raised collection pipes and supports",
+        "Several distinct staggered trunks at different depths",
+        "Wire fence beyond trees",
+        "Reddish bare courtyard surface"
+      ],
+      "placement_confidence": "high room/location identity; low metric camera fit",
+      "camera_seed_R13_plan": {
+        "camera_plan_XY": [
+          35.0,
+          18.0
+        ],
+        "target_plan_XY": [
+          50.0,
+          4.0
+        ],
+        "assumed_eye_height_m": 1.6,
+        "coordinate_rule": "R13 CAD-plan coordinates only; parent must apply actual model transform, including Z sign. These are editable initial guesses, not surveyed camera positions."
+      },
+      "camera_requires_user_review": true,
+      "geometry_edit_confidence": "high for visible material/type facts only; counts/metric positions unverified",
+      "contains_children": false,
+      "construction_state": "finished existing campus",
+      "recommended": true
+    },
+    {
+      "id": "oct2026-video-15",
+      "source_kind": "real_video_frame",
+      "candidate_path": "/workspace/scratch/519c5d2b14e8/analysis_oct26/classroom_audit_frames/01_4_16.04.jpg",
+      "relative_path": "analysis_oct26/classroom_audit_frames/01_4_16.04.jpg",
+      "sha256": "a30477261647bb35da7229ae449ef5a4d3f3699d133919f258e30673a8137071",
+      "source_video": "WhatsApp Video 2026-10-26 at 12.23.55.mp4",
+      "source_video_path": "/workspace/scratch/519c5d2b14e8/upload/WhatsApp Video 2026-10-26 at 12.23.55.mp4",
+      "timestamp_s": 16.04,
+      "dateMonth": "2026-10",
+      "canonical_location_id": "EX-B1",
+      "canonical_location": "Block B Primary 1 / RT01 / front fence",
+      "title": "Primary 1 facade and RT01 feed pipe",
+      "direction_description": "courtyard looking diagonally to Block B entrance end",
+      "visually_confirmed_details": [
+        "Finished brick and mint Block B facade",
+        "Blue door/window group",
+        "RT01 black tank on rough stone-faced circular base",
+        "Raised pipe feed and wire boundary fence",
+        "Irregular grass islands and worn paths"
+      ],
+      "placement_confidence": "high room/location identity; low metric camera fit",
+      "camera_seed_R13_plan": {
+        "camera_plan_XY": [
+          35.0,
+          15.0
+        ],
+        "target_plan_XY": [
+          20.35,
+          6.0
+        ],
+        "assumed_eye_height_m": 1.6,
+        "coordinate_rule": "R13 CAD-plan coordinates only; parent must apply actual model transform, including Z sign. These are editable initial guesses, not surveyed camera positions."
+      },
+      "camera_requires_user_review": true,
+      "geometry_edit_confidence": "high for visible material/type facts only; counts/metric positions unverified",
+      "contains_children": false,
+      "construction_state": "finished existing campus",
+      "recommended": true
+    },
+    {
+      "id": "oct2026-video-16",
+      "source_kind": "real_video_frame",
+      "candidate_path": "/workspace/scratch/519c5d2b14e8/analysis_oct26/classroom_audit_frames/03_3_8.98.jpg",
+      "relative_path": "analysis_oct26/classroom_audit_frames/03_3_8.98.jpg",
+      "sha256": "af817607741dd463337ab478294bfcd5a9d33a3704f7eaf8f10f1eeeb6d90786",
+      "source_video": "WhatsApp Video 2026-10-26 at 12.23.56.mp4",
+      "source_video_path": "/workspace/scratch/519c5d2b14e8/upload/WhatsApp Video 2026-10-26 at 12.23.56.mp4",
+      "timestamp_s": 8.98,
+      "dateMonth": "2026-10",
+      "canonical_location_id": "EX-A-TREES",
+      "canonical_location": "Courtyard towards Block A and RT02",
+      "title": "Wider view of the tree stand and nursery",
+      "direction_description": "from near Block B entrance end across courtyard towards A entrance-side tree stand",
+      "visually_confirmed_details": [
+        "Multiple staggered tall tree trunks",
+        "Block A mural facade behind",
+        "Former storage/workshop and RT02 on right",
+        "Irregular grass island in foreground"
+      ],
+      "placement_confidence": "high room/location identity; low metric camera fit",
+      "camera_seed_R13_plan": {
+        "camera_plan_XY": [
+          26.0,
+          8.0
+        ],
+        "target_plan_XY": [
+          54.0,
+          16.0
+        ],
+        "assumed_eye_height_m": 1.6,
+        "coordinate_rule": "R13 CAD-plan coordinates only; parent must apply actual model transform, including Z sign. These are editable initial guesses, not surveyed camera positions."
+      },
+      "camera_requires_user_review": true,
+      "geometry_edit_confidence": "high for visible material/type facts only; counts/metric positions unverified",
+      "contains_children": false,
+      "construction_state": "finished existing campus",
+      "recommended": true
+    }
+  ],
+  "critical_current_reality_facts": [
+    "Nursery Top Class has rectangular timber desks and bench backs, plus resting mats; do not infer round tables from nursery use.",
+    "Baby/Middle rooms have round tables at side and stacked coloured chairs/open floors during current activity; do not treat chair counts as permanent furniture layout.",
+    "Primary 3 has a round table in teacher/window area as well as normal rows of pupil desks.",
+    "All six room videos show mint green plaster interiors, gray floors/corrugated roof sheets, red-brown exposed steel trusses, blue metal openings and high vents."
+  ],
+  "missing_evidence": [
+    "No teacher-room interiors in supplied videos.",
+    "No former/current kitchen or food-store interior video.",
+    "No close garden-toilet exterior or interior video.",
+    "No measured tree coordinates, tank/base diameters, pipe falls or camera survey."
+  ],
+  "camera_caution": "Approximate plan-coordinate seeds are offered only to start the editable photo view. Exact lens/FOV/position/orientation must be reviewed against model. Do not label them as saved user views or calibrated reconstructions.",
+  "privacy_note": "Contains real user-supplied campus footage, often children. No people identified. Preserve the private Site audience selected for this project."
+}
