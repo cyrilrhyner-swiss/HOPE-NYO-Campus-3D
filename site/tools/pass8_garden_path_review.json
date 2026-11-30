@@ -1,0 +1,1136 @@
+{
+  "status": "Unaccepted diagnostic trial for root whole-frame live QA; no defaults, source cameras, photos or geometry changed",
+  "photoKey": "wa27_0031",
+  "coordinateFrame": "V33",
+  "standardProjection": false,
+  "source": {
+    "path": "dist/assets/media/fe09c6d335af17be51ef28e1882968a75bb230f21a8ccbce05de6db7109a726f.jpg",
+    "sha256Verified": "fe09c6d335af17be51ef28e1882968a75bb230f21a8ccbce05de6db7109a726f",
+    "dimensions": [
+      1600,
+      1200
+    ],
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "wa27_0031",
+      "photoSha256": "fe09c6d335af17be51ef28e1882968a75bb230f21a8ccbce05de6db7109a726f",
+      "photoTitle": "Garden \u00b7 path and fence",
+      "eye": [
+        44.354309957510374,
+        1.8328474826999683,
+        50.87713851266498
+      ],
+      "yaw": -3.0003450445889897,
+      "el": 0.018327893858882352,
+      "dist": 7.248782730748792,
+      "fovDeg": 120,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T16:10:22.545Z",
+      "updatedAt": "2026-10-28T16:10:22.546Z",
+      "photoAspect": 1.3333333333333333,
+      "viewport": {
+        "width": 1393,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    }
+  },
+  "runtimeBasis": {
+    "loadedInline": "All original inline scripts from current dist/index.html, including current R28/V33 geometry; all 54 external modules subsequently loaded in authored order, including the post-correction garden, landscape, building and photo camera modules. DOM harness, not a browser rendering claim.",
+    "sourceHtmlSha256": "bbef8fe0bfd840a3c7fb59e5393844c69453020fe5fb8e1dc6b5c9b789581ee3",
+    "externalModulesLoaded": [
+      "assets/hope-sun-shadow-fallback-v124.js",
+      "assets/hope-cpu-visibility-v126.js",
+      "assets/hope-cpu-depth-v124.js",
+      "assets/hope-photo-building-details.js",
+      "assets/hope-photo-exterior-bands.js",
+      "assets/hope-photo-teacher-repair.js",
+      "assets/hope-photo-a-veranda-repair.js",
+      "assets/hope-photo-storage-bands.js",
+      "assets/hope-photo-passage-ground.js",
+      "assets/hope-photo-roof-details.js",
+      "assets/hope-photo-kitchen-repair.js",
+      "assets/hope-photo-primary-cabinets.js",
+      "assets/hope-photo-room-cables.js",
+      "assets/hope-photo-garden-lettuce.js",
+      "assets/hope-photo-landscape.js",
+      "assets/hope-photo-garden-context.js",
+      "assets/hope-photo-camera-fit.js",
+      "assets/hope-photo-fit-pilots.js",
+      "assets/hope-photo-camera-reviewed.js",
+      "assets/hope-photo-teacher-furniture.js",
+      "assets/hope-photo-middle-class.js",
+      "assets/hope-photo-door-evidence.js",
+      "assets/hope-photo-primary3-reveal.js",
+      "assets/hope-photo-teacher-b-reveal.js",
+      "assets/hope-photo-camera-fit-ui.js",
+      "assets/hope-photo-review-v121.js",
+      "assets/hope-geo-reference.js",
+      "assets/hope-solar-math.js",
+      "assets/hope-sun-simulation-v140.js",
+      "assets/hope-simulation-sessions.js",
+      "assets/hope-construction-timeline-v142.js",
+      "assets/hope-evacuation-v129.js",
+      "assets/hope-living-school-v129.js",
+      "assets/hope-airflow-co2-v124.js",
+      "assets/hope-project-data-v121.js",
+      "assets/hope-support-school-v121.js",
+      "assets/hope-simulation-design.js",
+      "assets/hope-environment-visuals-v121.js",
+      "assets/hope-simulation-experience-mobile-v129.js",
+      "assets/hope-light-quick-controls-v124.js",
+      "assets/hope-model-price-labels-v127.js",
+      "assets/hope-adaptive-quality.js",
+      "assets/hope-project-backup.js",
+      "assets/hope-photo-layout-v126.js",
+      "assets/hope-share-view-v124.js",
+      "assets/hope-td-outdoor-vegetation.js",
+      "assets/hope-td-outdoor-geometry.js",
+      "assets/hope-td-outdoor.js",
+      "assets/hope-document-catalog-v134.js",
+      "assets/hope-guided-visit-v134.js",
+      "assets/hope-visual-clarity-v134.js",
+      "assets/hope-simple-viewer-v134.js",
+      "assets/hope-building-info-v140.js",
+      "assets/hope-walk-map-v136.js"
+    ],
+    "rawCameraIsCurrentRuntime": true,
+    "currentRuntimePose": {
+      "eye": [
+        44.354309957510374,
+        1.8328474826999683,
+        50.87713851266498
+      ],
+      "yaw": -3.0003450445889897,
+      "el": 0.018327893858882352,
+      "dist": 7.248782730748792,
+      "fovDeg": 120,
+      "rollDeg": 0
+    },
+    "reviewStatus": {
+      "key": "wa27_0031",
+      "hasSuggestion": false,
+      "mode": "saved",
+      "isCurrent": true,
+      "knownOriginalUnchanged": false,
+      "originalRecordPreserved": false,
+      "userSavedHasPriority": true,
+      "hasDraft": false,
+      "suggestedViewApplied": false,
+      "willUseSuggestionOnLoad": false,
+      "sourceUpdatedAt": null,
+      "savedUpdatedAt": "2026-10-28T16:10:22.546Z",
+      "preset": null,
+      "projectionHandedness": "established-campus",
+      "comparisonProjection": "established-campus",
+      "reason": "",
+      "registration": "Approximate derived review alignment; not a surveyed camera"
+    },
+    "hasInstalledPilot": false,
+    "factoryPreset": {
+      "name": "v34_wa27_0031",
+      "yaw": -2.677945044588987,
+      "el": -0.004472106141117649,
+      "dist": 11.180451690338812,
+      "t": [
+        45.0,
+        1.7,
+        61.0
+      ],
+      "v21StandardPhotoProjection": false,
+      "geometryFrame": "V33"
+    },
+    "distinction": "The saved raw record overrides the factory v34 estimate. Unlike T01, no existing reviewed camera fallback already repairs this view."
+  },
+  "registrationEvidence": {
+    "oldT02Bounds": [
+      36.6,
+      59.8,
+      42.3,
+      63.8
+    ],
+    "currentT02Bounds": [
+      49.689682,
+      71.474617,
+      55.389682,
+      75.474617
+    ],
+    "currentT02RoofBounds": [
+      49.36968231201172,
+      2.7699999809265137,
+      72.09461212158203,
+      55.70968246459961,
+      3.0899999141693115,
+      74.8546142578125
+    ],
+    "buildingTransform": "T02 source meshes translate X+13.089682, Z+11.674617, then mirror about X52.539682. The R28 source footprint already has the owner-requested extra Z+9 baked into its bounds; do not add another 9 to the mesh shift.",
+    "codeEvidence": [
+      "D.building_bounds.T02_garden_toilets[1]+=9; D.building_bounds.T02_garden_toilets[3]+=9;",
+      "if((/EX-toilet-garden|(?:^|-)T02(?:-|$)/i.test(id)||o.v26Building==='T02')&&!/^V30-T02-GARDEN/.test(id)&&!o.v13Tree&&!o.v14Tree&&o.cat!=='trees')shift(o,13.089682,11.674617);",
+      "// T-02: mirror the building, fixtures and technical access lids across its long-axis midpoint. Surrounding vegetation and ground remain in place.",
+      "// Existing per-photo saved cameras are deliberately not modified."
+    ],
+    "actualOpeningEndpoints": [
+      [
+        47.6,
+        43.53216991845675
+      ],
+      [
+        51.4,
+        42.805142
+      ]
+    ],
+    "openingWidthMetresPlan": 3.8689235704799807,
+    "postHeightMetres": 1.25,
+    "actualPathPlanXRange": [
+      48.215,
+      50.274719
+    ],
+    "actualPathPlanZRange": [
+      43.17,
+      73.42
+    ],
+    "impact": "Raw source eye Z50.877 is 7.3\u20138.1m beyond the current near fence opening. It cannot show those near posts in front while looking toward distant T02. A rigid T02 camera translation would move farther into the garden and cannot repair the fence/path composition."
+  },
+  "sourceEvidence": {
+    "identification": "Actual source original shows the near fence opening, a dirt path between it and distant T02, and the right part of the mint long facade with two dark upper door transoms and breeze blocks. The left roof/facade are hidden behind a tree; the visible roof segment is not the full roof width.",
+    "observedPixels": {
+      "nearLeftPostBase": [
+        485,
+        850
+      ],
+      "nearRightPostBase": [
+        1227,
+        847
+      ],
+      "T02RightBlueFasciaEnd": [
+        967,
+        630
+      ],
+      "rightDarkTransomCentre": [
+        948,
+        645.5
+      ],
+      "adjacentDarkTransomCentre": [
+        935,
+        645
+      ],
+      "rightBreezeBlockCentre": [
+        948,
+        639
+      ],
+      "adjacentBreezeBlockCentre": [
+        935,
+        639
+      ]
+    },
+    "identityLimits": "The two right-hand repeated apertures are provisionally assigned to front doors 0/1 based on the visible right roof/end; their repeated pattern does not uniquely identify cubicle numbers. Left roof edge is occluded and excluded as a silhouette anchor."
+  },
+  "candidatePose": {
+    "geometryFrame": "V33",
+    "eye": [
+      49.92783541877011,
+      1.5000000000000013,
+      40.14305760803749
+    ],
+    "yaw": -3.30760370443576,
+    "el": -0.11218625172038973,
+    "dist": 7.248782730748792,
+    "fovDeg": 110.00000000000001,
+    "rollDeg": -0.9999999999999999
+  },
+  "candidateUiDegrees": {
+    "direction": 170.4882674339944,
+    "tilt": -6.427798742970603,
+    "roll": -0.9999999999999999,
+    "lens": 110.00000000000001
+  },
+  "method": "Bounded fit to current visible T02 fascia end and opening centres, plus current fence opening endpoints. Legacy campus projection is explicitly retained. Adult-height eye1.5\u20131.85m, X47.6\u201351.8, Z38.5\u201342.3, lens110\u2013120 degrees, roll\u00b11degree; source roll0 remains almost retained. Post tops receive low weight because modeled height conflicts with their source horizon position. No plant or assumed landscape centrelines are fit anchors.",
+  "anchors": [
+    {
+      "name": "left opening post ground",
+      "worldV33": [
+        47.6,
+        0.0,
+        43.53217
+      ],
+      "sourceUV": [
+        0.303,
+        0.708
+      ],
+      "candidateUV": [
+        0.3735897776224731,
+        0.6918765766323474
+      ],
+      "errorPixels1600x1200": [
+        112.94364419595695,
+        -19.34810804118312
+      ],
+      "fitWeight": 2.0
+    },
+    {
+      "name": "left opening post top (height uncertain)",
+      "worldV33": [
+        47.6,
+        1.25,
+        43.53217
+      ],
+      "sourceUV": [
+        0.308,
+        0.5
+      ],
+      "candidateUV": [
+        0.37685370004723645,
+        0.5662803344719465
+      ],
+      "errorPixels1600x1200": [
+        110.16592007557833,
+        79.53640136633578
+      ],
+      "fitWeight": 0.05
+    },
+    {
+      "name": "right opening post ground",
+      "worldV33": [
+        51.4,
+        0.0,
+        42.805142
+      ],
+      "sourceUV": [
+        0.767,
+        0.706
+      ],
+      "candidateUV": [
+        0.7294951006638226,
+        0.774436569802885
+      ],
+      "errorPixels1600x1200": [
+        -60.00783893788384,
+        82.12388376346205
+      ],
+      "fitWeight": 2.0
+    },
+    {
+      "name": "right opening post top (height uncertain)",
+      "worldV33": [
+        51.4,
+        1.25,
+        42.805142
+      ],
+      "sourceUV": [
+        0.762,
+        0.49
+      ],
+      "candidateUV": [
+        0.7133328383851048,
+        0.572142170421568
+      ],
+      "errorPixels1600x1200": [
+        -77.86745858383242,
+        98.57060450588162
+      ],
+      "fitWeight": 0.05
+    },
+    {
+      "name": "T02 right front blue fascia end",
+      "worldV33": [
+        55.70968,
+        3.03,
+        72.094617
+      ],
+      "sourceUV": [
+        0.604375,
+        0.525
+      ],
+      "candidateUV": [
+        0.5947073914817134,
+        0.5195887638965647
+      ],
+      "errorPixels1600x1200": [
+        -15.468173629258608,
+        -6.493483324122362
+      ],
+      "fitWeight": 3.0
+    },
+    {
+      "name": "T02 front door 0 dark transom centre",
+      "worldV33": [
+        54.62968,
+        2.059,
+        72.738617
+      ],
+      "sourceUV": [
+        0.5925,
+        0.5379166666666667
+      ],
+      "candidateUV": [
+        0.5846823661326237,
+        0.5311715055290699
+      ],
+      "errorPixels1600x1200": [
+        -12.508214187802125,
+        -8.094193365116187
+      ],
+      "fitWeight": 3.0
+    },
+    {
+      "name": "T02 front door 1 dark transom centre",
+      "worldV33": [
+        53.70968,
+        2.059,
+        72.738617
+      ],
+      "sourceUV": [
+        0.584375,
+        0.5375
+      ],
+      "candidateUV": [
+        0.5766876479606814,
+        0.5313879229484012
+      ],
+      "errorPixels1600x1200": [
+        -12.299763262909735,
+        -7.334492461918529
+      ],
+      "fitWeight": 3.0
+    },
+    {
+      "name": "T02 front door 0 breeze-block centre",
+      "worldV33": [
+        54.62968,
+        2.56,
+        72.69
+      ],
+      "sourceUV": [
+        0.5925,
+        0.5325
+      ],
+      "candidateUV": [
+        0.5845181755657015,
+        0.5255267627190425
+      ],
+      "errorPixels1600x1200": [
+        -12.77091909487762,
+        -8.367884737148934
+      ],
+      "fitWeight": 2.0
+    },
+    {
+      "name": "T02 front door 1 breeze-block centre",
+      "worldV33": [
+        53.70968,
+        2.56,
+        72.69
+      ],
+      "sourceUV": [
+        0.584375,
+        0.5325
+      ],
+      "candidateUV": [
+        0.5765263967711998,
+        0.5257702843717358
+      ],
+      "errorPixels1600x1200": [
+        -12.557765166080337,
+        -8.075658753917025
+      ],
+      "fitWeight": 2.0
+    }
+  ],
+  "projectedCurrentPath": {
+    "points": [
+      [
+        48.775,
+        0.005,
+        43.17
+      ],
+      [
+        50.225,
+        0.005,
+        43.17
+      ],
+      [
+        48.775,
+        0.005,
+        46.0
+      ],
+      [
+        50.225,
+        0.005,
+        46.0
+      ],
+      [
+        48.825,
+        0.005,
+        50.0
+      ],
+      [
+        50.275,
+        0.005,
+        50.0
+      ],
+      [
+        48.215,
+        0.005,
+        64.42
+      ],
+      [
+        49.665,
+        0.005,
+        64.42
+      ]
+    ],
+    "projected": [
+      [
+        0.446882101298471,
+        0.7169591107090248
+      ],
+      [
+        0.5787451354187253,
+        0.7291505277029596
+      ],
+      [
+        0.49400672152165526,
+        0.6310131299466827
+      ],
+      [
+        0.5616931941384705,
+        0.6333786517287592
+      ],
+      [
+        0.5159157371651731,
+        0.593532649554099
+      ],
+      [
+        0.556093279055657,
+        0.593971683229261
+      ],
+      [
+        0.5263096034182271,
+        0.5608717745462206
+      ],
+      [
+        0.5424318084113317,
+        0.5607182351056949
+      ]
+    ]
+  },
+  "physicalClearance": {
+    "method": "Point-to-triangle distances on actual visible meshes after all modules. AABB pruning excludes only meshes more than3m away. Nearest current geometry is low ground cover1.48673m below/aside the eye; source geometry remains unchanged.",
+    "nearest": [
+      {
+        "id": "HOPE-PHOTO-LOW-GROUND-COVER-2",
+        "distanceMetres": 1.4867307040754492,
+        "nearestPoint": [
+          49.98279571533203,
+          0.018799999728798866,
+          40.02732467651367
+        ],
+        "alpha": 1,
+        "cat": "details"
+      },
+      {
+        "id": "HOPE-PHOTO-LOW-GROUND-COVER-0",
+        "distanceMetres": 1.4908678129868451,
+        "nearestPoint": [
+          50.0892333984375,
+          0.017999999225139618,
+          40.12535095214844
+        ],
+        "alpha": 1,
+        "cat": "details"
+      },
+      {
+        "id": "HOPE-PHOTO-LOW-GROUND-COVER-1",
+        "distanceMetres": 1.4931208146681383,
+        "nearestPoint": [
+          49.74110412597656,
+          0.018799999728798866,
+          40.167301177978516
+        ],
+        "alpha": 1,
+        "cat": "details"
+      },
+      {
+        "id": "V49-RT03-PHOTO-GRASS",
+        "distanceMetres": 1.4939999999478473,
+        "nearestPoint": [
+          49.92783541877011,
+          0.006000000052154064,
+          40.14305760803749
+        ],
+        "alpha": 1,
+        "cat": "landscape"
+      },
+      {
+        "id": "site-P_CAMPUS",
+        "distanceMetres": 1.6700000017881407,
+        "nearestPoint": [
+          49.92783541877011,
+          -0.17000000178813934,
+          40.14305760803749
+        ],
+        "alpha": 1,
+        "cat": "terrain"
+      },
+      {
+        "id": "ground-base",
+        "distanceMetres": 1.789999991655351,
+        "nearestPoint": [
+          49.92783541877011,
+          -0.28999999165534973,
+          40.14305760803749
+        ],
+        "alpha": 1,
+        "cat": "terrain"
+      },
+      {
+        "id": "site-P_SLAB-HOPE-PHOTO-RETAINED",
+        "distanceMetres": 2.364400823952787,
+        "nearestPoint": [
+          50.03370666503906,
+          -0.0020000000949949026,
+          38.320098876953125
+        ],
+        "alpha": 1,
+        "cat": "terrain"
+      },
+      {
+        "id": "EX-A-V25-VERANDA-ACCESS-APRONS",
+        "distanceMetres": 3.341251962353112,
+        "nearestPoint": [
+          52.4137077331543,
+          -0.032999999821186066,
+          38.52000045776367
+        ],
+        "alpha": 1,
+        "cat": "existing"
+      }
+    ],
+    "eyeHeightAboveVisibleGrassMetres": 1.4940000000000013,
+    "eyeBeforeOpening": true
+  },
+  "limits": [
+    "This candidate is a physically clear diagnostic compromise, not a satisfactory proven camera-only solution. The fit reaches the eye-height, lens and roll bounds, indicating remaining model/source disagreement.",
+    "Modeled gate posts are1.25m high. Their source tops appear above the distant toilet horizon; matching that relation would require a sub1.25m model eye or taller model posts. A free fit reached1.1m and was rejected as the standing-camera default candidate.",
+    "Source roof right end and paired openings constrain T02 scale better than its full roof bounding width. Fitting the entire6.34m model roof to the44\u201350px visible source segment would incorrectly shrink the building because the source left portion is hidden.",
+    "Near fence bases still differ by roughly113px left and60px right horizontally, and21px left/82px right vertically. T02 opening/end anchors are closer, but that does not establish whole-frame quality.",
+    "Actual path stays nearer image centre/right than the observed leftward turn toward the tree. No footprint, fence height, path geometry or plants were changed to force a fit.",
+    "Live whole-frame QA must reject if the source path direction, toilet prominence, near post prominence or new foreground occlusions are still poor. Do not promote to good without root review."
+  ],
+  "recommendedDecision": "Root requested a plausible low-held phone follow-up; use the nested lowHeldPhoneTrial for whole-frame QA. No good promotion is authorized by the numerical analysis.",
+  "preservation": {
+    "sourceRawSnapshotExact": true,
+    "sourcePhotoBytesUnchanged": true,
+    "sharedIndexUnchangedByThisAgent": true,
+    "sharedPilotsUnchangedByThisAgent": true,
+    "geometryUnchangedByThisAgent": true,
+    "goodCountChanged": false
+  },
+  "lowHeldPhoneTrial": {
+    "status": "Unaccepted low-held-phone candidate requested by root; no geometry/default/source edits",
+    "candidatePose": {
+      "geometryFrame": "V33",
+      "eye": [
+        49.628437319612125,
+        1.0500000000000003,
+        39.377813437457064
+      ],
+      "yaw": -3.191951929261166,
+      "el": -0.08737098205865752,
+      "dist": 7.248782730748792,
+      "fovDeg": 81.15418891970828,
+      "rollDeg": -1.0646691897630514
+    },
+    "standardProjection": false,
+    "uiDegrees": {
+      "direction": 177.1146260446945,
+      "tilt": -5.005988523874313,
+      "lens": 81.15418891970828,
+      "roll": -1.0646691897630514
+    },
+    "bounds": {
+      "x": [
+        47,
+        52.5
+      ],
+      "eyeHeight": [
+        1.05,
+        1.4
+      ],
+      "z": [
+        37,
+        42.6
+      ],
+      "yawRadians": [
+        -4,
+        -2.5
+      ],
+      "tiltRadians": [
+        -0.3,
+        0.2
+      ],
+      "fovDegrees": [
+        75,
+        125
+      ],
+      "rollDegrees": [
+        -3,
+        3
+      ]
+    },
+    "activeBounds": [
+      "eye height reaches lower1.05m bound; lens, yaw, tilt, X/Z and roll do not reach bounds"
+    ],
+    "method": "Fixed current geometry, six source/model fit correspondences: both near gate posts at their bases and approximate visible tops, T02 right fascia end, and rightmost dark transom centre. Other repeated openings, mint coping, full roof extent and path shape were excluded from the fit and retained as holdouts. Same established-campus projection. No ground slope, fence or path edit.",
+    "fitAnchors": [
+      {
+        "name": "left fence opening post ground",
+        "worldV33": [
+          47.6,
+          0.0,
+          43.53217
+        ],
+        "sourceUV": [
+          0.303,
+          0.708
+        ],
+        "projectedUV": [
+          0.31082029938386163,
+          0.7043821925248415
+        ],
+        "errorPixels": [
+          12.512479014178624,
+          -4.341368970190196
+        ],
+        "errorPixelNorm": 13.244229521402547,
+        "fitWeight": 1
+      },
+      {
+        "name": "left post observed/partially obscured top",
+        "worldV33": [
+          47.6,
+          1.25,
+          43.53217
+        ],
+        "sourceUV": [
+          0.308,
+          0.5
+        ],
+        "projectedUV": [
+          0.3132902756002962,
+          0.5282068337266803
+        ],
+        "errorPixels": [
+          8.46444096047394,
+          33.84820047201637
+        ],
+        "errorPixelNorm": 34.89050638737074,
+        "fitWeight": 1
+      },
+      {
+        "name": "right fence opening post ground",
+        "worldV33": [
+          51.4,
+          0.0,
+          42.805142
+        ],
+        "sourceUV": [
+          0.767,
+          0.706
+        ],
+        "projectedUV": [
+          0.7666113571895137,
+          0.7351244047003183
+        ],
+        "errorPixels": [
+          -0.6218284967781429,
+          34.94928564038196
+        ],
+        "errorPixelNorm": 34.9548170850945,
+        "fitWeight": 1
+      },
+      {
+        "name": "right post observed/partially obscured top",
+        "worldV33": [
+          51.4,
+          1.25,
+          42.805142
+        ],
+        "sourceUV": [
+          0.762,
+          0.49
+        ],
+        "projectedUV": [
+          0.7548661336978437,
+          0.5097184723937713
+        ],
+        "errorPixels": [
+          -11.414186083450062,
+          23.662166872525603
+        ],
+        "errorPixelNorm": 26.27131106456001,
+        "fitWeight": 1
+      },
+      {
+        "name": "T02 right front fascia end",
+        "worldV33": [
+          55.70968,
+          3.03,
+          72.094617
+        ],
+        "sourceUV": [
+          0.604375,
+          0.525
+        ],
+        "projectedUV": [
+          0.6044750675472768,
+          0.5127592734993148
+        ],
+        "errorPixels": [
+          0.16010807564281748,
+          -14.688871800822234
+        ],
+        "errorPixelNorm": 14.689744360501194,
+        "fitWeight": 2
+      },
+      {
+        "name": "T02 right dark transom centre",
+        "worldV33": [
+          54.62968,
+          2.059,
+          72.738617
+        ],
+        "sourceUV": [
+          0.5925,
+          0.5379166666666667
+        ],
+        "projectedUV": [
+          0.588930642499336,
+          0.5310384227238633
+        ],
+        "errorPixels": [
+          -5.710972001062409,
+          -8.253892731364143
+        ],
+        "errorPixelNorm": 10.037028764419508,
+        "fitWeight": 2
+      }
+    ],
+    "holdoutAnchors": [
+      {
+        "name": "adjacent dark transom centre",
+        "worldV33": [
+          53.70968,
+          2.059,
+          72.738617
+        ],
+        "sourceUV": [
+          0.584375,
+          0.5375
+        ],
+        "projectedUV": [
+          0.5766453421609647,
+          0.5313678156116591
+        ],
+        "errorPixels": [
+          -12.36745254245637,
+          -7.358621266009013
+        ],
+        "errorPixelNorm": 14.391080200126417
+      },
+      {
+        "name": "right breeze-block centre",
+        "worldV33": [
+          54.62968,
+          2.56,
+          72.69
+        ],
+        "sourceUV": [
+          0.5925,
+          0.5325
+        ],
+        "projectedUV": [
+          0.5887867249318104,
+          0.5221468284811092
+        ],
+        "errorPixels": [
+          -5.941240109103418,
+          -12.423805822668976
+        ],
+        "errorPixelNorm": 13.771321111404045
+      },
+      {
+        "name": "adjacent breeze-block centre",
+        "worldV33": [
+          53.70968,
+          2.56,
+          72.69
+        ],
+        "sourceUV": [
+          0.584375,
+          0.5325
+        ],
+        "projectedUV": [
+          0.5764998968257754,
+          0.5224886718754481
+        ],
+        "errorPixels": [
+          -12.600165078759318,
+          -12.013593749462226
+        ],
+        "errorPixelNorm": 17.40949725836745
+      },
+      {
+        "name": "right long privacy-screen mint coping below the dark transom",
+        "worldV33": [
+          54.629682,
+          1.77,
+          71.454617
+        ],
+        "sourceUV": [
+          0.5925,
+          0.54
+        ],
+        "projectedUV": [
+          0.5917354735968534,
+          0.5355732061616747
+        ],
+        "errorPixels": [
+          -1.2232422450345837,
+          -5.312152605990406
+        ],
+        "errorPixelNorm": 5.45117298380522,
+        "identityLimit": "Coping depth/occlusion uncertain; this is a separate height consistency check, not a surveyed control."
+      }
+    ],
+    "fitRmsPixelNorm": 24.5672838339959,
+    "holdoutRmsPixelNorm": 13.50516897495497,
+    "pathHoldout": {
+      "projection": {
+        "points": [
+          [
+            48.775,
+            0.005,
+            43.17
+          ],
+          [
+            50.225,
+            0.005,
+            43.17
+          ],
+          [
+            48.775,
+            0.005,
+            46.0
+          ],
+          [
+            50.225,
+            0.005,
+            46.0
+          ],
+          [
+            48.825,
+            0.005,
+            50.0
+          ],
+          [
+            50.275,
+            0.005,
+            50.0
+          ],
+          [
+            48.215,
+            0.005,
+            64.42
+          ],
+          [
+            49.665,
+            0.005,
+            64.42
+          ]
+        ],
+        "projected": [
+          [
+            0.42525283842323763,
+            0.7174633962327048
+          ],
+          [
+            0.5973627748697188,
+            0.71647332442406
+          ],
+          [
+            0.4672753209140674,
+            0.6456189636534428
+          ],
+          [
+            0.564929065354939,
+            0.644252198152738
+          ],
+          [
+            0.49038001062703784,
+            0.6096288814003084
+          ],
+          [
+            0.5510093407642386,
+            0.608532012847883
+          ],
+          [
+            0.49839875698524005,
+            0.5757941658377224
+          ],
+          [
+            0.5239339438033841,
+            0.5752335111381524
+          ]
+        ]
+      },
+      "qualitativeSource": "Source path passes centrally through the opening, approaches from lower-left/centre and turns left at the distant tree; fixed model path beyond the opening remains nearly vertical/centred and may still fail whole-frame review. No ambiguous path endpoint was used to drive the fit."
+    },
+    "roofHoldout": {
+      "fullCurrentRoofProjectedUVBounds": [
+        [
+          0.5187694622348246,
+          0.5116811359322773
+        ],
+        [
+          0.6044432450411249,
+          0.5222413559901121
+        ]
+      ],
+      "sourceVisibleSegmentPixelBounds": [
+        [
+          916,
+          628
+        ],
+        [
+          967,
+          633
+        ]
+      ],
+      "limit": "The source left roof is hidden by the tree. Its visible51px segment cannot be treated as the full6.34m roof, nor used to reject the model projected full137px extent without considering actual rendered occlusion."
+    },
+    "physicalClearance": {
+      "nearestVisibleTriangleMetres": 1.0390728793092652,
+      "nearestMesh": "HOPE-PHOTO-LOW-GROUND-COVER-2",
+      "nearest": [
+        {
+          "id": "HOPE-PHOTO-LOW-GROUND-COVER-2",
+          "distanceMetres": 1.0390728793092652,
+          "nearestPoint": [
+            49.739837646484375,
+            0.017999999225139618,
+            39.330501556396484
+          ],
+          "alpha": 1,
+          "cat": "details"
+        },
+        {
+          "id": "V49-RT03-PHOTO-GRASS",
+          "distanceMetres": 1.0439999999478462,
+          "nearestPoint": [
+            49.628437319612125,
+            0.006000000052154064,
+            39.377813437457064
+          ],
+          "alpha": 1,
+          "cat": "landscape"
+        },
+        {
+          "id": "HOPE-PHOTO-LOW-GROUND-COVER-1",
+          "distanceMetres": 1.0829998909030354,
+          "nearestPoint": [
+            49.94065422876202,
+            0.018799999728798866,
+            39.26810507507048
+          ],
+          "alpha": 1,
+          "cat": "details"
+        },
+        {
+          "id": "HOPE-PHOTO-LOW-GROUND-COVER-0",
+          "distanceMetres": 1.10809042295752,
+          "nearestPoint": [
+            50.00349426269531,
+            0.019600000232458115,
+            39.53741455078125
+          ],
+          "alpha": 1,
+          "cat": "details"
+        },
+        {
+          "id": "site-P_CAMPUS",
+          "distanceMetres": 1.2200000017881396,
+          "nearestPoint": [
+            49.628437319612125,
+            -0.17000000178813934,
+            39.377813437457064
+          ],
+          "alpha": 1,
+          "cat": "terrain"
+        },
+        {
+          "id": "ground-base",
+          "distanceMetres": 1.3399999916553498,
+          "nearestPoint": [
+            49.628437319612125,
+            -0.2899999916553495,
+            39.377813437457064
+          ],
+          "alpha": 1,
+          "cat": "terrain"
+        },
+        {
+          "id": "site-P_SLAB-HOPE-PHOTO-RETAINED",
+          "distanceMetres": 1.5458678255415919,
+          "nearestPoint": [
+            50.03370666503906,
+            -0.0020000000949949026,
+            38.320098876953125
+          ],
+          "alpha": 1,
+          "cat": "terrain"
+        },
+        {
+          "id": "EX-A-V25-VERANDA-ACCESS-APRONS",
+          "distanceMetres": 3.109093659621165,
+          "nearestPoint": [
+            52.4137077331543,
+            -0.032999999821186066,
+            38.52000045776367
+          ],
+          "alpha": 1,
+          "cat": "existing"
+        }
+      ],
+      "eyeAboveVisibleGrassMetres": 1.0440000000000003,
+      "basis": "Actual visible triangle geometry from the same all-module runtime used above; no browser or geometry change."
+    },
+    "limits": [
+      "Low-held camera is plausible, not verified by source metadata. The1.05m lower bound remains active; source ground slope and modeled1.25m pole height are unresolved.",
+      "Fence left-top remains about34px too low and right base about35px too low; T02 roof/right opening remain roughly14px/10px above the source.",
+      "The adjacent opening and breeze-block holdouts disagree by roughly10\u201316px; that is material for this tiny distant subject. Repeated aperture numbering is provisional.",
+      "Full-frame source has foliage masking the left T02 roof/facade; current foliage may not reproduce this mask. Reject the trial if T02 reads too large/fully exposed or if the near post/path composition remains poor."
+    ],
+    "decision": "Use this low-held candidate for the next whole-frame live trial in preference to the standing-height compromise; retain needs_work until root QA.",
+    "preservation": "Exact raw snapshot above remains untouched; no camera defaults, saved views, source image or mesh is edited by this analysis."
+  },
+  "recommendedLiveTrial": "lowHeldPhoneTrial.candidatePose"
+}

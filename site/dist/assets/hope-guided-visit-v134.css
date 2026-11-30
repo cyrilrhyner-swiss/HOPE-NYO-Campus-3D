@@ -1,0 +1,23 @@
+/* Compact visit card; the canvas remains interactive between manually chosen stops. */
+#hopeGuidedVisit[hidden]{display:none!important}
+#hopeGuidedVisit{position:absolute;z-index:150;left:50%;bottom:8px;transform:translateX(-50%);width:min(440px,calc(100% - 24px));box-sizing:border-box;padding:15px 17px 13px;border:1px solid #b4cbbb;border-radius:17px;background:#fbfdf8f5;box-shadow:0 8px 30px #173c352a;color:#244b40;font:13px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;backdrop-filter:blur(12px);pointer-events:auto}
+#hopeGuidedVisit:focus{outline:none}#hopeGuidedVisit:focus-visible{outline:3px solid #b98b46;outline-offset:2px}
+#hopeGuidedVisit{max-height:calc(100% - 16px);overflow:auto;overscroll-behavior:contain}
+.hope-visit-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+#hopeGuidedVisit small{display:block;font-size:10px;color:#667a6b;line-height:1.4}
+#hopeGuidedVisit h2{font-size:18px;line-height:1.3;margin:4px 0 0;color:#204d3f}
+#hopeGuidedVisit p{font-size:12px;line-height:1.45;margin:9px 0}
+#hopeGuidedVisit button{min-height:44px;border:1px solid #9bb5a1;background:#fff;color:#245242;border-radius:10px;font:650 12px/1.3 system-ui;cursor:pointer;padding:8px 15px;touch-action:manipulation}
+#hopeGuidedVisit button:focus-visible{outline:3px solid #b98b46;outline-offset:2px}
+#hopeGuidedVisit button:disabled{opacity:.4;cursor:default}
+#hopeGuidedVisit #hopeVisitClose{flex:0 0 44px;font-size:23px;padding:2px;line-height:1;min-width:44px;margin:-4px -5px 0 0}
+#hopeVisitFunding{padding:8px 10px;border-radius:8px;background:#edf2df;font-size:11px!important;line-height:1.4!important;color:#31583e}
+#hopeVisitFunding strong{display:block;font-size:10px}
+#hopeVisitError{padding:7px 10px;background:#fff3de;border-radius:8px}
+#hopeVisitProgress{display:block;appearance:none;-webkit-appearance:none;width:100%;height:3px;border:0;border-radius:3px;overflow:hidden;background:#dce8dd;margin:12px 0 10px}
+#hopeVisitProgress::-webkit-progress-bar{background:#dce8dd}#hopeVisitProgress::-webkit-progress-value{background:#3c7255}#hopeVisitProgress::-moz-progress-bar{background:#3c7255}
+.hope-visit-actions{display:flex;justify-content:space-between;gap:8px}.hope-visit-actions button{flex:1}#hopeGuidedVisit #hopeVisitNext{background:#245844;color:#fff;border-color:#245844;flex:1.5}
+body.hope-guided-visit #v12VisitHud,body.hope-guided-visit #tdOutdoorPanel,body.hope-guided-visit #tdOutdoorBanner,body.hope-guided-visit #tdOutdoorToolbar,body.hope-guided-visit #tdMobileControls{display:none!important}
+body.hope-guided-visit #main.td-outdoor-mobile>#hopeGuidedVisit,body.hope-guided-visit #main.td-clean>#hopeGuidedVisit{display:block!important}
+@media(max-width:700px){#hopeGuidedVisit{padding:12px 13px 10px;border-radius:14px}#hopeGuidedVisit h2{font-size:16px}#hopeGuidedVisit p{font-size:11px;margin:7px 0}#hopeVisitFunding{font-size:10px!important;padding:6px 8px}#hopeVisitProgress{margin:9px 0 8px}}
+@media(max-height:500px) and (max-width:1000px){#hopeGuidedVisit{left:auto;right:8px;transform:none;width:min(360px,calc(50% - 16px));padding:10px 12px}#hopeGuidedVisit h2{font-size:15px}#hopeGuidedVisit small{font-size:9px}#hopeGuidedVisit p{font-size:10px;margin:6px 0}#hopeVisitProgress{margin:7px 0}#hopeGuidedVisit button{min-height:36px}}

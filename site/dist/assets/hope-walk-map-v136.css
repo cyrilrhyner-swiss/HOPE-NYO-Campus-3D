@@ -1,0 +1,28 @@
+/* This map sits below the simple navigation controls and above the touch sticks. */
+#hopeWalkMap { position:absolute;top:12px;right:12px;z-index:65;width:184px;box-sizing:border-box;border:1px solid #b8cbbb;border-radius:12px;overflow:hidden;background:#fbfcf6f5;color:#244d3d;box-shadow:0 3px 16px #173b2720;font:12px/1.35 Arial,sans-serif; }
+#hopeWalkMap[hidden],#hopeWalkMapContent[hidden] { display:none!important; }
+#hopeWalkMapToggle { display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;width:100%;min-height:38px;margin:0;border:0;border-radius:0;padding:8px 11px;background:transparent;color:inherit;font:600 12px/1.2 Arial,sans-serif;text-align:left;cursor:pointer; }
+#hopeWalkMapToggle:hover { background:#e9f0e5; }
+#hopeWalkMapToggle:focus-visible { outline:3px solid #267ca9;outline-offset:-3px; }
+#hopeWalkMap .hope-map-chevron { font-size:19px;line-height:1;font-weight:400; }
+#hopeWalkMap svg { display:block;width:calc(100% - 12px);height:auto;margin:0 6px; }
+#hopeWalkMap .hope-map-place,#hopeWalkMap .hope-map-building,#hopeWalkMap .hope-map-entry { fill:#314e34;font:600 12px Arial,sans-serif;text-anchor:middle;paint-order:stroke;stroke:#edf1e5;stroke-width:2px;stroke-linejoin:round; }
+#hopeWalkMap .hope-map-building { font-size:12px;stroke:#e2ddd0;stroke-width:1px; }
+#hopeWalkMap .hope-map-entry { font-size:10px;font-weight:400; }
+#hopeWalkMap .hope-map-legend { display:flex;align-items:center;justify-content:space-between;gap:5px;padding:7px 8px 8px;font-size:10px;white-space:nowrap; }
+#hopeWalkMap .hope-map-location { color:#126593;font-weight:700; }
+#hopeWalkMap[data-outside=true] .hope-map-location { color:#8c5e18; }
+#hopeWalkMap.is-collapsed { width:140px; }
+body.simExperienceOpen #hopeWalkMap,#main.comparing #hopeWalkMap,#main.v15-photo-frame #hopeWalkMap { display:none!important; }
+@media(max-width:700px) {
+ #hopeWalkMap { top:115px;right:8px;width:144px;border-radius:10px; }
+ #hopeWalkMapToggle { min-height:40px;padding:8px;font-size:11px; }
+ #hopeWalkMap .hope-map-legend { padding:6px;font-size:9px;gap:3px; }
+ #hopeWalkMap.is-collapsed { width:131px; }
+}
+@media(max-width:1000px) and (max-height:500px) {
+ #hopeWalkMap { top:8px;right:8px;width:122px; }
+ #hopeWalkMapToggle { min-height:34px;font-size:10px;padding:7px; }
+ #hopeWalkMap .hope-map-legend { display:none; }
+ #hopeWalkMap.is-collapsed { width:122px; }
+}

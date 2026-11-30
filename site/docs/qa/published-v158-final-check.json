@@ -1,0 +1,36 @@
+{
+  "version": 158,
+  "photo": {
+    "key": "oct26_a_baby",
+    "fields": [
+      {
+        "id": "v15Fov",
+        "value": "79.34"
+      },
+      {
+        "id": "v15Roll",
+        "value": "-2.35"
+      },
+      {
+        "id": "v15Yaw",
+        "value": "-48.22"
+      },
+      {
+        "id": "v15Tilt",
+        "value": "-13.95"
+      },
+      {
+        "id": "v15Eye0",
+        "value": "52.440"
+      },
+      {
+        "id": "v15Eye1",
+        "value": "1.902"
+      },
+      {
+        "id": "v15Eye2",
+        "value": "16.890"
+      }
+    ]
+  }
+}

@@ -1,0 +1,443 @@
+{
+  "pass": 12,
+  "date": "2026-11-17",
+  "scope": "Read-only b/RT01 camera study against actual current geometry; source display uses the registered original-frame high-resolution duplicate.",
+  "appEdits": false,
+  "runtime": "tools/review_rt01_views_runtime_pass12.cjs initializes current source plus late scene/camera/door adapters and captures actual renderable B/RT01 vertices.",
+  "projection": {
+    "geometryFrame": "V33",
+    "standardProjection": false,
+    "width": 587,
+    "height": 278,
+    "sourceFramePreserved": true
+  },
+  "candidates": {
+    "b": {
+      "originalRecord": {
+        "photoKey": "b",
+        "photoSha256": "16119c4ebc196998f3812db165649132c162dfa28659bb9e0d552b98aa8b4ccf",
+        "photoTitle": "Block B \u00b7 steps and veranda",
+        "eye": [
+          7.652915907751984,
+          0.975752081389761,
+          0.9941703978119909
+        ],
+        "yaw": -2.3250547886025252,
+        "el": 0.029249176075845606,
+        "dist": 4.983828161163122,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-23T07:44:02.882Z",
+        "updatedAt": "2026-10-23T07:44:02.883Z",
+        "photoAspect": 2.1115107913669067,
+        "viewport": {
+          "width": 2058,
+          "height": 975
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceOriginal": "assets/media/16119c4ebc196998f3812db165649132c162dfa28659bb9e0d552b98aa8b4ccf.jpg",
+      "sourceActualSha256": "16119c4ebc196998f3812db165649132c162dfa28659bb9e0d552b98aa8b4ccf",
+      "sourceSize": [
+        587,
+        278
+      ],
+      "candidatePose": {
+        "eye": [
+          5.385588171015605,
+          1.489709462398698,
+          6.000000000000001
+        ],
+        "yaw": -2.0022180627870587,
+        "el": -0.033329232351989854,
+        "fovDeg": 49.21192442329779,
+        "rollDeg": 0.12451997191275127,
+        "dist": 4.983828161163122,
+        "geometryFrame": "V33"
+      },
+      "alternateCandidatePose": {
+        "eye": [
+          5.844729611324108,
+          1.300683750236155,
+          6.800000000000001
+        ],
+        "yaw": -1.9556166677208853,
+        "el": -0.06017763905270571,
+        "fovDeg": 50.01120933047173,
+        "rollDeg": -1.9770222724691087,
+        "dist": 4.983828161163122,
+        "geometryFrame": "V33"
+      },
+      "status": "Rejected after root native whole-frame review; retain existing default and needs_work status",
+      "fit": {
+        "pose": {
+          "eye": [
+            5.385588171015605,
+            1.489709462398698,
+            6.000000000000001
+          ],
+          "yaw": -2.0022180627870587,
+          "el": -0.033329232351989854,
+          "fovDeg": 49.21192442329779,
+          "rollDeg": 0.12451997191275127,
+          "dist": 4.983828161163122,
+          "geometryFrame": "V33"
+        },
+        "points": [
+          {
+            "name": "main high forest roof tip",
+            "world": [
+              14.55,
+              4.46,
+              7.55
+            ],
+            "target": [
+              354.57578125,
+              30.302876480541457
+            ],
+            "projected": [
+              374.84707948311967,
+              49.808600029688584
+            ],
+            "errorPixels": 28.13181087722286
+          },
+          {
+            "name": "main low courtyard roof tip",
+            "world": [
+              22.3,
+              3.6,
+              7.55
+            ],
+            "target": [
+              422.5609375,
+              107.33840947546531
+            ],
+            "projected": [
+              400.5332303839459,
+              109.48283181369047
+            ],
+            "errorPixels": 22.131841946736824
+          },
+          {
+            "name": "canopy outer front tip",
+            "world": [
+              11.6,
+              2.91,
+              11.49
+            ],
+            "target": [
+              208.53359375,
+              101.14805414551607
+            ],
+            "projected": [
+              202.79701296535347,
+              94.89645468203521
+            ],
+            "errorPixels": 8.484742479920639
+          },
+          {
+            "name": "canopy inner front tip",
+            "world": [
+              15.2,
+              3.19,
+              11.49
+            ],
+            "target": [
+              264.84453125,
+              96.10406091370558
+            ],
+            "projected": [
+              269.7802813209086,
+              103.21575238065793
+            ],
+            "errorPixels": 8.656661266539045
+          },
+          {
+            "name": "near forest wall base",
+            "world": [
+              15,
+              0.11,
+              8
+            ],
+            "target": [
+              355.2625,
+              195.1497461928934
+            ],
+            "projected": [
+              363.65035422676834,
+              193.2919916371084
+            ],
+            "errorPixels": 8.591120446080106
+          },
+          {
+            "name": "far courtyard wall base",
+            "world": [
+              21.85,
+              0.11,
+              8
+            ],
+            "target": [
+              415.46484375,
+              178.4128595600677
+            ],
+            "projected": [
+              391.16491645081487,
+              175.95666348934182
+            ],
+            "errorPixels": 24.42374594290425
+          }
+        ],
+        "tankBox": [
+          468.9443167841456,
+          122.29566239622058,
+          548.2116431228175,
+          187.76571424607573
+        ],
+        "rmsPixels": 14.24088866840397,
+        "activeBounds": [
+          2
+        ]
+      },
+      "alternateFit": {
+        "pose": {
+          "eye": [
+            5.844729611324108,
+            1.300683750236155,
+            6.800000000000001
+          ],
+          "yaw": -1.9556166677208853,
+          "el": -0.06017763905270571,
+          "fovDeg": 50.01120933047173,
+          "rollDeg": -1.9770222724691087,
+          "dist": 4.983828161163122,
+          "geometryFrame": "V33"
+        },
+        "points": [
+          {
+            "name": "main high forest roof tip",
+            "world": [
+              14.55,
+              4.46,
+              7.55
+            ],
+            "target": [
+              354.57578125,
+              30.302876480541457
+            ],
+            "projected": [
+              380.1844049023743,
+              43.26723860455242
+            ],
+            "errorPixels": 28.70324529824869
+          },
+          {
+            "name": "main low courtyard roof tip",
+            "world": [
+              22.3,
+              3.6,
+              7.55
+            ],
+            "target": [
+              422.5609375,
+              107.33840947546531
+            ],
+            "projected": [
+              396.9765506665825,
+              109.4863233626761
+            ],
+            "errorPixels": 25.674391593742204
+          },
+          {
+            "name": "canopy outer front tip",
+            "world": [
+              11.6,
+              2.91,
+              11.49
+            ],
+            "target": [
+              208.53359375,
+              101.14805414551607
+            ],
+            "projected": [
+              201.09798568063218,
+              93.18865807335794
+            ],
+            "errorPixels": 10.892210666101443
+          },
+          {
+            "name": "canopy inner front tip",
+            "world": [
+              15.2,
+              3.19,
+              11.49
+            ],
+            "target": [
+              264.84453125,
+              96.10406091370558
+            ],
+            "projected": [
+              268.6425755407744,
+              104.20718847867869
+            ],
+            "errorPixels": 8.949067927382767
+          },
+          {
+            "name": "near forest wall base",
+            "world": [
+              15,
+              0.11,
+              8
+            ],
+            "target": [
+              355.2625,
+              195.1497461928934
+            ],
+            "projected": [
+              373.7497785881158,
+              194.3941694781287
+            ],
+            "errorPixels": 18.502712389444437
+          },
+          {
+            "name": "far courtyard wall base",
+            "world": [
+              21.85,
+              0.11,
+              8
+            ],
+            "target": [
+              415.46484375,
+              178.4128595600677
+            ],
+            "projected": [
+              390.94984227048496,
+              177.02445586600732
+            ],
+            "errorPixels": 24.554286028274266
+          }
+        ],
+        "tankBox": [
+          472.84035386104085,
+          114.2543420325063,
+          558.1288969486548,
+          181.6586457755765
+        ],
+        "rmsPixels": 16.088231310606506,
+        "activeBounds": [
+          2
+        ]
+      },
+      "sourceTankBox": [
+        459.64375,
+        126.59729272419628,
+        541.36328125,
+        190.1057529610829
+      ],
+      "limits": [
+        "Source b has a complete tank and broad receding long facade; neither a cropped tank nor low subset error establishes a pass.",
+        "TR13 is a user-plan anchored entrance tree; do not move or hide it for a fit. Even a west eye atZ6 can see it ahead inX across the photographed end/tank.",
+        "Roof/canopy and end-wall proportions remain approximate; two distinct source-supported roof levels were retained.",
+        "Eye, roll and field of view are photo-informed estimates, not survey results."
+      ],
+      "recommendedAction": "Do not install either trial. Source end-wall width and full-tank relation require a lower-Z view that conflicts with current user-plan TR13; west/Z6.8 avoids neither obstruction nor end-wall narrowing.",
+      "nativeReview": {
+        "clearInsideEye": "docs/qa/b-clear-tree-trial-pass12.jpg",
+        "westZ68Eye": "docs/qa/b-west-z68-trial-pass12.jpg",
+        "finding": "Clear X9.8 view makes facade too small and tank oversized/cropped. WestZ6.8 view puts the explicit user-plan tree across tank and makes brick end much too narrow. No tree, tank or canopy mutation is justified by a failed camera-only fit."
+      }
+    }
+  },
+  "treeConstraint": {
+    "tree": {
+      "id": "TR13",
+      "x": 9.131143,
+      "z": 5.379365,
+      "height": 5.5,
+      "trunkRadius": 0.15,
+      "crownRadius": 2.5,
+      "type": "broad",
+      "zone": "entrance",
+      "source": [
+        "C01 TR anchor",
+        "WA0033",
+        "2026-05-15 WA0039",
+        "2026-05-15 WA0043",
+        "2026-05-15 WA0071"
+      ],
+      "evidence": "Individual marker retained from user-corrected plan; appearance, size, species and actual trunk radius estimated",
+      "lean": [
+        0.42,
+        1.25
+      ],
+      "provenanceClass": "photo-confirmed-individual",
+      "positionBasis": "R28 2D plan; approximate, not surveyed",
+      "originalSourceLean": [
+        0.42,
+        0.16
+      ],
+      "planHandle": "53B",
+      "planSymbolRadius": 1,
+      "candidateConstructionConflict": false
+    },
+    "interpretation": "Current tree and source b framing conflict for many low west eye solutions. Fits outside/behind street fence were not used. Native clear9.8 trial produced too-small facade/oversized-cropped tank and is rejected by root.",
+    "clearEyeRejectedPose": {
+      "eye": [
+        9.80000001959945,
+        1.3261912745440914,
+        4.200007867372373
+      ],
+      "yaw": -2.4155828012843497,
+      "el": -0.04020594620403893,
+      "fovDeg": 75.05508090164308,
+      "rollDeg": 2.426591146937792,
+      "dist": 4.983828161163122,
+      "geometryFrame": "V33"
+    },
+    "clearEyeNativeProof": "./photo-positioning-pass12/b-clear-tree-trial.jpg"
+  },
+  "geometryPreserved": {
+    "mainRoofTopHighY": 4.46,
+    "mainRoofTopLowY": 3.6,
+    "verandaNearOuterTopY": 2.91,
+    "verandaNearInnerTopY": 3.19,
+    "tankBodyTopY": 2.25,
+    "tankRimTopY": 2.3463,
+    "tankLidTopY": 2.3824,
+    "tankAndTreeAndFenceMoved": false
+  },
+  "sourcePreservation": {
+    "originalPhotoBytesVerified": true,
+    "originalRawCameraCopiedExactly": true,
+    "registeredReviewWrapperAndOriginalHashUnchanged": true
+  },
+  "reproduction": [
+    "node tools/review_rt01_views_runtime_pass12.cjs",
+    "python tools/review_b_inside_fit_pass12.py",
+    "python tools/review_b_clear_fit_pass12.py"
+  ],
+  "related53Review": "tools/pass12_rt01_53_review.json",
+  "countsChanged": false,
+  "related53NativeReview": {
+    "report": "tools/pass12_rt01_53_review.json",
+    "independentQuality": "good",
+    "screenshot": "docs/qa/rt01-53-diagonal-fence-pass12.jpg",
+    "note": "Correct subject, clear inside-boundary eye and useful whole-frame framing; roof about9%image-height low is explicit geometry limitation. Root owns default installation and count."
+  }
+}

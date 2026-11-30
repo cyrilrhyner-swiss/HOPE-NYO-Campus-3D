@@ -1,0 +1,308 @@
+{
+  "date": "2026-11-16",
+  "pass": 8,
+  "scope": "Read-only Block B roof/end identity and visible-runtime duplicate diagnostic",
+  "decision": "No model adapter or camera default change justified; retain all three as needs work.",
+  "sourceFindings": {
+    "b": "Low-resolution forest/veranda-side end view; perspective brings the two distinct roof silhouettes close.",
+    "p_0518_0057": "Full-resolution source unambiguously shows lower blue-fascia veranda canopy attached below the main roof. Main roof continues above recessed green teacher-room face.",
+    "p_0518_0053": "Opposite courtyard-side view of the same blank two-brick-bay entrance end with central mint pier and RT01. This side has no veranda canopy.",
+    "identity": "No subject/entrance-end swap found. Near end, tank and green teacher recess are consistent across b/57/53.",
+    "caution": "Nearby May 0051/0055/0059 depict Block A mural/nursery facade and are not B dimensional corroboration."
+  },
+  "runtimeBasis": "Original model data + all inline scene scripts + current late photo/detail/finish/camera adapters; active canRender state used after each actual openCompare.",
+  "sources": {
+    "b": {
+      "path": "assets/media/16119c4ebc196998f3812db165649132c162dfa28659bb9e0d552b98aa8b4ccf.jpg",
+      "sha256": "16119c4ebc196998f3812db165649132c162dfa28659bb9e0d552b98aa8b4ccf",
+      "size": [
+        587,
+        278
+      ]
+    },
+    "p_0518_0053": {
+      "path": "assets/media/e6173b8f9592eced316c91f1c6de19d06ac5017a0cfa8473b8e0af0353e1598f.jpg",
+      "sha256": "e6173b8f9592eced316c91f1c6de19d06ac5017a0cfa8473b8e0af0353e1598f",
+      "size": [
+        2560,
+        1182
+      ]
+    },
+    "p_0518_0057": {
+      "path": "assets/media/73e21667034b02bb0bc22732b1dc1de0e08f9e33b60af20c98be1f3cef2a8ca9.jpg",
+      "sha256": "73e21667034b02bb0bc22732b1dc1de0e08f9e33b60af20c98be1f3cef2a8ca9",
+      "size": [
+        2560,
+        1182
+      ]
+    }
+  },
+  "views": {
+    "b": {
+      "visibleRoofSurfaces": [
+        "EX-B-PULT-MAIN",
+        "EX-B-ROOF-SOFFIT",
+        "EX-B-ROOF-EDGES",
+        "EX-Bveranda_roof",
+        "EX-B-V9-CORRUGATED-VERANDA-SOFFIT",
+        "EX-B-VERANDA-EDGES",
+        "EX-B-VERANDA-GUTTER"
+      ],
+      "hiddenLegacyAndProposed": [
+        "EX-B-ROOF-CORRUGATION",
+        "V33-PLAN-B-R28-ROOF",
+        "V33-PLAN-B-R28-ROOFLIGHT",
+        "V33-PLAN-B-R28-VERANDA-CANOPY"
+      ]
+    },
+    "p_0518_0053": {
+      "visibleRoofSurfaces": [
+        "EX-B-PULT-MAIN",
+        "EX-B-ROOF-SOFFIT",
+        "EX-B-ROOF-EDGES",
+        "EX-Bveranda_roof",
+        "EX-B-V9-CORRUGATED-VERANDA-SOFFIT",
+        "EX-B-VERANDA-EDGES",
+        "EX-B-VERANDA-GUTTER"
+      ],
+      "hiddenLegacyAndProposed": [
+        "EX-B-ROOF-CORRUGATION",
+        "V33-PLAN-B-R28-ROOF",
+        "V33-PLAN-B-R28-ROOFLIGHT",
+        "V33-PLAN-B-R28-VERANDA-CANOPY"
+      ]
+    },
+    "p_0518_0057": {
+      "visibleRoofSurfaces": [
+        "EX-B-PULT-MAIN",
+        "EX-B-ROOF-SOFFIT",
+        "EX-B-ROOF-EDGES",
+        "EX-Bveranda_roof",
+        "EX-B-V9-CORRUGATED-VERANDA-SOFFIT",
+        "EX-B-VERANDA-EDGES",
+        "EX-B-VERANDA-GUTTER"
+      ],
+      "hiddenLegacyAndProposed": [
+        "EX-B-ROOF-CORRUGATION",
+        "V33-PLAN-B-R28-ROOF",
+        "V33-PLAN-B-R28-ROOFLIGHT",
+        "V33-PLAN-B-R28-VERANDA-CANOPY"
+      ]
+    }
+  },
+  "visibleRoofSurfaces": [
+    {
+      "id": "EX-B-PULT-MAIN",
+      "vertices": 1782,
+      "bounds": [
+        14.550000190734863,
+        3.6000001430511475,
+        7.550000190734863,
+        22.299999237060547,
+        4.460000038146973,
+        36.95000076293945
+      ]
+    },
+    {
+      "id": "EX-B-ROOF-SOFFIT",
+      "vertices": 1782,
+      "bounds": [
+        14.550000190734863,
+        3.504999876022339,
+        7.550000190734863,
+        22.299999237060547,
+        4.365000247955322,
+        36.95000076293945
+      ]
+    },
+    {
+      "id": "EX-B-ROOF-EDGES",
+      "vertices": 24,
+      "bounds": [
+        14.550000190734863,
+        3.4800002574920654,
+        7.550000190734863,
+        22.299999237060547,
+        4.460000038146973,
+        36.95000076293945
+      ]
+    },
+    {
+      "id": "EX-Bveranda_roof",
+      "vertices": 6,
+      "bounds": [
+        11.600000381469727,
+        2.9100000858306885,
+        11.489999771118164,
+        15.199999809265137,
+        3.190000057220459,
+        36.95000076293945
+      ]
+    },
+    {
+      "id": "EX-B-V9-CORRUGATED-VERANDA-SOFFIT",
+      "vertices": 6,
+      "bounds": [
+        11.600000381469727,
+        2.874000072479248,
+        11.489999771118164,
+        15.199999809265137,
+        3.1540000438690186,
+        36.95000076293945
+      ]
+    },
+    {
+      "id": "EX-B-VERANDA-EDGES",
+      "vertices": 18,
+      "bounds": [
+        11.600000381469727,
+        2.819999933242798,
+        11.489999771118164,
+        15.199999809265137,
+        3.190000057220459,
+        36.95000076293945
+      ]
+    },
+    {
+      "id": "EX-B-VERANDA-GUTTER",
+      "vertices": 60,
+      "bounds": [
+        11.484999656677246,
+        2.8276917934417725,
+        11.489999771118164,
+        11.595000267028809,
+        2.9323081970214844,
+        36.95000076293945
+      ]
+    }
+  ],
+  "duplicateTriangleCount": 0,
+  "verticalRayProbes": [
+    {
+      "x": 11.9,
+      "z": 17.77,
+      "layers": [
+        {
+          "id": "EX-B-V9-CORRUGATED-VERANDA-SOFFIT",
+          "y": 2.89733337746726
+        },
+        {
+          "id": "EX-Bveranda_roof",
+          "y": 2.9333333908187003
+        }
+      ]
+    },
+    {
+      "x": 13,
+      "z": 17.77,
+      "layers": [
+        {
+          "id": "EX-B-V9-CORRUGATED-VERANDA-SOFFIT",
+          "y": 2.9828889378794905
+        },
+        {
+          "id": "EX-Bveranda_roof",
+          "y": 3.0188889512309314
+        }
+      ]
+    },
+    {
+      "x": 14.8,
+      "z": 17.77,
+      "layers": [
+        {
+          "id": "EX-B-V9-CORRUGATED-VERANDA-SOFFIT",
+          "y": 3.122888945826778
+        },
+        {
+          "id": "EX-Bveranda_roof",
+          "y": 3.1588889591782183
+        },
+        {
+          "id": "EX-B-ROOF-SOFFIT",
+          "y": 4.337258254147491
+        },
+        {
+          "id": "EX-B-PULT-MAIN",
+          "y": 4.432258044339141
+        }
+      ]
+    },
+    {
+      "x": 15.1,
+      "z": 17.77,
+      "layers": [
+        {
+          "id": "EX-B-V9-CORRUGATED-VERANDA-SOFFIT",
+          "y": 3.1462222804846594
+        },
+        {
+          "id": "EX-Bveranda_roof",
+          "y": 3.1822222938360993
+        },
+        {
+          "id": "EX-B-ROOF-SOFFIT",
+          "y": 4.303967836179519
+        },
+        {
+          "id": "EX-B-PULT-MAIN",
+          "y": 4.39896762637117
+        }
+      ]
+    },
+    {
+      "x": 18.4,
+      "z": 17.77,
+      "layers": [
+        {
+          "id": "EX-B-ROOF-SOFFIT",
+          "y": 3.9377742854286573
+        },
+        {
+          "id": "EX-B-PULT-MAIN",
+          "y": 4.0327741879077275
+        }
+      ]
+    },
+    {
+      "x": 21.8,
+      "z": 17.77,
+      "layers": [
+        {
+          "id": "EX-B-ROOF-SOFFIT",
+          "y": 3.560483821307047
+        },
+        {
+          "id": "EX-B-PULT-MAIN",
+          "y": 3.6554838114629526
+        }
+      ]
+    }
+  ],
+  "construction": {
+    "mainTopToSoffit_m": 0.095,
+    "canopyTopToSoffit_m": 0.036,
+    "mainProfile": "High forest/low courtyard monopitch. Top X/Y endpoints: (14.55,4.46) and (22.30,3.60); Z7.55–36.95.",
+    "canopyProfile": "Separate opposing shallow pitch: X/Y endpoints (11.60,2.91), (15.20,3.19); Z11.49–36.95.",
+    "overlap": "A narrow X overlap near forest wall contains two roofs separated by over 1m, matching the separate source levels. It is not a coincident legacy sheet."
+  },
+  "limits": [
+    "b-candidate failed whole-frame review because near end width, canopy silhouette and tank composition disagree. Deleting the canopy would contradict source0057.",
+    "No local finish or overlap repair can establish measured roof height, end width, forest veranda projection or tank registration from these perspective views alone.",
+    "Exact photographic anchor measurements are estimates. A future fit must use the current high-forest/low-courtyard main roof vertices and actual RT01 silhouette, not hidden proposals or centreline-only tank anchors."
+  ],
+  "preservation": {
+    "sourcePhotoHashes": true,
+    "allInitializedVertexBuffersAndColors": true,
+    "rawCalibrationViews": true,
+    "changedModelFiles": [],
+    "installedCameraDefaults": false
+  },
+  "checks": {
+    "oneActiveMainSheet": true,
+    "oneActiveCanopySheet": true,
+    "noCoincidentRoofTriangles": true,
+    "independentVerticalIntersections": 6,
+    "lateRoofAdaptersLoaded": true
+  }
+}

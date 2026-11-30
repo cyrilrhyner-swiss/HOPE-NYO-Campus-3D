@@ -1,0 +1,161 @@
+[
+  {
+    "key": "p_0518_0051",
+    "inputs": [
+      {
+        "id": "v15OverlayEnabled",
+        "value": "on"
+      },
+      {
+        "id": "v15OverlayOpacity",
+        "value": "45"
+      },
+      {
+        "id": "v15Fov",
+        "value": "46.00"
+      },
+      {
+        "id": "v15Roll",
+        "value": "0.00"
+      },
+      {
+        "id": "v15Yaw",
+        "value": "-135.25"
+      },
+      {
+        "id": "v15Tilt",
+        "value": "-4.00"
+      },
+      {
+        "id": "v15Eye0",
+        "value": "27.476"
+      },
+      {
+        "id": "v15Eye1",
+        "value": "1.684"
+      },
+      {
+        "id": "v15Eye2",
+        "value": "0.101"
+      },
+      {
+        "id": "v26Target0",
+        "value": "36.802"
+      },
+      {
+        "id": "v26Target1",
+        "value": "2.611"
+      },
+      {
+        "id": "v26Target2",
+        "value": "9.509"
+      }
+    ]
+  },
+  {
+    "key": "p_0518_0055",
+    "inputs": [
+      {
+        "id": "v15OverlayEnabled",
+        "value": "on"
+      },
+      {
+        "id": "v15OverlayOpacity",
+        "value": "45"
+      },
+      {
+        "id": "v15Fov",
+        "value": "46.00"
+      },
+      {
+        "id": "v15Roll",
+        "value": "0.00"
+      },
+      {
+        "id": "v15Yaw",
+        "value": "-119.29"
+      },
+      {
+        "id": "v15Tilt",
+        "value": "0.00"
+      },
+      {
+        "id": "v15Eye0",
+        "value": "25.237"
+      },
+      {
+        "id": "v15Eye1",
+        "value": "2.241"
+      },
+      {
+        "id": "v15Eye2",
+        "value": "6.467"
+      },
+      {
+        "id": "v26Target0",
+        "value": "42.501"
+      },
+      {
+        "id": "v26Target1",
+        "value": "2.241"
+      },
+      {
+        "id": "v26Target2",
+        "value": "16.151"
+      }
+    ]
+  },
+  {
+    "key": "p_0518_0059",
+    "inputs": [
+      {
+        "id": "v15OverlayEnabled",
+        "value": "on"
+      },
+      {
+        "id": "v15OverlayOpacity",
+        "value": "45"
+      },
+      {
+        "id": "v15Fov",
+        "value": "46.00"
+      },
+      {
+        "id": "v15Roll",
+        "value": "0.00"
+      },
+      {
+        "id": "v15Yaw",
+        "value": "-119.08"
+      },
+      {
+        "id": "v15Tilt",
+        "value": "-3.00"
+      },
+      {
+        "id": "v15Eye0",
+        "value": "31.159"
+      },
+      {
+        "id": "v15Eye1",
+        "value": "3.020"
+      },
+      {
+        "id": "v15Eye2",
+        "value": "5.580"
+      },
+      {
+        "id": "v26Target0",
+        "value": "43.885"
+      },
+      {
+        "id": "v26Target1",
+        "value": "3.783"
+      },
+      {
+        "id": "v26Target2",
+        "value": "12.657"
+      }
+    ]
+  }
+]

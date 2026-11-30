@@ -1,0 +1,659 @@
+{
+  "date": "2026-11-17",
+  "pass": 9,
+  "scope": "Read-only close storage/RT02 and office/RT03 camera compatibility review; no new default or geometry installed",
+  "countChange": 0,
+  "decision": "Retain needs_work and current published defaults for both close views. None of the new fits warrants another native trial.",
+  "projection": {
+    "geometryFrame": "V33",
+    "standard": false,
+    "storageAspect": 1.3333333333333333,
+    "implementation": "Same camera basis and mirror convention as hope-photo-camera-fit.js"
+  },
+  "oct26_storage_tank": {
+    "quality": "needs_work",
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "oct26_storage_tank",
+      "photoSha256": "54469f2a0845fdac8d42f2abe1933353b6066750ae4acf7ef6ff2612eed758e5",
+      "photoTitle": "Storage / workshop \u00b7 adjacent tank",
+      "eye": [
+        46.8465952360328,
+        1.5229196044460716,
+        7.212159258811493
+      ],
+      "yaw": -1.1219002500907642,
+      "el": -0.165324445148936,
+      "dist": 6.848539990392111,
+      "fovDeg": 78,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T14:17:53.278Z",
+      "updatedAt": "2026-10-28T15:36:57.473Z",
+      "photoAspect": 1.3333333333333333,
+      "viewport": {
+        "width": 1393,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "sourceOriginal": "dist/assets/media/54469f2a0845fdac8d42f2abe1933353b6066750ae4acf7ef6ff2612eed758e5.jpg",
+    "sourceActualSha256": "54469f2a0845fdac8d42f2abe1933353b6066750ae4acf7ef6ff2612eed758e5",
+    "newEvidence": [
+      "Actual initialized current geometry and visible tank body triangles used, including late paint and pipe-support modules.",
+      "Two depicted near pipe-support endpoints add architectural constraints absent from the previous storage silhouette study.",
+      "A source check updates the far roof corner to approximately(1112,424) and separates the main tank body top from its raised lids/fittings. These manual anchors remain estimates.",
+      "Even architecture-only and tank-weighted fits still disagree substantially on the body silhouette; the mismatch is not a centreline-fit error."
+    ],
+    "runtime": {
+      "initializedBy": "tools/pass9_storage_runtime_dump.cjs, using the current complete main runtime plus current photo detail/camera modules",
+      "parts": [
+        {
+          "id": "tanks-body",
+          "bounds": [
+            17.04139518737793,
+            0.2199999988079071,
+            2.593777894973755,
+            56.833709716796875,
+            2.619999885559082,
+            41.58325958251953
+          ],
+          "rawFloatCount": 2916,
+          "rawFloat32Sha256": "df85c4ce548bfb12d28c502df195a8ecaa50d177097484eefdac675cb47b179e"
+        },
+        {
+          "id": "tanks-rim",
+          "bounds": [
+            17.015615463256836,
+            2.2379629611968994,
+            2.5684263706207275,
+            56.862403869628906,
+            2.7350616455078125,
+            41.611576080322266
+          ],
+          "rawFloatCount": 2916,
+          "rawFloat32Sha256": "f1e29ec6da0449663677f53cf3dcd55a86212a9fb3f47958a20cb9dae449a89e"
+        },
+        {
+          "id": "PHOTO-RIBBED-TANK-SHELLS",
+          "bounds": [
+            17.02334976196289,
+            0.5795679092407227,
+            2.5651838779449463,
+            56.85379409790039,
+            2.4517221450805664,
+            41.61395263671875
+          ],
+          "rawFloatCount": 25920,
+          "rawFloat32Sha256": "b4a16f393d5097bb8b6a05d44e166e364ba41a84177a6ccc480bbc931853a46e"
+        },
+        {
+          "id": "PHOTO-TANK-LIDS",
+          "bounds": [
+            17.899394989013672,
+            2.310185194015503,
+            3.435106039047241,
+            55.9757080078125,
+            2.778209924697876,
+            40.74199676513672
+          ],
+          "rawFloatCount": 2592,
+          "rawFloat32Sha256": "f073dbf339fcfa27f17578283c2d5f4889044ce7e93becd44ac83ed919e3ff8a"
+        },
+        {
+          "id": "R28-STORAGE-WALL-L",
+          "bounds": [
+            52.45370864868164,
+            0,
+            1.6200000047683716,
+            52.61370849609375,
+            2.6500000953674316,
+            6.920000076293945
+          ],
+          "rawFloatCount": 216,
+          "rawFloat32Sha256": "67e4c70c949be9735f72f0e101afcb7c8daa28f1b8605353e570dcfa8efdfcb1"
+        },
+        {
+          "id": "R28-STORAGE-ROOF",
+          "bounds": [
+            52.18370819091797,
+            2.75,
+            1.350000023841858,
+            59.743709564208984,
+            3.1600000858306885,
+            7.190000057220459
+          ],
+          "rawFloatCount": 216,
+          "rawFloat32Sha256": "be7e7860ea4cd92b73ec0810a8ad89489e2bde76713f4e19e2fe185db42774f6"
+        },
+        {
+          "id": "R28-V36-STORE-CORNER-52.533709-6.84",
+          "bounds": [
+            52.44371032714844,
+            0,
+            6.75,
+            52.62371063232422,
+            2.75,
+            6.929999828338623
+          ],
+          "rawFloatCount": 216,
+          "rawFloat32Sha256": "6a7d03f6e0d4d91dc32b0f5b0396e64aac9c7b59db47be8c90dcd3175ee471ec"
+        },
+        {
+          "id": "HOPE-PHOTO-STORAGE-CORNER-TOP-1",
+          "bounds": [
+            52.44371032714844,
+            2.746000051498413,
+            6.75,
+            52.62371063232422,
+            2.996424674987793,
+            6.929999828338623
+          ],
+          "rawFloatCount": 216,
+          "rawFloat32Sha256": "9f649193c39cd90a856ad21da1614dddf146bb30ea3e73bf9cf58163fc69ba3b"
+        },
+        {
+          "id": "HOPE-PHOTO-STORAGE-RT02-WALL-PIER",
+          "bounds": [
+            52.44371032714844,
+            0.12999999523162842,
+            4.150000095367432,
+            52.449710845947266,
+            2.881561756134033,
+            4.349999904632568
+          ],
+          "rawFloatCount": 216,
+          "rawFloat32Sha256": "10a0f44f70d58aa5bf8cc83e3801a7127b9e98c71809a57fc86e67d902a6967e"
+        },
+        {
+          "id": "HOPE-PHOTO-RT02-GROUND-SEATED-PIPE-SUPPORT",
+          "bounds": [
+            50.02993392944336,
+            -0.11800000071525574,
+            6.480000019073486,
+            50.077484130859375,
+            2.6549999713897705,
+            6.53000020980835
+          ],
+          "rawFloatCount": 360,
+          "rawFloat32Sha256": "1b31d8b55c67c368240cf434f11ca387b8fc8e95df934cf70393d880d4fb6c54"
+        },
+        {
+          "id": "HOPE-PHOTO-RT02-ROUNDED-SUPPORT-PAD",
+          "bounds": [
+            49.8951530456543,
+            -0.16899999976158142,
+            6.342894554138184,
+            50.21371078491211,
+            -0.11500000208616257,
+            6.665735244750977
+          ],
+          "rawFloatCount": 1728,
+          "rawFloat32Sha256": "7731458109c57dc2a58e0c90b24d3a6ae528aa163c48eb0eeaf02601c16b47e0"
+        }
+      ],
+      "actualRT02BodyVertices": {
+        "uniqueCount": 37,
+        "bounds": [
+          [
+            49.68370819091797,
+            0.2199999988079071,
+            2.6166718006134033
+          ],
+          [
+            51.88370895385742,
+            2.549999952316284,
+            4.783328056335449
+          ]
+        ],
+        "sha256": "dc9122a7cb16e42d5395f2c5a7a67e93f20a43438740857cdbf75676bae51fae"
+      },
+      "bodyRadiusMetres": 1.1,
+      "bodyBaseY": 0.22,
+      "bodyTopY": 2.55
+    },
+    "sourceAnchors": [
+      {
+        "name": "high storage roof near corner",
+        "worldV33": [
+          52.183709,
+          3.16,
+          7.19
+        ],
+        "sourceUV": [
+          0.206,
+          0.079
+        ],
+        "sourcePixelsApprox": [
+          329.59999999999997,
+          94.8
+        ]
+      },
+      {
+        "name": "low storage roof far corner",
+        "worldV33": [
+          52.183709,
+          2.75,
+          1.35
+        ],
+        "sourceUV": [
+          0.695,
+          0.353
+        ],
+        "sourcePixelsApprox": [
+          1112.0,
+          423.59999999999997
+        ]
+      },
+      {
+        "name": "near mint pier ground",
+        "worldV33": [
+          52.533709,
+          0.0,
+          6.84
+        ],
+        "sourceUV": [
+          0.289,
+          0.658
+        ],
+        "sourcePixelsApprox": [
+          462.4,
+          789.6
+        ]
+      },
+      {
+        "name": "near mint pier top/roof underside",
+        "worldV33": [
+          52.533709,
+          3.006,
+          6.84
+        ],
+        "sourceUV": [
+          0.276,
+          0.172
+        ],
+        "sourcePixelsApprox": [
+          441.6,
+          206.39999999999998
+        ]
+      },
+      {
+        "name": "near pipe support top",
+        "worldV33": [
+          50.053709,
+          2.655,
+          6.505
+        ],
+        "sourceUV": [
+          0.395,
+          0.184
+        ],
+        "sourcePixelsApprox": [
+          632.0,
+          220.79999999999998
+        ]
+      },
+      {
+        "name": "near pipe support ground",
+        "worldV33": [
+          50.053709,
+          -0.118,
+          6.505
+        ],
+        "sourceUV": [
+          0.409,
+          0.912
+        ],
+        "sourcePixelsApprox": [
+          654.4,
+          1094.4
+        ]
+      }
+    ],
+    "sourceBodyBBoxApprox": [
+      0.588,
+      0.363,
+      0.805,
+      0.685
+    ],
+    "sourceBodyBBoxNotes": "Main body envelope; raised lids/upper fittings are excluded. Earlier .345 top bound included more upper fitting/cover detail; revised .363 body top is approximate. Neither top-bound choice resolves the large left/width mismatch.",
+    "fitMethod": {
+      "solver": "scipy.optimize.least_squares, project exact current body vertices then compare full silhouette min/max",
+      "multiStartsPerVariant": 23,
+      "bounds": [
+        [
+          42,
+          1.05,
+          6.95,
+          -1.8,
+          -0.5,
+          50,
+          -8
+        ],
+        [
+          51,
+          2.3,
+          11,
+          -0.2,
+          0.5,
+          120,
+          8
+        ]
+      ],
+      "variantWeights": {
+        "architecture_only": "Six architectural points; tank body is an unused holdout",
+        "balanced": "Six architectural points and four tank body envelope sides equally weighted",
+        "tank_weighted": "Body envelope residual weight3; architectural points remain weight1"
+      },
+      "worldAndPhotoAnchorLimits": "Source/world correspondences and geometry are photo-informed, not a measured survey. Multiple source pixel coordinates have tens of pixels of uncertainty."
+    },
+    "rejectedFits": {
+      "architecture_only": {
+        "pose": {
+          "eye": [
+            48.60843016068579,
+            2.286067457845999,
+            6.990554263274744
+          ],
+          "yaw": -0.9817698499876136,
+          "el": 0.3044315158399168,
+          "fovDeg": 89.79886445491125,
+          "rollDeg": 6.5224631789830365,
+          "geometryFrame": "V33",
+          "dist": 6.848539990392111
+        },
+        "bbox": [
+          0.5303862085159746,
+          0.3068975177333047,
+          0.8436303225228062,
+          0.7283051212231796
+        ],
+        "cornerProjections": [
+          [
+            0.20332491824221588,
+            0.1086739753464736
+          ],
+          [
+            0.6948556793426314,
+            0.3278375962834759
+          ],
+          [
+            0.28888697987695844,
+            0.621137820700532
+          ],
+          [
+            0.2661734039458512,
+            0.17768847217812117
+          ],
+          [
+            0.41080204398479087,
+            0.17670453333297204
+          ],
+          [
+            0.3924701744641177,
+            0.9239774786570195
+          ]
+        ],
+        "architectureErrorsPx": [
+          [
+            -4.2801308124545745,
+            35.608770415768326
+          ],
+          [
+            -0.23091305178972732,
+            -30.194884459828874
+          ],
+          [
+            -0.180832196866465,
+            -44.2346151593616
+          ],
+          [
+            -15.722553686638108,
+            6.826166613745421
+          ],
+          [
+            25.283270375665357,
+            -8.754560000433553
+          ],
+          [
+            -26.44772085741165,
+            14.372974388423376
+          ]
+        ],
+        "bodyBBoxErrorsPx": [
+          -92.18206637444055,
+          -67.32297872003434,
+          61.80851603648989,
+          51.96614546781544
+        ],
+        "projectedBodyWidth": 0.3132441140068316,
+        "sourceBodyWidth": 0.21700000000000008,
+        "bodyWidthRatio": 1.4435212627042926,
+        "accepted": false,
+        "installCameraDefault": false
+      },
+      "balanced": {
+        "pose": {
+          "eye": [
+            48.730537689015605,
+            2.2807224381279774,
+            6.98350018820476
+          ],
+          "yaw": -0.9583747301084674,
+          "el": 0.31187656516984746,
+          "fovDeg": 94.06310673765725,
+          "rollDeg": 6.145029119433456,
+          "geometryFrame": "V33",
+          "dist": 6.848539990392111
+        },
+        "bbox": [
+          0.527740652028259,
+          0.3139078495763363,
+          0.8242025517037447,
+          0.7126663744282618
+        ],
+        "cornerProjections": [
+          [
+            0.2026896334932372,
+            0.11867129104865792
+          ],
+          [
+            0.677308524399268,
+            0.3333878603375723
+          ],
+          [
+            0.29599413926783524,
+            0.6198157706802762
+          ],
+          [
+            0.2671800524088843,
+            0.1888743802831872
+          ],
+          [
+            0.41567421556008555,
+            0.18041913996940384
+          ],
+          [
+            0.40239503131566745,
+            0.9170288757745702
+          ]
+        ],
+        "architectureErrorsPx": [
+          [
+            -5.2965864108204475,
+            47.60554925838951
+          ],
+          [
+            -28.306360961171073,
+            -23.534567594913234
+          ],
+          [
+            11.190622828536423,
+            -45.82107518366865
+          ],
+          [
+            -14.11191614578513,
+            20.24925633982466
+          ],
+          [
+            33.07874489613685,
+            -4.297032036715387
+          ],
+          [
+            -10.567949894932038,
+            6.034650929484142
+          ]
+        ],
+        "bodyBBoxErrorsPx": [
+          -96.41495675478549,
+          -58.91058050839646,
+          30.72408272599141,
+          33.19964931391404
+        ],
+        "projectedBodyWidth": 0.29646189967548564,
+        "sourceBodyWidth": 0.21700000000000008,
+        "bodyWidthRatio": 1.3661838694722837,
+        "accepted": false,
+        "installCameraDefault": false
+      },
+      "tank_weighted": {
+        "pose": {
+          "eye": [
+            48.80376934190154,
+            2.2744012566801453,
+            7.0663957828189785
+          ],
+          "yaw": -0.9630647005795789,
+          "el": 0.294650325682656,
+          "fovDeg": 97.65427730050472,
+          "rollDeg": 3.530472702869672,
+          "geometryFrame": "V33",
+          "dist": 6.848539990392111
+        },
+        "bbox": [
+          0.5398072419854661,
+          0.3276031044657942,
+          0.8143386955280822,
+          0.6999818869985932
+        ],
+        "cornerProjections": [
+          [
+            0.22879862101662302,
+            0.17073125956438373
+          ],
+          [
+            0.668255881119612,
+            0.34226897168732273
+          ],
+          [
+            0.32187915777536524,
+            0.6327466199747185
+          ],
+          [
+            0.2876004608024053,
+            0.2316704603290185
+          ],
+          [
+            0.44269178570329004,
+            0.21440582904102323
+          ],
+          [
+            0.43894009160434383,
+            0.9142846695976323
+          ]
+        ],
+        "architectureErrorsPx": [
+          [
+            36.47779362659684,
+            110.07751147726047
+          ],
+          [
+            -42.79059020862075,
+            -12.877233975212699
+          ],
+          [
+            52.606652440584426,
+            -30.304056030337854
+          ],
+          [
+            18.56073728384846,
+            71.60455239482222
+          ],
+          [
+            76.30685712526403,
+            36.486994849227884
+          ],
+          [
+            47.90414656695017,
+            2.7416035171587527
+          ]
+        ],
+        "bodyBBoxErrorsPx": [
+          -77.10841282325411,
+          -42.47627464104693,
+          14.941912844931515,
+          17.978264398311783
+        ],
+        "projectedBodyWidth": 0.2745314535426161,
+        "sourceBodyWidth": 0.21700000000000008,
+        "bodyWidthRatio": 1.265121905726341,
+        "accepted": false,
+        "installCameraDefault": false
+      }
+    },
+    "rejectedFitSummary": "Architecture-only body is .313frame wide versus source .217; its left edge is92px too far left and top67px too high in1600\u00d71200. Balanced fit remains .296frame wide, left96px too far left. Tank-weighted fit still leaves width .275frame and moves the near roof corner approximately110px down. Strong fitting residual alone does not qualify any view as good.",
+    "additionalModelDetailObservation": {
+      "source": "Visible front concrete base face in the retained full-resolution image",
+      "approxSourcePixels": {
+        "bodyTop": 445,
+        "bodyBottom": 817,
+        "baseFrontTop": 860,
+        "baseFrontBottom": 947
+      },
+      "relativeVerticalThicknessApprox": 0.23387096774193547,
+      "currentModelBaseToBodyHeightRatio": 0.09442060085836909,
+      "conclusion": "The displayed base appears deeper relative to the tank body than the current schematic base. This is an observational proportion mismatch, not a dimension inferred for construction. Perspective and ground level prevent assigning an exact corrected height.",
+      "action": "No tank/base height, footprint or site level changed to force the camera."
+    },
+    "preservation": {
+      "sourcePhotoHash": true,
+      "exactEmbeddedRawCameraRetained": true,
+      "appEditsByThisReview": [],
+      "sourcePhotoEdits": []
+    }
+  },
+  "oct26_office_tank": {
+    "quality": "needs_work",
+    "report": "tools/pass9_office_tank_diagnostic.json",
+    "decision": "Corrected long-Z roof-edge identity and actual complete RT03 body/rim do not solve the joint framing. Architecture-only body appears too far left and too wide; balanced fit still displaces tank/window/pier. No installed camera change.",
+    "newEvidence": "The source near roof corner connects rightward to the LONG courtyard eave, not the short roof-end edge. Actual local body Y.29\u20132.62 matches the earlier ideal body extent; ribbed band height alone was not the whole body.",
+    "independentReviewCompleted": true
+  },
+  "aEnd66And69": {
+    "decision": "No repeated trial without new structural/set-out evidence; retain prior pass7 blockers and current published cameras.",
+    "sourceReview": "0066 source was inspected; no identity or safe roof/footprint correction established.",
+    "priorEvidence": "tools/pass7_storage_and_a_end_review.json"
+  },
+  "preservation": {
+    "installedCameraDefaults": false,
+    "changedAppFilesByThisReview": [],
+    "originalImagesRetained": true,
+    "rawCalibrationsRetained": true
+  }
+}

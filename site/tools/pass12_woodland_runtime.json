@@ -1,0 +1,422 @@
+{
+  "meshes": [
+    {
+      "id": "EX-Bveranda_roof",
+      "bounds": [
+        11.600000381469727,
+        2.9100000858306885,
+        11.489999771118164,
+        15.199999809265137,
+        3.190000057220459,
+        36.95000076293945
+      ],
+      "canRender": true,
+      "cat": "existing",
+      "roof": true
+    },
+    {
+      "id": "R28-KITCHEN-VERANDA-ROOF",
+      "bounds": [
+        -11.920000076293945,
+        2.630000114440918,
+        43.849998474121094,
+        -1.1200000047683716,
+        2.7200000286102295,
+        45.150001525878906
+      ],
+      "canRender": true,
+      "cat": "existing",
+      "roof": true
+    },
+    {
+      "id": "V57-KITCHEN-FRONT-ROOF-COLLECTOR",
+      "bounds": [
+        -11.961906433105469,
+        2.3850955963134766,
+        43.81438064575195,
+        -11.695094108581543,
+        2.714644193649292,
+        53.700340270996094
+      ],
+      "canRender": true,
+      "cat": "details",
+      "roof": false
+    },
+    {
+      "id": "HOPE-PHOTO-KITCHEN-VERANDA-CORNER-WEST",
+      "bounds": [
+        -11.602334976196289,
+        0,
+        43.94599914550781,
+        -11.537664413452148,
+        2.630000114440918,
+        44.013999938964844
+      ],
+      "canRender": true,
+      "cat": "existing",
+      "roof": false
+    }
+  ],
+  "collector": {
+    "source": "IMG-20260515-WA0052.jpg and user-marked kitchen view",
+    "points": [
+      [
+        -11.92,
+        2.66,
+        43.85
+      ],
+      [
+        -11.75,
+        2.63,
+        44.05
+      ],
+      [
+        -11.75,
+        2.56,
+        45.38
+      ],
+      [
+        -11.75,
+        2.49,
+        45.61
+      ],
+      [
+        -11.75,
+        2.44,
+        53.7
+      ]
+    ],
+    "status": "Photo-informed visible pipe at the front veranda roof. Route, fall, fittings and destination remain approximate and require site verification; no tank connection is asserted."
+  },
+  "sources": {
+    "p_0515_0025": {
+      "originalRecord": {
+        "photoKey": "p_0515_0025",
+        "photoSha256": "5864993814f064e43ae50930501f66931047beb99a3461a3d03d3dc2682a968d",
+        "photoTitle": "Woodland / cultivation · 0515-0025",
+        "eye": [
+          -6.840125959919557,
+          1.8856257943610073,
+          19.481413840461943
+        ],
+        "yaw": -1.8959057159423827,
+        "el": -0.009031781005859505,
+        "dist": 12.663699502390502,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-24T07:58:42.350Z",
+        "updatedAt": "2026-10-24T07:58:42.351Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceOriginal": "assets/media/5864993814f064e43ae50930501f66931047beb99a3461a3d03d3dc2682a968d.jpg",
+      "sourceActualSha256": "5864993814f064e43ae50930501f66931047beb99a3461a3d03d3dc2682a968d",
+      "sourceSize": [
+        2560,
+        1182
+      ]
+    },
+    "p_0515_0029": {
+      "originalRecord": {
+        "photoKey": "p_0515_0029",
+        "photoSha256": "31b23263fc860287a607826813a4523568935771ec1b823ee7a999ba7b87cef0",
+        "photoTitle": "Woodland / cultivation · 0515-0029",
+        "eye": [
+          -8.623615613933513,
+          3.651481496101851,
+          21.25180203051249
+        ],
+        "yaw": -1.7698481628417966,
+        "el": 0.08266328125000004,
+        "dist": 13.945658970144553,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-24T07:59:13.062Z",
+        "updatedAt": "2026-10-24T07:59:13.063Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceOriginal": "assets/media/31b23263fc860287a607826813a4523568935771ec1b823ee7a999ba7b87cef0.jpg",
+      "sourceActualSha256": "31b23263fc860287a607826813a4523568935771ec1b823ee7a999ba7b87cef0",
+      "sourceSize": [
+        2560,
+        1182
+      ]
+    },
+    "p_0515_0046": {
+      "originalRecord": {
+        "photoKey": "p_0515_0046",
+        "photoSha256": "da6fad0a733ab2f678b879e54b30fdc231cb89c5047ec6bcd7282cc28c0e0f69",
+        "photoTitle": "Woodland edge · 0515-0046",
+        "eye": [
+          3.0447146851340605,
+          0.7621857818843738,
+          7.769728562121408
+        ],
+        "yaw": -3.0216989364624025,
+        "el": -0.10590603637695305,
+        "dist": 16.439733874562354,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-24T07:59:33.043Z",
+        "updatedAt": "2026-10-24T07:59:33.044Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceOriginal": "assets/media/da6fad0a733ab2f678b879e54b30fdc231cb89c5047ec6bcd7282cc28c0e0f69.jpg",
+      "sourceActualSha256": "da6fad0a733ab2f678b879e54b30fdc231cb89c5047ec6bcd7282cc28c0e0f69",
+      "sourceSize": [
+        2560,
+        1182
+      ]
+    },
+    "p_0515_0047": {
+      "originalRecord": {
+        "photoKey": "p_0515_0047",
+        "photoSha256": "7cdd934cfcef2c37b818d91fcf8a61f5b582e14570d8a7d9e47f5e22c81a5891",
+        "photoTitle": "Woodland and fence · 0515-0047",
+        "eye": [
+          -6.7140863361513325,
+          2.2609874854432443,
+          3.8335223142256964
+        ],
+        "yaw": -1.6188219524840495,
+        "el": 0.026799459656492653,
+        "dist": 12.613237373915338,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-24T07:59:57.894Z",
+        "updatedAt": "2026-10-25T18:57:36.527Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceOriginal": "assets/media/7cdd934cfcef2c37b818d91fcf8a61f5b582e14570d8a7d9e47f5e22c81a5891.jpg",
+      "sourceActualSha256": "7cdd934cfcef2c37b818d91fcf8a61f5b582e14570d8a7d9e47f5e22c81a5891",
+      "sourceSize": [
+        2560,
+        1182
+      ]
+    },
+    "p_0515_0049": {
+      "originalRecord": {
+        "photoKey": "p_0515_0049",
+        "photoSha256": "8556783cd2c81b3581d902a55cdfb471a8679e6baa0826765e5801af46351593",
+        "photoTitle": "Block B veranda toward woodland · 0515-0049",
+        "eye": [
+          13.221374064598571,
+          1.5580695985215027,
+          24.443932059498042
+        ],
+        "yaw": 1.4798338929824197,
+        "el": 0.05037380990115377,
+        "dist": 0.45816184847367925,
+        "fovDeg": 70,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-25T18:58:36.358Z",
+        "updatedAt": "2026-10-25T18:58:36.359Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceOriginal": "assets/media/8556783cd2c81b3581d902a55cdfb471a8679e6baa0826765e5801af46351593.jpg",
+      "sourceActualSha256": "8556783cd2c81b3581d902a55cdfb471a8679e6baa0826765e5801af46351593",
+      "sourceSize": [
+        2560,
+        1182
+      ]
+    },
+    "p_0515_0075": {
+      "originalRecord": {
+        "photoKey": "p_0515_0075",
+        "photoSha256": "4af59387b3297013b632cd186fcd59b018debcd3ac8bb26c559d8de332e2078e",
+        "photoTitle": "Woodland edge / circulation · 0515-0075",
+        "eye": [
+          12.692667468292989,
+          1.5754238448646307,
+          23.49909644146874
+        ],
+        "yaw": 1.6358189514160166,
+        "el": -0.1369495361328125,
+        "dist": 6.772367513541249,
+        "fovDeg": 70,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-24T08:02:23.093Z",
+        "updatedAt": "2026-10-25T19:04:39.796Z",
+        "photoAspect": 1.3333333333333333,
+        "viewport": {
+          "width": 235,
+          "height": 176
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceOriginal": "assets/media/4af59387b3297013b632cd186fcd59b018debcd3ac8bb26c559d8de332e2078e.jpg",
+      "sourceActualSha256": "4af59387b3297013b632cd186fcd59b018debcd3ac8bb26c559d8de332e2078e",
+      "sourceSize": [
+        2560,
+        1920
+      ]
+    }
+  },
+  "photoPose": {
+    "geometryFrame": "V33",
+    "photoKey": "p_0515_0049",
+    "photoSha256": "8556783cd2c81b3581d902a55cdfb471a8679e6baa0826765e5801af46351593",
+    "photoTitle": "Block B veranda toward woodland · 0515-0049",
+    "eye": [
+      13.221374064598571,
+      1.5580695985215027,
+      24.443932059498042
+    ],
+    "yaw": 1.4798338929824197,
+    "el": 0.05037380990115377,
+    "dist": 0.45816184847367925,
+    "fovDeg": 70,
+    "rollDeg": 0,
+    "notes": "",
+    "createdAt": "2026-10-25T18:58:36.358Z",
+    "updatedAt": "2026-11-17T07:42:27.705Z",
+    "photoAspect": 2.1658206429780034,
+    "viewport": {
+      "width": 1200,
+      "height": 800
+    },
+    "viewState": {
+      "roof": true,
+      "roofA": true,
+      "roofB": true,
+      "roofNew": true,
+      "trees": true,
+      "photo": true,
+      "furniture": true,
+      "tanks": true,
+      "section": {
+        "enabled": false,
+        "axis": "y",
+        "value": 2.4,
+        "reverse": false,
+        "includeSite": false
+      }
+    }
+  }
+}

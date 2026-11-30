@@ -25,9 +25,12 @@ function parse(h,parent){for(const m of h.matchAll(/<([a-z0-9]+)\b([^>]*)>/gi)){
 function query(q){if(q.includes(' '))q=q.split(/\s+/).at(-1);if(q.startsWith('#'))return ids.has(q.slice(1))?[ids.get(q.slice(1))]:[];if(q.startsWith('[')){let m=q.match(/^\[([^=\]]+)(?:=["']?([^"'\]]+)["']?)?\]$/);if(m)return els.filter(e=>m[2]===undefined?Object.hasOwn(e.attrs,m[1]):e.attrs[m[1]]===m[2]);}if(q.startsWith('.'))return els.filter(e=>e.className.split(' ').includes(q.slice(1)));return []}
 document={getElementById:id=>ids.get(id)||null,createElement:t=>new El(t),querySelector:q=>query(q)[0]||null,querySelectorAll:query,addEventListener(){},removeEventListener(){},dispatchEvent(){},baseURI:'https://example.test/',body:new El('body'),head:new El('head'),documentElement:new El('html'),readyState:'complete',fullscreenElement:null};parse(html,document.body);document.documentElement._html=html;
 const localStorage={getItem:()=>null,setItem(){},removeItem(){}};let tasks=[];let context={console,document,localStorage,sessionStorage:localStorage,navigator:{userAgent:'Node test',maxTouchPoints:0},location:{href:'https://example.test/',origin:'https://example.test',protocol:'https:'},performance:{now:()=>1},atob:s=>Buffer.from(s,'base64').toString('binary'),btoa:s=>Buffer.from(s,'binary').toString('base64'),TextDecoder,TextEncoder,URL,URLSearchParams,Blob,Float32Array,Uint8Array,Uint32Array,Float64Array,ArrayBuffer,Math,Date,Map,Set,JSON,Number,requestAnimationFrame:f=>{tasks.push(f);return tasks.length},cancelAnimationFrame(){},setTimeout(){return 1},clearTimeout(){},setInterval(){return 1},clearInterval(){},Image:class{set src(v){this._src=v}addEventListener(){}},CustomEvent:class{constructor(type,init){this.type=type;Object.assign(this,init)}},ResizeObserver:class{observe(){}},MutationObserver:class{observe(){}},devicePixelRatio:1,innerWidth:1200,innerHeight:800,matchMedia:()=>({matches:false,addEventListener(){}}),addEventListener(){},removeEventListener(){},dispatchEvent(){},getComputedStyle:()=>({display:'block',getPropertyValue:()=>''}),confirm:()=>false,alert(){}};context.window=context;context.globalThis=context;vm.createContext(context);
-const scripts=[...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m=>!m[1].includes('application/json')).map(m=>m[2]);
-for(let i=0;i<scripts.length;i++){try{vm.runInContext(i===4?scripts[i].replace(/\}\)\(\);\s*$/, 'redrawNow=()=>{};v8Wake=()=>{};window.__audit={meshes,canRender,hopeCpuRoom,hopeRoomIndex,hopeSourcePositions,hopeRoomPowers,hopeWindowPower,FS,state,hopeLampGeometry,hopeLightRooms,v24KeyLight,v24LightMatrix,hopeSolarDirect,hopeSolarDaylight,hopeEffectiveDaylight,shadowState,v8UpdateShadows};})();'):scripts[i],context,{timeout:30000,filename:'hope-script-'+i+'.js'})}catch(e){console.error(e.stack);process.exit(1)}}
+const scripts=[...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m=>!m[1].includes('application/json')).map(require('./model-script-source.cjs'));
+for(let i=0;i<scripts.length;i++){try{vm.runInContext(scripts[i].includes('function drawCpu()')?scripts[i].replace(/\}\)\(\);\s*$/, 'redrawNow=()=>{};v8Wake=()=>{};window.__audit={meshes,canRender,hopeCpuRoom,hopeRoomIndex,hopeSourcePositions,hopeRoomPowers,hopeWindowPower,FS,state,hopeLampGeometry,hopeLightRooms,v24KeyLight,v24LightMatrix,hopeSolarDirect,hopeSolarDaylight,hopeEffectiveDaylight,shadowState,v8UpdateShadows};})();'):scripts[i],context,{timeout:120000,filename:'hope-script-'+i+'.js'})}catch(e){console.error(e.stack);process.exit(1)}}
 console.log('All five complete scripts initialized with original mesh data.');
+// The historical source loader only reads inline code and the authored model
+// data. Load the current software shadow module as the browser does via defer.
+vm.runInContext(fs.readFileSync(path.join(__dirname,'../dist/assets/hope-sun-shadow-fallback-v124.js'),'utf8'),context);
 
 
 const a=context.__audit,assert=require('node:assert/strict');
@@ -35,7 +38,7 @@ assert(a,'render audit');
 const close=(x,y,e=1e-6)=>assert(Math.abs(x-y)<e,`${x} != ${y}`);
 const baseline=Array.from(a.v24KeyLight()),matrix=Array.from(a.v24LightMatrix());
 assert.equal(context.hopeSunRender.get().backend,'Canvas2D');
-assert.equal(context.hopeSunRender.get().shadowsAvailable,false);
+assert.equal(context.hopeSunRender.get().shadowsAvailable,true,'software shadow map available without WebGL');
 let sun={enabled:true,altitude:0,azimuth:0,northOffset:0,shadows:true};
 context.hopeSunSimulation={get:()=>sun};
 close(a.v24KeyLight()[0],0);close(a.v24KeyLight()[1],0);close(a.v24KeyLight()[2],-1);
@@ -50,7 +53,7 @@ sun.enabled=false;assert.deepEqual(Array.from(a.v24KeyLight()),baseline);assert.
 const source=a.v8UpdateShadows.toString();let passSun={enabled:true,altitude:20,azimuth:80,northOffset:0,shadows:true},updates=0;
 const ss={key:'',size:1024,program:{},fbo:{},matrix:null};const noop=()=>{};
 const g=new Proxy({},{get:()=>noop});
-const env={gl:g,hopeSunRenderState:()=>passSun,renderPresets:{balanced:{shadow:1024}},renderQuality:'balanced',renderStats:{shadowPasses:0},shadowState:ss,v8ShadowTarget:()=>true,v24LightMatrix:()=>[passSun.azimuth,passSun.altitude,passSun.northOffset],section:{enabled:false},aPhotoCoord:0,aNorm:1,materialFor:()=>0};
+const env={gl:g,hopeSunRenderState:()=>passSun,renderPresets:{balanced:{shadow:1024}},renderQuality:'balanced',renderStats:{shadowPasses:0},shadowState:ss,v8ShadowTarget:()=>true,v24LightMatrix:()=>[passSun.azimuth,passSun.altitude,passSun.northOffset],section:{enabled:false},aPhotoCoord:0,aNorm:1,materialFor:()=>0,v8WhiteTexture:()=>({})};
 env.window={};vm.createContext(env);vm.runInContext(source,env);
 assert.equal(env.v8UpdateShadows([]),true);assert.equal(env.renderStats.shadowPasses,1);
 assert.equal(env.v8UpdateShadows([]),true);assert.equal(env.renderStats.shadowPasses,1,'unchanged sun reuses cache');

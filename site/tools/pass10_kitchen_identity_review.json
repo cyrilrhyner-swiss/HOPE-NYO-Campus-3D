@@ -1,0 +1,758 @@
+{
+  "date": "2026-11-17",
+  "pass": 10,
+  "scope": [
+    "wa27_0022",
+    "oct26_kitchen_flues"
+  ],
+  "status": "Both remain needs_work; new source wall identity established, global opening/flue registration unresolved.",
+  "newVerifiedSourceIdentity": {
+    "claim": "The left brick wall in WA22 is the same photographed wall face as the brick panel behind/above the October cooking vessels.",
+    "method": "Mutual SIFT/CLAHE source-to-source matching plus visual review of distinct brick and mortar chips.",
+    "strictMutualMatches": 14,
+    "strictHomographyInliers": 14,
+    "strictInlierRatio": 1.0,
+    "medianReprojectionPxAtAnalysisResolution": 1.1058080196380615,
+    "uniqueSourceInliers": 14,
+    "uniqueTargetInliers": 14,
+    "sourceInlierSpreadOfBrickMask": 0.0760574389483489,
+    "targetInlierSpreadOfBrickMask": 0.17021866751062162,
+    "relaxedInliers": 40,
+    "visualEvidence": "docs/qa/pass10-kitchen-brick-correspondences.jpg",
+    "globalOrientationCaution": "Literal shared wall texture identifies the photographed face, but does not independently establish its global modeled X/Z plane or verify the existing vessel placement."
+  },
+  "wa27_0022": {
+    "sourceOriginalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "wa27_0022",
+      "photoSha256": "b6eb4da070adfd4f63f549028f4292990186c53ced83a446d08ac516552be633",
+      "photoTitle": "Current kitchen \u00b7 cooking room",
+      "eye": [
+        -11.539219406003749,
+        1.5220386513444923,
+        49.71252999573418
+      ],
+      "yaw": -1.5397888208732784,
+      "el": 0.03663236697543553,
+      "dist": 3.3321884512956372,
+      "fovDeg": 75,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T15:45:26.213Z",
+      "updatedAt": "2026-10-29T15:15:50.214Z",
+      "photoAspect": 0.75,
+      "viewport": {
+        "width": 784,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "confirmedObservations": [
+      "Two cooking vessels on image-left adjoin the newly matched wall face.",
+      "The distant blue leaf is solid with a middle rail, inside a green frame; it must not be assumed to be the barred front double entrance.",
+      "The near right leaf has a glazed/barred upper panel, brown inner trim, solid lower panel and interior silver latch."
+    ],
+    "frontEntryHypothesis": {
+      "status": "Unconfirmed; not used to install a camera.",
+      "sourceComparison": "Near leaf broadly resembles a front double member, but opposite-face paint/hardware and partial occlusion prevent a unique correspondence.",
+      "strictBlueLeafMatches": 4,
+      "homographyIdentityAccepted": false
+    },
+    "tentativeMetricTransfer": {
+      "file": "tools/pass10_kitchen_transfer_camera.json",
+      "basis": "Map the strict source-to-source brick matches through the previously accepted approximate cooking camera onto assumed modeled north wall Z54.08, then solve planar camera candidates.",
+      "bestPlateOnlyPose": {
+        "eye": [
+          -6.74199459772354,
+          1.0947230500617928,
+          51.0855960129791
+        ],
+        "yaw": -1.638287841493107,
+        "el": -0.05464242392426648,
+        "fovDeg": 109.5,
+        "rollDeg": 0.5509281563541832,
+        "rmsPixels": 1.813605775740177,
+        "positiveDepth": true,
+        "insideShellWithStandingEye": false,
+        "geometryFrame": "V33",
+        "dist": 3.3321884512956372
+      },
+      "recommendedForDefault": false,
+      "whyNot": "Plate fit alone inherits approximate geometry/calibration and puts the eye inside the room, not at a verified photographed threshold. The near leaf, distant solid doors, far wall corner and drain remain independent unresolved holdouts."
+    }
+  },
+  "oct26_kitchen_flues": {
+    "sourceOriginalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "oct26_kitchen_flues",
+      "photoSha256": "9dfc5f6b1024a4efc80566cf607f1d5084f7afb0dd34d093486be99edb6e0461",
+      "photoTitle": "Current kitchen \u00b7 metal exhaust ducts",
+      "eye": [
+        -1.9307509077214746,
+        1.332902413704281,
+        50.37562727731118
+      ],
+      "yaw": -2.9896194786766923,
+      "el": 0.1542462594830407,
+      "dist": 2.5118468062236436,
+      "fovDeg": 70,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-29T05:55:56.200Z",
+      "updatedAt": "2026-10-29T05:55:56.201Z",
+      "photoAspect": 0.75,
+      "viewport": {
+        "width": 784,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "targetsSearched": 12,
+    "strictMaximumMutualMatches": 7,
+    "strictMaximumHomographyInliers": 4,
+    "relaxedMaximumHomographyInliers": 6,
+    "acceptedIdentityHomographies": 0,
+    "decision": "No reliable unique brick match to an interior or exterior kitchen view; retain unknown wall/side and do not add globally positioned flues.",
+    "stillSupportedVisibleDetail": [
+      "Two adjacent shiny cylindrical metal risers with circumferential joints.",
+      "One visible lower elbow enters the wall; a dark low access hatch lies at image-left."
+    ],
+    "notEstablished": [
+      "Specific wall face/global equipment coordinates",
+      "Diameter, spacing, length and wall offset in metres",
+      "Hidden rising route, penetration, terminal/cap or one-to-one vessel connection"
+    ]
+  },
+  "sourceFilesAndExactRawRecords": {
+    "wa27_0020": {
+      "asset": "dist/assets/media/b933af454addc06145ae1f3adfb38ede09d8d84f5bdaef662cc03cb5ead1584b.jpg",
+      "sha256": "b933af454addc06145ae1f3adfb38ede09d8d84f5bdaef662cc03cb5ead1584b",
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "wa27_0020",
+        "photoSha256": "b933af454addc06145ae1f3adfb38ede09d8d84f5bdaef662cc03cb5ead1584b",
+        "photoTitle": "Current kitchen \u00b7 garden side",
+        "eye": [
+          2.1017346352899953,
+          1.7089468700114194,
+          40.57077165278561
+        ],
+        "yaw": 2.9788992721907395,
+        "el": -0.02665711106332868,
+        "dist": 10.919698035676863,
+        "fovDeg": 75,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-28T15:44:17.722Z",
+        "updatedAt": "2026-10-28T15:44:17.723Z",
+        "photoAspect": 1.3333333333333333,
+        "viewport": {
+          "width": 1393,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      }
+    },
+    "wa27_0021": {
+      "asset": "dist/assets/media/ff79e8ce34519ad0b3c63e74b9874f3d674c17f36cd08a10075ceb0f7622ab05.jpg",
+      "sha256": "ff79e8ce34519ad0b3c63e74b9874f3d674c17f36cd08a10075ceb0f7622ab05",
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "wa27_0021",
+        "photoSha256": "ff79e8ce34519ad0b3c63e74b9874f3d674c17f36cd08a10075ceb0f7622ab05",
+        "photoTitle": "Current kitchen \u00b7 blue doors",
+        "eye": [
+          -14.009224318619225,
+          2.132643872621942,
+          41.23773250646852
+        ],
+        "yaw": -2.0302054078145204,
+        "el": 0.04837952388786371,
+        "dist": 8.946195761147592,
+        "fovDeg": 75,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-28T15:44:57.608Z",
+        "updatedAt": "2026-10-28T15:44:57.609Z",
+        "photoAspect": 0.75,
+        "viewport": {
+          "width": 784,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      }
+    },
+    "wa27_0022": {
+      "asset": "dist/assets/media/b6eb4da070adfd4f63f549028f4292990186c53ced83a446d08ac516552be633.jpg",
+      "sha256": "b6eb4da070adfd4f63f549028f4292990186c53ced83a446d08ac516552be633",
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "wa27_0022",
+        "photoSha256": "b6eb4da070adfd4f63f549028f4292990186c53ced83a446d08ac516552be633",
+        "photoTitle": "Current kitchen \u00b7 cooking room",
+        "eye": [
+          -11.539219406003749,
+          1.5220386513444923,
+          49.71252999573418
+        ],
+        "yaw": -1.5397888208732784,
+        "el": 0.03663236697543553,
+        "dist": 3.3321884512956372,
+        "fovDeg": 75,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-28T15:45:26.213Z",
+        "updatedAt": "2026-10-29T15:15:50.214Z",
+        "photoAspect": 0.75,
+        "viewport": {
+          "width": 784,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      }
+    },
+    "wa27_0023": {
+      "asset": "dist/assets/media/83bd62dda232f1fbbe5d08650e0211d0a547e75925f0b3dd2fc964b706eb82b9.jpg",
+      "sha256": "83bd62dda232f1fbbe5d08650e0211d0a547e75925f0b3dd2fc964b706eb82b9",
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "wa27_0023",
+        "photoSha256": "83bd62dda232f1fbbe5d08650e0211d0a547e75925f0b3dd2fc964b706eb82b9",
+        "photoTitle": "Current kitchen \u00b7 side entrance",
+        "eye": [
+          -15.090558678191943,
+          2.264458177724437,
+          53.019876570777264
+        ],
+        "yaw": -1.676196326794896,
+        "el": 0.19098474258739662,
+        "dist": 3.5003571246374277,
+        "fovDeg": 75,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-28T15:45:42.943Z",
+        "updatedAt": "2026-10-29T15:15:50.219Z",
+        "photoAspect": 0.75,
+        "viewport": {
+          "width": 784,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      }
+    },
+    "wa27_0024": {
+      "asset": "dist/assets/media/32eb81a88e9c02df3b42731ecb046df6ac002a5cea21040082a524ef81096b2c.jpg",
+      "sha256": "32eb81a88e9c02df3b42731ecb046df6ac002a5cea21040082a524ef81096b2c",
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "wa27_0024",
+        "photoSha256": "32eb81a88e9c02df3b42731ecb046df6ac002a5cea21040082a524ef81096b2c",
+        "photoTitle": "Current kitchen \u00b7 fence passage",
+        "eye": [
+          -0.9732593053205678,
+          1.7263783606197072,
+          54.61143576007437
+        ],
+        "yaw": 1.509954227601746,
+        "el": 0.0684,
+        "dist": 1.117513887927348,
+        "fovDeg": 75,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-28T15:46:02.991Z",
+        "updatedAt": "2026-10-28T15:46:02.992Z",
+        "photoAspect": 0.75,
+        "viewport": {
+          "width": 784,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      }
+    },
+    "wa27_0026": {
+      "asset": "dist/assets/media/3ff272005014bcaee440cb63c12211cc3e5656f1b4284a642e548ef01bd39d21.jpg",
+      "sha256": "3ff272005014bcaee440cb63c12211cc3e5656f1b4284a642e548ef01bd39d21",
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "wa27_0026",
+        "photoSha256": "3ff272005014bcaee440cb63c12211cc3e5656f1b4284a642e548ef01bd39d21",
+        "photoTitle": "Garden \u00b7 kitchen approach",
+        "eye": [
+          26.306866605969525,
+          1.8771051154654046,
+          41.70213682765706
+        ],
+        "yaw": 1.7864974355881778,
+        "el": 0.0021011248481494008,
+        "dist": 36.69709216295914,
+        "fovDeg": 75,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-28T15:46:48.582Z",
+        "updatedAt": "2026-10-28T15:46:48.583Z",
+        "photoAspect": 0.75,
+        "viewport": {
+          "width": 784,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      }
+    },
+    "wa27_0027": {
+      "asset": "dist/assets/media/b7db57ad1f814a985f7cf3d65b3486663f2120a062993d5c0ad2dd0d31d05df8.jpg",
+      "sha256": "b7db57ad1f814a985f7cf3d65b3486663f2120a062993d5c0ad2dd0d31d05df8",
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "wa27_0027",
+        "photoSha256": "b7db57ad1f814a985f7cf3d65b3486663f2120a062993d5c0ad2dd0d31d05df8",
+        "photoTitle": "Current kitchen \u00b7 garden context",
+        "eye": [
+          11.760175345534439,
+          2.006131713152445,
+          42.26612427823408
+        ],
+        "yaw": 1.9621046033699727,
+        "el": 0.010434920687248724,
+        "dist": 19.754386280617396,
+        "fovDeg": 75,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-28T15:47:06.275Z",
+        "updatedAt": "2026-10-28T15:47:06.276Z",
+        "photoAspect": 1.3333333333333333,
+        "viewport": {
+          "width": 1393,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      }
+    },
+    "oct26_kitchen": {
+      "asset": "dist/assets/media/d365915594c102b2c3dac7065dabf288b956bf5d559df22bcee81deb414bb969.jpg",
+      "sha256": "d365915594c102b2c3dac7065dabf288b956bf5d559df22bcee81deb414bb969",
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "oct26_kitchen",
+        "photoSha256": "d365915594c102b2c3dac7065dabf288b956bf5d559df22bcee81deb414bb969",
+        "photoTitle": "School kitchen \u00b7 forest-side building",
+        "eye": [
+          10.47673627401473,
+          1.6199654948270572,
+          35.24314396945617
+        ],
+        "yaw": 2.2602114285813997,
+        "el": -0.020559880276233837,
+        "dist": 8.757210016337176,
+        "fovDeg": 50,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-28T14:19:13.092Z",
+        "updatedAt": "2026-10-28T15:37:24.173Z",
+        "photoAspect": 0.75,
+        "viewport": {
+          "width": 784,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      }
+    },
+    "oct26_kitchen_cooking": {
+      "asset": "dist/assets/media/d93432bfd0fde27926f4c964b39056d3cd3cab42129ca0877cce250c4e4d7573.jpg",
+      "sha256": "d93432bfd0fde27926f4c964b39056d3cd3cab42129ca0877cce250c4e4d7573",
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "oct26_kitchen_cooking",
+        "photoSha256": "d93432bfd0fde27926f4c964b39056d3cd3cab42129ca0877cce250c4e4d7573",
+        "photoTitle": "Current kitchen \u00b7 two cooking vessels",
+        "eye": [
+          -7.925376493176568,
+          0.6288905818759168,
+          49.8674139457942
+        ],
+        "yaw": -2.387019829856607,
+        "el": 0.15887244861491376,
+        "dist": 0.6559956507648345,
+        "fovDeg": 70,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-29T05:54:52.623Z",
+        "updatedAt": "2026-10-29T15:15:50.215Z",
+        "photoAspect": 1.3333333333333333,
+        "viewport": {
+          "width": 1393,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      }
+    },
+    "oct26_kitchen_flues": {
+      "asset": "dist/assets/media/9dfc5f6b1024a4efc80566cf607f1d5084f7afb0dd34d093486be99edb6e0461.jpg",
+      "sha256": "9dfc5f6b1024a4efc80566cf607f1d5084f7afb0dd34d093486be99edb6e0461",
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "oct26_kitchen_flues",
+        "photoSha256": "9dfc5f6b1024a4efc80566cf607f1d5084f7afb0dd34d093486be99edb6e0461",
+        "photoTitle": "Current kitchen \u00b7 metal exhaust ducts",
+        "eye": [
+          -1.9307509077214746,
+          1.332902413704281,
+          50.37562727731118
+        ],
+        "yaw": -2.9896194786766923,
+        "el": 0.1542462594830407,
+        "dist": 2.5118468062236436,
+        "fovDeg": 70,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-29T05:55:56.200Z",
+        "updatedAt": "2026-10-29T05:55:56.201Z",
+        "photoAspect": 0.75,
+        "viewport": {
+          "width": 784,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      }
+    },
+    "p_0518_0040": {
+      "asset": "dist/assets/media/85f9e15cd7c5d36f8d53a0478126a3bdf65f2ebfb69a04a856249eb8ff1eaf48.jpg",
+      "sha256": "85f9e15cd7c5d36f8d53a0478126a3bdf65f2ebfb69a04a856249eb8ff1eaf48",
+      "originalRecord": {
+        "photoKey": "p_0518_0040",
+        "photoSha256": "85f9e15cd7c5d36f8d53a0478126a3bdf65f2ebfb69a04a856249eb8ff1eaf48",
+        "photoTitle": "Kitchen frontage \u00b7 0518-0040",
+        "eye": [
+          58.59780934015345,
+          1.5304162727750814,
+          -5.500003582485102
+        ],
+        "yaw": 2.8883065367328067,
+        "el": -0.11030933532714844,
+        "dist": 10.624296123827493,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-25T19:07:20.539Z",
+        "updatedAt": "2026-10-25T19:07:20.540Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      }
+    },
+    "p_0518_0042": {
+      "asset": "dist/assets/media/2f4af2040f3cedcf2d928e84779acd469f889db744f49cd1e53ad221b6e303e1.jpg",
+      "sha256": "2f4af2040f3cedcf2d928e84779acd469f889db744f49cd1e53ad221b6e303e1",
+      "originalRecord": {
+        "photoKey": "p_0518_0042",
+        "photoSha256": "2f4af2040f3cedcf2d928e84779acd469f889db744f49cd1e53ad221b6e303e1",
+        "photoTitle": "Kitchen frontage / approach \u00b7 0518-0042",
+        "eye": [
+          59.29009997214203,
+          1.6767537666611325,
+          -4.711266789898869
+        ],
+        "yaw": 2.752629929982323,
+        "el": -0.09976760559082014,
+        "dist": 10.273331645048493,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-25T19:07:57.377Z",
+        "updatedAt": "2026-10-25T19:07:57.378Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      }
+    },
+    "p_0518_0045": {
+      "asset": "dist/assets/media/5b3dcc759cf7195200a2c4da15d86d7da52ba247d3799315e4875f9101eab04d.jpg",
+      "sha256": "5b3dcc759cf7195200a2c4da15d86d7da52ba247d3799315e4875f9101eab04d",
+      "originalRecord": {
+        "photoKey": "p_0518_0045",
+        "photoSha256": "5b3dcc759cf7195200a2c4da15d86d7da52ba247d3799315e4875f9101eab04d",
+        "photoTitle": "Kitchen side and long block \u00b7 0518-0045",
+        "eye": [
+          58.94493326658975,
+          1.3246047720302347,
+          -1.6239020968926905
+        ],
+        "yaw": 2.701720644833328,
+        "el": -0.08456977907738594,
+        "dist": 6.351453572311879,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-25T19:08:36.409Z",
+        "updatedAt": "2026-10-25T19:08:36.410Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      }
+    }
+  },
+  "reproducibility": {
+    "sourceMatching": "tools/review_kitchen_identity_pass10.py",
+    "featureResults": "tools/pass10_kitchen_feature_matches.json",
+    "tentativeTransfer": "tools/review_kitchen_transfer_pass10.py",
+    "dependency": "OpenCV and NumPy; vision dependency was installed only in task scratch, outside the app checkout.",
+    "originalImages": "Analysis copies were resized/CLAHE-enhanced in memory; original source bytes were checked by SHA256 and never changed."
+  },
+  "changesByThisTask": {
+    "app": false,
+    "modelGeometry": false,
+    "cameraDefaults": false,
+    "rawCameraRecords": false,
+    "sourcePhotos": false,
+    "qualityCount": 0
+  },
+  "decision": "Keep both needs_work. The source texture match improves wall identity evidence, but supplies no independently verified opening or flue route and no safe full-frame camera promotion."
+}

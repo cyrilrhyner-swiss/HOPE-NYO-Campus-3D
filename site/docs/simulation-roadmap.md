@@ -1,6 +1,6 @@
 # HOPE campus simulation work
 
-Authorised scope: add one missing simulation per pass, then review and improve the integrated result. Work in this existing Site only: `appgprj_6ae031064a0c8191b170ef79fd438b08`.
+Authorised scope: add one missing simulation per pass, then review and improve the integrated result. Work in this existing Site only: `private-reference-omitted`.
 
 ## Progress
 
@@ -93,7 +93,7 @@ Essential open assumptions: confirm as-built floor/roof/ceiling dimensions, vent
 
 Implemented optional project explorer: classrooms/furniture/water-and-light topics, 0–3 room outline highlights with clearly labelled concept-place counts, overview/CL01–03 cameras, cutaway, dated source/status details and the verified official homepage link. The room slider is an exploration control, not funded/construction progress. Proposal facts are derived from the current model (3 rooms, 46 nominal places/room, 23 occupied double desks + 1 spare). Capacity/access remains unapproved. About 150 pupils is dated to HOPE founder communication of 25 August 2026; it is not a live attendance count. No money input, funding total, sponsor, payment URL or cost-per-place estimate was added.
 
-Evidence checked: Library `libfile_aebaa77ea1f481919df56fcfd4e1e4ee` (founder email PDF, 25 Aug 2026); `libfile_d726a4e05dcc81918c6e82dc7e7b0bdd` (29 Oct concept deck, corroboration); latest matching BOQ `libfile_7b12d6ce33e88191a6765666cab30957`, HOPE_BOQ_Neuaufbau_2026-10-26.xlsx. Search sorted by modification date also showed the older working BOQ/summary below it. Read the rebuilt workbook: own preliminary estimates, 0/29 supplier-priced packages, R12 quantities and obsolete nominal 1.60 × 1.80 m windows / 1.00 × 2.10 m doors. Therefore no range or total is presented as a current-design funding target. BOQ filename/date/status is recorded in the app; no private document or email is published.
+Evidence checked: Library `private-reference-omitted` (founder email PDF, 25 Aug 2026); `private-reference-omitted` (29 Oct concept deck, corroboration); latest matching BOQ `private-reference-omitted`, HOPE_BOQ_Neuaufbau_2026-10-26.xlsx. Search sorted by modification date also showed the older working BOQ/summary below it. Read the rebuilt workbook: own preliminary estimates, 0/29 supplier-priced packages, R12 quantities and obsolete nominal 1.60 × 1.80 m windows / 1.00 × 2.10 m doors. Therefore no range or total is presented as a current-design funding target. BOQ filename/date/status is recorded in the app; no private document or email is published.
 
 Important grouped clarification: reconcile HOPE website administration-cost wording before asserting a donation percentage. The currently served public bundle https://www.hopeducation.org/assets/index-10239a2b.js (checked 1 Nov 2026, SHA256 2aec0289fc3851d7ffd6aab04be2836c95863df8879e8cdfbe9b5d3043baf122) contains a zero-administration statement and separate terms allocating 85% to projects / 15% administration. Founder material and project brief state 100% to projects with admin privately covered. This Site pass does not resolve or edit HOPE’s official website and omits percentage claims. Current priced BOQ, confirmed funding and consistent donation policy are needed before adding financial impact calculations. Do not reuse historical funding memory as current accounting.
 

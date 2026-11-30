@@ -1,0 +1,135 @@
+{
+  "status": "Kitchen21 context implemented; camera candidate requires root live QA. Kitchen22 camera-only fit blocked.",
+  "wa27_0021": {
+    "candidatePose": {
+      "eye": [
+        -10.572202206676765,
+        1.3784511879615673,
+        41.31247548284855
+      ],
+      "yaw": -1.954131990399724,
+      "el": -0.10802243826041974,
+      "fovDeg": 85.07859979820734,
+      "rollDeg": 0,
+      "dist": 8.946195761147592
+    },
+    "geometryFrame": "V33",
+    "photoDoorContext": {
+      "kitchen-double-L": true,
+      "kitchen-double-R": true
+    },
+    "source": "IMG-20261027-WA0021.jpg",
+    "observation": "Close inspection confirms both blue leaves are open. The right leaf sits angled/recessed inside the aperture with a clear strip between its free edge and right jamb. Exact swing angles and modeled swings remain estimated.",
+    "validation": "tools/test_photo_door_evidence_restore.cjs passes all L/R/west prior combinations, manual changes and photo/close/side-context exit paths; independent static review passed."
+  },
+  "wa27_0022": {
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "wa27_0022",
+      "photoSha256": "b6eb4da070adfd4f63f549028f4292990186c53ced83a446d08ac516552be633",
+      "photoTitle": "Current kitchen \u00b7 cooking room",
+      "eye": [
+        -11.539219406003749,
+        1.5220386513444923,
+        49.71252999573418
+      ],
+      "yaw": -1.5397888208732784,
+      "el": 0.03663236697543553,
+      "dist": 3.3321884512956372,
+      "fovDeg": 75,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T15:45:26.213Z",
+      "updatedAt": "2026-10-29T15:15:50.214Z",
+      "photoAspect": 0.75,
+      "viewport": {
+        "width": 784,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "candidatePose": null,
+    "status": "needs_work; camera-only default not forced",
+    "sourceObservations": [
+      "Foreground right blue barred wide leaf is consistent with the double front entrance photographed in WA0021, rather than the separate narrow corner entry in WA0023.",
+      "Two cooking vessels lie at image-left against exposed brick, channel approaches from the foreground, and a small blue solid door is visible at the far right.",
+      "That distant blue door may be an internal storage doorway; its identity is not established."
+    ],
+    "actualRuntimeMeshes": [
+      {
+        "id": "R28-KITCHEN-LEFT-DOOR-V53-17",
+        "bounds": [
+          -11.640000343322754,
+          0,
+          52.599998474121094,
+          -11.569999694824219,
+          2.1500000953674316,
+          53.54999923706055
+        ]
+      },
+      {
+        "id": "R28-V36-KITCHEN-DOOR-L-LOW-V53-3",
+        "bounds": [
+          -6.71999979019165,
+          0.029999999329447746,
+          45.04999923706055,
+          -5.840000152587891,
+          1.190000057220459,
+          45.119998931884766
+        ]
+      },
+      {
+        "id": "R28-V41-KITCHEN-COOKING-VESSEL-1",
+        "bounds": [
+          -5.62999963760376,
+          0.15000000596046448,
+          52.529998779296875,
+          -4.46999979019165,
+          1.0199999809265137,
+          53.689998626708984
+        ]
+      },
+      {
+        "id": "R28-V41-KITCHEN-COOKING-VESSEL-2",
+        "bounds": [
+          -3.929999828338623,
+          0.15000000596046448,
+          52.529998779296875,
+          -2.7699999809265137,
+          1.0199999809265137,
+          53.689998626708984
+        ]
+      },
+      {
+        "id": "R28-V47-KITCHEN-DRAIN-BOTTOM",
+        "bounds": [
+          -11.369999885559082,
+          -0.07500000298023224,
+          49.16999816894531,
+          -1.6699999570846558,
+          -0.06300000101327896,
+          49.4900016784668
+        ]
+      }
+    ],
+    "geometryConflict": "Current vessels centred at x\u22125.05/\u22123.35,z53.11 project to the right of the current west entry x\u221211.57,z52.6..53.55 from any physically appropriate front opening camera x\u22126.72..\u22124.92,z45.18. Source ordering is the reverse. A west-looking-in camera aligns channel and pots, but would need a far blue opening that is absent from the current east wall, which was explicitly corrected to a single window.",
+    "currentEyeIssue": "Original saved eye x\u221211.539,z49.713 lies in the west wall thickness, where no current opening exists. Restoring a plausible front threshold view alone would not establish the photographed interior arrangement.",
+    "nextEvidenceNeeded": "Confirm room/front-entry direction and the remote blue door or internal storage partition before changing openings, vessel positions or drain orientation."
+  }
+}

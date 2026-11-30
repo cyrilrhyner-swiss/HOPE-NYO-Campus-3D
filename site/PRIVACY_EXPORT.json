@@ -1,54 +1,127 @@
 {
   "format": "hope-nyo-privacy-export",
-  "source_version": 83,
-  "source_commit": "56b3fc5627582f82bf0ac3d6555c1e8660d5d6df",
-  "source_repository": "ChatGPT Sites project appgprj_6ae031064a0c8191b170ef79fd438b08",
-  "export_date": "2026-11-01",
-  "original_image_files_omitted": 255,
-  "original_image_bytes_omitted": 90133595,
-  "direct_google_drive_links_removed": 157,
-  "raster_images_in_export": 0,
-  "embedded_image_payloads_in_export": 0,
-  "long_base64_literals_checked_for_image_signatures": 125,
-  "geometry_sha256_unchanged": {
-    "MODEL_MESHES": "25cee66ea4b348b7860a9c5a8e5015d99c23c4f6b99ddf7cfd98ba70d686e4a0",
-    "MODEL_LINES": "805dc6004f81dcadb86382514cbde7915f5dbd3c8b13444f45fef1ef8c5c1d51"
-  },
-  "modified_source_files": [
-    "README.md",
-    "dist/assets/externalization-summary.json",
-    "dist/assets/manifest.json",
-    "dist/index.html"
-  ],
+  "source_version": 308,
+  "source_commit": "602e1ee1ba6a76a0cb4ab203e5d30dcc2f870083",
+  "source_site": "HOPE · NYO School Campus 3D",
+  "published_date": "2026-11-29",
+  "export_date": "2026-11-30",
+  "original_source_files": 1644,
+  "included_original_source_paths": 823,
+  "new_placeholder_files": 3,
+  "original_raster_files_omitted": 815,
+  "original_raster_bytes_omitted": 222362206,
+  "original_image_bearing_svg_files_omitted": 1,
+  "project_pdf_files_omitted": 4,
   "production_hosting_binding_omitted": true,
-  "git_history_included": false,
-  "placeholder": {
-    "url": "assets/media/privacy-photo-omitted.svg",
-    "sha256": "7e8f1cb61c300771500d1dbd94455b3d9c1f7910c2f3b4ca42a830f6694f8264",
-    "bytes": 645,
-    "mime": "image/svg+xml"
-  },
-  "limitations": [
-    "Original photographs and reference drawings are omitted; photo alignment cannot be visually verified against originals.",
-    "V83 is a historical baseline; live V86 fixes are not represented.",
-    "Project georeference and documented architectural estimates are retained.",
-    "No live deployment or automatic synchronisation is configured by this import."
+  "standalone_deployment_configured": false,
+  "cad_geometry_sha256": "99cedc9c40e2de9680ffcc2f71bfa8558790048e86d21fd96decca0b35b9d509",
+  "cad_geometry_identical_to_source": true,
+  "review": [
+    "Replaced original photos, compact copies and photo-derived material pixel arrays with export placeholders or constant-color values.",
+    "Removed direct private Drive references and access metadata and anonymised private source attributions.",
+    "Checked original content signatures, private file IDs, encoded image payloads, credentials and personal contact patterns.",
+    "The file list covers the contents of site/ apart from this manifest."
   ],
   "files": [
     {
+      "path": "site/AGENTS.md",
+      "bytes": 809,
+      "sha256": "dde991a562ba9c41669489b9f722ee9351a19022ef18d82482293e6cf5c379e5"
+    },
+    {
       "path": "site/README.md",
-      "bytes": 7321,
-      "sha256": "a508ca296b85ad98297c3fdbe1881f149e88382accc0ff5787ccbc14cfda9d53"
+      "bytes": 7931,
+      "sha256": "621e7eaf4f7b9710cbbc7df379c6775e095d826287ffd584c4e995c81283bbed"
+    },
+    {
+      "path": "site/dist/arbeitsfortschritt.html",
+      "bytes": 12521,
+      "sha256": "36e938343eab343d9f5a20e3fffd70acc63ba67e21cb9b2e264a4cd9281ef492"
     },
     {
       "path": "site/dist/assets/externalization-summary.json",
-      "bytes": 158,
-      "sha256": "d3886dfafbb24c4e72f5b56523b9b2fa7012c6ca2bb761a7b325ce3a6afe15ad"
+      "bytes": 111,
+      "sha256": "b53adadb3c267ed4d32457add50f35d6835fd9f9468021a6252037f5c6d9d9b1"
+    },
+    {
+      "path": "site/dist/assets/hope-adaptive-quality.css",
+      "bytes": 1452,
+      "sha256": "2139b0f27ba14c915e11180031fc32e4eb26c0625969b51ab10d9aee2a4d1c6d"
+    },
+    {
+      "path": "site/dist/assets/hope-adaptive-quality.js",
+      "bytes": 6878,
+      "sha256": "f3eaeef454edb352fa4742976ed3bb2466e44c47a676250f014860f07a617bf9"
+    },
+    {
+      "path": "site/dist/assets/hope-airflow-co2-v118.js",
+      "bytes": 37086,
+      "sha256": "4f6f485d11ea3114e773c235e533e58b32a3e6a1011292c2eb4d1ec1289f4472"
+    },
+    {
+      "path": "site/dist/assets/hope-airflow-co2-v119.js",
+      "bytes": 39517,
+      "sha256": "fe010a09fd4de4d7d1a8b67f0ea5fcdcafb79e4990ca8354037878d1167010c6"
+    },
+    {
+      "path": "site/dist/assets/hope-airflow-co2-v120.js",
+      "bytes": 39517,
+      "sha256": "fe010a09fd4de4d7d1a8b67f0ea5fcdcafb79e4990ca8354037878d1167010c6"
+    },
+    {
+      "path": "site/dist/assets/hope-airflow-co2-v121.js",
+      "bytes": 42851,
+      "sha256": "e2388d8fc69b7d81bb3a4f65d19c3d2c3f509620f74a11fb43491e320bdffd38"
+    },
+    {
+      "path": "site/dist/assets/hope-airflow-co2-v124.js",
+      "bytes": 43453,
+      "sha256": "1c5741426ce1a14eb6fdb59994c45385e2f1dac23359ac9f4ccddc0f8c078919"
+    },
+    {
+      "path": "site/dist/assets/hope-airflow-co2-v198.js",
+      "bytes": 63249,
+      "sha256": "0df3533656b7c8201e5187a307766ebb6c47b9175b6af8237f5aa1732b06689c"
     },
     {
       "path": "site/dist/assets/hope-airflow-co2.js",
-      "bytes": 18512,
-      "sha256": "1b6f6f7069aff68fe0590e1aa40691961836a1abfb536a21685e5864a69e20b5"
+      "bytes": 61137,
+      "sha256": "ecdb0909299ba1d6b2bd1e18f7ce0b100beae0540e4028c20994ff4f861dfad2"
+    },
+    {
+      "path": "site/dist/assets/hope-airflow-readings.js",
+      "bytes": 7013,
+      "sha256": "3cc80b998664f214a34a8401cf0c03f5be92eaa41db3995edb5fa26fdef30ec8"
+    },
+    {
+      "path": "site/dist/assets/hope-boundary-geometry-v168.js",
+      "bytes": 20128,
+      "sha256": "03bd4dee211bc0e4311cc27433b2d30252111fce869f769ff8ac2d214cfcc97b"
+    },
+    {
+      "path": "site/dist/assets/hope-building-info-v136.css",
+      "bytes": 3097,
+      "sha256": "df078e744e52ff422213d1a36a6a914b8406c32e352515c952e7c50344a9de5a"
+    },
+    {
+      "path": "site/dist/assets/hope-building-info-v136.js",
+      "bytes": 6951,
+      "sha256": "a119a1e9165a5dd2a2330dafc6777a1a1339982ef73ab6b5be858b6b1f66f625"
+    },
+    {
+      "path": "site/dist/assets/hope-building-info-v139.js",
+      "bytes": 7066,
+      "sha256": "1f1dbdbbde28a39c72569a06499ba26074b5b7915077902bfc76959ca60cf1da"
+    },
+    {
+      "path": "site/dist/assets/hope-building-info-v140.js",
+      "bytes": 7770,
+      "sha256": "402cc825cad67a14be728cc4e20595b77d9b91bb31f4f17093e3e38f1497c66e"
+    },
+    {
+      "path": "site/dist/assets/hope-construction-intro.js",
+      "bytes": 12561,
+      "sha256": "91b1f759e0be0553387a19ff40eac12771cc8b181013557e7d8756d55ca87a00"
     },
     {
       "path": "site/dist/assets/hope-construction-stages.css",
@@ -56,9 +129,84 @@
       "sha256": "439003b0e26e94e2e064e97b478d29d1259274da5697802df0ba712bb1fc59a8"
     },
     {
+      "path": "site/dist/assets/hope-construction-timeline-v118.js",
+      "bytes": 26088,
+      "sha256": "359aca60523a40305769cc1147c251b29be34529c7aa2a625a3d58fd8b904814"
+    },
+    {
+      "path": "site/dist/assets/hope-construction-timeline-v119.js",
+      "bytes": 27005,
+      "sha256": "6d1dac372cf2911b13edf8b94b04cb6aa397115a1f6157ff130247618c23dadd"
+    },
+    {
+      "path": "site/dist/assets/hope-construction-timeline-v120.js",
+      "bytes": 27005,
+      "sha256": "6d1dac372cf2911b13edf8b94b04cb6aa397115a1f6157ff130247618c23dadd"
+    },
+    {
+      "path": "site/dist/assets/hope-construction-timeline-v121.js",
+      "bytes": 27005,
+      "sha256": "6d1dac372cf2911b13edf8b94b04cb6aa397115a1f6157ff130247618c23dadd"
+    },
+    {
+      "path": "site/dist/assets/hope-construction-timeline-v127.js",
+      "bytes": 27923,
+      "sha256": "bea09efe44ce9dca36fd9fccc7dcffbc1c59826b7acf7c7de57893d803c250b6"
+    },
+    {
+      "path": "site/dist/assets/hope-construction-timeline-v142.js",
+      "bytes": 27928,
+      "sha256": "f9eab4969b9077b7482bb248eb1dd24a3d0022db5b64c52a4d1eba312441ebc3"
+    },
+    {
       "path": "site/dist/assets/hope-construction-timeline.js",
-      "bytes": 18613,
-      "sha256": "3040322d0c853a923bfa688d8b7dd7daf6ad51e606e12a86aa35e4fde91d590a"
+      "bytes": 27923,
+      "sha256": "bea09efe44ce9dca36fd9fccc7dcffbc1c59826b7acf7c7de57893d803c250b6"
+    },
+    {
+      "path": "site/dist/assets/hope-cpu-depth-v124.js",
+      "bytes": 34312,
+      "sha256": "de3beac29f0f49500ec5e3c914c51b760404ef9f8c843dc97c8bfefe6887c390"
+    },
+    {
+      "path": "site/dist/assets/hope-cpu-depth.js",
+      "bytes": 8010,
+      "sha256": "1ce3bbbbe8204e391382e8f33b09e8f1932d6ff997b603046ec5162bcb5297b4"
+    },
+    {
+      "path": "site/dist/assets/hope-cpu-visibility-v126.js",
+      "bytes": 6166,
+      "sha256": "67d0923cab2f82650993604bddc6c07adab171c9316639bbef140b14a318b916"
+    },
+    {
+      "path": "site/dist/assets/hope-cpu-visibility.js",
+      "bytes": 1966,
+      "sha256": "d77a81db8a3d530dbbebb9d3950739ddd33948b251420cc9b4258950ee4f6bcf"
+    },
+    {
+      "path": "site/dist/assets/hope-de.js",
+      "bytes": 389239,
+      "sha256": "ab654d1e0077fb51910199313b4ff8ab06a11a1a26acde51a377bc7c007c00dc"
+    },
+    {
+      "path": "site/dist/assets/hope-document-catalog-v134.js",
+      "bytes": 3962,
+      "sha256": "744e2ca5180cf6239471204e6a11e785112367b44b59edc31560581ab49c63a1"
+    },
+    {
+      "path": "site/dist/assets/hope-environment-visuals-v119.js",
+      "bytes": 10182,
+      "sha256": "d2aa0bfabc0cfbbd5f8cf49139d8da368eb313c11f0ad7220d3f1d6cfcb5a73f"
+    },
+    {
+      "path": "site/dist/assets/hope-environment-visuals-v120.js",
+      "bytes": 10743,
+      "sha256": "808b232b417009e8e00db703dc3b93321e00c302f4b901be6698e9e83473603b"
+    },
+    {
+      "path": "site/dist/assets/hope-environment-visuals-v121.js",
+      "bytes": 10660,
+      "sha256": "f9b148929ab64c93eadc0cad490eb58e7d3a094cbe4a4e0dcce28b09bfc2ff04"
     },
     {
       "path": "site/dist/assets/hope-environment-visuals.css",
@@ -67,13 +215,63 @@
     },
     {
       "path": "site/dist/assets/hope-environment-visuals.js",
-      "bytes": 9896,
-      "sha256": "185af986103ef29113eaaca82c6dd8ed329bc1cba21bacc12eef16fff36f4432"
+      "bytes": 10743,
+      "sha256": "808b232b417009e8e00db703dc3b93321e00c302f4b901be6698e9e83473603b"
+    },
+    {
+      "path": "site/dist/assets/hope-es.js",
+      "bytes": 402010,
+      "sha256": "ff1d6adc409e35fd1fa195394c8fb3ea7d35346708b5776b97db935c2fd30701"
+    },
+    {
+      "path": "site/dist/assets/hope-evacuation-v118.js",
+      "bytes": 58594,
+      "sha256": "c107693bb417f97fcf811e5947371bd645deb4f3b6fb8c06b657fe176da2df75"
+    },
+    {
+      "path": "site/dist/assets/hope-evacuation-v119.js",
+      "bytes": 68439,
+      "sha256": "cd01d37810c83b1991658f1a095020d47cd6eeb5cbeb832559768f72eea20b52"
+    },
+    {
+      "path": "site/dist/assets/hope-evacuation-v120.js",
+      "bytes": 68439,
+      "sha256": "cd01d37810c83b1991658f1a095020d47cd6eeb5cbeb832559768f72eea20b52"
+    },
+    {
+      "path": "site/dist/assets/hope-evacuation-v121.js",
+      "bytes": 72511,
+      "sha256": "3d3f6d2261b28a3088ebe3c234cd9d73652d74439e1a7fd39eb2339ee440c021"
+    },
+    {
+      "path": "site/dist/assets/hope-evacuation-v123.js",
+      "bytes": 77047,
+      "sha256": "a6614ac9a6ea3b4b5047c60f4a111f0be41ae3d66a02bd8ee440465bf7bfa854"
+    },
+    {
+      "path": "site/dist/assets/hope-evacuation-v124.js",
+      "bytes": 78016,
+      "sha256": "98bc264bdfb331073ffe780fa3c77ce71702d38d21f7097fe5a5190289f689f4"
+    },
+    {
+      "path": "site/dist/assets/hope-evacuation-v127.js",
+      "bytes": 78404,
+      "sha256": "5fad7055d058d31f2f02a32a83acaa80138d4493f48283b89b920fffacdcb469"
+    },
+    {
+      "path": "site/dist/assets/hope-evacuation-v129.js",
+      "bytes": 85536,
+      "sha256": "445bf3c66a5b44e3321d1ea9b386e47bb10c689125c31edffa0118bd8b08a7f1"
     },
     {
       "path": "site/dist/assets/hope-evacuation.js",
-      "bytes": 26497,
-      "sha256": "c4d136499806e36a6114f6c5868679b324d267d00a50ffdc27b8b4ee09cd504d"
+      "bytes": 85536,
+      "sha256": "445bf3c66a5b44e3321d1ea9b386e47bb10c689125c31edffa0118bd8b08a7f1"
+    },
+    {
+      "path": "site/dist/assets/hope-fr.js",
+      "bytes": 415252,
+      "sha256": "5868cf6c6f7b1b3497e761143e61ffc1dad1db40cbb2777614c17320988fc00d"
     },
     {
       "path": "site/dist/assets/hope-geo-reference.js",
@@ -81,34 +279,794 @@
       "sha256": "90ac7b357080ded7d67d09b350a202112bf91d56f527bcc4a5e9b4d6cbd5d2ef"
     },
     {
+      "path": "site/dist/assets/hope-ground-finishes.js",
+      "bytes": 101055,
+      "sha256": "7486e1a2ba6545c636130748869e069a903ba0224824c25a76ab2709f6f51d4f"
+    },
+    {
+      "path": "site/dist/assets/hope-ground-v169.js",
+      "bytes": 10692,
+      "sha256": "4b747c1c46ad7e48d9b575916bd81227d72307ce004f1bd6d49dc12eda8dbe3e"
+    },
+    {
+      "path": "site/dist/assets/hope-guided-visit-v134.css",
+      "bytes": 3319,
+      "sha256": "607f093283c9b4aac27618bf483acf2868727c82ab377d1fc60ad0dba012efcb"
+    },
+    {
+      "path": "site/dist/assets/hope-guided-visit-v134.js",
+      "bytes": 8644,
+      "sha256": "2c47d77a5de5efd7dd5519ecb1b693d366169d938012c23eb5fdfa4a7c805ea2"
+    },
+    {
+      "path": "site/dist/assets/hope-intro-airflow.js",
+      "bytes": 1411,
+      "sha256": "5085a37a072ea359cbf75008c81956ee85f20bfb1cfda00fede97e0084f795be"
+    },
+    {
+      "path": "site/dist/assets/hope-intro-life.js",
+      "bytes": 2834,
+      "sha256": "4d9b581bd802436c0dbe07695e4a4759a7a80936f661077069fafd9b9308bbd6"
+    },
+    {
+      "path": "site/dist/assets/hope-intro-weather.js",
+      "bytes": 4505,
+      "sha256": "a6f7b3a08cea383732aa0886942576dd097e142de92eaef432606d76d1ab6c66"
+    },
+    {
+      "path": "site/dist/assets/hope-language.css",
+      "bytes": 8775,
+      "sha256": "5d9620fafba81ab1dd4cef8991fc3d8da4ce772d164090d297170c18bc242a79"
+    },
+    {
+      "path": "site/dist/assets/hope-language.js",
+      "bytes": 13308,
+      "sha256": "fc2c67d07a7884c57ea1fa9c7717d0a2c1d6f04b34b18aa50f21bc93e17fdf03"
+    },
+    {
+      "path": "site/dist/assets/hope-light-quick-controls-v121.css",
+      "bytes": 1539,
+      "sha256": "e3d4cc9941c273550dc8b53e9ce32b9d093d900eebf92383e979600663af4386"
+    },
+    {
+      "path": "site/dist/assets/hope-light-quick-controls-v121.js",
+      "bytes": 6468,
+      "sha256": "5e438722eec8c4742c05bc962ecd69f6d74a9c3d0fef38b237e640ff47becfc6"
+    },
+    {
+      "path": "site/dist/assets/hope-light-quick-controls-v122.css",
+      "bytes": 1922,
+      "sha256": "3e456470add0020270971a78651f72a61827012af24b30caa7904bdf5854a013"
+    },
+    {
+      "path": "site/dist/assets/hope-light-quick-controls-v122.js",
+      "bytes": 7765,
+      "sha256": "99c451673351a87275b829fd9a9638fcd929fe31b72c749abe9e6b0f244aa0c5"
+    },
+    {
+      "path": "site/dist/assets/hope-light-quick-controls-v124.css",
+      "bytes": 2406,
+      "sha256": "413e4bb49a55ba53105968e1196e21d4b7e912d70559f2aecbd5dfd89963037d"
+    },
+    {
+      "path": "site/dist/assets/hope-light-quick-controls-v124.js",
+      "bytes": 8318,
+      "sha256": "1666237cae27b8906bba747a1a581600ef6395a2b0993601fb3861214d3c76d9"
+    },
+    {
+      "path": "site/dist/assets/hope-light-quick-controls.css",
+      "bytes": 2406,
+      "sha256": "413e4bb49a55ba53105968e1196e21d4b7e912d70559f2aecbd5dfd89963037d"
+    },
+    {
+      "path": "site/dist/assets/hope-light-quick-controls.js",
+      "bytes": 8318,
+      "sha256": "1666237cae27b8906bba747a1a581600ef6395a2b0993601fb3861214d3c76d9"
+    },
+    {
+      "path": "site/dist/assets/hope-living-school-v119.js",
+      "bytes": 36040,
+      "sha256": "5a049a5aaf24fc08125ee3865fc09e81657410c2c9b51111210b3c0b04712053"
+    },
+    {
+      "path": "site/dist/assets/hope-living-school-v120.js",
+      "bytes": 36040,
+      "sha256": "5a049a5aaf24fc08125ee3865fc09e81657410c2c9b51111210b3c0b04712053"
+    },
+    {
+      "path": "site/dist/assets/hope-living-school-v121.js",
+      "bytes": 36047,
+      "sha256": "051bfc86de1827c2602640d08bac546fa0f2940422954f8ab28db2dde71e7771"
+    },
+    {
+      "path": "site/dist/assets/hope-living-school-v124.js",
+      "bytes": 40097,
+      "sha256": "4a341d364532a9c9f92dbe8b2a7725532f482d3163ee508c903417452fab99eb"
+    },
+    {
+      "path": "site/dist/assets/hope-living-school-v129.js",
+      "bytes": 41308,
+      "sha256": "7c49d1dab073b11d80086082a1f67eda2044c6abc9b083e02d771902eb658109"
+    },
+    {
       "path": "site/dist/assets/hope-living-school.js",
-      "bytes": 16080,
-      "sha256": "2b74f5292b2ca796148c378d39fbdffabab79d81fd7321d341159412a7d25bd4"
+      "bytes": 40942,
+      "sha256": "6d0fb2835f3ceee92fe1566ef81c2c2a2608a9f8936c09d11f9c80cbc9e5f914"
+    },
+    {
+      "path": "site/dist/assets/hope-model-data.js",
+      "bytes": 360155,
+      "sha256": "99cedc9c40e2de9680ffcc2f71bfa8558790048e86d21fd96decca0b35b9d509"
+    },
+    {
+      "path": "site/dist/assets/hope-model-price-labels-v127.css",
+      "bytes": 2004,
+      "sha256": "269d3aa9c72ec718620c956ad69980f3270acca29c5e424c3b728a8a6b19c1dc"
+    },
+    {
+      "path": "site/dist/assets/hope-model-price-labels-v127.js",
+      "bytes": 5099,
+      "sha256": "cca27bf2cf8b115f18f02c8230c76cbf3611870d2235e5cf0d9bd492a650e1e8"
+    },
+    {
+      "path": "site/dist/assets/hope-model-price-labels.css",
+      "bytes": 2004,
+      "sha256": "269d3aa9c72ec718620c956ad69980f3270acca29c5e424c3b728a8a6b19c1dc"
+    },
+    {
+      "path": "site/dist/assets/hope-model-price-labels.js",
+      "bytes": 5099,
+      "sha256": "cca27bf2cf8b115f18f02c8230c76cbf3611870d2235e5cf0d9bd492a650e1e8"
+    },
+    {
+      "path": "site/dist/assets/hope-phone-classroom-modes.css",
+      "bytes": 3991,
+      "sha256": "be421c83c4349971e20105e221fac82eb78fa1211484f520aacdca5270785c4a"
+    },
+    {
+      "path": "site/dist/assets/hope-phone-classroom-modes.js",
+      "bytes": 8103,
+      "sha256": "c35ee67cca7ab8384b334188dc817ebf3917def1f22e1ab80c8bb18c5cc6c9b5"
+    },
+    {
+      "path": "site/dist/assets/hope-phone-environment.css",
+      "bytes": 6182,
+      "sha256": "2c557453f1431c0725812f7b795687a63a3f4d2f0aa11334bbd9ed35d6ca2609"
+    },
+    {
+      "path": "site/dist/assets/hope-phone-environment.js",
+      "bytes": 6962,
+      "sha256": "0ccbdce99171eda8d68df36f309a66eeda97e7dc69ac9eb928ecb737e9c2d958"
+    },
+    {
+      "path": "site/dist/assets/hope-phone-simulations.css",
+      "bytes": 14832,
+      "sha256": "03cfa862ac7a62191e4880c59a511cf11e9e9326c38bcd738b9c2c694893848b"
+    },
+    {
+      "path": "site/dist/assets/hope-phone-simulations.js",
+      "bytes": 17205,
+      "sha256": "50b408868706a2af68d4c83e027def74c3716ed7efae13acd36fa4b9c3246fbc"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-a-veranda-landing.js",
+      "bytes": 6389,
+      "sha256": "11ff1004fd5a435b08d2fe3368e11e5dac8d766ea29c56aa195a37f0af2c3a83"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-a-veranda-repair.js",
+      "bytes": 9657,
+      "sha256": "4cc2e61e2e54bfe8060234007ab1256cf72e68c92659d1c2afda6d390e29d055"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-alignment-labels.js",
+      "bytes": 24838,
+      "sha256": "f2496fe5a275fa0460ab1af9aa82b51137dda1285682e752c32162312d93c9c6"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-b-veranda.js",
+      "bytes": 25087,
+      "sha256": "897ce4b2ec5ff72d68e4b4804eb5da87161ae69fad09a263c7cb7fb396b8fa1e"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-building-details.js",
+      "bytes": 6867,
+      "sha256": "c90fe600e7f02a3178beb44367226b318604e017fac156d36a43ea5e4330e88e"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-camera-fit-ui.js",
+      "bytes": 8773,
+      "sha256": "273148ea876fa4d7853cd31ac91a82a7fcb0eeffc7c217bd8450caec6a28f3f0"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-camera-fit.js",
+      "bytes": 7813,
+      "sha256": "d4cd83cfdb7c323e0a8f9b5cb502652c74576540582c4412a45b398a0789d45c"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-camera-reviewed.js",
+      "bytes": 393,
+      "sha256": "567b9f2b85a3648124d7bd39494851d605e6bbdec89d0511a4215cab4b4930dd"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-campus-canopies.js",
+      "bytes": 11120,
+      "sha256": "5a844adbee927f31f2c955a1dd0333cd1ccf57b3d90cf6fe8c8385b8ea5fd739"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-classroom-daylight.js",
+      "bytes": 10202,
+      "sha256": "0cba0992472d47c80c1b744599300bd9bdca7680b4c16bde211365e294df8b0f"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-classroom-eaves.js",
+      "bytes": 7969,
+      "sha256": "1139ae9c6e121355325af657493ee328729ce4818b6f615c1119da08e4d48057"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-classroom-finishes.js",
+      "bytes": 8015,
+      "sha256": "583a69e5f1c85b70139cee527380f58b0a287e4df494ec6a31a2b74b8d9cd70b"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-classroom-palette.js",
+      "bytes": 2462,
+      "sha256": "19d98415c315a63962ed3b683c5b6dfa79a7c7707d1404bf42ae6940d86fab34"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-cultivated-ground.js",
+      "bytes": 11617,
+      "sha256": "23ce4736253ec2a41bf8f082a18b153c1c33fef2af9a28911f34c81a1e2419f2"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-distant-ridge.js",
+      "bytes": 329,
+      "sha256": "a02c5926be1c5cbb5a2726e057878de1384105a810e74fd05f8073cadcdfbe9f"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-door-angles.js",
+      "bytes": 1717,
+      "sha256": "40e7ee029cd2728028fb821ccf7b0e9260051f764944fe00ded62de682d641d2"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-door-evidence.js",
+      "bytes": 4597,
+      "sha256": "3020f99b0f0ddb40d8c847f8ab09e8f8a97e1c84e204fc312044865abc400401"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-entrance-fabric.js",
+      "bytes": 6777,
+      "sha256": "07022a20ff33b624857beedade0a5c6fe736985a2385106ea5963c3220f7e0ed"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-entrance-woodland.js",
+      "bytes": 6969,
+      "sha256": "4e0bf0b93ffd7279bb556820a9bd103bffa03ccdc52c803c9113e060acb3959e"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-exterior-bands.js",
+      "bytes": 4869,
+      "sha256": "fb520551917e940d5cf213684fbc048e330655ba44e5242d121dea3f76b6467c"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-fence-weave.js",
+      "bytes": 2088,
+      "sha256": "d73ecd2c0c10b7cdfb9d264db6ddb3853def73bdd142c6e545c02cd2b2e9d578"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-final-block-a.js",
+      "bytes": 15735,
+      "sha256": "37ffee73d7127653b7e7c26e9c1043ba7fdacd05d7dee65e641780906c19c432"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-final-block-b.js",
+      "bytes": 5927,
+      "sha256": "dfe73d43ae878afa9a055dd6aba0153025691df6c6b0dca8c74ba742aca34182"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-final-camera.js",
+      "bytes": 17174,
+      "sha256": "51432291e9a2a1a7502620be10b2126d1b0a6c71ef6126d1e2439d5e1ecf3228"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-final-interiors.js",
+      "bytes": 7612,
+      "sha256": "d034efe527e597b03aff1fdaacd8504e940f725443b0f1ab52169c3f1ab0b7e6"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-final-kitchen.js",
+      "bytes": 37745,
+      "sha256": "36bb35a95d4cd7617c62b2200254aa7f2ad009e3bcb2a4b446ffc1136442dc50"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-final-landscape.js",
+      "bytes": 9784,
+      "sha256": "32c2f41c9350937dc7e8c65b8e89b7c0d4382e1b2f79a6efc3a5298a0ae707ec"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-final-toilets.js",
+      "bytes": 15371,
+      "sha256": "b17eca7ddb42cb61f03c85694f841d7ae1e87cd757b9dade47f3f0e947a4cc9d"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-fit-pilots.js",
+      "bytes": 246625,
+      "sha256": "978f0272753f30edef0e2a24689c6ebcbbbbb92be250faf27da6635901e85ac2"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-garden-approach.js",
+      "bytes": 9116,
+      "sha256": "b9a4d9cc11641908da8ad99417958a24188022f9251d92adcb08027935ced2db"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-garden-context.js",
+      "bytes": 10206,
+      "sha256": "47659a855e9c3c06cf97d6c8524575c625e92565f7c2bb356ceba5e26ab1507f"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-garden-lettuce.js",
+      "bytes": 3347,
+      "sha256": "b502d29ec79419e2c6ec237bb37c9cac2fe3c028e1397c41189a16892f4509d8"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-garden-path.js",
+      "bytes": 6233,
+      "sha256": "93ef3ea01aed3776bdd957d4949d76f3449954af760d6013f213de08f2a3addc"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-geometry-labels.js",
+      "bytes": 96961,
+      "sha256": "be238ab168281079a4e6c2ce56d5f762ea888c684d72342fe9087de5de88ced2"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-kitchen-apron.js",
+      "bytes": 5676,
+      "sha256": "5c3ff3c5a73275bad39ef0095a14e766fc104d4ee73ec3ac4520ba9f666c4d99"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-kitchen-corner-details.js",
+      "bytes": 8598,
+      "sha256": "84fccec319669c2ba20869dd12f56e65d49192a2426632102dd3c190b21e9910"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-kitchen-repair.js",
+      "bytes": 7229,
+      "sha256": "b202adc770f2632602b4bb7deedf89ffabf225e72af90e4bde5a9fae911a801a"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-landscape.js",
+      "bytes": 4733,
+      "sha256": "f38277f66bd564136ef6cc83ab1c134ed8309a2507c3f3d0b7d861788b46fa00"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-layout-v124.css",
+      "bytes": 4240,
+      "sha256": "96384992896b127eb5c1c09a593853d6943738914a871753f989c0cb43b307f8"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-layout-v124.js",
+      "bytes": 4057,
+      "sha256": "7b844cb3035d801b9fb03f4c2e88af63d9dbfe4575b88d8fa0efbe3f24f2f6ce"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-layout-v126.css",
+      "bytes": 8053,
+      "sha256": "1ed898443373743ee4b7b67810d6175f7aee257d615c0c77c0ec0e05d31de876"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-layout-v126.js",
+      "bytes": 6730,
+      "sha256": "7ec67587fa75334918e59e4e9067d79f294309325ee163ddf4b703d508135499"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-layout.css",
+      "bytes": 6913,
+      "sha256": "62c52caa45ded24b81608962e87b256843742c8e8206d87807f7e7791af5a1e9"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-layout.js",
+      "bytes": 6215,
+      "sha256": "fb7419934a719646696dc9a6a7219f24f2d1bc4e1f0817de2428468b97ad2a5b"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-measured-materials.js",
+      "bytes": 10900,
+      "sha256": "8287d8833c6f7810c38c3b173d886c343258919a2921fea749e974a1c4bf8197"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-middle-class.js",
+      "bytes": 5576,
+      "sha256": "150a7a3f635d046cd9812a13deaebdd11cc415b22678fd7254769da4cfa3c1a7"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-moulded-tanks.js",
+      "bytes": 5171,
+      "sha256": "1904a3f6b4140ad21df1504fcbaea034807b7101f5d994386b3a771858b2cfbc"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-nursery-displays.js",
+      "bytes": 4367,
+      "sha256": "01049b87eab41de8a87e37d42c15f3b11c110d57bc814e0fc0bbc7416be7e609"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-nursery-furniture.js",
+      "bytes": 15851,
+      "sha256": "20dd486bc4f0a526febc8da44691cf2b3325045587980f8eb483410b32021f3c"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-passage-ground.js",
+      "bytes": 10556,
+      "sha256": "bbe92486774bc24fae25c65810ba97ce90dca589944b7002bdd8e5331f89d4cc"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-places-data.js",
+      "bytes": 5243,
+      "sha256": "4be08264ab0136d4d92d308745f6d5a38132a8e689c5623532370ec78ae9ae35"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-places.css",
+      "bytes": 6097,
+      "sha256": "334cf9de98ce4bb3904014f9fda3c171eabfc755e17fb0f7975102d2972716a3"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-places.js",
+      "bytes": 12943,
+      "sha256": "618cb905f47bf0575e065692b6e536e4ca0a060fd5149762ab32e2242fb2086e"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-position-review.js",
+      "bytes": 38016,
+      "sha256": "31a9e8d1ceccd3bc742f4177be60c7294af6f7fe8109bc3b57a20c70ff3e63c7"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-primary-boards.js",
+      "bytes": 3742,
+      "sha256": "8c3df3bd25e92ee6eb793524cf1db56cec836b831c3d031176a817ce50bd62a6"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-primary-cabinets.js",
+      "bytes": 6724,
+      "sha256": "8e5f3f4e0884ae7d8fa82ca24e0c3747ff17be22be24dd85e686188d9756a428"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-primary3-reveal.js",
+      "bytes": 3092,
+      "sha256": "181cd5d5d0de65bb5955a16a658e6151c02548d1d6cc1d5828592bd463389080"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-review-v119.css",
+      "bytes": 2760,
+      "sha256": "af2fbdb41d4ce84fa44c4c69e39c5d88ed582b3a66ebe436aff913b34f044110"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-review-v119.js",
+      "bytes": 25951,
+      "sha256": "d456dca55b3cd9f3fa53d8c1a2ef842a10f6d01a8d9a921c58bb06605809f629"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-review-v120.css",
+      "bytes": 2760,
+      "sha256": "af2fbdb41d4ce84fa44c4c69e39c5d88ed582b3a66ebe436aff913b34f044110"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-review-v120.js",
+      "bytes": 25951,
+      "sha256": "d456dca55b3cd9f3fa53d8c1a2ef842a10f6d01a8d9a921c58bb06605809f629"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-review-v121.css",
+      "bytes": 2760,
+      "sha256": "af2fbdb41d4ce84fa44c4c69e39c5d88ed582b3a66ebe436aff913b34f044110"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-review-v121.js",
+      "bytes": 26062,
+      "sha256": "444af3e4e8cf9b0bc424d9f576ecc02ed16dfead5d6dfcd536ab5b2454ba050e"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-review.css",
+      "bytes": 2760,
+      "sha256": "af2fbdb41d4ce84fa44c4c69e39c5d88ed582b3a66ebe436aff913b34f044110"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-review.js",
+      "bytes": 25944,
+      "sha256": "fc02ea79651bb0d4483302fe6ada123a18f8011a0f8fa10f1378b01bea91696e"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-roof-details.js",
+      "bytes": 10033,
+      "sha256": "1d89b4b39ac5ecb16e99e9e1207316c4a1704ee8b86b36c8e654fb22cbaec68c"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-room-cables.js",
+      "bytes": 7754,
+      "sha256": "914dd7572de41a262fb3badf3c5b873b873f9341afc17bc5a61ef3ac0ea4e0b3"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-room-materials.js",
+      "bytes": 10727,
+      "sha256": "99d1e7c2398529d1a01604668759a371b8fa44e87b204181b5990f0002c2efd7"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-rt03-planting.js",
+      "bytes": 4292,
+      "sha256": "b7ae751ea71ab1d50dde5e07650deecff6e680b3281fc69a5c8bffa6e56c02bb"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-service-framing.js",
+      "bytes": 6669,
+      "sha256": "e1c5cd77ae185a9750cbe62a1d556722e85aafa77aedbd28a0824fb6352b2d4e"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-storage-bands.js",
+      "bytes": 5360,
+      "sha256": "8c02e3080ff9d3498b5f9670e7c7ee21fe2f4f4e2703bdfad42427dc6fd93e00"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-t01-corner-details.js",
+      "bytes": 4856,
+      "sha256": "e5b76205e273f6e0da0da5b3d446ea5f08aa96e4cc5b454d86cf3ff33adac5d2"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-t02-exterior.js",
+      "bytes": 27507,
+      "sha256": "4a96be99f95435181fc529a0b8bb77cbcd633fb8abe720ee2740cb296112623f"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-tank-optics.js",
+      "bytes": 6034,
+      "sha256": "cc0136582a3c7a5a7543501fe4e1c0bc199b8b3abb68e84fea1b72edf75ec9d7"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-tank-plinths.js",
+      "bytes": 12382,
+      "sha256": "287c6ae8125935b5e9dd5e58224d373392b4a504c496b063ea64b19ad909b311"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-tank-profiles.js",
+      "bytes": 7423,
+      "sha256": "8bfc2665f89be913e83a6e73ccda8653d20e13f197a7d2db67466c8e37e50f7a"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-teacher-b-reveal.js",
+      "bytes": 2912,
+      "sha256": "a1e083426633ff2df9074bde5fba19f8ef3eced1874854a6ad3ed145428731c6"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-teacher-furniture.js",
+      "bytes": 10351,
+      "sha256": "0f7a54c9fe60599c606b7f36ce382efa48958d9bafd58b07d4e967e46ab43ce6"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-teacher-repair.js",
+      "bytes": 6665,
+      "sha256": "491a023058fd299b0f3a08f41d91ae9d475acf1082d6dbc5d55931af6dc18e6c"
+    },
+    {
+      "path": "site/dist/assets/hope-photo-veranda-concrete.js",
+      "bytes": 5661,
+      "sha256": "58c9a5907b891fd33bdfbd8138f67146d40a097d0c3d92b7425e3d34cf5d8e9d"
+    },
+    {
+      "path": "site/dist/assets/hope-portable-photos.json",
+      "bytes": 457,
+      "sha256": "130839cde8ab3cf731bbf36c13ca145c5c64db35362acdb223463895e6ed115f"
+    },
+    {
+      "path": "site/dist/assets/hope-progressive-loading-v136.js",
+      "bytes": 15081,
+      "sha256": "2c0fb3e692eae349b6cb7c1adfc872983c2951c6a799b2ea6a82c780aee138f1"
+    },
+    {
+      "path": "site/dist/assets/hope-project-backup.css",
+      "bytes": 1342,
+      "sha256": "25ca5be26ad13d72323b55dbf1ce2e3d40506d4d884f95e6ab0fdd3d9bb07508"
+    },
+    {
+      "path": "site/dist/assets/hope-project-backup.js",
+      "bytes": 12415,
+      "sha256": "69ae5a20516fbcf898a291f98cc2c611fddabc19c11a031fbf5580cae1b53362"
+    },
+    {
+      "path": "site/dist/assets/hope-project-data-v119.js",
+      "bytes": 6727,
+      "sha256": "621af12ba38062973f085724c99432d1db52c8ef526176cab411778b7f49f8f3"
+    },
+    {
+      "path": "site/dist/assets/hope-project-data-v120.js",
+      "bytes": 6727,
+      "sha256": "621af12ba38062973f085724c99432d1db52c8ef526176cab411778b7f49f8f3"
+    },
+    {
+      "path": "site/dist/assets/hope-project-data-v121.js",
+      "bytes": 6719,
+      "sha256": "574e9b2a488b728ba1d42f92e337b1fe7287e256e437b01a9f2898afaf7a87d4"
+    },
+    {
+      "path": "site/dist/assets/hope-project-data.js",
+      "bytes": 6719,
+      "sha256": "574e9b2a488b728ba1d42f92e337b1fe7287e256e437b01a9f2898afaf7a87d4"
+    },
+    {
+      "path": "site/dist/assets/hope-rain-days.js",
+      "bytes": 2577,
+      "sha256": "1ee88ddffae71b9a5517f25559a444a82d7a965dce0b627b871531bea2b460fc"
+    },
+    {
+      "path": "site/dist/assets/hope-room-surface-swatches.js",
+      "bytes": 719635,
+      "sha256": "37da8039a6d661a383799697c232219c37b5d5f323dbea8e10a9afbf40d94d90"
+    },
+    {
+      "path": "site/dist/assets/hope-school-tour-ui.js",
+      "bytes": 36097,
+      "sha256": "27a7891d8d3cfcedf553531c250e785e9d92cb14427aacc0294be111665a004f"
+    },
+    {
+      "path": "site/dist/assets/hope-school-tour.css",
+      "bytes": 27338,
+      "sha256": "1f3a297f56fe3d74b6db93262621c37f6cfa30755f95dc5598f23f5747e3bf36"
+    },
+    {
+      "path": "site/dist/assets/hope-school-tour.js",
+      "bytes": 22987,
+      "sha256": "9a0b722308dab15510ca13293a43c90a2d97c768ecca8be17429fc6a824cac1a"
+    },
+    {
+      "path": "site/dist/assets/hope-share-view-v119.js",
+      "bytes": 11283,
+      "sha256": "9dfb00ed7aee5854757819d6ba6c0681fd12241a8b6e846a07bab3081840869f"
+    },
+    {
+      "path": "site/dist/assets/hope-share-view-v120.js",
+      "bytes": 11472,
+      "sha256": "b219a028caf6174ada83e479ad006a9b4d4ff7fa858976a275ac96f5ff5b451c"
+    },
+    {
+      "path": "site/dist/assets/hope-share-view-v121.js",
+      "bytes": 11896,
+      "sha256": "51acf845cf2802e59476044cf962a873065af235ddccdbce26757ef3989fc950"
+    },
+    {
+      "path": "site/dist/assets/hope-share-view-v122.js",
+      "bytes": 13337,
+      "sha256": "2f5a0058ae2ee2e7e79d9d2567c357c19d02c1e37f0011ec36266a5a039d485e"
+    },
+    {
+      "path": "site/dist/assets/hope-share-view-v124.js",
+      "bytes": 13338,
+      "sha256": "4bbe4f2ed263d7918fa8c83a095b3641e32b0ffae785be97122e79befb9e1937"
+    },
+    {
+      "path": "site/dist/assets/hope-share-view-v198.js",
+      "bytes": 14369,
+      "sha256": "c030b79596d3cea82dedf92d1d7717a90bc3a722d5d604115f79aec387120b3a"
+    },
+    {
+      "path": "site/dist/assets/hope-share-view.js",
+      "bytes": 14058,
+      "sha256": "f17cbba693ef9c047dae68085127d36e71e47004a98d3c196054462684b01e23"
+    },
+    {
+      "path": "site/dist/assets/hope-simple-viewer-v134.css",
+      "bytes": 23267,
+      "sha256": "39b5c5c8aaf111310acd2b4b92ccb9535d2331e4b5fd4fd39dcc57a5cd6f01e8"
+    },
+    {
+      "path": "site/dist/assets/hope-simple-viewer-v134.js",
+      "bytes": 19854,
+      "sha256": "3e86d9f26b4d9329510a462c1dd245c48bf162cf898cdd5c86c39f3f5f458ae1"
     },
     {
       "path": "site/dist/assets/hope-simulation-design.css",
-      "bytes": 17685,
-      "sha256": "f5660bbe682792ff250868afef127c1c9e7391772c47b50db0410799be5f5981"
+      "bytes": 18218,
+      "sha256": "d615724ed39396fd21641fc218c06df8fc95faeec3a04b14290e73e71ac44d77"
     },
     {
       "path": "site/dist/assets/hope-simulation-design.js",
-      "bytes": 8406,
-      "sha256": "0a525191d06350655b13bb31d73de5dc2a7660f51a1173e0d5c2548b0d98e8bf"
+      "bytes": 8469,
+      "sha256": "8d0d7d6cca57907fcb1a43c8ad6d085bdaeefa4d11df5e977421b71ece257098"
     },
     {
-      "path": "site/dist/assets/hope-simulation-experience.css",
-      "bytes": 7698,
-      "sha256": "03bedadd850a9f49d93de3fd14537d0fe09f4553f598dcbf9ca85f0a9dfb875f"
+      "path": "site/dist/assets/hope-simulation-experience-mobile-v118.css",
+      "bytes": 28388,
+      "sha256": "c9e18f34f042691a5235018345b1f71efc81c320eb005275c834767dd7794ac0"
     },
     {
-      "path": "site/dist/assets/hope-simulation-experience.js",
-      "bytes": 10021,
-      "sha256": "74e96f3ae92edaf24aa582fe8cec6da6a61acac570cf158a12b697392c93e4cf"
+      "path": "site/dist/assets/hope-simulation-experience-mobile-v118.js",
+      "bytes": 28946,
+      "sha256": "bf23f80b676998e29d58d3649f2aeb27d3c5729f50cfcd30371cebf6fe8a5e80"
+    },
+    {
+      "path": "site/dist/assets/hope-simulation-experience-mobile-v119.css",
+      "bytes": 18046,
+      "sha256": "6e0929bb3dcf8b6c451c6c41724493299d8e9b1222f8111968c52750b4399045"
+    },
+    {
+      "path": "site/dist/assets/hope-simulation-experience-mobile-v119.js",
+      "bytes": 22535,
+      "sha256": "33e8b481f5b4ebd17de687558b752b74ecb1ad43e14b8a493df57822a151436c"
+    },
+    {
+      "path": "site/dist/assets/hope-simulation-experience-mobile-v120.css",
+      "bytes": 18046,
+      "sha256": "6e0929bb3dcf8b6c451c6c41724493299d8e9b1222f8111968c52750b4399045"
+    },
+    {
+      "path": "site/dist/assets/hope-simulation-experience-mobile-v120.js",
+      "bytes": 22535,
+      "sha256": "33e8b481f5b4ebd17de687558b752b74ecb1ad43e14b8a493df57822a151436c"
+    },
+    {
+      "path": "site/dist/assets/hope-simulation-experience-mobile-v121.css",
+      "bytes": 22105,
+      "sha256": "cdfe422fc6605b8554f5653fa800103aac29d2fb13be282bd46a4ca453202b69"
+    },
+    {
+      "path": "site/dist/assets/hope-simulation-experience-mobile-v121.js",
+      "bytes": 25313,
+      "sha256": "a22b79c1e99b7c7c5ec74334881dd79bf1b51a30870267fe6d671f9bec076fd1"
+    },
+    {
+      "path": "site/dist/assets/hope-simulation-experience-mobile-v122.css",
+      "bytes": 26260,
+      "sha256": "9629ca8d4a429738c56a544a3769511aa9558c1be92a3fbc8f4363ac34377be1"
+    },
+    {
+      "path": "site/dist/assets/hope-simulation-experience-mobile-v122.js",
+      "bytes": 26706,
+      "sha256": "efa7c4388fdf92054d7b7becddf0197a4ee079d0bc35041577b0aa0d2c4cb662"
+    },
+    {
+      "path": "site/dist/assets/hope-simulation-experience-mobile-v126.css",
+      "bytes": 28388,
+      "sha256": "c9e18f34f042691a5235018345b1f71efc81c320eb005275c834767dd7794ac0"
+    },
+    {
+      "path": "site/dist/assets/hope-simulation-experience-mobile-v126.js",
+      "bytes": 28803,
+      "sha256": "49e7362b94d28a7d86d52ec93152028749eda0df377eb634a7c24c5b0a10a652"
+    },
+    {
+      "path": "site/dist/assets/hope-simulation-experience-mobile-v127.js",
+      "bytes": 28900,
+      "sha256": "7e3b8b542f85fe9ea0a511bd9bbbc543b076bf836be1c12944c5aef1c63dae71"
+    },
+    {
+      "path": "site/dist/assets/hope-simulation-experience-mobile-v129.js",
+      "bytes": 29105,
+      "sha256": "e8b4f4d56cc775d87af0737a8aacecf5dd1c8de872944ba72e02e1119a300fe9"
+    },
+    {
+      "path": "site/dist/assets/hope-simulation-experience-mobile.css",
+      "bytes": 12660,
+      "sha256": "8ed758e861e9a2e1bb6769c7e97f8da76c04fd828c8efb83ea3ca5adb7047d8a"
+    },
+    {
+      "path": "site/dist/assets/hope-simulation-experience-mobile.js",
+      "bytes": 16167,
+      "sha256": "cbc02d22a921a04a2b78fd00bb3a9400154fc4261f8b05861c392a2d832a3e4b"
     },
     {
       "path": "site/dist/assets/hope-simulation-sessions.js",
-      "bytes": 1050,
-      "sha256": "7307c532c5321ad3b629ed6d4b8d2510c9f2842f2d0e6d21faf4bec465c1ffcf"
+      "bytes": 1796,
+      "sha256": "adada9f8999d6070ecf8545f42524abe2d8bb42b7ca9d3e8eec2b579f15dd2bb"
+    },
+    {
+      "path": "site/dist/assets/hope-site-boundary-v168.css",
+      "bytes": 852,
+      "sha256": "ec864a928407b2ef004eb25f181cd286304bd80c4f643859f35fcd71a485ede7"
+    },
+    {
+      "path": "site/dist/assets/hope-site-boundary-v168.js",
+      "bytes": 5799,
+      "sha256": "98e24c98a221f12de5d0590aeda30e5dba15c1141a2f8973b3e371a4836d9d42"
+    },
+    {
+      "path": "site/dist/assets/hope-sky-samples.js",
+      "bytes": 392,
+      "sha256": "dc8a899849178ef1ac3a1efa5da88bed2b2138348e1f71b936be3e8c70e85cd9"
     },
     {
       "path": "site/dist/assets/hope-solar-math.js",
@@ -116,34 +1074,729 @@
       "sha256": "3a082e4d0154d77b37d489bb3f34154bdb2eb9fadc632757ffdb04b10eca14d8"
     },
     {
+      "path": "site/dist/assets/hope-sun-shadow-fallback-v124.js",
+      "bytes": 6527,
+      "sha256": "55c6757efb8bbf0018f763017c374d8126715831bec599136265410c990a0f18"
+    },
+    {
+      "path": "site/dist/assets/hope-sun-shadow-fallback.js",
+      "bytes": 3557,
+      "sha256": "23d3c420d126fdeb91bc1e7ca2d483919315a9e80325860182a6ac76c4620094"
+    },
+    {
+      "path": "site/dist/assets/hope-sun-simulation-v126.js",
+      "bytes": 17281,
+      "sha256": "389d5b56346fd2724a42a2e822237b162b2372e6ce1e1c8f905087638c1d51e9"
+    },
+    {
+      "path": "site/dist/assets/hope-sun-simulation-v139.js",
+      "bytes": 17526,
+      "sha256": "dc1fb4a6bdfaa46fbc5c43920cacbc5c58595d15d844f8b4acbfd087ac56af7a"
+    },
+    {
+      "path": "site/dist/assets/hope-sun-simulation-v140.js",
+      "bytes": 17641,
+      "sha256": "de4f236ff3398ee383825b5364509424c612c9c1f85d3233e457d9ba41357195"
+    },
+    {
       "path": "site/dist/assets/hope-sun-simulation.js",
-      "bytes": 16981,
-      "sha256": "71ebc7b7152c4cc034b90b0e33e0f2b14ffc70322c5c889bbcf1297f94c549be"
+      "bytes": 17281,
+      "sha256": "389d5b56346fd2724a42a2e822237b162b2372e6ce1e1c8f905087638c1d51e9"
+    },
+    {
+      "path": "site/dist/assets/hope-support-school-v119.js",
+      "bytes": 15416,
+      "sha256": "cb8a1f2699f79ed82aeea10f151527e638b73bb1f852b347dbc74a37701803b8"
+    },
+    {
+      "path": "site/dist/assets/hope-support-school-v120.js",
+      "bytes": 15416,
+      "sha256": "cb8a1f2699f79ed82aeea10f151527e638b73bb1f852b347dbc74a37701803b8"
+    },
+    {
+      "path": "site/dist/assets/hope-support-school-v121.js",
+      "bytes": 16269,
+      "sha256": "7e8de6626cc37b33da42246ab4ba26729d6273de8469da1a260ec1150805ef48"
     },
     {
       "path": "site/dist/assets/hope-support-school.js",
-      "bytes": 11772,
-      "sha256": "f8f3fc204cc02196d1a373da4e8e5ac46aa7391dfeb0d3289685c819b32b5d20"
+      "bytes": 16269,
+      "sha256": "7e8de6626cc37b33da42246ab4ba26729d6273de8469da1a260ec1150805ef48"
+    },
+    {
+      "path": "site/dist/assets/hope-td-outdoor-geometry.js",
+      "bytes": 21658,
+      "sha256": "c0601d761ce29c7bb727a0615d7a46a6851de16285602c12c523e32a936db468"
+    },
+    {
+      "path": "site/dist/assets/hope-td-outdoor-vegetation.js",
+      "bytes": 125685,
+      "sha256": "7853753f945fb62d88d52f0be2755d7962b744f6913456167aef3f69a4f7130f"
+    },
+    {
+      "path": "site/dist/assets/hope-td-outdoor.css",
+      "bytes": 8523,
+      "sha256": "91566fcd44addebddec78611af39148d734ab3fab95cf51743fd97ce8bab0902"
+    },
+    {
+      "path": "site/dist/assets/hope-td-outdoor.js",
+      "bytes": 11281,
+      "sha256": "2b33b418860f9fe310d5ab06c0203396cd406a5ef92bae70181f87ae3ec2fc48"
+    },
+    {
+      "path": "site/dist/assets/hope-visual-clarity-v134.css",
+      "bytes": 1011,
+      "sha256": "6f9c43a06457bcdb4bf8323f5d8c3e0af22bae0bc0fb7d0563c17a9c6bb55f6e"
+    },
+    {
+      "path": "site/dist/assets/hope-visual-clarity-v134.js",
+      "bytes": 4768,
+      "sha256": "4459886c97ae378d522b59d2e2f14429d22c652224300ee7e12cedd45c89e73b"
+    },
+    {
+      "path": "site/dist/assets/hope-walk-map-v136.css",
+      "bytes": 2408,
+      "sha256": "905d4a312952b94c3545d94886f5c04a0581dfad50478f9e78dbfdc4fafc60dc"
+    },
+    {
+      "path": "site/dist/assets/hope-walk-map-v136.js",
+      "bytes": 9273,
+      "sha256": "ede66e1a1e0e56fdd4a33868e357d6a82565e3677a19f3e99831cc3108ace9c3"
+    },
+    {
+      "path": "site/dist/assets/hope-west-planting-v169.js",
+      "bytes": 4060,
+      "sha256": "5d453803b11e203bded13fca0f77b5d41796562a49e263377291cccbae4aef71"
+    },
+    {
+      "path": "site/dist/assets/hope-window-optics.js",
+      "bytes": 9595,
+      "sha256": "bdf18333ada3b32610264e8921a124bee78c29cdd73803c6a0167479595c4922"
     },
     {
       "path": "site/dist/assets/manifest.json",
-      "bytes": 323,
-      "sha256": "0fb32d9b7cb5cf80b488f848b7e4936cbcfde0c0fab836d08be79f2da3f4540e"
+      "bytes": 521,
+      "sha256": "48da5bf65e4b24ecf90e3aa00ca66ad6f49415714fce151a56b28fb04939c48d"
+    },
+    {
+      "path": "site/dist/assets/media/privacy-material.svg",
+      "bytes": 115,
+      "sha256": "36cf4bafbb553e98045a3021e7e2f0b0fb9410d450984fadbac089867b8ccdb2"
     },
     {
       "path": "site/dist/assets/media/privacy-photo-omitted.svg",
-      "bytes": 645,
-      "sha256": "7e8f1cb61c300771500d1dbd94455b3d9c1f7910c2f3b4ca42a830f6694f8264"
+      "bytes": 364,
+      "sha256": "a214486056bd950a8da6cb43b8c094b32b69f75e240c239d369494b06b77bdbf"
+    },
+    {
+      "path": "site/dist/documents/source-omitted.html",
+      "bytes": 403,
+      "sha256": "1bf5c8afdd79e120474a611b3d28eab64568b27d0c41357a86ea4f3f46d2b7b5"
     },
     {
       "path": "site/dist/index.html",
-      "bytes": 4268466,
-      "sha256": "c9574b52fd635632b656096d77e855fa5d12a5c6bfe87be436b50752d84aa8df"
+      "bytes": 2067970,
+      "sha256": "78bcf10dd696f7548161943ddaaebfdba8695758912531dab7336a24827e306d"
+    },
+    {
+      "path": "site/dist/photo-abgleich.html",
+      "bytes": 21483,
+      "sha256": "a2345a264016ec9756b301a211e095855d22674872b78cb152349507e899f6d5"
+    },
+    {
+      "path": "site/dist/photo-geometry.html",
+      "bytes": 46989,
+      "sha256": "ecae47d1ccbfde5314ea55ff67dac400fba275dc462f2b3cbd74840b22f5f7c6"
+    },
+    {
+      "path": "site/dist/project.html",
+      "bytes": 7322,
+      "sha256": "566657956a58690f704ac77e00736a5225a0653d93858f079d3bda9fcb3932ae"
+    },
+    {
+      "path": "site/docs/ADAPTIVE-QUALITY-AND-EXPLORE.md",
+      "bytes": 2970,
+      "sha256": "6d02e49eaec28318063c2c1ef95aea2a9c688872f6982491d6a1eb0278443ad0"
+    },
+    {
+      "path": "site/docs/AIRFLOW-CALIBRATION.md",
+      "bytes": 2475,
+      "sha256": "ef168ec09ee743d81d16605d3449243b80412e78c239448762998441b93ee228"
+    },
+    {
+      "path": "site/docs/AIRFLOW-CONTINUOUS-V120.md",
+      "bytes": 2512,
+      "sha256": "8bf2667e5e6b8ad8e90c0526ab5f30e80a517aff37f406a578b17d79e207722e"
+    },
+    {
+      "path": "site/docs/AIRFLOW-SCENARIO-COMPARISON.md",
+      "bytes": 2360,
+      "sha256": "2a3c21b553216c49bc097833d7523d8f2bc829b225c7c3865f906a64a8b0e69f"
+    },
+    {
+      "path": "site/docs/AIRFLOW-VISUALS-V124.md",
+      "bytes": 2404,
+      "sha256": "7d69673cca29738d4dda9e5d55fa20a943356e3a12dd669116b89f3017a15b61"
+    },
+    {
+      "path": "site/docs/CAMPUS-IMPROVEMENTS-2026-11-08.md",
+      "bytes": 4545,
+      "sha256": "6e1f829c8683f2210f031a6dbc0ffe3787101185d320cbfb18a50075df507e3f"
+    },
+    {
+      "path": "site/docs/CPU-VISIBILITY-V126.md",
+      "bytes": 3172,
+      "sha256": "644dc8e2fed00858c7f2cc1d56778f31fd0f3ea9d4cb02bf943ba658c0f8f7ba"
+    },
+    {
+      "path": "site/docs/CURRENT-GEOMETRY-V121.md",
+      "bytes": 2410,
+      "sha256": "5debf8996b260c3d71e74654505dd6e0bd6f680f07c04f47746cb31383b4879d"
+    },
+    {
+      "path": "site/docs/DISPLAY-PHOTOS-V120.md",
+      "bytes": 3346,
+      "sha256": "5bcada02074b623ac0ad35e8d934b47ba7644e811a87e1e35fe8c6d2a30c6539"
+    },
+    {
+      "path": "site/docs/EVACUATION-AUTOMATIC-COMPARISON.md",
+      "bytes": 3374,
+      "sha256": "f3d2c56acf500a6e9e4b1ae8036da5d9efc9862ba1fc3df93c172956ecea75df"
+    },
+    {
+      "path": "site/docs/EVACUATION-COMPACT-RESULTS-V121.md",
+      "bytes": 1511,
+      "sha256": "35068f575fd29c34f06159194c14627c9cb4ffd0b23abc95cf88ca41dda3c276"
+    },
+    {
+      "path": "site/docs/EVACUATION-COMPARISONS.md",
+      "bytes": 3458,
+      "sha256": "d2068e04dae781c78509a006b22c3875296ed1fbba01c264b7b916d909905aad"
+    },
+    {
+      "path": "site/docs/EVACUATION-DOOR-MATCHING-V124.md",
+      "bytes": 2292,
+      "sha256": "96ab1a49e73a5489664911f13918be14fe1256fe56dd47153d3100a052843222"
+    },
+    {
+      "path": "site/docs/EVACUATION-ORDER-V123.md",
+      "bytes": 3331,
+      "sha256": "aebf63b05db26d9e68a046b6b8a07a92b1f02369226ac783265ee825a2cf76fe"
+    },
+    {
+      "path": "site/docs/EVIDENCE-AND-MILESTONES.md",
+      "bytes": 3516,
+      "sha256": "ce6f3d3e7e4b8691705c6cd53ddb121fd88cb0c21a1bc9c75e70a6288240f64e"
+    },
+    {
+      "path": "site/docs/GROUND-2026-11-17.md",
+      "bytes": 1342,
+      "sha256": "7b859cdcf41596a63eba2f1688fd582c4ca7a02af0573fa14f592703e3571bb5"
+    },
+    {
+      "path": "site/docs/HOPE-3D-Arbeitspakete.json",
+      "bytes": 9774,
+      "sha256": "a438485ab46336a927b6d4429a7b3a5bb0d1b601410c377a96059b13f62069a6"
+    },
+    {
+      "path": "site/docs/HOPE-3D-Arbeitsplan.md",
+      "bytes": 44944,
+      "sha256": "c9a31800d5b1fdf5b0d1b01946fabe4eca41e98b4cd653722a9ea6769eaf39c7"
+    },
+    {
+      "path": "site/docs/IMPROVEMENTS-V119.md",
+      "bytes": 4163,
+      "sha256": "9fec6d85f37ff3ae1a49d5a371fec564371a564815e5867a6a7ec9184bfd680a"
+    },
+    {
+      "path": "site/docs/IMPROVEMENTS-V120.md",
+      "bytes": 4167,
+      "sha256": "59e0832a160adfebfe5621fdbdbb281226260e2df73f1d908be50bceacea82ce"
+    },
+    {
+      "path": "site/docs/IMPROVEMENTS-V121.md",
+      "bytes": 4528,
+      "sha256": "ded96515d2d255d3bf6f294fa00e498133c7bb6cb86212a3a718de8a383f9c8a"
+    },
+    {
+      "path": "site/docs/IMPROVEMENTS-V122.md",
+      "bytes": 3425,
+      "sha256": "52eac699d58eeaa7d0a766424a80cd4ea7aef255f28306bd1e33f8a05944ff03"
+    },
+    {
+      "path": "site/docs/LIGHTING-FOCUS-V122.md",
+      "bytes": 3426,
+      "sha256": "e6ca476f014394f25c3aec79a251b2739d43e5e9b4c2c7612b7220ea4736acec"
+    },
+    {
+      "path": "site/docs/LIGHTING-QUICK-CONTROLS-V121.md",
+      "bytes": 2133,
+      "sha256": "4baeefb684a3b85547de22b26c575947daaf814d961c9986b5a2c80503af30f8"
+    },
+    {
+      "path": "site/docs/LIGHTING-V124.md",
+      "bytes": 2627,
+      "sha256": "867c7596427a65e3de24544c23e8d2ea520acc5447e80a0c2037e10e0ed15739"
+    },
+    {
+      "path": "site/docs/LIVING-SCHOOL-MOVEMENT.md",
+      "bytes": 4117,
+      "sha256": "8a6bdd8cd65464894270b03ffd6c60437d0880386ef2c5e3a6b809f1cb5e8576"
+    },
+    {
+      "path": "site/docs/MOBILE-CONTROLS-V126.md",
+      "bytes": 2226,
+      "sha256": "03b73efe669ffe59aab8098262ebd887f50b0792852fb6c0d9e5cd71d9cc7dfa"
+    },
+    {
+      "path": "site/docs/MOBILE-POLISH-V122.md",
+      "bytes": 2053,
+      "sha256": "eea1ed2883d27e7ebe9c247f7b5173940ec0fe4c485487a1dedb5fc614c53200"
+    },
+    {
+      "path": "site/docs/PERFORMANCE-2026-11-09.md",
+      "bytes": 3591,
+      "sha256": "ef3719312c5e8ab1eb2ca01e2e7bf6effee97804852f54da97ed0ff15c9cfadb"
+    },
+    {
+      "path": "site/docs/PHOTO-ACCURACY-CHECKLIST.md",
+      "bytes": 3453,
+      "sha256": "f603d8334b5ea0cab2cc9f2065c6ff4afbd002f86551c77837f592e9ca22d442"
+    },
+    {
+      "path": "site/docs/PHOTO-CLASSIFICATION-V120.md",
+      "bytes": 1452,
+      "sha256": "f5d1ef5f18fc2165ef4c566a74746294a1f93621c90583b0d36540f217229273"
+    },
+    {
+      "path": "site/docs/PHOTO-MATCH-BLOCK-A.md",
+      "bytes": 18245,
+      "sha256": "8d75158e2b1c2fdc8f3f1e582a9d95af340628430115064d27f9ce1098f697ce"
+    },
+    {
+      "path": "site/docs/PHOTO-POSITIONING.md",
+      "bytes": 21666,
+      "sha256": "ed4bbb65165ac4e8f736da9d5eeef498a4e7eabc96b58a424d765acba5b49784"
+    },
+    {
+      "path": "site/docs/POPULATION-SCENARIOS.md",
+      "bytes": 2449,
+      "sha256": "9c1e3e69e961255c5d2280a5927919771bb2a817461be0bf389506e300ab1377"
+    },
+    {
+      "path": "site/docs/PROJECT-BACKUP.md",
+      "bytes": 3684,
+      "sha256": "8d0a5cdf812783cbacb6af46beb23880af595947703e0024d8c0537a509cb1bf"
+    },
+    {
+      "path": "site/docs/RAIN-DAYS-V121.md",
+      "bytes": 4432,
+      "sha256": "ae4305529fad2828082b21446345b037a62cfd30268b4ddcbdb781670938c471"
+    },
+    {
+      "path": "site/docs/RAIN-FLOW-V124.md",
+      "bytes": 2483,
+      "sha256": "e68cd6afc2f4ca398e5538306935d7be0c20ee898f25c03f06b6eebd2289c8b5"
+    },
+    {
+      "path": "site/docs/SHARE-LIGHTING-V122.md",
+      "bytes": 1552,
+      "sha256": "351362e72835030d5a0332c245e0b7ff369466db425940b6a581ade0c3763d8f"
+    },
+    {
+      "path": "site/docs/SIMULATION-LIFECYCLE-V126.md",
+      "bytes": 2333,
+      "sha256": "fa56e1b02e2d31e6e7042da6fe9392ffb2c6ba01bdbf63c7209bb9f94ca50732"
+    },
+    {
+      "path": "site/docs/SIMULATION-NAVIGATION-V121.md",
+      "bytes": 3257,
+      "sha256": "8a98e41f09a6f0b6d933a4f9268102ceedea26cf293bfbeb8705877a04c7420b"
+    },
+    {
+      "path": "site/docs/SIMULATION-PLAYBACK-V127.md",
+      "bytes": 2560,
+      "sha256": "1fdb679868ea211f79e7b6d4a167d17a3067742779a1a5fef406abfa270fc9e4"
+    },
+    {
+      "path": "site/docs/SIMULATION-REFINEMENTS-V124.md",
+      "bytes": 3640,
+      "sha256": "76903105b739f752992019ff2238a00dcf14d4dcc2e71af076112b26ddb1778b"
+    },
+    {
+      "path": "site/docs/SIMULATION-REFINEMENTS.md",
+      "bytes": 12521,
+      "sha256": "3c577cde830b7ef183fbcb002f6bc39fcccfd41420bc0f1881075848c32eae36"
+    },
+    {
+      "path": "site/docs/SIMULATION-RESPONSIVENESS-V129.md",
+      "bytes": 3546,
+      "sha256": "4ff1d1b7d24aad518d265b0a631c763fcc2d7d3a1e82bfa5d79c38ced0e7e7de"
+    },
+    {
+      "path": "site/docs/SITE-BOUNDARY-2026-11-17.md",
+      "bytes": 4418,
+      "sha256": "8d25280b2f2a625ea1034cf8d5b248af18d6534dd7989c84590b1274737d8f80"
+    },
+    {
+      "path": "site/docs/SUN-SHADOW-V124.md",
+      "bytes": 1900,
+      "sha256": "5ec67ff927594dc9839ad793b6681f548eb92311ac1a3cd76142fdc3f55adf15"
+    },
+    {
+      "path": "site/docs/SUPPORT-BUDGET-SCOPE.md",
+      "bytes": 3452,
+      "sha256": "c0ae16e153e8deb269d6bc211af83146c1ee7f20f88938eb04ac217a3703ea85"
+    },
+    {
+      "path": "site/docs/TD-OUTDOOR-CONCEPT-2026-11-11.md",
+      "bytes": 2846,
+      "sha256": "26082a3dfad945c52709f23898f0466d6860d18830ea69df7c6cca6bf4703293"
+    },
+    {
+      "path": "site/docs/USABILITY-PERFORMANCE-V126.md",
+      "bytes": 2643,
+      "sha256": "9d27e947e9c58dbe969bba447843a145fe87fcd2a2b7e61b4c1e6dfbceeb51e2"
+    },
+    {
+      "path": "site/docs/living-school-v124.md",
+      "bytes": 1959,
+      "sha256": "4e02dd62d52b6d435491bf7e4049595fa5e766fab0d6ad0d2e110685636cf492"
+    },
+    {
+      "path": "site/docs/photo-alignment-review-2026-11-12.md",
+      "bytes": 3981,
+      "sha256": "afad4e11ebde76acc56ec9744928f2f7242c743ae8a2d44c440f119c4d7c4a4b"
+    },
+    {
+      "path": "site/docs/qa/2026-11-16-block-b-photo-positioning.json",
+      "bytes": 10277,
+      "sha256": "bf1c5ab6e2201a30c77d9c9c800820a8998ae570b254453da2454c4c0e9932bd"
+    },
+    {
+      "path": "site/docs/qa/2026-11-16-photo-positioning.json",
+      "bytes": 1197,
+      "sha256": "02d12dac26508088002f88e1100d3f8a60311f6ce92e2829b1f5268164f7fc80"
+    },
+    {
+      "path": "site/docs/qa/2026-11-16-primary2-photo-positioning.json",
+      "bytes": 1430,
+      "sha256": "633e225388e6cfd7fc40d12c96c1f92c4bd2408a8c716f358557665565537fe2"
+    },
+    {
+      "path": "site/docs/qa/kitchen-apron-photo-review-2026-11-19.md",
+      "bytes": 883,
+      "sha256": "63e5f85765fe6b8b8df5c152249d0f6ab479b312847d0bbfcce620f4321e6313"
+    },
+    {
+      "path": "site/docs/qa/kitchen-side-camera-review.json",
+      "bytes": 4013,
+      "sha256": "fc28c4165bfc32bceb615ab2d7ef6e980d34e570c5dc78640ee6701f49586fda"
+    },
+    {
+      "path": "site/docs/qa/photo-final-block-a.md",
+      "bytes": 4501,
+      "sha256": "48089b6d763b5e5a1ce67ec0238bf003383ab08046ace0a5513b1a5fb018e89f"
+    },
+    {
+      "path": "site/docs/qa/photo-final-camera.md",
+      "bytes": 4949,
+      "sha256": "18ad741e77ef6a454154c791fd2dd722ebdfeb2b3d3af17fca88d9a5ced69866"
+    },
+    {
+      "path": "site/docs/qa/photo-final-interiors.md",
+      "bytes": 3214,
+      "sha256": "9ff30d3535bf0acbbe2b8782169695782b58a09ac256f17f528bcf31a9f1ffdc"
+    },
+    {
+      "path": "site/docs/qa/photo-final-kitchen.md",
+      "bytes": 6905,
+      "sha256": "01ee4894e27c110033bb4a9cf6a8888b1c3d8965e4330fd6d3dd61946846f7a3"
+    },
+    {
+      "path": "site/docs/qa/photo-final-landscape.md",
+      "bytes": 4671,
+      "sha256": "2622a5392f86e1742b6a014590abb962690e0e0a6305c54ccb33beb925b0ee55"
+    },
+    {
+      "path": "site/docs/qa/photo-final-review.md",
+      "bytes": 1917,
+      "sha256": "f02fdc38fbd0f38df68b0af327ee31dfcc584d5d5b592de2f61b7ae7210bae6c"
+    },
+    {
+      "path": "site/docs/qa/photo-final-toilets.md",
+      "bytes": 3607,
+      "sha256": "4502d1ca4e373eb76f8252863807840c6faba608793e8ebc687b1881a5cb238f"
+    },
+    {
+      "path": "site/docs/qa/photo-geometry-review-2026-11-18.md",
+      "bytes": 7672,
+      "sha256": "34afee6835c3bf1f14d54c5aa1c48d41a5277c095c534ba39485f40f6eb53694"
+    },
+    {
+      "path": "site/docs/qa/photo-geometry-review-2026-11-19-completion.md",
+      "bytes": 3393,
+      "sha256": "8bdd9a131420ed82fb16d367120828ef28f0700fb9d294a119c19068871b6654"
+    },
+    {
+      "path": "site/docs/qa/photo-geometry-review-2026-11-19.md",
+      "bytes": 2503,
+      "sha256": "5897a97f5b53043dc984ed56f734b2ce58aa743afee36738e3942b99df97a347"
+    },
+    {
+      "path": "site/docs/qa/photo-manual-review-de.json",
+      "bytes": 7311,
+      "sha256": "3fff6c49a7260a3b9b5d496abe65d176cfcae907dc0c7bcb3f446130daeed11a"
+    },
+    {
+      "path": "site/docs/qa/photo-optimization-v170.json",
+      "bytes": 1000,
+      "sha256": "789b2d2a5a9ef392549098f2e281d92019079ff931223e6c2a3129513b6a35e6"
+    },
+    {
+      "path": "site/docs/qa/photo-positioning-audit-81.json",
+      "bytes": 59769,
+      "sha256": "58a819a345373071d28de56b4478a49032b6215be5f0924b37ec1839af884da3"
+    },
+    {
+      "path": "site/docs/qa/photo-positioning-pass10-notes.md",
+      "bytes": 2839,
+      "sha256": "3a522e88218fc5c3749e2dd7d392866e290cd7e767a3ee37335c584c8c47b958"
+    },
+    {
+      "path": "site/docs/qa/photo-positioning-pass10-published.json",
+      "bytes": 2333,
+      "sha256": "bd6b46bb0d12e0f7108f8bc654b09411b06f518dac2417dd35bf020b1f9dcdb4"
+    },
+    {
+      "path": "site/docs/qa/photo-positioning-pass11-notes.md",
+      "bytes": 3348,
+      "sha256": "4e141d3c84cb7a356396fd281d056774c14f7e5aaafb62a1afeb64e267558e8e"
+    },
+    {
+      "path": "site/docs/qa/photo-positioning-pass11-published.json",
+      "bytes": 2732,
+      "sha256": "b6893d267e4520a4f9589d8a0c0d1c6a31d93e62c47778cc15c68814d41095b0"
+    },
+    {
+      "path": "site/docs/qa/photo-positioning-pass12-notes.md",
+      "bytes": 3749,
+      "sha256": "c2f0f5cf520c8a23eec63668ed6b88a2f92679e0ed7f9cb3ece594d168a579b1"
+    },
+    {
+      "path": "site/docs/qa/photo-positioning-pass12-published.json",
+      "bytes": 3359,
+      "sha256": "05edb1d7adbacdc3666a4b35e993b3a9ebc0cb04b1bb8cd4670208c3b647c59e"
+    },
+    {
+      "path": "site/docs/qa/photo-positioning-pass13-published.json",
+      "bytes": 1827,
+      "sha256": "508b34498fb045df65e32ccf94e665951ddb7a5d79faaa89b6b63c58b50e1a03"
+    },
+    {
+      "path": "site/docs/qa/photo-positioning-pass13.md",
+      "bytes": 2841,
+      "sha256": "13352390796807879f0a95a9136183fd577bc37d1b3e607ff99a943080c739b3"
+    },
+    {
+      "path": "site/docs/qa/photo-positioning-pass14-published.json",
+      "bytes": 809,
+      "sha256": "5cd6561df46a70cf0fea97a06603e8a536d51e25a74d322159d0d7f412a0faf7"
+    },
+    {
+      "path": "site/docs/qa/photo-positioning-pass15.md",
+      "bytes": 1181,
+      "sha256": "f7aab72bb71f626ed9d3b73f453555d9ee60e29c7d09c68ea1c7d5e4df23f8d1"
+    },
+    {
+      "path": "site/docs/qa/photo-positioning-pass16.md",
+      "bytes": 1407,
+      "sha256": "fe47e2244bfef887c0d0cab007669781c863ade3209599621692675bd7d12a5e"
+    },
+    {
+      "path": "site/docs/qa/photo-positioning-pass17.json",
+      "bytes": 2173,
+      "sha256": "b5de6cd1aadf6a0e2b0bb5210962f398d3fa079db70a8afff1531ee93019ae29"
+    },
+    {
+      "path": "site/docs/qa/photo-positioning-pass18.json",
+      "bytes": 4887,
+      "sha256": "5951302d1f77f6081565926c8d7fb95f72ab46ec1d25459bb7f4524b0aaca13a"
+    },
+    {
+      "path": "site/docs/qa/photo-positioning-pass19.json",
+      "bytes": 2836,
+      "sha256": "2a30ab2ca33e2fa9f5b295caff581b3398804ce739eeda4d7630a4f60b725179"
+    },
+    {
+      "path": "site/docs/qa/photo-positioning-pass8-published.json",
+      "bytes": 1177,
+      "sha256": "afc5729f7f3063108d901f297647a9a3801d717d3c3a71152c851eaad5225c45"
+    },
+    {
+      "path": "site/docs/qa/photo-positioning-pass9-published.json",
+      "bytes": 1601,
+      "sha256": "afed09c0150a15270b011f641bf9972a406f988b55d1e05d869699a905b4f130"
+    },
+    {
+      "path": "site/docs/qa/published-checks-v148.json",
+      "bytes": 3550,
+      "sha256": "66210ce86600b2f298a80b40568c5fc593081a28cfc7a5004ee658b9aeed0cbc"
+    },
+    {
+      "path": "site/docs/qa/published-checks-v149.json",
+      "bytes": 4415,
+      "sha256": "d19d78cdb1621d54c0caaac443e184cbb1347a5718afeabd15c4838501bbc4e7"
+    },
+    {
+      "path": "site/docs/qa/published-checks-v151.json",
+      "bytes": 405,
+      "sha256": "822f4baeb067988d03f03b520aaeb031fcdcaa663ff9d412616e24c5438a3223"
+    },
+    {
+      "path": "site/docs/qa/published-checks-v152.json",
+      "bytes": 3607,
+      "sha256": "02c85486cf71b57f4023d8de0eace27ccaf1a98a68134c1f7cb829f6294873f0"
+    },
+    {
+      "path": "site/docs/qa/published-checks-v154.json",
+      "bytes": 4678,
+      "sha256": "92e144f823aa2bb7730ab5bf8bf2a370716a89b822db1489e9f8ce761b708b02"
+    },
+    {
+      "path": "site/docs/qa/published-checks-v156.json",
+      "bytes": 7698,
+      "sha256": "98134191590be309a911e855d01d9afe6106d313c2bf17724fcc67332f0715f4"
+    },
+    {
+      "path": "site/docs/qa/published-checks.json",
+      "bytes": 2655,
+      "sha256": "a30a444e5a6b000d756138b2c283f7abaac72c4580bcb461c3e1d8053bb190a9"
+    },
+    {
+      "path": "site/docs/qa/published-v157-camera-fields.json",
+      "bytes": 6893,
+      "sha256": "a3e906e39c6c699d694e31713b7dc44ea370bdf60f59aa534d5484154ba81ffa"
+    },
+    {
+      "path": "site/docs/qa/published-v158-final-check.json",
+      "bytes": 557,
+      "sha256": "3f66b1006b7c5fa039681c6ab0c77d9e0be968d62ef58195a298085deca6c6e9"
+    },
+    {
+      "path": "site/docs/qa/published-v159-camera-fields.json",
+      "bytes": 3197,
+      "sha256": "b66cef473d3b65a2bc05f46e9368f606200aeee2f7c76f71ea0ed8ab151494ef"
+    },
+    {
+      "path": "site/docs/qa/published-v160-camera-fields.json",
+      "bytes": 872,
+      "sha256": "55b518ddc86ffadf8e7907701adb6376f17fdf00e5c55c97d27e69d2d13d3c83"
+    },
+    {
+      "path": "site/docs/qa/published-v161-camera-fields.json",
+      "bytes": 1312,
+      "sha256": "8c0946270cc6499186d95881b6ee7b7ad0e571ce4b825ae084c81ee4cc5e739b"
+    },
+    {
+      "path": "site/docs/qa/published-v164-camera-fields.json",
+      "bytes": 1303,
+      "sha256": "64c136a024f281f71cf518abc129d43a66b6b9101ff02e7105ae80ea4e0970a0"
+    },
+    {
+      "path": "site/docs/qa/round36-block-a.md",
+      "bytes": 4994,
+      "sha256": "838afec3ce52af90bf867a7cf4393e5c477f27a6baf83421f04c8f48e12a6c43"
+    },
+    {
+      "path": "site/docs/qa/round36-block-b.md",
+      "bytes": 5268,
+      "sha256": "ff4a021e26f164a2bcdc7f5fb94f59f5c88de6831e0113a1bab89fcfca1705c9"
+    },
+    {
+      "path": "site/docs/qa/round36-veranda.md",
+      "bytes": 2417,
+      "sha256": "d926cd4a12a7ff96bb1f52f5602cfde62c95e7133c6b7cf23a262f60f1620125"
+    },
+    {
+      "path": "site/docs/qa/round37-block-a.md",
+      "bytes": 2939,
+      "sha256": "b6fc6e8cfa6231833be11ee627312d53254cdb932f3eae455bc31305a0b86141"
+    },
+    {
+      "path": "site/docs/qa/round37-gate.md",
+      "bytes": 4005,
+      "sha256": "4432ee616669352ffb5fa96a0e768035b3c606f3f68b3164e01d0eda2ee3b080"
+    },
+    {
+      "path": "site/docs/qa/round37-kitchen.md",
+      "bytes": 4249,
+      "sha256": "996c7d4075e38fae20c809c32ee393ecd13719886199c79183d44eab72b53e92"
+    },
+    {
+      "path": "site/docs/qa/round37-primary.md",
+      "bytes": 2873,
+      "sha256": "677842e04ca0c26f86c7b667046ea7d7ccbb7ccc4df5a302b016be687c6801d5"
+    },
+    {
+      "path": "site/docs/qa/round37-rt02.md",
+      "bytes": 3417,
+      "sha256": "597cc0c1c6148ceaf2302e49cf43428195455e26c794064be65fa2d0a327f066"
+    },
+    {
+      "path": "site/docs/qa/round37-woodland.md",
+      "bytes": 4787,
+      "sha256": "e5726e390306098a395b20984b011be3181f1ece89270f30e07b46adae5d306c"
+    },
+    {
+      "path": "site/docs/qa/round39-camera-import.md",
+      "bytes": 2144,
+      "sha256": "9d6beef4cb0a36fca0de68f8cc0527daa207a6f8f24ff3b41876be3a59c2361c"
+    },
+    {
+      "path": "site/docs/qa/round47-block-a-corner.json",
+      "bytes": 9914,
+      "sha256": "2b5eb1d477ea0b119bc7f60cb93955ff45a3505d4c7358eb85e6eaa03d66fad5"
+    },
+    {
+      "path": "site/docs/qa/tank-0053-duplicate-review.json",
+      "bytes": 3121,
+      "sha256": "a391686f0bb0ece650990513fdcb8a028f3b1019caf1cd9c3cd187926757ba13"
     },
     {
       "path": "site/docs/simulation-roadmap.md",
-      "bytes": 34991,
-      "sha256": "f7eb423c4aee16e6f6542a6dfa55928473579a3499ba3db1abaec37261d65839"
+      "bytes": 34931,
+      "sha256": "f1af95fcba8efd5d0216337e4700b836cd9516fe958a01cb0c4cf8e4998e5dfc"
+    },
+    {
+      "path": "site/tests/building-info-v136.test.cjs",
+      "bytes": 6687,
+      "sha256": "7d2517c27da1bfc88fc24d1ec07b4e204430f8354dd7442a94229cc93812a3d4"
+    },
+    {
+      "path": "site/tests/daylight-shadows.test.cjs",
+      "bytes": 1722,
+      "sha256": "77775c3cae5a3e82af6130cb15d44f2f12dbfbb8f7e51ff0dd9fcf36a7b697ea"
+    },
+    {
+      "path": "site/tests/language-switch.test.cjs",
+      "bytes": 9155,
+      "sha256": "12eb595bcef02273919702f90cb8efd7e8e40126e2bfacb8469a406bedd3ca64"
+    },
+    {
+      "path": "site/tests/photo-page-language.test.cjs",
+      "bytes": 7102,
+      "sha256": "8dca050af85c7b9d9f6476b91fc8ee90cde88ecd4536ff1c470a43aa41129655"
+    },
+    {
+      "path": "site/tests/visual-clarity-v134.test.cjs",
+      "bytes": 3438,
+      "sha256": "75f66ae889ca04a4d9402771b40ffbbe5991aa70e3959f2c15bdc2bba29d3977"
+    },
+    {
+      "path": "site/tests/walk-map-v136.test.cjs",
+      "bytes": 6134,
+      "sha256": "74f517d5c5059805a8c6143d79a1c7a420c50f8fbbb6927ff9faf2f1a2e836cb"
     },
     {
       "path": "site/tools/add_video_photos_v33.py",
@@ -151,9 +1804,49 @@
       "sha256": "becd848bdeb3af65ca461645256a88dcb2e0bfeafd76ecd65dbc6866c980a612"
     },
     {
+      "path": "site/tools/build-compare-display-photos.py",
+      "bytes": 5878,
+      "sha256": "85d39c0178f4475904cc6fc6dfaba4d6c663439ca1647b02d4484f0d46de5366"
+    },
+    {
+      "path": "site/tools/build-display-photos.py",
+      "bytes": 3445,
+      "sha256": "25e29da8789deccddc2053f7c0ec9394dd23dbc6595d3c59a5f31eebf77d8573"
+    },
+    {
+      "path": "site/tools/build-work-progress.cjs",
+      "bytes": 6270,
+      "sha256": "66616f4017eb912faf02d942a06080d0163fe36bacc3b76bfedb78924dbed187"
+    },
+    {
+      "path": "site/tools/build_photo_camera_reviews.cjs",
+      "bytes": 2964,
+      "sha256": "1d01d485b232cc65d37c6aceb44f327b419ba95f35b3a5bb0ec10a093c018311"
+    },
+    {
+      "path": "site/tools/build_photo_position_review_pass11.cjs",
+      "bytes": 25881,
+      "sha256": "08b3d0b3b43dafec7bd2a92dc92d9ffd17cc0a35c01dec202868835f2fed8fd5"
+    },
+    {
+      "path": "site/tools/build_portable_photo_previews.py",
+      "bytes": 2667,
+      "sha256": "685b13cc5aa58ea9ff64c57bf0a594a3defadbbc7bc9841e8ebfb4f7021f657d"
+    },
+    {
       "path": "site/tools/build_report.json",
-      "bytes": 22944,
-      "sha256": "e37400857420eedcfb32b85bbc0707511056ec45927353a4d82556662502c991"
+      "bytes": 22953,
+      "sha256": "ccb64b11e19c6c1505d16ff6061d8d5139f14efeb8bd7d2ed8a374cdbaa7f51e"
+    },
+    {
+      "path": "site/tools/build_rt02_plinth_finish.py",
+      "bytes": 5393,
+      "sha256": "6868bb49b58df5f82a22ebcee78d0204da3a788fe6c80aa3665e88f92209ce7a"
+    },
+    {
+      "path": "site/tools/build_td_vegetation_ranges.cjs",
+      "bytes": 2713,
+      "sha256": "a8017cf18412bd0f8896f34b0fbfbd4c122ba90092d42e6e0914edbe40aa70ae"
     },
     {
       "path": "site/tools/build_v33.py",
@@ -161,9 +1854,29 @@
       "sha256": "410d67add5f52a00a49252804489943bae395b1ad1aff0de4fdf28502a15ae4b"
     },
     {
+      "path": "site/tools/campus-navigation-bridge-v134.js",
+      "bytes": 3818,
+      "sha256": "4bdc474317c4aba93d895fc17e533b64c5e7bde46b85a4fd793fcc736e78e941"
+    },
+    {
+      "path": "site/tools/compare-display-manifest.json",
+      "bytes": 44406,
+      "sha256": "e5e931d2ae55e06e1b146933f115c451dadc29a9a42cff5058708ed7cc64fa12"
+    },
+    {
       "path": "site/tools/correct_october_photos_v33.py",
       "bytes": 12318,
-      "sha256": "c09de22a4c00c77d8788da35caded5c8dc4a0f9ed6b693130ed81fc73f58c31d"
+      "sha256": "0e37d8248e91813da3422046693392b37365e7e2611595b05b0c5743d1bb0dfb"
+    },
+    {
+      "path": "site/tools/desk_rows_camera_audit.json",
+      "bytes": 1838,
+      "sha256": "7b79f567284de90a1747828e470ce7540d093c483d64336f0da08fefd1de255c"
+    },
+    {
+      "path": "site/tools/display-photo-manifest.json",
+      "bytes": 87131,
+      "sha256": "92f71659de38e4034e8425d98034be8439eef6e1b21b1181ee28e0c10d12f0e9"
     },
     {
       "path": "site/tools/externalize_assets.py",
@@ -174,6 +1887,11 @@
       "path": "site/tools/externalizer_v33_functional_test.json",
       "bytes": 458,
       "sha256": "d3a1079b612f0291297abaf068fff0f01a99a1b8505be69a990039ccc4f51d6a"
+    },
+    {
+      "path": "site/tools/fit_kitchen_front_pass10.py",
+      "bytes": 2474,
+      "sha256": "d3db9391b5f2dffc03bb20ede6a9c156e3999a7644f7662cb08e427b9807ebf0"
     },
     {
       "path": "site/tools/geometry_integration_review.json",
@@ -191,19 +1909,779 @@
       "sha256": "b492488c7b5415fdfcc6a222ae2b6d2b6352de7ccfdf548f30c6e82ca9910831"
     },
     {
+      "path": "site/tools/install-current-geometry-v121.cjs",
+      "bytes": 5731,
+      "sha256": "90d28a65a98d28adcf270bf1ec658a4e05f09e9a622030ce8c55fc5a702f7420"
+    },
+    {
+      "path": "site/tools/install-display-photos.cjs",
+      "bytes": 5047,
+      "sha256": "e72a2ff666d7548f2a3578b390a1cb4aafc5d6e732ff6864d5c858cb7e8fe4b4"
+    },
+    {
+      "path": "site/tools/install-rain-days-v121.cjs",
+      "bytes": 9890,
+      "sha256": "8ff94c0d8e22ff43e927ca9170992cea90151feacb5da782056b39d720930917"
+    },
+    {
+      "path": "site/tools/model-geometry-reader.js",
+      "bytes": 2628,
+      "sha256": "59fda449b7f003c03c8b5c71ed278b21200a556171c6af945cea2c47aa815e43"
+    },
+    {
+      "path": "site/tools/model-script-source.cjs",
+      "bytes": 734,
+      "sha256": "940ad15554427f5749bb2c7d0b560ff485c6046c200d054e1e2b2677edd50acb"
+    },
+    {
       "path": "site/tools/october_photo_corrections_v33_report.json",
-      "bytes": 10404,
-      "sha256": "768a657663b3bf55649fe9ef74e0cec498a5029f043eed2ea98eed08ba20415e"
+      "bytes": 10413,
+      "sha256": "e74a229adcedbcf8a5ca965babc7531663e2c14cffaf4c4952dc77dba096c720"
     },
     {
       "path": "site/tools/october_video_frames.json",
-      "bytes": 31470,
-      "sha256": "36666fd9b67da755f14adb3d2b739e429cd90dc0b04eb641b9490d5dfec1b249"
+      "bytes": 30510,
+      "sha256": "910897833f4b856c08a5bb78469cea03fcff84fcb9da3a066eb07be243e4e154"
     },
     {
       "path": "site/tools/october_video_photos_v33_report.json",
       "bytes": 8278,
       "sha256": "f242d4866cea88074c16ef5ffb3cb521b23566e8882f0b505c670d9d0e72dfb6"
+    },
+    {
+      "path": "site/tools/pack_model_geometry.py",
+      "bytes": 2703,
+      "sha256": "9b0f5dd4a436d42e95c5421f6f245fa04540321f6cca507edeb2473a14d84dc2"
+    },
+    {
+      "path": "site/tools/pass10_a_end_review.json",
+      "bytes": 28970,
+      "sha256": "05d18f416081752c5ed52eac942942183ebd5b78261a0c62f6f72a0b2a3540d1"
+    },
+    {
+      "path": "site/tools/pass10_b_duplicate_source_review.json",
+      "bytes": 5158,
+      "sha256": "6a637530d84ae655899130d7cf705dad190ba6c374041a04a7825fc94502cd3e"
+    },
+    {
+      "path": "site/tools/pass10_b_end_review.json",
+      "bytes": 52563,
+      "sha256": "8fc962255d35391f5aaf83372713a7df69bbabefe496bced246a81b11f5ddaf4"
+    },
+    {
+      "path": "site/tools/pass10_b_reference_upgrade.json",
+      "bytes": 1047,
+      "sha256": "be811786123519de8dda74168c46f006616a84dbebc00f4b9c8eba4eb94eff9e"
+    },
+    {
+      "path": "site/tools/pass10_kitchen_door_runtime_check.json",
+      "bytes": 1343,
+      "sha256": "96dd300389ece4428d04c10943189cddec23c1a9b89b5db9d61ef060ff270bea"
+    },
+    {
+      "path": "site/tools/pass10_kitchen_feature_matches.json",
+      "bytes": 69459,
+      "sha256": "c93c366e0af539e80df736f11dd973c598ffb92233e8c2fa0298aba7a5833608"
+    },
+    {
+      "path": "site/tools/pass10_kitchen_front_review.json",
+      "bytes": 31979,
+      "sha256": "bcbaf5b6526c920839b1bb25548e04d87bd1187e4dcba9d747d8d4f93e1e4a07"
+    },
+    {
+      "path": "site/tools/pass10_kitchen_front_runtime.json",
+      "bytes": 492566,
+      "sha256": "eb39c286e85d74a0f005c6d3627774880cebfa8524b2506af09801994751fe00"
+    },
+    {
+      "path": "site/tools/pass10_kitchen_identity_review.json",
+      "bytes": 24918,
+      "sha256": "74933e682421de0f7f80c17184b56e87116e7a76f19fb0e714c0402a1fd7d2b7"
+    },
+    {
+      "path": "site/tools/pass10_kitchen_transfer_camera.json",
+      "bytes": 8401,
+      "sha256": "5ca0efeeed1eeb8f72d69f4f72a203f0ae32ac7de2e928571ecfd6966db45e29"
+    },
+    {
+      "path": "site/tools/pass10_tank_registration_runtime.json",
+      "bytes": 62669,
+      "sha256": "efbaab821ae19731b5cd9702cce8491ebe5f5a2e313ac24ac82ce762cd83bd01"
+    },
+    {
+      "path": "site/tools/pass10_video_rt02_review.json",
+      "bytes": 49190,
+      "sha256": "ca2ac41b5b45cd462be680afe23768e8436f6433ac3f07566fa0dd3fe287fded"
+    },
+    {
+      "path": "site/tools/pass11_b_corner_review.json",
+      "bytes": 22210,
+      "sha256": "d0ca6f5fd471d454029eb99a7d65a0741c1689afc70a129737ef8e0950aaf589"
+    },
+    {
+      "path": "site/tools/pass11_kitchen52_feature_matches.json",
+      "bytes": 46217,
+      "sha256": "d2885d7ca1271c0020319abbfc4d2cce93e55605e6ee861cfb43a4bf61a3f7f9"
+    },
+    {
+      "path": "site/tools/pass11_kitchen_front_fit.json",
+      "bytes": 17572,
+      "sha256": "d31b787d0e8709b9a2c8aadc0207f51ec43dcef9b94aca9022823158173a8360"
+    },
+    {
+      "path": "site/tools/pass11_kitchen_front_review.json",
+      "bytes": 10745,
+      "sha256": "c2f80919cc8ffef09875d56684bb6362b475c05a15a475bd3c63c1ef13b35c56"
+    },
+    {
+      "path": "site/tools/pass11_kitchen_front_runtime.json",
+      "bytes": 492614,
+      "sha256": "8d4eeece6124ea8f22813f541e22499f99100331e9bccaeeffa925f4c04bf536"
+    },
+    {
+      "path": "site/tools/pass11_kitchen_interior_review.json",
+      "bytes": 10133,
+      "sha256": "8ce3c2a6836a63bd46208b28bc02542d99fe3468fe8bf0e3ce24eb37a460396e"
+    },
+    {
+      "path": "site/tools/pass11_kitchen_interior_runtime.json",
+      "bytes": 20431,
+      "sha256": "74fc61752937d04752a0b7530ff37b1e60b2826c2cff44f6e08a1dadff1d4c95"
+    },
+    {
+      "path": "site/tools/pass11_office_storage_review.json",
+      "bytes": 53852,
+      "sha256": "ef4b242f64a788b23fa89082faedbd3b192265543a41dadd370c3165b7ba6a07"
+    },
+    {
+      "path": "site/tools/pass12_gate_review.json",
+      "bytes": 24350,
+      "sha256": "78ceb9462fb14f6738ab3dc173b5b4b7ba785cecaa8b5a67047fdd4c1278dd4d"
+    },
+    {
+      "path": "site/tools/pass12_gate_source_identity.json",
+      "bytes": 13094,
+      "sha256": "0e490a8cc49402076a48c9e32e77799d4d608100a21a92f2515ee1b8ce5e82b1"
+    },
+    {
+      "path": "site/tools/pass12_rt01_53_review.json",
+      "bytes": 11965,
+      "sha256": "15d374b29d71a9b77b52c3af93a4a51dee7cba7131b423d93b3f08d13b5f6904"
+    },
+    {
+      "path": "site/tools/pass12_rt01_views_review.json",
+      "bytes": 13158,
+      "sha256": "f4c48a2bff89ad354cbf285cb771dbef72e9893e8ec9e72edfe53479d1304202"
+    },
+    {
+      "path": "site/tools/pass12_t01_aperture_diagnostic.json",
+      "bytes": 11008,
+      "sha256": "5519585b2479024647bc15d5c019c8561dbc7a852bb404f038906d9b338687ee"
+    },
+    {
+      "path": "site/tools/pass12_t01_fit.json",
+      "bytes": 9895,
+      "sha256": "1c3d28df950e26a54a0bf9ffa5d872d8aa40e7aa8e2f4fcc8b27a90b270b3450"
+    },
+    {
+      "path": "site/tools/pass12_t01_jamb_rectification.json",
+      "bytes": 3165,
+      "sha256": "58fbbca5bf561ed500243d7e64c7cc03c33fda8e8bb28b8f76a1d446ab5cff30"
+    },
+    {
+      "path": "site/tools/pass12_t01_review.json",
+      "bytes": 25931,
+      "sha256": "af5c5d1357fdc1979042db6b30ecac01e4313724bca5159ea024ea9f278c0add"
+    },
+    {
+      "path": "site/tools/pass12_t01_runtime.json",
+      "bytes": 7577933,
+      "sha256": "ea3efc533c9a335898897193ddc826a0d41780cab1c6ff58bc2f73f5f55966f5"
+    },
+    {
+      "path": "site/tools/pass12_t01_runtime_check.json",
+      "bytes": 471,
+      "sha256": "7f837919372c5480c5b2aa0d8466bb2cee35a18fdbba4f397df69965c8b430af"
+    },
+    {
+      "path": "site/tools/pass12_woodland49_fit.json",
+      "bytes": 4018,
+      "sha256": "82555d8121ef5e2f43974fe93024ab0f595f7f85b8c4243db3ec9657a6c1fc66"
+    },
+    {
+      "path": "site/tools/pass12_woodland_continuity.json",
+      "bytes": 12006,
+      "sha256": "36914adc154a6b7d1f4c55e9256275fed555c12906cd31c00c00075944d81259"
+    },
+    {
+      "path": "site/tools/pass12_woodland_duplicate_review.json",
+      "bytes": 3067,
+      "sha256": "2dca390337477e96c3e7a7248b6055408881c00990f1f28d4a86abdab0aab729"
+    },
+    {
+      "path": "site/tools/pass12_woodland_identity_review.json",
+      "bytes": 23834,
+      "sha256": "6bd64d0be46638214c2888fe8960bfab89e749997a58fdd122eb6e12ed0e55e8"
+    },
+    {
+      "path": "site/tools/pass12_woodland_runtime.json",
+      "bytes": 11573,
+      "sha256": "b3d35452a084e28611d0b1534dae5970856513f5637d9d152dff55e8ba5ae729"
+    },
+    {
+      "path": "site/tools/pass13_flue_wall_review.json",
+      "bytes": 3814,
+      "sha256": "8fe055aaac7e748b59c64a242325048f4dc1555390a93165c475e755cb1a06f1"
+    },
+    {
+      "path": "site/tools/pass13_gate_full_constraints_fit.json",
+      "bytes": 86961,
+      "sha256": "a2df56f49cf938b6c15d1b6d2f73b6dc0f8d4e1801df8e972bde5a425488b8ab"
+    },
+    {
+      "path": "site/tools/pass13_gate_joint_review.json",
+      "bytes": 34895,
+      "sha256": "7505e33de1bcad13c8cd7547c2dcc426a6cbb7c500eec78abef55ea4cffee779"
+    },
+    {
+      "path": "site/tools/pass13_gate_runtime.json",
+      "bytes": 316443,
+      "sha256": "0ef1e660a70c1078f4e6da0804d308eeb8dd3e9e016a4a40b9cd26b42c44688f"
+    },
+    {
+      "path": "site/tools/pass13_gate_three_view_fit.json",
+      "bytes": 80412,
+      "sha256": "8da62a06728a35da185fb3fc8637439dac2fdcd35aa407306f4b6c5366527050"
+    },
+    {
+      "path": "site/tools/pass13_kitchen_front_other_sources.json",
+      "bytes": 2705,
+      "sha256": "5e591ba4151c2317ad4ed108d609d80ba85a45911003639bc04308eeb88e522d"
+    },
+    {
+      "path": "site/tools/pass13_kitchen_front_station_review.json",
+      "bytes": 11188,
+      "sha256": "b966c8c8db307edd95825dfe25876da8624b9119dd08089da4436d3b52d06559"
+    },
+    {
+      "path": "site/tools/pass13_kitchen_layout_review.json",
+      "bytes": 22189,
+      "sha256": "c05c4cddee495e39d75308b06aa281de10e909407ec2c13acd17439391729177"
+    },
+    {
+      "path": "site/tools/pass13_kitchen_middle_support_check.json",
+      "bytes": 924,
+      "sha256": "cf7b6cf0b5ad59cfc5ba8ac7eb0df21ac5a26d3ffc2e6fc5c0b3d15df39577b0"
+    },
+    {
+      "path": "site/tools/pass13_office_facade_review.json",
+      "bytes": 10584,
+      "sha256": "7f0299bb8a5d8da6e5cc1910ae35ed324fc12c91aa775a62a73fc75a750e384a"
+    },
+    {
+      "path": "site/tools/pass13_office_lamp_registration_check.json",
+      "bytes": 2049,
+      "sha256": "e65ce23f107adfe4e397dd970ab38f1978d874904627c947a514d099716e9e54"
+    },
+    {
+      "path": "site/tools/pass13_woodland_chain_matches.json",
+      "bytes": 24890,
+      "sha256": "2e849a3f68c3627711a4ddae7aad5605870f290b0c0923cde137b5c47819883c"
+    },
+    {
+      "path": "site/tools/pass13_woodland_chain_review.json",
+      "bytes": 15164,
+      "sha256": "3c8fe9733d9c943e419934759f049c8cac8c9757f065b5c958667269cf76e42a"
+    },
+    {
+      "path": "site/tools/pass13_woodland_provenance.json",
+      "bytes": 3535,
+      "sha256": "68b3128c4368bcd83f4b1116a2a5aa9f0dd3640aa2b4fefea7064181f38d16dc"
+    },
+    {
+      "path": "site/tools/pass14_garden30_position_review.json",
+      "bytes": 5406,
+      "sha256": "7c008a8b7c976a711b2759ce1f34e8451d4a4d3f4fd12882fc148e48afb33a39"
+    },
+    {
+      "path": "site/tools/pass14_kitchen_post_camera_review.json",
+      "bytes": 17212,
+      "sha256": "1fd763de239170051d331da949884e90283e78561fedab60de403085577c02ff"
+    },
+    {
+      "path": "site/tools/pass14_rt02_wide_review.json",
+      "bytes": 10184,
+      "sha256": "96c79aa0b5251f5f6277315a210b4122ef34bc7295cef596d5d21d6f5cdd7bf7"
+    },
+    {
+      "path": "site/tools/pass14_storage_fit_input.json",
+      "bytes": 7697,
+      "sha256": "edb2fa74266b0e4bc43bc8b1afa1cc5d7282351f26e458b8aa2d3747ac8a26fc"
+    },
+    {
+      "path": "site/tools/pass14_storage_refinement_review.json",
+      "bytes": 19718,
+      "sha256": "6e2e989c60a6ead2964eddbd38e76a5d753d02c2c4fcab670321f640f5ce9b47"
+    },
+    {
+      "path": "site/tools/pass14_woodland_all_matches.json",
+      "bytes": 3545,
+      "sha256": "5c08dafe5c2766bca02ae1db6d719b1fb88fee4c610347eb8446db0497452a14"
+    },
+    {
+      "path": "site/tools/pass14_woodland_broad_review.json",
+      "bytes": 5337,
+      "sha256": "40ba405bc57ece3bf9398781da7a458a22dca0b772bc4761e5d4590bdaf85b82"
+    },
+    {
+      "path": "site/tools/pass14_woodland_extra_matches.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "site/tools/pass15_rt02_camera_candidates.json",
+      "bytes": 6129,
+      "sha256": "bf181f85dc4f6b6396c23653d0be15d0601c6b427408a477a63062bfb3ca391d"
+    },
+    {
+      "path": "site/tools/pass16_gate43_fit.json",
+      "bytes": 532,
+      "sha256": "549cef148221e4d06084917c2842d334e20f21678f7052ca2a52d73003a5a621"
+    },
+    {
+      "path": "site/tools/pass5_exterior_review.json",
+      "bytes": 8320,
+      "sha256": "67b88796a46d2e9a8bf13a1d183ba43e8043381c4defad7c3e037b119246c532"
+    },
+    {
+      "path": "site/tools/pass5_interiors_review.json",
+      "bytes": 7759,
+      "sha256": "06d8a1b062fd7ce6137c0529995cf6afc8523ce43238bcb906c1bc31d64a8595"
+    },
+    {
+      "path": "site/tools/pass5_nursery_review.json",
+      "bytes": 11435,
+      "sha256": "d952c8b991e4337df4af0766cb3acd10a36875b64791badc683fefb05ba223d9"
+    },
+    {
+      "path": "site/tools/pass5_office_storage_review.json",
+      "bytes": 13351,
+      "sha256": "ad138a5434abdf92f20ceb519017492280e23f1f8c569fbd90c229f62dddd848"
+    },
+    {
+      "path": "site/tools/pass6_exterior_review.json",
+      "bytes": 4947,
+      "sha256": "784b5b25439fb80f277b55d8b5adfba77e3ca5ab38cb7f1c8c4ad70450a234f7"
+    },
+    {
+      "path": "site/tools/pass6_nursery_geometry_review.json",
+      "bytes": 7909,
+      "sha256": "55d2ecebaa0b8e4145c751a92c58b5cacec84b03e28cb771d14003b32bbbb150"
+    },
+    {
+      "path": "site/tools/pass6_primary3_aperture_review.json",
+      "bytes": 18485,
+      "sha256": "b65a4100763c45f713284d1a78ab10772252df5fc43aa7599bf61b8d22d6a027"
+    },
+    {
+      "path": "site/tools/pass6_storage_silhouette_review.json",
+      "bytes": 9243,
+      "sha256": "5babd700e94d3145480aefb684eafaf3d8e0064eca33fc7e194e8f77ad3e3bc5"
+    },
+    {
+      "path": "site/tools/pass7_baby_identity_roof_review.json",
+      "bytes": 43235,
+      "sha256": "89090e3366e396d671408cc2989c4a1270bc6f943b2603ecd8e03c1a76f3b07b"
+    },
+    {
+      "path": "site/tools/pass7_flue_identity_review.json",
+      "bytes": 4066,
+      "sha256": "7b35bf3099bf00672b2682cb8c46a57e71dbe6a8914f7ed45d9ac70ce0ed4c4f"
+    },
+    {
+      "path": "site/tools/pass7_garden_office_identity_review.json",
+      "bytes": 3464,
+      "sha256": "05a00d0a8ec6a9e51ab2c0af7418236db4057414be0ae6567a753f56bacb3810"
+    },
+    {
+      "path": "site/tools/pass7_kitchen_review.json",
+      "bytes": 4978,
+      "sha256": "bb127bd2688d4656cd0e171be0a26ee2fae61af57d6f933320bc1872f67842cb"
+    },
+    {
+      "path": "site/tools/pass7_storage_and_a_end_review.json",
+      "bytes": 12343,
+      "sha256": "4006a983e5e0ae5305bff1fdb8cbfc215409cf0e1dd9700e777767293f0b790d"
+    },
+    {
+      "path": "site/tools/pass7_teacher_b_review.json",
+      "bytes": 3945,
+      "sha256": "f06dc03e95c23176e01ab8a3f397c08dab136fc95919f0be567e42486e5740af"
+    },
+    {
+      "path": "site/tools/pass8_b_roof_review.json",
+      "bytes": 8687,
+      "sha256": "d06a868a53715403b00589549107d991a0205f8dffa56aeb3e294bee9dee22f6"
+    },
+    {
+      "path": "site/tools/pass8_baby_frame_review.json",
+      "bytes": 77878,
+      "sha256": "f61863bd7599ade30a55e1a2d07a53d33fd89b1d3acb08cab621ff3474294a6d"
+    },
+    {
+      "path": "site/tools/pass8_edge_review.json",
+      "bytes": 14478,
+      "sha256": "531e658e95b7939757973c164699e9c896a6d0526a1d94dc0b6c2c6ad7a1ed0f"
+    },
+    {
+      "path": "site/tools/pass8_garden_path_review.json",
+      "bytes": 31885,
+      "sha256": "b95f75863da7ae169caea223431bcb398228e0d6e65c255255321b3624c6524a"
+    },
+    {
+      "path": "site/tools/pass8_kitchen_entry_review.json",
+      "bytes": 39240,
+      "sha256": "719f2f4fee953c588dec2da2e6a7316d9cde01c020dc2f534a31bbd4b190a4af"
+    },
+    {
+      "path": "site/tools/pass9_garden_path_review.json",
+      "bytes": 6178,
+      "sha256": "f16f46e6c72d48f59cf189a85ded2e9f73b4f437283079813bec0dfc8cc05677"
+    },
+    {
+      "path": "site/tools/pass9_garden_path_runtime_check.json",
+      "bytes": 4418,
+      "sha256": "ac329778705e6dc96fafee733ed5b16c384307c333d281801922b0dc4b554b89"
+    },
+    {
+      "path": "site/tools/pass9_garden_runtime_ground.json",
+      "bytes": 61701,
+      "sha256": "8d30fcd8e138377cbb79b6c5069ee97f827cd6f31bc32d132758741b9f58f00b"
+    },
+    {
+      "path": "site/tools/pass9_gate_review.json",
+      "bytes": 37987,
+      "sha256": "8cb204602731faecb820decaf4df44d6f22b2fc75db32c52e3494dbfdaac7f9b"
+    },
+    {
+      "path": "site/tools/pass9_office_tank_diagnostic.json",
+      "bytes": 11149,
+      "sha256": "666e22b89482c0876e51e10a31310da025333a2d5a345930e5de7bdbd175161f"
+    },
+    {
+      "path": "site/tools/pass9_storage_runtime_dump.cjs",
+      "bytes": 1352,
+      "sha256": "5ef776cb3cb863b1e6e4f79999776e0ca30b9d86b7aff51e1a89d9fedc0d7cfb"
+    },
+    {
+      "path": "site/tools/pass9_t01_review.json",
+      "bytes": 18549,
+      "sha256": "902a1b80ab6a8cd2c7f113dea02a3cbcd3ccc0da079e1e25cb14457d9a3e15df"
+    },
+    {
+      "path": "site/tools/pass9_tank_close_review.json",
+      "bytes": 19621,
+      "sha256": "51ee35f51e8a71cb4edc1aa22fc307df4fa5217ab8fce030122a8e237bba35d4"
+    },
+    {
+      "path": "site/tools/pass9_woodland_identity_review.json",
+      "bytes": 34648,
+      "sha256": "ba52888789903795d2bf25b104125850c2ade76af72d318b601edf9690b7b0bd"
+    },
+    {
+      "path": "site/tools/patch_airflow_v124.cjs",
+      "bytes": 4894,
+      "sha256": "959db071d76fd782c2d7e6b7cba2bf0a7ab421e7b156aba7a989afcb0035b4c0"
+    },
+    {
+      "path": "site/tools/patch_cpu_visibility_v126.cjs",
+      "bytes": 1401,
+      "sha256": "6a43e8d23c785fc512361b12d00ed209bca1b705b6ffb0cba030f99b07d0312d"
+    },
+    {
+      "path": "site/tools/patch_evac_metrics_v129.cjs",
+      "bytes": 3596,
+      "sha256": "8870668e17967dbcf47711f5f9bd08b3040bbced4705e110ca3f1516bc75d23d"
+    },
+    {
+      "path": "site/tools/patch_evac_setup_v129.cjs",
+      "bytes": 7287,
+      "sha256": "5c12718ec593eb4af4d0d1aae698891bca2af562b17c4fd0e4388edb55aa8ea1"
+    },
+    {
+      "path": "site/tools/patch_evacuation_teachers_v123.cjs",
+      "bytes": 1821,
+      "sha256": "fd758c22790270f4763763a452dc4601783a4759a5914d943b1e8e2b8f698549"
+    },
+    {
+      "path": "site/tools/patch_lifecycle_v126.cjs",
+      "bytes": 1270,
+      "sha256": "4e12b00d7bf0f873bb7044282e2a42f6c4e627cb92b8e1d2b655839689b63de0"
+    },
+    {
+      "path": "site/tools/patch_lighting_focus_v122.cjs",
+      "bytes": 7434,
+      "sha256": "f2dff2f1cfcc1de2e39e9868a0f5678d3fdba302a17893293d281e7055c95411"
+    },
+    {
+      "path": "site/tools/patch_lighting_v124.cjs",
+      "bytes": 8275,
+      "sha256": "4b9518964372147205b203f6897ec95969d989ecfe915c7c2e5b81f26bb05933"
+    },
+    {
+      "path": "site/tools/patch_living_v124.cjs",
+      "bytes": 3017,
+      "sha256": "398ad6f5dcd6d76a84957587e6740a69728ce7628335e23f6a0e55823a20e3d5"
+    },
+    {
+      "path": "site/tools/patch_photo_layout_v124.cjs",
+      "bytes": 1281,
+      "sha256": "147bd2d9b7f73b202f58157444a8b5a3a011252dd643c2645fb10e00a2021099"
+    },
+    {
+      "path": "site/tools/patch_rain_v124.cjs",
+      "bytes": 9237,
+      "sha256": "b7d760ca30f99889fefb488682872cafa91ae02a229b34ebeda10465c12ce3fa"
+    },
+    {
+      "path": "site/tools/patch_simulation_focus_v122.cjs",
+      "bytes": 772,
+      "sha256": "fad82adeccbe4ee7e74f2bbe673e2789594cb0efd68608261257913736703590"
+    },
+    {
+      "path": "site/tools/patch_simulation_navigation_v121.cjs",
+      "bytes": 6849,
+      "sha256": "f9d000b13d73abcabbe9c72e77c6a9e8e7a25cbf8580e664c624c8a55e25b2bd"
+    },
+    {
+      "path": "site/tools/patch_sun_v124.cjs",
+      "bytes": 3647,
+      "sha256": "822f0ef15e21c9f5ef44535b875f9be5380c41e00c43c78911a0fdb7028c505e"
+    },
+    {
+      "path": "site/tools/patch_support_anchors_v127.cjs",
+      "bytes": 978,
+      "sha256": "cdfa8e3d080dd37dd9459738d231a97bb2193d1c7c7b2f7631de6d3986b91d7e"
+    },
+    {
+      "path": "site/tools/performance-audit.cjs",
+      "bytes": 1480,
+      "sha256": "2f966cd697f13f5845a66ac018d275d8911176d0c9f9d56ccb67105266aca2a8"
+    },
+    {
+      "path": "site/tools/performance-texture-budget.cjs",
+      "bytes": 3358,
+      "sha256": "2ecb371310b4a94aa9dc97a53b79cc089cf9b518466d2d04ab203cbb1247df9a"
+    },
+    {
+      "path": "site/tools/phone-review-v134.html",
+      "bytes": 702,
+      "sha256": "454b499ddfd1ff2d3e91746ee66c2e2bdf145bca56e6930934c8caff4b630c5d"
+    },
+    {
+      "path": "site/tools/photo_audit_camera_refinements_20261116.json",
+      "bytes": 11598,
+      "sha256": "593ceae138ec05101abfb592d5baf812deaaa8cdfeadf4e7c187a27fe5b9ed21"
+    },
+    {
+      "path": "site/tools/photo_block_b_oblique_review_20261116.json",
+      "bytes": 10277,
+      "sha256": "bf1c5ab6e2201a30c77d9c9c800820a8998ae570b254453da2454c4c0e9932bd"
+    },
+    {
+      "path": "site/tools/photo_camera_history_audit.json",
+      "bytes": 1481,
+      "sha256": "259574997dc9928c4443147e40900172f884c9b06adffbc9f3b24be311b108af"
+    },
+    {
+      "path": "site/tools/photo_camera_next_review.json",
+      "bytes": 3258,
+      "sha256": "9944046241356d04e33cf731261159197e7ea4461bf3b2e320064e866b23ca00"
+    },
+    {
+      "path": "site/tools/photo_external_camera_repair.json",
+      "bytes": 6234,
+      "sha256": "6148ac7991076480dbf44b400eacab96dff231dd7d4ec9d9c9373282491b6f96"
+    },
+    {
+      "path": "site/tools/photo_fit_block_a_corner.json",
+      "bytes": 19749,
+      "sha256": "c92aff8b877722432ca599106e2078958baab6e8321498fda74f24712d47a758"
+    },
+    {
+      "path": "site/tools/photo_fit_block_a_oblique_check.json",
+      "bytes": 10010,
+      "sha256": "594e33bc054a351cefd868adeaf3cd3e87134b4f513a74bb76d3e61af3b0a9a0"
+    },
+    {
+      "path": "site/tools/photo_fit_block_a_pilot.json",
+      "bytes": 10388,
+      "sha256": "3ec7281af37427962ef12610106cd5f369657303f3aa473c161d0c8e718e8050"
+    },
+    {
+      "path": "site/tools/photo_fit_block_a_refined.json",
+      "bytes": 56725,
+      "sha256": "3b66cbc11b8f051e941b0ad8a0d561c0bd1735d70895a745dad8ff13220d40df"
+    },
+    {
+      "path": "site/tools/photo_fit_block_a_result.json",
+      "bytes": 16290,
+      "sha256": "9114de4fcfba4725dda807fecd1d2d65d189a81f80f1e7331bb6acddae5a987a"
+    },
+    {
+      "path": "site/tools/photo_fit_block_b_pilot.json",
+      "bytes": 19710,
+      "sha256": "feb1332e9ff8d85eee46bbf7671befc74e97a2b6c77cd446acf95e9f9282892b"
+    },
+    {
+      "path": "site/tools/photo_garden_context_review.json",
+      "bytes": 2239,
+      "sha256": "4c53f1a0943d36b5d5d19a334a962792e99d0357e01fa0c259d16feceef97e86"
+    },
+    {
+      "path": "site/tools/photo_interior_camera_repair.json",
+      "bytes": 7147,
+      "sha256": "50b8cd504f920c6bbf3de23d7f8d50b2ec2c8ff9ee2ad8c7fbb5f61eb32e1547"
+    },
+    {
+      "path": "site/tools/photo_middle_class_fix_evidence.json",
+      "bytes": 6667,
+      "sha256": "087ce55a0737e9e343b46eb7a457831835aa0637dcad2d1ce14979db397561da"
+    },
+    {
+      "path": "site/tools/photo_middle_room_review.json",
+      "bytes": 5673,
+      "sha256": "ca249ad5fb9cddfc16dd46bd2d97f199fc4a83c6596d50eaf8b41a682dda4a70"
+    },
+    {
+      "path": "site/tools/photo_primary2_review_20261116.json",
+      "bytes": 6597,
+      "sha256": "f22a6262eed78350992daea66dcfe53c58e2bcf17f859380b5991db003362bec"
+    },
+    {
+      "path": "site/tools/photo_primary3_camera_repair.json",
+      "bytes": 2057,
+      "sha256": "f2bfca820e23ed76f0d186ab6ebf1feeefe69de9cb54e42a618020b3f8adbb6f"
+    },
+    {
+      "path": "site/tools/photo_refinements_next_20261116.json",
+      "bytes": 13324,
+      "sha256": "938bde61e7e9ff2bef3a21a2cbd57a1f71a6b1b607164a448101978a66df7f40"
+    },
+    {
+      "path": "site/tools/photo_refinements_pass10_20261117.json",
+      "bytes": 7062,
+      "sha256": "e0c1d72012728f1fd51058444f2c1e9c780ec1a23c896a8870277260f4bff737"
+    },
+    {
+      "path": "site/tools/photo_refinements_pass11_20261117.json",
+      "bytes": 8956,
+      "sha256": "5aa0da6bb39b1a2371f85ce2e38f752de6e7103e8f94c9a24c48548dd3a80c80"
+    },
+    {
+      "path": "site/tools/photo_refinements_pass12_20261117.json",
+      "bytes": 9859,
+      "sha256": "5d09e6c993db5a1ad4aa6351eb8fa45796da66bc492897c8ebb3ccb813ed49b0"
+    },
+    {
+      "path": "site/tools/photo_refinements_pass14_20261117.json",
+      "bytes": 5368,
+      "sha256": "d9dd2c0a388cecfed3c5ceaf1e994eed0a544951013fe9bd178c648204f915cd"
+    },
+    {
+      "path": "site/tools/photo_refinements_pass15_20261117.json",
+      "bytes": 1794,
+      "sha256": "49a7865df0a5688971f662b963fe52376f11d139f5b2639244f5d9f3cbbe0eb5"
+    },
+    {
+      "path": "site/tools/photo_refinements_pass16_20261117.json",
+      "bytes": 5094,
+      "sha256": "cbda61bbb5abca325389065c214dc1ce082fd793c27da84153ad64f7fc6d3377"
+    },
+    {
+      "path": "site/tools/photo_refinements_pass3_20261116.json",
+      "bytes": 22677,
+      "sha256": "d681251ca981d84ea03db79c7ace085a6934dd221cc8101a91005459efc0cd7d"
+    },
+    {
+      "path": "site/tools/photo_refinements_pass4_20261116.json",
+      "bytes": 26014,
+      "sha256": "beee16947b47a1df47581adc3e1811f142aee76ba45c8c7971b3eb094b2fd99a"
+    },
+    {
+      "path": "site/tools/photo_refinements_pass5_20261116.json",
+      "bytes": 15445,
+      "sha256": "50f8e865b304e1f587e6950e20111b2790193b29ae3c9031fcd9aff832bbe779"
+    },
+    {
+      "path": "site/tools/photo_refinements_pass6_20261116.json",
+      "bytes": 9783,
+      "sha256": "775c582ab06b49feef4517660a5f7dba1adb99837328250e58021dc1c7a734b2"
+    },
+    {
+      "path": "site/tools/photo_refinements_pass7_20261116.json",
+      "bytes": 20773,
+      "sha256": "bf3e96dd71fa566aaed2d75bc5a5671869eb8125f262b34cdca9c4d1325dfd7c"
+    },
+    {
+      "path": "site/tools/photo_refinements_pass8_20261116.json",
+      "bytes": 22797,
+      "sha256": "b5c6ef0ab19f2b7111873d2ef297324b41adc44998c6d7a412703f8be8d1ab13"
+    },
+    {
+      "path": "site/tools/photo_refinements_pass9_20261117.json",
+      "bytes": 8550,
+      "sha256": "9beee7f882bd67b475748e75f50164a6b89789d1aeabe6f79c3cc428c3012a63"
+    },
+    {
+      "path": "site/tools/photo_roof_detail_review.json",
+      "bytes": 1474,
+      "sha256": "32960656b93d784a41a8f51782e932bf0a300864020d9b4496db32ca7a9b5884"
+    },
+    {
+      "path": "site/tools/prepare-v119-assets.cjs",
+      "bytes": 1021,
+      "sha256": "85911442eb9abf6508c6a691463f4ad90081ad2c42f737854adc1293cba961eb"
+    },
+    {
+      "path": "site/tools/prepare-v120-assets.cjs",
+      "bytes": 1142,
+      "sha256": "0bc94e9f1f9510f155f2e356520b49a218e05b01876c177a9f944a070d3a6068"
+    },
+    {
+      "path": "site/tools/prepare-v121-assets.cjs",
+      "bytes": 1446,
+      "sha256": "004cd4822264729845f4aed16b6dd7f5def4cbd66656d1618719898a6caf2989"
+    },
+    {
+      "path": "site/tools/prepare-v122-assets.cjs",
+      "bytes": 843,
+      "sha256": "316749997a4d7e08ec15436eb13069da4223c7d2526f18962b25ed5bad8fbd0f"
+    },
+    {
+      "path": "site/tools/prepare-v123-assets.cjs",
+      "bytes": 488,
+      "sha256": "48733f0750437cf1063491785dd2805fce9551f591d0004defc8405cf9c92fa1"
+    },
+    {
+      "path": "site/tools/prepare-v124-assets.cjs",
+      "bytes": 1102,
+      "sha256": "2b14ec29d2b7819bb3e6edc2fbb254042746636501e4d4da371738559d760d77"
+    },
+    {
+      "path": "site/tools/prepare-v126-assets.cjs",
+      "bytes": 1076,
+      "sha256": "04aff555704944bc786af4764681dcc6e07c1a878796803d2185b7ebb08241c5"
+    },
+    {
+      "path": "site/tools/prepare-v127-assets.cjs",
+      "bytes": 996,
+      "sha256": "03617a802faf46fe26532d3050c233c685c0817858122e219ac2cb2ce70fe88d"
+    },
+    {
+      "path": "site/tools/prepare-v129-assets.cjs",
+      "bytes": 777,
+      "sha256": "56d1486801ef941bf57de1a20677c210a43f7731d2a301155af6655ccc226e73"
     },
     {
       "path": "site/tools/proposal_variants_review.json",
@@ -216,94 +2694,759 @@
       "sha256": "93467558fe505c799b2dd70799e2370d0bac213bec274587cbf3ee08d95c926b"
     },
     {
+      "path": "site/tools/review_a_end_fit_pass10.py",
+      "bytes": 5799,
+      "sha256": "216d9ebe4fedb48b2b8960c598eb027d6f4cd0616f3ee3c360e54a246585ac72"
+    },
+    {
+      "path": "site/tools/review_a_end_runtime_pass10.cjs",
+      "bytes": 1713,
+      "sha256": "3cc1712e6d9d886f5e5998d319cd6ed4e5108a9ea062a4ae8ef0bbfcca58cf9b"
+    },
+    {
+      "path": "site/tools/review_b57_clear_fit_pass11.py",
+      "bytes": 2334,
+      "sha256": "931c342deb9a2b0d547f196b13042d7d82328ecf2fa568ad044b6f66f06920f3"
+    },
+    {
+      "path": "site/tools/review_b57_fit_pass11.py",
+      "bytes": 2329,
+      "sha256": "483c8fb0ad9b64d34c7da14dba2d842807d9ae09bd9f870e2a4a96fde279f864"
+    },
+    {
+      "path": "site/tools/review_b_clear_fit_pass12.py",
+      "bytes": 2569,
+      "sha256": "f9fae7b8002fbd877db2d5e69495764a9c79ad6606e99b7a82ff054f5f36a341"
+    },
+    {
+      "path": "site/tools/review_b_corner_fit_pass11.py",
+      "bytes": 2808,
+      "sha256": "8df8ad7c6f2299ae28bbf9b11690c306588bd7d841f1befb0c50b36db400ddf3"
+    },
+    {
+      "path": "site/tools/review_b_corner_runtime_pass11.cjs",
+      "bytes": 3053,
+      "sha256": "2c69402f8e095824828bca4dd4646823a61c357ad1a5dc7224f6ac280134905e"
+    },
+    {
+      "path": "site/tools/review_b_duplicate_source_pass10.py",
+      "bytes": 4197,
+      "sha256": "a4fdfc3ba788972d3922d06892772d91f4ffaefc982fe59e7304a3ddb5483050"
+    },
+    {
+      "path": "site/tools/review_b_end_fit_pass10.py",
+      "bytes": 5659,
+      "sha256": "60359f18065588049d53fcf3a42695db8334148e8ffbc077e5aafda0813d4bbb"
+    },
+    {
+      "path": "site/tools/review_b_end_runtime_pass10.cjs",
+      "bytes": 3005,
+      "sha256": "2b9ae5532b813d0e742cf60d88c124d85371d09a386f2b61a3faa818e0c603af"
+    },
+    {
+      "path": "site/tools/review_b_inside_fit_pass12.py",
+      "bytes": 2572,
+      "sha256": "f9ba3185285a81b65bf1d1b7e4b4f005bde87dc8e8d80a684b41017364112384"
+    },
+    {
+      "path": "site/tools/review_b_roof_runtime.cjs",
+      "bytes": 7848,
+      "sha256": "4d2262fa7730f83020e467ba27cb5a93daf8251720fc2742cc6cd96affde37bd"
+    },
+    {
+      "path": "site/tools/review_block_a_corner_round47.py",
+      "bytes": 2537,
+      "sha256": "878a9374c0af4916b3abd4c1f29b9b3711f24c2cceef369d833c273a7ae1d8f3"
+    },
+    {
+      "path": "site/tools/review_garden_path_pass9.cjs",
+      "bytes": 2187,
+      "sha256": "5b9c803918cc5d18dd2584f45a9ad4123916c54d4e373b96891faab96891c28b"
+    },
+    {
+      "path": "site/tools/review_gate_full_constraints_pass13.py",
+      "bytes": 4986,
+      "sha256": "1f714a783658d74c3e43fb4e47c15b2de2dd3009141782c728ceab0d7c6ece75"
+    },
+    {
+      "path": "site/tools/review_gate_report_pass13.py",
+      "bytes": 10570,
+      "sha256": "3f9ddb4f92085b78718f48b7d3315111bdce56e6f6e76f132b7fb1ec3f1a9997"
+    },
+    {
+      "path": "site/tools/review_gate_runtime_pass12.cjs",
+      "bytes": 2582,
+      "sha256": "3dbbe549d6aa585e13a729ee44cc38ebd180a0468755528550f9c7ea9e102166"
+    },
+    {
+      "path": "site/tools/review_gate_runtime_pass13.cjs",
+      "bytes": 2650,
+      "sha256": "4aa47003601af9d75dd7e91fe0c629a867a91dc5dea511e6592b2e9a7e3aa380"
+    },
+    {
+      "path": "site/tools/review_gate_runtime_pass9.cjs",
+      "bytes": 1953,
+      "sha256": "b9d02e74bd159f2a7ebe07d47acff4441a33317d2e2b3f15bd8a4610401f01ff"
+    },
+    {
+      "path": "site/tools/review_gate_shared_setout_pass12.py",
+      "bytes": 4182,
+      "sha256": "c53ad961289c31954131954b9deda01d540ae09d34f7ff52e77b03b8dda679de"
+    },
+    {
+      "path": "site/tools/review_gate_three_view_pass13.py",
+      "bytes": 7219,
+      "sha256": "b929407c157bcd2f1d3ba3eebc0d51804a9cb365f90b69b0d22dcd08a1aa8f6f"
+    },
+    {
+      "path": "site/tools/review_kitchen52_identity_pass11.py",
+      "bytes": 5449,
+      "sha256": "65327d48a8e33698821a4a623264301926e273a35773c79100c2f63cb4a31c00"
+    },
+    {
+      "path": "site/tools/review_kitchen_front_fit_pass11.py",
+      "bytes": 3461,
+      "sha256": "fc2ec5e374332ede919d0ae7a6c80b83bade48380609bc5981993e05beed61d1"
+    },
+    {
+      "path": "site/tools/review_kitchen_front_pass10.cjs",
+      "bytes": 2368,
+      "sha256": "e64d3fdbe60129dfc84a122dc3dd5143bc2816bae3b3f712e8081029a24dda94"
+    },
+    {
+      "path": "site/tools/review_kitchen_front_runtime_pass11.cjs",
+      "bytes": 2368,
+      "sha256": "da7805199f8266c471e7a44c32be556dc1b4c2bf65535220cdd95b23b320e758"
+    },
+    {
+      "path": "site/tools/review_kitchen_front_station_pass13.py",
+      "bytes": 9436,
+      "sha256": "120d0bcc842c53dfa325ccbb903212ecbadf5a9d7f0b6a54084ee5f14c94314b"
+    },
+    {
+      "path": "site/tools/review_kitchen_identity_pass10.py",
+      "bytes": 5633,
+      "sha256": "a46420403c6af3c9c552a543d7688f2b9991d8c5e1d164cdb84e4882399da9ca"
+    },
+    {
+      "path": "site/tools/review_kitchen_interior_pass11.cjs",
+      "bytes": 2658,
+      "sha256": "235b88e97e62144251dee45ed761e7092201fcdb084e7a29447de5877a03c3d7"
+    },
+    {
+      "path": "site/tools/review_kitchen_layout_pass13.py",
+      "bytes": 8958,
+      "sha256": "e0aed2f5ff533792c2e4b43e8e0b91dc97335c2abf282985df5d134e124ba97b"
+    },
+    {
+      "path": "site/tools/review_kitchen_post_camera_pass14.py",
+      "bytes": 2934,
+      "sha256": "322cd2aaaec6bca793f604e55c428d1f7ebf30baabd24a5f5b1d692e697e0265"
+    },
+    {
+      "path": "site/tools/review_kitchen_transfer_pass10.py",
+      "bytes": 2864,
+      "sha256": "60588f57f957ec1e816d4a1219e545af446e2b1ed09d9c94c344ea9735f393cd"
+    },
+    {
+      "path": "site/tools/review_office_facade_rectification_pass13.py",
+      "bytes": 5435,
+      "sha256": "f95aa067cda9b8cec1335684cc939c3aede7d89dfdacf198a63852dd9402381d"
+    },
+    {
+      "path": "site/tools/review_office_facade_runtime_pass13.cjs",
+      "bytes": 1859,
+      "sha256": "a9c704e6de86631ace3aac4eb3ba822f5775bfa71dd511247bf0afe193bfc011"
+    },
+    {
+      "path": "site/tools/review_office_rt03_joint_pass11.py",
+      "bytes": 4714,
+      "sha256": "8257339870be0544f97efa1b94a2097893ab3018ad1a0e3b09dd8b3e155de0d2"
+    },
+    {
+      "path": "site/tools/review_office_storage_fit_pass11.py",
+      "bytes": 3641,
+      "sha256": "14891dc1df8f3aa916d64c065f27528eb12717517bb81bd77e08768d1cf9754b"
+    },
+    {
+      "path": "site/tools/review_office_storage_runtime_pass11.cjs",
+      "bytes": 1694,
+      "sha256": "4799dfe3153c3c8232b6aa86dc88a575035bd65b0a56e3ed5493bcd0bb136213"
+    },
+    {
+      "path": "site/tools/review_rt01_53_fit_pass12.py",
+      "bytes": 3340,
+      "sha256": "09b49dd80ad1cdda2b8621d1f0afe3e8bc5109d2e71502c350c39379192ee786"
+    },
+    {
+      "path": "site/tools/review_rt01_views_runtime_pass12.cjs",
+      "bytes": 3333,
+      "sha256": "c3bc3d48508ee711403da39cf1751cc38cc6e5543ca9c5d657ccd1c45682cda9"
+    },
+    {
+      "path": "site/tools/review_rt02_wide_pass14.py",
+      "bytes": 3640,
+      "sha256": "f8f3410e28317341bad7bfe09dbd8c0203247cc62c6061bef7997bd6c0b19cbb"
+    },
+    {
+      "path": "site/tools/review_storage_refinement_pass14.py",
+      "bytes": 2571,
+      "sha256": "3b7888ed58328a2f509fc11357ff2e2045480d8c41614e9c50dd2a40bfd4b2cd"
+    },
+    {
+      "path": "site/tools/review_t01_aperture_diagnostic_pass12.py",
+      "bytes": 2714,
+      "sha256": "cc24476e37a0b8ac568e8a8ebece2282b968cb0941f3e6a00d6e17047845ecde"
+    },
+    {
+      "path": "site/tools/review_t01_fit_pass12.py",
+      "bytes": 5170,
+      "sha256": "102fbeb6e95f8b9623f638644e74e236785920e32d243c88182e715d8e5e7df3"
+    },
+    {
+      "path": "site/tools/review_t01_jamb_rectification_pass12.py",
+      "bytes": 1958,
+      "sha256": "0ab3ce05d8bc7ec64fcbc325ac9c8bb54c749935b766139f95595b1b0cb61a13"
+    },
+    {
+      "path": "site/tools/review_t01_runtime_pass12.cjs",
+      "bytes": 2171,
+      "sha256": "07546ef3d9e4cfaa415ea2cc1455341fa00978a6e53777893ac59e7dcb24b4b8"
+    },
+    {
+      "path": "site/tools/review_tank_registration_pass10.cjs",
+      "bytes": 2878,
+      "sha256": "3b5b37d161e37e92d5d798f97270c5d7d5e50134e72838ffc48cb3db2b58a1ec"
+    },
+    {
+      "path": "site/tools/review_video_rt02_fit_pass10.py",
+      "bytes": 2795,
+      "sha256": "a4bc9e05914c4660535d00adff82e811898a211b3e357eeb7ea81676fab3bcbd"
+    },
+    {
+      "path": "site/tools/review_video_rt02_runtime_pass10.cjs",
+      "bytes": 2005,
+      "sha256": "e45df7a9233e87b06bb5c886be788e63c97b19566d1af31a786944dd2baba708"
+    },
+    {
+      "path": "site/tools/review_woodland49_fit_pass12.py",
+      "bytes": 3466,
+      "sha256": "dea7ec21a8d77ae37b67d5d2da9d78b59594ced4696780c6961fb3b0316c6431"
+    },
+    {
+      "path": "site/tools/review_woodland_all_pass14.py",
+      "bytes": 2285,
+      "sha256": "4ee56feffecb5ee000e8d615ca3fa674a4fdb93d4d267539d2a28bab24f63f67"
+    },
+    {
+      "path": "site/tools/review_woodland_chain_pass13.py",
+      "bytes": 4886,
+      "sha256": "466d4920d5d516b266b9ac4d7318f7d5762bc9b528bb09af794e3a89bd15b0e2"
+    },
+    {
+      "path": "site/tools/review_woodland_continuity_pass12.py",
+      "bytes": 4559,
+      "sha256": "3ab4da17dcda238574c80d34dab1fbbae5fd9041b3f9af7ab321d8cb78641cea"
+    },
+    {
+      "path": "site/tools/review_woodland_duplicate_pass12.py",
+      "bytes": 4361,
+      "sha256": "1801c7fb9fb232ff48a0d34f39c0b2ea7d7406d421e59b66df991638c7585a59"
+    },
+    {
+      "path": "site/tools/review_woodland_extra_pass14.py",
+      "bytes": 2611,
+      "sha256": "6924ee683c61c8193d48da8f6efb4ba8780613f383b631fdc4a33cff2fd3d0f9"
+    },
+    {
+      "path": "site/tools/review_woodland_identity_pass9.py",
+      "bytes": 3820,
+      "sha256": "2aba5f3a94fad631db206c54a0dd6917f104b5e2238f0c0ff700b796bdb8babd"
+    },
+    {
+      "path": "site/tools/review_woodland_runtime_pass12.cjs",
+      "bytes": 2959,
+      "sha256": "bb82cc9dfbeb3597b9b1631e319d31a87239788319bd626bebf9f141ae093743"
+    },
+    {
       "path": "site/tools/root_controls_v33.js",
-      "bytes": 12453,
-      "sha256": "0013d29181d76eaa1be40fff931299af99d5d9bed8087a4ef2457ec21a3b8ac2"
+      "bytes": 12454,
+      "sha256": "276f0c1ccee2887ad32b1db8151e0883bb04cfdedb70e29629b752c87aff776e"
+    },
+    {
+      "path": "site/tools/rt03_camera_audit.json",
+      "bytes": 5588,
+      "sha256": "226c5354eb855e6554017dee7e7f40e0e6f94c7cf9ff32e6902799a13c00dd17"
+    },
+    {
+      "path": "site/tools/t01_angle_api_patch_pass12.js",
+      "bytes": 1788,
+      "sha256": "3c1a8cf252c2d2d59e55a3ef44dee7ad369070f6d7b5969f51de8d8487e63b77"
+    },
+    {
+      "path": "site/tools/t01_aperture_patch_pass12.js",
+      "bytes": 3789,
+      "sha256": "bd3089a6cd8dbecf21af155b1bd2d84c4cbf6f3f65bfff5c29cc1d6f4676c077"
+    },
+    {
+      "path": "site/tools/td-outdoor-controller.js",
+      "bytes": 6383,
+      "sha256": "486d4a7a4f5d213f3e0289ba023cda17bf7e2690bd79cfd996a31c913e116109"
+    },
+    {
+      "path": "site/tools/td-outdoor-geometry.js",
+      "bytes": 21765,
+      "sha256": "52b03bca3ec879e2faddf697c63ede0e8951fc315f4855db318f35d80cc8ee03"
+    },
+    {
+      "path": "site/tools/td-outdoor-vegetation-ranges.json",
+      "bytes": 213472,
+      "sha256": "9da870740ff1650c7a8ba2b1ca89c0d57b234b8818b3ba0a3d1f020b64a0d5db"
+    },
+    {
+      "path": "site/tools/td-outdoor-vegetation.js",
+      "bytes": 125685,
+      "sha256": "7853753f945fb62d88d52f0be2755d7962b744f6913456167aef3f69a4f7130f"
+    },
+    {
+      "path": "site/tools/test_a1_cpu_wall_depth.cjs",
+      "bytes": 12506,
+      "sha256": "71f93fdb4dfb87ef3a18222794fe08103a55e76c0d22b8abf27c853a958a3fd1"
+    },
+    {
+      "path": "site/tools/test_a_veranda_photo_repair.cjs",
+      "bytes": 8291,
+      "sha256": "93035b134c65b0629e210efacc19e4c777349ec86d5957b4e3f24babcfcb592e"
+    },
+    {
+      "path": "site/tools/test_adaptive_quality.cjs",
+      "bytes": 2264,
+      "sha256": "ec97db28984ff4378ecf013579c37181cb7e3ae0e1c770663cf741090dbb2f74"
+    },
+    {
+      "path": "site/tools/test_adaptive_quality_ui.cjs",
+      "bytes": 5829,
+      "sha256": "d49eb7b6732b6a3d62edc1b79ffe27083b2f007f535b164dd52e84ed4b999da3"
+    },
+    {
+      "path": "site/tools/test_airflow_activity_v121.cjs",
+      "bytes": 7366,
+      "sha256": "cfea1d63fe69f06b893c663fb5609d8eec82746159da8901e96c00828d8596e0"
+    },
+    {
+      "path": "site/tools/test_airflow_calibration.cjs",
+      "bytes": 4143,
+      "sha256": "7f46de43d59f117dbec5d8c5426da74b9139236ebb5e6baa2ad74a5fcf17d57e"
     },
     {
       "path": "site/tools/test_airflow_co2_v68.cjs",
-      "bytes": 15052,
-      "sha256": "1d2381f7e514b709e1136a30a511d905642b6a8cf7e0a46c8d1dd2e8264d28b8"
+      "bytes": 26459,
+      "sha256": "8e7a4a5aae0489ff40f798f0c237af221a1f67a345e0ae5675d03ef3cbcb16e8"
+    },
+    {
+      "path": "site/tools/test_airflow_continuous_v120.cjs",
+      "bytes": 5669,
+      "sha256": "94dd53f6b9a755e112132ef60505153b4d5ec7bf9f9508203d0c3b432f4d3ade"
+    },
+    {
+      "path": "site/tools/test_airflow_guided_lesson.cjs",
+      "bytes": 7554,
+      "sha256": "b98ec419094da95bd72fad386f8cbd5ec78f3c8c4bb7321e6d87cbf79c8f3482"
+    },
+    {
+      "path": "site/tools/test_airflow_other_openings.cjs",
+      "bytes": 4748,
+      "sha256": "d7fcfd90c6407b9372af844b8c6bbec46f9d8b161d6d41c3fa8448b51fdbaa2b"
+    },
+    {
+      "path": "site/tools/test_airflow_registered_openings.cjs",
+      "bytes": 5836,
+      "sha256": "afd200af52b84f8f21b4c45dd3bb557f0c07b74fa38ed31e81e886a46f8a4c1b"
+    },
+    {
+      "path": "site/tools/test_airflow_scenarios.cjs",
+      "bytes": 11158,
+      "sha256": "a5040aa8a9cce7db80574bf6ad42f30fa817a6b4e77007771963db8c9b281b26"
+    },
+    {
+      "path": "site/tools/test_airflow_speed_v124.cjs",
+      "bytes": 3773,
+      "sha256": "92129872da3ae65c34e4bb4de9431e4f046d3a36e22bc697b6cec9e189d021cb"
     },
     {
       "path": "site/tools/test_architecture_v46.cjs",
-      "bytes": 14762,
-      "sha256": "259705479067e7129bcec77a5c4cca654bd46ad33674162f81daeb667b8cbf12"
+      "bytes": 15220,
+      "sha256": "214009609216cede5a7ace0a3a47dcc44cda3062f0fafc00f62f7a3a7a3b3e80"
+    },
+    {
+      "path": "site/tools/test_b_plinth_finish.cjs",
+      "bytes": 4215,
+      "sha256": "4825afddb147355fb9d75318a7c9ca97cf3743df10399fc6ca05b4eb86814cd2"
+    },
+    {
+      "path": "site/tools/test_b_veranda_photo.cjs",
+      "bytes": 16679,
+      "sha256": "ed514b18ddf22fe9fe0d4eaafbff31871841cf1ff2dcf2676652859bc8641e2f"
+    },
+    {
+      "path": "site/tools/test_baby_corner_window.cjs",
+      "bytes": 5133,
+      "sha256": "2539af2d24b893713aca3d320ca33112f28c92eb1ea1b1afaeac9be31ef9ef55"
+    },
+    {
+      "path": "site/tools/test_baby_door_frame_pass8.cjs",
+      "bytes": 6451,
+      "sha256": "954efe8c0bd5a48c25d26be0dd4ba8c8dcbd831be084aa58940695fc684f30d6"
+    },
+    {
+      "path": "site/tools/test_block_a_green_facade.cjs",
+      "bytes": 8670,
+      "sha256": "08e5691e21135f70a3332cd05784a44c20257472799a601db09f57f481c7a038"
+    },
+    {
+      "path": "site/tools/test_block_a_moved_openings.cjs",
+      "bytes": 6639,
+      "sha256": "417db6cfc576c1edf6e98a767238b2aaee20cb3f124c68cf510b17b8293c6904"
+    },
+    {
+      "path": "site/tools/test_block_a_skirt.cjs",
+      "bytes": 10601,
+      "sha256": "d99433883cfea927c5c6990e85323bb5e7817999d624b1cbf3bec1666bd1ca7a"
+    },
+    {
+      "path": "site/tools/test_boundary_v168.cjs",
+      "bytes": 20359,
+      "sha256": "671a46ccda50db83d92c5eaa511a5933acb72cac933e6c794d048a4a078c6b3d"
+    },
+    {
+      "path": "site/tools/test_campus_intro_frame.cjs",
+      "bytes": 6483,
+      "sha256": "42f4db52314ac84d157f1a212153f444488a1593abd30354fcf37949e59043f5"
+    },
+    {
+      "path": "site/tools/test_classroom_finish_repair.cjs",
+      "bytes": 6595,
+      "sha256": "d95cd9dd4f3c789701a39213e939795833d2326faf095d1d091ca07243e291db"
+    },
+    {
+      "path": "site/tools/test_classroom_photo_palette.cjs",
+      "bytes": 5787,
+      "sha256": "6c8a1460b4b3a561f19e7679ecc8ee0554d4fa6c405edde3318df2dd41492f9c"
+    },
+    {
+      "path": "site/tools/test_compare_display_photos.cjs",
+      "bytes": 8889,
+      "sha256": "233a29e5d746b71354b1010472754dc061f3c0b14ad772eb7a428fd68dc067ea"
     },
     {
       "path": "site/tools/test_construction_engine_v65.cjs",
-      "bytes": 16395,
-      "sha256": "02fdacb4c6f0694bc5cc3f2639e874ed4a3e935c188106ae6b5f2bb16f416900"
+      "bytes": 17876,
+      "sha256": "f41d72970f26aeb7b5594baa59fa672f770fd76355f71b4d3f00bf1604725b7c"
+    },
+    {
+      "path": "site/tools/test_construction_intro.cjs",
+      "bytes": 35872,
+      "sha256": "a211ef621f8b6351d44a6a8a63f593e1ac3f6aa1ce2ac27f3ab14393bba64402"
+    },
+    {
+      "path": "site/tools/test_construction_intro_raster.cjs",
+      "bytes": 2693,
+      "sha256": "2a732966a42b605c01fa4bbb7752534bbe302fcb8fc03838579e3b80f44854a5"
+    },
+    {
+      "path": "site/tools/test_construction_intro_scene.cjs",
+      "bytes": 3365,
+      "sha256": "e9c0cf50f1229b5f2d1d5ce313a55f0bbda3de45bfea769c45e3981318c30256"
+    },
+    {
+      "path": "site/tools/test_construction_milestones.cjs",
+      "bytes": 3274,
+      "sha256": "cfe4bafa317a3505f899746d32af0fc5c46d033e8e13a6f67423ec6bd4718479"
+    },
+    {
+      "path": "site/tools/test_construction_playback_v127.cjs",
+      "bytes": 2256,
+      "sha256": "4f3a68e3d4ef0401bb84c768c6b977997a9d3f87b83de859749aca4267dc5639"
     },
     {
       "path": "site/tools/test_construction_ui_v65.cjs",
-      "bytes": 8910,
-      "sha256": "03472c941bb2f4b41107668ff1581b9c8985d962a8082ab7f7398394b0cd4a1f"
+      "bytes": 9901,
+      "sha256": "af44d553e202a280b13f7f4c6610b92740f3e10d628ec10698678a130e9cc105"
+    },
+    {
+      "path": "site/tools/test_cpu_depth_materials.cjs",
+      "bytes": 6716,
+      "sha256": "6d5845adff5bf8be00bbf85b2164ea7da418cc59c5bf8597e86dfaeeebbee913"
+    },
+    {
+      "path": "site/tools/test_cpu_depth_render.cjs",
+      "bytes": 7476,
+      "sha256": "458902eef44ba04c454d9eed1ae43d5a30202fc26297fb2a106ab0c67f11fe32"
+    },
+    {
+      "path": "site/tools/test_cpu_fast_diagonal_edges.cjs",
+      "bytes": 2351,
+      "sha256": "b411be302627a80d12624bad782ee4e378a381730e7711f2efe121b8e1f11a61"
+    },
+    {
+      "path": "site/tools/test_cpu_sky_sampling.cjs",
+      "bytes": 3725,
+      "sha256": "8b6937d1a5bf67a48baacd53d0baf1cba81aa9c2678bdb11bde091e6c8ab036d"
+    },
+    {
+      "path": "site/tools/test_cpu_visibility_scene_v126.cjs",
+      "bytes": 3544,
+      "sha256": "e5859608da5e25dd8cbcf539fc706a4e19b3e34b23f4fe5bd46b62c2fe564a77"
+    },
+    {
+      "path": "site/tools/test_cpu_visibility_v126.cjs",
+      "bytes": 3051,
+      "sha256": "4e3f5ebccca7e3458e917530fa70fe2bddf112f8795d4c82a91ac9cda136acea"
+    },
+    {
+      "path": "site/tools/test_current_geometry_v121.cjs",
+      "bytes": 6050,
+      "sha256": "df01fadb15564789f6eeb019750a9f7cbca34754c84f8422502bd9baf5767031"
+    },
+    {
+      "path": "site/tools/test_deferred_geometry_buffers.cjs",
+      "bytes": 5398,
+      "sha256": "583996b5bbcd7dcc235ce86bf806da143413fec393cca39d231dff2938ba23eb"
+    },
+    {
+      "path": "site/tools/test_display_photos.cjs",
+      "bytes": 7421,
+      "sha256": "e03940465acc6496826a601788adba29a93444dbb8d558cc03af4885918394e4"
     },
     {
       "path": "site/tools/test_door_roof_repair.cjs",
-      "bytes": 8970,
-      "sha256": "a882ac947a592ee49c0aaf914264c0183c30968b2ce25f67029039b516d54987"
+      "bytes": 14031,
+      "sha256": "6b66b79856cba05204099528fa74e49c0a71c6970b029f92293be526d93e1982"
     },
     {
       "path": "site/tools/test_door_vents_v58.cjs",
-      "bytes": 8328,
-      "sha256": "e6818a103dc6e87cfbe3508008666e57f9e102704b109a007f42fbf57da24c49"
+      "bytes": 8357,
+      "sha256": "593116a478b920b92aa0925ea18e3588573894cfcded89b86bbfed7bd84e13de"
     },
     {
       "path": "site/tools/test_evacuation_180s.cjs",
-      "bytes": 8061,
-      "sha256": "db4354cebd67678f411d657142ea3c010aa1da0275f21229297563bebc1cdb79"
+      "bytes": 8090,
+      "sha256": "9577edcde0791209df86e05df0e7b6a7c37e7c61d711d9f662253ecd2929af66"
+    },
+    {
+      "path": "site/tools/test_evacuation_auto_compare.cjs",
+      "bytes": 3216,
+      "sha256": "d5b7774b16e35befd90882af4ce62acee9ca27f794b952f134891a430f11ed58"
+    },
+    {
+      "path": "site/tools/test_evacuation_auto_compare_scene.cjs",
+      "bytes": 2580,
+      "sha256": "41e133538150a90ae032200c018d1f02d045d773ce506613e3aec8987fc1b321"
     },
     {
       "path": "site/tools/test_evacuation_campus.cjs",
-      "bytes": 8120,
-      "sha256": "cee390092ccb44a234d506d8dded5dad0481c3dc0feaec64cb7877f84a3f5bad"
+      "bytes": 8149,
+      "sha256": "7b84b09230254f218f993fe52b3012930b2eadda72b82e9ef2d4a2b4e05ba507"
+    },
+    {
+      "path": "site/tools/test_evacuation_compact_results_v121.cjs",
+      "bytes": 2444,
+      "sha256": "2c1527dec04fa64a558c1ad37e0542d0b3bdd0c6c49cf17cb7593c6101beb5a4"
+    },
+    {
+      "path": "site/tools/test_evacuation_compact_scene_v121.cjs",
+      "bytes": 4050,
+      "sha256": "f5116c4a7860dc9a9481d2aa1cc774427963f4bf09b71e7c8d8dfd7089baabeb"
+    },
+    {
+      "path": "site/tools/test_evacuation_comparisons.cjs",
+      "bytes": 5596,
+      "sha256": "4b2450e51d515b7b9338f808df7fa6f726af3965c633737747dd936490aba352"
+    },
+    {
+      "path": "site/tools/test_evacuation_corners.cjs",
+      "bytes": 2109,
+      "sha256": "abaf3e99ed83142af8209036b5e81e833d044dd20eb86a1b00952d1a7a6f0073"
     },
     {
       "path": "site/tools/test_evacuation_density.cjs",
-      "bytes": 8079,
-      "sha256": "ee9bf09b7db5659f8605494ef2a44de8c1dcea370318fc1ebd5ad7864b13a7d6"
+      "bytes": 8108,
+      "sha256": "13f700184e638172e5888475c5e6c001f6da52f34f0a1fae9a271f8b42f23e36"
+    },
+    {
+      "path": "site/tools/test_evacuation_door_assignment_scene_v124.cjs",
+      "bytes": 2190,
+      "sha256": "9336ca0e9fe1404d58813cb2d6c63222ae21fb1ba28e27ef02cade877cef0f45"
+    },
+    {
+      "path": "site/tools/test_evacuation_door_assignment_v124.cjs",
+      "bytes": 2292,
+      "sha256": "598357a96b92c508c01db32647f37d366c5101ad1f8a2833f6393dd566b7ce7c"
     },
     {
       "path": "site/tools/test_evacuation_illustration.cjs",
-      "bytes": 8422,
-      "sha256": "cc93e8a6842924bae86b8d8edf5afa71047052c0b1d87194ebbe0b9709a383bf"
+      "bytes": 8451,
+      "sha256": "20605fd2efe55d8df36e5a08e7e0fc6ffe382765ef3494ce54e8821bfc31e15f"
+    },
+    {
+      "path": "site/tools/test_evacuation_milestones_v129.cjs",
+      "bytes": 3665,
+      "sha256": "c69eec5e1c7bd8591041bfee31547307d73cd5fa82f259a1718f5dcd30041238"
+    },
+    {
+      "path": "site/tools/test_evacuation_occupied.cjs",
+      "bytes": 11611,
+      "sha256": "f252fc76675922f55585365584cc0664208325cfc54d37795fdafe38ef0cf8eb"
+    },
+    {
+      "path": "site/tools/test_evacuation_open_space.cjs",
+      "bytes": 2187,
+      "sha256": "4517a1a8c632541b1eeffc70311e23221a7f94e5e00d2564d823238e3a7600bb"
+    },
+    {
+      "path": "site/tools/test_evacuation_order_v123.cjs",
+      "bytes": 8072,
+      "sha256": "6cf268fd57e89d01c7accf2b4f406f822a160fb46545835ad8203d048b2df267"
+    },
+    {
+      "path": "site/tools/test_evacuation_replay_v127.cjs",
+      "bytes": 3327,
+      "sha256": "d2cbffca97b76f2bad863f29438f518c1f2091dd39746aff906d1a91dcfa6dbc"
+    },
+    {
+      "path": "site/tools/test_evacuation_setup_scene_v129.cjs",
+      "bytes": 5626,
+      "sha256": "532a8b8a10b182c874f322467377236d2aa569764ca2d15003d7f88c0264a9e9"
+    },
+    {
+      "path": "site/tools/test_evacuation_setup_v129.cjs",
+      "bytes": 1585,
+      "sha256": "5df53f484e71d3785b7f679dbe23e9eb92a4717227c3287493cabd3d08199158"
     },
     {
       "path": "site/tools/test_evacuation_spacing.cjs",
-      "bytes": 9007,
-      "sha256": "d27add3029ccd26a76841e70d4c262d3cb98700abbf61dedd7edb2ec126a4d36"
+      "bytes": 190,
+      "sha256": "3cad73eb5102d89a671d7edea26a6ed77695e42daebc477b7e360bd77552a11a"
+    },
+    {
+      "path": "site/tools/test_evacuation_teachers_visual_v123.cjs",
+      "bytes": 4067,
+      "sha256": "455321a78035dec9dd7b341b56dd313d0dee4ad8351f4ed4dd686ea79129aa70"
     },
     {
       "path": "site/tools/test_evacuation_v66.cjs",
-      "bytes": 10202,
-      "sha256": "f38885c363ef1bd06c6ef6c3109c0f893be0c6b9980573bb0fe9837aa5f00162"
+      "bytes": 10198,
+      "sha256": "8f1a52ac7ac55640d7662d9f28d6e05402947fa72dbb8d7089417fb5d88fa225"
     },
     {
       "path": "site/tools/test_export_failures_v73.cjs",
-      "bytes": 9974,
-      "sha256": "4a0836cfc9a4a3baeea341140430cddbc969a5bcfc7060f2c0566e6d98ce1e84"
+      "bytes": 10744,
+      "sha256": "24ab58e0f78d5d6e42a23fadce03f9034587a29a98c220545b8f2d214ee8ec12"
+    },
+    {
+      "path": "site/tools/test_fast_exterior_masonry.cjs",
+      "bytes": 3358,
+      "sha256": "6d03985b795698267cc50f05df3f61d643f7af4c0adbe214b1c626fb877e7ad0"
+    },
+    {
+      "path": "site/tools/test_fast_navigation_budget.cjs",
+      "bytes": 3362,
+      "sha256": "340a2f9e08e840aa9a7dd1c292e5a61faac1ad515ad9c40ac6f2acc7c7396614"
     },
     {
       "path": "site/tools/test_fly_v50.cjs",
-      "bytes": 8072,
-      "sha256": "b7250dee1ea412a3f113cffe6a9d6d9b07606f9226c8156fd404c32e8d63b0dc"
+      "bytes": 8101,
+      "sha256": "9617cd646df340b8ea39bbc6d60abd74e8cbeb2f01a73f2fea17ac65ebb8fc49"
     },
     {
       "path": "site/tools/test_furniture_review_v64.cjs",
-      "bytes": 2106,
-      "sha256": "d171e0e17f2e6911df08c7ed332b056647f50ff761ddb925a97d84dbf2ab5dcc"
+      "bytes": 2153,
+      "sha256": "3fe79dc23dd338b5d7f2dbbbff1295a489398f52c637f705f5aeb4c08b1b6d32"
+    },
+    {
+      "path": "site/tools/test_garden_lettuce.cjs",
+      "bytes": 1752,
+      "sha256": "f9f9fe1c857f578e13f10a35338b6194dfbe260eae3db96d166fb60c4e266086"
+    },
+    {
+      "path": "site/tools/test_garden_path_pass9.cjs",
+      "bytes": 5426,
+      "sha256": "da79733bae6039a1e42ead181b924e70654d4f4c4fe77612854d315c002b8cc7"
+    },
+    {
+      "path": "site/tools/test_gate_photo_context_pass9.cjs",
+      "bytes": 5956,
+      "sha256": "5a052e22c814c1923fc51f53494d4004a72dcdb2c4accf0ec7c59b0ae6df89c0"
     },
     {
       "path": "site/tools/test_gate_v48.cjs",
-      "bytes": 10117,
-      "sha256": "1c5957fc80e244289f6d9140c1137fae381ae7e72093fd05eba330b36b0fb022"
+      "bytes": 10146,
+      "sha256": "dd17164f63c09b754dae73c3e0745ea269ae5dd8e328a672c49ca546a1fd531d"
+    },
+    {
+      "path": "site/tools/test_green_classroom_interiors.cjs",
+      "bytes": 15487,
+      "sha256": "56348cb9a566029fe0f67a5857200af65a5f1d7b7be9b0ddd7e7bff5518241b8"
+    },
+    {
+      "path": "site/tools/test_ground_v169.cjs",
+      "bytes": 10313,
+      "sha256": "bf24ff8d43626d2be1573c47414995ec5fb97857edbdd61d676ef50df730a66a"
+    },
+    {
+      "path": "site/tools/test_guided_visit_v134.cjs",
+      "bytes": 5202,
+      "sha256": "c1853ea8084433bc8fd7520060ee3a96943e255866456b6659847040a9b8f290"
+    },
+    {
+      "path": "site/tools/test_intro_life.cjs",
+      "bytes": 2588,
+      "sha256": "4cebcf757c1160cdb4209592750adf6f5709f833d7824f7e0c8b246039a75839"
+    },
+    {
+      "path": "site/tools/test_intro_weather.cjs",
+      "bytes": 3837,
+      "sha256": "77f623a7e9cea178c85d30b00c165bc629f2b1e11b42447835fef48ae0d464c9"
+    },
+    {
+      "path": "site/tools/test_kitchen_double_handing_pass10.cjs",
+      "bytes": 6581,
+      "sha256": "fac53469090c841eb150123f869585bcb80a73aa2c17d9c78fdc776db9e6cf9f"
+    },
+    {
+      "path": "site/tools/test_kitchen_east_window.cjs",
+      "bytes": 7548,
+      "sha256": "74cf0fd429a951a6f5be4c5f8fe8631db1e8734d259670a3cde8039708d5ee2e"
+    },
+    {
+      "path": "site/tools/test_kitchen_middle_support_pass13.cjs",
+      "bytes": 6822,
+      "sha256": "6ad3ba5135c1c0d3bdd992e263160af6cb9b1a58734c52e857d0f5d072a50cd5"
+    },
+    {
+      "path": "site/tools/test_kitchen_operable_windows.cjs",
+      "bytes": 23566,
+      "sha256": "98f5487ec7dc27bb73345cd13f0f2d4b851d2a83e4a7e886ee69196314601400"
+    },
+    {
+      "path": "site/tools/test_kitchen_rear_vent.cjs",
+      "bytes": 8158,
+      "sha256": "a8256d58ece09947e8cef994ce43012a57fa878b1d3fea6a9b9b748386b8afd6"
+    },
+    {
+      "path": "site/tools/test_light_focus_v122.cjs",
+      "bytes": 11409,
+      "sha256": "b30094f8ab094010f40be3a8991a4a635fc76d6253cadf6c518e6704fbbf0e1c"
+    },
+    {
+      "path": "site/tools/test_light_quick_controls_v121.cjs",
+      "bytes": 8542,
+      "sha256": "26c5682355b6212b92ced53af7ac3db48aafc0ed6ebc68a7cf29c4ffa4612641"
     },
     {
       "path": "site/tools/test_light_switch_v56.cjs",
-      "bytes": 7597,
-      "sha256": "3bfb564df5a003e374c329296b56cfa297a3d674f2c9c0e86a7b219361d9da47"
+      "bytes": 7626,
+      "sha256": "b5e0d51826ac0d4e184407908f30bdee14bb748f65939bac31a40a61023c0734"
     },
     {
       "path": "site/tools/test_lighting_controls_v44.cjs",
@@ -311,44 +3454,129 @@
       "sha256": "5f6e989e0d054495aa3dd95304a9ffca0a31b0d5e24a703ec5ff0cc480e7f50f"
     },
     {
+      "path": "site/tools/test_lighting_design_v120.cjs",
+      "bytes": 2959,
+      "sha256": "a1d2037734b6304bf53f5db8ea700d1938b6b63e85c717196d77812df83c2581"
+    },
+    {
       "path": "site/tools/test_lighting_paths_v45.cjs",
-      "bytes": 12414,
-      "sha256": "b2e163c709a6d2dc1ca3d0e2e0b3f75ccd2524c9d00a1c1fe07a32c965ddeba1"
+      "bytes": 12443,
+      "sha256": "88b3e956e9f50d273efb7cddf12cb24e740dc1a7d30d327b2c07c5e16f2926be"
+    },
+    {
+      "path": "site/tools/test_lighting_v124.cjs",
+      "bytes": 8966,
+      "sha256": "534058406cf2695380899d89a17b367de93701541e4f13b77f48ff7e55c9e021"
     },
     {
       "path": "site/tools/test_living_campus.cjs",
-      "bytes": 8126,
-      "sha256": "8775afc8d63c143b065c6493ecd77aa9c214cba77e89098e26ee64f5f4cc584f"
+      "bytes": 8155,
+      "sha256": "860a79591a7dd0f89db88cb63b43a4b2f595eb67296bd0b57e7a22e55eef9559"
+    },
+    {
+      "path": "site/tools/test_living_fences_v124.cjs",
+      "bytes": 5955,
+      "sha256": "f7090dd0c3ecc246b125d58fe47dfc1722c3b575da571ff9c364cc609a49df01"
+    },
+    {
+      "path": "site/tools/test_living_playback_v129.cjs",
+      "bytes": 6541,
+      "sha256": "99113a6faa7aa167d829deb779b21d181d558f3372b66cfcaf21045495907c28"
+    },
+    {
+      "path": "site/tools/test_living_school_longrun.cjs",
+      "bytes": 11635,
+      "sha256": "b2ae319e92ea59875fa2037dc7cd1431d57596c487b5efda09729b3f5d75fdeb"
+    },
+    {
+      "path": "site/tools/test_living_school_movement.cjs",
+      "bytes": 11000,
+      "sha256": "3143d1ed68b49efdadebf44b9bf4ae3c6a4f858567d34614280eb038a642beb7"
     },
     {
       "path": "site/tools/test_living_school_v67.cjs",
-      "bytes": 9484,
-      "sha256": "861de7b3e3a07d25bd98e7036f96933a99cdd2a789149a7aeb016aa68986978f"
+      "bytes": 9513,
+      "sha256": "97957df59204c1c702cf7bfe005394c290220fd680133565b7c695b81bd72cff"
     },
     {
       "path": "site/tools/test_mobile_controls_v45.cjs",
       "bytes": 3319,
-      "sha256": "846fa908cfabc4e1b59e549bcf0f52314cf8af0c49fcf27fef6d75f0708bdd22"
+      "sha256": "9d40ca7c4421c178898b2005dbd682bae28480233230ac6b29ac03c0a6f88b7e"
+    },
+    {
+      "path": "site/tools/test_mobile_experience_dom_v119.cjs",
+      "bytes": 11244,
+      "sha256": "ea7db111d7968155b76ffa76b521dc8ed956f826ad270bb9500ae7d39446c502"
+    },
+    {
+      "path": "site/tools/test_mobile_experience_v119.cjs",
+      "bytes": 9114,
+      "sha256": "8584699f4629694a311f7fb60ddc8b7264f50e71fc8169937f0f2253e91ee9d5"
+    },
+    {
+      "path": "site/tools/test_mobile_minimized_playback_v126.cjs",
+      "bytes": 8087,
+      "sha256": "8578f0d2854982888903a9d1e2d8b5c69277c4e782b258e3015b41958f7b2528"
+    },
+    {
+      "path": "site/tools/test_mobile_navigation_dom_v121.cjs",
+      "bytes": 3148,
+      "sha256": "767ff0b25a9a48bb1f4aa0bf2f9bfc868d649649823e08f3fbce6b0381e67c80"
+    },
+    {
+      "path": "site/tools/test_mobile_playback_v129.cjs",
+      "bytes": 3102,
+      "sha256": "1a58987919c8b49973f4fe72fd08d7c5a5b77d183b7c9296237b7be67ea2748b"
+    },
+    {
+      "path": "site/tools/test_mobile_polish_v122.cjs",
+      "bytes": 6088,
+      "sha256": "66b52abbff22fa0d8d974e78bc0ad224e8c97082fa9b5c719d1d4f7b1f027229"
+    },
+    {
+      "path": "site/tools/test_mobile_replay_v127.cjs",
+      "bytes": 1280,
+      "sha256": "f6ea03be7c654d534d64ec85b4b83940b29e8694be19b14b203960aa0223a097"
+    },
+    {
+      "path": "site/tools/test_model_door_targets.cjs",
+      "bytes": 3404,
+      "sha256": "9b0db5bf7593053b7b8d0615d20ef1d00143ef768add45509a7c02667597c114"
+    },
+    {
+      "path": "site/tools/test_model_externalization.cjs",
+      "bytes": 1667,
+      "sha256": "19f4f417e3618e071b75b85fdd0bd0d8fd4df5b53bd60746150ea225dffbb876"
     },
     {
       "path": "site/tools/test_mouse_v49.cjs",
-      "bytes": 10090,
-      "sha256": "b822753294f4672d3ef0d2e65f775f77563f4f547c65f9362d0a741acbd6317b"
+      "bytes": 10119,
+      "sha256": "8b1542b09f8a67515c62e3a566e8fc3b5a97625b4496a729ac510ade67c633b0"
     },
     {
       "path": "site/tools/test_north_compass_v64.cjs",
-      "bytes": 7857,
-      "sha256": "900b427143c9d55d872df548a60679ff4ae6278781e6151e35d27130b0ea8e8d"
+      "bytes": 7886,
+      "sha256": "fb66463869d5213e99c9bc6b1ad83e83a78e9815ed139ca53d891101eca793b4"
     },
     {
       "path": "site/tools/test_nursery_photo_v56.cjs",
-      "bytes": 6924,
-      "sha256": "35198847dff380093fe374f952222e2350b46a3639cfce4b90c51e88048514ab"
+      "bytes": 6989,
+      "sha256": "3a0f70a1d7fb7216ce5739ea79083afaf163ca94e3a46e3cb03ad349796a9b29"
+    },
+    {
+      "path": "site/tools/test_office_lamp_registration_pass13.cjs",
+      "bytes": 6010,
+      "sha256": "7706ec1225a673ab4119f2b95f5cd2d3696955a791f8f80b5c5e27ab6eb3ba09"
+    },
+    {
+      "path": "site/tools/test_opening_touch_feedback.cjs",
+      "bytes": 3294,
+      "sha256": "bb1cf8b60ad238685dce658b7f5c54d698c809588dc78720509a67024d8b0500"
     },
     {
       "path": "site/tools/test_orbit_click_vs_hold.cjs",
-      "bytes": 8076,
-      "sha256": "a285720aeb6b56375ce397099b373681cf1e6555f90f34a5401386f51b2e8f7c"
+      "bytes": 8105,
+      "sha256": "276d91da855c756dd35335ea1b0b138e6d28190fde1070cd94e209da4d83c48f"
     },
     {
       "path": "site/tools/test_people_visuals.cjs",
@@ -356,34 +3584,239 @@
       "sha256": "211ffe9f6fc7ba05a0fb55cc66ab8d715a76e79d504972c78f15c15693e8bb9b"
     },
     {
+      "path": "site/tools/test_performance_texture_budget.cjs",
+      "bytes": 3116,
+      "sha256": "0f8af3a022d3cd595a0265a469e87fb870cd78e28c490f5926f766e9f949ee93"
+    },
+    {
+      "path": "site/tools/test_phone_classroom_modes.cjs",
+      "bytes": 5697,
+      "sha256": "4528d56ff60f34cbfcbd0355bda9e286fd0d643630bb03fa4fda30eb1230818e"
+    },
+    {
+      "path": "site/tools/test_photo_accuracy.cjs",
+      "bytes": 8856,
+      "sha256": "d5270ddd32e8df9dc9d793028a188d6304e6c158961e77d978388d79837509b6"
+    },
+    {
       "path": "site/tools/test_photo_angles.cjs",
-      "bytes": 8304,
-      "sha256": "bb7b15c8ed3ddcf3d9e98020521e86baa3710f3f3b8f6ce8cc8d499dea1c03bd"
+      "bytes": 8333,
+      "sha256": "0a7cca656163148c6ca73c9703fbae7d7735c1ed7cae001579ee2a5678f3a307"
+    },
+    {
+      "path": "site/tools/test_photo_camera_fit.cjs",
+      "bytes": 2866,
+      "sha256": "67d9fc2831e1ef5eef935459a97a5a5fbfb914783e7081638a178c87fe86b3ca"
+    },
+    {
+      "path": "site/tools/test_photo_camera_fit_ui.cjs",
+      "bytes": 3167,
+      "sha256": "99f5b5bcd9448fe2a7e49722dab015fd9771b6524941b394e6ae4adfa22b4949"
+    },
+    {
+      "path": "site/tools/test_photo_camera_reviewed.cjs",
+      "bytes": 50250,
+      "sha256": "e54558905aa322938f5da1f941b827b947cdb77260ed546f4582a433fb27d598"
+    },
+    {
+      "path": "site/tools/test_photo_classification_v120.cjs",
+      "bytes": 3484,
+      "sha256": "9859721f37ac76c47a82cbd74bdb420c393226949453224533e63d3917d3891b"
+    },
+    {
+      "path": "site/tools/test_photo_door_evidence.cjs",
+      "bytes": 8781,
+      "sha256": "822a298c00a0c3ff730c02b8cac6eca3abd378d7b863f7f545ab63710179df8a"
+    },
+    {
+      "path": "site/tools/test_photo_door_evidence_restore.cjs",
+      "bytes": 7291,
+      "sha256": "593b033d924ff1c3059c3856d578a4f4fa4f5357c59aad3181ee85e9b2a8d38a"
     },
     {
       "path": "site/tools/test_photo_drafts_v74.cjs",
-      "bytes": 9684,
-      "sha256": "8a1235fc2850418afef99349fa25bae5ac22695f55364778791e654d1c216bb6"
+      "bytes": 9749,
+      "sha256": "18d826700b1ae0c8abde542444eb28f9692b4af4cc1373b281707057ddf7632a"
+    },
+    {
+      "path": "site/tools/test_photo_entrance_fabric.cjs",
+      "bytes": 8201,
+      "sha256": "c2a56d720b2a93f54a3d24ebb875254178140049e9e3f578c597a321c198cca3"
+    },
+    {
+      "path": "site/tools/test_photo_entrance_woodland.cjs",
+      "bytes": 2701,
+      "sha256": "42201d8e0e210abb784e1ac7ae0533b32adfef003ed44bf7de2bcca20119366f"
+    },
+    {
+      "path": "site/tools/test_photo_exterior_bands.cjs",
+      "bytes": 3761,
+      "sha256": "c77be778547fe72536180584ae6849e41bbd1f33279845d53910e5a50131df29"
+    },
+    {
+      "path": "site/tools/test_photo_fit_preview.cjs",
+      "bytes": 12807,
+      "sha256": "b4bf40d5d606700b50c37d21eb5122fd5f1fc6cbee24d24f8cdb273ea7c4a3d2"
+    },
+    {
+      "path": "site/tools/test_photo_gallery_phone.cjs",
+      "bytes": 10731,
+      "sha256": "5870f36e7725742227c549175a9f760df6639665a7e88507557330319864f424"
+    },
+    {
+      "path": "site/tools/test_photo_garden_context.cjs",
+      "bytes": 8265,
+      "sha256": "fa4594684f1e00a8495b5e047ca603d94cf6772bbe4d523fab8af0d329eea56f"
+    },
+    {
+      "path": "site/tools/test_photo_identity_registration.cjs",
+      "bytes": 20417,
+      "sha256": "6603e4626d4f8cfed18f39dfdf36375870b2f70fe8c313962f282d1d3a16df23"
+    },
+    {
+      "path": "site/tools/test_photo_image_handoff.cjs",
+      "bytes": 1759,
+      "sha256": "9fdd18159abfe55e3101b49263e645bf15e487a1d07ae7b3f5ce6be86d231681"
+    },
+    {
+      "path": "site/tools/test_photo_landscape_soil.cjs",
+      "bytes": 3997,
+      "sha256": "89bb02b4428191a2d73032b58fe7b6be6159c965e69d6b639103059f58f34aa6"
+    },
+    {
+      "path": "site/tools/test_photo_layout_v124.cjs",
+      "bytes": 996,
+      "sha256": "1f408ca30fd04610b029d18e53d06086b7caea5328309ac4d4a695506c229244"
+    },
+    {
+      "path": "site/tools/test_photo_layout_v126.cjs",
+      "bytes": 2180,
+      "sha256": "c5974c304b981c94a8378d4a0da1a351b585d0a2dee0d63c881a4948ccad7bdf"
+    },
+    {
+      "path": "site/tools/test_photo_middle_class.cjs",
+      "bytes": 7590,
+      "sha256": "a41911a1b7f9cbfac14f1c65381affaff8e9f5c89c73ec454c848deda79fe71c"
     },
     {
       "path": "site/tools/test_photo_navigation.cjs",
-      "bytes": 9010,
-      "sha256": "fce9a4fde5bcf8ac94ce267de1f63cadc7b3f2305bd5fab44e0e8030a9b77cf6"
+      "bytes": 9075,
+      "sha256": "1be74ec28dea1689859876aed723f5883a928a1a60518b68cc105d06dc3278a7"
+    },
+    {
+      "path": "site/tools/test_photo_nursery_displays.cjs",
+      "bytes": 3569,
+      "sha256": "b13b12443f11fbd3c8512fe42ff4188dcbc5c391519bada7e2304ba22d72ba4b"
+    },
+    {
+      "path": "site/tools/test_photo_nursery_furniture.cjs",
+      "bytes": 10283,
+      "sha256": "d4d07a050d68bb941b95a721b18303088811ebfb5e62bd8e438af6cbaa2a0aa2"
+    },
+    {
+      "path": "site/tools/test_photo_office_landings.cjs",
+      "bytes": 5467,
+      "sha256": "d002be56770d9abe03064c8e7fa0d27d421cb5e586dbf82aa664d3811ad71a00"
     },
     {
       "path": "site/tools/test_photo_overlay_shortcuts.cjs",
-      "bytes": 9705,
-      "sha256": "c88c665ed11e0f4ad5fe4c2965b660e48c2e3235b6e67569bf8dc8fd3d86765a"
+      "bytes": 9734,
+      "sha256": "d7feca854511556c56045fb8d7ea490fca0b158149e6441f8523bf46d90b2142"
+    },
+    {
+      "path": "site/tools/test_photo_passage_ground.cjs",
+      "bytes": 14128,
+      "sha256": "02ba5dbfdd122eae18b96bf71bb8d1064e4a35d454a019d2c95fbee1a6176059"
+    },
+    {
+      "path": "site/tools/test_photo_position_review_pass11.cjs",
+      "bytes": 5177,
+      "sha256": "bb0964c1d313a0c2078f2e88e697b11548a90fe839df7e6f09025dbb694e6005"
+    },
+    {
+      "path": "site/tools/test_photo_primary_furniture.cjs",
+      "bytes": 4115,
+      "sha256": "9115d1a6601319920b9bc3769829912d1ebbb1839962f0d0f7b479b1e385d60c"
+    },
+    {
+      "path": "site/tools/test_photo_rain_visibility.cjs",
+      "bytes": 6329,
+      "sha256": "6832e212b28e394de845060789e2a7a61a8d034164e8ad256488d9727f530d85"
+    },
+    {
+      "path": "site/tools/test_photo_refinements_integration.cjs",
+      "bytes": 5747,
+      "sha256": "3d531b2e1056603d62d388a773a94107889cd79091ef108169ba6b834868a026"
+    },
+    {
+      "path": "site/tools/test_photo_roof_details.cjs",
+      "bytes": 7511,
+      "sha256": "b1142e9e6496dd062334a382f87c62480b592039e57057ed570f7cccbaf85bf5"
+    },
+    {
+      "path": "site/tools/test_photo_room_cables.cjs",
+      "bytes": 4503,
+      "sha256": "5b52b777d3bbccb7a6722b6b2c81ce623292c42ad0beba9c5e5892c956159965"
+    },
+    {
+      "path": "site/tools/test_photo_rt02_pass15.cjs",
+      "bytes": 9537,
+      "sha256": "febd6cc74b0513df7b7fcbdd6a9594bf37ee3426bb3b96365d8118271c7010bd"
+    },
+    {
+      "path": "site/tools/test_photo_storage_bands.cjs",
+      "bytes": 7046,
+      "sha256": "ceb3894c3992769e73356bac456fb8c56a43ce148b4a8336ed7bd76d57408e68"
     },
     {
       "path": "site/tools/test_photo_view_undo.cjs",
-      "bytes": 10122,
-      "sha256": "56be836360044503b9b9a6ca4c85ecc8815e00c88372e4fb00a97180f09fd75a"
+      "bytes": 10151,
+      "sha256": "7f4bec96edcb62c68c960ada46110e5344f05ea30094696fe44d033b1d45efde"
+    },
+    {
+      "path": "site/tools/test_photo_views_pass16.cjs",
+      "bytes": 8603,
+      "sha256": "2ca14fd357b6c06521a591d42836b6da226a8401050ec337b9b8776c931ddc6d"
+    },
+    {
+      "path": "site/tools/test_population_scenarios.cjs",
+      "bytes": 4690,
+      "sha256": "4dca45c7a79c18b83782452138bc4df8907c98e00ff314dfcd2ddb66f26102d5"
     },
     {
       "path": "site/tools/test_portable_export_v71.cjs",
-      "bytes": 11788,
-      "sha256": "1d74c23168c0d939c782b45e0ff1be0a0594fe00b730c33a2b46ffc779ed5b21"
+      "bytes": 22825,
+      "sha256": "2e1f4ff5cc473ed6d0cc7d1bf8533617ca53a5c5179a870321b53eadb5fa161d"
+    },
+    {
+      "path": "site/tools/test_primary3_photo_reveal.cjs",
+      "bytes": 6478,
+      "sha256": "e0c33c4a79ac1079649a45178ce1af65de47c62c1800343889abc864e8b61cc1"
+    },
+    {
+      "path": "site/tools/test_primary_corner_cabinets.cjs",
+      "bytes": 11274,
+      "sha256": "721018b0938e662c537ffb9bc1c1c4339d694f5b757f1cea826976c12cea5917"
+    },
+    {
+      "path": "site/tools/test_progressive_loading_v136.cjs",
+      "bytes": 22337,
+      "sha256": "25e476376712950a247a567aeda5eb69c140871178eb1473b7a09856ea93aede"
+    },
+    {
+      "path": "site/tools/test_project_backup.cjs",
+      "bytes": 5873,
+      "sha256": "51d810d5000d486b785b857a8210d9f3f0c54e2cb959882588c782cbc60694c9"
+    },
+    {
+      "path": "site/tools/test_project_backup_scene.cjs",
+      "bytes": 5571,
+      "sha256": "2f45980d95b1ebc66414ac83b491d2124452b281bf3196be5ed290778954dddd"
+    },
+    {
+      "path": "site/tools/test_proposal_facade_v172.cjs",
+      "bytes": 4563,
+      "sha256": "34c2a7cede33f21202b671c0f67eef29ff635c2a82abd7dba03f415de38b622a"
     },
     {
       "path": "site/tools/test_proposal_variants_v33.cjs",
@@ -391,64 +3824,169 @@
       "sha256": "85729ad0cf171360765f066994193c501512c34b8c6f80a0efd5f968279cc72b"
     },
     {
+      "path": "site/tools/test_pv_grid_sampling.cjs",
+      "bytes": 2684,
+      "sha256": "655aaee341078aed8cf2b16559d779779b04f5478e81ac88227fd017cf4da9b7"
+    },
+    {
+      "path": "site/tools/test_rain_camera_timing_v124.cjs",
+      "bytes": 2459,
+      "sha256": "705b1b7e80a6796828fa9942b89fd8f43bec65ce07c7e1792065a83cbb0f24cf"
+    },
+    {
       "path": "site/tools/test_rain_clock_v45.cjs",
-      "bytes": 3891,
-      "sha256": "1194ae57b1140aa4b6067c1d6b746f791d8cdc7533f938adf72900fc053fde6c"
+      "bytes": 4251,
+      "sha256": "3acda4a899ca9053853dd6e412ddd30cb6acd1a9b71f61b909236ae9f410855f"
+    },
+    {
+      "path": "site/tools/test_rain_days_inputs_v121.cjs",
+      "bytes": 3318,
+      "sha256": "e2cc2e4cb7b7d2aaa049ef5d23459f6cb92d5a732313d4f03a0c7e73ef495338"
+    },
+    {
+      "path": "site/tools/test_rain_days_v121.cjs",
+      "bytes": 6458,
+      "sha256": "f6f70ec35d2500f2c7aed1440d57647dd2597eaba47c7005b1eb6d975f8290d2"
+    },
+    {
+      "path": "site/tools/test_rain_existing_flow.cjs",
+      "bytes": 1931,
+      "sha256": "911074e2ebf114b5ad1db0f660a8cf76764b4758bf21458c478828c766f09d62"
+    },
+    {
+      "path": "site/tools/test_rain_framing_v124.cjs",
+      "bytes": 4003,
+      "sha256": "31dc9bde7eed4a2bac9eb9f66dc70c5f0ce445ca05399499b57f362b2ce50819"
+    },
+    {
+      "path": "site/tools/test_rain_inputs.cjs",
+      "bytes": 1937,
+      "sha256": "8ad9ca6f355a1241ecffe354f59a9c40c81dcb76d0089f70ec968268db8ee5ff"
+    },
+    {
+      "path": "site/tools/test_rain_pipe_removal.cjs",
+      "bytes": 4080,
+      "sha256": "d9b6b32d71a01ecf5f8f883368d73059bb7e88dd2f89d21249fb1dadd41720c1"
+    },
+    {
+      "path": "site/tools/test_rain_routes_v124.cjs",
+      "bytes": 16798,
+      "sha256": "fc6e189a780f66b4ddc5b6b20a0c76b26d2096ba6cce12194f80904c21edb181"
+    },
+    {
+      "path": "site/tools/test_rain_storage.cjs",
+      "bytes": 1570,
+      "sha256": "8616cba45b5ab986130a3daf7a20c0a07a12eb012d84e5266016f7d3d1b15242"
+    },
+    {
+      "path": "site/tools/test_rain_storm_readout.cjs",
+      "bytes": 3709,
+      "sha256": "b29975aee37db7dc6278a103064a6d337ef724eea093ba287253609de8f62015"
     },
     {
       "path": "site/tools/test_rain_v44.cjs",
-      "bytes": 3727,
-      "sha256": "26e590da69c9de4e58f925a538acf0cac0983e18f901b80100e9ada7b91d375e"
+      "bytes": 3951,
+      "sha256": "78f504857e0ade5aa026db84bc30ec6673fb80b3456ef16ffb19f5ae1e3785ad"
+    },
+    {
+      "path": "site/tools/test_reference_review_pass10.cjs",
+      "bytes": 4740,
+      "sha256": "9612f4d8bd113712bf3145d41d8841eb09f8ccc0e670320b4788ba17c4d70c35"
+    },
+    {
+      "path": "site/tools/test_requested_simulation_changes.cjs",
+      "bytes": 13227,
+      "sha256": "d5a6473c659278df9285cb62596224b82a88f0cf1a13dacb1f3533c07f4b31b0"
     },
     {
       "path": "site/tools/test_road_detail_v47.cjs",
-      "bytes": 8753,
-      "sha256": "5785370e681242bb1c887268633485565626299f1b25631b756cf9434ad5bc59"
+      "bytes": 8782,
+      "sha256": "e4072b282713aa40f9b25b6b85e153816cb40f6a655be618c33eaf44a59d9fe5"
     },
     {
       "path": "site/tools/test_road_fence_v46.cjs",
-      "bytes": 7675,
-      "sha256": "ef86db2de2b8afef4836e272491284d301622c0223f55acc049ad746fe8ff683"
+      "bytes": 7704,
+      "sha256": "3e38a229b684ff5fa7b2509a4d4e7bc7cb09be63cd641a3febd1afe51125454a"
     },
     {
       "path": "site/tools/test_road_v48.cjs",
-      "bytes": 10234,
-      "sha256": "2c56e79182af102d0cb8878236586b293139c5568789c0284f145107a0f6e84c"
+      "bytes": 10263,
+      "sha256": "9bced7cda9b5b548609fd985cb010e94130b2f9ab293e161dad590cd05066d3e"
+    },
+    {
+      "path": "site/tools/test_roof_daylight_positions.cjs",
+      "bytes": 13828,
+      "sha256": "849387ba254ee7b20216cc7f2d5473cb8d8e272d7f44db32ef672d8ff451d0a3"
     },
     {
       "path": "site/tools/test_roof_tree_v59.cjs",
-      "bytes": 7663,
-      "sha256": "ed0ba6ac481ef2537d6cc664776483661bf890e86353d1d30eb12224ce55f796"
+      "bytes": 7895,
+      "sha256": "538c4654defe73b984cc6dbc29e6ec7deb9cd5ae110c3b0f6f0787061c18b3ac"
+    },
+    {
+      "path": "site/tools/test_round37_woodland.cjs",
+      "bytes": 4112,
+      "sha256": "00e2bb94233a3e7eafcaab0806a1551aa7a3d92cf0df40b5acddeab56b5f137c"
     },
     {
       "path": "site/tools/test_rt03_v56.cjs",
-      "bytes": 7154,
-      "sha256": "28a237968fee936a2b2e0b006647fde97624cf1595aa1a3a44c5482a06d547dc"
+      "bytes": 19003,
+      "sha256": "222f4b201ff05d2213bec1c771f2b3e05dee0a6f0fa59c7b6b7f6f29fb36ef29"
     },
     {
       "path": "site/tools/test_scene_bootstrap_v44.cjs",
-      "bytes": 9903,
-      "sha256": "7a6fdfa5be552605180fd03337d3224692e638d415c8e6c27f2f5ac65584e125"
+      "bytes": 9932,
+      "sha256": "baa6b663430952ced1fbfba13f4d04c5ce13707c6b80b1e93b12ac5b7058244c"
+    },
+    {
+      "path": "site/tools/test_school_tour.cjs",
+      "bytes": 39599,
+      "sha256": "d8c22c1a024e88c41cc548b602a7b7837642e8acb2f1ef4e8298cdfd9b8fc948"
+    },
+    {
+      "path": "site/tools/test_school_tour_geometry.cjs",
+      "bytes": 13837,
+      "sha256": "665f5748d48a205d202f244bed51785f0737f72bfa89905ba9f51056e7422b2b"
     },
     {
       "path": "site/tools/test_select_navigation_v59.cjs",
-      "bytes": 8052,
-      "sha256": "d09e143b7daa5103f3959c0dd229827a45e6702471e3952719c75794812df646"
+      "bytes": 8120,
+      "sha256": "982e50e43a286dc982b0ac65926f29a720c2b0d789b996699838112d4450f7a0"
+    },
+    {
+      "path": "site/tools/test_share_view.cjs",
+      "bytes": 20982,
+      "sha256": "d66122234183180bcb86e4283adfdcb90e3962ea9a24e5bb037fc6fd831f1a81"
+    },
+    {
+      "path": "site/tools/test_simple_viewer_v134.cjs",
+      "bytes": 15829,
+      "sha256": "f7ab4c407f040eb1421d13351ee42a4ddf7fb626a5e39ffb405b8548c68d1203"
     },
     {
       "path": "site/tools/test_simulation_idle_v71.cjs",
-      "bytes": 9586,
-      "sha256": "f1904503254d9e526f10293af4ea8cd6a64e9654e6f6c9ae915987ebae4fb8fb"
+      "bytes": 9648,
+      "sha256": "275645915fdd08abb71f9536dd51b64a737e88fbb298e70af1bf8edf006f57d2"
     },
     {
       "path": "site/tools/test_simulation_integration_v70.cjs",
-      "bytes": 10401,
-      "sha256": "c38230a4b40c053660cf961f9fad432d07f05f2fba51f3bc30e88cab22a8fa36"
+      "bytes": 10466,
+      "sha256": "57ca697695b97fb61118c83d3601d1d3cf783d91b4f445462ecc70ed86191db1"
     },
     {
       "path": "site/tools/test_simulation_keyboard_v72.cjs",
-      "bytes": 10066,
-      "sha256": "69f61fa2a0abf66d38b85cb49807aff94daef38a3f721e84259bbc134e36cc03"
+      "bytes": 10247,
+      "sha256": "675a986f28e62e9aeea422f6807ba0ff7cec8c1aaba52a65d22994911bf16d9b"
+    },
+    {
+      "path": "site/tools/test_simulation_label_drag_v121.cjs",
+      "bytes": 3761,
+      "sha256": "5594f3d031227cbc4ea6e8e224e0d4769d7241c3c223942e7db64f6576e88917"
+    },
+    {
+      "path": "site/tools/test_simulation_navigation_v121.cjs",
+      "bytes": 10826,
+      "sha256": "50981b1d5dee648db7798bb82eaecb62ff8e589cf61065064fc498ab6968c096"
     },
     {
       "path": "site/tools/test_solar_math_v62.cjs",
@@ -457,13 +3995,28 @@
     },
     {
       "path": "site/tools/test_storage_partition_v46.cjs",
-      "bytes": 8001,
-      "sha256": "8ff3149be68bbc1c5ab290fd3259d495215c37863b7dff202bccf2d5a4ef7d07"
+      "bytes": 8066,
+      "sha256": "da6f29f79aed1f0449d37637ff45e54afb3b35d4f7182a69e4e59c4a6cac2d14"
+    },
+    {
+      "path": "site/tools/test_sun_fallback_v124.cjs",
+      "bytes": 4142,
+      "sha256": "70fccfadfe9fe71a56c3c3265f4cb98fe8cec5655bde7d40360e75a87ec74be8"
+    },
+    {
+      "path": "site/tools/test_sun_lighting_handoff_v126.cjs",
+      "bytes": 4540,
+      "sha256": "620f0a7f981ca11362a639c6547e1659e26561b3bd7c8ac184bb3829eb3fe3d9"
     },
     {
       "path": "site/tools/test_sun_render_v62.cjs",
-      "bytes": 10874,
-      "sha256": "109763fe4d5af6dc0a4475bbb871a4fe5d1b9cd1b54436e7a7025370db3c5d3f"
+      "bytes": 11288,
+      "sha256": "196ec42bc233199165dcfa4cd48883d386fb7a5b7a1dfbd921430e086bfb929f"
+    },
+    {
+      "path": "site/tools/test_sun_scene_v124.cjs",
+      "bytes": 3077,
+      "sha256": "183dede93ce757a9e8cdaabbf323c2f7a84b56f49979cd2c88beb2a6e59debfe"
     },
     {
       "path": "site/tools/test_sun_simulation_v62.cjs",
@@ -471,39 +4024,119 @@
       "sha256": "1ace463f408e519399620a2cc40488ba3923889e5a3deaf841cbf7161de56c0d"
     },
     {
+      "path": "site/tools/test_sun_suspend_v126.cjs",
+      "bytes": 1273,
+      "sha256": "d3506f1f56489896d3d0403716b48c1eec7cfa00bfe0eec3834edb8c0dcdf68a"
+    },
+    {
+      "path": "site/tools/test_support_budget_scope.cjs",
+      "bytes": 5294,
+      "sha256": "7ecb28b965da4a9a0ff370ff806fc16c6da34fc042df2a7e038cb7ea32d8dd47"
+    },
+    {
+      "path": "site/tools/test_support_labels_v127.cjs",
+      "bytes": 4021,
+      "sha256": "7db2e6b89e25d3a160eeaacf2461bd307033ffb6967cb84397ab58b4c23e0b0b"
+    },
+    {
+      "path": "site/tools/test_support_room_walk.cjs",
+      "bytes": 5408,
+      "sha256": "c5bbb269512632fe1c94e7c9edad3e3df427d711e40aec26dde9a22766341fdd"
+    },
+    {
       "path": "site/tools/test_support_school_v69.cjs",
-      "bytes": 10316,
-      "sha256": "42448e915580ac4a6f66dfd706ecd47cf994ad56897a7be50839ed31b06b5df6"
+      "bytes": 10586,
+      "sha256": "67ae2d720977e8a26ace2f395d3bc9d777c580ac8fb66db85b483800a8a10c81"
+    },
+    {
+      "path": "site/tools/test_t01_aperture_pass12.cjs",
+      "bytes": 10707,
+      "sha256": "5fdf3d350285dcfd7b054d4ba78e8477b3b50b9c3bc4b51bcf449f6fb388165b"
+    },
+    {
+      "path": "site/tools/test_t01_photo_context_pass9.cjs",
+      "bytes": 4613,
+      "sha256": "b17bc9d30b2cc1c2acca32a8b068270e00507d1d8d5832edf897711053512a29"
     },
     {
       "path": "site/tools/test_t02_relocation_v57.cjs",
-      "bytes": 7513,
-      "sha256": "9c95e7c746782da46179a49aefd0e9a258b178eddf99923a2f0aed93ee304b73"
+      "bytes": 21947,
+      "sha256": "adbac4ce802d8cbbec5c3ff27da4dafb1f1729ba0c43c49d16fcd900ed080ae3"
+    },
+    {
+      "path": "site/tools/test_tank_profile_quality.cjs",
+      "bytes": 14431,
+      "sha256": "a8555d2ab92453c7802f8fd645c23a75a2d3ff103e65dce6256e8b0dcded9a81"
+    },
+    {
+      "path": "site/tools/test_td_outdoor_export.cjs",
+      "bytes": 3288,
+      "sha256": "29eb15eabcf5211c46fe2d856cf8ea793311223022a91bf241797a6818526229"
+    },
+    {
+      "path": "site/tools/test_td_outdoor_geometry.cjs",
+      "bytes": 13195,
+      "sha256": "0d340f99e171be56c9875f41805ea11270e7b1db783cda6f978b32ef21e19bc4"
+    },
+    {
+      "path": "site/tools/test_td_outdoor_session.cjs",
+      "bytes": 12463,
+      "sha256": "a9232ccc3fe5deb9ad84665f568d05a1faee559f2384fe183011a8da18ecfc38"
+    },
+    {
+      "path": "site/tools/test_teacher_b_photo_reveal.cjs",
+      "bytes": 7080,
+      "sha256": "440ed63f2ac94d3e15d0232d17b53d14fc0eeebde96dd7050bbb8bf439913a84"
+    },
+    {
+      "path": "site/tools/test_teacher_photo_furniture.cjs",
+      "bytes": 9653,
+      "sha256": "23f921b4165f4aab4b421816fba26bdc06fe84ebd5868a045f34a584a7140492"
+    },
+    {
+      "path": "site/tools/test_teacher_photo_repair.cjs",
+      "bytes": 5595,
+      "sha256": "b67e602885116bb688264815e2edd2b1365021575c89bf2aa0df10dbae356631"
+    },
+    {
+      "path": "site/tools/test_teacher_upper_finish.cjs",
+      "bytes": 3999,
+      "sha256": "da8e2f5053c2a66f3c3a71baf007785030cc331bc735aef834ec1877ecfb9564"
     },
     {
       "path": "site/tools/test_tree_filters_v55.cjs",
-      "bytes": 9272,
-      "sha256": "111739f56d259e33e2673a0032f0e0a7c141eb02a7ba272be0ef425f67cf629d"
+      "bytes": 9337,
+      "sha256": "33d13a16436f33d1770542666d2ae9f60f8784e5e185bcbfb2520ff51473dd81"
+    },
+    {
+      "path": "site/tools/test_tree_quality_profiles.cjs",
+      "bytes": 3745,
+      "sha256": "0f9f110e583905f0e2a892aebd02ce34bc800e0483fb9eff3c46ba44d3982b89"
     },
     {
       "path": "site/tools/test_trees_v49.cjs",
-      "bytes": 7319,
-      "sha256": "043c3a4ef66b152cfd40c9ba76d3aebeb442d1cb50166a9b741abbbfa39e7fe5"
+      "bytes": 7384,
+      "sha256": "c557bfbdc1ce30f16cda49f60398fe128b3b371f274aa3dda82cd086b6c47779"
+    },
+    {
+      "path": "site/tools/test_veranda_concrete.cjs",
+      "bytes": 6749,
+      "sha256": "d55d932a2254197640aa32f6e1c304b4f4ebf4cdc0b4e4e7520a18af6c45f894"
     },
     {
       "path": "site/tools/test_walk_doorways_v56.cjs",
-      "bytes": 8085,
-      "sha256": "7625c4b60d583ac963a59f0bf610b3d3501db6132e25c2909c658cff62c3a6ce"
+      "bytes": 8862,
+      "sha256": "46dbad7107c884d095a17421ed74fc7f31e5b42dbbd2aa5788d39865838749b9"
     },
     {
       "path": "site/tools/test_walk_v49.cjs",
-      "bytes": 7874,
-      "sha256": "3a1103fdecce63aa61d892e2299bf65b871f6738226c917b5507d1f6f90d46b4"
+      "bytes": 23184,
+      "sha256": "d3289135b93e3abb4c1c793a54c3247e0b87fab374adae32d0120075021e6bee"
     },
     {
       "path": "site/tools/test_west_boundary_v60.cjs",
-      "bytes": 7685,
-      "sha256": "2f3f795e4e84b3407e8381e5c33df26d4889d0309d65434468a515207c0914c6"
+      "bytes": 7714,
+      "sha256": "c83d2ba5e9a50d4ec25abade273d99a7273b240af811a94e004cb8940cc85527"
     },
     {
       "path": "site/tools/transform_geometry_v33.py",

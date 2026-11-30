@@ -1,0 +1,153 @@
+{
+  "method": "Four-point planar rectification of visible accessible-front brick-face corners; camera-independent but conditional on retained outer-bay dimensions.",
+  "outerBayWorldXY": [
+    [
+      41.050857,
+      2.7455
+    ],
+    [
+      41.050857,
+      0.02
+    ],
+    [
+      43.530857,
+      2.7455
+    ],
+    [
+      43.530857,
+      0.02
+    ]
+  ],
+  "outerBaySourceUV": [
+    [
+      1075,
+      476
+    ],
+    [
+      1055,
+      1738
+    ],
+    [
+      1770,
+      233
+    ],
+    [
+      1790,
+      1856
+    ]
+  ],
+  "homographySourcePixelsToWorldXY": [
+    [
+      0.041449592566196285,
+      0.0038038731637591366,
+      31.60486547918251
+    ],
+    [
+      0.0006728510399708858,
+      -0.004089971331866521,
+      6.438436131005791
+    ],
+    [
+      0.0007971539961033509,
+      8.929384560652216e-05,
+      1.0
+    ]
+  ],
+  "jambAndLeafMarks": [
+    {
+      "name": "fixed left jamb top",
+      "sourceUV": [
+        1180,
+        775
+      ],
+      "frontPlaneXY": [
+        41.52728664440805,
+        2.0213865727627938
+      ]
+    },
+    {
+      "name": "fixed left jamb base",
+      "sourceUV": [
+        1180,
+        1795
+      ],
+      "frontPlaneXY": [
+        41.573769465627485,
+        -0.05192866271752692
+      ]
+    },
+    {
+      "name": "fixed right jamb top",
+      "sourceUV": [
+        1600,
+        712
+      ],
+      "frontPlaneXY": [
+        43.023324248809274,
+        1.967888730740444
+      ]
+    },
+    {
+      "name": "fixed right jamb base",
+      "sourceUV": [
+        1625,
+        1895
+      ],
+      "frontPlaneXY": [
+        43.077720344748805,
+        -0.08872748080447589
+      ]
+    },
+    {
+      "name": "leaf free top",
+      "sourceUV": [
+        1190,
+        754
+      ],
+      "frontPlaneXY": [
+        41.56768907945156,
+        2.061216506718835
+      ]
+    },
+    {
+      "name": "leaf free base",
+      "sourceUV": [
+        1195,
+        1809
+      ],
+      "frontPlaneXY": [
+        41.63332854028161,
+        -0.07391451703549291
+      ]
+    },
+    {
+      "name": "leaf hinge top",
+      "sourceUV": [
+        1580,
+        712
+      ],
+      "frontPlaneXY": [
+        42.96173897341883,
+        1.9756014149398766
+      ]
+    },
+    {
+      "name": "leaf hinge base",
+      "sourceUV": [
+        1600,
+        1900
+      ],
+      "frontPlaneXY": [
+        43.00493658953477,
+        -0.10467761791282433
+      ]
+    }
+  ],
+  "interpretation": "Fixed left jamb approximatelyX41.53\u201341.57 agrees with inherited41.596. Right jamb approximatelyX43.02\u201343.08 differs from inherited42.596. A bounded nominal right-jamb+0.44m repair retains left jamb and outerbay. Doorhead\u2248Y2.0 supports retaining existing1.98m leafheight.",
+  "limits": [
+    "Manual source marks are approximately10\u201320pixels uncertain.",
+    "Outer-bay physical dimensions are inherited schematic/CAD values, not surveyed measurements.",
+    "Slightly non-coplanar leaf and masonry depth, irregular brick tops and photo distortion limit precision.",
+    "Farfront sources0022/0030 qualitatively corroborate narrow rightbrickstrip relative to door; they do not provide a precise independent openingwidth."
+  ]
+}

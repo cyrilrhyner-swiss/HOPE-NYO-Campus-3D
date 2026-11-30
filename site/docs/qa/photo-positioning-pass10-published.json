@@ -1,0 +1,52 @@
+{
+  "version": 160,
+  "version_id": "private-reference-omitted~private-reference-omitted",
+  "deployment_id": "private-reference-omitted",
+  "status": "succeeded",
+  "deployedSourceCommit": "054a0545fa12fcc7f63b47224faa42979ed9b131",
+  "url": "https://hope-nyo-campus-3d.cyrilrhyner.chatgpt.site/",
+  "activePhotos": 80,
+  "counts": {
+    "good": 60,
+    "needs_work": 14,
+    "unverified": 6
+  },
+  "confirmedGoodPercent": 75,
+  "newGood": [
+    "p_0518_0066",
+    "p_0518_0069"
+  ],
+  "criterion": "Correct identifiable face, useful clear camera and reasonable major-feature framing; approximate, not surveyed or pixel-perfect.",
+  "modelRepair": "Kitchen front double leaves use correct outer jambs and opposite inward/outward handing; closed aperture unchanged; active-leaf walk collision repaired. Exact opening angle remains estimated.",
+  "referenceImprovement": "Block B review/enlargement uses registered higher-resolution duplicate; both original JPEG byte streams and raw camera identity/aspect retained.",
+  "historicalCaptionClarification": [
+    "p_0518_0040",
+    "p_0518_0042"
+  ],
+  "sourcePhotosAndRawCalibrationsPreserved": true,
+  "archivedPhotos": 41,
+  "extraArchivesInThisPass": 0,
+  "verification": {
+    "localAndIndependentWholeFrameReview": true,
+    "publishedCameraChecks": "published-v160-camera-fields.json",
+    "finalScreenshot": "a69-final-published-v160.jpg",
+    "registeredReferenceDecodedNativeDimensions": [
+      2348,
+      1112
+    ],
+    "functionalTestsPassed": [
+      "tools/test_photo_identity_registration.cjs",
+      "tools/test_kitchen_double_handing_pass10.cjs",
+      "tools/test_reference_review_pass10.cjs",
+      "tools/test_display_photos.cjs",
+      "tools/test_portable_export_v71.cjs"
+    ]
+  },
+  "remainingLimits": [
+    "A66 corner lies about10\u201312% frame-width left; A69 about7\u20138%; end-wall and near-roof proportions still differ.",
+    "A69 roll near6 degrees and foreground vegetation are approximate.",
+    "Corner-constrained alternate camera fits improve corner/tank but worsen roof-line residual, so no forced roof or tank changes.",
+    "RT02 video conflict partly reflects explicit later user+1X/+2Z tank move; preserved.",
+    "Kitchen front/interior and Block B roof/tank views remain needs_work; six woodland views lack distinctive landmarks."
+  ]
+}

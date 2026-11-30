@@ -1,0 +1,12 @@
+#hopeModelPriceLabel{position:fixed;z-index:50;transform:translate(-50%,-100%);padding:11px 15px;max-width:240px;border:1px solid #ffffffdb;border-radius:13px;background:#fcfbf0ed;box-shadow:0 5px 24px #16362630;color:#284e3b;pointer-events:none;text-align:center;font:11px/1.4 system-ui}#hopeModelPriceLabel[hidden]{display:none!important}#hopeModelPriceLabel strong{display:block;font-size:20px;letter-spacing:-.6px}#hopeModelPriceLabel span{display:block;font-size:10px;color:#738269;margin-top:3px}#hopeModelPriceLabel::after{content:'';position:absolute;left:50%;bottom:-8px;width:14px;height:14px;background:#fcfbf0;transform:rotate(45deg);border-right:1px solid #ffffffdb;border-bottom:1px solid #ffffffdb}
+
+#hopeModelPriceLabel[data-detached=true]::after{display:none}
+@media(max-width:700px){#hopeModelPriceLabel{padding:8px 12px}#hopeModelPriceLabel strong{font-size:17px}}
+
+#hopeModelPriceLabel small{display:block;color:#77734c;font-size:8px;letter-spacing:.12em;margin-bottom:4px}#hopeModelPriceLabel b{display:block;font-size:11px;font-weight:600;margin-bottom:3px}#hopeModelPriceLabel button{pointer-events:auto;margin:8px 0 0;padding:6px 8px;border:1px solid #b6cdbb;border-radius:6px;background:#edf4e8;color:#285a41;font:10px system-ui;cursor:pointer}#hopeModelPriceLabel button:hover{background:#dcebd8}#hopeModelPriceLabel button:focus-visible{outline:3px solid #cfa859;outline-offset:2px}@media(prefers-reduced-motion:no-preference){#hopeModelPriceLabel:not([hidden]){animation:hopePriceAppear .25s ease-out}@keyframes hopePriceAppear{from{opacity:.2}to{opacity:1}}}
+
+#hopeModelPriceLabel[data-compact=true] small,#hopeModelPriceLabel[data-compact=true] b,#hopeModelPriceLabel[data-compact=true] button{display:none}#hopeModelPriceLabel[data-compact=true]{padding:8px 12px}
+
+/* V127: bounds include padding; budget details remain a usable touch target. */
+#hopeModelPriceLabel{box-sizing:border-box;overflow-wrap:anywhere}
+#hopeModelPriceLabel button{min-height:44px;font-size:11px}

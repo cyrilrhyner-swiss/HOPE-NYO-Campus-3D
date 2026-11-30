@@ -1,0 +1,76 @@
+{
+  "date": "2026-11-18",
+  "photos": {
+    "wa27_0022": {
+      "previousCamera": {
+        "eye": [
+          -11.3,
+          1.52,
+          49.3
+        ],
+        "yaw": -1.75,
+        "el": 0.036632367,
+        "dist": 3.33218845,
+        "fovDeg": 75,
+        "rollDeg": 0,
+        "geometryFrame": "V33"
+      },
+      "proposedCamera": {
+        "eye": [
+          -10.10275221,
+          1.18001943,
+          49.18810908
+        ],
+        "yaw": -1.73719052,
+        "el": -0.04045646,
+        "fovDeg": 99.62039666,
+        "rollDeg": 0.02011718,
+        "dist": 3.33218845,
+        "geometryFrame": "V33"
+      },
+      "selectedFeatures": "Both visible edges of the floor drain, the far left wall seam and the pot rims",
+      "farEndOfDrainSourcePixelsApprox": [
+        327,
+        344
+      ],
+      "farEndOfDrainProjectedPixelsBefore": [
+        368,
+        385
+      ],
+      "farEndOfDrainProjectedPixelsAfter": [
+        331,
+        344
+      ],
+      "referenceWidthPixels": 576,
+      "remainingDifferences": "Front blue leaf, far doorway, ceiling height"
+    },
+    "b": {
+      "proposedCamera": {
+        "eye": [
+          10.1,
+          1.260693,
+          4.55
+        ],
+        "yaw": -2.38434506,
+        "el": -0.03986783,
+        "fovDeg": 82.0297382,
+        "rollDeg": 2.6042434,
+        "dist": 4.983828161163122,
+        "geometryFrame": "V33"
+      },
+      "selectedFeatures": "Two roof levels, masonry corners, steps, tank silhouette and clear sight past TR13",
+      "remainingDifferences": "Tank width, veranda length and roof height"
+    },
+    "p_0515_0075": {
+      "relatedPhoto": "p_0515_0071",
+      "visibleOverlap": "Forked branch in front of blue roof at right",
+      "conclusion": "Supports the same woodland edge near Block B. Exact photo station and viewing direction still require additional evidence."
+    }
+  },
+  "visualCheck": "Each candidate was rendered beside the corresponding original at the same frame size. Garden office and alternate Block B trials were rejected when nearer model geometry obstructed the frame.",
+  "reviewCounts": {
+    "good": 66,
+    "needs_work": 9,
+    "unverified": 5
+  }
+}

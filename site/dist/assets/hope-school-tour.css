@@ -1,0 +1,870 @@
+#hopeSchoolTourLaunch[hidden], #hopeSchoolTourPanel [hidden], #hopeSchoolTourPanel[hidden],
+#hopeSchoolTourScene[hidden], #hopeSchoolTourSceneNext[hidden], #hopeSchoolTourPhotoDock[hidden] {
+ display: none;
+}
+#hopeSchoolTourLaunch {
+ position: absolute;
+ z-index: 81;
+ top: 14px;
+ right: 16px;
+ min-height: 44px;
+ padding: 0 17px;
+ border: 1px solid #ffffffa8;
+ border-radius: 12px;
+ background: #195643;
+ color: #fff;
+ font: 700 14px/1.2 system-ui, sans-serif;
+ box-shadow: 0 4px 16px #163c3732;
+ cursor: pointer;
+}
+body.hope-school-touring :is(#hopeSchoolTourLaunch, #hopeSimpleHeader, #hopeSimpleToolbar, #hopeQuickControls, #hopeWalkMap, #label-layer),
+body:is(.simExperienceOpen,.hopePhoneSim,.hope-menu-open,.hope-guided-visit,.hope-advanced-inspect,.hope-advanced-export) #hopeSchoolTourLaunch,
+#main:is(.comparing,.v15-photo-frame) #hopeSchoolTourLaunch {
+ display: none !important;
+}
+body.hope-school-touring {
+ --hope-tour-rail: clamp(316px, 31vw, 416px);
+ --hope-tour-deck: clamp(230px, 37dvh, 274px);
+}
+body.hope-school-touring.hope-simple #app #main {
+ position: fixed !important;
+ inset: 0 var(--hope-tour-rail) 0 0 !important;
+ width: auto !important;
+ height: auto !important;
+}
+body.hope-school-touring[data-hope-tour-guide="move"] #hopeQuickControls {
+ display: flex !important;
+}
+body.hope-school-touring[data-hope-tour-guide="move"] #hopeNavigationMode {
+ border-color: #40896c;
+ background: #e7f2ea;
+ box-shadow: 0 0 0 2px #d6ebdd;
+}
+body.hope-school-touring[data-hope-tour-guide="move"] #hopeQuickRoofs {opacity: .55;}
+body.hope-school-touring[data-hope-tour-guide="move"] #hopeSchoolTourScene {top: 68px;}
+body.hope-school-touring[data-hope-tour-guide="move"] #mobileNavigation {bottom: 65px !important;}
+body.hope-school-touring[data-hope-tour-guide="photos"] #hopeSimpleToolbar {
+ display: flex !important;
+ left: calc((100% - var(--hope-tour-rail)) / 2);
+ width: min(530px, calc(100% - var(--hope-tour-rail) - 18px));
+}
+body.hope-school-touring[data-hope-tour-guide] #hopeSimpleToolbar button {
+ display: flex;
+ flex: 1 1 0;
+ min-width: 0;
+ padding-inline: 4px;
+ flex-direction: column;
+ gap: 4px;
+ opacity: .62;
+}
+body.hope-school-touring[data-hope-tour-guide="photos"] #hopeSimpleToolbar [data-panel="photos"] {
+ background: #205f4d;
+ color: #fff;
+ opacity: 1;
+}
+#hopeSchoolTourPanel {
+ --hope-tour-green: #195643;
+ --hope-tour-bg: #f8faf5;
+ position: fixed;
+ z-index: 155;
+ inset: 0 0 0 auto;
+ box-sizing: border-box;
+ display: grid;
+ grid-template-rows: auto auto minmax(0, 1fr) auto;
+ width: var(--hope-tour-rail);
+ padding: max(16px, env(safe-area-inset-top)) clamp(14px, 1.65vw, 25px) max(16px, env(safe-area-inset-bottom));
+ border-left: 1px solid #bfd2c4;
+ background: var(--hope-tour-bg);
+ color: #193d32;
+ font: 400 16px/1.5 system-ui, sans-serif;
+}
+#hopeSchoolTourPanel:focus {outline: none;}
+.hope-tour-header,
+.hope-tour-header-actions,
+#hopeSchoolTourStops,
+#hopeSchoolTourClose {
+ display: flex;
+ align-items: center;
+}
+.hope-tour-header {
+ justify-content: space-between;
+ gap: 4px;
+}
+.hope-tour-header-actions {gap: 4px;}
+#hopeSchoolTourPanel svg {
+ flex: 0 0 auto;
+ width: 17px;
+ height: 17px;
+ stroke: currentColor;
+ stroke-width: 1.7;
+ stroke-linecap: round;
+ stroke-linejoin: round;
+ fill: none;
+}
+#hopeSchoolTourPanel button {
+ box-sizing: border-box;
+ min-height: 44px;
+ padding: 6px 10px;
+ border: 1px solid #b7ccbe;
+ border-radius: 10px;
+ background: #fff;
+ color: #1b4c3b;
+ font: 650 14px/1.22 system-ui, sans-serif;
+ cursor: pointer;
+ touch-action: manipulation;
+}
+#hopeSchoolTourPanel .hope-tour-header button {
+ background: transparent;
+ border-color: transparent;
+}
+#hopeSchoolTourStops, #hopeSchoolTourClose {gap: 5px;}
+#hopeSchoolTourProgress {white-space: nowrap;}
+#hopeSchoolTourStops svg:last-child {width: 15px;}
+#hopeSchoolTourStops[aria-expanded=true] svg:last-child {transform: rotate(180deg);}
+#hopeSchoolTourPanel .hope-tour-header button {padding-inline: 6px;}
+#hopeSchoolTourPanel #hopeSchoolTourStops[aria-expanded=true] {
+ border-color: #cadccc;
+ background: #eaf2e9;
+}
+#hopeSchoolTourMeter {
+ appearance: none;
+ display: block;
+ width: 100%;
+ height: 4px;
+ margin-block: 0 7px;
+ border: 0;
+ border-radius: 4px;
+ overflow: hidden;
+ background: #dce7dd;
+ color: #327552;
+}
+#hopeSchoolTourMeter::-webkit-progress-bar {background: #dce7dd;}
+#hopeSchoolTourMeter::-webkit-progress-value {background: #327552;}
+#hopeSchoolTourMeter::-moz-progress-bar {background: #327552;}
+#hopeSchoolTourContent {
+ min-height: 0;
+ overflow: auto;
+ overscroll-behavior: contain;
+ scrollbar-width: thin;
+ padding: 14px 1px 4px;
+}
+#hopeSchoolTourTitle {
+ margin: 0 0 8px;
+ color: #143e30;
+ font-size: clamp(24px, 2.15vw, 33px);
+ font-weight: 735;
+ letter-spacing: -.027em;
+ line-height: 1.1;
+ text-wrap: balance;
+}
+#hopeSchoolTourText {margin: 0 0 7px; color: #38564a;}
+#hopeSchoolTourPlanDetail {
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ width: fit-content;
+ max-width: 100%;
+ min-height: 56px;
+ margin: 10px 0 7px;
+ padding: 5px 12px 5px 5px;
+ border: 1px solid #bed2c2;
+ border-radius: 10px;
+ background: #fff;
+ color: #185e49;
+ font-size: 14px;
+ font-weight: 675;
+ text-decoration: none;
+}
+#hopeSchoolTourPlanLabel {
+ text-decoration: underline;
+ text-underline-offset: 3px;
+}
+#hopeSchoolTourPlanNote {
+ display: block;
+ margin-top: 3px;
+ color: #38564a;
+ font-size: 12px;
+ font-weight: 500;
+}
+#hopeSchoolTourPlanImage {
+ width: 85px;
+ height: auto;
+ border: 1px solid #e0ece0;
+ border-radius: 6px;
+}
+body.hope-school-touring.hope-tour-welcome.hope-simple #app #main {inset: 0 !important;}
+body.hope-tour-welcome #hopeSchoolTourPanel {
+ inset: 50% auto auto 50%;
+ transform: translate(-50%, -50%);
+ width: min(520px, calc(100% - 24px));
+ height: auto;
+ max-height: calc(100dvh - 24px);
+ padding: clamp(10px, 2.5vw, 21px);
+ border: 1px solid #c5dfce75;
+ border-radius: 22px;
+ background: linear-gradient(145deg, #1c4b3ef5, #102f29fa);
+ color: #fff;
+ box-shadow: 0 22px 68px #102d2b75;
+}
+.hope-tour-welcome #hopeSchoolTourPanel .hope-tour-header {
+ height: auto;
+ min-height: 0;
+ padding: 0;
+ border: 0;
+ background: transparent;
+ box-shadow: none;
+}
+.hope-tour-welcome #hopeSchoolTourPanel .hope-tour-header button {color: #e8f3e9;}
+.hope-tour-welcome #hopeSchoolTourPanel .hope-tour-header button[aria-expanded=true] {
+ background: #ffffff20;
+ border-color: #ffffff36;
+}
+.hope-tour-welcome #hopeSchoolTourMeter {height: 3px; background: #ffffff27;}
+.hope-tour-welcome #hopeSchoolTourMeter::-webkit-progress-bar {background: #ffffff27;}
+.hope-tour-welcome #hopeSchoolTourMeter::-webkit-progress-value {background: #f2cf87;}
+.hope-tour-welcome #hopeSchoolTourMeter::-moz-progress-bar {background: #f2cf87;}
+.hope-tour-welcome #hopeSchoolTourDescription {
+ max-width: 420px;
+ margin: 0 auto;
+ padding: clamp(4px, 2.2vh, 20px) 4px;
+ text-align: center;
+}
+#hopeSchoolTourPlace {
+ margin: 0 0 8px;
+ color: #f2cf87;
+ font: 690 14px/1.4 system-ui, sans-serif;
+}
+.hope-tour-welcome #hopeSchoolTourTitle {
+ margin: 0 auto 10px;
+ color: #fff;
+ font-size: clamp(29px, 4.1vw, 46px);
+ line-height: 1.03;
+}
+.hope-tour-welcome #hopeSchoolTourText {color: #f3faf4; text-wrap: balance;}
+#hopeSchoolTourWelcomeHint {margin: 10px 0 0; color: #cfe3d4; font-size: 14px;}
+.hope-tour-welcome .hope-tour-controls {
+ display: flex;
+ justify-content: center;
+ border-color: #ffffff27;
+}
+.hope-tour-welcome #hopeSchoolTourBack {display: none;}
+.hope-tour-welcome #hopeSchoolTourPanel .hope-tour-controls button {flex: 0 1 184px;}
+.hope-tour-welcome #hopeSchoolTourPanel #hopeSchoolTourNext {
+ background: #f2cf87;
+ border-color: #f2cf87;
+ color: #173d33;
+}
+.hope-tour-welcome #hopeSchoolTourPanel #hopeSchoolTourNext:hover {background: #ffe1a4;}
+@media (prefers-reduced-motion: no-preference) {
+ .hope-tour-welcome #hopeSchoolTourPanel {animation: hope-tour-welcome-in 260ms ease-out both;}
+}
+@keyframes hope-tour-welcome-in {
+ from {opacity: 0; transform: translate(-50%, calc(-50% + 8px));}
+ to {opacity: 1; transform: translate(-50%, -50%);}
+}
+#hopeSchoolTourGallery {margin-block: 12px 7px;}
+#hopeSchoolTourPhotoLabel {
+ margin: 0 0 5px;
+ color: #38564a;
+ font-size: 13px;
+ font-weight: 665;
+ line-height: 1.25;
+}
+#hopeSchoolTourPhotos {
+ display: grid;
+ gap: 6px;
+}
+#hopeSchoolTourStory[data-gallery="group"] #hopeSchoolTourPhotos {
+ grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#hopeSchoolTourPanel #hopeSchoolTourPhotos button {
+ display: grid;
+ align-content: start;
+ min-width: 0;
+ padding: 0;
+ overflow: hidden;
+ border-color: #bed2c2;
+ background: #f0f5ee;
+ text-align: left;
+}
+#hopeSchoolTourPhotos img {
+ display: block;
+ width: 100%;
+ aspect-ratio: 4 / 3;
+ max-height: 24dvh;
+ object-fit: cover;
+ background: #dce9df;
+}
+#hopeSchoolTourPhotos span {
+ padding: 6px 8px;
+ font-size: 13px;
+ line-height: 1.18;
+}
+#hopeSchoolTourStory[data-gallery="single"] #hopeSchoolTourPhotos {
+ width: min(100%, 280px);
+}
+.hope-tour-welcome #hopeSchoolTourGallery {
+ width: min(100%, 248px);
+ margin: 0 auto 10px;
+}
+.hope-tour-welcome #hopeSchoolTourPhotoLabel {color: #cfe3d4;}
+.hope-tour-welcome #hopeSchoolTourPanel #hopeSchoolTourPhotos button {
+ grid-template-columns: 98px minmax(0, 1fr);
+ align-items: center;
+ border-color: #c5dfce75;
+ background: #ffffff18;
+ color: #f3faf4;
+}
+.hope-tour-welcome #hopeSchoolTourPhotos img {aspect-ratio: 16 / 9;}
+#hopeSchoolTourPhotoStage {
+ --hope-tour-frame-max: min(55dvh, 460px);
+ position: absolute;
+ z-index: 90;
+ inset: 0;
+ display: grid;
+ grid-template-rows: auto auto;
+ align-content: center;
+ align-content: safe center;
+ gap: clamp(8px, 1.3dvh, 16px);
+ box-sizing: border-box;
+ padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+ overflow: auto;
+ overscroll-behavior: contain;
+ background: #e5eeea;
+ color: #203e36;
+ font: 400 15px/1.35 system-ui, sans-serif;
+}
+#hopeSchoolTourPhotoStage[hidden] {display: none;}
+body.hope-tour-photo-gallery:has(#hopeSchoolTourPhotoStage:not([hidden])) :is(#hopeSimpleToolbar, #hopeSchoolTourScene, #hopeSchoolTourSceneNext) {
+ display: none !important;
+}
+.hope-tour-photo-pairs {
+ display: grid;
+ gap: clamp(10px, 1.3vw, 20px);
+ align-self: center;
+ justify-self: center;
+ width: min(100%, 1320px);
+ min-width: 0;
+}
+.hope-tour-photo-pair {
+ display: none;
+ gap: clamp(7px, 1vw, 13px);
+ align-content: start;
+ min-width: 0;
+ padding: clamp(8px, 1.25vw, 18px);
+ border: 1px solid #bbcec5;
+ border-radius: 14px;
+ background: #f7faf7;
+}
+.hope-tour-photo-pair[data-current="true"] {display: grid;}
+.hope-tour-pair-heading {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ justify-content: space-between;
+ gap: 4px 10px;
+}
+.hope-tour-photo-pair h3 {
+ margin: 0;
+ color: #174536;
+ font-size: clamp(15px, 1.3vw, 20px);
+ font-weight: 730;
+ line-height: 1.2;
+}
+.hope-tour-photo-frames {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: clamp(5px, .85vw, 12px);
+}
+.hope-tour-photo-frames figure {
+ min-width: 0;
+ margin: 0;
+ overflow: hidden;
+ border: 1px solid #c1d1ca;
+ border-radius: 8px;
+ background: #edf3ef;
+}
+.hope-tour-photo-frames img {
+ display: block;
+ width: 100%;
+ height: auto;
+ max-height: var(--hope-tour-frame-max);
+ aspect-ratio: 4 / 3;
+ object-fit: contain;
+ background: #dce7e2;
+}
+.hope-tour-photo-frames figcaption {
+ padding: 5px 8px;
+ color: #35534a;
+ font-size: 13px;
+ font-weight: 650;
+}
+.hope-tour-photo-pager {
+ display: grid;
+ grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+ align-items: center;
+ justify-self: center;
+ gap: 8px;
+ width: min(100%, 405px);
+ text-align: center;
+ font-size: 13px;
+ font-weight: 650;
+}
+.hope-tour-photo-pager button,
+.hope-tour-pair-heading button {
+ min-width: 0;
+ min-height: 44px;
+ padding: 6px 8px;
+ border: 1px solid #9cb9ab;
+ border-radius: 9px;
+ background: #f7faf7;
+ color: #195643;
+ font: inherit;
+ cursor: pointer;
+ touch-action: manipulation;
+}
+.hope-tour-photo-pager button:disabled {color: #527066; opacity: .66; cursor: default;}
+.hope-tour-pair-heading button {padding-inline: 8px; background: #e7f0e9; font-size: 13px; font-weight: 650;}
+.hope-tour-photo-pager button:focus-visible,
+.hope-tour-pair-heading button:focus-visible {outline: 3px solid #a97732; outline-offset: 2px;}
+@media (hover: hover) {
+ .hope-tour-photo-pager button:not(:disabled):hover {background: #d9ebe1;}
+}
+#hopeSchoolTourPhotoStage[data-layout="grid"] {
+ --hope-tour-frame-max: min(calc((100dvh - 220px) / 2), 390px);
+ grid-template-rows: auto;
+ padding: 20px;
+}
+#hopeSchoolTourPhotoStage[data-layout="grid"] .hope-tour-photo-pairs {
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#hopeSchoolTourPhotoStage[data-layout="grid"] .hope-tour-photo-pair {display: grid;}
+#hopeSchoolTourPhotoStage[data-layout="grid"] .hope-tour-photo-pager {display: none;}
+#hopeSchoolTourPhoto {
+ overflow: hidden;
+ margin: 0 0 5px;
+ border: 1px solid #c8d9cd;
+ border-radius: 12px;
+ background: #edf3ec;
+}
+.hope-tour-photo-actions {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 5px;
+ padding: 5px;
+}
+#hopeSchoolTourPanel #hopeSchoolTourPhotoClose {
+ display: flex;
+ align-items: center;
+ gap: 5px;
+}
+#hopeSchoolTourPhoto img {
+ display: block;
+ width: 100%;
+ max-height: min(45dvh, 460px);
+ height: auto;
+ object-fit: contain;
+}
+#hopeSchoolTourPhoto figcaption {
+ padding: 7px 9px;
+ font-size: 13px;
+ line-height: 1.35;
+ color: #284e42;
+}
+#hopeSchoolTourStopsPanel {
+ display: grid;
+ gap: 6px;
+ padding-block: 2px 4px;
+}
+#hopeSchoolTourPanel #hopeSchoolTourStopsPanel button {
+ padding-inline: 12px;
+ border-color: #cee0d2;
+ background: #eef4ed;
+ text-align: start;
+}
+#hopeSchoolTourPanel #hopeSchoolTourStopsPanel button[aria-current=step] {
+ background: #deece1;
+ border-color: #60977b;
+}
+#hopeSchoolTourPanel #hopeSchoolTourStopsPanel .hope-tour-detail-stop {
+ margin-inline-start: 14px;
+ border-color: #c2dbc9;
+ background: #fff;
+}
+#hopeSchoolTourLaunch:focus-visible, #hopeSchoolTourSceneNext:focus-visible, #hopeSchoolTourPanel :is(button, a):focus-visible {
+ outline: 3px solid #a97732;
+ outline-offset: 1px;
+}
+#hopeSchoolTourPanel button:disabled {opacity: .45; cursor: default;}
+#hopeSchoolTourPanel .hope-tour-primary,
+#hopeSchoolTourCompare button[aria-pressed=true] {
+ background: var(--hope-tour-green);
+ border-color: var(--hope-tour-green);
+ color: #fff;
+}
+#hopeSchoolTourCompare,
+#hopeSchoolTourGuide,
+.hope-tour-controls {
+ display: flex;
+ gap: 6px;
+}
+#hopeSchoolTourCompare {margin-bottom: 5px;}
+#hopeSchoolTourCompare button, .hope-tour-controls button {flex: 1 1 0;}
+#hopeSchoolTourGuide {
+ margin-block: 6px 5px;
+}
+#hopeSchoolTourPanel #hopeSchoolTourGuide button[aria-pressed=true] {
+ background: #deece1;
+ border-color: #60977b;
+ box-shadow: inset 0 0 0 1px #60977b;
+}
+#hopeSchoolTourPanel #hopeSchoolTourGuide button {
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ gap: 8px;
+ min-width: 0;
+ flex: 1 1 0;
+ border-color: #98bca9;
+ background: #edf4ee;
+ color: #154c3a;
+}
+#hopeSchoolTourPanel #hopeSchoolTourGuide button:only-child {
+ flex: 0 1 auto;
+ padding-inline: 14px;
+}
+#hopeSchoolTourPanel #hopeSchoolTourGuide .hope-tour-simulation-action {
+ border-color: #195643;
+ background: #195643;
+ color: #fff;
+}
+.hope-tour-simulation-action svg {fill: currentColor;}
+#hopeSchoolTourGuide[data-tour-simulation-choices] {
+ display: grid;
+ gap: 8px;
+ margin-top: 13px;
+}
+#hopeSchoolTourPanel #hopeSchoolTourGuide .hope-tour-simulation-card {
+ display: grid;
+ grid-template-columns: 35px minmax(0, 1fr);
+ justify-content: start;
+ gap: 10px;
+ min-height: 60px;
+ padding: 8px;
+ border: 1px solid #c6d9cb;
+ border-radius: 11px;
+ background: #fff;
+ text-align: start;
+}
+.hope-tour-simulation-icon {
+ display: grid;
+ place-items: center;
+ width: 35px;
+ height: 35px;
+ border-radius: 8px;
+ background: #ddefe3;
+ color: #206348;
+}
+[data-tour-guide-action="construction"] .hope-tour-simulation-icon {background: #f4e8d4; color: #75502a;}
+[data-tour-guide-action="lighting"] .hope-tour-simulation-icon {background: #f5eece; color: #705712;}
+#hopeSchoolTourPanel .hope-tour-simulation-icon svg {width: 20px; height: 20px;}
+.hope-tour-simulation-card-copy {
+ display: grid;
+ gap: 3px;
+ font-size: 14px;
+ font-weight: 500;
+}
+.hope-tour-simulation-card-copy strong {
+ color: #154c3a;
+ font-size: 15px;
+ font-weight: 720;
+}
+.hope-tour-simulation-card-copy > span {color: #3c584d;}
+.hope-tour-simulation-gallery #hopeSchoolTourPanel #hopeSchoolTourPhotos button {
+ grid-template-columns: 88px minmax(0, 1fr);
+ align-items: center;
+}
+.hope-tour-simulation-gallery #hopeSchoolTourPhotos img {max-height: 54px;}
+#hopeSchoolTourSimulationDock {
+ position: fixed;
+ z-index: 304;
+ top: max(74px, calc(env(safe-area-inset-top) + 64px));
+ left: max(12px, env(safe-area-inset-left));
+ display: grid;
+ gap: 4px;
+ max-width: min(343px, calc(100% - 24px));
+ padding: 4px;
+ border: 1px solid #b9cfc1;
+ border-radius: 12px;
+ background: #f8faf5;
+ box-shadow: 0 6px 24px #193d322b;
+}
+#hopeSchoolTourSimulationDock[hidden] {display: none;}
+#hopeSchoolTourSimulationTip {
+ margin: 0;
+ padding: 5px 6px 2px;
+ color: #254e40;
+ font: 550 14px/1.35 system-ui, sans-serif;
+}
+.hope-tour-simulation-navigation {
+ display: flex;
+ gap: 4px;
+}
+#hopeSchoolTourSimulationDock button {
+ min-height: 44px;
+ padding: 6px 10px;
+ border: 0;
+ border-radius: 8px;
+ background: #e8efe8;
+ color: #195643;
+ font: 700 14px/1.2 system-ui, sans-serif;
+ cursor: pointer;
+}
+#hopeSchoolTourSimulationDock button:focus-visible {outline: 3px solid #a97732;}
+#hopeSchoolTourSimulationDock #hopeSchoolTourSimulationNext {background: #195643; color: #fff;}
+#hopeSchoolTourSimulationDock #hopeSchoolTourSimulationExit {min-width: 44px;}
+#hopeSchoolTourSimulationExit svg {
+ width: 18px;
+ height: 18px;
+ stroke: currentColor;
+ stroke-width: 1.8;
+ vertical-align: middle;
+}
+/* The light controls should be the first thing beside a guided solar view. */
+body:has(#hopeSchoolTourSimulationDock[data-simulation="sun"]:not([hidden]))
+ #hopeSunPanel:has(#hopeSolarControls[open]) > :is(.simTileGrid, .simHubNote) {display: none;}
+@media (min-width: 1001px) and (min-height: 540px) {
+ body:not(.hopePhoneSim) #hopeSchoolTourSimulationDock {top: 196px;}
+}
+body.hopePhoneSim #hopeSchoolTourSimulationDock {top: calc(var(--hope-phone-top) + 5px);}
+#hopeSchoolTourPhotoDock {
+ position: absolute;
+ z-index: 180;
+ top: 4px;
+ left: max(8px, env(safe-area-inset-left));
+ display: flex;
+ max-width: calc(100% - 16px);
+ box-sizing: border-box;
+ gap: 4px;
+ padding: 3px;
+ border: 1px solid #b9cfc1;
+ border-radius: 12px;
+ background: #f8faf5;
+ box-shadow: 0 4px 16px #193d322b;
+}
+#hopeSchoolTourPhotoDock button,
+#hopeSchoolTourPhotoDock select {
+ min-height: 44px;
+ padding: 6px 10px;
+ border: 0;
+ border-radius: 8px;
+ background: #e8efe8;
+ color: #195643;
+ font: 700 14px/1.2 system-ui, sans-serif;
+ cursor: pointer;
+}
+#hopeSchoolTourPhotoDock select {
+ min-width: 0;
+ max-width: 170px;
+ text-overflow: ellipsis;
+}
+#hopeSchoolTourPhotoDock button:focus-visible,
+#hopeSchoolTourPhotoDock select:focus-visible {outline: 3px solid #a97732;}
+#hopeSchoolTourPhotoExit svg {display: none;}
+@media (max-width: 520px) {
+ #hopeSchoolTourPhotoChoice:not([hidden]) + #hopeSchoolTourPhotoExit {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+ }
+ #hopeSchoolTourPhotoChoice:not([hidden]) + #hopeSchoolTourPhotoExit span {display: none;}
+ #hopeSchoolTourPhotoChoice:not([hidden]) + #hopeSchoolTourPhotoExit svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 1.7;
+ }
+}
+#hopeSchoolTourPhotoDock #hopeSchoolTourPhotoReturn,
+#hopeSchoolTourPanel #hopeSchoolTourPhotoCompare {background: #195643; color: #fff;}
+#hopeSchoolTourSupport {margin: 4px 0; width: 100%;}
+.hope-tour-controls {
+ padding-top: 8px;
+ border-top: 1px solid #d7e3d9;
+}
+#hopeSchoolTourPanel .hope-tour-controls button {min-width: 0;}
+#hopeSchoolTourScene {
+ position: absolute;
+ left: max(10px, env(safe-area-inset-left));
+ top: max(10px, env(safe-area-inset-top));
+ z-index: 85;
+ padding: 8px 12px;
+ border-radius: 9px;
+ background: #183e32ed;
+ color: #fff;
+ font: 650 14px/1.2 system-ui, sans-serif;
+ pointer-events: none;
+}
+#hopeSchoolTourSceneNext {
+ position: absolute;
+ z-index: 84;
+ left: 50%;
+ bottom: max(18px, env(safe-area-inset-bottom));
+ transform: translateX(-50%);
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ min-height: 44px;
+ max-width: calc(100% - 24px);
+ padding: 8px 19px;
+ border: 1px solid #f5ffefc9;
+ border-radius: 999px;
+ background: #195643;
+ color: #fff;
+ box-shadow: 0 4px 18px #112f2b65;
+ white-space: nowrap;
+ font: 720 14px/1.2 system-ui, sans-serif;
+ cursor: pointer;
+ touch-action: manipulation;
+}
+body.hope-school-touring[data-hope-tour-guide="photos"] #hopeSchoolTourSceneNext {bottom: 88px;}
+@media (hover: hover) {
+ #hopeSchoolTourSceneNext:hover {background: #257053;}
+ #hopeSchoolTourPanel button:not(:disabled):hover {box-shadow: inset 0 0 0 1px #46775e;}
+ #hopeSchoolTourPanel .hope-tour-primary:not(:disabled):hover {background: #257053;}
+}
+@media (max-width: 700px) and (orientation: portrait) {
+ body.hope-school-touring {--hope-tour-deck: clamp(244px, 39dvh, 295px);}
+ body.hope-school-touring.hope-tour-facilities {--hope-tour-deck: clamp(304px, 51dvh, 430px);}
+ body.hope-school-touring.hope-tour-photo-gallery {--hope-tour-deck: clamp(205px, 36dvh, 305px);}
+ #hopeSchoolTourPhotoStage {
+  --hope-tour-frame-max: max(72px, calc(100dvh - var(--hope-tour-deck) - 145px));
+  padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right));
+ }
+ .hope-tour-photo-pair {padding: 7px;}
+ .hope-tour-photo-frames figcaption {padding-inline: 5px;}
+ body.hope-school-touring.hope-tour-simulation-gallery {--hope-tour-deck: clamp(318px, 47dvh, 398px);}
+ body.hope-school-touring.hope-tour-design-details {--hope-tour-deck: clamp(305px, 46dvh, 392px);}
+ #hopeSchoolTourLaunch {top: 9px; right: 8px; padding-inline: 11px;}
+ body.hope-school-touring.hope-simple #app #main {
+  inset: 0 0 var(--hope-tour-deck) 0 !important;
+ }
+ body.hope-school-touring[data-hope-tour-guide="photos"] #hopeSimpleToolbar {
+  left: 50%;
+  bottom: calc(var(--hope-tour-deck) + 8px);
+  width: calc(100% - 16px);
+ }
+ #hopeSchoolTourPanel {
+  inset: auto 0 0;
+  width: auto;
+  height: var(--hope-tour-deck);
+  padding: 2px max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  border-left: 0;
+  border-top: 1px solid #b9cfc1;
+  border-radius: 17px 17px 0 0;
+  box-shadow: 0 -2px 14px #173d3022;
+ }
+ #hopeSchoolTourMeter {margin-bottom: 3px;}
+ #hopeSchoolTourContent {padding-top: 7px;}
+ #hopeSchoolTourTitle {font-size: clamp(20px, 5.5vw, 26px); margin-bottom: 5px;}
+ #hopeSchoolTourText {font-size: 15px; line-height: 1.38; margin-bottom: 3px;}
+ body:not(.hope-tour-welcome) #hopeSchoolTourStory[data-gallery="single"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(88px, 26vw, 135px);
+  align-items: start;
+  gap: 9px;
+ }
+ #hopeSchoolTourStory[data-gallery="single"] #hopeSchoolTourGallery {margin-top: 1px;}
+ .hope-tour-simulation-gallery #hopeSchoolTourPanel #hopeSchoolTourPhotos button {grid-template-columns: 1fr;}
+ body.hope-tour-design-details #hopeSchoolTourStory[data-gallery="single"] {
+  grid-template-columns: minmax(0, 1fr) clamp(86px, 26vw, 135px);
+  grid-template-areas: "overview overview" "drawing photo";
+ }
+ .hope-tour-design-details #hopeSchoolTourDescription {grid-area: overview;}
+ .hope-tour-design-details #hopeSchoolTourPlanDetail {
+  grid-area: drawing;
+  width: 100%;
+  gap: 7px;
+  margin: 1px 0 0;
+  padding: 5px 7px 5px 5px;
+ }
+ .hope-tour-design-details #hopeSchoolTourGallery {grid-area: photo;}
+ .hope-tour-design-details #hopeSchoolTourPhotoLabel,
+ .hope-tour-facilities #hopeSchoolTourPhotoLabel {
+  margin-bottom: 3px;
+  font-size: 11px;
+  line-height: 1.18;
+ }
+ .hope-tour-design-details #hopeSchoolTourStory #hopeSchoolTourPhotos img,
+ .hope-tour-facilities #hopeSchoolTourStory #hopeSchoolTourPhotos img {
+  height: clamp(36px, 10vw, 60px);
+  aspect-ratio: auto;
+ }
+ .hope-tour-design-details #hopeSchoolTourPhotos span,
+ .hope-tour-facilities #hopeSchoolTourPhotos span {
+  font-size: 12px;
+  line-height: 1.15;
+ }
+ #hopeSchoolTourPlanImage {flex: none; width: 48px;}
+ #hopeSchoolTourStory[data-gallery="group"] #hopeSchoolTourGallery {margin-top: 8px;}
+ #hopeSchoolTourStory[data-gallery="group"] #hopeSchoolTourPhotos img {aspect-ratio: 16 / 9;}
+ #hopeSchoolTourPhotos span {padding: 4px 5px;}
+ #hopeSchoolTourPhoto img {max-height: 190px;}
+ #hopeSchoolTourStopsPanel {grid-template-columns: repeat(2, minmax(0, 1fr));}
+ #hopeSchoolTourPanel #hopeSchoolTourStopsPanel .hope-tour-detail-stop {
+  grid-column: 1 / -1;
+ }
+ #hopeSchoolTourSceneNext {bottom: 10px;}
+ body.hope-school-touring[data-hope-tour-guide="photos"] #hopeSchoolTourSceneNext {bottom: 70px;}
+ .hope-tour-controls {padding-top: 6px; grid-template-columns: 1fr 1fr 1.35fr; display: grid;}
+ .hope-tour-controls:has(#hopeSchoolTourPlay[hidden]) {grid-template-columns: 1fr 1.35fr;}
+ #hopeSchoolTourPanel .hope-tour-controls button {min-height: 48px;}
+ body.hope-school-touring:has(#hopeSchoolTourChapter:not([hidden]) #hopeSchoolTourGuide[data-tour-simulation-choices]) {
+  --hope-tour-deck: clamp(302px, 48dvh, 365px);
+ }
+ #hopeSchoolTourGuide[data-tour-simulation-choices] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+ }
+ #hopeSchoolTourGuide[data-tour-simulation-choices] :first-child.hope-tour-simulation-card {grid-column: 1 / -1;}
+ #hopeSchoolTourPanel #hopeSchoolTourGuide .hope-tour-simulation-card {
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 6px;
+  min-height: 54px;
+  padding: 6px;
+ }
+ .hope-tour-simulation-icon {width: 26px; height: 29px;}
+ .hope-tour-simulation-card-copy {font-size: 13px;}
+ .hope-tour-simulation-card-copy strong {font-size: 14px;}
+}
+@media (max-width: 360px) and (orientation: portrait) {
+ body.hope-school-touring {--hope-tour-deck: clamp(234px, 47.5dvh, 270px);}
+ #hopeSchoolTourPanel .hope-tour-header button {padding-inline: 4px;}
+ #hopeSchoolTourStops svg:first-child {display: none;}
+ #hopeSchoolTourStory[data-gallery="group"] #hopeSchoolTourPhotos img {aspect-ratio: 2 / 1;}
+}
+@media (max-height: 500px) and (orientation: landscape) {
+ #hopeSchoolTourPhotoStage {
+  --hope-tour-frame-max: max(64px, calc(100dvh - 151px));
+  padding-block: 8px;
+ }
+ body.hope-school-touring {--hope-tour-rail: clamp(260px, 40vw, 350px);}
+ #hopeSchoolTourPanel {padding: 5px 12px 8px;}
+ #hopeSchoolTourContent {padding-top: 6px;}
+ #hopeSchoolTourTitle {font-size: 22px;}
+ #hopeSchoolTourText {font-size: 14px; line-height: 1.38;}
+ #hopeSchoolTourPhoto img {max-height: 135px;}
+ .hope-tour-controls {padding-top: 6px;}
+}
+
+#hopeSchoolTourPanel :is(h2,h3,button,figcaption,.hope-tour-simulation-card-copy),
+#hopeSchoolTourPhotoStage :is(h3,button,figcaption) {
+ min-width:0; overflow-wrap:anywhere; hyphens:auto;
+}
+#hopeSchoolTourPanel .hope-tour-header-actions {min-width:0; flex-wrap:wrap; justify-content:flex-end;}
+#hopeSchoolTourPanel #hopeSchoolTourProgress {white-space:normal;}
+#hopeSchoolTourPanel #hopeSchoolTourPlanDetail {box-sizing:border-box;}
+#hopeSchoolTourScene {box-sizing:border-box; max-width:calc(100% - 20px); overflow-wrap:anywhere;}
+#hopeSchoolTourSceneNext {box-sizing:border-box; width:max-content; white-space:normal; text-align:center;}

@@ -1,0 +1,617 @@
+{
+  "date": "2026-11-17",
+  "pass": 12,
+  "scope": "Read-only identity review of six previously unverified woodland/planting photographs; root owns native review and final status.",
+  "appEdits": false,
+  "baselineCounts": {
+    "good": 62,
+    "needs_work": 12,
+    "unverified": 6
+  },
+  "runtimeBasis": "tools/review_woodland_runtime_pass12.cjs initializes current inline runtime and all relevant late scene/camera/detail modules; actual kitchenpost, veranda roof and collector are renderable and unchanged.",
+  "newFinding": "Photo49 is independently tied to now-confirmed current kitchen52 by41 unique strict source-to-source plant feature correspondences, resolving the circular identity blocker in pass9. Its inherited Block B caption/eye are not source identity evidence and should not determine its subject.",
+  "sourceIdentityEvidence": {
+    "anchor": "IMG-20260515-WA0052.jpg is explicitly named with a user-marked kitchen view in V57 collector and boundary planting provenance.",
+    "transfer": "49 and52 show the same distinctive banana-leaf and orange/yellow-flower patches, verified by44 RANSAC inliers from58 strict ratio.65 matches,41 independent physical sourcepointlocations.",
+    "sourceBasedNotModelBased": true,
+    "correspondenceReport": "tools/pass12_woodland_continuity.json",
+    "strictSift": {
+      "ratio": 0.65,
+      "ransacPixels": 4,
+      "matches": 58,
+      "inliers": 44,
+      "deduplicatedPhysicalPoints": 41
+    },
+    "limits": [
+      "The homography establishes local source continuity, not exact photogrammetry of the site.",
+      "Near post/corner parallax invalidates a simple rotation-only camera transfer.",
+      "Modeled plant placement is approximate and preserves the later explicit user3m-west move."
+    ]
+  },
+  "sources": {
+    "p_0515_0025": {
+      "originalRecord": {
+        "photoKey": "p_0515_0025",
+        "photoSha256": "5864993814f064e43ae50930501f66931047beb99a3461a3d03d3dc2682a968d",
+        "photoTitle": "Woodland / cultivation \u00b7 0515-0025",
+        "eye": [
+          -6.840125959919557,
+          1.8856257943610073,
+          19.481413840461943
+        ],
+        "yaw": -1.8959057159423827,
+        "el": -0.009031781005859505,
+        "dist": 12.663699502390502,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-24T07:58:42.350Z",
+        "updatedAt": "2026-10-24T07:58:42.351Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceOriginal": "assets/media/5864993814f064e43ae50930501f66931047beb99a3461a3d03d3dc2682a968d.jpg",
+      "sourceActualSha256": "5864993814f064e43ae50930501f66931047beb99a3461a3d03d3dc2682a968d",
+      "sourceSize": [
+        2560,
+        1182
+      ],
+      "sourceObservation": [
+        "A long brick classroom building is visible in the leftmost roughly35\u201337% of the full-resolution frame. It is not purely anonymous woodland.",
+        "Two separate blue roof edges are visible: the upper main roof and lower veranda canopy. The wall below the canopy is plain exposed brick with mint piers and blue openings. A broad mint return/recess-like end is at the right of the visible building.",
+        "This strongly suggests the Block B forest/veranda face when compared with b and0057: A courtyard front has murals, while the rear faces lack the distinct lower veranda roof. However branches obscure the exact return/end and door sequence."
+      ],
+      "decision": "retain unverified; no reliable exact place/face or current-model landmark correspondence was established",
+      "exactSourceProvenance": false,
+      "strictMatchesToConfirmed52": {
+        "ratioMatches": 2,
+        "homographyInliers": 0,
+        "interpretation": "Inconclusive negative correspondence test; absence of match does not prove different place."
+      }
+    },
+    "p_0515_0029": {
+      "originalRecord": {
+        "photoKey": "p_0515_0029",
+        "photoSha256": "31b23263fc860287a607826813a4523568935771ec1b823ee7a999ba7b87cef0",
+        "photoTitle": "Woodland / cultivation \u00b7 0515-0029",
+        "eye": [
+          -8.623615613933513,
+          3.651481496101851,
+          21.25180203051249
+        ],
+        "yaw": -1.7698481628417966,
+        "el": 0.08266328125000004,
+        "dist": 13.945658970144553,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-24T07:59:13.062Z",
+        "updatedAt": "2026-10-24T07:59:13.063Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceOriginal": "assets/media/31b23263fc860287a607826813a4523568935771ec1b823ee7a999ba7b87cef0.jpg",
+      "sourceActualSha256": "31b23263fc860287a607826813a4523568935771ec1b823ee7a999ba7b87cef0",
+      "sourceSize": [
+        2560,
+        1182
+      ],
+      "sourceObservation": [
+        "A broad portion of a two-roof brick classroom veranda is visible through the right-hand trees, including mint vent band, blue openings and thin veranda posts.",
+        "Its double roof/plain-brick veranda family agrees with the B forest-face hypothesis for25. The visible classroom bays are repeated and the ends/unique wall details remain occluded."
+      ],
+      "decision": "retain unverified; no reliable exact place/face or current-model landmark correspondence was established",
+      "exactSourceProvenance": false,
+      "strictMatchesToConfirmed52": {
+        "ratioMatches": 1,
+        "homographyInliers": 0,
+        "interpretation": "Inconclusive negative correspondence test; absence of match does not prove different place."
+      }
+    },
+    "p_0515_0046": {
+      "originalRecord": {
+        "photoKey": "p_0515_0046",
+        "photoSha256": "da6fad0a733ab2f678b879e54b30fdc231cb89c5047ec6bcd7282cc28c0e0f69",
+        "photoTitle": "Woodland edge \u00b7 0515-0046",
+        "eye": [
+          3.0447146851340605,
+          0.7621857818843738,
+          7.769728562121408
+        ],
+        "yaw": -3.0216989364624025,
+        "el": -0.10590603637695305,
+        "dist": 16.439733874562354,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-24T07:59:33.043Z",
+        "updatedAt": "2026-10-24T07:59:33.044Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceOriginal": "assets/media/da6fad0a733ab2f678b879e54b30fdc231cb89c5047ec6bcd7282cc28c0e0f69.jpg",
+      "sourceActualSha256": "da6fad0a733ab2f678b879e54b30fdc231cb89c5047ec6bcd7282cc28c0e0f69",
+      "sourceSize": [
+        2560,
+        1182
+      ],
+      "sourceObservation": [
+        "Full resolution shows a small blue roof/brick fragment beyond the trunks and a circulation strip with children.",
+        "Several cut/forked tree bases are distinctive in the source image, but the illustrative model trees do not establish a one-to-one verified tree identity."
+      ],
+      "decision": "retain unverified; no reliable exact place/face or current-model landmark correspondence was established",
+      "exactSourceProvenance": false,
+      "strictMatchesToConfirmed52": {
+        "ratioMatches": 3,
+        "homographyInliers": 0,
+        "interpretation": "Inconclusive negative correspondence test; absence of match does not prove different place."
+      }
+    },
+    "p_0515_0047": {
+      "originalRecord": {
+        "photoKey": "p_0515_0047",
+        "photoSha256": "7cdd934cfcef2c37b818d91fcf8a61f5b582e14570d8a7d9e47f5e22c81a5891",
+        "photoTitle": "Woodland and fence \u00b7 0515-0047",
+        "eye": [
+          -6.7140863361513325,
+          2.2609874854432443,
+          3.8335223142256964
+        ],
+        "yaw": -1.6188219524840495,
+        "el": 0.026799459656492653,
+        "dist": 12.613237373915338,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-24T07:59:57.894Z",
+        "updatedAt": "2026-10-25T18:57:36.527Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceOriginal": "assets/media/7cdd934cfcef2c37b818d91fcf8a61f5b582e14570d8a7d9e47f5e22c81a5891.jpg",
+      "sourceActualSha256": "7cdd934cfcef2c37b818d91fcf8a61f5b582e14570d8a7d9e47f5e22c81a5891",
+      "sourceSize": [
+        2560,
+        1182
+      ],
+      "sourceObservation": [
+        "Two prominent blue metal fence posts and wire mesh are real fixed features at the right of the photograph. A brown circulation/road strip lies beyond the mesh.",
+        "The model contains blue street-fence posts and separate kitchen-side fence posts. The photograph lacks a uniquely mapped gate, corner or post identification to assign this repeated post sequence safely."
+      ],
+      "decision": "retain unverified; no reliable exact place/face or current-model landmark correspondence was established",
+      "exactSourceProvenance": false,
+      "strictMatchesToConfirmed52": {
+        "ratioMatches": 1,
+        "homographyInliers": 0,
+        "interpretation": "Inconclusive negative correspondence test; absence of match does not prove different place."
+      }
+    },
+    "p_0515_0049": {
+      "originalRecord": {
+        "photoKey": "p_0515_0049",
+        "photoSha256": "8556783cd2c81b3581d902a55cdfb471a8679e6baa0826765e5801af46351593",
+        "photoTitle": "Block B veranda toward woodland \u00b7 0515-0049",
+        "eye": [
+          13.221374064598571,
+          1.5580695985215027,
+          24.443932059498042
+        ],
+        "yaw": 1.4798338929824197,
+        "el": 0.05037380990115377,
+        "dist": 0.45816184847367925,
+        "fovDeg": 70,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-25T18:58:36.358Z",
+        "updatedAt": "2026-10-25T18:58:36.359Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceOriginal": "assets/media/8556783cd2c81b3581d902a55cdfb471a8679e6baa0826765e5801af46351593.jpg",
+      "sourceActualSha256": "8556783cd2c81b3581d902a55cdfb471a8679e6baa0826765e5801af46351593",
+      "sourceSize": [
+        2560,
+        1182
+      ],
+      "sourceObservation": [
+        "A near green veranda post, grey open-ended pipe, banana planting, maize and orange/yellow flower border dominate the photograph.",
+        "The same near post/pipe/banana/flower source family is visible in52. This is a source-to-source local continuity check, not proof of a specific building or model location."
+      ],
+      "decision": "current kitchen boundary identity established and translated camera passes independent native whole-frame review; root owns final quality/default publication",
+      "displayTitleRecommendation": "Kitchen \u00b7 banana planting and collector \u00b7 0515-0049",
+      "entityRecommendation": "kitchenForest"
+    },
+    "p_0515_0075": {
+      "originalRecord": {
+        "photoKey": "p_0515_0075",
+        "photoSha256": "4af59387b3297013b632cd186fcd59b018debcd3ac8bb26c559d8de332e2078e",
+        "photoTitle": "Woodland edge / circulation \u00b7 0515-0075",
+        "eye": [
+          12.692667468292989,
+          1.5754238448646307,
+          23.49909644146874
+        ],
+        "yaw": 1.6358189514160166,
+        "el": -0.1369495361328125,
+        "dist": 6.772367513541249,
+        "fovDeg": 70,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-24T08:02:23.093Z",
+        "updatedAt": "2026-10-25T19:04:39.796Z",
+        "photoAspect": 1.3333333333333333,
+        "viewport": {
+          "width": 235,
+          "height": 176
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceOriginal": "assets/media/4af59387b3297013b632cd186fcd59b018debcd3ac8bb26c559d8de332e2078e.jpg",
+      "sourceActualSha256": "4af59387b3297013b632cd186fcd59b018debcd3ac8bb26c559d8de332e2078e",
+      "sourceSize": [
+        2560,
+        1920
+      ],
+      "sourceObservation": [
+        "The main subject is the woodland edge and foreground circulation strip. A small blue roof/plain-brick/mint building fragment appears at far right behind foliage.",
+        "The conifer, multi-stem eucalyptus and tree bases are useful visible source features, but generic model vegetation cannot identify their exact physical equivalents."
+      ],
+      "decision": "retain unverified; no reliable exact place/face or current-model landmark correspondence was established",
+      "exactSourceProvenance": false,
+      "strictMatchesToConfirmed52": {
+        "ratioMatches": 2,
+        "homographyInliers": 0,
+        "interpretation": "Inconclusive negative correspondence test; absence of match does not prove different place."
+      }
+    }
+  },
+  "candidates": {
+    "p_0515_0049": {
+      "originalRecord": {
+        "photoKey": "p_0515_0049",
+        "photoSha256": "8556783cd2c81b3581d902a55cdfb471a8679e6baa0826765e5801af46351593",
+        "photoTitle": "Block B veranda toward woodland \u00b7 0515-0049",
+        "eye": [
+          13.221374064598571,
+          1.5580695985215027,
+          24.443932059498042
+        ],
+        "yaw": 1.4798338929824197,
+        "el": 0.05037380990115377,
+        "dist": 0.45816184847367925,
+        "fovDeg": 70,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-25T18:58:36.358Z",
+        "updatedAt": "2026-10-25T18:58:36.359Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "photoSha256": "8556783cd2c81b3581d902a55cdfb471a8679e6baa0826765e5801af46351593",
+      "sourceOriginal": "assets/media/8556783cd2c81b3581d902a55cdfb471a8679e6baa0826765e5801af46351593.jpg",
+      "candidatePose": {
+        "geometryFrame": "V33",
+        "eye": [
+          -12.734120966266504,
+          1.954362659555257,
+          45.968132546274525
+        ],
+        "yaw": -0.2686219471136895,
+        "el": 0.007210033351484582,
+        "fovDeg": 35.78930204244313,
+        "rollDeg": 1.6074221111136648,
+        "dist": 0.45816184847367925
+      },
+      "standardProjection": false,
+      "cameraOnly": true,
+      "qualityDecision": "independent native whole-frame review: good under existing broad approximate positioning criterion; root owns final ledger decision",
+      "framingBasis": [
+        "Near current front-west canopy support centerline and approximate apparent width",
+        "Current visible front collector tip at top crop",
+        "Near wall/corner excluded to image-left, as source49 contains no brickwall",
+        "Soft distant B roof/canopy positions at left provide independent architectural context"
+      ],
+      "metrics": {
+        "candidatePose": {
+          "geometryFrame": "V33",
+          "eye": [
+            -12.734120966266504,
+            1.954362659555257,
+            45.968132546274525
+          ],
+          "yaw": -0.2686219471136895,
+          "el": 0.007210033351484582,
+          "fovDeg": 35.78930204244313,
+          "rollDeg": 1.6074221111136648,
+          "dist": 0.45816184847367925
+        },
+        "rmsPixels": 7.786537054277061,
+        "postProjectedPixels": [
+          [
+            751.8889416238602,
+            2079.460782999222
+          ],
+          [
+            777.4628504348836,
+            1100.9037481598818
+          ],
+          [
+            805.3927555394689,
+            32.19714861549243
+          ]
+        ],
+        "postWidthPixels": 76.87227026220114,
+        "pipeProjectedPixels": [
+          1115.552829847228,
+          -0.29897994804648675
+        ],
+        "cornerProjectedPixels": [
+          [
+            -138.13940456311485,
+            3379.9747671543864
+          ],
+          [
+            -97.84360635501287,
+            1606.654770659766
+          ],
+          [
+            -38.20443844021497,
+            -1017.9198435824281
+          ]
+        ],
+        "BcontextHoldouts": [
+          {
+            "name": "main high roof near-end corner",
+            "world": [
+              14.55,
+              4.46,
+              7.55
+            ],
+            "target": [
+              600,
+              452
+            ],
+            "projected": [
+              617.3793061502427,
+              455.5456206029934
+            ]
+          },
+          {
+            "name": "lower canopy near-end corner",
+            "world": [
+              11.6,
+              2.91,
+              11.49
+            ],
+            "target": [
+              640,
+              521
+            ],
+            "projected": [
+              621.9381165899624,
+              515.2443881455813
+            ]
+          }
+        ],
+        "boundsHit": [],
+        "limits": [
+          "Near pipe level/fittings are approximate current geometry.",
+          "Distant B corner identification remains an approximate architectural holdout; native whole-frame review required.",
+          "Wall exclusion prevents inheriting the rejected near-wall composition from camera52."
+        ]
+      },
+      "limits": [
+        "Pipe level/fittings, post width and plant geometry remain approximate.",
+        "Distant B corner is an approximate architectural holdout, not a uniquely matched brick landmark.",
+        "Eye is outside west kitchen wall; native actual foreground/renderability review must confirm clearance and composition."
+      ],
+      "nativeScreenshot": "docs/qa/kitchen49-translated-pass12.jpg",
+      "nativeJudgement": {
+        "correctPhysicalSubject": "Exact-source49 is tied by41 unique sourcepoints to independently user-attributed kitchen52; this is not generic model vegetation matching.",
+        "framing": "Nearpost about.31frame matches source, nearwall excluded, pipe/topcrop and planting-boundary scene usefully framed. DistantB is more obscured and plants differ.",
+        "physicalClearance": "EyeX\u221212.734 is about1.0m west of kitchenwall/cornerpost outerextent\u2248\u221211.725, and about.77m outside visiblecollector/westroofedge; eyeZ45.968 is along exterior westside. Native image is not obstructed by a wall or roof.",
+        "limits": [
+          "Height1.95m is a plausible held-camera estimate, not survey evidence.",
+          "Photo-model collector/roofedge level, plant density and distant B exposure remain approximate.",
+          "No user planting/layout move was undone."
+        ]
+      }
+    }
+  },
+  "provenanceSearch": {
+    "currentAndHistoricalRevisionsChecked": 155,
+    "newExplicitAttributionForFiveOthers": false,
+    "onlyExactSourceVegetationNote": "hopeV52ForestVisual lists25,29,47 but explicitly says approximate visual woodland/crop placement, not surveyed.",
+    "dateDisambiguation": "Other WA0047/49 courtyard notes are May18/May20, not these May15 files.",
+    "markerDisambiguation": "User-marked veranda tree marker42B is near proposal/A, without exact-source linkage to49."
+  },
+  "reproduction": [
+    "node tools/review_woodland_runtime_pass12.cjs",
+    "PYTHONPATH=./pass10-vision-deps python tools/review_woodland_continuity_pass12.py",
+    "python tools/review_woodland49_fit_pass12.py"
+  ],
+  "preservation": {
+    "originalSourceHashesVerified": true,
+    "rawOriginalRecordsCopiedExactly": true,
+    "appCameraAndQualityDefaultsEdited": false,
+    "modelGeometryOrPlantingEdited": false
+  },
+  "rejectedTrials": [
+    {
+      "name": "Pure rotation transfer from accepted52 eye",
+      "pose": {
+        "geometryFrame": "V33",
+        "eye": [
+          -14.500266672687987,
+          1.0000000000000002,
+          48.44618630974822
+        ],
+        "yaw": -0.48256964747230224,
+        "el": -0.11557328131918809,
+        "fovDeg": 21.81036745436585,
+        "rollDeg": 2.6661311397824554,
+        "dist": 0.45816184847367925
+      },
+      "nativeScreenshot": "./photo-positioning-pass12/kitchen49-registered-transfer-trial.jpg",
+      "reason": "Same-eye homography camera leaves nearbrickwall occupying~23%frame when sourcehasnone; postatabout.40versus.31. Plant matches prove identity but near post/corner parallax requires translation."
+    },
+    {
+      "name": "Near-only post/pipe fit",
+      "pose": {
+        "geometryFrame": "V33",
+        "eye": [
+          -12.190107178486258,
+          2.2683361774425483,
+          45.325986342242196
+        ],
+        "yaw": -2.2110190667877887e-17,
+        "el": 0.2173056132622345,
+        "fovDeg": 56.45049040017579,
+        "rollDeg": 6.999999999999999,
+        "dist": 0.45816184847367925
+      },
+      "reason": "Yaw/roll bounds hit and distant B roof/canopy misses by~270px; no native trial recommended."
+    }
+  ],
+  "duplicateCleanupReview": {
+    "report": "tools/pass12_woodland_duplicate_review.json",
+    "decision": "Distinct adjacent exposures/viewpoints, not an exact crop/zoom duplicate. Retain both gallery entries.",
+    "appOrLedgerChanged": false
+  }
+}

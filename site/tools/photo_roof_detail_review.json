@@ -1,0 +1,15 @@
+{
+  "baseline": "v112 / b031b55fa9e81daacff193ad3b2e3cd94d675867",
+  "sources": ["October 2", "October 3", "October 5", "October 6", "October 7", "earlier nursery76", "earlier nursery78"],
+  "observed": "The corrugated sheets sit directly on the purlins, with the purlins bearing on the sloping red truss top chords.",
+  "confirmedModelMismatch": {
+    "sheetToPurlinGap_m": [0.03732216398900823, 0.03732348426012955],
+    "purlinToChordGap_m": [0.030955365012402147, 0.03240185770199355],
+    "measurementMethod": "Independent vertical intersections with the original physical roof and steel triangles at 72 crossings."
+  },
+  "correction": "Existing purlins now follow the actual soffit with 2 mm deliberate clearance; their square section follows the roof pitch. Top chords and upper web endpoints now meet the purlin lower bearing plane with 1 mm overlap. Existing lower chords, member sizes, X/Z set-out and roof geometry are retained.",
+  "coverage": {"classrooms": 6, "postChangeSheetChecks": 72, "postChangeBearingChecks": 72, "unchangedBottomChords": 12},
+  "preserved": ["source buffers and finishes", "roof and rooflights", "teacher-room framing", "Block A veranda framing", "gutters and rainwater pipe endpoints", "saved cameras"],
+  "limits": "This is a photo-informed appearance and connection correction, not a structural calculation. The original member sections and set-out remain estimates.",
+  "reviewImage": "./hope-classroom-roof-bearings-review.jpg"
+}

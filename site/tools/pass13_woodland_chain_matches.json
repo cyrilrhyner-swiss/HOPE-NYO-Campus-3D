@@ -1,0 +1,1004 @@
+{
+  "pass": 13,
+  "date": "2026-11-17",
+  "anchor": "p_0515_0049",
+  "opencvVersion": "5.0.0",
+  "method": "Full-original SIFT14000/contrast.025/edge12, descriptor ratios .65 strict and .72 exploratory; RANSAC4px; independent points deduplicated within2px in both sources. Five unverified sources are also cross-checked at the strict ratio for intermediate continuity. No match establishes surveyed plant coordinates.",
+  "positiveControl": {
+    "source": "p_0515_0049",
+    "target": "p_0515_0052",
+    "ratio": 0.65,
+    "ratioMatches": 58,
+    "homographyInliers": 44,
+    "uniquePhysicalSourcePoints": 41,
+    "homography": [
+      [
+        1.088667656114434,
+        0.07972177287765041,
+        -91.90892180819739
+      ],
+      [
+        0.16713183340189872,
+        0.8676195391902288,
+        170.06640274132448
+      ],
+      [
+        0.0002747863922094967,
+        8.528727761344327e-05,
+        1.0
+      ]
+    ],
+    "inliers": [
+      {
+        "source": [
+          1970.254638671875,
+          616.4750366210938
+        ],
+        "target": [
+          1320.1693115234375,
+          647.9281616210938
+        ],
+        "distance": 165.23619079589844
+      },
+      {
+        "source": [
+          1813.2625732421875,
+          661.31591796875
+        ],
+        "target": [
+          1244.62841796875,
+          674.26904296875
+        ],
+        "distance": 160.673583984375
+      },
+      {
+        "source": [
+          1531.021240234375,
+          131.93858337402344
+        ],
+        "target": [
+          1107.351318359375,
+          377.201904296875
+        ],
+        "distance": 193.23301696777344
+      },
+      {
+        "source": [
+          1260.7198486328125,
+          962.88134765625
+        ],
+        "target": [
+          950.645751953125,
+          853.6157836914062
+        ],
+        "distance": 137.86224365234375
+      },
+      {
+        "source": [
+          1258.0291748046875,
+          555.593994140625
+        ],
+        "target": [
+          947.1029052734375,
+          619.9105224609375
+        ],
+        "distance": 171.53717041015625
+      },
+      {
+        "source": [
+          1211.3018798828125,
+          850.1742553710938
+        ],
+        "target": [
+          920.8419189453125,
+          789.9298095703125
+        ],
+        "distance": 116.27123260498047
+      },
+      {
+        "source": [
+          1153.161865234375,
+          573.21240234375
+        ],
+        "target": [
+          883.1853637695312,
+          631.8455200195312
+        ],
+        "distance": 108.54031372070312
+      },
+      {
+        "source": [
+          1086.3541259765625,
+          990.338623046875
+        ],
+        "target": [
+          844.713623046875,
+          876.5736694335938
+        ],
+        "distance": 120.60679626464844
+      },
+      {
+        "source": [
+          1081.115478515625,
+          975.0408325195312
+        ],
+        "target": [
+          842.0419921875,
+          866.9440307617188
+        ],
+        "distance": 180.66819763183594
+      },
+      {
+        "source": [
+          1058.9476318359375,
+          714.388916015625
+        ],
+        "target": [
+          827.9835205078125,
+          714.9927978515625
+        ],
+        "distance": 178.81834411621094
+      },
+      {
+        "source": [
+          1032.1402587890625,
+          825.914794921875
+        ],
+        "target": [
+          810.9322509765625,
+          781.2628784179688
+        ],
+        "distance": 137.88400268554688
+      },
+      {
+        "source": [
+          1001.3300170898438,
+          678.3154907226562
+        ],
+        "target": [
+          791.4363403320312,
+          695.7660522460938
+        ],
+        "distance": 187.0160369873047
+      },
+      {
+        "source": [
+          1639.89404296875,
+          638.9024047851562
+        ],
+        "target": [
+          1158.744140625,
+          662.6704711914062
+        ],
+        "distance": 184.63748168945312
+      },
+      {
+        "source": [
+          1570.1300048828125,
+          126.24620056152344
+        ],
+        "target": [
+          1129.038818359375,
+          375.4019775390625
+        ],
+        "distance": 168.4903564453125
+      },
+      {
+        "source": [
+          1549.027099609375,
+          139.7557373046875
+        ],
+        "target": [
+          1117.7115478515625,
+          382.1313781738281
+        ],
+        "distance": 170.1558074951172
+      },
+      {
+        "source": [
+          1525.339599609375,
+          129.77853393554688
+        ],
+        "target": [
+          1104.2462158203125,
+          375.8570251464844
+        ],
+        "distance": 199.6046142578125
+      },
+      {
+        "source": [
+          1804.166259765625,
+          611.161865234375
+        ],
+        "target": [
+          1240.3955078125,
+          647.5231323242188
+        ],
+        "distance": 136.48077392578125
+      },
+      {
+        "source": [
+          1337.6314697265625,
+          1153.8668212890625
+        ],
+        "target": [
+          995.6539306640625,
+          951.2957153320312
+        ],
+        "distance": 170.6370391845703
+      },
+      {
+        "source": [
+          1314.73828125,
+          826.9053955078125
+        ],
+        "target": [
+          983.9027099609375,
+          773.7086181640625
+        ],
+        "distance": 154.24655151367188
+      },
+      {
+        "source": [
+          1266.92138671875,
+          665.3618774414062
+        ],
+        "target": [
+          953.2896728515625,
+          685.23876953125
+        ],
+        "distance": 102.22035217285156
+      },
+      {
+        "source": [
+          1266.8111572265625,
+          896.7227783203125
+        ],
+        "target": [
+          952.7914428710938,
+          814.2373046875
+        ],
+        "distance": 177.15530395507812
+      },
+      {
+        "source": [
+          1977.4432373046875,
+          632.5250854492188
+        ],
+        "target": [
+          1322.900146484375,
+          655.60888671875
+        ],
+        "distance": 157.38487243652344
+      },
+      {
+        "source": [
+          1120.497802734375,
+          849.6484985351562
+        ],
+        "target": [
+          865.5551147460938,
+          792.4404907226562
+        ],
+        "distance": 161.69107055664062
+      },
+      {
+        "source": [
+          1058.6868896484375,
+          865.0810546875
+        ],
+        "target": [
+          826.9805297851562,
+          802.75830078125
+        ],
+        "distance": 175.1713409423828
+      },
+      {
+        "source": [
+          1057.3966064453125,
+          836.68505859375
+        ],
+        "target": [
+          826.4246826171875,
+          786.8724365234375
+        ],
+        "distance": 200.11746215820312
+      },
+      {
+        "source": [
+          1034.9012451171875,
+          1061.432373046875
+        ],
+        "target": [
+          815.0025634765625,
+          915.6390991210938
+        ],
+        "distance": 152.4663848876953
+      },
+      {
+        "source": [
+          1225.155517578125,
+          853.8351440429688
+        ],
+        "target": [
+          929.344482421875,
+          791.6718139648438
+        ],
+        "distance": 129.2207489013672
+      },
+      {
+        "source": [
+          1118.06005859375,
+          885.9464721679688
+        ],
+        "target": [
+          865.23681640625,
+          813.9533081054688
+        ],
+        "distance": 183.73077392578125
+      },
+      {
+        "source": [
+          1810.722900390625,
+          631.4042358398438
+        ],
+        "target": [
+          1243.147216796875,
+          657.4183349609375
+        ],
+        "distance": 137.4481658935547
+      },
+      {
+        "source": [
+          1096.4071044921875,
+          664.2918701171875
+        ],
+        "target": [
+          850.7657470703125,
+          685.9940795898438
+        ],
+        "distance": 175.1770477294922
+      },
+      {
+        "source": [
+          1791.164794921875,
+          584.7027587890625
+        ],
+        "target": [
+          1233.7266845703125,
+          633.6632080078125
+        ],
+        "distance": 114.656005859375
+      },
+      {
+        "source": [
+          1042.239990234375,
+          1005.4559326171875
+        ],
+        "target": [
+          816.83349609375,
+          885.0618896484375
+        ],
+        "distance": 189.8236083984375
+      },
+      {
+        "source": [
+          1038.6298828125,
+          831.599853515625
+        ],
+        "target": [
+          815.0651245117188,
+          784.6163330078125
+        ],
+        "distance": 135.23683166503906
+      },
+      {
+        "source": [
+          1773.232177734375,
+          559.8790893554688
+        ],
+        "target": [
+          1224.0184326171875,
+          620.6951293945312
+        ],
+        "distance": 163.1778106689453
+      },
+      {
+        "source": [
+          1588.284912109375,
+          93.79219055175781
+        ],
+        "target": [
+          1139.128662109375,
+          357.436279296875
+        ],
+        "distance": 148.40821838378906
+      },
+      {
+        "source": [
+          1592.91650390625,
+          672.1455078125
+        ],
+        "target": [
+          1136.93798828125,
+          681.8060913085938
+        ],
+        "distance": 156.87255859375
+      },
+      {
+        "source": [
+          1791.696533203125,
+          569.5225830078125
+        ],
+        "target": [
+          1234.0086669921875,
+          626.2258911132812
+        ],
+        "distance": 125.38739776611328
+      },
+      {
+        "source": [
+          1846.1693115234375,
+          610.0712280273438
+        ],
+        "target": [
+          1262.681884765625,
+          646.1184692382812
+        ],
+        "distance": 115.97844696044922
+      },
+      {
+        "source": [
+          1246.56689453125,
+          558.7196044921875
+        ],
+        "target": [
+          940.808349609375,
+          621.8938598632812
+        ],
+        "distance": 158.25611877441406
+      },
+      {
+        "source": [
+          1918.8424072265625,
+          636.297607421875
+        ],
+        "target": [
+          1296.4825439453125,
+          659.0379028320312
+        ],
+        "distance": 184.1548309326172
+      },
+      {
+        "source": [
+          1961.357421875,
+          623.0542602539062
+        ],
+        "target": [
+          1316.087158203125,
+          650.6380004882812
+        ],
+        "distance": 159.68093872070312
+      }
+    ],
+    "sourceInlierBounds": [
+      1001.3300170898438,
+      93.79219055175781,
+      1977.4432373046875,
+      1153.8668212890625
+    ]
+  },
+  "sources": {
+    "p_0515_0049": {
+      "sourceOriginal": "assets/media/8556783cd2c81b3581d902a55cdfb471a8679e6baa0826765e5801af46351593.jpg",
+      "sha256": "8556783cd2c81b3581d902a55cdfb471a8679e6baa0826765e5801af46351593",
+      "size": [
+        2560,
+        1182
+      ],
+      "originalRecord": {
+        "photoKey": "p_0515_0049",
+        "photoSha256": "8556783cd2c81b3581d902a55cdfb471a8679e6baa0826765e5801af46351593",
+        "photoTitle": "Block B veranda toward woodland \u00b7 0515-0049",
+        "eye": [
+          13.221374064598571,
+          1.5580695985215027,
+          24.443932059498042
+        ],
+        "yaw": 1.4798338929824197,
+        "el": 0.05037380990115377,
+        "dist": 0.45816184847367925,
+        "fovDeg": 70,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-25T18:58:36.358Z",
+        "updatedAt": "2026-10-25T18:58:36.359Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "featureCount": 14000
+    },
+    "p_0515_0025": {
+      "sourceOriginal": "assets/media/5864993814f064e43ae50930501f66931047beb99a3461a3d03d3dc2682a968d.jpg",
+      "sha256": "5864993814f064e43ae50930501f66931047beb99a3461a3d03d3dc2682a968d",
+      "size": [
+        2560,
+        1182
+      ],
+      "originalRecord": {
+        "photoKey": "p_0515_0025",
+        "photoSha256": "5864993814f064e43ae50930501f66931047beb99a3461a3d03d3dc2682a968d",
+        "photoTitle": "Woodland / cultivation \u00b7 0515-0025",
+        "eye": [
+          -6.840125959919557,
+          1.8856257943610073,
+          19.481413840461943
+        ],
+        "yaw": -1.8959057159423827,
+        "el": -0.009031781005859505,
+        "dist": 12.663699502390502,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-24T07:58:42.350Z",
+        "updatedAt": "2026-10-24T07:58:42.351Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "featureCount": 14000
+    },
+    "p_0515_0029": {
+      "sourceOriginal": "assets/media/31b23263fc860287a607826813a4523568935771ec1b823ee7a999ba7b87cef0.jpg",
+      "sha256": "31b23263fc860287a607826813a4523568935771ec1b823ee7a999ba7b87cef0",
+      "size": [
+        2560,
+        1182
+      ],
+      "originalRecord": {
+        "photoKey": "p_0515_0029",
+        "photoSha256": "31b23263fc860287a607826813a4523568935771ec1b823ee7a999ba7b87cef0",
+        "photoTitle": "Woodland / cultivation \u00b7 0515-0029",
+        "eye": [
+          -8.623615613933513,
+          3.651481496101851,
+          21.25180203051249
+        ],
+        "yaw": -1.7698481628417966,
+        "el": 0.08266328125000004,
+        "dist": 13.945658970144553,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-24T07:59:13.062Z",
+        "updatedAt": "2026-10-24T07:59:13.063Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "featureCount": 14001
+    },
+    "p_0515_0046": {
+      "sourceOriginal": "assets/media/da6fad0a733ab2f678b879e54b30fdc231cb89c5047ec6bcd7282cc28c0e0f69.jpg",
+      "sha256": "da6fad0a733ab2f678b879e54b30fdc231cb89c5047ec6bcd7282cc28c0e0f69",
+      "size": [
+        2560,
+        1182
+      ],
+      "originalRecord": {
+        "photoKey": "p_0515_0046",
+        "photoSha256": "da6fad0a733ab2f678b879e54b30fdc231cb89c5047ec6bcd7282cc28c0e0f69",
+        "photoTitle": "Woodland edge \u00b7 0515-0046",
+        "eye": [
+          3.0447146851340605,
+          0.7621857818843738,
+          7.769728562121408
+        ],
+        "yaw": -3.0216989364624025,
+        "el": -0.10590603637695305,
+        "dist": 16.439733874562354,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-24T07:59:33.043Z",
+        "updatedAt": "2026-10-24T07:59:33.044Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "featureCount": 14001
+    },
+    "p_0515_0047": {
+      "sourceOriginal": "assets/media/7cdd934cfcef2c37b818d91fcf8a61f5b582e14570d8a7d9e47f5e22c81a5891.jpg",
+      "sha256": "7cdd934cfcef2c37b818d91fcf8a61f5b582e14570d8a7d9e47f5e22c81a5891",
+      "size": [
+        2560,
+        1182
+      ],
+      "originalRecord": {
+        "photoKey": "p_0515_0047",
+        "photoSha256": "7cdd934cfcef2c37b818d91fcf8a61f5b582e14570d8a7d9e47f5e22c81a5891",
+        "photoTitle": "Woodland and fence \u00b7 0515-0047",
+        "eye": [
+          -6.7140863361513325,
+          2.2609874854432443,
+          3.8335223142256964
+        ],
+        "yaw": -1.6188219524840495,
+        "el": 0.026799459656492653,
+        "dist": 12.613237373915338,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-24T07:59:57.894Z",
+        "updatedAt": "2026-10-25T18:57:36.527Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "featureCount": 14000
+    },
+    "p_0515_0075": {
+      "sourceOriginal": "assets/media/4af59387b3297013b632cd186fcd59b018debcd3ac8bb26c559d8de332e2078e.jpg",
+      "sha256": "4af59387b3297013b632cd186fcd59b018debcd3ac8bb26c559d8de332e2078e",
+      "size": [
+        2560,
+        1920
+      ],
+      "originalRecord": {
+        "photoKey": "p_0515_0075",
+        "photoSha256": "4af59387b3297013b632cd186fcd59b018debcd3ac8bb26c559d8de332e2078e",
+        "photoTitle": "Woodland edge / circulation \u00b7 0515-0075",
+        "eye": [
+          12.692667468292989,
+          1.5754238448646307,
+          23.49909644146874
+        ],
+        "yaw": 1.6358189514160166,
+        "el": -0.1369495361328125,
+        "dist": 6.772367513541249,
+        "fovDeg": 70,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-24T08:02:23.093Z",
+        "updatedAt": "2026-10-25T19:04:39.796Z",
+        "photoAspect": 1.3333333333333333,
+        "viewport": {
+          "width": 235,
+          "height": 176
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "featureCount": 14000
+    },
+    "p_0515_0052": {
+      "sourceOriginal": "assets/media/590a3574b5cd3c64ce459891e39f06268b9e681bb8e2723c449028b44f380535.jpg",
+      "sha256": "590a3574b5cd3c64ce459891e39f06268b9e681bb8e2723c449028b44f380535",
+      "size": [
+        2560,
+        1182
+      ],
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "p_0515_0052",
+        "photoSha256": "590a3574b5cd3c64ce459891e39f06268b9e681bb8e2723c449028b44f380535",
+        "photoTitle": "Block B corner / gutter \u00b7 0515-0052",
+        "eye": [
+          -13.149447692784994,
+          1.2687550958934957,
+          53.17817853126182
+        ],
+        "yaw": 0.1002947223342332,
+        "el": -0.0006175631052701483,
+        "dist": 6.494812605082783,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-25T18:59:26.518Z",
+        "updatedAt": "2026-10-29T15:15:50.220Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 2058,
+          "height": 950
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "featureCount": 14000
+    }
+  },
+  "matches": [
+    {
+      "source": "p_0515_0049",
+      "target": "p_0515_0025",
+      "ratio": 0.65,
+      "ratioMatches": 0,
+      "homographyInliers": 0,
+      "uniquePhysicalSourcePoints": 0
+    },
+    {
+      "source": "p_0515_0049",
+      "target": "p_0515_0025",
+      "ratio": 0.72,
+      "ratioMatches": 10,
+      "homographyInliers": 4,
+      "uniquePhysicalSourcePoints": 4
+    },
+    {
+      "source": "p_0515_0049",
+      "target": "p_0515_0029",
+      "ratio": 0.65,
+      "ratioMatches": 0,
+      "homographyInliers": 0,
+      "uniquePhysicalSourcePoints": 0
+    },
+    {
+      "source": "p_0515_0049",
+      "target": "p_0515_0029",
+      "ratio": 0.72,
+      "ratioMatches": 15,
+      "homographyInliers": 4,
+      "uniquePhysicalSourcePoints": 4
+    },
+    {
+      "source": "p_0515_0049",
+      "target": "p_0515_0046",
+      "ratio": 0.65,
+      "ratioMatches": 1,
+      "homographyInliers": 0,
+      "uniquePhysicalSourcePoints": 0
+    },
+    {
+      "source": "p_0515_0049",
+      "target": "p_0515_0046",
+      "ratio": 0.72,
+      "ratioMatches": 19,
+      "homographyInliers": 5,
+      "uniquePhysicalSourcePoints": 5
+    },
+    {
+      "source": "p_0515_0049",
+      "target": "p_0515_0047",
+      "ratio": 0.65,
+      "ratioMatches": 1,
+      "homographyInliers": 0,
+      "uniquePhysicalSourcePoints": 0
+    },
+    {
+      "source": "p_0515_0049",
+      "target": "p_0515_0047",
+      "ratio": 0.72,
+      "ratioMatches": 6,
+      "homographyInliers": 4,
+      "uniquePhysicalSourcePoints": 4
+    },
+    {
+      "source": "p_0515_0049",
+      "target": "p_0515_0075",
+      "ratio": 0.65,
+      "ratioMatches": 6,
+      "homographyInliers": 0,
+      "uniquePhysicalSourcePoints": 0
+    },
+    {
+      "source": "p_0515_0049",
+      "target": "p_0515_0075",
+      "ratio": 0.72,
+      "ratioMatches": 18,
+      "homographyInliers": 6,
+      "uniquePhysicalSourcePoints": 6
+    },
+    {
+      "source": "p_0515_0025",
+      "target": "p_0515_0029",
+      "ratio": 0.65,
+      "ratioMatches": 2,
+      "homographyInliers": 0,
+      "uniquePhysicalSourcePoints": 0
+    },
+    {
+      "source": "p_0515_0025",
+      "target": "p_0515_0046",
+      "ratio": 0.65,
+      "ratioMatches": 3,
+      "homographyInliers": 0,
+      "uniquePhysicalSourcePoints": 0
+    },
+    {
+      "source": "p_0515_0025",
+      "target": "p_0515_0047",
+      "ratio": 0.65,
+      "ratioMatches": 3,
+      "homographyInliers": 0,
+      "uniquePhysicalSourcePoints": 0
+    },
+    {
+      "source": "p_0515_0025",
+      "target": "p_0515_0075",
+      "ratio": 0.65,
+      "ratioMatches": 5,
+      "homographyInliers": 0,
+      "uniquePhysicalSourcePoints": 0
+    },
+    {
+      "source": "p_0515_0029",
+      "target": "p_0515_0046",
+      "ratio": 0.65,
+      "ratioMatches": 1,
+      "homographyInliers": 0,
+      "uniquePhysicalSourcePoints": 0
+    },
+    {
+      "source": "p_0515_0029",
+      "target": "p_0515_0047",
+      "ratio": 0.65,
+      "ratioMatches": 2,
+      "homographyInliers": 0,
+      "uniquePhysicalSourcePoints": 0
+    },
+    {
+      "source": "p_0515_0029",
+      "target": "p_0515_0075",
+      "ratio": 0.65,
+      "ratioMatches": 4,
+      "homographyInliers": 4,
+      "uniquePhysicalSourcePoints": 4
+    },
+    {
+      "source": "p_0515_0046",
+      "target": "p_0515_0047",
+      "ratio": 0.65,
+      "ratioMatches": 2,
+      "homographyInliers": 0,
+      "uniquePhysicalSourcePoints": 0
+    },
+    {
+      "source": "p_0515_0046",
+      "target": "p_0515_0075",
+      "ratio": 0.65,
+      "ratioMatches": 3,
+      "homographyInliers": 0,
+      "uniquePhysicalSourcePoints": 0
+    },
+    {
+      "source": "p_0515_0047",
+      "target": "p_0515_0075",
+      "ratio": 0.65,
+      "ratioMatches": 3,
+      "homographyInliers": 0,
+      "uniquePhysicalSourcePoints": 0
+    }
+  ],
+  "limits": [
+    "Only a spread, visually coherent source match can establish continuity; a four-point homography is not proof.",
+    "Failure to match is inconclusive under occlusion, viewpoint and repeated vegetation.",
+    "No application/camera/quality status is changed by this script."
+  ]
+}

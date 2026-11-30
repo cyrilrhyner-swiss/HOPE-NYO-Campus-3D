@@ -1,0 +1,97 @@
+{
+  "photoKey": "oct26_kitchen_flues",
+  "sourceSha256": "9dfc5f6b1024a4efc80566cf607f1d5084f7afb0dd34d093486be99edb6e0461",
+  "sourceAsset": "dist/assets/media/9dfc5f6b1024a4efc80566cf607f1d5084f7afb0dd34d093486be99edb6e0461.jpg",
+  "sourceDimensions": [
+    1536,
+    2048
+  ],
+  "status": "needs_work; source wall face and global equipment location unresolved",
+  "changesInstalled": false,
+  "observed": [
+    "Two adjacent, broadly parallel shiny sheet-metal cylindrical risers are visible in front of exposed brickwork.",
+    "Each riser has a visible circumferential joint/seam.",
+    "One lower visible riser turns through a short elbow/branch into the brickwork.",
+    "A separate dark metal access/clean-out hatch is visible low on the wall to image-left.",
+    "The pipe ends, full rising route, terminal/outlet and concealed wall connection are outside the image or obscured.",
+    "Loose dusty/earth-like material is visible at the wall base; this alone does not establish whether the location is indoors or outdoors."
+  ],
+  "inferences": [
+    {
+      "claim": "The ducts may be on the other face of the cooking-wall/firebox rather than above the visible vessel lids.",
+      "confidence": "plausible but unconfirmed",
+      "basis": "The vessel-pair photo shows an exposed brick wall above the lids with no visible risers. The flue photo has a wall-entry elbow and low access hatch."
+    },
+    {
+      "claim": "The source camera has substantial roll, roughly +35 to +40 degrees under the current mirrored campus projection convention.",
+      "confidence": "approximate visual estimate",
+      "basis": "The two near-parallel risers run strongly from lower-left to upper-right in the portrait image; exact vertical vanishing direction is not surveyed."
+    }
+  ],
+  "notEstablished": [
+    "Which kitchen wall and side contains these risers.",
+    "A reliable correspondence to the current modeled vessel pair, its common housing or exact X/Z coordinates.",
+    "Pipe diameter, spacing, length, height and offsets from the wall in metres.",
+    "Hidden route, roof/wall penetrations beyond the visible short elbow, terminal/cap or any compliance/performance property."
+  ],
+  "existingVesselAnchors": {
+    "centresV33": [
+      [
+        -5.05,
+        53.11
+      ],
+      [
+        -3.35,
+        53.11
+      ]
+    ],
+    "note": "Current model estimates only; the close-up does not establish a one-to-one flue connection to these centres."
+  },
+  "sourceOriginalRecord": {
+    "geometryFrame": "V33",
+    "photoKey": "oct26_kitchen_flues",
+    "photoSha256": "9dfc5f6b1024a4efc80566cf607f1d5084f7afb0dd34d093486be99edb6e0461",
+    "photoTitle": "Current kitchen \u00b7 metal exhaust ducts",
+    "eye": [
+      -1.9307509077214746,
+      1.332902413704281,
+      50.37562727731118
+    ],
+    "yaw": -2.9896194786766923,
+    "el": 0.1542462594830407,
+    "dist": 2.5118468062236436,
+    "fovDeg": 70,
+    "rollDeg": 0,
+    "notes": "",
+    "createdAt": "2026-10-29T05:55:56.200Z",
+    "updatedAt": "2026-10-29T05:55:56.201Z",
+    "photoAspect": 0.75,
+    "viewport": {
+      "width": 784,
+      "height": 1045
+    },
+    "viewState": {
+      "roof": true,
+      "roofA": true,
+      "roofB": true,
+      "roofNew": true,
+      "trees": true,
+      "photo": true,
+      "furniture": true,
+      "tanks": true,
+      "section": {
+        "enabled": false,
+        "axis": "y",
+        "value": 2.4,
+        "reverse": false,
+        "includeSite": false
+      }
+    }
+  },
+  "decision": "Do not add globally positioned flue risers or force a camera to an invented wall. Retain the original photo/camera and needs_work status. Local visible shape is supported, but global placement is not.",
+  "otherSupportedDetail": {
+    "photoKey": "wa27_0021",
+    "observation": "Root full-resolution review confirms both front blue double-door leaves open. Exact swing angles remain photo estimates.",
+    "handoff": "Remaining-exteriors agent owns the existing photo-door evidence update for both open leaves. No separate competing adapter installed."
+  }
+}

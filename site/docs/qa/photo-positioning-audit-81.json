@@ -1,0 +1,1401 @@
+{
+  "date": "2026-11-29",
+  "denominator": 78,
+  "criterion": "Correct identifiable place and face/room, useful unobstructed camera, and reasonable framing of major features. Small textures and model details do not fail camera positioning.",
+  "scope": "78 active review images. Two kitchen close-ups were removed at the user’s request and one low-resolution duplicate is archived. Historical review records, measurements and archived references are excluded.",
+  "baselineVersion": 146,
+  "baselineCounts": {
+    "good": 29,
+    "needs_work": 46,
+    "unverified": 6
+  },
+  "counts": {
+    "good": 65,
+    "needs_work": 10,
+    "unverified": 3
+  },
+  "confirmedGoodPercent": 83.33333333333334,
+  "method": "Live side-by-side review of all 78 active images. Good describes a recognizable viewpoint and useful framing. It does not imply survey accuracy. Saved ticks were not counted as proof.",
+  "savedCameraImport": {
+    "date": "2026-11-29",
+    "snapshots": [
+      {
+        "exportedAt": "2026-11-29T09:16:14.974Z",
+        "sha256": "c6aa3a8832f093c0c1beb8ed85d17a562d532ce38ec44200146815089e2a4727",
+        "views": 85,
+        "deletions": 0
+      },
+      {
+        "exportedAt": "2026-11-29T09:18:08.276Z",
+        "sha256": "e34a8eb42340b3b0febf4ea26f585e1bace31c15346ecc5eae496ed1ba905e95",
+        "views": 85,
+        "deletions": 0
+      },
+      {
+        "exportedAt": "2026-11-29T09:24:32.604Z",
+        "sha256": "575fcb7878d2919e38b83140dc1b906f7fd1c3da426747093ebb54398161a505",
+        "views": 85,
+        "deletions": 0
+      },
+      {
+        "exportedAt": "2026-11-29T09:26:25.201Z",
+        "sha256": "eb360cec3a8c9ae6e39c82631e8106ba465027230e896912211b53a92278e958",
+        "views": 85,
+        "deletions": 0
+      },
+      {
+        "exportedAt": "2026-11-29T09:27:01.959Z",
+        "sha256": "5d47c0113215cb5cbf4b44c7983a48477baadd9fd9e0191dbe4335462100ba1c",
+        "views": 85,
+        "deletions": 0
+      },
+      {
+        "exportedAt": "2026-11-29T09:29:01.318Z",
+        "sha256": "581ee02b4fde4596857599d98638cb69e84822934ba6014e72d844bc1b06764f",
+        "views": 85,
+        "deletions": 0
+      },
+      {
+        "exportedAt": "2026-11-29T09:31:05.728Z",
+        "sha256": "eae1186a477b346bca3ff12fb978487e7980e93a6840c0338e6e2dc75548d0ab",
+        "views": 85,
+        "deletions": 0
+      }
+    ],
+    "newerSavedRecords": 32,
+    "editedOnImportDate": 11,
+    "effectiveActiveChanges": 29,
+    "records": {
+      "oct26_a_baby": {
+        "updatedAt": "2026-11-01T08:23:50.538Z",
+        "firstMatchingSnapshot": 1,
+        "effect": "changed_view"
+      },
+      "oct26_a_corner": {
+        "updatedAt": "2026-11-01T08:48:06.601Z",
+        "firstMatchingSnapshot": 1,
+        "effect": "changed_view"
+      },
+      "oct26_a_middle": {
+        "updatedAt": "2026-11-01T08:24:57.559Z",
+        "firstMatchingSnapshot": 1,
+        "effect": "changed_view"
+      },
+      "oct26_a_oblique": {
+        "updatedAt": "2026-11-16T08:11:42.685Z",
+        "firstMatchingSnapshot": 1,
+        "effect": "same_view"
+      },
+      "oct26_b_oblique": {
+        "updatedAt": "2026-11-01T08:52:39.135Z",
+        "firstMatchingSnapshot": 1,
+        "effect": "changed_view"
+      },
+      "oct26_b_overview": {
+        "updatedAt": "2026-11-01T08:26:22.693Z",
+        "firstMatchingSnapshot": 1,
+        "effect": "changed_view"
+      },
+      "oct26_b_p1": {
+        "updatedAt": "2026-11-01T08:26:36.198Z",
+        "firstMatchingSnapshot": 1,
+        "effect": "changed_view"
+      },
+      "oct26_b_p2": {
+        "updatedAt": "2026-11-01T08:27:30.050Z",
+        "firstMatchingSnapshot": 1,
+        "effect": "changed_view"
+      },
+      "oct26_b_p3": {
+        "updatedAt": "2026-11-29T09:29:01.314Z",
+        "firstMatchingSnapshot": 6,
+        "effect": "changed_view"
+      },
+      "oct26_b_tank": {
+        "updatedAt": "2026-11-01T08:50:48.159Z",
+        "firstMatchingSnapshot": 1,
+        "effect": "changed_view"
+      },
+      "oct26_garden": {
+        "updatedAt": "2026-11-01T08:29:34.640Z",
+        "firstMatchingSnapshot": 1,
+        "effect": "changed_view"
+      },
+      "oct26_kitchen": {
+        "updatedAt": "2026-11-01T08:51:32.438Z",
+        "firstMatchingSnapshot": 1,
+        "effect": "changed_view"
+      },
+      "oct26_kitchen_cooking": {
+        "updatedAt": "2026-11-01T08:22:56.783Z",
+        "firstMatchingSnapshot": 1,
+        "effect": "archived"
+      },
+      "oct26_kitchen_flues": {
+        "updatedAt": "2026-11-01T08:23:09.366Z",
+        "firstMatchingSnapshot": 1,
+        "effect": "archived"
+      },
+      "oct26_office_tank": {
+        "updatedAt": "2026-11-29T09:16:14.971Z",
+        "firstMatchingSnapshot": 1,
+        "effect": "changed_view"
+      },
+      "oct26_passage": {
+        "updatedAt": "2026-11-01T08:48:43.229Z",
+        "firstMatchingSnapshot": 1,
+        "effect": "changed_view"
+      },
+      "oct26_storage_tank": {
+        "updatedAt": "2026-11-29T09:16:14.972Z",
+        "firstMatchingSnapshot": 1,
+        "effect": "changed_view"
+      },
+      "oct26_storage_wide": {
+        "updatedAt": "2026-11-01T08:49:56.338Z",
+        "firstMatchingSnapshot": 1,
+        "effect": "changed_view"
+      },
+      "oct26_video_rt02_trees": {
+        "updatedAt": "2026-11-24T05:33:44.710Z",
+        "firstMatchingSnapshot": 1,
+        "effect": "changed_view"
+      },
+      "wa27_0005": {
+        "updatedAt": "2026-11-01T08:54:00.294Z",
+        "firstMatchingSnapshot": 1,
+        "effect": "changed_view"
+      },
+      "wa27_0009": {
+        "updatedAt": "2026-11-29T09:16:14.968Z",
+        "firstMatchingSnapshot": 1,
+        "effect": "changed_view"
+      },
+      "wa27_0015": {
+        "updatedAt": "2026-11-29T09:16:14.975Z",
+        "firstMatchingSnapshot": 1,
+        "effect": "changed_view"
+      },
+      "wa27_0016": {
+        "updatedAt": "2026-11-29T09:18:08.273Z",
+        "firstMatchingSnapshot": 2,
+        "effect": "changed_view"
+      },
+      "wa27_0017": {
+        "updatedAt": "2026-11-01T09:00:39.426Z",
+        "firstMatchingSnapshot": 1,
+        "effect": "changed_view"
+      },
+      "wa27_0020": {
+        "updatedAt": "2026-11-29T09:31:05.725Z",
+        "firstMatchingSnapshot": 7,
+        "effect": "changed_view"
+      },
+      "wa27_0021": {
+        "updatedAt": "2026-11-29T09:18:08.275Z",
+        "firstMatchingSnapshot": 2,
+        "effect": "changed_view"
+      },
+      "wa27_0023": {
+        "updatedAt": "2026-11-02T06:59:01.758Z",
+        "firstMatchingSnapshot": 1,
+        "effect": "changed_view"
+      },
+      "wa27_0025": {
+        "updatedAt": "2026-11-29T09:24:32.601Z",
+        "firstMatchingSnapshot": 3,
+        "effect": "changed_view"
+      },
+      "wa27_0028": {
+        "updatedAt": "2026-11-29T09:26:25.198Z",
+        "firstMatchingSnapshot": 4,
+        "effect": "changed_view"
+      },
+      "wa27_0029": {
+        "updatedAt": "2026-11-29T09:27:01.957Z",
+        "firstMatchingSnapshot": 5,
+        "effect": "changed_view"
+      },
+      "wa27_0030": {
+        "updatedAt": "2026-11-01T08:20:11.377Z",
+        "firstMatchingSnapshot": 1,
+        "effect": "changed_view"
+      },
+      "wa27_0031": {
+        "updatedAt": "2026-11-01T08:20:53.070Z",
+        "firstMatchingSnapshot": 1,
+        "effect": "changed_view"
+      }
+    }
+  },
+  "photos": [
+    {
+      "index": 1,
+      "key": "oct26_a_overview",
+      "status": "good",
+      "reason": "Correct Block A facade; building scale and vertical band broadly match. Trees/materials remain approximate.",
+      "baselineStatus": "good",
+      "active": true
+    },
+    {
+      "index": 2,
+      "key": "oct26_a_baby",
+      "status": "good",
+      "reason": "A1 threshold after source-supported high-Z hinge correction: near-left pane and opposite green arch leave a clear useful room view; far windows/door/board frame reasonably. Live and independent whole-frame review passed. Rooflight, steel and furniture remain approximate.",
+      "baselineStatus": "needs_work",
+      "active": true
+    },
+    {
+      "index": 3,
+      "key": "oct26_a_middle",
+      "status": "good",
+      "reason": "Window sequence, board and room corner occupy reasonably matching frame positions; roof/table geometry differs.",
+      "baselineStatus": "good",
+      "active": true
+    },
+    {
+      "index": 4,
+      "key": "oct26_b_overview",
+      "status": "good",
+      "reason": "Block B face, central building size and foreground-left tree context broadly agree.",
+      "baselineStatus": "good",
+      "active": true
+    },
+    {
+      "index": 5,
+      "key": "oct26_b_p1",
+      "status": "good",
+      "reason": "Window and board bands sit too high in model; major lower-wall framing differs from the source.",
+      "baselineStatus": "needs_work",
+      "reasonAfter": "Accepted whole-frame candidate; independently checked. See camera refinements and screenshot.",
+      "active": true
+    },
+    {
+      "index": 6,
+      "key": "oct26_b_p2",
+      "status": "good",
+      "reason": "Correct room and unobstructed view; window band, board and doorway edge are reasonably positioned.",
+      "baselineStatus": "good",
+      "active": true
+    },
+    {
+      "index": 7,
+      "key": "oct26_b_p3",
+      "status": "good",
+      "reason": "Source doorway arch and upward roof-heavy framing are absent; model shows too much floor with different board/window positions.",
+      "baselineStatus": "needs_work",
+      "active": true,
+      "reasonAfter": "Primary 3 threshold camera reviewed after restoring the photographed green inner doorway reveal behind the exterior blue casing. The eye clears the open door leaf and main board is exposed, with the opposite windows and roof-heavy composition in reasonable corresponding regions. Jamb width, far door/furniture and simplified truss layout remain approximate. Original camera remains available.",
+      "reviewScreenshot": "docs/qa/primary3-final-balanced-pass6-candidate.jpg"
+    },
+    {
+      "index": 8,
+      "key": "oct26_garden",
+      "status": "good",
+      "reason": "Right tank agrees, but path vanishing point and distant toilet sit noticeably too far right in model.",
+      "baselineStatus": "needs_work",
+      "reasonAfter": "The garden-entry camera restores the visible edge of RT03 after the model tank moved toward the apron. The garden path bend and distant toilets retain matching framing. Tree spacing and garden boundaries remain approximate.",
+      "reviewScreenshot": "docs/qa/garden8-candidate.jpg",
+      "active": true,
+      "reviewPass": 21
+    },
+    {
+      "index": 9,
+      "key": "oct26_office_tank",
+      "status": "needs_work",
+      "reason": "Roof/eave falls much lower in model and office/tank proportions drift; major framing differs.",
+      "baselineStatus": "needs_work",
+      "active": true,
+      "reasonAfter": "The revised office camera aligns both door jambs, the window head and the green pier more closely. The tank centre remains within 4.4 px at 660 px image width. The roof slope and wall light still differ.",
+      "reviewPass": 37
+    },
+    {
+      "index": 10,
+      "key": "oct26_a_corner",
+      "status": "good",
+      "reason": "Correct construction-end corner; nearest window, corner post, veranda and receding facade frame reasonably match.",
+      "baselineStatus": "good",
+      "active": true
+    },
+    {
+      "index": 11,
+      "key": "oct26_passage",
+      "status": "good",
+      "reason": "Correct gap, but rooflines sit substantially lower and upper sky dominates; passage position/scale still drift.",
+      "baselineStatus": "needs_work",
+      "reasonAfter": "Fixed-eye direction and tilt align the two near corners, passage and roof edges. Right post/pipe height, window width and apron shape still need geometry review.",
+      "reviewScreenshot": "docs/qa/passage-candidate.jpg",
+      "active": true
+    },
+    {
+      "index": 12,
+      "key": "oct26_storage_tank",
+      "status": "good",
+      "reason": "Storage roof/wall top is much lower and tank sits left of source position; major building-to-tank relation differs.",
+      "baselineStatus": "needs_work",
+      "active": true,
+      "reasonAfter": "Native equal-frame and independent review: the correct storage face, left passage, foreground collector post and adjacent tank have useful approximate framing. The roof remains low, modeled tank is wider, and camera height/lens and landscape are approximate. Original camera and geometry are preserved.",
+      "reviewScreenshot": "docs/qa/storage-moderate-pass14.jpg"
+    },
+    {
+      "index": 13,
+      "key": "oct26_storage_wide",
+      "status": "good",
+      "reason": "Large foreground tree obstructs storage/tank subject and is absent from source frame; roof/tank scale also drifts.",
+      "baselineStatus": "needs_work",
+      "active": true,
+      "reasonAfter": "Storage-wide camera reviewed using the visible curved tank silhouette, Block A facade/return, storage end and passage. Foreground tree obstruction is cleared; tank and building composition now correspond reasonably. Roof/eave shapes, window proportions and planting remain approximate.",
+      "reviewScreenshot": "docs/qa/storage-wide-silhouette-pass6-trial.jpg"
+    },
+    {
+      "index": 14,
+      "key": "oct26_b_tank",
+      "status": "good",
+      "reason": "Correct Block B end face; corner, tank and pipe occupy reasonably corresponding frame positions.",
+      "baselineStatus": "good",
+      "active": true
+    },
+    {
+      "index": 15,
+      "key": "oct26_kitchen",
+      "status": "good",
+      "reason": "Correct building corner, but roofline/building sit substantially too high in frame; foreground tree context also differs.",
+      "baselineStatus": "needs_work",
+      "reasonAfter": "Fixed-eye direction and tilt refine the kitchen corner, wall openings and base. Vegetation and roof shape remain approximate.",
+      "reviewScreenshot": "docs/qa/kitchen15-candidate.jpg",
+      "active": true
+    },
+    {
+      "index": 16,
+      "key": "oct26_a_oblique",
+      "status": "good",
+      "reason": "Clear courtyard view; distant Block A and left foreground building frame broadly match despite approximate facade proportions.",
+      "baselineStatus": "good",
+      "active": true
+    },
+    {
+      "index": 17,
+      "key": "oct26_b_oblique",
+      "status": "good",
+      "reason": "Correct receding Block B face with left tree and near-right corner in reasonable positions; tree/building details remain approximate.",
+      "baselineStatus": "good",
+      "active": true
+    },
+    {
+      "index": 18,
+      "key": "wa27_0005",
+      "status": "good",
+      "reason": "Door and vents sit much higher than source; table dominates foreground and removes source aisle/floor composition.",
+      "baselineStatus": "needs_work",
+      "active": true,
+      "reasonAfter": "Teacher A camera reviewed after correcting table/bench sides within the original combined furniture envelope. Doorway head, roof/wall corner, right window edge and clear aisle now frame reasonably, with the table left and bench immediately right. Bench/table widths and glazing/recess details remain approximate; original camera remains available.",
+      "reviewScreenshot": "docs/qa/teacherA-details-pass6-candidate.jpg"
+    },
+    {
+      "index": 19,
+      "key": "wa27_0006",
+      "status": "good",
+      "reason": "Open doorway, neighboring window, ceiling corner and wiring match orientation/framing. Window is narrower than photo, a geometry caveat.",
+      "baselineStatus": "good",
+      "active": true
+    },
+    {
+      "index": 20,
+      "key": "wa27_0007",
+      "status": "good",
+      "reason": "Correct corner; fridge, television, desk and room corner align reasonably in the frame.",
+      "baselineStatus": "good",
+      "active": true
+    },
+    {
+      "index": 21,
+      "status": "good",
+      "reason": "Doorway is recognizable, but near jamb and lintel framing differs markedly; source green lintel is absent from the same frame region.",
+      "screenshot": "21-wa27_0009.jpg",
+      "key": "wa27_0009",
+      "baselineStatus": "needs_work",
+      "active": true,
+      "reasonAfter": "Teacher B threshold camera reviewed after restoring the photographed green inner lintel/jamb behind blue exterior casing. Doorway, roof band, back corner and TV/fridge/desk arrangement now frame reasonably without a major obstruction. Ceiling steel, leaf/glazing detail, upper blue casing visibility and furniture proportions remain approximate. Original raw camera is retained.",
+      "reviewScreenshot": "docs/qa/teacherB-green-reveal-pass7-candidate.jpg"
+    },
+    {
+      "index": 22,
+      "status": "needs_work",
+      "reason": "Correct classroom corner; window band, blackboard and roof framing broadly correspond. Furniture remains approximate.",
+      "screenshot": "22-wa27_0015.jpg",
+      "key": "wa27_0015",
+      "baselineStatus": "good",
+      "active": true,
+      "reasonAfter": "The October pair establishes the woodland-facing room, two-leaf timber cupboard and open exit. None of the three numbered classroom photographs uniquely identifies this cupboard from the reverse angle. Primary 2 remains representative.",
+      "reviewPass": 37
+    },
+    {
+      "index": 23,
+      "status": "good",
+      "reason": "Correct classroom corner, window band and blackboard composition; unobstructed. Furniture differences remain.",
+      "screenshot": "23-wa27_0016.jpg",
+      "key": "wa27_0016",
+      "baselineStatus": "good",
+      "active": true
+    },
+    {
+      "index": 24,
+      "status": "good",
+      "reason": "Door/window wall is recognizable, but board sits too far right and appears narrower. Closed model door differs from photographed open exit.",
+      "screenshot": "24-wa27_0017.jpg",
+      "key": "wa27_0017",
+      "baselineStatus": "needs_work",
+      "reasonAfter": "Fixed-eye direction and tilt balance the open woodland exit, adjacent window and near board edge in the current representative classroom. Exact photographed classroom number, aperture widths and board height remain unconfirmed.",
+      "reviewScreenshot": "docs/qa/woodland24-candidate.jpg",
+      "active": true
+    },
+    {
+      "index": 25,
+      "status": "good",
+      "reason": "Recaptured after source image readiness. Correct garden side, corner and receding wall; vegetation differs.",
+      "screenshot": "25-wa27_0020.jpg",
+      "key": "wa27_0020",
+      "baselineStatus": "good",
+      "active": true
+    },
+    {
+      "index": 26,
+      "status": "good",
+      "reason": "Correct facade, but door/window and near veranda post positions differ materially; camera needs closer entrance framing.",
+      "screenshot": "26-wa27_0021.jpg",
+      "key": "wa27_0021",
+      "baselineStatus": "needs_work",
+      "active": true,
+      "reasonAfter": "The complete kitchen facade matches its reference, including the blue shutter, two doors, canopy, far support and slab. Three original photographs constrain the roof slope. The upper roof tip now falls within about 17 px on the 1536 × 2048 portrait. The middle post and door angle remain estimates.",
+      "reviewPass": 37
+    },
+    {
+      "index": 27,
+      "status": "needs_work",
+      "reason": "Model faces a windowed wall squarely; source looks obliquely past the blue entrance door toward a different back-wall composition.",
+      "screenshot": "27-wa27_0022.jpg",
+      "key": "wa27_0022",
+      "baselineStatus": "needs_work",
+      "active": true,
+      "reasonAfter": "The drain edges, rear floor seam and roof respond to the exterior and interior evidence. The solid blue door at the far end still lacks an independently located wall. A second doorway-to-doorway view or dimensioned floor plan is needed.",
+      "reviewPass": 37
+    },
+    {
+      "index": 28,
+      "status": "good",
+      "reason": "Entrance, near corner and roof edge broadly align; unobstructed.",
+      "screenshot": "28-wa27_0023.jpg",
+      "key": "wa27_0023",
+      "baselineStatus": "good",
+      "active": true
+    },
+    {
+      "index": 29,
+      "status": "good",
+      "reason": "Wall and fence converge along the photographed passage. Missing brick ventilation detail is geometry.",
+      "screenshot": "29-wa27_0024.jpg",
+      "key": "wa27_0024",
+      "baselineStatus": "good",
+      "active": true
+    },
+    {
+      "index": 30,
+      "status": "needs_work",
+      "reason": "Corrected subject is Block A office and nursery veranda, not T01. Provisional clear view retained; the distant composition still conflicts with current end-wall/toilet/roof geometry. No forced footprint changes; retain needs_work.",
+      "screenshot": "30-wa27_0025.jpg",
+      "key": "wa27_0025",
+      "baselineStatus": "needs_work",
+      "active": true,
+      "reasonAfter": "The accessible view frames the office too large. A farther trial brings the apparent size closer, but the toilet and office end wall then obstruct the nursery facade visible in the original. A marked station or a wider view of T01 and the office is needed.",
+      "reviewPass": 37,
+      "reviewScreenshot": "docs/qa/garden30-trial-pass14.jpg"
+    },
+    {
+      "index": 31,
+      "status": "good",
+      "reason": "Kitchen appears too small and too far right compared with the photographed approach.",
+      "screenshot": "31-wa27_0026.jpg",
+      "key": "wa27_0026",
+      "baselineStatus": "needs_work",
+      "reasonAfter": "Fixed-eye direction and tilt align the kitchen approach, visible side window, front corner and base. Landscape and fence details remain approximate.",
+      "reviewScreenshot": "docs/qa/kitchen31-candidate.jpg",
+      "active": true
+    },
+    {
+      "index": 32,
+      "status": "good",
+      "reason": "Source shows a closer corner view; model shows a smaller, more frontal windowed wall.",
+      "screenshot": "32-wa27_0027.jpg",
+      "key": "wa27_0027",
+      "baselineStatus": "needs_work",
+      "reasonAfter": "Fixed-eye direction, tilt and lens refine the garden-side kitchen corner and window framing. The partly obscured roof and vegetation remain approximate.",
+      "reviewScreenshot": "docs/qa/kitchen32-candidate.jpg",
+      "active": true
+    },
+    {
+      "index": 33,
+      "status": "good",
+      "reason": "Tank, connecting roof edge and side approach correspond reasonably; tank placement within frame remains approximate.",
+      "screenshot": "33-wa27_0028.jpg",
+      "key": "wa27_0028",
+      "baselineStatus": "good",
+      "reasonAfter": "The lower roof corner and apron edge give a useful local alignment for the worn soil beside the concrete. The full roof and tank plinth remain approximate in this view.",
+      "active": true
+    },
+    {
+      "index": 34,
+      "status": "good",
+      "reason": "Toilet appears less than half the source relative width; path/building framing is too distant.",
+      "screenshot": "34-wa27_0029.jpg",
+      "key": "wa27_0029",
+      "baselineStatus": "needs_work",
+      "reasonAfter": "Fixed-eye direction, tilt and lens bring the distant toilet and terminal path to the photographed scale and frame position. Garden, path width and vegetation remain schematic.",
+      "reviewScreenshot": "docs/qa/garden34-candidate.jpg",
+      "active": true
+    },
+    {
+      "index": 35,
+      "status": "good",
+      "reason": "Privacy wall, gable and access covers form the correct unobstructed composition.",
+      "screenshot": "35-wa27_0030.jpg",
+      "key": "wa27_0030",
+      "baselineStatus": "good",
+      "reasonAfter": "The suggested camera keeps the whole service slab in frame and brings the privacy wall and roof closer to the photo. The screen and slab corners remain approximate.",
+      "active": true
+    },
+    {
+      "index": 36,
+      "status": "good",
+      "reason": "Two gate posts, distant T02 and broad curved foreground soil/grass division frame reasonably after the bounded source-supported near-margin repair. Camera unchanged. Live and independent whole-frame review passed; far bend, foliage and flat-ground dimensions remain approximate.",
+      "screenshot": "36-wa27_0031.jpg",
+      "key": "wa27_0031",
+      "baselineStatus": "needs_work",
+      "active": true
+    },
+    {
+      "index": 37,
+      "status": "good",
+      "reason": "Broad mural facade, veranda and overall building framing correspond.",
+      "screenshot": "37-a.jpg",
+      "key": "a",
+      "baselineStatus": "good",
+      "active": true
+    },
+    {
+      "index": 38,
+      "status": "needs_work",
+      "reason": "Foreground tree blocks veranda; roof/end-wall and tank framing differ noticeably.",
+      "screenshot": "38-b.jpg",
+      "key": "b",
+      "baselineStatus": "needs_work",
+      "active": true,
+      "reasonAfter": "A 0.45 m shift improves all six stair endpoints (mean 47 to 25 px) and preserves the complete RT01 outline. The high roof edge still differs by about 117 px on the 2560 px original.",
+      "reviewPass": 37
+    },
+    {
+      "index": 39,
+      "status": "archived_duplicate",
+      "reason": "Correct Block B end and long wall, tank at left; approximate scale differences remain.",
+      "screenshot": "39-tank.jpg",
+      "key": "tank",
+      "baselineStatus": "good",
+      "active": false,
+      "duplicateOf": "p_0518_0053",
+      "reasonAfter": "Low-resolution copy of the retained higher-resolution original. Original image and calibration remain in the archive. Its earlier good label is not transferred to the retained original."
+    },
+    {
+      "index": 40,
+      "status": "good",
+      "reason": "Covered porch, back-wall window/door and right return correspond. Door state and local details differ.",
+      "screenshot": "40-office.jpg",
+      "key": "office",
+      "baselineStatus": "good",
+      "active": true,
+      "reasonAfter": "The suggested porch camera brings the recessed door, window, lamp and sign closer to the original. The far door jamb remains visible. The roof and wall junction are still approximate.",
+      "reviewPass": 23
+    },
+    {
+      "key": "aRear",
+      "status": "good",
+      "reason": "Correct facade, but near gable occupies too much width and building is too small. Closer position and turn toward the long facade should help.",
+      "index": 41,
+      "baselineStatus": "needs_work",
+      "reasonAfter": "Exterior camera refined against the opposite-facade near doorway and first window, checked against the second window. The camera remains outside the wall; original raw calibration and its one-time registration are preserved. Roof, steps and opening details remain approximate.",
+      "reviewScreenshot": "docs/qa/aRear-candidate.jpg",
+      "active": true
+    },
+    {
+      "key": "bRear",
+      "status": "good",
+      "reason": "Correct opposite facade; doors, window band and overall frontage have reasonable framing.",
+      "index": 42,
+      "baselineStatus": "good",
+      "active": true
+    },
+    {
+      "key": "t01",
+      "status": "good",
+      "reason": "Photographed wide green entrance now opens during comparison. Fixed facade/roof/privacy-screen proportions still cannot share a reasonable joint camera; retain needs_work. Open leaf appearance alone is not proof for changing the aperture.",
+      "index": 43,
+      "baselineStatus": "needs_work",
+      "active": true,
+      "reasonAfter": "Toilet entrance reviewed after a bounded photo-informed accessible-front doorway correction. The left jamb and complete outer bay remain fixed; the right jamb moves0.44m, giving a revised nominal1.44m opening, with matching leaf, header, vent and right trim. A small inward leaf angle estimated at15degrees matches the source; the visitor angle and normal60degree open basis restore on exit. Leaf/header/vent, near corner, privacy screen and roof now frame reasonably from a clear exterior camera. Side-wall depth, screen/access gap, exact width and roof details remain approximate. Original meshes, photo and raw camera are preserved.",
+      "reviewScreenshot": "docs/qa/t01-wider-inward-pass12.jpg",
+      "reviewPass": 12
+    },
+    {
+      "key": "t02",
+      "status": "good",
+      "reason": "Correct corner, clear view and close roof/door/corner framing; aperture and screen details are model differences.",
+      "index": 44,
+      "baselineStatus": "good",
+      "active": true
+    },
+    {
+      "key": "treeCourt",
+      "status": "good",
+      "reason": "Two classroom blocks, open court and near right tree establish a reasonable sightline. Missing central trees are geometry work.",
+      "index": 45,
+      "baselineStatus": "good",
+      "active": true
+    },
+    {
+      "key": "treeEntry",
+      "status": "good",
+      "reason": "Model shows the left block's end face and a fence across the foreground, while the photograph shows its long facade and court beyond a hedge.",
+      "index": 46,
+      "baselineStatus": "needs_work",
+      "active": true,
+      "reasonAfter": "Entrance courtyard camera reviewed against Block B end and long facade at left, Block A at right and the central tree stand. Both blocks and the open courtyard now frame reasonably. Foreground hedge/fence, ground and planting remain approximate.",
+      "reviewScreenshot": "docs/qa/treeEntry-candidate.jpg"
+    },
+    {
+      "key": "nursery74",
+      "status": "good",
+      "reason": "Blackboard is on a different wall in the composition; main room orientation does not match.",
+      "index": 47,
+      "baselineStatus": "needs_work",
+      "active": true,
+      "reasonAfter": "May nursery room registered to the October Baby Class / A1 context using distinctive board writing, two folded tan papers with a central yellow card, and the blue-taped diagram. These unique details supersede the earlier A2 inference from repeated window/door geometry. Camera framing remains photo-informed; exact furniture, bars and opening dimensions remain approximate. Original raw source camera remains available.",
+      "reviewScreenshot": "docs/qa/nursery74-candidate.jpg"
+    },
+    {
+      "key": "nursery76",
+      "status": "good",
+      "reason": "Window/blackboard wall arrangement differs markedly; room identity or orientation needs checking.",
+      "index": 48,
+      "baselineStatus": "needs_work",
+      "active": true,
+      "reasonAfter": "May nursery room registered to the October Baby Class / A1 context using distinctive board writing, two folded tan papers with a central yellow card, and the blue-taped diagram. These unique details supersede the earlier A2 inference from repeated window/door geometry. Camera framing remains photo-informed; exact furniture, bars and opening dimensions remain approximate. Original raw source camera remains available.",
+      "reviewScreenshot": "docs/qa/nursery76-candidate.jpg"
+    },
+    {
+      "key": "nursery78",
+      "status": "good",
+      "reason": "Existing good view retained after source-supported A1 high-Z hinge and estimated photo-only40-degree leaf opening. Near-left glass/free edge and far windows/board frame reasonably. Live and independent regression check passed; prior angle restores on exit.",
+      "index": 49,
+      "baselineStatus": "needs_work",
+      "active": true,
+      "reasonAfter": "May nursery room registered to the October Baby Class / A1 context using distinctive board writing, two folded tan papers with a central yellow card, and the blue-taped diagram. These unique details supersede the earlier A2 inference from repeated window/door geometry. Camera framing remains photo-informed; exact furniture, bars and opening dimensions remain approximate. Original raw source camera remains available. The final threshold eye clears the glass and grille; thicker modeled doorway bars remain a detail limit.",
+      "reviewScreenshot": "docs/qa/nursery78-a1-balanced-pass7-candidate.jpg"
+    },
+    {
+      "key": "p_0515_0025",
+      "status": "good",
+      "reason": "Generic vegetation provides no reliable common landmark to confirm the exact camera.",
+      "index": 50,
+      "baselineStatus": "unverified",
+      "active": true,
+      "reasonAfter": "The two roof edges, the shorter canopy left of the mint office return, and the maize foreground identify the woodland side of Block B. Four additional image columns confirm the eave heights in the original. The exact planting and camera station are estimated.",
+      "reviewPass": 36
+    },
+    {
+      "key": "p_0515_0029",
+      "status": "unverified",
+      "reason": "Vegetation obscures identifiable features; model building visibility cannot establish a match.",
+      "index": 51,
+      "baselineStatus": "unverified",
+      "active": true,
+      "reasonAfter": "A high roof and a lower blue canopy identify the woodland-facing facade. The window bays repeat; a view connecting the visible bay to a numbered classroom or a marked photograph would locate the station.",
+      "reviewPass": 37
+    },
+    {
+      "key": "p_0515_0039",
+      "status": "needs_work",
+      "reason": "Photographed clear gateway now opens the existing leaves during comparison. Gate/far-roof camera fits still fail the near roof/end or long-facade holdouts; building/gate relation remains needs_work.",
+      "index": 52,
+      "baselineStatus": "needs_work",
+      "active": true,
+      "reasonAfter": "The gate pier caps and bases match, but the near upper roof tip of Block B remains inside the model frame. The original crops it off at the right edge. The broad entrance tree on the current plan is TR13.",
+      "reviewPass": 37
+    },
+    {
+      "key": "p_0515_0043",
+      "status": "needs_work",
+      "reason": "Photographed clear gateway now opens the existing leaves during comparison. Gate/far-roof camera fits still fail the near roof/end or long-facade holdouts; building/gate relation remains needs_work.",
+      "index": 53,
+      "baselineStatus": "needs_work",
+      "active": true,
+      "reasonAfter": "Both piers, the timber pole and banner anchor agree; the near veranda tip falls on opposite sides of the classroom-side pier in the model and the original. Two gate-to-building distances are needed.",
+      "reviewPass": 37
+    },
+    {
+      "key": "p_0515_0046",
+      "status": "unverified",
+      "reason": "Model shows a conspicuous classroom facade absent from the wooded photograph, but vegetation prevents confirming the exact sightline.",
+      "index": 54,
+      "baselineStatus": "unverified",
+      "active": true,
+      "reasonAfter": "The forked stump and a ribbed dark strip identify the original scene. The strip alone cannot locate a particular tank. A continuous sequence linking the stump, roof and a known fence corner would establish where the photograph was taken.",
+      "reviewPass": 37
+    },
+    {
+      "key": "p_0515_0047",
+      "status": "unverified",
+      "reason": "Woodland/fence context is plausible, but no distinctive common landmark confirms the camera.",
+      "index": 55,
+      "baselineStatus": "unverified",
+      "active": true,
+      "reasonAfter": "Three post landmarks now agree to within 7 px at 1100 px width. A blue doorway on the left supports the direction, but several combinations of posts and classrooms fit. The fence segment remains unidentified.",
+      "reviewPass": 37
+    },
+    {
+      "key": "p_0515_0049",
+      "status": "good",
+      "reason": "Model is an open distant woodland view; photograph is dominated by close banana plants. Plant geometry could explain much of this.",
+      "index": 56,
+      "baselineStatus": "unverified",
+      "active": true,
+      "reasonAfter": "Identified current kitchen boundary view, replacing the inherited Block B/woodland attribution. Forty-one unique source points in44 strict homography inliers match the distinctive banana and flower patches to the user-identified kitchen corner photo52. The translated exterior eye excludes the near wall and reasonably frames the slender post, top-cropped collector and planting. Plant density, collector/roof level, distant classroom exposure and held camera height remain approximate. Original photo and raw camera are preserved.",
+      "reviewScreenshot": "docs/qa/kitchen49-translated-pass12.jpg",
+      "reviewPass": 12
+    },
+    {
+      "key": "p_0515_0052",
+      "status": "good",
+      "reason": "Wall corner, green post and eave occupy substantially different widths. Camera should face farther beyond the corner.",
+      "index": 57,
+      "baselineStatus": "needs_work",
+      "active": true,
+      "reasonAfter": "Kitchen corner and collector reviewed from a clear exterior camera. Exact source IMG-20260515-WA0052.jpg is already identified by the user-marked kitchen collector and boundary-planting provenance; the legacy Block B caption was incorrect. Cropped brick/mint corner, canopy tip, slender support and visible collector now frame reasonably together. Eye height, pier/roof proportions, vegetation and pipe fittings remain approximate. Original photo and raw camera are retained.",
+      "reviewScreenshot": "docs/qa/corner52-kitchen-pass11.jpg",
+      "reviewPass": 11
+    },
+    {
+      "key": "p_0515_0054",
+      "status": "good",
+      "reason": "Source-identified Block B forest veranda: near-left post/eave and far-right kitchen corner frame reasonably from a clear standing eye. Vegetation/ground layout remains approximate; live and independent visual review passed.",
+      "index": 58,
+      "baselineStatus": "needs_work",
+      "active": true
+    },
+    {
+      "key": "p_0515_0056",
+      "status": "good",
+      "reason": "Satellite-dish corner, canopy and open woodland-side ground identify the correct useful sightline. Trees remain approximate.",
+      "index": 59,
+      "baselineStatus": "good",
+      "active": true
+    },
+    {
+      "key": "p_0515_0058",
+      "status": "needs_work",
+      "reason": "Correct elevated context, but near roof is centered and dominant in the model versus clipped at the far right in the photograph. Preserve elevation while correcting direction/position.",
+      "index": 60,
+      "baselineStatus": "needs_work",
+      "active": true,
+      "reasonAfter": "The woodland-side pier foot, banner corner and lower canopy identify the entrance. The long upper eave recedes in the opposite horizontal direction. The shared gate survey and the marked elevated camera position would constrain this view.",
+      "previousReviewScreenshot": "docs/qa/elevated58-candidate.jpg",
+      "reviewVersion": 296,
+      "reviewPass": 37
+    },
+    {
+      "index": 61,
+      "key": "p_0515_0060",
+      "status": "good",
+      "reason": "Source-identified Block B forest veranda: near-left post/eave and far-right kitchen corner frame reasonably from a clear standing eye. Vegetation/ground layout remains approximate; live and independent visual review passed.",
+      "baselineStatus": "needs_work",
+      "active": true
+    },
+    {
+      "index": 62,
+      "key": "p_0515_0071",
+      "status": "good",
+      "reason": "Near building corner and woodland direction match reasonably.",
+      "baselineStatus": "good",
+      "active": true
+    },
+    {
+      "index": 63,
+      "key": "p_0515_0075",
+      "status": "needs_work",
+      "reason": "Woodland alone provides insufficient distinctive landmarks.",
+      "baselineStatus": "unverified",
+      "active": true,
+      "reasonAfter": "The corrected tilt follows the soil and leaf boundary across the foreground. The distinctive cut trunk and low arching branch are also visible in WA0071 and WA0060. Those cameras give conflicting ground positions for its foot, so the exact viewpoint remains provisional.",
+      "reviewPass": 37
+    },
+    {
+      "index": 64,
+      "key": "p_0518_0024",
+      "status": "good",
+      "reason": "Facade recedes in the opposite direction.",
+      "baselineStatus": "needs_work",
+      "active": true,
+      "reasonAfter": "Corrected exterior side and direction using the Block A opposite-facade door/window sequence. The camera is outside the building; pupils and local aperture details remain approximate.",
+      "reviewScreenshot": "docs/qa/facade64-candidate.jpg"
+    },
+    {
+      "index": 65,
+      "key": "p_0518_0040",
+      "status": "good",
+      "reason": "Kitchen frontage, corner, doorway and roof framing broadly agree.",
+      "baselineStatus": "good",
+      "active": true,
+      "reasonAfter": "The two blue windows, doorway, roof edge and complete ramp and steps identify the former kitchen frontage. Five ground controls now match WA0040 at 29 pixels RMS in its 2560-pixel image and WA0042 at 27 pixels. The side pier and exact tread depths remain estimates.",
+      "reviewPass": 36
+    },
+    {
+      "index": 66,
+      "key": "p_0518_0042",
+      "status": "good",
+      "reason": "Kitchen frontage and approach reasonably match.",
+      "baselineStatus": "good",
+      "active": true,
+      "reasonAfter": "The adjusted view aligns the porch eave, left window and front pier more closely. The right window, doorway and far corner remain approximate."
+    },
+    {
+      "index": 67,
+      "key": "p_0518_0045",
+      "status": "good",
+      "reason": "Model shows a wide front facade; photograph is close to the end wall.",
+      "baselineStatus": "needs_work",
+      "active": true,
+      "reasonAfter": "The updated suggested side view brings the near former-kitchen door, the mint band and the more distant Block A openings closer to the photo. The side pier, roof and foreground trees still differ.",
+      "reviewScreenshot": "docs/qa/end67-candidate.jpg",
+      "reviewPass": 24
+    },
+    {
+      "index": 68,
+      "key": "p_0518_0047",
+      "status": "good",
+      "reason": "Both blocks and central courtyard align reasonably; vegetation details differ.",
+      "baselineStatus": "good",
+      "active": true
+    },
+    {
+      "index": 69,
+      "key": "p_0518_0049",
+      "status": "good",
+      "reason": "Both blocks and courtyard direction agree reasonably.",
+      "baselineStatus": "good",
+      "active": true
+    },
+    {
+      "index": 70,
+      "key": "p_0518_0051",
+      "status": "good",
+      "reason": "Block A sits noticeably too high in the frame.",
+      "baselineStatus": "needs_work",
+      "reasonAfter": "Accepted whole-frame candidate; independently checked. See camera refinements and screenshot.",
+      "active": true
+    },
+    {
+      "index": 71,
+      "key": "p_0518_0053",
+      "status": "good",
+      "reason": "Correct end and tank, but roofline is much too high and composition flatter.",
+      "baselineStatus": "needs_work",
+      "active": true,
+      "reasonAfter": "Reviewed close view of Block B courtyard end and left-cropped RT01. The eye is inside the actual diagonal street fence, not outside based on an arbitrary nonnegative-Z constraint. End corner, pipe/support and fixed window/door sequence now frame reasonably from a clear physical camera; tank crop matches the source side. Main roof apex/fascia remains about9%image-height low and end-wall/tank proportions are approximate. No tank, tree, fence or roof was moved. Original photo and raw camera are preserved.",
+      "reviewScreenshot": "docs/qa/rt01-53-diagonal-fence-pass12.jpg",
+      "reviewPass": 12
+    },
+    {
+      "index": 72,
+      "key": "p_0518_0055",
+      "status": "good",
+      "reason": "Block A scale plausible, but facade sits approximately 15 percent image height too high.",
+      "baselineStatus": "needs_work",
+      "reasonAfter": "Accepted whole-frame candidate; independently checked. See camera refinements and screenshot.",
+      "active": true
+    },
+    {
+      "index": 73,
+      "key": "p_0518_0057",
+      "status": "good",
+      "reason": "Model is too wide and distant compared with close building-end view.",
+      "baselineStatus": "needs_work",
+      "active": true,
+      "reasonAfter": "Clear inside-boundary view of the identified Block B entrance/office end and adjacent RT01. Near green recessed face, end-wall corner, long veranda and right-edge tank now occupy reasonable corresponding parts of the frame. The camera clears the boundary fence and foreground trunk by position; no vegetation or fence was hidden. Main roof/canopy proportions remain different, with roof apex about8–10% image-height low. Original photo and raw camera are retained.",
+      "reviewScreenshot": "docs/qa/b57-clear-boundary-pass11.jpg",
+      "reviewPass": 11
+    },
+    {
+      "index": 74,
+      "key": "p_0518_0059",
+      "status": "good",
+      "reason": "Block A facade sits noticeably too high in the frame.",
+      "baselineStatus": "needs_work",
+      "reasonAfter": "Accepted whole-frame candidate; independently checked. See camera refinements and screenshot.",
+      "active": true
+    },
+    {
+      "index": 75,
+      "key": "p_0518_0061",
+      "status": "good",
+      "reason": "Opposite facade side and tank placement.",
+      "baselineStatus": "needs_work",
+      "active": true,
+      "reasonAfter": "Identified as Block A opposite/garden-end wall by the original source camera, curved vents, glass doors and office return. Near corner, return and apertures align reasonably. Adjacent tank/pipe position remains unmeasured and offset in the frame.",
+      "reviewScreenshot": "docs/qa/a61-candidate.jpg"
+    },
+    {
+      "index": 76,
+      "key": "p_0518_0063",
+      "status": "good",
+      "reason": "Courtyard direction identifiable, but camera framing and roof intrusion differ.",
+      "baselineStatus": "needs_work",
+      "active": true,
+      "reasonAfter": "Courtyard camera moved outside the near Block B canopy. Block A windows, left toilet context and right tree stand now reasonably match. The small foreground roof crop and paths remain approximate.",
+      "reviewScreenshot": "docs/qa/courtyard76-candidate.jpg"
+    },
+    {
+      "index": 77,
+      "key": "p_0518_0066",
+      "status": "good",
+      "reason": "Opposite facade side and tank placement.",
+      "baselineStatus": "needs_work",
+      "active": true,
+      "reasonAfter": "Reviewed close exterior view of the identified Block A opposite facade and garden-end wall. Fixed blue window/door sequence, visible end wall and right-edge RT03 tank now frame together from a clear physical camera. Roof/eave height and end-wall proportions still differ; camera, roll and exact dimensions remain approximate. Original source photo and original camera record are preserved.",
+      "reviewScreenshot": "docs/qa/a66-actual-eave-pass10.jpg",
+      "reviewPass": 10
+    },
+    {
+      "index": 78,
+      "key": "p_0518_0069",
+      "status": "good",
+      "reason": "Elevated wide view replaces close building-end view.",
+      "baselineStatus": "needs_work",
+      "active": true,
+      "reasonAfter": "Reviewed close exterior view of the identified Block A opposite facade and garden-end wall. Fixed blue window/door sequence, visible end wall and right-edge RT03 tank now frame together from a clear physical camera. Roof/eave height and end-wall proportions still differ; camera, roll and exact dimensions remain approximate. Original source photo and original camera record are preserved.",
+      "reviewScreenshot": "docs/qa/a69-actual-eave-pass10.jpg",
+      "reviewPass": 10
+    },
+    {
+      "index": 79,
+      "key": "oct26_video_rt02_trees",
+      "status": "needs_work",
+      "reason": "Identifiable place, but annex and tank are much too small and too far left.",
+      "baselineStatus": "needs_work",
+      "active": true,
+      "reasonAfter": "The original video pan constrains the lens to about 35°. The view now reproduces the tank and TR07 much more closely. Part of a second trunk still overlaps RT02 and its lid is high. A second camera position is needed to constrain depth.",
+      "reviewPass": 37
+    },
+    {
+      "index": 80,
+      "key": "oct26_kitchen_cooking",
+      "status": "good",
+      "reason": "Vessels are distant and small rather than filling the frame.",
+      "baselineStatus": "needs_work",
+      "reasonAfter": "Close-up camera moved to the east/south side of the provisional modeled vessel pair. The right vessel is nearer and larger, matching the reference composition. Pot proportions, rear vent pattern and precise equipment position remain approximate.",
+      "reviewScreenshot": "docs/qa/cooking80-candidate.jpg",
+      "active": false,
+      "retirement": "Removed from the site at the user’s request."
+    },
+    {
+      "index": 81,
+      "key": "oct26_kitchen_flues",
+      "status": "needs_work",
+      "reason": "Camera faces window and wall instead of photographed exhaust ducts.",
+      "baselineStatus": "needs_work",
+      "active": false,
+      "retirement": "Removed from the site at the user’s request."
+    }
+  ],
+  "reviewHistory": [
+    {
+      "version": 147,
+      "counts": {
+        "good": 33,
+        "needs_work": 42,
+        "unverified": 6
+      },
+      "confirmedGoodPercent": 40.74
+    },
+    {
+      "pass": "Additional kitchen and passage refinement",
+      "counts": {
+        "good": 37,
+        "needs_work": 38,
+        "unverified": 6
+      },
+      "confirmedGoodPercent": 45.68
+    },
+    {
+      "pass": "Garden, woodland exit and opposite facade",
+      "counts": {
+        "good": 42,
+        "needs_work": 33,
+        "unverified": 6
+      },
+      "confirmedGoodPercent": 51.85
+    },
+    {
+      "pass": "Exterior identity and framing; one low-resolution duplicate archived",
+      "previousCounts": {
+        "good": 42,
+        "needs_work": 33,
+        "unverified": 6
+      },
+      "denominator": 80,
+      "counts": {
+        "good": 46,
+        "needs_work": 28,
+        "unverified": 6
+      },
+      "confirmedGoodPercent": 57.5,
+      "acceptedGood": 5,
+      "improvedStillNeedsWork": [
+        "p_0518_0066",
+        "p_0518_0069"
+      ]
+    },
+    {
+      "pass": "Nursery room registration and entrance courtyard framing",
+      "previousCounts": {
+        "good": 46,
+        "needs_work": 28,
+        "unverified": 6
+      },
+      "denominator": 80,
+      "counts": {
+        "good": 49,
+        "needs_work": 25,
+        "unverified": 6
+      },
+      "confirmedGoodPercent": 61.25,
+      "acceptedGood": [
+        "nursery74",
+        "nursery76",
+        "treeEntry"
+      ],
+      "improvedStillNeedsWork": [
+        "nursery78"
+      ]
+    },
+    {
+      "pass": "Physical doorway clearance and full tank silhouette",
+      "previousCounts": {
+        "good": 49,
+        "needs_work": 25,
+        "unverified": 6
+      },
+      "denominator": 80,
+      "counts": {
+        "good": 51,
+        "needs_work": 23,
+        "unverified": 6
+      },
+      "confirmedGoodPercent": 63.75,
+      "acceptedGood": [
+        "nursery78",
+        "oct26_storage_wide"
+      ],
+      "modelDetails": [
+        "Teacher A table/bench sides corrected within existing group envelope.",
+        "Primary3 fixed blue casing limited to exterior; green inner reveal restored without changing aperture or hinge."
+      ]
+    },
+    {
+      "pass": "Teacher A and Primary3 live detail/camera review",
+      "previousCounts": {
+        "good": 51,
+        "needs_work": 23,
+        "unverified": 6
+      },
+      "denominator": 80,
+      "counts": {
+        "good": 53,
+        "needs_work": 21,
+        "unverified": 6
+      },
+      "confirmedGoodPercent": 66.25,
+      "acceptedGood": [
+        "wa27_0005",
+        "oct26_b_p3"
+      ]
+    },
+    {
+      "pass": "Source identity correction: May nursery A1 and garden office",
+      "countChange": 0,
+      "counts": {
+        "good": 53,
+        "needs_work": 21,
+        "unverified": 6
+      },
+      "confirmedGoodPercent": 66.25,
+      "correctedExistingGood": [
+        "nursery74",
+        "nursery76",
+        "nursery78"
+      ],
+      "provisionalStillNeedsWork": [
+        "wa27_0025"
+      ]
+    },
+    {
+      "pass": "Teacher B detail/camera validation and corrected A1 threshold",
+      "previousCounts": {
+        "good": 53,
+        "needs_work": 21,
+        "unverified": 6
+      },
+      "denominator": 80,
+      "counts": {
+        "good": 54,
+        "needs_work": 20,
+        "unverified": 6
+      },
+      "confirmedGoodPercent": 67.5,
+      "acceptedGood": [
+        "wa27_0009"
+      ],
+      "correctedExistingGood": [
+        "nursery74",
+        "nursery76",
+        "nursery78"
+      ],
+      "improvedStillNeedsWork": [
+        "wa27_0021",
+        "wa27_0025"
+      ]
+    },
+    {
+      "version": 157,
+      "counts": {
+        "good": 56,
+        "needs_work": 18,
+        "unverified": 6
+      },
+      "confirmedGoodPercent": 70,
+      "newGood": [
+        "p_0515_0054",
+        "p_0515_0060"
+      ],
+      "basis": "Live whole-frame and independent review of fixed post/eave/kitchen framing; vegetation residuals retained."
+    },
+    {
+      "version": 158,
+      "counts": {
+        "good": 57,
+        "needs_work": 17,
+        "unverified": 6
+      },
+      "confirmedGoodPercent": 71.25,
+      "newGood": [
+        "oct26_a_baby"
+      ],
+      "retainedGoodAfterDoorCorrection": [
+        "nursery74",
+        "nursery76",
+        "nursery78"
+      ],
+      "basis": "Publishedv157 full-frame review, independent Baby/May78 review and seven camera defaults verified; v158 records final metadata."
+    },
+    {
+      "pass": 9,
+      "date": "2026-11-17",
+      "counts": {
+        "good": 58,
+        "needs_work": 16,
+        "unverified": 6
+      },
+      "confirmedGoodPercent": 72.5,
+      "newGood": [
+        "wa27_0031"
+      ],
+      "basis": "Local preview and independent whole-frame review after near ground margin correction. Other blocked/unverified statuses unchanged; gate/T01 photo state correction does not add to good count."
+    },
+    {
+      "pass": 10,
+      "date": "2026-11-17",
+      "counts": {
+        "good": 60,
+        "needs_work": 14,
+        "unverified": 6
+      },
+      "confirmedGoodPercent": 75,
+      "newGood": [
+        "p_0518_0066",
+        "p_0518_0069"
+      ],
+      "basis": "Native equal-size whole-frame and independent visual review of actual current geometry. Correct face/aperture/end/tank framing accepted as useful approximate camera positioning; roof/end-wall proportions remain explicitly limited. Kitchen hinge repair and sharper duplicate reference do not add to good count."
+    },
+    {
+      "pass": 11,
+      "date": "2026-11-17",
+      "counts": {
+        "good": 62,
+        "needs_work": 12,
+        "unverified": 6
+      },
+      "confirmedGoodPercent": 77.5,
+      "newGood": [
+        "p_0515_0052",
+        "p_0518_0057"
+      ],
+      "improvedStillNeedsWork": [
+        "wa27_0021"
+      ],
+      "basis": "Native equal-size whole-frame and independent visual review. Exact-source existing kitchen annotations resolve52 legacycaption;57 physically clear inside-boundary camera frames correctcorner/recess/veranda/tank. No roof, tank, opening, planting or boundary geometry changed."
+    },
+    {
+      "pass": 12,
+      "date": "2026-11-17",
+      "counts": {
+        "good": 65,
+        "needs_work": 10,
+        "unverified": 5
+      },
+      "confirmedGoodPercent": 81.25,
+      "newGood": [
+        "p_0515_0049",
+        "p_0518_0053",
+        "t01"
+      ],
+      "identityResolved": [
+        "p_0515_0049"
+      ],
+      "basis": "Native equal-size whole-frame and independent review. Kitchen49 confirmed by44 strict source inliers and distinct-view parallax;53 camera clears actual diagonal fence; T01 camera passes after bounded photo-backed right-jamb/leaf correction.",
+      "modelRepair": "T01 right jamb+0.44m / revised nominal1.44m opening and estimated inward15degree photo leaf, preserving original raw geometry and outer bay."
+    },
+    {
+      "pass": 14,
+      "date": "2026-11-17",
+      "counts": {
+        "good": 66,
+        "needs_work": 9,
+        "unverified": 5
+      },
+      "confirmedGoodPercent": 82.5,
+      "newGood": [
+        "oct26_storage_tank"
+      ],
+      "improvedStillNeedsWork": [
+        "wa27_0025"
+      ],
+      "basis": "Native equal-size whole-frame checks and independent review. Storage and garden camera changes only; original saved cameras and all geometry retained. The garden view remains provisional because scale, tank and foliage differ."
+    },
+    {
+      "pass": 37,
+      "version": 298,
+      "date": "2026-11-29",
+      "counts": {
+        "good": 65,
+        "needs_work": 10,
+        "unverified": 3
+      },
+      "confirmedGoodPercent": 83.33333333333334,
+      "reviewed": [
+        "oct26_office_tank",
+        "wa27_0015",
+        "wa27_0021",
+        "wa27_0022",
+        "wa27_0025",
+        "b",
+        "p_0515_0029",
+        "p_0515_0039",
+        "p_0515_0043",
+        "p_0515_0046",
+        "p_0515_0047",
+        "p_0515_0058",
+        "p_0515_0075",
+        "oct26_video_rt02_trees"
+      ],
+      "newGood": [
+        "wa27_0021"
+      ],
+      "basis": "Originals, model renderings and independent landmarks for all 14 previously open views. The video pan provides an independent focal-length estimate for RT02. Field references are grouped by location."
+    }
+  ],
+  "rejectedTrials": [
+    {
+      "keys": [
+        "p_0518_0053",
+        "p_0518_0057"
+      ],
+      "result": "Retain current camera pending roof/porch/tank geometry checks. Narrower or closer camera trials improved a subset of anchors but did not meet the whole-frame good criterion."
+    },
+    {
+      "key": "oct26_kitchen_flues",
+      "result": "Camera-only fit blocked: exhaust ducts are not modeled because their route is unconfirmed."
+    },
+    {
+      "key": "wa27_0025",
+      "result": "Building band improved, but blank end wall/green recessed office geometry still differs; retain prior default."
+    },
+    {
+      "key": "wa27_0021",
+      "result": "Door and post improved but dominant canopy and foreground leaves still differ too much; retain prior default."
+    },
+    {
+      "key": "wa27_0031",
+      "result": "Path direction improved but toilet remains too large and near fence too prominent; retain prior default."
+    },
+    {
+      "key": "oct26_a_baby",
+      "result": "Outside-threshold trial produced a large foreground door leaf/jamb obstruction; retain prior default. Temporary global door state returned after trial."
+    },
+    {
+      "key": "t01",
+      "result": "Photo and modeled solid strip/door widths cannot both align from a physically appropriate exterior camera. Geometry review required."
+    },
+    {
+      "keys": [
+        "oct26_office_tank",
+        "oct26_storage_tank",
+        "oct26_storage_wide"
+      ],
+      "result": "Trial anchors improve some building corners but whole-frame roof/tank perspective and scale still differ; no camera defaults installed."
+    },
+    {
+      "keys": [
+        "wa27_0005",
+        "wa27_0009"
+      ],
+      "result": "Door/roof framing improves, but furniture order or doorway/lintel framing remains inconsistent; retain prior default."
+    },
+    {
+      "keys": [
+        "p_0515_0054",
+        "p_0515_0060"
+      ],
+      "result": "Restoring veranda context does not establish unique woodland registration or match building-edge composition; retain prior default."
+    },
+    {
+      "pass": 11,
+      "keys": [
+        "oct26_storage_tank",
+        "oct26_office_tank"
+      ],
+      "result": "Current-geometry roof/post/tank fits remain inconsistent; no camera default or structural/tank move installed. Explicit user tank position preserved."
+    },
+    {
+      "pass": 12,
+      "keys": [
+        "b",
+        "p_0515_0039",
+        "p_0515_0043"
+      ],
+      "result": "b camera-only trials trade user-plan tree occlusion against wrong end/tank proportions. Gate shared slide is a large unvalidated layout diagnostic and fails independent71 framing; neither gate nor tree was moved."
+    }
+  ],
+  "archivedDuplicates": [
+    {
+      "key": "tank",
+      "retained": "p_0518_0053",
+      "evidence": "docs/qa/tank-0053-duplicate-review.json"
+    }
+  ]
+}

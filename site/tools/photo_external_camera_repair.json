@@ -1,0 +1,163 @@
+{
+  "purpose": "Reviewed external camera candidates. Source geometry and saved camera records are not modified. Root can append pilots to hopePhotoFitPilots after visual QA.",
+  "pilots": {
+    "t02": {
+      "reviewed": true,
+      "originalRecord": {
+        "photoKey": "t02",
+        "photoSha256": "c8665ace3895ee142e756169d5bce5cc6eba6db02aef8c54f179ce68b70089aa",
+        "photoTitle": "T-02 \u00b7 garden toilets and privacy walls",
+        "eye": [
+          33.57505592647474,
+          1.6406835447079189,
+          64.26214278410497
+        ],
+        "yaw": -1.0860000000000003,
+        "el": 0.15739999999999985,
+        "dist": 5.044204819353398,
+        "fovDeg": 70,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-23T07:52:17.657Z",
+        "updatedAt": "2026-10-23T07:52:17.658Z",
+        "photoAspect": 1.3333333333333333,
+        "viewport": {
+          "width": 1393,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "photoSha256": "c8665ace3895ee142e756169d5bce5cc6eba6db02aef8c54f179ce68b70089aa",
+      "candidatePose": {
+        "eye": [
+          46.5,
+          1.7,
+          77.8
+        ],
+        "yaw": -0.862,
+        "el": -0.02,
+        "dist": 7.5,
+        "fovDeg": 70,
+        "rollDeg": 0
+      },
+      "points": [],
+      "holdout": [],
+      "notes": "Ground-level view restored at the relocated T-02 entry side: long privacy screen to the left and entry doorway to the right. Original saved camera remains available; exact photo alignment and vegetation remain approximate."
+    },
+    "wa27_0030": {
+      "reviewed": true,
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "wa27_0030",
+        "photoSha256": "ca65cdcefe08a60f000acf20ed4f28dd3600c45d70410544a060e499b70d5a0a",
+        "photoTitle": "Pupils\u2019 toilets \u00b7 privacy walls",
+        "eye": [
+          60.1341746916856,
+          1.434311360388762,
+          62.01868378358801
+        ],
+        "yaw": 2.0067431676069667,
+        "el": -0.038650623155610284,
+        "dist": 9.463746615373852,
+        "fovDeg": 75,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-28T16:10:04.188Z",
+        "updatedAt": "2026-10-28T16:10:04.189Z",
+        "photoAspect": 0.75,
+        "viewport": {
+          "width": 784,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "photoSha256": "ca65cdcefe08a60f000acf20ed4f28dd3600c45d70410544a060e499b70d5a0a",
+      "candidatePose": {
+        "eye": [
+          59.2,
+          1.45,
+          71.6
+        ],
+        "yaw": 1.93,
+        "el": -0.12,
+        "dist": 6.5,
+        "fovDeg": 75,
+        "rollDeg": 0
+      },
+      "points": [],
+      "holdout": [],
+      "notes": "Reframed the photographed T-02 blank end and access covers from ground level. The former saved view clipped the toilet at the edge. Original camera remains available; exact photo alignment and landscaping remain approximate."
+    }
+  },
+  "evidence": [
+    {
+      "photo": "Earlier 9 \u00b7 T-02 garden toilets and privacy walls",
+      "key": "t02",
+      "source": "assets/media/c8665ace3895ee142e756169d5bce5cc6eba6db02aef8c54f179ce68b70089aa.jpg",
+      "before": "Saved eye lies ~20 m west/south of relocated T-02 and looks toward Block A/garden rather than its entrance. CPU before render contains no toilet in frame.",
+      "after": "Entry-end green door is on image-right, long masonry privacy screen is on image-left, blue entry container is near the entry, grey roof underside and blue fascia remain visible. Camera is outside the toilet.",
+      "cpuProof": "./ext-t02-entry-rear-close.ppm",
+      "comparison": "./ext-t02-contact.png",
+      "limit": "Approximate pose; photographed banana plants and current individual tree positions differ."
+    },
+    {
+      "photo": "October 35 \u00b7 Pupils\u2019 toilets \u00b7 privacy walls",
+      "key": "wa27_0030",
+      "source": "assets/media/ca65cdcefe08a60f000acf20ed4f28dd3600c45d70410544a060e499b70d5a0a.jpg",
+      "before": "Toilet was almost wholly clipped at the right edge in the saved camera.",
+      "after": "Blank masonry end dominates the frame, mint wall recedes on the left, two access lids appear in the lower foreground, grey underside and blue fascia are visible.",
+      "cpuProof": "./ext35-blank2.ppm",
+      "comparison": "./ext35-contact2.png",
+      "limit": "Approximate framing; foreground concrete, fence and vegetation are not surveyed."
+    }
+  ],
+  "unchanged": [
+    {
+      "key": "wa27_0024",
+      "photo": "October 29 \u00b7 kitchen fence passage",
+      "reason": "Current camera has wall on left and parallel fence on right, consistent with photo. Solid rear wall lacks photographed perforated brick ventbank; photo_details is correcting this geometry. Changing camera would conceal that real gap."
+    },
+    {
+      "key": "wa27_0025",
+      "photo": "October 30 \u00b7 garden view toward central toilet",
+      "reason": "Photograph actually includes the garden-end of Block A and adjoining nursery veranda; current camera orientation toward Block A is plausible. Do not force a T-02 camera based on title."
+    },
+    {
+      "key": "wa27_0026",
+      "photo": "October 31 \u00b7 kitchen approach",
+      "reason": "Current eye faces toward the forest kitchen from courtyard and fence side, consistent with source composition; no defensible measured correction established."
+    }
+  ]
+}

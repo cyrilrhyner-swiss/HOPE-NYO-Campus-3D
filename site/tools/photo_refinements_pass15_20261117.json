@@ -1,0 +1,61 @@
+{
+  "oct26_video_rt02_trees": {
+    "reviewed": true,
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "oct26_video_rt02_trees",
+      "photoSha256": "23564451a6c452adf6d3db7d856ff81dea41e59e18f9e2bc0d36491da0386da2",
+      "photoTitle": "RT02 \u00b7 staggered courtyard trees",
+      "eye": [
+        36.40966352930056,
+        2.121684638548495,
+        10.067805320396781
+      ],
+      "yaw": -0.6028672643969557,
+      "el": -0.04383521765631963,
+      "dist": 8.633162238136038,
+      "fovDeg": 65,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T16:11:17.711Z",
+      "updatedAt": "2026-10-28T16:11:17.712Z",
+      "photoAspect": 1.7777777777777777,
+      "viewport": {
+        "width": 1858,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "23564451a6c452adf6d3db7d856ff81dea41e59e18f9e2bc0d36491da0386da2",
+    "candidatePose": {
+      "geometryFrame": "V33",
+      "eye": [
+        34.0602540827,
+        2.1,
+        10.2181710321
+      ],
+      "yaw": -0.8684885589,
+      "el": -0.0005260607,
+      "dist": 8.6331622381,
+      "fovDeg": 42.3226475351,
+      "rollDeg": 3
+    },
+    "notes": "Provisional RT02 viewpoint: the foreground tree and building/tank framing are closer to the photo. The far building corner and vegetation still differ; this is not a verified or surveyed match. Original camera and personal saves are preserved."
+  }
+}

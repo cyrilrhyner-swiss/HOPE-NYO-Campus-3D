@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-30 — V308 campus model export
+
+- Updated the GitHub model under `site/` from V83 to V308. The published source commit is `602e1ee1ba6a76a0cb4ab203e5d30dcc2f870083`.
+- Kept the original photographs, project PDFs and production configuration outside this export.
+- See the [import record](docs/IMPORT_V308.md) for the model checks and export details.
+
 ## 2026-11-01 — Privacy-safe V83 source import
 - Imported the exact Site V83 source baseline, `56b3fc5627582f82bf0ac3d6555c1e8660d5d6df`, under `site/`.
 - Excluded all 255 original raster images (90,133,595 bytes), embedded image content in the old asset manifest, direct private Drive links, production binding and Git history.

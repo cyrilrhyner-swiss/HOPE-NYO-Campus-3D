@@ -1,0 +1,414 @@
+{
+  "photoKey": "oct26_a_oblique",
+  "photoSha256": "84890968261317bf50c21a9fac53746f3e8c79e316db65c77a110979b99da475",
+  "sourcePhoto": "dist/assets/media/84890968261317bf50c21a9fac53746f3e8c79e316db65c77a110979b99da475.jpg",
+  "width": 1600,
+  "height": 1200,
+  "aspect": 1.3333333333333333,
+  "coordinateBasis": "Current V33-registered scene metres, scene Y vertical. Photo normalized over complete original image.",
+  "pose": {
+    "eye": [
+      34.68370903264467,
+      1.6,
+      34.5
+    ],
+    "yaw": -1.0427218783685372,
+    "el": -0.07662999913475012,
+    "dist": 20.9,
+    "fovDeg": 80,
+    "rollDeg": 0
+  },
+  "points": [
+    {
+      "label": "W0 upper-left",
+      "world": [
+        52.508708,
+        2.3684921265,
+        33.1005554199
+      ],
+      "photo": [
+        0.359375,
+        0.5333333333333333
+      ],
+      "pixels": [
+        575,
+        640
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W0 upper-right",
+      "world": [
+        52.508708,
+        2.3684921265,
+        30.9115829468
+      ],
+      "photo": [
+        0.405625,
+        0.5333333333333333
+      ],
+      "pixels": [
+        649,
+        640
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W0 lower-left",
+      "world": [
+        52.508708,
+        0.9921767116,
+        33.1005554199
+      ],
+      "photo": [
+        0.359375,
+        0.5658333333333333
+      ],
+      "pixels": [
+        575,
+        679
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W0 lower-right",
+      "world": [
+        52.508708,
+        0.9921767116,
+        30.9115829468
+      ],
+      "photo": [
+        0.405625,
+        0.5658333333333333
+      ],
+      "pixels": [
+        649,
+        679
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W2 upper-left",
+      "world": [
+        52.508708,
+        2.4097619057,
+        23.4834747314
+      ],
+      "photo": [
+        0.544375,
+        0.5341666666666667
+      ],
+      "pixels": [
+        871,
+        641
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W2 upper-right",
+      "world": [
+        52.508708,
+        2.4097619057,
+        21.3646202087
+      ],
+      "photo": [
+        0.5725,
+        0.5341666666666667
+      ],
+      "pixels": [
+        916,
+        641
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W2 lower-left",
+      "world": [
+        52.508708,
+        0.985490799,
+        23.4834747314
+      ],
+      "photo": [
+        0.544375,
+        0.5625
+      ],
+      "pixels": [
+        871,
+        675
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W2 lower-right",
+      "world": [
+        52.508708,
+        0.985490799,
+        21.3646202087
+      ],
+      "photo": [
+        0.5725,
+        0.5625
+      ],
+      "pixels": [
+        916,
+        675
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W5 upper-left",
+      "world": [
+        52.508708,
+        2.4968438148,
+        12.6481285095
+      ],
+      "photo": [
+        0.67375,
+        0.5375
+      ],
+      "pixels": [
+        1078,
+        645
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W5 upper-right",
+      "world": [
+        52.508708,
+        2.4968438148,
+        10.3224000931
+      ],
+      "photo": [
+        0.69125,
+        0.5375
+      ],
+      "pixels": [
+        1106,
+        645
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W5 lower-left",
+      "world": [
+        52.508708,
+        1.091448307,
+        12.6481285095
+      ],
+      "photo": [
+        0.67375,
+        0.5583333333333333
+      ],
+      "pixels": [
+        1078,
+        670
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W5 lower-right",
+      "world": [
+        52.508708,
+        1.091448307,
+        10.3224000931
+      ],
+      "photo": [
+        0.69125,
+        0.5583333333333333
+      ],
+      "pixels": [
+        1106,
+        670
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    }
+  ],
+  "holdout": [
+    {
+      "label": "W1 upper-left",
+      "world": [
+        52.508708,
+        2.3797898293,
+        29.5219459534
+      ],
+      "photo": [
+        0.440625,
+        0.5333333333333333
+      ],
+      "pixels": [
+        705,
+        640
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W1 lower-right",
+      "world": [
+        52.508708,
+        0.9920070767,
+        27.3147754669
+      ],
+      "photo": [
+        0.480625,
+        0.5658333333333333
+      ],
+      "pixels": [
+        769,
+        679
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W3 upper-left",
+      "world": [
+        52.508708,
+        2.4177491665,
+        19.7527828217
+      ],
+      "photo": [
+        0.59125,
+        0.535
+      ],
+      "pixels": [
+        946,
+        642
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W3 lower-right",
+      "world": [
+        52.508708,
+        1.0375201702,
+        17.6997776031
+      ],
+      "photo": [
+        0.614375,
+        0.5616666666666666
+      ],
+      "pixels": [
+        983,
+        674
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W4 upper-left",
+      "world": [
+        52.508708,
+        2.4723289013,
+        15.7091302872
+      ],
+      "photo": [
+        0.64625,
+        0.5366666666666666
+      ],
+      "pixels": [
+        1034,
+        644
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W4 lower-right",
+      "world": [
+        52.508708,
+        1.0771260262,
+        13.5304193497
+      ],
+      "photo": [
+        0.66125,
+        0.5591666666666667
+      ],
+      "pixels": [
+        1058,
+        671
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    }
+  ],
+  "uncertainValidation": [
+    {
+      "label": "Veranda garden-end front roof tip",
+      "world": [
+        49.133709,
+        2.91,
+        34.01
+      ],
+      "pixels": [
+        555,
+        604
+      ],
+      "photo": [
+        0.346875,
+        0.5033333333333333
+      ],
+      "pixelUncertainty": 8,
+      "reason": "Medium confidence silhouette; exclude from fitting unless overlay confirms exact tip."
+    },
+    {
+      "label": "Main high roof garden-end tip",
+      "world": [
+        52.083709,
+        4.46,
+        37.95
+      ],
+      "pixels": [
+        296,
+        527
+      ],
+      "photo": [
+        0.185,
+        0.43916666666666665
+      ],
+      "pixelUncertainty": 6,
+      "reason": "Likely high courtyard edge; validation only."
+    }
+  ],
+  "notes": [
+    "Fit points are visually marked estimates, not a field survey or known camera calibration.",
+    "Window corner estimates can be biased by frames/grilles and model shape; allow 4px marking uncertainty plus unknown model error.",
+    "Holdout corners deliberately excluded from fitting. Revert or reject a candidate if they or roof silhouette worsen.",
+    "Do not overwrite user browser-saved angles; present as reversible suggestion.",
+    "Model front door positions appear nonuniform and are deliberately excluded from fitting to avoid uncertain aperture identity.",
+    "Distant construction-end windows occupy about 25 pixels height, limiting precise corner marking. Accept only after multi-landmark visual review and heldout improvement."
+  ],
+  "status": "secondary visual cross-check only; manual marks preliminary, no saved camera change authorized by this evidence alone"
+}

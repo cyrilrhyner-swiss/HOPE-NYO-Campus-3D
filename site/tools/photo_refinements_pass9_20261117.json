@@ -1,0 +1,318 @@
+{
+  "wa27_0031": {
+    "reviewed": true,
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "wa27_0031",
+      "photoSha256": "fe09c6d335af17be51ef28e1882968a75bb230f21a8ccbce05de6db7109a726f",
+      "photoTitle": "Garden \u00b7 path and fence",
+      "eye": [
+        44.354309957510374,
+        1.8328474826999683,
+        50.87713851266498
+      ],
+      "yaw": -3.0003450445889897,
+      "el": 0.018327893858882352,
+      "dist": 7.248782730748792,
+      "fovDeg": 120,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T16:10:22.545Z",
+      "updatedAt": "2026-10-28T16:10:22.546Z",
+      "photoAspect": 1.3333333333333333,
+      "viewport": {
+        "width": 1393,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "fe09c6d335af17be51ef28e1882968a75bb230f21a8ccbce05de6db7109a726f",
+    "candidatePose": {
+      "geometryFrame": "V33",
+      "eye": [
+        49.628437319612125,
+        1.0500000000000003,
+        39.377813437457064
+      ],
+      "yaw": -3.191951929261166,
+      "el": -0.08737098205865752,
+      "dist": 7.248782730748792,
+      "fovDeg": 81.15418891970828,
+      "rollDeg": -1.0646691897630514
+    },
+    "notes": "Garden path and fence reviewed after the source-supported near soil/grass margin correction. The two gate-opening posts, distant T02 and broad curved foreground division now frame reasonably together. The camera is unchanged from the prior provisional pose. Low-held eye, flat ground, exact widths and the final blend remain estimates; the far path still bends too little and T02 is more exposed because foliage differs. Original camera and photo are retained.",
+    "review": {
+      "date": "2026-11-17",
+      "quality": "good",
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "cameraChanged": false,
+      "modelDetailRequired": "Bounded near soil/grass repair in hope-photo-garden-path.js",
+      "screenshot": "docs/qa/garden31-near-margin-pass9.jpg",
+      "priorQuality": "needs_work",
+      "nearGroundSourceChecks": [
+        "wa27_0031",
+        "oct26_garden",
+        "wa27_0028"
+      ],
+      "limits": [
+        "Far path remains too straight rather than bending left",
+        "T02 is more exposed because foliage is absent",
+        "Camera height, ground slope and exact margin widths are unmeasured"
+      ],
+      "priorDisplayPose": {
+        "geometryFrame": "V33",
+        "eye": [
+          49.628437319612125,
+          1.0500000000000003,
+          39.377813437457064
+        ],
+        "yaw": -3.191951929261166,
+        "el": -0.08737098205865752,
+        "dist": 7.248782730748792,
+        "fovDeg": 81.15418891970828,
+        "rollDeg": -1.0646691897630514
+      }
+    },
+    "fitEvidence": {
+      "standardProjection": false,
+      "fitAnchors": [
+        {
+          "name": "left fence opening post ground",
+          "worldV33": [
+            47.6,
+            0.0,
+            43.53217
+          ],
+          "sourceUV": [
+            0.303,
+            0.708
+          ],
+          "projectedUV": [
+            0.31082029938386163,
+            0.7043821925248415
+          ],
+          "errorPixels": [
+            12.512479014178624,
+            -4.341368970190196
+          ],
+          "errorPixelNorm": 13.244229521402547,
+          "fitWeight": 1
+        },
+        {
+          "name": "left post observed/partially obscured top",
+          "worldV33": [
+            47.6,
+            1.25,
+            43.53217
+          ],
+          "sourceUV": [
+            0.308,
+            0.5
+          ],
+          "projectedUV": [
+            0.3132902756002962,
+            0.5282068337266803
+          ],
+          "errorPixels": [
+            8.46444096047394,
+            33.84820047201637
+          ],
+          "errorPixelNorm": 34.89050638737074,
+          "fitWeight": 1
+        },
+        {
+          "name": "right fence opening post ground",
+          "worldV33": [
+            51.4,
+            0.0,
+            42.805142
+          ],
+          "sourceUV": [
+            0.767,
+            0.706
+          ],
+          "projectedUV": [
+            0.7666113571895137,
+            0.7351244047003183
+          ],
+          "errorPixels": [
+            -0.6218284967781429,
+            34.94928564038196
+          ],
+          "errorPixelNorm": 34.9548170850945,
+          "fitWeight": 1
+        },
+        {
+          "name": "right post observed/partially obscured top",
+          "worldV33": [
+            51.4,
+            1.25,
+            42.805142
+          ],
+          "sourceUV": [
+            0.762,
+            0.49
+          ],
+          "projectedUV": [
+            0.7548661336978437,
+            0.5097184723937713
+          ],
+          "errorPixels": [
+            -11.414186083450062,
+            23.662166872525603
+          ],
+          "errorPixelNorm": 26.27131106456001,
+          "fitWeight": 1
+        },
+        {
+          "name": "T02 right front fascia end",
+          "worldV33": [
+            55.70968,
+            3.03,
+            72.094617
+          ],
+          "sourceUV": [
+            0.604375,
+            0.525
+          ],
+          "projectedUV": [
+            0.6044750675472768,
+            0.5127592734993148
+          ],
+          "errorPixels": [
+            0.16010807564281748,
+            -14.688871800822234
+          ],
+          "errorPixelNorm": 14.689744360501194,
+          "fitWeight": 2
+        },
+        {
+          "name": "T02 right dark transom centre",
+          "worldV33": [
+            54.62968,
+            2.059,
+            72.738617
+          ],
+          "sourceUV": [
+            0.5925,
+            0.5379166666666667
+          ],
+          "projectedUV": [
+            0.588930642499336,
+            0.5310384227238633
+          ],
+          "errorPixels": [
+            -5.710972001062409,
+            -8.253892731364143
+          ],
+          "errorPixelNorm": 10.037028764419508,
+          "fitWeight": 2
+        }
+      ],
+      "holdoutAnchors": [
+        {
+          "name": "adjacent dark transom centre",
+          "worldV33": [
+            53.70968,
+            2.059,
+            72.738617
+          ],
+          "sourceUV": [
+            0.584375,
+            0.5375
+          ],
+          "projectedUV": [
+            0.5766453421609647,
+            0.5313678156116591
+          ],
+          "errorPixels": [
+            -12.36745254245637,
+            -7.358621266009013
+          ],
+          "errorPixelNorm": 14.391080200126417
+        },
+        {
+          "name": "right breeze-block centre",
+          "worldV33": [
+            54.62968,
+            2.56,
+            72.69
+          ],
+          "sourceUV": [
+            0.5925,
+            0.5325
+          ],
+          "projectedUV": [
+            0.5887867249318104,
+            0.5221468284811092
+          ],
+          "errorPixels": [
+            -5.941240109103418,
+            -12.423805822668976
+          ],
+          "errorPixelNorm": 13.771321111404045
+        },
+        {
+          "name": "adjacent breeze-block centre",
+          "worldV33": [
+            53.70968,
+            2.56,
+            72.69
+          ],
+          "sourceUV": [
+            0.584375,
+            0.5325
+          ],
+          "projectedUV": [
+            0.5764998968257754,
+            0.5224886718754481
+          ],
+          "errorPixels": [
+            -12.600165078759318,
+            -12.013593749462226
+          ],
+          "errorPixelNorm": 17.40949725836745
+        },
+        {
+          "name": "right long privacy-screen mint coping below the dark transom",
+          "worldV33": [
+            54.629682,
+            1.77,
+            71.454617
+          ],
+          "sourceUV": [
+            0.5925,
+            0.54
+          ],
+          "projectedUV": [
+            0.5917354735968534,
+            0.5355732061616747
+          ],
+          "errorPixels": [
+            -1.2232422450345837,
+            -5.312152605990406
+          ],
+          "errorPixelNorm": 5.45117298380522,
+          "identityLimit": "Coping depth/occlusion uncertain; this is a separate height consistency check, not a surveyed control."
+        }
+      ]
+    }
+  }
+}

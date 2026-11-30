@@ -1,0 +1,11 @@
+'use strict';
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const html=fs.readFileSync('dist/index.html','utf8'),src=html.match(/<script id="rainwater-model">([\s\S]*?)<\/script>/)[1],c={window:{},Math,Number,Map,Float32Array};vm.createContext(c);vm.runInContext(src,c);const m=c.window.HopeRainModel;
+assert.deepEqual(JSON.parse(JSON.stringify(m.getStorage().capacities)),{RT01:5000,RT02:3000,RT03:3000});
+m.configureStorage({initial:{RT01:50},dailyUse:0});let r=m.storageResult('RT01',0);assert.equal(r.stored,2500);assert.equal(r.excess,0);
+m.configureStorage({capacities:{RT01:1000},initial:{RT01:50},runoff:.8,hours:24,dailyUse:300});r=m.storageResult('RT01',10);assert(Math.abs((500+r.inflow)-(r.stored+r.excess+r.used))<1e-7,'conservation of water');assert.equal(r.used,100);
+let start=m.storageResult('RT01',10,0);assert.equal(start.stored,500);assert.equal(start.excess,0);
+m.configureStorage({initial:{RT01:0},hours:24,dailyUse:50000});r=m.storageResult('RT01',0);assert.equal(r.stored,0);assert(r.unmet>0);assert.equal(r.used,0);
+m.configureStorage({runoff:5,hours:-9,dailyUse:-1,initial:{RT01:150},capacities:{RT01:NaN}});const s=m.getStorage();assert.equal(s.runoff,1);assert.equal(s.hours,.1);assert.equal(s.dailyUse,0);assert.equal(s.initial.RT01,100);assert.equal(s.capacities.RT01,1000);
+assert(html.includes('Potential tank storage · scenario inputs'));assert(!html.includes('l filled /'));
+console.log('PASS: rain tank defaults, starting volumes, use, event duration, water balance, capacity overflow and invalid input bounds.');

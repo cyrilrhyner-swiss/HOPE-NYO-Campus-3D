@@ -1,0 +1,190 @@
+/* The existing photo dialog provides focus handling, scroll lock and its close control. */
+#v28PhotoGallery #v28GalleryGrid.hope-places-open {
+  --place-line: #cbd8ce;
+  --place-ink: #163f32;
+  --place-muted: #526b60;
+  display: block;
+  padding: 0 clamp(.85rem, 2.2vw, 1.55rem) 1.25rem;
+  color: var(--place-ink);
+  scroll-padding-block: 1rem;
+}
+.hope-places-open * {box-sizing: border-box}
+.hope-place-bar {display: flex; align-items: flex-start; gap: 1rem; padding-block: .75rem}
+.hope-place-filters {flex: 1; min-width: 0}
+.hope-place-filters > summary, .hope-place-tools > summary {
+  width: fit-content;
+  cursor: pointer;
+  padding: .55rem .3rem;
+  min-height: 2.65rem;
+  color: var(--place-ink);
+  font-weight: 650;
+  line-height: 1.5;
+}
+.hope-place-filters > summary {margin-inline-start: auto}
+.hope-place-filter-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .65rem;
+  padding: .65rem 0 .2rem;
+}
+.hope-place-filter {flex: 1 1 9rem; min-width: 0; color: var(--place-muted)}
+.hope-place-filter > span {display: block; margin-bottom: .25rem; font-size: .875rem}
+.hope-place-filter select {
+  width: 100%;
+  max-width: 100%;
+  height: 2.75rem;
+  border: solid 1px #9caf9f;
+  border-radius: .45rem;
+  padding: .25rem .45rem;
+  background-color: white;
+  color: var(--place-ink);
+  font: inherit;
+}
+.hope-place-cards, .hope-place-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: .8rem;
+  align-items: stretch;
+}
+.hope-place-card, .hope-place-photo-item {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--place-line);
+  border-radius: .7rem;
+  background: #fff;
+}
+.hope-places-open button {font: inherit; cursor: pointer}
+.hope-place-card, .hope-place-photo, .hope-place-secondary {
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  color: var(--place-ink);
+  font: inherit;
+  text-align: start;
+}
+.hope-place-photo, .hope-place-secondary {
+  background: white;
+  border: 0;
+}
+.hope-place-card:hover, .hope-place-photo-item:hover {
+  border-color: #779e87;
+}
+.hope-place-card:hover strong, .hope-place-photo:hover .hope-place-photo-name,
+.hope-place-secondary:hover .hope-place-photo-name {text-decoration: underline}
+.hope-place-card > img {
+  display: block;
+  width: 100%;
+  height: clamp(5.8rem, 13vh, 7.8rem);
+  background: #e7eee7;
+  object-fit: cover;
+}
+.hope-place-caption {display: flex; flex-direction: column; gap: .2rem; padding: .65rem .8rem .75rem}
+.hope-place-caption strong {font-size: 1rem; line-height: 1.23; font-weight: 680}
+.hope-place-count {color: var(--place-muted); font-size: .875rem; line-height: 1.3}
+.hope-place-photo-item {align-self: start}
+.hope-place-photo > img {
+  display: block;
+  width: 100%;
+  height: clamp(6rem, 18vh, 9rem);
+  object-fit: contain;
+  background: #e7eee7;
+}
+.hope-place-photo-name {
+  padding: .55rem .75rem;
+  font-size: .94rem;
+  line-height: 1.35;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.hope-place-secondary {align-items: center; flex-direction: row}
+.hope-place-secondary > img {
+  display: block;
+  margin-inline-start: .65rem;
+  width: 32%;
+  height: 3.5rem;
+  object-fit: contain;
+  background: #e7eee7;
+}
+.hope-place-secondary .hope-place-photo-name {font-weight: 500; font-size: .875rem; flex: 1; min-width: 0}
+.hope-place-alternate {padding-block: .1rem .6rem}
+.hope-place-alternate[hidden] {display: none}
+.hope-place-pair {
+  display: block;
+  min-height: 2.65rem;
+  width: 100%;
+  padding: .35rem .75rem;
+  border: none;
+  border-top: 1px solid var(--place-line);
+  background: #f4f8f3;
+  color: var(--place-ink);
+  font-size: .875rem;
+  text-align: start;
+}
+.hope-place-pair::after {
+  content: '';
+  display: inline-block;
+  margin-inline-start: .55em;
+  width: .4em;
+  height: .4em;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  vertical-align: .16em;
+  transform: rotate(45deg);
+}
+.hope-place-pair[aria-expanded="true"]::after {transform: rotate(225deg); vertical-align: -.05em}
+.hope-place-section {margin-bottom: 1.3rem}
+.hope-place-section h3 {
+  margin: .2rem 0 .55rem;
+  color: var(--place-ink);
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+.hope-place-back, .hope-place-action, .hope-place-link {
+  flex: none;
+  padding: .45rem .7rem;
+  min-height: 2.75rem;
+  color: var(--place-ink);
+  background: white;
+  border: 1px solid #aebfb2;
+  border-radius: .45rem;
+}
+.hope-place-back::before {
+  content: '';
+  display: inline-block;
+  width: .4rem;
+  height: .4rem;
+  margin-inline-end: .6rem;
+  border-left: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  vertical-align: .1rem;
+  transform: rotate(45deg);
+}
+.hope-place-link {border-color: transparent; text-decoration: underline; background: transparent}
+.hope-place-tools {margin-top: 1.1rem; padding-top: .3rem; border-top: 1px solid var(--place-line)}
+.hope-place-actions {display: flex; flex-wrap: wrap; gap: .5rem; padding: .25rem 0}
+.hope-place-empty {padding: .65rem 0 1.2rem}
+.hope-place-empty p {margin: 0 0 .65rem; color: var(--place-muted)}
+#v28PhotoGallery .hope-places-open :focus-visible {outline-offset: -3px}
+@media (max-width: 600px) {
+  .hope-place-bar {gap: .5rem}
+  .hope-place-cards {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem}
+  .hope-place-card > img {height: 5.8rem}
+  .hope-place-caption {padding: .55rem .6rem .7rem}
+  .hope-place-filter {flex-basis: 100%}
+  .hope-place-filter-fields {gap: .45rem}
+  .hope-place-bar:has(.hope-place-filters[open]) {flex-wrap: wrap}
+  .hope-place-bar:has(.hope-place-filters[open]) .hope-place-filters {flex-basis: 100%}
+}
+@media (max-width: 480px) {
+  .hope-place-photos {grid-template-columns: minmax(0, 1fr)}
+  .hope-place-photo > img {height: auto; max-height: 45svh; min-height: 3.5rem}
+}
+@media (max-width: 330px) {
+  .hope-place-cards {grid-template-columns: minmax(0, 1fr)}
+}
+
+#v28PhotoGallery:has(.hope-places-open) .v28-gallery-head .hope-manual-link {display:none}
+.hope-place-actions a.hope-place-action {display:inline-flex;align-items:center;text-decoration:none}

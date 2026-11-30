@@ -1,0 +1,32 @@
+{
+  "pass": 13,
+  "date": "2026-11-17",
+  "project_id": "private-reference-omitted",
+  "version_number": 167,
+  "version_id": "private-reference-omitted~private-reference-omitted",
+  "commit_sha": "001ede68e027534c5b30ea131c56d60270708b89",
+  "deployment_id": "private-reference-omitted",
+  "deployment_status": "succeeded",
+  "url": "https://hope-nyo-campus-3d.cyrilrhyner.chatgpt.site/",
+  "review": {"active": 80, "good": 65, "needs_work": 10, "unverified": 5, "percent_good": 81.25, "counts_changed": false},
+  "changes": [
+    "Exact omitted V33 X registration of office lighting room, lamp and wiring; authored record retained.",
+    "Provisional photo21 middle veranda post at X -7.68, with original source mesh retained hidden."
+  ],
+  "checks": [
+    "Office initialized-runtime registration and unrelated-geometry comparison passed.",
+    "Kitchen initialized-runtime comparison passed: 5066 unrelated meshes, cameras, openings and planting unchanged.",
+    "Real photo selection preserves original records and all reviewed camera defaults.",
+    "Published progress and per-photo statuses match the audit ledger.",
+    "Portable export preserves all 256 images and 85 saved views, including original JPEG inside the SVG wrapper.",
+    "Native source21 whole frame and neighboring source26/27 frames checked.",
+    "Live v167 kitchen comparison visually checked; 81.25%, 65/80 and Needs adjustment are visible."
+  ],
+  "proof": "docs/qa/pass13-published-kitchen-v167.jpg",
+  "limitations": [
+    "No newly good photo this pass; kitchen post station remains an approximate photo-based estimate.",
+    "Gate/B/TR07 constraints conflict; no gate, fence or tree relocation installed.",
+    "Cooking-room partition and flue wall remain unlocated.",
+    "Five woodland source identities/positions remain unverified."
+  ]
+}

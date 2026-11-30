@@ -1,0 +1,103 @@
+{
+  "photoKey": "wa27_0009",
+  "reviewed": true,
+  "geometryFrame": "V33",
+  "originalRecord": {
+    "geometryFrame": "V33",
+    "photoKey": "wa27_0009",
+    "photoSha256": "3f3e288630707bc6950b435e53f7940e881bced579f670c2673e47d6430df1dc",
+    "photoTitle": "Block B teacher room \u00b7 doorway",
+    "eye": [
+      18.007012490210446,
+      1.5835464608934404,
+      8.604123455967242
+    ],
+    "yaw": -2.037010317257823,
+    "el": 0.04622520189528817,
+    "dist": 2.8900692033236868,
+    "fovDeg": 75,
+    "rollDeg": 0,
+    "notes": "",
+    "createdAt": "2026-10-28T15:41:35.701Z",
+    "updatedAt": "2026-10-28T15:41:35.702Z",
+    "photoAspect": 0.75,
+    "viewport": {
+      "width": 784,
+      "height": 1045
+    },
+    "viewState": {
+      "roof": true,
+      "roofA": true,
+      "roofB": true,
+      "roofNew": true,
+      "trees": true,
+      "photo": true,
+      "furniture": true,
+      "tanks": true,
+      "section": {
+        "enabled": false,
+        "axis": "y",
+        "value": 2.4,
+        "reverse": false,
+        "includeSite": false
+      }
+    }
+  },
+  "photoSha256": "3f3e288630707bc6950b435e53f7940e881bced579f670c2673e47d6430df1dc",
+  "candidatePose": {
+    "eye": [
+      18.35,
+      1.85,
+      8.65
+    ],
+    "yaw": -1.9222216235517466,
+    "el": 0.003768716426149616,
+    "dist": 2.8900692033236868,
+    "fovDeg": 105,
+    "rollDeg": 1.3976921308,
+    "geometryFrame": "V33"
+  },
+  "notes": "Reviewed Block B teacher-room threshold camera. Moving nearer the doorway reveals the photographed interior roof, fridge/TV group and desk/chair region. The green inner masonry reveal and blue exterior casing follow the source photograph; the30mm exterior finish depth is visually estimated. Exact exposed-steel, leaf details and furniture proportions remain approximate. Wall opening, door hinge/leaves, furniture inventory and original saved camera are retained.",
+  "review": {
+    "date": "2026-11-16",
+    "quality": "good",
+    "browserChecked": true,
+    "independentVisualReview": true,
+    "cameraOnly": false,
+    "localFinishCorrection": "hope-photo-teacher-b-reveal.js",
+    "screenshot": "docs/qa/teacherB-balanced-reveal-pass7-candidate.jpg",
+    "basis": [
+      "Correct near-threshold room view with photographed doorway opening and green inner lintel",
+      "Interior roof now visible below the door head rather than hidden from the earlier distant porch eye",
+      "Fridge and TV group near the source central region, desk/chair at right",
+      "Blue open-leaf edge remains at right without obscuring the useful room field"
+    ],
+    "limits": [
+      "Simplified exposed ceiling bars and open-leaf/glazing details",
+      "Furniture proportions and precise left-reveal/corner set-out remain approximate",
+      "The30mm outer blue finish depth and camera pose are photo-informed estimates, not surveyed dimensions"
+    ]
+  },
+  "physicalChecks": {
+    "fixedFrameEnvelopeX": [
+      18.585500717163086,
+      18.835500717163086
+    ],
+    "openingClearZ": [
+      8.585000038146973,
+      9.46500015258789
+    ],
+    "cameraXBeforeFixedCasingEnvelope": 0.23550071716308452,
+    "openLeafEnvelopeX": [
+      18.64550018310547,
+      19.523500442504883
+    ],
+    "cameraXBeforeOpenLeafEnvelope": 0.29550018310546733,
+    "source": "Actual initialized current V33 geometry and photo correction modules; source camera remains outside both fixed casing and open-leaf envelopes. Portrait camera sightlines and green finish were exercised in test_teacher_b_photo_reveal.cjs."
+  },
+  "validation": {
+    "runtimeTest": "tools/test_teacher_b_photo_reveal.cjs",
+    "result": "PASS: complete source buffers/colors, combined casing envelope/opening, saved cameras, furniture inventory, independent door settings, layer behavior, idempotence and true portrait-aspect interior rays preserved.",
+    "independentStaticReview": "PASS: bounded finish correction explicitly supported by original WA0009."
+  }
+}

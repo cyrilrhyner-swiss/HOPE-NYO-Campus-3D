@@ -1,0 +1,86 @@
+{
+  "version": 164,
+  "version_id": "private-reference-omitted~private-reference-omitted",
+  "deployment_id": "private-reference-omitted",
+  "status": "succeeded",
+  "deployedSourceCommit": "f419f80b7c6041873441130f341f23253031277c",
+  "url": "https://hope-nyo-campus-3d.cyrilrhyner.chatgpt.site/",
+  "activePhotos": 80,
+  "counts": {
+    "good": 65,
+    "needs_work": 10,
+    "unverified": 5
+  },
+  "confirmedGoodPercent": 81.25,
+  "newGood": [
+    "p_0515_0049",
+    "p_0518_0053",
+    "t01"
+  ],
+  "identityResolved": [
+    "p_0515_0049"
+  ],
+  "sourcePhotosAndRawCalibrationsPreserved": true,
+  "archivedPhotos": 41,
+  "extraArchivesInThisPass": 0,
+  "duplicateCheck": {
+    "photos": [
+      "p_0515_0049",
+      "p_0515_0052"
+    ],
+    "result": "Distinct viewpoints, retain both",
+    "report": "tools/pass12_woodland_duplicate_review.json",
+    "sourceContinuity": "44 strict inliers /41 unique source points confirm the same kitchen boundary; foreground parallax and weak photometric agreement reject identical capture/crop."
+  },
+  "subjectCorrection": {
+    "key": "p_0515_0049",
+    "title": "Kitchen boundary · banana plants · 0515-0049",
+    "entity": "kitchenForest",
+    "view": "v162KitchenBoundary49",
+    "originalBTitleAndSharedPresetsPreserved": true
+  },
+  "modelRepair": {
+    "subject": "T01 accessible-front doorway",
+    "rightJambShiftMetres": 0.44,
+    "revisedNominalOpeningMetres": 1.44,
+    "photoAngleDegrees": -15,
+    "normalOpenBasisDegrees": 60,
+    "originalT01BuffersRetained": 115,
+    "replacedSourceMeshesHiddenRecoverable": 22,
+    "outerBayRoofSideWallsFloorOtherDoorsUnchanged": true,
+    "dimensionsAndAnglePhotoInformedNotMeasured": true,
+    "physicalVoidAndLeafCollisionVerified": true,
+    "visitorStateRestorationVerified": true
+  },
+  "verification": {
+    "nativeLocalAndIndependentWholeFrameReview": true,
+    "publishedCameraChecks": "published-v164-camera-fields.json",
+    "finalScreenshot": "t01-published-v164.jpg",
+    "functionalTestsPassed": [
+      "tools/test_photo_identity_registration.cjs",
+      "tools/test_photo_position_review_pass11.cjs",
+      "tools/test_t01_aperture_pass12.cjs",
+      "tools/test_portable_export_v71.cjs"
+    ],
+    "additionalT01A1RegressionsPassed": [
+      "tools/test_baby_door_frame_pass8.cjs",
+      "tools/test_t01_photo_context_pass9.cjs"
+    ],
+    "portableExport": {
+      "scripts": 59,
+      "images": 256,
+      "savedViews": 85,
+      "exactBytesAndOrder": true,
+      "registeredHiresReferencePreserved": true
+    },
+    "sourceReconciliation": "Rebased the unpublished photo change onto the newer e8b48b72 source history. Its final file tree equals the original pass11 baseline; verified the rebased photo file tree equals the already tested26b655d6 change. No other net source changes overwritten."
+  },
+  "remainingLimits": [
+    "T01 sidewall depth, privacy-screen/access-gap and roof details remain approximate.",
+    "Kitchen49 collector/roof level, held-eye height and planting differ.",
+    "RT01 photo53 main roof/fascia about9% image-height low.",
+    "b remains obstructed or poorly framed under preserved user-plan tree placement.",
+    "Large gate-slide diagnostic fails an independent holdout and remains uninstalled.",
+    "Other office/storage/kitchen/video/flue and five woodland references remain needs_work or unverified."
+  ]
+}

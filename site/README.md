@@ -1,8 +1,12 @@
-# Privacy-safe V83 source snapshot
-
-All original raster images and direct Google Drive links were omitted. Photo views use a labelled vector placeholder. Geometry and simulation source derive from the exact V83 commit. Historical notes below describe the original photo-enabled source and are not claims that those images are included.
-
 # HOPE / NYO Campus 3D
+
+This directory is the reviewed GitHub export of Site version 308. The notes below describe the original Site at various points in its history. Photos, photo-derived pixel samples and project PDFs have been replaced with placeholders in this copy. The [V308 import record](../docs/IMPORT_V308.md) documents the included source, how to run it and the verification results.
+
+[Arbeitsplan und Fortschritt](docs/HOPE-3D-Arbeitsplan.md)
+
+## Current improvements · 8 November 2026
+
+Campus journeys, evacuation comparisons, airflow scenarios, scoped donor budget cards, photo-review checklists, automatic rendering quality and shareable views are described in [the current change record](docs/CAMPUS-IMPROVEMENTS-2026-11-08.md). Baseline: Site114, source `64e05b33c76f93513f1cd134577e4c9fc3629a06`. The geometry data is separately cached, while portable HTML embeds all required scripts, styles and photos. Older notes below record historical behavior.
 
 ## Navigation refinements · 31 October 2026
 

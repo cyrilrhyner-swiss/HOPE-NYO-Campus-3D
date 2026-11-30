@@ -1,0 +1,214 @@
+[
+  {
+    "key": "oct26_kitchen",
+    "inputs": [
+      {
+        "id": "v15OverlayEnabled",
+        "value": "on"
+      },
+      {
+        "id": "v15OverlayOpacity",
+        "value": "45"
+      },
+      {
+        "id": "v15Fov",
+        "value": "50.00"
+      },
+      {
+        "id": "v15Roll",
+        "value": "0.00"
+      },
+      {
+        "id": "v15Yaw",
+        "value": "133.31"
+      },
+      {
+        "id": "v15Tilt",
+        "value": "-4.62"
+      },
+      {
+        "id": "v15Eye0",
+        "value": "10.477"
+      },
+      {
+        "id": "v15Eye1",
+        "value": "1.620"
+      },
+      {
+        "id": "v15Eye2",
+        "value": "35.243"
+      },
+      {
+        "id": "v26Target0",
+        "value": "4.125"
+      },
+      {
+        "id": "v26Target1",
+        "value": "2.325"
+      },
+      {
+        "id": "v26Target2",
+        "value": "41.230"
+      }
+    ]
+  },
+  {
+    "key": "wa27_0027",
+    "inputs": [
+      {
+        "id": "v15OverlayEnabled",
+        "value": "on"
+      },
+      {
+        "id": "v15OverlayOpacity",
+        "value": "45"
+      },
+      {
+        "id": "v15Fov",
+        "value": "61.81"
+      },
+      {
+        "id": "v15Roll",
+        "value": "0.00"
+      },
+      {
+        "id": "v15Yaw",
+        "value": "121.79"
+      },
+      {
+        "id": "v15Tilt",
+        "value": "-4.63"
+      },
+      {
+        "id": "v15Eye0",
+        "value": "11.760"
+      },
+      {
+        "id": "v15Eye1",
+        "value": "2.006"
+      },
+      {
+        "id": "v15Eye2",
+        "value": "42.266"
+      },
+      {
+        "id": "v26Target0",
+        "value": "-4.976"
+      },
+      {
+        "id": "v26Target1",
+        "value": "3.600"
+      },
+      {
+        "id": "v26Target2",
+        "value": "52.639"
+      }
+    ]
+  },
+  {
+    "key": "oct26_passage",
+    "inputs": [
+      {
+        "id": "v15OverlayEnabled",
+        "value": "on"
+      },
+      {
+        "id": "v15OverlayOpacity",
+        "value": "45"
+      },
+      {
+        "id": "v15Fov",
+        "value": "96.00"
+      },
+      {
+        "id": "v15Roll",
+        "value": "0.00"
+      },
+      {
+        "id": "v15Yaw",
+        "value": "-98.00"
+      },
+      {
+        "id": "v15Tilt",
+        "value": "7.00"
+      },
+      {
+        "id": "v15Eye0",
+        "value": "47.484"
+      },
+      {
+        "id": "v15Eye1",
+        "value": "1.600"
+      },
+      {
+        "id": "v15Eye2",
+        "value": "7.400"
+      },
+      {
+        "id": "v26Target0",
+        "value": "55.660"
+      },
+      {
+        "id": "v26Target1",
+        "value": "0.586"
+      },
+      {
+        "id": "v26Target2",
+        "value": "8.549"
+      }
+    ]
+  },
+  {
+    "key": "oct26_kitchen_cooking",
+    "inputs": [
+      {
+        "id": "v15OverlayEnabled",
+        "value": "on"
+      },
+      {
+        "id": "v15OverlayOpacity",
+        "value": "45"
+      },
+      {
+        "id": "v15Fov",
+        "value": "39.47"
+      },
+      {
+        "id": "v15Roll",
+        "value": "0.00"
+      },
+      {
+        "id": "v15Yaw",
+        "value": "165.87"
+      },
+      {
+        "id": "v15Tilt",
+        "value": "14.65"
+      },
+      {
+        "id": "v15Eye0",
+        "value": "-3.000"
+      },
+      {
+        "id": "v15Eye1",
+        "value": "1.782"
+      },
+      {
+        "id": "v15Eye2",
+        "value": "49.600"
+      },
+      {
+        "id": "v26Target0",
+        "value": "-3.155"
+      },
+      {
+        "id": "v26Target1",
+        "value": "1.616"
+      },
+      {
+        "id": "v26Target2",
+        "value": "50.215"
+      }
+    ]
+  }
+]

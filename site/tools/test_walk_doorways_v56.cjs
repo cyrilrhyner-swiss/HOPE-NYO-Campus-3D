@@ -25,13 +25,30 @@ function parse(h,parent){for(const m of h.matchAll(/<([a-z0-9]+)\b([^>]*)>/gi)){
 function query(q){if(q.includes(' '))q=q.split(/\s+/).at(-1);if(q.startsWith('#'))return ids.has(q.slice(1))?[ids.get(q.slice(1))]:[];if(q.startsWith('[')){let m=q.match(/^\[([^=\]]+)(?:=["']?([^"'\]]+)["']?)?\]$/);if(m)return els.filter(e=>m[2]===undefined?Object.hasOwn(e.attrs,m[1]):e.attrs[m[1]]===m[2]);}if(q.startsWith('.'))return els.filter(e=>e.className.split(' ').includes(q.slice(1)));return []}
 document={getElementById:id=>ids.get(id)||null,createElement:t=>new El(t),querySelector:q=>query(q)[0]||null,querySelectorAll:query,addEventListener(){},removeEventListener(){},dispatchEvent(){},baseURI:'https://example.test/',body:new El('body'),head:new El('head'),documentElement:new El('html'),readyState:'complete',fullscreenElement:null};parse(html,document.body);document.documentElement._html=html;
 const localStorage={getItem:()=>null,setItem(){},removeItem(){}};let tasks=[];let context={console,document,localStorage,sessionStorage:localStorage,navigator:{userAgent:'Node test',maxTouchPoints:0},location:{href:'https://example.test/',origin:'https://example.test',protocol:'https:'},performance:{now:()=>1},atob:s=>Buffer.from(s,'base64').toString('binary'),btoa:s=>Buffer.from(s,'binary').toString('base64'),TextDecoder,TextEncoder,URL,URLSearchParams,Blob,Float32Array,Uint8Array,Uint32Array,Float64Array,ArrayBuffer,Math,Date,Map,Set,JSON,Number,requestAnimationFrame:f=>{tasks.push(f);return tasks.length},cancelAnimationFrame(){},setTimeout(){return 1},clearTimeout(){},setInterval(){return 1},clearInterval(){},Image:class{set src(v){this._src=v}addEventListener(){}},CustomEvent:class{constructor(type,init){this.type=type;Object.assign(this,init)}},ResizeObserver:class{observe(){}},MutationObserver:class{observe(){}},devicePixelRatio:1,innerWidth:1200,innerHeight:800,matchMedia:()=>({matches:false,addEventListener(){}}),addEventListener(){},removeEventListener(){},dispatchEvent(){},getComputedStyle:()=>({display:'block',getPropertyValue:()=>''}),confirm:()=>false,alert(){}};context.window=context;context.globalThis=context;vm.createContext(context);
-const scripts=[...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m=>!m[1].includes('application/json')).map(m=>m[2]);
-for(let i=0;i<scripts.length;i++){try{vm.runInContext(i===4?scripts[i].replace("Object.assign(v8Info,{version:'V13',date:'2026-10-22',trees:", "window.__treeWalk=walkBlocked;Object.assign(v8Info,{version:'V13',date:'2026-10-22',trees:").replace(/\}\)\(\);\s*$/, 'redrawNow=()=>{};v8Wake=()=>{};window.__audit={meshes,canRender,buildWalkBarriers,moveNavigationEye,v9FacadeRegistration,v11RearDoorData,v45BWoodlandDoorData,blocked:(x,z)=>walkBlocked(x,z),v13TreeInventory,v13PriorWalkBlocked,v13TreesAreVisible,nav,hopeCpuRoom,hopeRoomIndex,hopeSourcePositions,hopeRoomPowers,hopeWindowPower,FS,state,hopeLampGeometry,hopeLightRooms};})();'):scripts[i],context,{timeout:30000,filename:'hope-script-'+i+'.js'})}catch(e){console.error(e.stack);process.exit(1)}}
+const scripts=[...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m=>!m[1].includes('application/json')).map(require('./model-script-source.cjs'));
+for(let i=0;i<scripts.length;i++){try{vm.runInContext(scripts[i].includes('window.HopeRainUI.init({')?scripts[i].replace("Object.assign(v8Info,{version:'V13',date:'2026-10-22',trees:", "window.__treeWalk=walkBlocked;Object.assign(v8Info,{version:'V13',date:'2026-10-22',trees:").replace(/\}\)\(\);\s*$/, 'redrawNow=()=>{};v8Wake=()=>{};window.__audit={meshes,canRender,buildWalkBarriers,moveNavigationEye,v9FacadeRegistration,v11RearDoorData,v45BWoodlandDoorData,blocked:(x,z)=>walkBlocked(x,z),v13TreeInventory,v13PriorWalkBlocked,v13TreesAreVisible,nav,hopeCpuRoom,hopeRoomIndex,hopeSourcePositions,hopeRoomPowers,hopeWindowPower,FS,state,hopeLampGeometry,hopeLightRooms};})();'):scripts[i],context,{timeout:30000,filename:'hope-script-'+i+'.js'})}catch(e){console.error(e.stack);process.exit(1)}}
 console.log('All five complete scripts initialized with original mesh data.');
 
 
 
 const a=context.__audit,assert=require('node:assert/strict');a.state.existing=true;a.state.proposed=true;a.state.trees=false;a.state.furniture=false;a.nav.eye=[15,1.72,18];
+function expectHeight(id,bottom,top){
+ const mesh=a.meshes.find(part=>part.id===id);
+ assert(mesh,id+' is present');
+ let low=Infinity,high=-Infinity;
+ for(let i=1;i<mesh.raw.length;i+=6){
+  low=Math.min(low,mesh.raw[i]);high=Math.max(high,mesh.raw[i]);
+ }
+ assert(Math.abs(low-bottom)<.00001&&Math.abs(high-top)<.00001,id+' height');
+}
+for(const mode of ['open','closed']){
+ const rear='EX-A-V11-REAR-DOOR-2-WALL-LEAF-'+mode;
+ expectHeight(rear+'-LOWER-PANEL',.13,1.15);
+ expectHeight(rear+'-MID-RAIL',1.12,1.18);
+ expectHeight(rear+'-UPPER-GLAZING',1.15,2.36);
+ expectHeight(rear+'-HANDLE',.94,1.03);
+ for(const i of [0,1])expectHeight('EX-A-V11-REAR-DOOR-'+i+'-WALL-LEAF-'+mode+'-LOWER-PANEL',.13,1);
+}
 const doors=[];
 for(const [i,d] of a.v45BWoodlandDoorData.entries())doors.push({name:'B-front-'+i,x:15.09,z:(d[0]+d[1])/2,axis:'x'});
 for(const [i,d] of a.v9FacadeRegistration.doors.entries())doors.push({name:'A-front-'+i,x:52.623709,z:(d[0]+d[2])/2,axis:'x'});

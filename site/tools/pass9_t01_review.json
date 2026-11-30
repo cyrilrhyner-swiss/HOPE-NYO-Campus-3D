@@ -1,0 +1,788 @@
+{
+  "date": "2026-11-17",
+  "photoKey": "t01",
+  "decision": "Retain needs_work; preserve the existing reviewed camera and all geometry. Correct only the source-observed open leaf state while this photo is selected.",
+  "originalRecord": {
+    "photoKey": "t01",
+    "photoSha256": "fd67477f3f953d50983599bd8977b42df960480dac068f49ee017b40367717ed",
+    "photoTitle": "T-01 \u00b7 main toilets and screened entrance",
+    "eye": [
+      37.60700582219813,
+      1.999581231400731,
+      37.00800265522629
+    ],
+    "yaw": 2.403163323308462,
+    "el": 0.05610045618863861,
+    "dist": 2.647726866228141,
+    "fovDeg": 70,
+    "rollDeg": 0,
+    "notes": "",
+    "createdAt": "2026-10-23T07:51:39.647Z",
+    "updatedAt": "2026-10-23T07:51:39.648Z",
+    "photoAspect": 1.3333333333333333,
+    "viewport": {
+      "width": 1393,
+      "height": 1045
+    },
+    "viewState": {
+      "roof": true,
+      "roofA": true,
+      "roofB": true,
+      "roofNew": true,
+      "trees": true,
+      "photo": true,
+      "furniture": true,
+      "tanks": true,
+      "section": {
+        "enabled": false,
+        "axis": "y",
+        "value": 2.4,
+        "reverse": false,
+        "includeSite": false
+      }
+    }
+  },
+  "sourcePhotos": {
+    "t01": {
+      "path": "dist/assets/media/fd67477f3f953d50983599bd8977b42df960480dac068f49ee017b40367717ed.jpg",
+      "sha256": "fd67477f3f953d50983599bd8977b42df960480dac068f49ee017b40367717ed",
+      "size": [
+        2560,
+        1920
+      ]
+    },
+    "p_0520_0097": {
+      "path": "dist/assets/media/9b6557123f1dacb70212f65b517962d244aa78722d610d9435e00fd583c9ec5e.jpg",
+      "sha256": "9b6557123f1dacb70212f65b517962d244aa78722d610d9435e00fd583c9ec5e",
+      "size": [
+        2560,
+        1920
+      ]
+    },
+    "p_0520_0022": {
+      "path": "dist/assets/media/7ea9871a88cb87afd34e2e6e275a255508bf849139bbc7b8741cd68993f553ee.jpg",
+      "sha256": "7ea9871a88cb87afd34e2e6e275a255508bf849139bbc7b8741cd68993f553ee",
+      "size": [
+        2560,
+        1920
+      ]
+    },
+    "p_0520_0030": {
+      "path": "dist/assets/media/437718012ae0c93884a567f21591d6b16078c953c6d3a956546bc3854e0eb37b.jpg",
+      "sha256": "437718012ae0c93884a567f21591d6b16078c953c6d3a956546bc3854e0eb37b",
+      "size": [
+        2560,
+        1920
+      ]
+    }
+  },
+  "currentReviewedPoseRetained": {
+    "eye": [
+      46.35353296710809,
+      1.800187476563895,
+      34.46546750165159
+    ],
+    "yaw": 2.15,
+    "el": -0.05,
+    "fovDeg": 70,
+    "rollDeg": 0,
+    "dist": 9,
+    "geometryFrame": "V33"
+  },
+  "projection": {
+    "standard": false,
+    "aspect": 1.3333333333333333,
+    "geometryFrame": "V33"
+  },
+  "sourceFindings": {
+    "t01": "The close May98 source shows the labelled cubicle green leaf angled/ajar, with a visible free edge and near panel, beside the screened recessed three-door entrance. Roof and side/front masonry are independently visible.",
+    "p_0520_0022_and_p_0520_0030": "Independent courtyard views show the same entrance face nearly front-on. The visible right strip appears narrower relative to the green doorway/leaf than the current model. These images support investigating entrance set-out, but their partly open leaf silhouette must not be confused with a measured aperture.",
+    "p_0520_0097": "Independent opposite/rear view establishes the plain side wall, rear green doorway, roof and downpipe context. It does not show the front aperture and cannot independently determine its width.",
+    "caution": "The source photos do not establish a measured opening width or a certified accessible configuration. Apparent leaf width, projected frame width and actual structural aperture are separate quantities."
+  },
+  "geometryEvidence": {
+    "overallFootprint": "R28D building_bounds.T01_shared_toilets=[34.130857,36.98553,43.530857,41.78553], preserved.",
+    "currentApertureX": [
+      41.596094,
+      42.596094
+    ],
+    "currentRightWallRunX": [
+      42.596094,
+      43.530857
+    ],
+    "actualRenderedRightWallBounds": [
+      42.596092224121094,
+      0.0,
+      36.9055290222168,
+      43.61085510253906,
+      2.6500000953674316,
+      37.065528869628906
+    ],
+    "setoutProvenance": "The source code labels T01 a user-proposed internal arrangement, R23 WC walls/openings indicative, and the photo refinement schematic with dimensions and opening interpretation estimated. No independent field measurement proving the1.0m width was located in this checkout. This does not justify changing it from a single perspective ratio.",
+    "proposedGeometryChange": null,
+    "whyNoWidening": "A partly open leaf changes the visible green polygon width; the two farther front views are not reliable aperture measurements without separating fixed jambs from that leaf. Camera-only joint fitting also exposes broader screen/roof/cubicle proportion conflicts. No opening or footprint was forced to make a camera pass."
+  },
+  "implementedPhotoContext": {
+    "owner": "root",
+    "photo": "t01",
+    "requestedStates": {
+      "t01-wide": true
+    },
+    "existingEstimatedSwingDegrees": 60,
+    "noAngleChange": true,
+    "previousStateRestoredOnExitOrPhotoSwitch": true,
+    "note": "This supplies the photographed open state while retaining the pre-existing modeled60-degree estimate. It does not validate that exact angle."
+  },
+  "actualRuntimeLeafEvidence": {
+    "sourceClosed": [
+      {
+        "id": "R28-T01-ENTRY-GREEN-LOWER-V53-33-ALT",
+        "bounds": [
+          41.616092681884766,
+          0.029999999329447746,
+          36.985530853271484,
+          42.57609176635742,
+          1.5800000429153442,
+          36.985530853271484
+        ]
+      },
+      {
+        "id": "R28-T01-ENTRY-GREEN-UPPER-LEFT-V53-34-ALT",
+        "bounds": [
+          42.366092681884766,
+          1.5800000429153442,
+          36.98552703857422,
+          42.57609176635742,
+          1.9800000190734863,
+          36.985530853271484
+        ]
+      },
+      {
+        "id": "R28-T01-ENTRY-GREEN-UPPER-RIGHT-V53-35-ALT",
+        "bounds": [
+          41.616092681884766,
+          1.5800000429153442,
+          36.985530853271484,
+          41.82609558105469,
+          1.9800000190734863,
+          36.985530853271484
+        ]
+      },
+      {
+        "id": "R28-T01-ENTRY-GREEN-HEAD-V53-36-ALT",
+        "bounds": [
+          41.82609558105469,
+          1.8799999952316284,
+          36.98552703857422,
+          42.366092681884766,
+          1.9800000190734863,
+          36.985530853271484
+        ]
+      }
+    ],
+    "sourceOpen": [
+      {
+        "id": "R28-T01-ENTRY-GREEN-LOWER-V53-33",
+        "bounds": [
+          42.10609436035156,
+          0.029999999329447746,
+          36.13682556152344,
+          42.58609390258789,
+          1.5800000429153442,
+          36.96820831298828
+        ]
+      },
+      {
+        "id": "R28-T01-ENTRY-GREEN-UPPER-LEFT-V53-34",
+        "bounds": [
+          42.48109436035156,
+          1.5800000429153442,
+          36.78634262084961,
+          42.58609390258789,
+          1.9800000190734863,
+          36.96820831298828
+        ]
+      },
+      {
+        "id": "R28-T01-ENTRY-GREEN-UPPER-RIGHT-V53-35",
+        "bounds": [
+          42.10609436035156,
+          1.5800000429153442,
+          36.13682556152344,
+          42.21109390258789,
+          1.9800000190734863,
+          36.31869125366211
+        ]
+      },
+      {
+        "id": "R28-T01-ENTRY-GREEN-HEAD-V53-36",
+        "bounds": [
+          42.21109390258789,
+          1.8799999952316284,
+          36.31869125366211,
+          42.48109436035156,
+          1.9800000190734863,
+          36.78634262084961
+        ]
+      }
+    ],
+    "defaultBeforeContext": false,
+    "openedByTest": true
+  },
+  "rejectedCameraTrials": [
+    {
+      "status": "rejected; no default installed",
+      "kind": "Fixed architecture only; open-leaf corners held out",
+      "candidatePose": {
+        "geometryFrame": "V33",
+        "eye": [
+          44.66377458260243,
+          1.2074795139888748,
+          34.724597215024275
+        ],
+        "yaw": 2.3589790232530503,
+        "el": -0.10541244209872504,
+        "fovDeg": 63.82364544353777,
+        "rollDeg": 2.462233357926741,
+        "dist": 9
+      },
+      "rmsAspectNormalized": 0.06800583081278497,
+      "approximateSourceAnchorPairs": [
+        [
+          "screen right coping",
+          [
+            39.98,
+            1.58,
+            36.89553
+          ],
+          [
+            922,
+            978
+          ]
+        ],
+        [
+          "screen right base",
+          [
+            39.98,
+            0.02,
+            36.89553
+          ],
+          [
+            911,
+            1634
+          ]
+        ],
+        [
+          "wide front left top",
+          [
+            41.050857,
+            2.65,
+            36.90553
+          ],
+          [
+            1075,
+            476
+          ]
+        ],
+        [
+          "wide front left base",
+          [
+            41.050857,
+            0.02,
+            36.90553
+          ],
+          [
+            1055,
+            1738
+          ]
+        ],
+        [
+          "wide front right top",
+          [
+            43.610857,
+            2.65,
+            36.90553
+          ],
+          [
+            1770,
+            233
+          ]
+        ],
+        [
+          "wide front right base",
+          [
+            43.610857,
+            0.22,
+            36.90553
+          ],
+          [
+            1790,
+            1856
+          ]
+        ],
+        [
+          "wide right rear base",
+          [
+            43.610857,
+            0.22,
+            41.86553
+          ],
+          [
+            2208,
+            1571
+          ]
+        ],
+        [
+          "roof front left corner",
+          [
+            33.830857,
+            2.9,
+            36.68553
+          ],
+          [
+            166,
+            674
+          ]
+        ],
+        [
+          "roof rear right corner",
+          [
+            43.830857,
+            3.251,
+            42.08553
+          ],
+          [
+            2460,
+            653
+          ]
+        ]
+      ],
+      "roofLineAnchors": [
+        [
+          [
+            43.830857,
+            2.9,
+            36.68553
+          ],
+          [
+            [
+              166,
+              674
+            ],
+            [
+              1400,
+              0
+            ]
+          ]
+        ],
+        [
+          [
+            43.830857,
+            3.07,
+            39.38553
+          ],
+          [
+            [
+              2117,
+              0
+            ],
+            [
+              2460,
+              653
+            ]
+          ]
+        ]
+      ],
+      "projectedSourcePixels": [
+        [
+          710.072590383493,
+          979.6802080343863
+        ],
+        [
+          668.221719336452,
+          1489.797112222591
+        ],
+        [
+          922.2965112237239,
+          577.8713017160552
+        ],
+        [
+          853.3222525796151,
+          1571.8044768404084
+        ],
+        [
+          1814.4921818488988,
+          224.37381382501405
+        ],
+        [
+          1803.7277589492578,
+          1851.1220838531642
+        ],
+        [
+          2426.4115349171293,
+          1442.7964299121486
+        ],
+        [
+          225.90990253139253,
+          791.1409417145239
+        ],
+        [
+          2478.537530630008,
+          645.4080020461759
+        ]
+      ],
+      "reason": "Whole-frame fixed masonry, roof and screen holdouts conflict by roughly100\u2013380px in the2560x1920 source. Fitting the leaf alone would obscure the architecture disagreement.",
+      "openLeafHoldouts": [
+        {
+          "name": "free top",
+          "world": [
+            42.106094,
+            1.98,
+            36.136825
+          ],
+          "source": [
+            1190,
+            754
+          ],
+          "projected": [
+            852.1534691507155,
+            687.2933965313922
+          ]
+        },
+        {
+          "name": "hinge top",
+          "world": [
+            42.586094,
+            1.98,
+            36.968209
+          ],
+          "source": [
+            1580,
+            712
+          ],
+          "projected": [
+            1343.1964596501123,
+            741.8184250300242
+          ]
+        },
+        {
+          "name": "free base",
+          "world": [
+            42.106094,
+            0.03,
+            36.136825
+          ],
+          "source": [
+            1195,
+            1809
+          ],
+          "projected": [
+            771.0364457529681,
+            1786.823629330971
+          ]
+        },
+        {
+          "name": "hinge base",
+          "world": [
+            42.586094,
+            0.03,
+            36.968209
+          ],
+          "source": [
+            1600,
+            1900
+          ],
+          "projected": [
+            1303.587894038725,
+            1751.0201110371136
+          ]
+        }
+      ]
+    },
+    {
+      "status": "rejected; no default installed",
+      "kind": "Joint fixed architecture and existing60-degree open-leaf corners",
+      "candidatePose": {
+        "geometryFrame": "V33",
+        "eye": [
+          44.19407708363953,
+          1.187243837837238,
+          34.17316898074891
+        ],
+        "yaw": 2.4325771349337604,
+        "el": -0.12082625323761984,
+        "fovDeg": 63.413801334874464,
+        "rollDeg": 0.3889367741699605,
+        "dist": 9
+      },
+      "rmsAspectNormalized": 0.07711173171762965,
+      "approximateSourceAnchorPairs": [
+        [
+          "screen right coping",
+          [
+            39.98,
+            1.58,
+            36.89553
+          ],
+          [
+            922,
+            978
+          ]
+        ],
+        [
+          "screen right base",
+          [
+            39.98,
+            0.02,
+            36.89553
+          ],
+          [
+            911,
+            1634
+          ]
+        ],
+        [
+          "wide front left top",
+          [
+            41.050857,
+            2.65,
+            36.90553
+          ],
+          [
+            1075,
+            476
+          ]
+        ],
+        [
+          "wide front left base",
+          [
+            41.050857,
+            0.02,
+            36.90553
+          ],
+          [
+            1055,
+            1738
+          ]
+        ],
+        [
+          "wide front right top",
+          [
+            43.610857,
+            2.65,
+            36.90553
+          ],
+          [
+            1770,
+            233
+          ]
+        ],
+        [
+          "wide front right base",
+          [
+            43.610857,
+            0.22,
+            36.90553
+          ],
+          [
+            1790,
+            1856
+          ]
+        ],
+        [
+          "wide right rear base",
+          [
+            43.610857,
+            0.22,
+            41.86553
+          ],
+          [
+            2208,
+            1571
+          ]
+        ],
+        [
+          "roof front left corner",
+          [
+            33.830857,
+            2.9,
+            36.68553
+          ],
+          [
+            166,
+            674
+          ]
+        ],
+        [
+          "roof rear right corner",
+          [
+            43.830857,
+            3.251,
+            42.08553
+          ],
+          [
+            2460,
+            653
+          ]
+        ]
+      ],
+      "roofLineAnchors": [
+        [
+          [
+            43.830857,
+            2.9,
+            36.68553
+          ],
+          [
+            [
+              166,
+              674
+            ],
+            [
+              1400,
+              0
+            ]
+          ]
+        ],
+        [
+          [
+            43.830857,
+            3.07,
+            39.38553
+          ],
+          [
+            [
+              2117,
+              0
+            ],
+            [
+              2460,
+              653
+            ]
+          ]
+        ]
+      ],
+      "projectedSourcePixels": [
+        [
+          820.0732175133385,
+          1018.0637650799245
+        ],
+        [
+          797.8871048428971,
+          1539.6919452341751
+        ],
+        [
+          1061.397865241723,
+          610.5234090061538
+        ],
+        [
+          1036.8799183235428,
+          1609.6563901148559
+        ],
+        [
+          2079.6718426597085,
+          277.46969601321274
+        ],
+        [
+          2169.694156803419,
+          1807.6079638907509
+        ],
+        [
+          2448.4846867555366,
+          1406.6208448948216
+        ],
+        [
+          180.39226643942257,
+          836.4575924406442
+        ],
+        [
+          2457.69130816671,
+          655.4366694218676
+        ],
+        [
+          1118.8703474270774,
+          723.2705138819538
+        ],
+        [
+          1568.6950869516932,
+          767.7209559931451
+        ],
+        [
+          1097.1976406713295,
+          1820.976350596911
+        ],
+        [
+          1584.4761907368356,
+          1753.4350374142527
+        ]
+      ],
+      "reason": "Whole-frame fixed masonry, roof and screen holdouts conflict by roughly100\u2013380px in the2560x1920 source. Fitting the leaf alone would obscure the architecture disagreement.",
+      "openLeafFitAnchors": [
+        [
+          "free top",
+          [
+            42.106094,
+            1.98,
+            36.136825
+          ],
+          [
+            1190,
+            754
+          ]
+        ],
+        [
+          "hinge top",
+          [
+            42.586094,
+            1.98,
+            36.968209
+          ],
+          [
+            1580,
+            712
+          ]
+        ],
+        [
+          "free base",
+          [
+            42.106094,
+            0.03,
+            36.136825
+          ],
+          [
+            1195,
+            1809
+          ]
+        ],
+        [
+          "hinge base",
+          [
+            42.586094,
+            0.03,
+            36.968209
+          ],
+          [
+            1600,
+            1900
+          ]
+        ]
+      ]
+    }
+  ],
+  "verification": {
+    "command": "node tools/test_t01_photo_context_pass9.cjs",
+    "result": "passed",
+    "actualParts": 24,
+    "priorOpenAndClosedRestored": true,
+    "unrelatedDoorsPreserved": true,
+    "samePhotoManualChoiceRespected": true,
+    "photoNavigationRestoration": true,
+    "rawGeometryIdentityAndBytesPreserved": true,
+    "savedAndReviewedCamerasPreserved": true,
+    "originalSourcePhotoSha256Preserved": true,
+    "embeddedRawCalibrationPreserved": true,
+    "nativeWholeFrameReview": "Root owns final UI confirmation; this report does not promote the photo to good."
+  },
+  "countChange": 0,
+  "appEditsByThisAgent": []
+}

@@ -1,0 +1,141 @@
+{
+  "purpose": "Candidate evidence only: requires scoped standard photo projection support before registration. Do not add or move boards to compensate for a camera in the adjacent bay.",
+  "status": "Not adopted. Absolute classroom identity requires confirmation; a per-photo projection flip has not been accepted as a model correction.",
+  "pilots": {
+    "oct26_a_middle": {
+      "reviewed": true,
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "oct26_a_middle",
+        "photoSha256": "4d8949464c33a2853d42b147ec4a17345dc2022c90d30c1e737665a7ce6ca60a",
+        "photoTitle": "Block A · Middle Class",
+        "eye": [
+          53.074239389109145,
+          1.062059187733413,
+          23.732184213170278
+        ],
+        "yaw": -0.6740644435175955,
+        "el": -0.07630454311530242,
+        "dist": 8.301715827874311,
+        "fovDeg": 78,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-28T15:33:37.808Z",
+        "updatedAt": "2026-10-29T06:13:24.308Z",
+        "photoAspect": 1.3333333333333333,
+        "viewport": {
+          "width": 1393,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "photoSha256": "4d8949464c33a2853d42b147ec4a17345dc2022c90d30c1e737665a7ce6ca60a",
+      "candidatePose": {
+        "yaw": -2.4675282100721976,
+        "el": -0.07630454311530242,
+        "dist": 8.301715827874311,
+        "fovDeg": 78,
+        "rollDeg": 0,
+        "eye": [
+          53.074239389109145,
+          1.062059187733413,
+          27.217815786829725
+        ]
+      },
+      "standardProjection": true,
+      "points": [],
+      "holdout": [],
+      "notes": "Reviewed A3 room view with standard photo projection. Earlier paired photographs show the same main board, opposite partial board, window/door sequence and rooflight. Source camera remains available. Furniture position and precise lens alignment remain approximate."
+    },
+    "nursery76": {
+      "reviewed": true,
+      "originalRecord": {
+        "photoKey": "nursery76",
+        "photoSha256": "6e7d2fc79ac55772266f8e59f09a5bf7281809ae360eadcc05f3ddd6df25866e",
+        "photoTitle": "Nursery classroom · tables and teacher desk",
+        "eye": [
+          50.37940634246997,
+          1.3379450572546099,
+          23.591313182853494
+        ],
+        "yaw": -0.9162978572970228,
+        "el": 0.014231935220525075,
+        "dist": 16.71965803004138,
+        "fovDeg": 70,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-23T07:59:32.177Z",
+        "updatedAt": "2026-10-23T07:59:32.178Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 2058,
+          "height": 950
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": false,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "photoSha256": "6e7d2fc79ac55772266f8e59f09a5bf7281809ae360eadcc05f3ddd6df25866e",
+      "candidatePose": {
+        "yaw": -2.2252947962927703,
+        "el": 0.014231935220525075,
+        "dist": 16.71965803004138,
+        "fovDeg": 70,
+        "rollDeg": 0,
+        "eye": [
+          53.06311537511464,
+          1.3379450572546099,
+          27.35868681714651
+        ]
+      },
+      "standardProjection": true,
+      "points": [],
+      "holdout": [],
+      "notes": "Reviewed A3 room view with standard photo projection. Earlier paired photographs show the same main board, opposite partial board, window/door sequence and rooflight. Source camera remains available. Furniture position and precise lens alignment remain approximate."
+    }
+  },
+  "sources": {
+    "oct26_a_middle": "4d8949464c33a2853d42b147ec4a17345dc2022c90d30c1e737665a7ce6ca60a",
+    "nursery74": "be40304267aef7de8199c6da5a519bc12b93f1d949ab741337d560b2bc134589",
+    "nursery76": "6e7d2fc79ac55772266f8e59f09a5bf7281809ae360eadcc05f3ddd6df25866e",
+    "nursery78": "7b4fd48408d60ef045962cd1c52db561d1d8301ca8c2d2f62ddd4fc9c5eda52e"
+  },
+  "architecturalChecks": [
+    "A2 rear door is at low Z; A3 rear door is at high Z; both can superficially mimic the interior window/door sequence when viewed in opposite directions.",
+    "A3 retains the large main board and opposite partial board together as R28-A3-EXISTING-BOARD, derived from the photo-informed V16 source and reflected by V21.",
+    "Merely translating the old A2 camera to A3 faces the opposite partial board and hides the rear door.",
+    "Translating and reflecting camera Z/yaw restores the large board and rear door but requires standard photo projection to match image handedness.",
+    "Do not add an A2 board without resolving this projection/room identity ambiguity."
+  ],
+  "reviewConclusion": "Photos agree on the window/door/board/desk sequence but do not establish the campus bay. Current A2 matches the openings; an A3 candidate can match the board only with a different projection parity. Keep existing geometry, camera defaults and projection unchanged pending bay confirmation."
+}

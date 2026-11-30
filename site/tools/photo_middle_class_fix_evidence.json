@@ -1,0 +1,326 @@
+{
+  "status": "Reviewed camera and schematic A2 board correction; no projection change",
+  "sourcePhoto": "oct26_a_middle",
+  "photoNumber": 3,
+  "sourceSHA256": "4d8949464c33a2853d42b147ec4a17345dc2022c90d30c1e737665a7ce6ca60a",
+  "originalRecord": {
+    "geometryFrame": "V33",
+    "photoKey": "oct26_a_middle",
+    "photoSha256": "4d8949464c33a2853d42b147ec4a17345dc2022c90d30c1e737665a7ce6ca60a",
+    "photoTitle": "Block A \u00b7 Middle Class",
+    "eye": [
+      53.074239389109145,
+      1.062059187733413,
+      23.732184213170278
+    ],
+    "yaw": -0.6740644435175955,
+    "el": -0.07630454311530242,
+    "dist": 8.301715827874311,
+    "fovDeg": 78,
+    "rollDeg": 0,
+    "notes": "",
+    "createdAt": "2026-10-28T15:33:37.808Z",
+    "updatedAt": "2026-10-29T06:13:24.308Z",
+    "photoAspect": 1.3333333333333333,
+    "viewport": {
+      "width": 1393,
+      "height": 1045
+    },
+    "viewState": {
+      "roof": true,
+      "roofA": true,
+      "roofB": true,
+      "roofNew": true,
+      "trees": true,
+      "photo": true,
+      "furniture": true,
+      "tanks": true,
+      "section": {
+        "enabled": false,
+        "axis": "y",
+        "value": 2.4,
+        "reverse": false,
+        "includeSite": false
+      }
+    }
+  },
+  "board": {
+    "sourceId": "R28-EXISTING-nursery_middle-blackboard",
+    "from": "A2 high-Z partition",
+    "to": "A2 low-Z partition beside independently registered rear door",
+    "dimensions": "unchanged",
+    "basis": [
+      "User/catalogue identifies photo3 as Middle Class/A2.",
+      "Wooded two-window rear wall terminates at a doorway beside main board.",
+      "A2 rear D-W-W set-out confirms the door at its low-Z end.",
+      "A2 rooflight is above its high-Z window and supports the original viewing direction.",
+      "A3/opposite-corner camera proposals expose wrong window wall or rooflight relationship."
+    ]
+  },
+  "camera": {
+    "eye": [
+      52.9,
+      1.062059187733413,
+      23.5
+    ],
+    "yaw": -0.886,
+    "el": -0.2545,
+    "dist": 8.301715827874311,
+    "fovDeg": 95,
+    "rollDeg": 0
+  },
+  "projection": "established-campus retained in all views",
+  "landmarks": [
+    {
+      "label": "Near upper left",
+      "world": [
+        58.73870903264467,
+        2.5,
+        24.28
+      ],
+      "pixels": [
+        230,
+        581
+      ],
+      "photo": [
+        0.14375,
+        0.4841666666666667
+      ],
+      "weight": 1
+    },
+    {
+      "label": "Near upper right",
+      "world": [
+        58.73870903264467,
+        2.5,
+        22.18
+      ],
+      "pixels": [
+        499,
+        612
+      ],
+      "photo": [
+        0.311875,
+        0.51
+      ],
+      "weight": 1
+    },
+    {
+      "label": "Near lower left",
+      "world": [
+        58.73870903264467,
+        1,
+        24.28
+      ],
+      "pixels": [
+        214,
+        740
+      ],
+      "photo": [
+        0.13375,
+        0.6166666666666667
+      ],
+      "weight": 1
+    },
+    {
+      "label": "Near lower right",
+      "world": [
+        58.73870903264467,
+        1,
+        22.18
+      ],
+      "pixels": [
+        493,
+        731
+      ],
+      "photo": [
+        0.308125,
+        0.6091666666666666
+      ],
+      "weight": 1
+    },
+    {
+      "label": "Far upper left",
+      "world": [
+        58.73870903264467,
+        2.5,
+        21.36
+      ],
+      "pixels": [
+        646,
+        625
+      ],
+      "photo": [
+        0.40375,
+        0.5208333333333334
+      ],
+      "weight": 1
+    },
+    {
+      "label": "Far upper right",
+      "world": [
+        58.73870903264467,
+        2.5,
+        19.26
+      ],
+      "pixels": [
+        777,
+        640
+      ],
+      "photo": [
+        0.485625,
+        0.5333333333333333
+      ],
+      "weight": 1
+    },
+    {
+      "label": "Far lower left",
+      "world": [
+        58.73870903264467,
+        1,
+        21.36
+      ],
+      "pixels": [
+        642,
+        733
+      ],
+      "photo": [
+        0.40125,
+        0.6108333333333333
+      ],
+      "weight": 1
+    },
+    {
+      "label": "Far lower right",
+      "world": [
+        58.73870903264467,
+        1,
+        19.26
+      ],
+      "pixels": [
+        773,
+        728
+      ],
+      "photo": [
+        0.483125,
+        0.6066666666666667
+      ],
+      "weight": 1
+    }
+  ],
+  "independentChecks": [
+    {
+      "label": "Board upper left",
+      "world": [
+        57.9,
+        2.25,
+        17.299
+      ],
+      "pixels": [
+        943,
+        660
+      ],
+      "photo": [
+        0.589375,
+        0.55
+      ],
+      "weight": 1
+    },
+    {
+      "label": "Board upper right",
+      "world": [
+        54.1,
+        2.25,
+        17.299
+      ],
+      "pixels": [
+        1318,
+        664
+      ],
+      "photo": [
+        0.82375,
+        0.5533333333333333
+      ],
+      "weight": 1
+    },
+    {
+      "label": "Board lower left",
+      "world": [
+        57.9,
+        1,
+        17.299
+      ],
+      "pixels": [
+        945,
+        761
+      ],
+      "photo": [
+        0.590625,
+        0.6341666666666667
+      ],
+      "weight": 1
+    },
+    {
+      "label": "Board lower right",
+      "world": [
+        54.1,
+        1,
+        17.299
+      ],
+      "pixels": [
+        1323,
+        782
+      ],
+      "photo": [
+        0.826875,
+        0.6516666666666666
+      ],
+      "weight": 1
+    },
+    {
+      "label": "Door upper left",
+      "world": [
+        58.73870903264467,
+        2.45,
+        18.69
+      ],
+      "pixels": [
+        825,
+        646
+      ],
+      "photo": [
+        0.515625,
+        0.5383333333333333
+      ],
+      "weight": 1
+    },
+    {
+      "label": "Door lower left",
+      "world": [
+        58.73870903264467,
+        0.08,
+        18.69
+      ],
+      "pixels": [
+        824,
+        792
+      ],
+      "photo": [
+        0.515,
+        0.66
+      ],
+      "weight": 1
+    }
+  ],
+  "limits": [
+    "Board width/height are retained schematic dimensions; exact set-out unmeasured.",
+    "Window and board corner landmarks are visually estimated.",
+    "Furniture layout remains representative.",
+    "Older nursery76/78 support the door/window/board adjacency but do not independently establish physical bay identity."
+  ],
+  "oppositeBoardFragment": {
+    "evidence": "Photo3 exposes a grey rectangular surface below a taped paper and behind the cupboard; paired nursery78 clearly shows chalk writing on the same near-end type of surface.",
+    "modeled": "Only .44m-wide visible rear-corner fragment, height .70\u20132.20m, at high-Z wall; no full board width inferred.",
+    "limits": "Fragment set-out remains photo-estimated. Older paired photographs do not independently prove absolute room identity."
+  }
+}

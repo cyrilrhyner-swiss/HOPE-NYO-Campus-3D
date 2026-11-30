@@ -1,0 +1,163 @@
+{
+  "oct26_storage_tank": {
+    "reviewed": true,
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "oct26_storage_tank",
+      "photoSha256": "54469f2a0845fdac8d42f2abe1933353b6066750ae4acf7ef6ff2612eed758e5",
+      "photoTitle": "Storage / workshop · adjacent tank",
+      "eye": [
+        46.8465952360328,
+        1.5229196044460716,
+        7.212159258811493
+      ],
+      "yaw": -1.1219002500907642,
+      "el": -0.165324445148936,
+      "dist": 6.848539990392111,
+      "fovDeg": 78,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T14:17:53.278Z",
+      "updatedAt": "2026-10-28T15:36:57.473Z",
+      "photoAspect": 1.3333333333333333,
+      "viewport": {
+        "width": 1393,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "54469f2a0845fdac8d42f2abe1933353b6066750ae4acf7ef6ff2612eed758e5",
+    "candidatePose": {
+      "geometryFrame": "V33",
+      "eye": [
+        48.8039035141,
+        2.1223404559,
+        7.0085607922
+      ],
+      "yaw": -0.9456356957,
+      "el": 0.2455122977,
+      "fovDeg": 100.2254584,
+      "rollDeg": 3.0574807,
+      "dist": 6.8485399904
+    },
+    "notes": "Reviewed approximate view of the storage face and adjacent tank. The passage, foreground collector post and tank now occupy useful corresponding parts of the frame. The roof remains low in the model and tank dimensions, foliage and ground remain approximate. Camera height and lens are estimates; the original photo and camera are preserved.",
+    "review": {
+      "date": "2026-11-17",
+      "quality": "good",
+      "priorQuality": "needs_work",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "method": "Native equal-size whole-frame and independent visual review; useful approximate positioning, not a surveyed camera.",
+      "screenshot": "docs/qa/storage-moderate-pass14.jpg",
+      "basis": [
+        "Correct storage face and adjacent building passage.",
+        "Foreground collector post and tank are reasonably framed.",
+        "No building, tank, fence, tree or planting moved."
+      ],
+      "limits": [
+        "Storage eave remains about 30–35 screen pixels lower in the model.",
+        "Modeled tank is approximately 15–20% wider than the photo.",
+        "Camera height, lens, roof proportions, foliage and ground are approximate."
+      ]
+    },
+    "fitEvidence": {
+      "report": "tools/pass14_storage_refinement_review.json",
+      "standardProjection": false,
+      "modelGeometryChanged": false
+    }
+  },
+  "wa27_0025": {
+    "reviewed": true,
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "wa27_0025",
+      "photoSha256": "23f96cfae56dc6ca2b2dca9f869bafe1b8b49c5ee61831078c0225356512c35d",
+      "photoTitle": "Garden · view toward central toilet",
+      "eye": [
+        16.802726651696826,
+        1.7484013206993336,
+        41.02583249297081
+      ],
+      "yaw": -1.52419555984988,
+      "el": 0.0021979404752276513,
+      "dist": 22.02123315692037,
+      "fovDeg": 75,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T15:46:23.676Z",
+      "updatedAt": "2026-10-28T15:46:23.677Z",
+      "photoAspect": 0.75,
+      "viewport": {
+        "width": 784,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "23f96cfae56dc6ca2b2dca9f869bafe1b8b49c5ee61831078c0225356512c35d",
+    "candidatePose": {
+      "eye": [
+        44.8,
+        1.65,
+        39
+      ],
+      "yaw": -1.6984364,
+      "el": -0.2662463,
+      "dist": 22.02123315692037,
+      "fovDeg": 120,
+      "rollDeg": 0,
+      "geometryFrame": "V33"
+    },
+    "notes": "The camera keeps the existing clear eye and rotates toward the Block A office and nursery veranda. The building starts closer to its photographed horizontal position. The building still appears too large and the tank/foliage differ, so this is a provisional improvement and remains needs_work. Original photo and saved camera remain available.",
+    "review": {
+      "date": "2026-11-17",
+      "quality": "needs_work",
+      "priorQuality": "needs_work",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "screenshot": "docs/qa/garden30-trial-pass14.jpg",
+      "limits": [
+        "Building size, roof and visible tank differ from the distant photo.",
+        "Exact sightline and vegetation remain approximate.",
+        "No geometry, tree or tank position changed."
+      ]
+    },
+    "fitEvidence": {
+      "report": "tools/pass14_garden30_position_review.json",
+      "standardProjection": false,
+      "modelGeometryChanged": false
+    }
+  }
+}

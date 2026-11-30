@@ -1,0 +1,563 @@
+{
+  "nominal1m-current60deg": {
+    "openingHypothesis": [
+      41.596094,
+      42.596094,
+      36.98553
+    ],
+    "leafAngle": 60,
+    "candidatePose": {
+      "geometryFrame": "V33",
+      "eye": [
+        44.2657559580245,
+        1.3070608414774272,
+        33.951678916397896
+      ],
+      "yaw": 2.4615322029570597,
+      "el": -0.06444230669288252,
+      "fovDeg": 60.92770019596,
+      "rollDeg": 0.35908457921755976,
+      "dist": 9
+    },
+    "rmsPixels": 125.02665225204943,
+    "leafProjection": [
+      [
+        1120.632256635155,
+        708.6111548830718
+      ],
+      [
+        1561.8684779010182,
+        746.9557271005186
+      ],
+      [
+        1107.1854127843526,
+        1767.8510949480012
+      ],
+      [
+        1566.545216083616,
+        1697.6858053633682
+      ]
+    ],
+    "masonryProjection": [
+      {
+        "name": "screen right coping",
+        "source": [
+          922,
+          978
+        ],
+        "world": [
+          39.98,
+          1.58,
+          36.89553
+        ],
+        "projected": [
+          795.5928362967827,
+          972.8516831864671
+        ]
+      },
+      {
+        "name": "screen right plinth",
+        "source": [
+          911,
+          1535
+        ],
+        "world": [
+          39.98,
+          0.22,
+          36.89553
+        ],
+        "projected": [
+          784.1101735838357,
+          1424.789348910423
+        ]
+      },
+      {
+        "name": "accessible front left upper brick corner",
+        "source": [
+          1075,
+          476
+        ],
+        "world": [
+          41.050857,
+          2.7455,
+          36.98553
+        ],
+        "projected": [
+          1066.248821615893,
+          536.9786895240405
+        ]
+      },
+      {
+        "name": "accessible front left base",
+        "source": [
+          1055,
+          1738
+        ],
+        "world": [
+          41.050857,
+          0.02,
+          36.90553
+        ],
+        "projected": [
+          1028.2342300026526,
+          1561.7998432598695
+        ]
+      },
+      {
+        "name": "accessible near front right upper brick corner",
+        "source": [
+          1770,
+          233
+        ],
+        "world": [
+          43.530857,
+          2.7455,
+          36.98553
+        ],
+        "projected": [
+          2034.4892436989492,
+          260.99069280004835
+        ]
+      },
+      {
+        "name": "accessible near front right ground corner",
+        "source": [
+          1790,
+          1856
+        ],
+        "world": [
+          43.610857,
+          0.02,
+          36.90553
+        ],
+        "projected": [
+          2114.1842928510523,
+          1873.9888003102835
+        ]
+      },
+      {
+        "name": "side rear plinth",
+        "source": [
+          2208,
+          1571
+        ],
+        "world": [
+          43.610857,
+          0.22,
+          41.86553
+        ],
+        "projected": [
+          2402.524130739799,
+          1346.6687172608472
+        ]
+      },
+      {
+        "name": "roof left low fascia midpoint",
+        "source": [
+          166,
+          686
+        ],
+        "world": [
+          33.830857,
+          2.825,
+          36.68553
+        ],
+        "projected": [
+          90.77008606672436,
+          774.6993723454207
+        ]
+      },
+      {
+        "name": "roof right rear fascia midpoint",
+        "source": [
+          2460,
+          653
+        ],
+        "world": [
+          43.830857,
+          3.176,
+          42.08553
+        ],
+        "projected": [
+          2445.002027518985,
+          616.7052183158598
+        ]
+      }
+    ],
+    "status": "uninstalled diagnostic; source geometry/CAD unchanged"
+  },
+  "right-jamb-plus44cm-current60deg": {
+    "openingHypothesis": [
+      41.596094,
+      43.036094,
+      36.98553
+    ],
+    "leafAngle": 60,
+    "candidatePose": {
+      "geometryFrame": "V33",
+      "eye": [
+        44.60848254921481,
+        1.4256047443210085,
+        34.01533742738552
+      ],
+      "yaw": 2.4220926097690882,
+      "el": -0.025107726779315942,
+      "fovDeg": 60.81917315619915,
+      "rollDeg": 1.6864091907980643,
+      "dist": 9
+    },
+    "rmsPixels": 129.39319647937555,
+    "leafProjection": [
+      [
+        963.8005338001065,
+        671.0100655719896
+      ],
+      [
+        1660.2291054371383,
+        735.0968616972422
+      ],
+      [
+        924.4795599680408,
+        1812.34642273453
+      ],
+      [
+        1636.9037369973635,
+        1719.9822352659062
+      ]
+    ],
+    "masonryProjection": [
+      {
+        "name": "screen right coping",
+        "source": [
+          922,
+          978
+        ],
+        "world": [
+          39.98,
+          1.58,
+          36.89553
+        ],
+        "projected": [
+          784.2334825454799,
+          938.0709627489307
+        ]
+      },
+      {
+        "name": "screen right plinth",
+        "source": [
+          911,
+          1535
+        ],
+        "world": [
+          39.98,
+          0.22,
+          36.89553
+        ],
+        "projected": [
+          768.3458208317895,
+          1366.6629595680718
+        ]
+      },
+      {
+        "name": "accessible front left upper brick corner",
+        "source": [
+          1075,
+          476
+        ],
+        "world": [
+          41.050857,
+          2.7455,
+          36.98553
+        ],
+        "projected": [
+          1037.7935309179954,
+          525.3251364486091
+        ]
+      },
+      {
+        "name": "accessible front left base",
+        "source": [
+          1055,
+          1738
+        ],
+        "world": [
+          41.050857,
+          0.02,
+          36.90553
+        ],
+        "projected": [
+          982.3631003736261,
+          1505.7186492393982
+        ]
+      },
+      {
+        "name": "accessible near front right upper brick corner",
+        "source": [
+          1770,
+          233
+        ],
+        "world": [
+          43.530857,
+          2.7455,
+          36.98553
+        ],
+        "projected": [
+          1930.1276209517669,
+          294.3456609943951
+        ]
+      },
+      {
+        "name": "accessible near front right ground corner",
+        "source": [
+          1790,
+          1856
+        ],
+        "world": [
+          43.610857,
+          0.02,
+          36.90553
+        ],
+        "projected": [
+          1929.7766600019688,
+          1843.3866706119227
+        ]
+      },
+      {
+        "name": "side rear plinth",
+        "source": [
+          2208,
+          1571
+        ],
+        "world": [
+          43.610857,
+          0.22,
+          41.86553
+        ],
+        "projected": [
+          2377.3876671225134,
+          1335.6350180860313
+        ]
+      },
+      {
+        "name": "roof left low fascia midpoint",
+        "source": [
+          166,
+          686
+        ],
+        "world": [
+          33.830857,
+          2.825,
+          36.68553
+        ],
+        "projected": [
+          151.29413754918133,
+          717.3322368635459
+        ]
+      },
+      {
+        "name": "roof right rear fascia midpoint",
+        "source": [
+          2460,
+          653
+        ],
+        "world": [
+          43.830857,
+          3.176,
+          42.08553
+        ],
+        "projected": [
+          2459.7941313941255,
+          603.2971103037137
+        ]
+      }
+    ],
+    "status": "uninstalled diagnostic; source geometry/CAD unchanged"
+  },
+  "right-jamb-plus44cm-photo-angle-diagnostic": {
+    "openingHypothesis": [
+      41.596094,
+      43.036094,
+      36.98553
+    ],
+    "leafAngle": -14.875371433394905,
+    "candidatePose": {
+      "geometryFrame": "V33",
+      "eye": [
+        44.52915759753793,
+        1.2391656512568157,
+        34.56925627140412
+      ],
+      "yaw": 2.395252103159335,
+      "el": -0.0841434494827571,
+      "fovDeg": 62.380905707666784,
+      "rollDeg": 2.613242471629307,
+      "dist": 9
+    },
+    "rmsPixels": 102.34566389740726,
+    "leafProjection": [
+      [
+        1204.2616163005887,
+        797.4284164638036
+      ],
+      [
+        1585.2009381362982,
+        695.7926376265593
+      ],
+      [
+        1164.6915323796716,
+        1587.1301857717447
+      ],
+      [
+        1551.6997596639253,
+        1819.5872280513274
+      ]
+    ],
+    "masonryProjection": [
+      {
+        "name": "screen right coping",
+        "source": [
+          922,
+          978
+        ],
+        "world": [
+          39.98,
+          1.58,
+          36.89553
+        ],
+        "projected": [
+          699.0577968225108,
+          954.4476492517473
+        ]
+      },
+      {
+        "name": "screen right plinth",
+        "source": [
+          911,
+          1535
+        ],
+        "world": [
+          39.98,
+          0.22,
+          36.89553
+        ],
+        "projected": [
+          664.0378222661008,
+          1411.6554963094516
+        ]
+      },
+      {
+        "name": "accessible front left upper brick corner",
+        "source": [
+          1075,
+          476
+        ],
+        "world": [
+          41.050857,
+          2.7455,
+          36.98553
+        ],
+        "projected": [
+          959.0814150373692,
+          514.2925730198211
+        ]
+      },
+      {
+        "name": "accessible front left base",
+        "source": [
+          1055,
+          1738
+        ],
+        "world": [
+          41.050857,
+          0.02,
+          36.90553
+        ],
+        "projected": [
+          864.5515286424315,
+          1565.3740420016352
+        ]
+      },
+      {
+        "name": "accessible near front right upper brick corner",
+        "source": [
+          1770,
+          233
+        ],
+        "world": [
+          43.530857,
+          2.7455,
+          36.98553
+        ],
+        "projected": [
+          1875.9337730891866,
+          187.26503131748288
+        ]
+      },
+      {
+        "name": "accessible near front right ground corner",
+        "source": [
+          1790,
+          1856
+        ],
+        "world": [
+          43.610857,
+          0.02,
+          36.90553
+        ],
+        "projected": [
+          1882.6512250311512,
+          1993.1046236751758
+        ]
+      },
+      {
+        "name": "side rear plinth",
+        "source": [
+          2208,
+          1571
+        ],
+        "world": [
+          43.610857,
+          0.22,
+          41.86553
+        ],
+        "projected": [
+          2415.5563563144515,
+          1422.1379316860496
+        ]
+      },
+      {
+        "name": "roof left low fascia midpoint",
+        "source": [
+          166,
+          686
+        ],
+        "world": [
+          33.830857,
+          2.825,
+          36.68553
+        ],
+        "projected": [
+          147.03998800181068,
+          758.9432994185374
+        ]
+      },
+      {
+        "name": "roof right rear fascia midpoint",
+        "source": [
+          2460,
+          653
+        ],
+        "world": [
+          43.830857,
+          3.176,
+          42.08553
+        ],
+        "projected": [
+          2482.317283813334,
+          645.7528935575413
+        ]
+      }
+    ],
+    "status": "uninstalled diagnostic; source geometry/CAD unchanged"
+  }
+}

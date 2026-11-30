@@ -1,0 +1,3011 @@
+{
+  "date": "2026-11-16",
+  "scope": "Joint near doorway/leaf and far room fitting for October Baby Class and May nursery doorway. Root owns photo defaults, UI QA and publication.",
+  "projection": {
+    "standard": false,
+    "basis": "Established campus mirrored Photos projection. Original metadata flags are historical and not a reason to switch projection."
+  },
+  "sources": {
+    "nursery74": {
+      "sha256": "be40304267aef7de8199c6da5a519bc12b93f1d949ab741337d560b2bc134589",
+      "path": "dist/assets/media/be40304267aef7de8199c6da5a519bc12b93f1d949ab741337d560b2bc134589.jpg"
+    },
+    "nursery76": {
+      "sha256": "6e7d2fc79ac55772266f8e59f09a5bf7281809ae360eadcc05f3ddd6df25866e",
+      "path": "dist/assets/media/6e7d2fc79ac55772266f8e59f09a5bf7281809ae360eadcc05f3ddd6df25866e.jpg"
+    },
+    "nursery78": {
+      "sha256": "7b4fd48408d60ef045962cd1c52db561d1d8301ca8c2d2f62ddd4fc9c5eda52e",
+      "path": "dist/assets/media/7b4fd48408d60ef045962cd1c52db561d1d8301ca8c2d2f62ddd4fc9c5eda52e.jpg"
+    },
+    "oct26_a_baby": {
+      "sha256": "f98e3ac3a0bd525588a770430ba325a3b795cda5b019427a0faac51bd8bc3a5e",
+      "path": "dist/assets/media/f98e3ac3a0bd525588a770430ba325a3b795cda5b019427a0faac51bd8bc3a5e.jpg"
+    }
+  },
+  "rawOriginalRecords": {
+    "oct26_a_baby": {
+      "geometryFrame": "V33",
+      "photoKey": "oct26_a_baby",
+      "photoSha256": "f98e3ac3a0bd525588a770430ba325a3b795cda5b019427a0faac51bd8bc3a5e",
+      "photoTitle": "Block A \u00b7 Baby Class",
+      "eye": [
+        53.37990868183146,
+        1.4467022084350107,
+        16.430989750730575
+      ],
+      "yaw": -0.6424851157202589,
+      "el": 0.07129067455050518,
+      "dist": 8.523189800776766,
+      "fovDeg": 82,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T15:33:35.932Z",
+      "updatedAt": "2026-10-29T06:13:15.226Z",
+      "photoAspect": 1.3333333333333333,
+      "viewport": {
+        "width": 1393,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "nursery74": {
+      "photoKey": "nursery74",
+      "photoSha256": "be40304267aef7de8199c6da5a519bc12b93f1d949ab741337d560b2bc134589",
+      "photoTitle": "Nursery classroom \u00b7 original overview",
+      "eye": [
+        55.046879793236045,
+        1.3484860169795732,
+        32.806249881748926
+      ],
+      "yaw": 0.9773843811168241,
+      "el": 0.04843193522052469,
+      "dist": 25.78823725684395,
+      "fovDeg": 70,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-23T07:58:02.325Z",
+      "updatedAt": "2026-10-23T07:58:02.326Z",
+      "photoAspect": 2.1658206429780034,
+      "viewport": {
+        "width": 2058,
+        "height": 950
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": false,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "nursery76": {
+      "photoKey": "nursery76",
+      "photoSha256": "6e7d2fc79ac55772266f8e59f09a5bf7281809ae360eadcc05f3ddd6df25866e",
+      "photoTitle": "Nursery classroom \u00b7 tables and teacher desk",
+      "eye": [
+        50.37940634246997,
+        1.3379450572546099,
+        23.591313182853494
+      ],
+      "yaw": -0.9162978572970228,
+      "el": 0.014231935220525075,
+      "dist": 16.71965803004138,
+      "fovDeg": 70,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-23T07:59:32.177Z",
+      "updatedAt": "2026-10-23T07:59:32.178Z",
+      "photoAspect": 2.1658206429780034,
+      "viewport": {
+        "width": 2058,
+        "height": 950
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": false,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "nursery78": {
+      "photoKey": "nursery78",
+      "photoSha256": "7b4fd48408d60ef045962cd1c52db561d1d8301ca8c2d2f62ddd4fc9c5eda52e",
+      "photoTitle": "Nursery classroom \u00b7 doorway view",
+      "eye": [
+        50.11786648540949,
+        1.1708858584928847,
+        32.92537889729656
+      ],
+      "yaw": -0.951204442336909,
+      "el": -0.025668064779475194,
+      "dist": 16.719658030041373,
+      "fovDeg": 70,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-23T08:01:18.240Z",
+      "updatedAt": "2026-10-23T08:02:20.236Z",
+      "photoAspect": 2.1658206429780034,
+      "viewport": {
+        "width": 2058,
+        "height": 950
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": false,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    }
+  },
+  "doorEvidence": {
+    "conclusion": "A1 courtyard leaf has a high-Z hinge and opens inward. Previous low-Z hinge had the correct room but wrong edge of the doorway. No outward swing inferred.",
+    "independentReview": {
+      "agent": "edge_identification",
+      "sourceReview": true,
+      "paneDiagnosticsReviewed": true,
+      "conclusion": "May74 right-edge leaf supports HIGH-Z. May78/Baby glass is left of the near free stile; 78 latch/hardware edge confirms movable free stile. 78 looks more oblique/broad than near-edge-on74. Exact40 degrees is fitted, not visually measured."
+    },
+    "May74": {
+      "openingLeft_u": 0.83,
+      "leafRight_u": 0.94,
+      "acceptedCameraPreserved": {
+        "eye": [
+          58.08431017799088,
+          1.6928449941194836,
+          16.113311614550092
+        ],
+        "yaw": 0.8285443334928332,
+        "el": -0.048129180141711525,
+        "dist": 25.78823725684395,
+        "fovDeg": 65.2652310384289,
+        "rollDeg": 0,
+        "geometryFrame": "V33"
+      },
+      "lowHingeProjected_u": 0.812297311710897,
+      "lowFreeTopProjected_u": 0.8130480263811373,
+      "highHingeProjected_u": 0.9376375174938483,
+      "highFreeTopProjected_u": 0.9565335615257495,
+      "limit": "Approximate source reading and model-projection comparison; hinge side is substantially stronger than exact angle/dimension."
+    },
+    "BabyNearPixelAnchors": {
+      "imageSize": [
+        1600,
+        1200
+      ],
+      "freeTopCorner": [
+        220,
+        414
+      ],
+      "freeVerticalEdgeLine": [
+        [
+          220,
+          414
+        ],
+        [
+          100,
+          1100
+        ]
+      ],
+      "oppositeInnerJambTop": [
+        1178,
+        307
+      ],
+      "oppositeInnerJambLine": [
+        [
+          1178,
+          307
+        ],
+        [
+          1401,
+          1200
+        ]
+      ],
+      "innerHeadLine": [
+        [
+          876,
+          0
+        ],
+        [
+          1178,
+          307
+        ]
+      ]
+    },
+    "May78NearPixelAnchors": {
+      "imageSize": [
+        2560,
+        1182
+      ],
+      "freeVerticalEdgeLine": [
+        [
+          730,
+          0
+        ],
+        [
+          711,
+          1182
+        ]
+      ],
+      "oppositeInnerJambLine": [
+        [
+          2275,
+          0
+        ],
+        [
+          2226,
+          1182
+        ]
+      ],
+      "freeTopCorner": "Cropped above image; no invented top-corner correspondence used."
+    },
+    "runtimeHinge": {
+      "X": 52.48870903264467,
+      "Z": 16.918500565391238,
+      "openingZ": [
+        15.939577663331102,
+        16.958500565391233
+      ],
+      "width_m": 0.9439229020601334,
+      "reasonForInset040": "Opposite end of pre-existing closed leaf footprint. Nominal high-edge-.035 would translate closed footprint5mm; using-.040 retains original closed body/glazing footprint."
+    }
+  },
+  "candidates": {
+    "oct26_a_baby": {
+      "candidatePose": {
+        "eye": [
+          52.43999999999999,
+          1.9024002079497353,
+          16.889999999999997
+        ],
+        "yaw": -0.8416063585316642,
+        "el": -0.24346055464792848,
+        "dist": 8.523189800776766,
+        "fovDeg": 79.3407141728854,
+        "rollDeg": -2.348796884894669,
+        "geometryFrame": "V33"
+      },
+      "doorAngleDeg": 88,
+      "weightedJointResidualRms": 0.02248670460744916,
+      "quality": "needs_work_pending_live_review",
+      "diagnostic": "./baby-high88-safe-pane-diagnostic.jpg",
+      "originalTightTrial": {
+        "eye": [
+          52.508252408530794,
+          1.928091134732309,
+          16.878902909336823
+        ],
+        "yaw": -0.8212591716989782,
+        "el": -0.2560259175504487,
+        "dist": 8.523189800776766,
+        "fovDeg": 82.53996809252071,
+        "rollDeg": -3.530512672922359,
+        "geometryFrame": "V33"
+      },
+      "farWindowAndBoardPoints": [
+        {
+          "label": "near_tl",
+          "world": [
+            58.738708,
+            2.5,
+            16.095
+          ],
+          "weight": 1,
+          "photo": [
+            0.18,
+            0.62
+          ],
+          "projected": [
+            0.19031193640479444,
+            0.5955892641507498
+          ]
+        },
+        {
+          "label": "near_tr",
+          "world": [
+            58.738708,
+            2.5,
+            13.995
+          ],
+          "weight": 1,
+          "photo": [
+            0.336875,
+            0.6225
+          ],
+          "projected": [
+            0.36283679755994913,
+            0.6008642789587229
+          ]
+        },
+        {
+          "label": "near_bl",
+          "world": [
+            58.738708,
+            1,
+            16.095
+          ],
+          "weight": 1,
+          "photo": [
+            0.180625,
+            0.7583333333333333
+          ],
+          "projected": [
+            0.172803438966404,
+            0.7833298381286612
+          ]
+        },
+        {
+          "label": "near_br",
+          "world": [
+            58.738708,
+            1,
+            13.995
+          ],
+          "weight": 1,
+          "photo": [
+            0.336875,
+            0.7366666666666667
+          ],
+          "projected": [
+            0.3591959106369966,
+            0.7478794033171134
+          ]
+        },
+        {
+          "label": "far_tl",
+          "world": [
+            58.738708,
+            2.5,
+            13.175
+          ],
+          "weight": 1,
+          "photo": [
+            0.424375,
+            0.6233333333333333
+          ],
+          "projected": [
+            0.41230060201009144,
+            0.6023766540401236
+          ]
+        },
+        {
+          "label": "far_tr",
+          "world": [
+            58.738708,
+            2.5,
+            11.075
+          ],
+          "weight": 1,
+          "photo": [
+            0.5075,
+            0.6216666666666667
+          ],
+          "projected": [
+            0.5107133220703036,
+            0.6053856612761512
+          ]
+        },
+        {
+          "label": "far_bl",
+          "world": [
+            58.738708,
+            1,
+            13.175
+          ],
+          "weight": 1,
+          "photo": [
+            0.424375,
+            0.705
+          ],
+          "projected": [
+            0.4115984378940958,
+            0.7379128399691516
+          ]
+        },
+        {
+          "label": "far_br",
+          "world": [
+            58.738708,
+            1,
+            11.075
+          ],
+          "weight": 1,
+          "photo": [
+            0.5075,
+            0.6925
+          ],
+          "projected": [
+            0.514521540680427,
+            0.7183376462221783
+          ]
+        },
+        {
+          "label": "boardtl",
+          "world": [
+            57.9,
+            2.25,
+            9.27
+          ],
+          "weight": 0.6,
+          "photo": [
+            0.61,
+            0.6325
+          ],
+          "projected": [
+            0.6069234754021853,
+            0.6199151498472774
+          ]
+        },
+        {
+          "label": "boardtr",
+          "world": [
+            54.1,
+            2.25,
+            9.27
+          ],
+          "weight": 0.6,
+          "photo": [
+            0.80625,
+            0.615
+          ],
+          "projected": [
+            0.8363408640510329,
+            0.5966939320171025
+          ]
+        },
+        {
+          "label": "boardbl",
+          "world": [
+            57.9,
+            1,
+            9.27
+          ],
+          "weight": 0.6,
+          "photo": [
+            0.614375,
+            0.715
+          ],
+          "projected": [
+            0.6132389493184225,
+            0.7084597821325406
+          ]
+        },
+        {
+          "label": "boardbr",
+          "world": [
+            54.1,
+            1,
+            9.27
+          ],
+          "weight": 0.6,
+          "photo": [
+            0.826875,
+            0.73
+          ],
+          "projected": [
+            0.8572896315787035,
+            0.72525053881321
+          ]
+        },
+        {
+          "label": "jamb_head_inner_corner",
+          "world": [
+            52.728706,
+            2.484929,
+            15.939578
+          ],
+          "weight": 2,
+          "photo": [
+            0.73625,
+            0.25583333333333336
+          ],
+          "projected": [
+            0.7350909229980858,
+            0.2612902780850144
+          ]
+        }
+      ],
+      "clearanceDecision": "Prefer the safer X52.44 threshold candidate; earlier X52.50825 trial was only11.89mm from a blue triangle and is not the final recommendation."
+    },
+    "nursery78": {
+      "candidatePose": {
+        "eye": [
+          52.69156304632921,
+          2.017384764168298,
+          16.30444206144461
+        ],
+        "yaw": -0.8308756531340938,
+        "el": 0.013444135491362733,
+        "dist": 16.719658030041373,
+        "fovDeg": 57.15732456810048,
+        "rollDeg": 1.6746406886705592,
+        "geometryFrame": "V33"
+      },
+      "doorAngleDeg": 40,
+      "weightedJointResidualRms": 0.021733461929152192,
+      "quality": "pending_native_whole_frame_review",
+      "diagnostic": "./may78-high40-pane-diagnostic.jpg",
+      "farWindowAndBoardPoints": [
+        {
+          "label": "near_tl",
+          "world": [
+            58.738708,
+            2.5,
+            16.095
+          ],
+          "weight": 0.6,
+          "photo": [
+            0.1375,
+            0.3993231810490694
+          ],
+          "projected": [
+            0.14025899721028368,
+            0.3685299971574039
+          ]
+        },
+        {
+          "label": "near_tr",
+          "world": [
+            58.738708,
+            2.5,
+            13.995
+          ],
+          "weight": 0.6,
+          "photo": [
+            0.307421875,
+            0.42047377326565144
+          ],
+          "projected": [
+            0.33416353590727643,
+            0.4034810877934267
+          ]
+        },
+        {
+          "label": "near_bl",
+          "world": [
+            58.738708,
+            1,
+            16.095
+          ],
+          "weight": 0.6,
+          "photo": [
+            0.137890625,
+            0.6082910321489001
+          ],
+          "projected": [
+            0.137808661863991,
+            0.6669346738025612
+          ]
+        },
+        {
+          "label": "near_br",
+          "world": [
+            58.738708,
+            1,
+            13.995
+          ],
+          "weight": 0.6,
+          "photo": [
+            0.307421875,
+            0.5913705583756346
+          ],
+          "projected": [
+            0.3316401196366676,
+            0.6317797443375509
+          ]
+        },
+        {
+          "label": "far_tl",
+          "world": [
+            58.738708,
+            2.5,
+            13.175
+          ],
+          "weight": 1,
+          "photo": [
+            0.399609375,
+            0.4407783417935702
+          ],
+          "projected": [
+            0.387188050129674,
+            0.4130387011168266
+          ]
+        },
+        {
+          "label": "far_tr",
+          "world": [
+            58.738708,
+            2.5,
+            11.075
+          ],
+          "weight": 1,
+          "photo": [
+            0.482421875,
+            0.4517766497461929
+          ],
+          "projected": [
+            0.4895028684153347,
+            0.4314808402814927
+          ]
+        },
+        {
+          "label": "far_bl",
+          "world": [
+            58.738708,
+            1,
+            13.175
+          ],
+          "weight": 1,
+          "photo": [
+            0.39921875,
+            0.583756345177665
+          ],
+          "projected": [
+            0.3847140676882654,
+            0.6221537996037928
+          ]
+        },
+        {
+          "label": "far_br",
+          "world": [
+            58.738708,
+            1,
+            11.075
+          ],
+          "weight": 1,
+          "photo": [
+            0.482421875,
+            0.577834179357022
+          ],
+          "projected": [
+            0.4872086930486869,
+            0.6035644985352632
+          ]
+        },
+        {
+          "label": "boardtl",
+          "world": [
+            57.9,
+            2.25,
+            9.27
+          ],
+          "weight": 0.6,
+          "photo": [
+            0.58125,
+            0.4813874788494078
+          ],
+          "projected": [
+            0.5835641745056481,
+            0.46806332286957086
+          ]
+        },
+        {
+          "label": "boardtr",
+          "world": [
+            54.1,
+            2.25,
+            9.27
+          ],
+          "weight": 0.6,
+          "photo": [
+            0.81640625,
+            0.48815566835871405
+          ],
+          "projected": [
+            0.8118550980257604,
+            0.47043755093182726
+          ]
+        },
+        {
+          "label": "boardbl",
+          "world": [
+            57.9,
+            1,
+            9.27
+          ],
+          "weight": 0.6,
+          "photo": [
+            0.58125,
+            0.6023688663282571
+          ],
+          "projected": [
+            0.5816014087199185,
+            0.6014339371489829
+          ]
+        },
+        {
+          "label": "boardbr",
+          "world": [
+            54.1,
+            1,
+            9.27
+          ],
+          "weight": 0.6,
+          "photo": [
+            0.81640625,
+            0.6666666666666666
+          ],
+          "projected": [
+            0.8082802037685768,
+            0.6683709887431636
+          ]
+        }
+      ]
+    }
+  },
+  "angleTrials": {
+    "lowHinge40": "Rejected despite low line residual: pane/grille extends from left free stile RIGHTWARD across room; wrong pane side. One far-window ray hit a grille. Demonstrates why far-anchor/line score alone is insufficient.",
+    "highHingeBaby": [
+      {
+        "angleDeg": 30,
+        "pose": {
+          "eye": [
+            52.617879183880966,
+            2.0999999999999996,
+            16.291888921350594
+          ],
+          "yaw": -0.8768927480332056,
+          "el": -0.2946476552678208,
+          "dist": 8.523189800776766,
+          "fovDeg": 90.98598961167967,
+          "rollDeg": -0.3997994424127198,
+          "geometryFrame": "V33"
+        },
+        "rms": 0.1318756884388365,
+        "freeEdgeWorldXZ": [
+          52.96067,
+          16.101039568808986
+        ],
+        "freeEdgeY2AndY1SourceNormalized": [
+          [
+            0.42294213588623786,
+            0.8009703297715612
+          ],
+          [
+            0.020739844481435343,
+            12.06291583241508
+          ]
+        ]
+      },
+      {
+        "angleDeg": 35,
+        "pose": {
+          "eye": [
+            52.699999999999996,
+            2.0999999999999996,
+            16.110288214258087
+          ],
+          "yaw": -0.8618652499667101,
+          "el": -0.34766754634661357,
+          "dist": 8.523189800776766,
+          "fovDeg": 98.72826370630229,
+          "rollDeg": -0.7940895023584358,
+          "geometryFrame": "V33"
+        },
+        "rms": 0.09270117532112293,
+        "freeEdgeWorldXZ": [
+          53.03012041695335,
+          16.145284364050646
+        ],
+        "freeEdgeY2AndY1SourceNormalized": [
+          [
+            0.07278464494834902,
+            0.9168521350854679
+          ],
+          [
+            0.9529480639845322,
+            -2.4790356895801207
+          ]
+        ]
+      },
+      {
+        "angleDeg": 40,
+        "pose": {
+          "eye": [
+            52.69048729935714,
+            2.0999999999999996,
+            16.15579298385016
+          ],
+          "yaw": -0.8595646025287546,
+          "el": -0.33021706607289475,
+          "dist": 8.523189800776766,
+          "fovDeg": 96.48576712384425,
+          "rollDeg": -1.1285750794961207,
+          "geometryFrame": "V33"
+        },
+        "rms": 0.07726175199748267,
+        "freeEdgeWorldXZ": [
+          53.09545036611054,
+          16.19541379716225
+        ],
+        "freeEdgeY2AndY1SourceNormalized": [
+          [
+            0.08295438021755502,
+            0.8662722379406798
+          ],
+          [
+            1.5014919189121774,
+            -5.082682631243944
+          ]
+        ]
+      },
+      {
+        "angleDeg": 45,
+        "pose": {
+          "eye": [
+            52.67449375764585,
+            2.0999999999999996,
+            16.20849043622887
+          ],
+          "yaw": -0.8606893889045927,
+          "el": -0.31199454131292187,
+          "dist": 8.523189800776766,
+          "fovDeg": 93.72553512319452,
+          "rollDeg": -1.5036373620084111,
+          "geometryFrame": "V33"
+        },
+        "rms": 0.06262954958199207,
+        "freeEdgeWorldXZ": [
+          53.15616264711117,
+          16.25104635288883
+        ],
+        "freeEdgeY2AndY1SourceNormalized": [
+          [
+            0.08763090372762272,
+            0.8350949427221827
+          ],
+          [
+            7.25166975919861,
+            -32.526245588784356
+          ]
+        ]
+      },
+      {
+        "angleDeg": 50,
+        "pose": {
+          "eye": [
+            52.656374162970806,
+            2.0999999999999996,
+            16.267504335642137
+          ],
+          "yaw": -0.8598462410365942,
+          "el": -0.29755965240565113,
+          "dist": 8.523189800776766,
+          "fovDeg": 91.55567245746872,
+          "rollDeg": -1.7336087273431786,
+          "geometryFrame": "V33"
+        },
+        "rms": 0.0482558354694854,
+        "freeEdgeWorldXZ": [
+          53.211795202837756,
+          16.31175863388946
+        ],
+        "freeEdgeY2AndY1SourceNormalized": [
+          [
+            0.08857960631297562,
+            0.813302257789716
+          ],
+          [
+            -2.017785000515865,
+            11.469998260071844
+          ]
+        ]
+      },
+      {
+        "angleDeg": 55,
+        "pose": {
+          "eye": [
+            52.63674406644162,
+            2.0999999999999996,
+            16.332557765895608
+          ],
+          "yaw": -0.858100884387201,
+          "el": -0.28507021990278647,
+          "dist": 8.523189800776766,
+          "fovDeg": 89.73867504945348,
+          "rollDeg": -1.8011644108524134,
+          "geometryFrame": "V33"
+        },
+        "rms": 0.035362704767784095,
+        "freeEdgeWorldXZ": [
+          53.261924635949356,
+          16.37708858304665
+        ],
+        "freeEdgeY2AndY1SourceNormalized": [
+          [
+            0.08781107133021426,
+            0.7961729773148195
+          ],
+          [
+            -0.8086321559030019,
+            5.640995782960306
+          ]
+        ]
+      },
+      {
+        "angleDeg": 60,
+        "pose": {
+          "eye": [
+            52.61665427110517,
+            2.0999999999999996,
+            16.402903696642614
+          ],
+          "yaw": -0.8559425537834572,
+          "el": -0.272966676683979,
+          "dist": 8.523189800776766,
+          "fovDeg": 88.13384602655624,
+          "rollDeg": -1.7381961395163903,
+          "geometryFrame": "V33"
+        },
+        "rms": 0.02496424966716157,
+        "freeEdgeWorldXZ": [
+          53.306169431191016,
+          16.446539
+        ],
+        "freeEdgeY2AndY1SourceNormalized": [
+          [
+            0.08585401338669235,
+            0.7815134879977734
+          ],
+          [
+            -0.4799051337211846,
+            4.013087358040632
+          ]
+        ]
+      },
+      {
+        "angleDeg": 65,
+        "pose": {
+          "eye": [
+            52.59736690283959,
+            2.099999999999999,
+            16.476001378799943
+          ],
+          "yaw": -0.8531416199038814,
+          "el": -0.2604420401350715,
+          "dist": 8.523189800776766,
+          "fovDeg": 86.8144425341669,
+          "rollDeg": -1.8071751305887915,
+          "geometryFrame": "V33"
+        },
+        "rms": 0.018154704068041632,
+        "freeEdgeWorldXZ": [
+          53.34419285895521,
+          16.519581325141196
+        ],
+        "freeEdgeY2AndY1SourceNormalized": [
+          [
+            0.08243236643691737,
+            0.7701582505223545
+          ],
+          [
+            -0.32774131004834295,
+            3.2630560086797478
+          ]
+        ]
+      },
+      {
+        "angleDeg": 70,
+        "pose": {
+          "eye": [
+            52.58116227819476,
+            2.0924107011521564,
+            16.5514799897184
+          ],
+          "yaw": -0.8487568420145705,
+          "el": -0.24835671393003314,
+          "dist": 8.523189800776766,
+          "fovDeg": 85.87281749692636,
+          "rollDeg": -2.340641473383036,
+          "geometryFrame": "V33"
+        },
+        "rms": 0.015954159697686668,
+        "freeEdgeWorldXZ": [
+          53.375705537997476,
+          16.59565966227175
+        ],
+        "freeEdgeY2AndY1SourceNormalized": [
+          [
+            0.08051717187386209,
+            0.756552725684411
+          ],
+          [
+            -0.22949331342061163,
+            2.832048679790436
+          ]
+        ]
+      },
+      {
+        "angleDeg": 75,
+        "pose": {
+          "eye": [
+            52.56279636473747,
+            2.049242474860168,
+            16.637433269971513
+          ],
+          "yaw": -0.8412990168343217,
+          "el": -0.2508686498444058,
+          "dist": 8.523189800776766,
+          "fovDeg": 85.04059362379918,
+          "rollDeg": -2.819258630246324,
+          "geometryFrame": "V33"
+        },
+        "rms": 0.016114230648036496,
+        "freeEdgeWorldXZ": [
+          53.40046763780243,
+          16.67419500930874
+        ],
+        "freeEdgeY2AndY1SourceNormalized": [
+          [
+            0.08649052140832542,
+            0.7158281236542166
+          ],
+          [
+            -0.17280768317885897,
+            2.527695492051784
+          ]
+        ]
+      },
+      {
+        "angleDeg": 80,
+        "pose": {
+          "eye": [
+            52.54318116323817,
+            2.005491057099894,
+            16.7278002546662
+          ],
+          "yaw": -0.8335254993459875,
+          "el": -0.25279302637355944,
+          "dist": 8.523189800776766,
+          "fovDeg": 84.1381659867814,
+          "rollDeg": -3.197031370218671,
+          "geometryFrame": "V33"
+        },
+        "rms": 0.01688741702386339,
+        "freeEdgeWorldXZ": [
+          53.41829070383879,
+          16.754589664840278
+        ],
+        "freeEdgeY2AndY1SourceNormalized": [
+          [
+            0.0915853204448066,
+            0.6789103827327072
+          ],
+          [
+            -0.1308687947194369,
+            2.2982373524138984
+          ]
+        ]
+      },
+      {
+        "angleDeg": 85,
+        "pose": {
+          "eye": [
+            52.521796408437375,
+            1.9580524935845045,
+            16.82156655440373
+          ],
+          "yaw": -0.825810256143002,
+          "el": -0.25477330768666295,
+          "dist": 8.523189800776766,
+          "fovDeg": 83.15620270975299,
+          "rollDeg": -3.4303075080381897,
+          "geometryFrame": "V33"
+        },
+        "rms": 0.01822778925800928,
+        "freeEdgeWorldXZ": [
+          53.42903909181216,
+          16.836231776994147
+        ],
+        "freeEdgeY2AndY1SourceNormalized": [
+          [
+            0.09631872140605374,
+            0.6414400261578195
+          ],
+          [
+            -0.09962620071900563,
+            2.1125575827734555
+          ]
+        ]
+      },
+      {
+        "angleDeg": 88,
+        "pose": {
+          "eye": [
+            52.508252408530794,
+            1.928091134732309,
+            16.878902909336823
+          ],
+          "yaw": -0.8212591716989782,
+          "el": -0.2560259175504487,
+          "dist": 8.523189800776766,
+          "fovDeg": 82.53996809252071,
+          "rollDeg": -3.530512672922359,
+          "geometryFrame": "V33"
+        },
+        "rms": 0.019339298266142665,
+        "freeEdgeWorldXZ": [
+          53.43205598822152,
+          16.885557597273582
+        ],
+        "freeEdgeY2AndY1SourceNormalized": [
+          [
+            0.09901485337279048,
+            0.6188934829979493
+          ],
+          [
+            -0.08443282995861945,
+            2.017809160966201
+          ]
+        ]
+      },
+      {
+        "angleDeg": 90,
+        "pose": {
+          "eye": [
+            52.49901702118558,
+            1.9078097601150563,
+            16.91740461786754
+          ],
+          "yaw": -0.8182548979551605,
+          "el": -0.25686173756899305,
+          "dist": 8.523189800776766,
+          "fovDeg": 82.12308933743807,
+          "rollDeg": -3.5895711631221743,
+          "geometryFrame": "V33"
+        },
+        "rms": 0.020211653597513504,
+        "freeEdgeWorldXZ": [
+          53.432631,
+          16.9185
+        ],
+        "freeEdgeY2AndY1SourceNormalized": [
+          [
+            0.1007405225893232,
+            0.6040524486734298
+          ],
+          [
+            -0.07543237670548697,
+            1.9609273148412751
+          ]
+        ]
+      },
+      {
+        "angleDeg": 100,
+        "pose": {
+          "eye": [
+            52.500041772190926,
+            1.8008214700601282,
+            16.949999999999996
+          ],
+          "yaw": -0.8554475445562779,
+          "el": -0.3023241674009457,
+          "dist": 8.523189800776766,
+          "fovDeg": 87.37075938183686,
+          "rollDeg": -1.954019802224677,
+          "geometryFrame": "V33"
+        },
+        "rms": 0.03926834383623287,
+        "freeEdgeWorldXZ": [
+          53.41829070383879,
+          17.082410335159725
+        ],
+        "freeEdgeY2AndY1SourceNormalized": [
+          [
+            0.06799459986535256,
+            0.5117527056795884
+          ],
+          [
+            -0.2723521053403195,
+            1.9894054636525904
+          ]
+        ]
+      },
+      {
+        "angleDeg": 110,
+        "pose": {
+          "eye": [
+            52.491140955146406,
+            1.676654774013631,
+            16.949999999999996
+          ],
+          "yaw": -0.9129668916111413,
+          "el": -0.3479483055972893,
+          "dist": 8.523189800776766,
+          "fovDeg": 92.95948890180777,
+          "rollDeg": -0.30882228129865835,
+          "geometryFrame": "V33"
+        },
+        "rms": 0.0713657536678465,
+        "freeEdgeWorldXZ": [
+          53.375705537997476,
+          17.241340337728253
+        ],
+        "freeEdgeY2AndY1SourceNormalized": [
+          [
+            0.04241066196969551,
+            0.4036859332360004
+          ],
+          [
+            -0.5510662955015417,
+            1.9950082964233087
+          ]
+        ]
+      }
+    ],
+    "highHingeMay78Fixed88": {
+      "bounded": [
+        {
+          "nearWeight": 0.5,
+          "rms": 0.05483436331311142,
+          "candidatePose": {
+            "eye": [
+              52.641654009730416,
+              1.9442670360915177,
+              16.949999999999996
+            ],
+            "yaw": -0.780624313500277,
+            "el": 0.0017785951334139494,
+            "dist": 16.719658030041373,
+            "fovDeg": 53.62894301916103,
+            "rollDeg": 1.958196860225594,
+            "geometryFrame": "V33"
+          },
+          "projections": [
+            {
+              "label": "near_tl",
+              "world": [
+                58.738708,
+                2.5,
+                16.095
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.1375,
+                0.3993231810490694
+              ],
+              "projected": [
+                0.15410547234126226,
+                0.3603025434485189
+              ]
+            },
+            {
+              "label": "near_tr",
+              "world": [
+                58.738708,
+                2.5,
+                13.995
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.307421875,
+                0.42047377326565144
+              ],
+              "projected": [
+                0.3404691388978166,
+                0.40033280151741324
+              ]
+            },
+            {
+              "label": "near_bl",
+              "world": [
+                58.738708,
+                1,
+                16.095
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.137890625,
+                0.6082910321489001
+              ],
+              "projected": [
+                0.14951597787976334,
+                0.6630354470106067
+              ]
+            },
+            {
+              "label": "near_br",
+              "world": [
+                58.738708,
+                1,
+                13.995
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.307421875,
+                0.5913705583756346
+              ],
+              "projected": [
+                0.33687315798331274,
+                0.6323836902724345
+              ]
+            },
+            {
+              "label": "far_tl",
+              "world": [
+                58.738708,
+                2.5,
+                13.175
+              ],
+              "weight": 1,
+              "photo": [
+                0.399609375,
+                0.4407783417935702
+              ],
+              "projected": [
+                0.3915851725930895,
+                0.4113123452132824
+              ]
+            },
+            {
+              "label": "far_tr",
+              "world": [
+                58.738708,
+                2.5,
+                11.075
+              ],
+              "weight": 1,
+              "photo": [
+                0.482421875,
+                0.4517766497461929
+              ],
+              "projected": [
+                0.49040470604382225,
+                0.43253843235446954
+              ]
+            },
+            {
+              "label": "far_bl",
+              "world": [
+                58.738708,
+                1,
+                13.175
+              ],
+              "weight": 1,
+              "photo": [
+                0.39921875,
+                0.583756345177665
+              ],
+              "projected": [
+                0.38827002133280203,
+                0.6239751299406504
+              ]
+            },
+            {
+              "label": "far_br",
+              "world": [
+                58.738708,
+                1,
+                11.075
+              ],
+              "weight": 1,
+              "photo": [
+                0.482421875,
+                0.577834179357022
+              ],
+              "projected": [
+                0.4876426325967043,
+                0.6077177059913006
+              ]
+            },
+            {
+              "label": "boardtl",
+              "world": [
+                57.9,
+                2.25,
+                9.27
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.58125,
+                0.4813874788494078
+              ],
+              "projected": [
+                0.5837374930158535,
+                0.47139079877517415
+              ]
+            },
+            {
+              "label": "boardtr",
+              "world": [
+                54.1,
+                2.25,
+                9.27
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.81640625,
+                0.48815566835871405
+              ],
+              "projected": [
+                0.8083897418962371,
+                0.4743920905026078
+              ]
+            },
+            {
+              "label": "boardbl",
+              "world": [
+                57.9,
+                1,
+                9.27
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.58125,
+                0.6023688663282571
+              ],
+              "projected": [
+                0.5815870694191493,
+                0.6063309540834521
+              ]
+            },
+            {
+              "label": "boardbr",
+              "world": [
+                54.1,
+                1,
+                9.27
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.81640625,
+                0.6666666666666666
+              ],
+              "projected": [
+                0.8052754645055427,
+                0.6649801976013245
+              ]
+            }
+          ]
+        },
+        {
+          "nearWeight": 1,
+          "rms": 0.08977210377379542,
+          "candidatePose": {
+            "eye": [
+              52.65838278622744,
+              1.9480999141171527,
+              16.949999999999996
+            ],
+            "yaw": -0.7869787947201793,
+            "el": 0.001627305687769895,
+            "dist": 16.719658030041373,
+            "fovDeg": 55.89908993782128,
+            "rollDeg": 2.14366136678308,
+            "geometryFrame": "V33"
+          },
+          "projections": [
+            {
+              "label": "near_tl",
+              "world": [
+                58.738708,
+                2.5,
+                16.095
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.1375,
+                0.3993231810490694
+              ],
+              "projected": [
+                0.1752760813461866,
+                0.3661181961114901
+              ]
+            },
+            {
+              "label": "near_tr",
+              "world": [
+                58.738708,
+                2.5,
+                13.995
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.307421875,
+                0.42047377326565144
+              ],
+              "projected": [
+                0.35178111564582837,
+                0.40502020535690064
+              ]
+            },
+            {
+              "label": "near_bl",
+              "world": [
+                58.738708,
+                1,
+                16.095
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.137890625,
+                0.6082910321489001
+              ],
+              "projected": [
+                0.1704667963811069,
+                0.653793022535394
+              ]
+            },
+            {
+              "label": "near_br",
+              "world": [
+                58.738708,
+                1,
+                13.995
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.307421875,
+                0.5913705583756346
+              ],
+              "projected": [
+                0.34801958153281676,
+                0.6259767495247184
+              ]
+            },
+            {
+              "label": "far_tl",
+              "world": [
+                58.738708,
+                2.5,
+                13.175
+              ],
+              "weight": 1,
+              "photo": [
+                0.399609375,
+                0.4407783417935702
+              ],
+              "projected": [
+                0.4003189484873907,
+                0.4157180261269821
+              ]
+            },
+            {
+              "label": "far_tr",
+              "world": [
+                58.738708,
+                2.5,
+                11.075
+              ],
+              "weight": 1,
+              "photo": [
+                0.482421875,
+                0.4517766497461929
+              ],
+              "projected": [
+                0.49430836003184175,
+                0.4364334520148677
+              ]
+            },
+            {
+              "label": "far_bl",
+              "world": [
+                58.738708,
+                1,
+                13.175
+              ],
+              "weight": 1,
+              "photo": [
+                0.39921875,
+                0.583756345177665
+              ],
+              "projected": [
+                0.39685271741150013,
+                0.6183263156641161
+              ]
+            },
+            {
+              "label": "far_br",
+              "world": [
+                58.738708,
+                1,
+                11.075
+              ],
+              "weight": 1,
+              "photo": [
+                0.482421875,
+                0.577834179357022
+              ],
+              "projected": [
+                0.49142276299561516,
+                0.6035105176221305
+              ]
+            },
+            {
+              "label": "boardtl",
+              "world": [
+                57.9,
+                2.25,
+                9.27
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.58125,
+                0.4813874788494078
+              ],
+              "projected": [
+                0.5833307048501726,
+                0.4740508636076682
+              ]
+            },
+            {
+              "label": "boardtr",
+              "world": [
+                54.1,
+                2.25,
+                9.27
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.81640625,
+                0.48815566835871405
+              ],
+              "projected": [
+                0.7991889076874708,
+                0.4785295806423002
+              ]
+            },
+            {
+              "label": "boardbl",
+              "world": [
+                57.9,
+                1,
+                9.27
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.58125,
+                0.6023688663282571
+              ],
+              "projected": [
+                0.5810852881161823,
+                0.6029052291551245
+              ]
+            },
+            {
+              "label": "boardbr",
+              "world": [
+                54.1,
+                1,
+                9.27
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.81640625,
+                0.6666666666666666
+              ],
+              "projected": [
+                0.7959376655970574,
+                0.6611924784887409
+              ]
+            }
+          ]
+        },
+        {
+          "nearWeight": 2,
+          "rms": 0.09393518302853085,
+          "candidatePose": {
+            "eye": [
+              52.699999999999996,
+              1.9303766286542168,
+              16.949999999999996
+            ],
+            "yaw": -0.8672749815751711,
+            "el": -0.0015358537339369577,
+            "dist": 16.719658030041373,
+            "fovDeg": 68.35653430343929,
+            "rollDeg": 2.4770080210016037,
+            "geometryFrame": "V33"
+          },
+          "projections": [
+            {
+              "label": "near_tl",
+              "world": [
+                58.738708,
+                2.5,
+                16.095
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.1375,
+                0.3993231810490694
+              ],
+              "projected": [
+                0.28732660869504006,
+                0.3998281404517746
+              ]
+            },
+            {
+              "label": "near_tr",
+              "world": [
+                58.738708,
+                2.5,
+                13.995
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.307421875,
+                0.42047377326565144
+              ],
+              "projected": [
+                0.4151097319047834,
+                0.42876292824892526
+              ]
+            },
+            {
+              "label": "near_bl",
+              "world": [
+                58.738708,
+                1,
+                16.095
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.137890625,
+                0.6082910321489001
+              ],
+              "projected": [
+                0.282957484469753,
+                0.6137729926220683
+              ]
+            },
+            {
+              "label": "near_br",
+              "world": [
+                58.738708,
+                1,
+                13.995
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.307421875,
+                0.5913705583756346
+              ],
+              "projected": [
+                0.41169682449875866,
+                0.598107104728457
+              ]
+            },
+            {
+              "label": "far_tl",
+              "world": [
+                58.738708,
+                2.5,
+                13.175
+              ],
+              "weight": 1,
+              "photo": [
+                0.399609375,
+                0.4407783417935702
+              ],
+              "projected": [
+                0.45163283277470484,
+                0.43703309841553245
+              ]
+            },
+            {
+              "label": "far_tr",
+              "world": [
+                58.738708,
+                2.5,
+                11.075
+              ],
+              "weight": 1,
+              "photo": [
+                0.482421875,
+                0.4517766497461929
+              ],
+              "projected": [
+                0.5241497422774383,
+                0.45345358756512605
+              ]
+            },
+            {
+              "label": "far_bl",
+              "world": [
+                58.738708,
+                1,
+                13.175
+              ],
+              "weight": 1,
+              "photo": [
+                0.39921875,
+                0.583756345177665
+              ],
+              "projected": [
+                0.4484888267042543,
+                0.5936300009791062
+              ]
+            },
+            {
+              "label": "far_br",
+              "world": [
+                58.738708,
+                1,
+                11.075
+              ],
+              "weight": 1,
+              "photo": [
+                0.482421875,
+                0.577834179357022
+              ],
+              "projected": [
+                0.5215338379888073,
+                0.5847413818692556
+              ]
+            },
+            {
+              "label": "boardtl",
+              "world": [
+                57.9,
+                2.25,
+                9.27
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.58125,
+                0.4813874788494078
+              ],
+              "projected": [
+                0.5952680756211741,
+                0.48369036583682534
+              ]
+            },
+            {
+              "label": "boardtr",
+              "world": [
+                54.1,
+                2.25,
+                9.27
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.81640625,
+                0.48815566835871405
+              ],
+              "projected": [
+                0.7793361073779123,
+                0.4882781524799605
+              ]
+            },
+            {
+              "label": "boardbl",
+              "world": [
+                57.9,
+                1,
+                9.27
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.58125,
+                0.6023688663282571
+              ],
+              "projected": [
+                0.5932323238465405,
+                0.5866349514346899
+              ]
+            },
+            {
+              "label": "boardbr",
+              "world": [
+                54.1,
+                1,
+                9.27
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.81640625,
+                0.6666666666666666
+              ],
+              "projected": [
+                0.7763813355154935,
+                0.6406588157156429
+              ]
+            }
+          ]
+        }
+      ],
+      "expanded": [
+        {
+          "nearWeight": 0.5,
+          "rms": 0.03235247203651532,
+          "candidatePose": {
+            "eye": [
+              52.641113213995375,
+              1.9410595646346063,
+              17.079999999999995
+            ],
+            "yaw": -0.7667962413175258,
+            "el": 0.0012687159771962006,
+            "dist": 16.719658030041373,
+            "fovDeg": 52.66432902732344,
+            "rollDeg": 1.9188539048147586,
+            "geometryFrame": "V33"
+          },
+          "projections": [
+            {
+              "label": "near_tl",
+              "world": [
+                58.738708,
+                2.5,
+                16.095
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.1375,
+                0.3993231810490694
+              ],
+              "projected": [
+                0.1518459256862335,
+                0.35907027345024517
+              ]
+            },
+            {
+              "label": "near_tr",
+              "world": [
+                58.738708,
+                2.5,
+                13.995
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.307421875,
+                0.42047377326565144
+              ],
+              "projected": [
+                0.33874423890277994,
+                0.3994441458568478
+              ]
+            },
+            {
+              "label": "near_bl",
+              "world": [
+                58.738708,
+                1,
+                16.095
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.137890625,
+                0.6082910321489001
+              ],
+              "projected": [
+                0.14723870626386076,
+                0.6656305474553313
+              ]
+            },
+            {
+              "label": "near_br",
+              "world": [
+                58.738708,
+                1,
+                13.995
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.307421875,
+                0.5913705583756346
+              ],
+              "projected": [
+                0.3351615394882166,
+                0.6341546076041858
+              ]
+            },
+            {
+              "label": "far_tl",
+              "world": [
+                58.738708,
+                2.5,
+                13.175
+              ],
+              "weight": 1,
+              "photo": [
+                0.399609375,
+                0.4407783417935702
+              ],
+              "projected": [
+                0.38993173768666417,
+                0.41050169639942113
+              ]
+            },
+            {
+              "label": "far_tr",
+              "world": [
+                58.738708,
+                2.5,
+                11.075
+              ],
+              "weight": 1,
+              "photo": [
+                0.482421875,
+                0.4517766497461929
+              ],
+              "projected": [
+                0.4887978599882841,
+                0.43185880839494983
+              ]
+            },
+            {
+              "label": "far_bl",
+              "world": [
+                58.738708,
+                1,
+                13.175
+              ],
+              "weight": 1,
+              "photo": [
+                0.39921875,
+                0.583756345177665
+              ],
+              "projected": [
+                0.3866355523930681,
+                0.6255330212525375
+              ]
+            },
+            {
+              "label": "far_br",
+              "world": [
+                58.738708,
+                1,
+                11.075
+              ],
+              "weight": 1,
+              "photo": [
+                0.482421875,
+                0.577834179357022
+              ],
+              "projected": [
+                0.48606226980298123,
+                0.6088796464438734
+              ]
+            },
+            {
+              "label": "boardtl",
+              "world": [
+                57.9,
+                2.25,
+                9.27
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.58125,
+                0.4813874788494078
+              ],
+              "projected": [
+                0.5825749981533551,
+                0.47103168998969047
+              ]
+            },
+            {
+              "label": "boardtr",
+              "world": [
+                54.1,
+                2.25,
+                9.27
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.81640625,
+                0.48815566835871405
+              ],
+              "projected": [
+                0.807615970172644,
+                0.47398061833388244
+              ]
+            },
+            {
+              "label": "boardbl",
+              "world": [
+                57.9,
+                1,
+                9.27
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.58125,
+                0.6023688663282571
+              ],
+              "projected": [
+                0.5804557736224637,
+                0.607122941581261
+              ]
+            },
+            {
+              "label": "boardbr",
+              "world": [
+                54.1,
+                1,
+                9.27
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.81640625,
+                0.6666666666666666
+              ],
+              "projected": [
+                0.8046011996015818,
+                0.6641280621838046
+              ]
+            }
+          ]
+        },
+        {
+          "nearWeight": 1,
+          "rms": 0.04357500710580125,
+          "candidatePose": {
+            "eye": [
+              52.660507719460426,
+              1.945576412865877,
+              17.079999999999995
+            ],
+            "yaw": -0.7686338570812025,
+            "el": 0.0011935818375507809,
+            "dist": 16.719658030041373,
+            "fovDeg": 54.78075895144789,
+            "rollDeg": 2.0961227959528115,
+            "geometryFrame": "V33"
+          },
+          "projections": [
+            {
+              "label": "near_tl",
+              "world": [
+                58.738708,
+                2.5,
+                16.095
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.1375,
+                0.3993231810490694
+              ],
+              "projected": [
+                0.1692498659775286,
+                0.3640929687815062
+              ]
+            },
+            {
+              "label": "near_tr",
+              "world": [
+                58.738708,
+                2.5,
+                13.995
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.307421875,
+                0.42047377326565144
+              ],
+              "projected": [
+                0.3476533909053153,
+                0.4036679571288253
+              ]
+            },
+            {
+              "label": "near_bl",
+              "world": [
+                58.738708,
+                1,
+                16.095
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.137890625,
+                0.6082910321489001
+              ],
+              "projected": [
+                0.1644159583755307,
+                0.6572876058630115
+              ]
+            },
+            {
+              "label": "near_br",
+              "world": [
+                58.738708,
+                1,
+                13.995
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.307421875,
+                0.5913705583756346
+              ],
+              "projected": [
+                0.34390231851252273,
+                0.62816720887762
+              ]
+            },
+            {
+              "label": "far_tl",
+              "world": [
+                58.738708,
+                2.5,
+                13.175
+              ],
+              "weight": 1,
+              "photo": [
+                0.399609375,
+                0.4407783417935702
+              ],
+              "projected": [
+                0.39652062852750164,
+                0.414508103702423
+              ]
+            },
+            {
+              "label": "far_tr",
+              "world": [
+                58.738708,
+                2.5,
+                11.075
+              ],
+              "weight": 1,
+              "photo": [
+                0.482421875,
+                0.4517766497461929
+              ],
+              "projected": [
+                0.4909129294225105,
+                0.4354470072891581
+              ]
+            },
+            {
+              "label": "far_bl",
+              "world": [
+                58.738708,
+                1,
+                13.175
+              ],
+              "weight": 1,
+              "photo": [
+                0.39921875,
+                0.583756345177665
+              ],
+              "projected": [
+                0.3930714854047026,
+                0.6201898580736458
+              ]
+            },
+            {
+              "label": "far_br",
+              "world": [
+                58.738708,
+                1,
+                11.075
+              ],
+              "weight": 1,
+              "photo": [
+                0.482421875,
+                0.577834179357022
+              ],
+              "projected": [
+                0.4880534801920703,
+                0.6047796988138477
+              ]
+            },
+            {
+              "label": "boardtl",
+              "world": [
+                57.9,
+                2.25,
+                9.27
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.58125,
+                0.4813874788494078
+              ],
+              "projected": [
+                0.5805368817291526,
+                0.4734729684073979
+              ]
+            },
+            {
+              "label": "boardtr",
+              "world": [
+                54.1,
+                2.25,
+                9.27
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.81640625,
+                0.48815566835871405
+              ],
+              "projected": [
+                0.7965727231194148,
+                0.4779151840755639
+              ]
+            },
+            {
+              "label": "boardbl",
+              "world": [
+                57.9,
+                1,
+                9.27
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.58125,
+                0.6023688663282571
+              ],
+              "projected": [
+                0.5783234749741717,
+                0.6036864282668997
+              ]
+            },
+            {
+              "label": "boardbr",
+              "world": [
+                54.1,
+                1,
+                9.27
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.81640625,
+                0.6666666666666666
+              ],
+              "projected": [
+                0.7934268606708721,
+                0.6601174502234775
+              ]
+            }
+          ]
+        },
+        {
+          "nearWeight": 2,
+          "rms": 0.05133093091982877,
+          "candidatePose": {
+            "eye": [
+              52.766629696061145,
+              1.9846800853320887,
+              17.079999999999995
+            ],
+            "yaw": -0.7499159536956608,
+            "el": 0.005140710430713627,
+            "dist": 16.719658030041373,
+            "fovDeg": 62.294684352434054,
+            "rollDeg": 2.0374606468230074,
+            "geometryFrame": "V33"
+          },
+          "projections": [
+            {
+              "label": "near_tl",
+              "world": [
+                58.738708,
+                2.5,
+                16.095
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.1375,
+                0.3993231810490694
+              ],
+              "projected": [
+                0.20666696791187378,
+                0.3840530775984258
+              ]
+            },
+            {
+              "label": "near_tr",
+              "world": [
+                58.738708,
+                2.5,
+                13.995
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.307421875,
+                0.42047377326565144
+              ],
+              "projected": [
+                0.3643318643124204,
+                0.4178449045281009
+              ]
+            },
+            {
+              "label": "near_bl",
+              "world": [
+                58.738708,
+                1,
+                16.095
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.137890625,
+                0.6082910321489001
+              ],
+              "projected": [
+                0.20289129317695953,
+                0.6428126130944689
+              ]
+            },
+            {
+              "label": "near_br",
+              "world": [
+                58.738708,
+                1,
+                13.995
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.307421875,
+                0.5913705583756346
+              ],
+              "projected": [
+                0.36128036909741423,
+                0.6137760669567749
+              ]
+            },
+            {
+              "label": "far_tl",
+              "world": [
+                58.738708,
+                2.5,
+                13.175
+              ],
+              "weight": 1,
+              "photo": [
+                0.399609375,
+                0.4407783417935702
+              ],
+              "projected": [
+                0.40690134143365153,
+                0.42696868817435346
+              ]
+            },
+            {
+              "label": "far_tr",
+              "world": [
+                58.738708,
+                2.5,
+                11.075
+              ],
+              "weight": 1,
+              "photo": [
+                0.482421875,
+                0.4517766497461929
+              ],
+              "projected": [
+                0.48839251095990427,
+                0.44443443711273545
+              ]
+            },
+            {
+              "label": "far_bl",
+              "world": [
+                58.738708,
+                1,
+                13.175
+              ],
+              "weight": 1,
+              "photo": [
+                0.39921875,
+                0.583756345177665
+              ],
+              "projected": [
+                0.404066598460893,
+                0.6059323169017234
+              ]
+            },
+            {
+              "label": "far_br",
+              "world": [
+                58.738708,
+                1,
+                11.075
+              ],
+              "weight": 1,
+              "photo": [
+                0.482421875,
+                0.577834179357022
+              ],
+              "projected": [
+                0.4859978894899624,
+                0.5909123308435866
+              ]
+            },
+            {
+              "label": "boardtl",
+              "world": [
+                57.9,
+                2.25,
+                9.27
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.58125,
+                0.4813874788494078
+              ],
+              "projected": [
+                0.5653870894773996,
+                0.4769396943000285
+              ]
+            },
+            {
+              "label": "boardtr",
+              "world": [
+                54.1,
+                2.25,
+                9.27
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.81640625,
+                0.48815566835871405
+              ],
+              "projected": [
+                0.751223563544108,
+                0.4819335644550648
+              ]
+            },
+            {
+              "label": "boardbl",
+              "world": [
+                57.9,
+                1,
+                9.27
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.58125,
+                0.6023688663282571
+              ],
+              "projected": [
+                0.5635000667933796,
+                0.5890624395471334
+              ]
+            },
+            {
+              "label": "boardbr",
+              "world": [
+                54.1,
+                1,
+                9.27
+              ],
+              "weight": 0.6,
+              "photo": [
+                0.81640625,
+                0.6666666666666666
+              ],
+              "projected": [
+                0.7484190962638452,
+                0.6378599165373661
+              ]
+            }
+          ]
+        }
+      ],
+      "decision": "Rejected: fixed88 joint fit drives camera toward/above the high doorway jamb; cannot retain all near anchors with sensible clearance. Keep88 globally and apply40 only to this photographed state."
+    }
+  },
+  "implementation": {
+    "files": [
+      "dist/index.html",
+      "dist/assets/hope-photo-door-angles.js",
+      "tools/test_baby_door_frame_pass8.cjs"
+    ],
+    "builder": "A-front-2 hingeHigh true; high hinge uses z1-.040. Other front doors and their default angles unchanged.",
+    "closedController": "Matching physically continuous high-hinge inverse. Original closed Z footprint retained; symmetric leaf body/glass footprint retained. Mirrored asymmetric grille changes combined blue X extrema by1mm, and handle changes to the correct opposite edge/face. No special reflection or winding patch.",
+    "photoContext": "nursery78 opens only A-front-2 to estimated40; normal88 for Baby/74/76. Prior/custom visitor angle is restored on navigation/close; manual angle change respected.",
+    "runtime": "Retain mesh/raw identity; transform positions and normals from88 baseline; upload existing GPU buffer; invalidate faces/bounds/picking, CPU visibility and software-shadow caches, collision cache and shadows. Exact raw.set baseline on reset88. Hide only combined front-A88-degree cosmetic relief while partial angle is active, then restore normal all-open rule.",
+    "include": "Root includes hope-photo-door-angles.js after hope-photo-door-evidence.js."
+  },
+  "verification": {
+    "functionalTest": "node tools/test_baby_door_frame_pass8.cjs",
+    "functionalResult": "PASS",
+    "covered": [
+      "shifted opening/hinge coordinates",
+      "closed body footprint",
+      "high-side default pane",
+      "same physical partially open barrier",
+      "collision cache rebuild",
+      "exact baseline restoration",
+      "unrelated triangles unchanged",
+      "saved cameras unchanged",
+      "only nursery78 angle override",
+      "navigation/close restoration",
+      "custom prior and manual angle choice preservation",
+      "real CPU broadphase frustum refresh after same-buffer angle mutation",
+      "software shadow depth-map cache refresh after same-buffer angle mutation",
+      "all-open88 cosmetic front-A relief hidden at40 and restored on exit"
+    ],
+    "runtimeTriangleClearance": {
+      "oct26_a_baby": {
+        "eye": [
+          52.508252408530794,
+          1.928091134732309,
+          16.878902909336823
+        ],
+        "angleDeg": 88,
+        "closestDoorAndWallTriangles": [
+          {
+            "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-BLUE-LEAF",
+            "distance_m": 0.01189152389000406,
+            "nearest": [
+              52.50866773796443,
+              1.9280911347323195,
+              16.890787178009656
+            ]
+          },
+          {
+            "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-UPPER-GLAZING",
+            "distance_m": 0.04239889528881015,
+            "nearest": [
+              52.53354263305664,
+              1.928091134732309,
+              16.912933349609375
+            ]
+          },
+          {
+            "id": "EX-A-V21-FRONT-DOOR-2-MINT-REVEALS",
+            "distance_m": 0.0802806733183313,
+            "nearest": [
+              52.518707275390625,
+              1.928091134732309,
+              16.958499908447266
+            ]
+          },
+          {
+            "id": "EX-Awall",
+            "distance_m": 0.08356794506134858,
+            "nearest": [
+              52.53370666503906,
+              1.928091134732309,
+              16.958499908447266
+            ]
+          },
+          {
+            "id": "V36-A-ROOM-PAINT",
+            "distance_m": 0.220334425780841,
+            "nearest": [
+              52.713706970214844,
+              1.928091134732309,
+              16.958499908447266
+            ]
+          },
+          {
+            "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-HANDLE",
+            "distance_m": 1.1579678057532352,
+            "nearest": [
+              53.25041961669922,
+              1.0399999618530273,
+              16.84187126159668
+            ]
+          }
+        ]
+      },
+      "oct26_a_baby_safer": {
+        "eye": [
+          52.43999999999999,
+          1.9024002079497353,
+          16.889999999999997
+        ],
+        "angleDeg": 88,
+        "closestDoorAndWallTriangles": [
+          {
+            "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-BLUE-LEAF",
+            "distance_m": 0.04779036915219188,
+            "nearest": [
+              52.48776626586914,
+              1.9024002079497353,
+              16.891517639160156
+            ]
+          },
+          {
+            "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-UPPER-GLAZING",
+            "distance_m": 0.09631283779163101,
+            "nearest": [
+              52.53354263305664,
+              1.9024002079497353,
+              16.912933349609375
+            ]
+          },
+          {
+            "id": "EX-A-V21-FRONT-DOOR-2-MINT-REVEALS",
+            "distance_m": 0.10434113597570875,
+            "nearest": [
+              52.518707275390625,
+              1.9024002079497353,
+              16.958499908447266
+            ]
+          },
+          {
+            "id": "EX-Awall",
+            "distance_m": 0.11607401315552503,
+            "nearest": [
+              52.53370666503906,
+              1.9024002079497353,
+              16.958499908447266
+            ]
+          },
+          {
+            "id": "V36-A-ROOM-PAINT",
+            "distance_m": 0.2821484414301782,
+            "nearest": [
+              52.713706970214844,
+              1.9024002079497353,
+              16.958499908447266
+            ]
+          },
+          {
+            "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-HANDLE",
+            "distance_m": 1.184411463579647,
+            "nearest": [
+              53.25041961669922,
+              1.0399999618530273,
+              16.84187126159668
+            ]
+          }
+        ]
+      },
+      "nursery78": {
+        "eye": [
+          52.69156304632921,
+          2.017384764168298,
+          16.30444206144461
+        ],
+        "angleDeg": 40,
+        "closestDoorAndWallTriangles": [
+          {
+            "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-BLUE-LEAF",
+            "distance_m": 0.21651205867478743,
+            "nearest": [
+              52.883750915527344,
+              2.017384764168298,
+              16.40414810180664
+            ]
+          },
+          {
+            "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-UPPER-GLAZING",
+            "distance_m": 0.23531524726075903,
+            "nearest": [
+              52.87182518326511,
+              2.017384764168298,
+              16.455699549129335
+            ]
+          },
+          {
+            "id": "EX-A-V21-FRONT-DOOR-2-MINT-REVEALS",
+            "distance_m": 0.36486400510916184,
+            "nearest": [
+              52.69156304632921,
+              2.0173847641682974,
+              15.93957805633545
+            ]
+          },
+          {
+            "id": "V36-A-ROOM-PAINT",
+            "distance_m": 0.3655353547734492,
+            "nearest": [
+              52.713706970214844,
+              2.017384764168298,
+              15.93957805633545
+            ]
+          },
+          {
+            "id": "EX-Awall",
+            "distance_m": 0.397547958538738,
+            "nearest": [
+              52.53370666503906,
+              2.017384764168298,
+              15.93957805633545
+            ]
+          },
+          {
+            "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-HANDLE",
+            "distance_m": 0.9932349811789828,
+            "nearest": [
+              52.95183563232422,
+              1.059999942779541,
+              16.25766372680664
+            ]
+          }
+        ]
+      },
+      "nursery74": {
+        "eye": [
+          58.08431017799088,
+          1.6928449941194836,
+          16.113311614550092
+        ],
+        "angleDeg": 88,
+        "closestDoorAndWallTriangles": [
+          {
+            "id": "V36-A-ROOM-PAINT",
+            "distance_m": 0.6693977077513082,
+            "nearest": [
+              58.75370788574219,
+              1.6928449941194836,
+              16.113311614550092
+            ]
+          },
+          {
+            "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-BLUE-LEAF",
+            "distance_m": 4.712499202538768,
+            "nearest": [
+              53.431114196777344,
+              1.6928449941194836,
+              16.85857391357422
+            ]
+          },
+          {
+            "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-UPPER-GLAZING",
+            "distance_m": 4.760028640270134,
+            "nearest": [
+              53.38694381713867,
+              1.6928449941194836,
+              16.88313102722168
+            ]
+          },
+          {
+            "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-HANDLE",
+            "distance_m": 4.8349925567463705,
+            "nearest": [
+              53.34431457519531,
+              1.0399999618530273,
+              16.80857276916504
+            ]
+          },
+          {
+            "id": "EX-A-V21-FRONT-DOOR-2-MINT-REVEALS",
+            "distance_m": 5.358420999323665,
+            "nearest": [
+              52.72870635986328,
+              1.6928449941194836,
+              15.93957805633545
+            ]
+          },
+          {
+            "id": "EX-Awall",
+            "distance_m": 5.553321772348777,
+            "nearest": [
+              52.53370666503906,
+              1.6928449941194836,
+              15.93957805633545
+            ]
+          }
+        ]
+      },
+      "nursery76": {
+        "eye": [
+          52.86772559530163,
+          1.5783986640900147,
+          15.252003606257238
+        ],
+        "angleDeg": 88,
+        "closestDoorAndWallTriangles": [
+          {
+            "id": "V36-A-ROOM-PAINT",
+            "distance_m": 0.5156648686454385,
+            "nearest": [
+              52.713706970214844,
+              1.5783986640900147,
+              15.74413013458252
+            ]
+          },
+          {
+            "id": "EX-Awall",
+            "distance_m": 0.594774886537119,
+            "nearest": [
+              52.53370666503906,
+              1.5783986640900147,
+              15.74413013458252
+            ]
+          },
+          {
+            "id": "EX-A-V21-FRONT-DOOR-2-MINT-REVEALS",
+            "distance_m": 0.7014876850110888,
+            "nearest": [
+              52.72870635986328,
+              1.5783986640900147,
+              15.93957805633545
+            ]
+          },
+          {
+            "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-BLUE-LEAF",
+            "distance_m": 1.624365182613997,
+            "nearest": [
+              52.90544509887695,
+              1.578398664090015,
+              16.875930786132812
+            ]
+          },
+          {
+            "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-UPPER-GLAZING",
+            "distance_m": 1.648254721468633,
+            "nearest": [
+              52.925250583570715,
+              1.578398664090015,
+              16.89925419513808
+            ]
+          },
+          {
+            "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-HANDLE",
+            "distance_m": 1.6937453850522062,
+            "nearest": [
+              53.24937438964844,
+              1.0399999618530273,
+              16.8118896484375
+            ]
+          }
+        ]
+      }
+    },
+    "finalFunctionalRun": {
+      "pass": true,
+      "physicallyContinuousClosedTransform": true,
+      "CPUVisibilityCacheRegression": true,
+      "softwareShadowCacheRegression": true,
+      "partialAngleCosmeticReliefRegression": true,
+      "closedBlueBounds": [
+        52.46070861816406,
+        0.12999999523162842,
+        15.974577903747559,
+        52.515708923339844,
+        2.439929246902466,
+        16.918500900268555
+      ]
+    }
+  },
+  "preserved": [
+    "Raw original calibration JSON",
+    "A1 physical aperture, facade windows, boards and room identity",
+    "Other door handing and angles",
+    "Existing V36 rooflight and material/alpha/brightness",
+    "All furniture and source image files"
+  ],
+  "limits": [
+    "Door angles, bars, jamb dimensions and cameras remain photo-informed estimates.",
+    "Baby and May78 need native whole-frame confirmation before good-count promotion.",
+    "May74/76 retain previous camera poses; root must visually verify updated high-hinge context."
+  ]
+}

@@ -1,0 +1,18 @@
+# Toilet photo review
+
+| References | What the photos show | Model correction |
+| --- | --- | --- |
+| T01 front, May WA0098 | The green porch return, long green header over the recessed entrances and lettering on the projecting cubicle are all clearly visible at full resolution. | Add the paint and lettering to the existing fascia and inner face. The wider cubicle's current lintel and door opening set the position. |
+| T01 front, May WA0098 | The opening in the green door leaf is wider at the top. A short slide bolt and drop handle are visible at mid height on the free edge. | Taper the cutout and attach the bolt to the operable leaf. Their proportions are estimated from the photo. |
+| T01 front and reverse, May WA0098 and WA0097 | The dark plinth continues along the exposed end and wraps around the projecting front corner. | Add the missing painted side and front return, following the current brick wall faces. |
+| T01 front and reverse, May WA0098 and WA0097 | Parallel ribs run down the pale roof sheets across the reddish supports. | Model the ribs within the existing eave perimeter. The spacing and depth are visual estimates. |
+| T02 entrance, May WA0099 and the close T02 reference | The concrete approach projects farther than the current model ramp. Its two sides lead directly to the short-end threshold. | Extend the modeled apron from 1.09 m to about 1.52 m. Keep the threshold end, existing 0.90 m width and both elevations. |
+| T02 long and blank ends, May WA0102, WA0112, WA0114, WA0118 and October WA0030 | A dark lower face sits below the narrow pale concrete edge around the raised platform. Two independent access covers sit against the blank end. | Carry the dark face around the existing foundation under its pale upper edge. The existing access covers, handles and opening controls remain aligned. |
+| Distant garden, October WA0029 and WA0031 | The distant slab, screened wall and roof give a coarse check on the position and silhouette. The visible exterior approach is best judged using the close sources. | Keep the T02 garden position, screen set-out and roof form established in the model. |
+
+From the T02 close photo, the locally calibrated threshold and far edge project roughly 1.5 m apart when sampled at the existing high and low levels. The width inferred from the clearest ramp edges is within roughly 0.1 m of the retained model width. May WA0099 corroborates the direction and extended apron, with part of the leading edge obscured. Exact dimensions, grade, roof span, layout of the screened approaches and the position of the concealed sanitary fixtures require measurements. The fascia lettering is redrawn with simplified block glyphs.
+
+The T02 reference photos distinguish the short-end concrete ramp from the loose stone at the open side porch. Walk mode follows those two surfaces and the adjoining path and floors. A concrete sill spans the previously exposed strip between the upper ramp edge and the interior floor, sized from the modeled jambs and elevations. Model navigation tests cover both approaches in both directions, the closed short-end door, and the solid masonry screen.
+
+
+The T01 front (WA0098) and rear (WA0097) views show earth rising close to the narrow concrete lip on the building's exposed sides. The local grade now approaches that existing slab and blends back to the courtyard surface. The grades are visual estimates. The rear masonry end caps now stop at the opening already defined in the working model. Walk tests cover the front and rear entrances and the three doors reached from the covered passage behind the screen.

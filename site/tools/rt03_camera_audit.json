@@ -1,0 +1,162 @@
+{
+  "photoKey": "wa27_0028",
+  "photoSha256": "d2bd87e01ab08106fee7f60796b6fcc0599899b9a002ba18672c51cbdf507ff2",
+  "sourcePhoto": "dist/assets/media/d2bd87e01ab08106fee7f60796b6fcc0599899b9a002ba18672c51cbdf507ff2.jpg",
+  "width": 1200,
+  "height": 1600,
+  "aspect": 0.75,
+  "coordinateBasis": "V33 project metres; source records explicitly carry geometryFrame V33. This restore uses the already registered earlier tuple without re-applying Block A translation.",
+  "originalRecord": {
+    "geometryFrame": "V33",
+    "photoKey": "wa27_0028",
+    "photoSha256": "d2bd87e01ab08106fee7f60796b6fcc0599899b9a002ba18672c51cbdf507ff2",
+    "photoTitle": "RT03 \u00b7 Block A roof connection",
+    "eye": [
+      38.93328957675581,
+      14.004140366617976,
+      35.29158211225047
+    ],
+    "yaw": -1.9401367840429975,
+    "el": 0.7957745228389425,
+    "dist": 17.082925074614668,
+    "fovDeg": 75,
+    "rollDeg": 0,
+    "notes": "",
+    "createdAt": "2026-10-28T15:47:50.637Z",
+    "updatedAt": "2026-10-29T15:15:50.217Z",
+    "photoAspect": 0.75,
+    "viewport": {
+      "width": 784,
+      "height": 1045
+    },
+    "viewState": {
+      "roof": true,
+      "roofA": true,
+      "roofB": true,
+      "roofNew": true,
+      "trees": true,
+      "photo": true,
+      "furniture": true,
+      "tanks": true,
+      "section": {
+        "enabled": false,
+        "axis": "y",
+        "value": 2.4,
+        "reverse": false,
+        "includeSite": false
+      }
+    }
+  },
+  "pose": {
+    "eye": [
+      38.93328957675581,
+      14.004140366617976,
+      35.29158211225047
+    ],
+    "yaw": -1.9401367840429975,
+    "el": 0.7957745228389425,
+    "dist": 17.082925074614668,
+    "fovDeg": 75,
+    "rollDeg": 0
+  },
+  "candidatePose": {
+    "eye": [
+      47.59156275529215,
+      1.8853724712865885,
+      38.64323942419662
+    ],
+    "yaw": -1.9401367840429975,
+    "el": 0.031974522838942226,
+    "dist": 2.6704705022751183,
+    "fovDeg": 75,
+    "rollDeg": 0
+  },
+  "accepted": true,
+  "reviewed": true,
+  "method": "Restore exact prior ground-level camera tuple; no image residual minimization, geometry movement, source-image editing or store overwrite.",
+  "notes": "Restored the earlier ground-level RT03 review angle. Original aerial source record remains available; exact photo alignment is approximate.",
+  "historicalEvidence": {
+    "groundLevelCommit": "1573796f97962925058403855d676985b60690c5",
+    "groundLevelCommitTime": "2026-10-29T16:05:21+01:00",
+    "groundLevelRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "wa27_0028",
+      "photoSha256": "d2bd87e01ab08106fee7f60796b6fcc0599899b9a002ba18672c51cbdf507ff2",
+      "photoTitle": "RT03 \u00b7 Block A roof connection",
+      "eye": [
+        47.59156275529215,
+        1.8853724712865885,
+        38.64323942419662
+      ],
+      "yaw": -1.9401367840429975,
+      "el": 0.031974522838942226,
+      "dist": 2.6704705022751183,
+      "fovDeg": 75,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T15:47:50.637Z",
+      "updatedAt": "2026-10-28T15:47:50.638Z",
+      "photoAspect": 0.75,
+      "viewport": {
+        "width": 784,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "firstAerialCommit": "16862e606a81a71d79e4e07bf44719d2a444bf94",
+    "firstAerialCommitTime": "2026-10-29T16:30:17+01:00",
+    "aerialRecordUpdatedAt": "2026-10-29T15:15:50.217Z",
+    "unchangedAcross": [
+      "3861b31",
+      "add3b78 (v98)",
+      "d257cb5 (v99)",
+      "28e8221 (v100)"
+    ],
+    "cause": "An older embedded saved-angle record takes precedence over the V34/V32 ground-level default, so selecting the photo resolves the aerial saved tuple. It is not a transition/tween or a coordinate transform added by v99/v100.",
+    "latestRegistryScope": [
+      "oct26_a_overview",
+      "oct26_a_oblique",
+      "oct26_b_overview",
+      "oct26_a_corner"
+    ]
+  },
+  "runtimeCheck": {
+    "selectedSourceEye": [
+      38.93328957675581,
+      14.004140366617976,
+      35.29158211225047
+    ],
+    "selectedSourceElevation": 0.7957745228389425,
+    "afterLatestFourCameraRegistrationEye": [
+      38.93328957675581,
+      14.004140366617976,
+      35.29158211225047
+    ],
+    "afterLatestFourCameraRegistrationElevation": 0.7957745228389425,
+    "sourceProjection": "established-campus; standard:false",
+    "savedRecordCoordinatesUnchanged": true
+  },
+  "safeApplication": "Register reviewed camera-only correction using current originalRecord as exact factory identity. Retain all notes, timestamps, layer flags and user browser-saved/draft priority; override only six camera tuple fields. Do not use the unrelated opposite-side v32 ground default eye[59,1.65,43].",
+  "limits": [
+    "Restores a previously existing ground-level angle; it does not promise accurate full-photo matching.",
+    "Source photo shows the tank and building wall; roof, trees and tank geometry remain approximate.",
+    "Parent must visually review candidate before enabling reviewed:true."
+  ],
+  "visualQA": "Managed preview confirmed the restored camera opens at ground level facing RT03 and the Block A roof connection; original photograph remains unchanged. This restores the known prior framing rather than claiming precise calibration."
+}

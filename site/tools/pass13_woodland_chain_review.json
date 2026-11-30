@@ -1,0 +1,522 @@
+{
+  "date": "2026-11-17",
+  "pass": 13,
+  "scope": "Read-only new photo49 continuity test for remaining five unverified woodland sources",
+  "appEdits": false,
+  "cameraDefaultsChanged": false,
+  "countsChanged": false,
+  "baselineCounts": {
+    "good": 65,
+    "needs_work": 10,
+    "unverified": 5
+  },
+  "anchor": "p_0515_0049",
+  "positiveControl": {
+    "source": "p_0515_0049",
+    "target": "p_0515_0052",
+    "ratioMatches": 58,
+    "homographyInliers": 44,
+    "uniquePhysicalSourcePoints": 41
+  },
+  "decision": "No usable new identity chain. Keep all five sources unverified; no camera candidate or quality promotion is justified.",
+  "new49Checks": [
+    {
+      "source": "p_0515_0049",
+      "target": "p_0515_0025",
+      "ratio": 0.65,
+      "ratioMatches": 0,
+      "homographyInliers": 0,
+      "uniquePhysicalSourcePoints": 0
+    },
+    {
+      "source": "p_0515_0049",
+      "target": "p_0515_0025",
+      "ratio": 0.72,
+      "ratioMatches": 10,
+      "homographyInliers": 4,
+      "uniquePhysicalSourcePoints": 4
+    },
+    {
+      "source": "p_0515_0049",
+      "target": "p_0515_0029",
+      "ratio": 0.65,
+      "ratioMatches": 0,
+      "homographyInliers": 0,
+      "uniquePhysicalSourcePoints": 0
+    },
+    {
+      "source": "p_0515_0049",
+      "target": "p_0515_0029",
+      "ratio": 0.72,
+      "ratioMatches": 15,
+      "homographyInliers": 4,
+      "uniquePhysicalSourcePoints": 4
+    },
+    {
+      "source": "p_0515_0049",
+      "target": "p_0515_0046",
+      "ratio": 0.65,
+      "ratioMatches": 1,
+      "homographyInliers": 0,
+      "uniquePhysicalSourcePoints": 0
+    },
+    {
+      "source": "p_0515_0049",
+      "target": "p_0515_0046",
+      "ratio": 0.72,
+      "ratioMatches": 19,
+      "homographyInliers": 5,
+      "uniquePhysicalSourcePoints": 5
+    },
+    {
+      "source": "p_0515_0049",
+      "target": "p_0515_0047",
+      "ratio": 0.65,
+      "ratioMatches": 1,
+      "homographyInliers": 0,
+      "uniquePhysicalSourcePoints": 0
+    },
+    {
+      "source": "p_0515_0049",
+      "target": "p_0515_0047",
+      "ratio": 0.72,
+      "ratioMatches": 6,
+      "homographyInliers": 4,
+      "uniquePhysicalSourcePoints": 4
+    },
+    {
+      "source": "p_0515_0049",
+      "target": "p_0515_0075",
+      "ratio": 0.65,
+      "ratioMatches": 6,
+      "homographyInliers": 0,
+      "uniquePhysicalSourcePoints": 0
+    },
+    {
+      "source": "p_0515_0049",
+      "target": "p_0515_0075",
+      "ratio": 0.72,
+      "ratioMatches": 18,
+      "homographyInliers": 6,
+      "uniquePhysicalSourcePoints": 6
+    }
+  ],
+  "unverifiedPeerChecks": [
+    {
+      "source": "p_0515_0025",
+      "target": "p_0515_0029",
+      "ratio": 0.65,
+      "ratioMatches": 2,
+      "homographyInliers": 0,
+      "uniquePhysicalSourcePoints": 0
+    },
+    {
+      "source": "p_0515_0025",
+      "target": "p_0515_0046",
+      "ratio": 0.65,
+      "ratioMatches": 3,
+      "homographyInliers": 0,
+      "uniquePhysicalSourcePoints": 0
+    },
+    {
+      "source": "p_0515_0025",
+      "target": "p_0515_0047",
+      "ratio": 0.65,
+      "ratioMatches": 3,
+      "homographyInliers": 0,
+      "uniquePhysicalSourcePoints": 0
+    },
+    {
+      "source": "p_0515_0025",
+      "target": "p_0515_0075",
+      "ratio": 0.65,
+      "ratioMatches": 5,
+      "homographyInliers": 0,
+      "uniquePhysicalSourcePoints": 0
+    },
+    {
+      "source": "p_0515_0029",
+      "target": "p_0515_0046",
+      "ratio": 0.65,
+      "ratioMatches": 1,
+      "homographyInliers": 0,
+      "uniquePhysicalSourcePoints": 0
+    },
+    {
+      "source": "p_0515_0029",
+      "target": "p_0515_0047",
+      "ratio": 0.65,
+      "ratioMatches": 2,
+      "homographyInliers": 0,
+      "uniquePhysicalSourcePoints": 0
+    },
+    {
+      "source": "p_0515_0029",
+      "target": "p_0515_0075",
+      "ratio": 0.65,
+      "ratioMatches": 4,
+      "homographyInliers": 4,
+      "uniquePhysicalSourcePoints": 4
+    },
+    {
+      "source": "p_0515_0046",
+      "target": "p_0515_0047",
+      "ratio": 0.65,
+      "ratioMatches": 2,
+      "homographyInliers": 0,
+      "uniquePhysicalSourcePoints": 0
+    },
+    {
+      "source": "p_0515_0046",
+      "target": "p_0515_0075",
+      "ratio": 0.65,
+      "ratioMatches": 3,
+      "homographyInliers": 0,
+      "uniquePhysicalSourcePoints": 0
+    },
+    {
+      "source": "p_0515_0047",
+      "target": "p_0515_0075",
+      "ratio": 0.65,
+      "ratioMatches": 3,
+      "homographyInliers": 0,
+      "uniquePhysicalSourcePoints": 0
+    }
+  ],
+  "summary": {
+    "strictMaxDescriptorMatches": 6,
+    "strictMaxHomographyInliers": 0,
+    "exploratoryMaxDescriptorMatches": 19,
+    "exploratoryMaxHomographyInliers": 6,
+    "peerMaxHomographyInliers": 4
+  },
+  "sources": {
+    "p_0515_0049": {
+      "sourceOriginal": "assets/media/8556783cd2c81b3581d902a55cdfb471a8679e6baa0826765e5801af46351593.jpg",
+      "sha256": "8556783cd2c81b3581d902a55cdfb471a8679e6baa0826765e5801af46351593",
+      "size": [
+        2560,
+        1182
+      ],
+      "originalRecord": {
+        "photoKey": "p_0515_0049",
+        "photoSha256": "8556783cd2c81b3581d902a55cdfb471a8679e6baa0826765e5801af46351593",
+        "photoTitle": "Block B veranda toward woodland \u00b7 0515-0049",
+        "eye": [
+          13.221374064598571,
+          1.5580695985215027,
+          24.443932059498042
+        ],
+        "yaw": 1.4798338929824197,
+        "el": 0.05037380990115377,
+        "dist": 0.45816184847367925,
+        "fovDeg": 70,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-25T18:58:36.358Z",
+        "updatedAt": "2026-10-25T18:58:36.359Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "featureCount": 14000
+    },
+    "p_0515_0025": {
+      "sourceOriginal": "assets/media/5864993814f064e43ae50930501f66931047beb99a3461a3d03d3dc2682a968d.jpg",
+      "sha256": "5864993814f064e43ae50930501f66931047beb99a3461a3d03d3dc2682a968d",
+      "size": [
+        2560,
+        1182
+      ],
+      "originalRecord": {
+        "photoKey": "p_0515_0025",
+        "photoSha256": "5864993814f064e43ae50930501f66931047beb99a3461a3d03d3dc2682a968d",
+        "photoTitle": "Woodland / cultivation \u00b7 0515-0025",
+        "eye": [
+          -6.840125959919557,
+          1.8856257943610073,
+          19.481413840461943
+        ],
+        "yaw": -1.8959057159423827,
+        "el": -0.009031781005859505,
+        "dist": 12.663699502390502,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-24T07:58:42.350Z",
+        "updatedAt": "2026-10-24T07:58:42.351Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "featureCount": 14000
+    },
+    "p_0515_0029": {
+      "sourceOriginal": "assets/media/31b23263fc860287a607826813a4523568935771ec1b823ee7a999ba7b87cef0.jpg",
+      "sha256": "31b23263fc860287a607826813a4523568935771ec1b823ee7a999ba7b87cef0",
+      "size": [
+        2560,
+        1182
+      ],
+      "originalRecord": {
+        "photoKey": "p_0515_0029",
+        "photoSha256": "31b23263fc860287a607826813a4523568935771ec1b823ee7a999ba7b87cef0",
+        "photoTitle": "Woodland / cultivation \u00b7 0515-0029",
+        "eye": [
+          -8.623615613933513,
+          3.651481496101851,
+          21.25180203051249
+        ],
+        "yaw": -1.7698481628417966,
+        "el": 0.08266328125000004,
+        "dist": 13.945658970144553,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-24T07:59:13.062Z",
+        "updatedAt": "2026-10-24T07:59:13.063Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "featureCount": 14001
+    },
+    "p_0515_0046": {
+      "sourceOriginal": "assets/media/da6fad0a733ab2f678b879e54b30fdc231cb89c5047ec6bcd7282cc28c0e0f69.jpg",
+      "sha256": "da6fad0a733ab2f678b879e54b30fdc231cb89c5047ec6bcd7282cc28c0e0f69",
+      "size": [
+        2560,
+        1182
+      ],
+      "originalRecord": {
+        "photoKey": "p_0515_0046",
+        "photoSha256": "da6fad0a733ab2f678b879e54b30fdc231cb89c5047ec6bcd7282cc28c0e0f69",
+        "photoTitle": "Woodland edge \u00b7 0515-0046",
+        "eye": [
+          3.0447146851340605,
+          0.7621857818843738,
+          7.769728562121408
+        ],
+        "yaw": -3.0216989364624025,
+        "el": -0.10590603637695305,
+        "dist": 16.439733874562354,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-24T07:59:33.043Z",
+        "updatedAt": "2026-10-24T07:59:33.044Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "featureCount": 14001
+    },
+    "p_0515_0047": {
+      "sourceOriginal": "assets/media/7cdd934cfcef2c37b818d91fcf8a61f5b582e14570d8a7d9e47f5e22c81a5891.jpg",
+      "sha256": "7cdd934cfcef2c37b818d91fcf8a61f5b582e14570d8a7d9e47f5e22c81a5891",
+      "size": [
+        2560,
+        1182
+      ],
+      "originalRecord": {
+        "photoKey": "p_0515_0047",
+        "photoSha256": "7cdd934cfcef2c37b818d91fcf8a61f5b582e14570d8a7d9e47f5e22c81a5891",
+        "photoTitle": "Woodland and fence \u00b7 0515-0047",
+        "eye": [
+          -6.7140863361513325,
+          2.2609874854432443,
+          3.8335223142256964
+        ],
+        "yaw": -1.6188219524840495,
+        "el": 0.026799459656492653,
+        "dist": 12.613237373915338,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-24T07:59:57.894Z",
+        "updatedAt": "2026-10-25T18:57:36.527Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "featureCount": 14000
+    },
+    "p_0515_0075": {
+      "sourceOriginal": "assets/media/4af59387b3297013b632cd186fcd59b018debcd3ac8bb26c559d8de332e2078e.jpg",
+      "sha256": "4af59387b3297013b632cd186fcd59b018debcd3ac8bb26c559d8de332e2078e",
+      "size": [
+        2560,
+        1920
+      ],
+      "originalRecord": {
+        "photoKey": "p_0515_0075",
+        "photoSha256": "4af59387b3297013b632cd186fcd59b018debcd3ac8bb26c559d8de332e2078e",
+        "photoTitle": "Woodland edge / circulation \u00b7 0515-0075",
+        "eye": [
+          12.692667468292989,
+          1.5754238448646307,
+          23.49909644146874
+        ],
+        "yaw": 1.6358189514160166,
+        "el": -0.1369495361328125,
+        "dist": 6.772367513541249,
+        "fovDeg": 70,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-24T08:02:23.093Z",
+        "updatedAt": "2026-10-25T19:04:39.796Z",
+        "photoAspect": 1.3333333333333333,
+        "viewport": {
+          "width": 235,
+          "height": 176
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "featureCount": 14000
+    }
+  },
+  "provenanceSearch": "tools/pass13_woodland_provenance.json",
+  "sourceVisualReview": {
+    "sheet": "docs/qa/pass13-woodland-source-sheet.jpg",
+    "observations": [
+      "49 is the confirmed kitchen boundary, whereas five targets contain different obstructed woodland/crop/fence/roof compositions.",
+      "25/29 contain a probable double-roof classroom fragment, but repeated windows and intervening trunks do not identify a camera.",
+      "46 contains distinctive source tree bases and a narrow distant roof/people strip; no common uniquely matched anchor to49 is established.",
+      "47 contains real blue fence posts/mesh and road context, but no uniquely mapped gate/corner links the repeated post sequence.",
+      "75 is a wider woodland-edge/circulation view; no unique49 continuity was found."
+    ]
+  },
+  "limitations": [
+    "A failed feature match does not prove separate locations; occlusion/viewpoint/resolution can prevent a valid match.",
+    "The exploratory four-to-six-point homographies are too small and vegetation-dominated to establish identity; no such match was promoted.",
+    "No plant or tree was moved or hidden to force an image correspondence."
+  ],
+  "preservation": {
+    "allOriginalSourceHashesVerified": true,
+    "originalCalibrationRecordsCopiedExactly": true,
+    "sourcePhotoBytesUnchanged": true,
+    "userPlantingMoveUnchanged": true
+  },
+  "reproduction": {
+    "script": "tools/review_woodland_chain_pass13.py",
+    "requires": [
+      "OpenCV",
+      "NumPy",
+      "Pillow"
+    ],
+    "currentHostCommand": "PYTHONPATH=./analysis-python \"$CODEX_PRIMARY_RUNTIME_PYTHON\" tools/review_woodland_chain_pass13.py",
+    "opencvVersion": "5.0.0"
+  },
+  "candidates": {}
+}

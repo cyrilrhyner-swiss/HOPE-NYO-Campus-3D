@@ -1,0 +1,675 @@
+{
+  "photoKey": "oct26_b_p3",
+  "reviewed": true,
+  "date": "2026-11-16",
+  "originalRecord": {
+    "geometryFrame": "V33",
+    "photoKey": "oct26_b_p3",
+    "photoSha256": "ff36240d0545b281be0f6094ea92db87d8b43be325c178973d7438efc5481b6c",
+    "photoTitle": "Block B \u00b7 Primary 3",
+    "eye": [
+      21.466679172119786,
+      1.3754751460058243,
+      12.24135712961289
+    ],
+    "yaw": 2.334735022912634,
+    "el": 0.06560089175457934,
+    "dist": 3.7446336284896877,
+    "fovDeg": 81,
+    "rollDeg": 0,
+    "notes": "",
+    "createdAt": "2026-10-28T14:15:35.069Z",
+    "updatedAt": "2026-10-28T15:36:08.715Z",
+    "photoAspect": 1.3333333333333333,
+    "viewport": {
+      "width": 1393,
+      "height": 1045
+    },
+    "viewState": {
+      "roof": true,
+      "roofA": true,
+      "roofB": true,
+      "roofNew": true,
+      "trees": true,
+      "photo": true,
+      "furniture": true,
+      "tanks": true,
+      "section": {
+        "enabled": false,
+        "axis": "y",
+        "value": 2.4,
+        "reverse": false,
+        "includeSite": false
+      }
+    }
+  },
+  "photoSha256": "ff36240d0545b281be0f6094ea92db87d8b43be325c178973d7438efc5481b6c",
+  "geometryFrame": "V33",
+  "finding": "Previous outside-threshold trial placed the eye Z28.670 inside the actual outward-open leaf plane Z28.664..28.717, causing exaggerated blue leaf/frame occlusion. Move toward the centre of the same physical opening; do not alter the door hinge.",
+  "runtimeEvidence": {
+    "source": "Full initialized V33 mesh-bounds extraction, actual EX-B-V11-REAR-DOOR-2 meshes; no source-before geometry used.",
+    "opening": {
+      "x": [
+        21.6560001373291,
+        21.905000686645508
+      ],
+      "z": [
+        28.68400001525879,
+        29.63599967956543
+      ],
+      "head": 2.24
+    },
+    "openLeafBounds": [
+      21.885000228881836,
+      0.12999999523162842,
+      28.663000106811523,
+      22.825000762939453,
+      2.194999933242798,
+      28.716999053955078
+    ]
+  },
+  "candidatePose": {
+    "eye": [
+      21.95,
+      1.7883816019,
+      28.82
+    ],
+    "yaw": 2.2252947962927703,
+    "el": -0.4367406449943912,
+    "fovDeg": 77.5,
+    "rollDeg": -3.91172815,
+    "dist": 3.7446336284896877,
+    "geometryFrame": "V33"
+  },
+  "alternatePose": {
+    "eye": [
+      22.01787405685622,
+      1.8043921527754874,
+      29.00614042475328
+    ],
+    "yaw": 2.23995493599212,
+    "el": -0.44247823288783333,
+    "fovDeg": 81.76082871402208,
+    "rollDeg": -2.8451933412823553,
+    "dist": 3.7446336284896877,
+    "geometryFrame": "V33"
+  },
+  "fitEvidence": {
+    "points": [
+      {
+        "world": [
+          15.055,
+          2.33,
+          29.15
+        ],
+        "photo": [
+          0.161875,
+          0.7258333333333333
+        ]
+      },
+      {
+        "world": [
+          15.055,
+          1.06,
+          29.15
+        ],
+        "photo": [
+          0.15125,
+          0.945
+        ]
+      },
+      {
+        "world": [
+          15.055,
+          2.33,
+          31.25
+        ],
+        "photo": [
+          0.324375,
+          0.7233333333333334
+        ]
+      },
+      {
+        "world": [
+          15.055,
+          1.06,
+          31.25
+        ],
+        "photo": [
+          0.324375,
+          0.9083333333333333
+        ]
+      },
+      {
+        "world": [
+          15.055,
+          2.33,
+          32.45
+        ],
+        "photo": [
+          0.4125,
+          0.7266666666666667
+        ]
+      },
+      {
+        "world": [
+          15.055,
+          1.06,
+          32.45
+        ],
+        "photo": [
+          0.411875,
+          0.8458333333333333
+        ]
+      },
+      {
+        "world": [
+          15.055,
+          2.33,
+          34.55
+        ],
+        "photo": [
+          0.5075,
+          0.7258333333333333
+        ]
+      },
+      {
+        "world": [
+          15.055,
+          1.06,
+          34.55
+        ],
+        "photo": [
+          0.509375,
+          0.8383333333333334
+        ]
+      },
+      {
+        "world": [
+          21.85,
+          2.24,
+          29.66
+        ],
+        "photo": [
+          0.775,
+          0.365
+        ]
+      }
+    ],
+    "projectionStandard": false,
+    "aspect": 1.3333333333333333,
+    "maxMoveFromLeafClearSeed": 0.18,
+    "rms": 0.02303194453407616,
+    "leafPlaneClearance": 0.1775619855071362
+  },
+  "doorState": {
+    "B-rear-2": true
+  },
+  "limits": [
+    "Not yet visually checked in the live rendered whole frame.",
+    "Opposite-window and near-head landmark positions are manually identified; exact dimensions remain approximate.",
+    "Do not promote based on numerical residual alone."
+  ],
+  "occlusionReview": {
+    "method": "Full initialized V33 scene with all photo geometry, current B-rear-2 open, actual canRender and nearest opaque triangle per normalized pixel.",
+    "finding": "The initial eye intersects the open leaf plane. Moving off that plane exposes the separate fixed casing problem: the blue jamb/head boxes cover the whole 249 mm wall depth and hide the green interior masonry reveal shown by the source. The outer camera also sees a neighbouring blue window frame along the wall. No phantom closed leaf was found.",
+    "probes": [
+      {
+        "pose": "clear_leaf",
+        "samples": [
+          {
+            "u": 0.88,
+            "v": 0.35,
+            "nearest": {
+              "id": "EX-B-V12-REAR-WALL-WINDOW-4-BATCH-BLUE-FRAME",
+              "t": 0.9171194305224106,
+              "point": [
+                21.956080978407208,
+                2.340286023559326,
+                30
+              ],
+              "alpha": 1,
+              "col": [
+                0.10862745098039217,
+                0.3988235294117647,
+                0.6445098039215686
+              ],
+              "cat": "existing"
+            }
+          },
+          {
+            "u": 0.85,
+            "v": 0.55,
+            "nearest": {
+              "id": "EX-B-V11-REAR-DOOR-2-WALL-FRAME-HIGH",
+              "t": 0.6053553241262193,
+              "point": [
+                21.87766020129185,
+                1.9675868666789085,
+                29.63599967956543
+              ],
+              "alpha": 1,
+              "col": [
+                0.10098039215686275,
+                0.3784313725490196,
+                0.6037254901960785
+              ],
+              "cat": "existing"
+            }
+          },
+          {
+            "u": 0.75,
+            "v": 0.15,
+            "nearest": {
+              "id": "EX-B-V12-REAR-WALL-DOOR-2-MINT-HEAD",
+              "t": 0.5492495347187512,
+              "point": [
+                21.95400047302246,
+                2.2992589451354215,
+                29.387215979958125
+              ],
+              "alpha": 1,
+              "col": [
+                0.5705098039215686,
+                0.7653333333333334,
+                0.6214901960784314
+              ],
+              "cat": "existing"
+            }
+          },
+          {
+            "u": 0.6,
+            "v": 0.05,
+            "nearest": {
+              "id": "EX-B-V11-REAR-DOOR-2-WALL-FRAME-HEAD",
+              "t": 0.43666533390502965,
+              "point": [
+                21.905000686645508,
+                2.2714761511523345,
+                29.15188096366554
+              ],
+              "alpha": 1,
+              "col": [
+                0.10098039215686275,
+                0.3784313725490196,
+                0.6037254901960785
+              ],
+              "cat": "existing"
+            }
+          },
+          {
+            "u": 0.5,
+            "v": 0.4,
+            "nearest": {
+              "id": "EX-B-ROOF-SOFFIT",
+              "t": 3.4442328947609906,
+              "point": [
+                19.83005100032087,
+                3.7790845560272834,
+                30.74607256869196
+              ],
+              "alpha": 1,
+              "col": [
+                0.7254901960784313,
+                0.7529411764705882,
+                0.7254901960784313
+              ],
+              "cat": "existing"
+            }
+          }
+        ]
+      },
+      {
+        "pose": "inside_reveal",
+        "samples": [
+          {
+            "u": 0.88,
+            "v": 0.35,
+            "nearest": {
+              "id": "EX-B-V11-REAR-DOOR-2-WALL-FRAME-HIGH",
+              "t": 0.403197700993079,
+              "point": [
+                21.76945400709604,
+                2.022627751819076,
+                29.63599967956543
+              ],
+              "alpha": 1,
+              "col": [
+                0.10098039215686275,
+                0.3784313725490196,
+                0.6037254901960785
+              ],
+              "cat": "existing"
+            }
+          },
+          {
+            "u": 0.85,
+            "v": 0.55,
+            "nearest": {
+              "id": "EX-B-V11-REAR-DOOR-2-WALL-FRAME-HIGH",
+              "t": 0.3967896206427563,
+              "point": [
+                21.703053730582333,
+                1.8974479288182302,
+                29.63599967956543
+              ],
+              "alpha": 1,
+              "col": [
+                0.10098039215686275,
+                0.3784313725490196,
+                0.6037254901960785
+              ],
+              "cat": "existing"
+            }
+          },
+          {
+            "u": 0.75,
+            "v": 0.15,
+            "nearest": {
+              "id": "EX-B-V11-REAR-DOOR-2-WALL-FRAME-HEAD",
+              "t": 0.4676801346635838,
+              "point": [
+                21.739033913676987,
+                2.2149999141693115,
+                29.569503800414815
+              ],
+              "alpha": 1,
+              "col": [
+                0.10098039215686275,
+                0.3784313725490196,
+                0.6037254901960785
+              ],
+              "cat": "existing"
+            }
+          },
+          {
+            "u": 0.6,
+            "v": 0.05,
+            "nearest": {
+              "id": "EX-B-V11-REAR-DOOR-2-WALL-FRAME-HEAD",
+              "t": 0.3931984837103961,
+              "point": [
+                21.691392573121814,
+                2.2149999141693115,
+                29.381719344258403
+              ],
+              "alpha": 1,
+              "col": [
+                0.10098039215686275,
+                0.3784313725490196,
+                0.6037254901960785
+              ],
+              "cat": "existing"
+            }
+          },
+          {
+            "u": 0.5,
+            "v": 0.4,
+            "nearest": {
+              "id": "HOPE-PHOTO-EX-B-V37-CLASSROOM-ROOF-STEEL-JOINED",
+              "t": 3.3597676742218114,
+              "point": [
+                19.658280615087847,
+                3.721727525389387,
+                30.95626356981127
+              ],
+              "alpha": 1,
+              "col": [
+                0.5019607843137255,
+                0.27058823529411763,
+                0.23137254901960785
+              ],
+              "cat": "existing"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "finishCorrection": {
+    "module": "dist/assets/hope-photo-primary3-reveal.js",
+    "sourceParts": [
+      "EX-B-V11-REAR-DOOR-2-WALL-FRAME-LOW",
+      "EX-B-V11-REAR-DOOR-2-WALL-FRAME-HIGH",
+      "EX-B-V11-REAR-DOOR-2-WALL-FRAME-HEAD"
+    ],
+    "extentX": [
+      21.6560001373291,
+      21.905000686645508
+    ],
+    "estimatedExteriorCasingDepth": 0.03,
+    "scope": "Finish only on the three fixed B3 rear frame presentation meshes; combined envelope, wall opening, hinges/leaves and all original geometry buffers retained.",
+    "test": "tools/test_primary3_photo_reveal.cjs",
+    "testResult": "PASS: actual scene source/camera/inventory/door state preservation, bounds, layer behavior, idempotence and interior green ray probes."
+  },
+  "nextLiveCandidate": {
+    "eye": [
+      21.8,
+      1.78,
+      29.15
+    ],
+    "yaw": 2.2574088545294657,
+    "el": -0.4366813788489812,
+    "fovDeg": 81.21,
+    "rollDeg": -3.91,
+    "dist": 3.7446336284896877,
+    "geometryFrame": "V33"
+  },
+  "status": "Final127.5degree live candidate independently passed the established major-feature camera-position criterion after the bounded green reveal finish correction.",
+  "priorCameraOnlyCandidate": {
+    "eye": [
+      22.025602353378012,
+      1.7883816019002325,
+      28.894561039462214
+    ],
+    "yaw": 2.2573618036090175,
+    "el": -0.4367406449901313,
+    "fovDeg": 81.20903658271185,
+    "rollDeg": -3.9117281473367287,
+    "dist": 3.7446336284896877,
+    "geometryFrame": "V33"
+  },
+  "notes": "Reviewed Primary 3 threshold view after matching the photographed green inner reveal and thin blue exterior casing. The camera is clear of the outward-open leaf and frames the partial left board, opposite windows/door, right main board and roof-heavy view reasonably. Roof steel arrangement, far-door details, furniture and exact reveal/board widths remain approximate. Source walls, opening, door hinge and original camera are retained.",
+  "review": {
+    "date": "2026-11-16",
+    "quality": "good",
+    "browserChecked": true,
+    "independentVisualReview": true,
+    "cameraOnly": false,
+    "localFinishCorrection": "hope-photo-primary3-reveal.js",
+    "screenshot": "docs/qa/primary3-final-balanced-pass6-candidate.jpg",
+    "basis": [
+      "Correct physically clear B3 rear threshold rather than a camera inside the open leaf",
+      "Partial near board at left; opposite window/door groups; main board at right",
+      "Roof-heavy framing and green inner doorway with blue exterior edge",
+      "Balanced127.5degree direction and77.5degree lens retain the roof-dominant threshold view while exposing the main board across its matching right-side region."
+    ],
+    "limits": [
+      "Truss pattern and far-door/window/furniture details remain approximate.",
+      "Doorway left reveal width and exact window/board proportions do not match pixel-for-pixel.",
+      "The30mm exterior blue casing finish depth is visually estimated, not surveyed."
+    ]
+  },
+  "priorBalanced125DegreeCandidate": {
+    "eye": [
+      22.025602353378012,
+      1.7883816019002325,
+      28.894561039462214
+    ],
+    "yaw": 2.181661564992912,
+    "el": -0.4367406449901313,
+    "fovDeg": 81.20903658271185,
+    "rollDeg": -3.9117281473367287,
+    "dist": 3.7446336284896877,
+    "geometryFrame": "V33"
+  },
+  "finalPhysicalChecks": {
+    "openLeafEnvelopeZMax": 28.716999053955078,
+    "eyeZClearOfLeafEnvelope": 0.10300094604492216,
+    "apertureLowerClearZ": 28.68400001525879,
+    "eyeZInsideLowerClearEdge": 0.13599998474121122,
+    "method": "Real initialized full scene including photo-geometry modules, bounded reveal correction and B-rear-2 open; nearest opaque triangle rays.",
+    "probes": [
+      {
+        "u": 0.88,
+        "v": 0.35,
+        "nearest": {
+          "id": "HOPE-PHOTO-B3-REAR-DOOR-MINT-REVEAL-HIGH",
+          "t": 0.7029613977259983,
+          "point": [
+            21.84248208728838,
+            2.203396629530871,
+            29.63599967956543
+          ],
+          "alpha": 1,
+          "col": [
+            0.4970980392156863,
+            0.6749803921568628,
+            0.5687843137254902
+          ],
+          "cat": "existing"
+        }
+      },
+      {
+        "u": 0.85,
+        "v": 0.55,
+        "nearest": {
+          "id": "HOPE-PHOTO-B3-REAR-DOOR-MINT-REVEAL-HIGH",
+          "t": 0.6950869699443223,
+          "point": [
+            21.733626865618948,
+            1.999776692793722,
+            29.63599967956543
+          ],
+          "alpha": 1,
+          "col": [
+            0.4970980392156863,
+            0.6749803921568628,
+            0.5687843137254902
+          ],
+          "cat": "existing"
+        }
+      },
+      {
+        "u": 0.75,
+        "v": 0.15,
+        "nearest": {
+          "id": "HOPE-PHOTO-B3-REAR-DOOR-MINT-REVEAL-HEAD",
+          "t": 0.47518060278674856,
+          "point": [
+            21.857459762427954,
+            2.2149999141693115,
+            29.23369090288497
+          ],
+          "alpha": 1,
+          "col": [
+            0.4970980392156863,
+            0.6749803921568628,
+            0.5687843137254902
+          ],
+          "cat": "existing"
+        }
+      },
+      {
+        "u": 0.6,
+        "v": 0.05,
+        "nearest": {
+          "id": "HOPE-PHOTO-B3-REAR-DOOR-MINT-REVEAL-HEAD",
+          "t": 0.40142536276762664,
+          "point": [
+            21.820753473194635,
+            2.2149999141693115,
+            29.05214775592933
+          ],
+          "alpha": 1,
+          "col": [
+            0.4970980392156863,
+            0.6749803921568628,
+            0.5687843137254902
+          ],
+          "cat": "existing"
+        }
+      },
+      {
+        "u": 0.5,
+        "v": 0.4,
+        "nearest": {
+          "id": "EX-B-ROOF-SOFFIT",
+          "t": 3.5461654122360113,
+          "point": [
+            19.614926302848712,
+            3.802956466778598,
+            30.660711594104225
+          ],
+          "alpha": 1,
+          "col": [
+            0.7254901960784313,
+            0.7529411764705882,
+            0.7254901960784313
+          ],
+          "cat": "existing"
+        }
+      },
+      {
+        "u": 0.68,
+        "v": 0.8,
+        "nearest": {
+          "id": "R28-EXISTING-P3-blackboard",
+          "t": 7.700675339555736,
+          "point": [
+            16.752414963165556,
+            1.5099295653985998,
+            36.220001220703125
+          ],
+          "alpha": 1,
+          "col": [
+            0.1568627450980392,
+            0.23529411764705882,
+            0.18823529411764706
+          ],
+          "cat": "details"
+        }
+      },
+      {
+        "u": 0.76,
+        "v": 0.8,
+        "nearest": {
+          "id": "R28-EXISTING-P3-blackboard",
+          "t": 6.730440007702084,
+          "point": [
+            18.080781783891485,
+            1.4737775132646573,
+            36.220001220703125
+          ],
+          "alpha": 1,
+          "col": [
+            0.1568627450980392,
+            0.23529411764705882,
+            0.18823529411764706
+          ],
+          "cat": "details"
+        }
+      },
+      {
+        "u": 0.84,
+        "v": 0.8,
+        "nearest": {
+          "id": "R28-EXISTING-P3-blackboard",
+          "t": 5.977334487202875,
+          "point": [
+            19.11187223493226,
+            1.4457159604170289,
+            36.220001220703125
+          ],
+          "alpha": 1,
+          "col": [
+            0.1568627450980392,
+            0.23529411764705882,
+            0.18823529411764706
+          ],
+          "cat": "details"
+        }
+      }
+    ]
+  }
+}

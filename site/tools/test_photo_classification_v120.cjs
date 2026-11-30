@@ -1,0 +1,26 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync(path.join(__dirname,'../dist/assets/hope-photo-review.js'),'utf8'),html=fs.readFileSync(path.join(__dirname,'../dist/index.html'),'utf8');
+const context={};vm.createContext(context);vm.runInContext(source,context);const core=context.HopePhotoAccuracyStore,plain=x=>JSON.parse(JSON.stringify(x));
+const catalog=JSON.parse(html.match(/const v17PhotoCatalog=(\[[^\n]+\]);/)[1]);
+for(const m of html.matchAll(/v17PhotoCatalog\.push\(\.\.\.(\[[^\n]+\])\);/g))catalog.push(...JSON.parse(m[1]));
+const affected=['wa27_0006','wa27_0007','wa27_0009','p_0518_0057','p_0518_0067'];
+for(const key of affected){const record=catalog.find(p=>p.key===key);assert(record,'real source photo '+key);assert.match(record.title,/Block B/i,key+' has explicit Block B source subject');assert.equal(core.classifyPhoto({key,title:record.title}),'blockB',key+' display title is classified before generic office/teacher-room words');assert.equal(core.classifyPhoto({key,title:'Office interior',metadata:[record]}),'blockB',key+' canonical subject survives an ambiguous display label');}
+assert.equal(core.classifyPhoto({key:'a',title:'Office interior',metadata:[{building:'blockB'}]}),'blockB','canonical building precedes title/key');
+assert.equal(core.classifyPhoto({key:'x',title:'Block A teacher room'}),'blockA');
+assert.equal(core.classifyPhoto({key:'x',title:'Block-B office end'}),'blockB');
+assert.equal(core.classifyPhoto({key:'x',title:'Teacher room'}),null,'unknown teacher room does not imply A');
+assert.equal(core.classifyPhoto({key:'x',title:'Office'}),null,'unknown office does not imply A');
+assert.equal(core.classifyPhoto({key:'x',title:'Block A and Block B'}),null,'ambiguous two-block title retains existing choice');
+assert.equal(core.classifyPhoto({key:'x',title:'Nursery and Primary'}),null,'ambiguous class labels retain existing choice');
+assert.equal(core.classifyPhoto({key:'x',title:'Teacher room',metadata:[{location:'Block B teacher room'}]}),'blockB');
+assert.equal(core.classifyPhoto({key:'oct26_a_baby',title:'Classroom'}),'blockA');
+assert.equal(core.classifyPhoto({key:'campus',title:'Wide view'}),'campus');
+assert.equal(core.classifyPhoto({key:'x',title:'Former kitchen / storage room'}),'formerKitchen');
+const store=core.createStore({photos:[{key:'b',title:'Block B'}]});store.update('blockA','roof',{note:'Original'});const snapshot=plain(store.exportObject());
+assert.throws(()=>store.replaceObject({schema:'bad',version:1,buildings:{}}),/compatible/);assert.deepEqual(plain(store.exportObject()),snapshot,'failed complete restore is atomic');
+const candidate={schema:'hope-photo-accuracy',version:1,buildings:{blockB:{openings:{status:'checked',photos:[{key:'b'}],note:'Evidence'}}}};
+const clean=plain(store.validateObject(candidate));assert.deepEqual(plain(store.exportObject()),snapshot,'validation makes no changes');
+store.replaceObject(clean);assert.equal(store.get('blockA','roof').note,'','complete restore removes old unrelated entries');assert.equal(store.get('blockB','openings').status,'checked');
+assert.equal(fs.readFileSync(path.join(__dirname,'../dist/assets/hope-photo-review-v119.js'),'utf8'),source,'maintained and active source are identical');
+console.log('PASS actual Block B photo subjects, canonical precedence, ambiguous titles, known keys and complete-checklist restore validation.');

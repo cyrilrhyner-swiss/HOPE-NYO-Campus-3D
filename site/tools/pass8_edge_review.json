@@ -1,0 +1,445 @@
+{
+  "status": "Unaccepted camera-only trials for root live review. No app defaults, source photos, geometry, ledger statuses or shared scripts changed.",
+  "reviewDate": "2026-11-16",
+  "projection": "Current HopePhotoCameraFit mirror convention (standard=false), aspect2560/1182. All candidate eyes are current V33 world frame.",
+  "geometryBasis": "Initialized current inline runtime R28/V33 B forest canopy and last thin post, plus the existing kitchen-repair module west corner post target on front-band x=-11.57. No generic vegetation coordinates used as anchors.",
+  "sourceIdentity": {
+    "p_0515_0052": {
+      "status": "Unresolved; retain needs_work. No identity/default change proposed.",
+      "observations": [
+        "Near-left exposed brick panel and green corner pier, grey pipe crossing above the band, blue-edged canopy beyond it, one thin green post, dense banana planting and orange/yellow flower border.",
+        "0049 shows the same banana/flower planting family, a near green post and the free grey pipe end. This establishes local continuity, but does not label the building.",
+        "0052 lacks an opening, satellite dish or sufficiently wide facade sequence to distinguish the B gable from a kitchen corner confidently.",
+        "A direct crop comparison with0056 B-end brick panel did not establish a unique brick-by-brick correspondence. Kitchen side-entry grey-pipe similarity also does not establish a unique bond match."
+      ],
+      "excludedAsProof": [
+        "Existing Block B caption.",
+        "Raw saved eye near current kitchen. This may be an earlier assistant guess rather than user-validated source evidence.",
+        "Common green paint, exposed bricks, banana plants or generic woodland."
+      ]
+    },
+    "p_0515_0054_and_p_0515_0060": {
+      "status": "B forest-veranda source family supported; exact camera remains trial.",
+      "observations": [
+        "0054/0060 share the distinctive oval tree, neighboring multi-stem eucalyptus, conifer beside the current kitchen, mango/banana planting, two concrete gate posts, ground features and the same far-right kitchen front.",
+        "0056 shares these source landmarks and additionally shows the blank B gable with Canal+ satellite dish, the full forest veranda and post sequence. This provides a source-backed B veranda context, beyond generic vegetation.",
+        "0054 and0060 show the near-left post and canopy wedge, so the actual last B post/eave and actual current kitchen west roof/front corner are fitted together.",
+        "The two independent fits converge to eyes58mm apart, yaw0.21deg apart and FOV0.23deg apart; the main difference is tilt. This is candidate consistency, not live acceptance."
+      ]
+    }
+  },
+  "candidates": {
+    "p_0515_0052": {
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "p_0515_0052",
+        "photoSha256": "590a3574b5cd3c64ce459891e39f06268b9e681bb8e2723c449028b44f380535",
+        "photoTitle": "Block B corner / gutter \u00b7 0515-0052",
+        "eye": [
+          -13.149447692784994,
+          1.2687550958934957,
+          53.17817853126182
+        ],
+        "yaw": 0.1002947223342332,
+        "el": -0.0006175631052701483,
+        "dist": 6.494812605082783,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-25T18:59:26.518Z",
+        "updatedAt": "2026-10-29T15:15:50.220Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 2058,
+          "height": 950
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceOriginal": "dist/assets/media/590a3574b5cd3c64ce459891e39f06268b9e681bb8e2723c449028b44f380535.jpg",
+      "sourceActualSha256": "590a3574b5cd3c64ce459891e39f06268b9e681bb8e2723c449028b44f380535"
+    },
+    "p_0515_0054": {
+      "originalRecord": {
+        "photoKey": "p_0515_0054",
+        "photoSha256": "28985d16a54bb9e88eabea447777ffdda1d15af4542f234122a97dff0ab044cf",
+        "photoTitle": "Open ground at Block B \u00b7 0515-0054",
+        "eye": [
+          14.123793951371475,
+          0.5864208386713077,
+          40.52400647525036
+        ],
+        "yaw": 1.084440833237899,
+        "el": -0.10962095270990861,
+        "dist": 9.359156369713068,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-25T19:00:17.981Z",
+        "updatedAt": "2026-10-25T19:00:17.982Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceOriginal": "dist/assets/media/28985d16a54bb9e88eabea447777ffdda1d15af4542f234122a97dff0ab044cf.jpg",
+      "sourceActualSha256": "28985d16a54bb9e88eabea447777ffdda1d15af4542f234122a97dff0ab044cf",
+      "geometryFrame": "V33",
+      "candidatePose": {
+        "eye": [
+          12.317377978888182,
+          1.6057055291779883,
+          37.906285240816125
+        ],
+        "yaw": 1.0437234569694753,
+        "el": -0.13729672575603544,
+        "fovDeg": 64.53781630711107,
+        "rollDeg": 0,
+        "dist": 9.359156369713068
+      },
+      "status": "live_review_required; unaccepted",
+      "fitRmsAspectNormalized": 0.012087566113790691,
+      "reason": "Joint near-left B last-post line/width, B eave line and far-right current kitchen roof/corner post fit. No vegetation anchors.",
+      "standingEyeClearance": "Eye outside B end wall/slab, on open-ground side, not relocated into a wall. Full live frame and model obstruction check still required.",
+      "sourceLandmarksApproxPx": {
+        "kitchen_west_veranda_roof_corner": [
+          2190,
+          676
+        ],
+        "kitchen_west_corner_post_top": [
+          2198,
+          681
+        ],
+        "kitchen_west_corner_post_base": [
+          2208,
+          824
+        ],
+        "B_eave_line": [
+          [
+            589,
+            0
+          ],
+          [
+            0,
+            473
+          ]
+        ],
+        "B_near_post_center_line": [
+          [
+            128,
+            0
+          ],
+          [
+            -38,
+            1182
+          ]
+        ],
+        "B_near_post_width_at_v0_2_px": 84.48
+      },
+      "worldLandmarks": {
+        "kitchen_west_roof_corner": [
+          -11.92,
+          2.72,
+          43.85
+        ],
+        "kitchen_west_corner_post_top": [
+          -11.57,
+          2.63,
+          43.98
+        ],
+        "kitchen_west_corner_post_base": [
+          -11.57,
+          0,
+          43.98
+        ],
+        "B_eave_line": [
+          [
+            11.6,
+            2.91,
+            33.5
+          ],
+          [
+            11.6,
+            2.91,
+            36.95
+          ]
+        ],
+        "B_near_post_center_line": [
+          [
+            12.105,
+            0.04,
+            36.1
+          ],
+          [
+            12.105,
+            2.87,
+            36.1
+          ]
+        ],
+        "B_near_post_section_xz": [
+          12.077,
+          36.07337,
+          12.133,
+          36.12663
+        ]
+      },
+      "anglesDeg": {
+        "yaw": 59.80094906315512,
+        "el": -7.866522926785938
+      }
+    },
+    "p_0515_0060": {
+      "originalRecord": {
+        "photoKey": "p_0515_0060",
+        "photoSha256": "64546dd80006f463831c485d2f9d7fa11ea54246aa02e091826e2cae4847099f",
+        "photoTitle": "Woodland side of Block B \u00b7 0515-0060",
+        "eye": [
+          11.773800157320608,
+          2.1795875832560743,
+          39.54624019662239
+        ],
+        "yaw": 0.7652712646702327,
+        "el": 0.23825189249693476,
+        "dist": 7.837094033942936,
+        "fovDeg": 70,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-24T08:01:46.676Z",
+        "updatedAt": "2026-10-25T19:02:58.698Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceOriginal": "dist/assets/media/64546dd80006f463831c485d2f9d7fa11ea54246aa02e091826e2cae4847099f.jpg",
+      "sourceActualSha256": "64546dd80006f463831c485d2f9d7fa11ea54246aa02e091826e2cae4847099f",
+      "geometryFrame": "V33",
+      "candidatePose": {
+        "eye": [
+          12.319194151336122,
+          1.580211080025797,
+          37.84918188643672
+        ],
+        "yaw": 1.0400752851546606,
+        "el": -0.024805374350585503,
+        "fovDeg": 64.7627575045636,
+        "rollDeg": 0,
+        "dist": 7.837094033942936
+      },
+      "status": "live_review_required; unaccepted",
+      "fitRmsAspectNormalized": 0.005832005227511046,
+      "reason": "Joint near-left B last-post line/width, B eave line and far-right current kitchen roof/corner post fit. No vegetation anchors.",
+      "standingEyeClearance": "Eye outside B end wall/slab, on open-ground side, not relocated into a wall. Full live frame and model obstruction check still required.",
+      "sourceLandmarksApproxPx": {
+        "kitchen_west_veranda_roof_corner": [
+          2191,
+          561
+        ],
+        "kitchen_west_corner_post_top": [
+          2199,
+          567
+        ],
+        "kitchen_west_corner_post_base": [
+          2210,
+          706
+        ],
+        "B_eave_line": [
+          [
+            366,
+            0
+          ],
+          [
+            0,
+            340
+          ]
+        ],
+        "B_near_post_center_line": [
+          [
+            69,
+            0
+          ],
+          [
+            54,
+            1182
+          ]
+        ],
+        "B_near_post_width_at_v0_2_px": 84.48
+      },
+      "worldLandmarks": {
+        "kitchen_west_roof_corner": [
+          -11.92,
+          2.72,
+          43.85
+        ],
+        "kitchen_west_corner_post_top": [
+          -11.57,
+          2.63,
+          43.98
+        ],
+        "kitchen_west_corner_post_base": [
+          -11.57,
+          0,
+          43.98
+        ],
+        "B_eave_line": [
+          [
+            11.6,
+            2.91,
+            33.5
+          ],
+          [
+            11.6,
+            2.91,
+            36.95
+          ]
+        ],
+        "B_near_post_center_line": [
+          [
+            12.105,
+            0.04,
+            36.1
+          ],
+          [
+            12.105,
+            2.87,
+            36.1
+          ]
+        ],
+        "B_near_post_section_xz": [
+          12.077,
+          36.07337,
+          12.133,
+          36.12663
+        ]
+      },
+      "anglesDeg": {
+        "yaw": 59.59192421522766,
+        "el": -1.4212432595306146
+      }
+    }
+  },
+  "blocked": {
+    "p_0515_0052": "Unique place/corner identity is not established. Do not force a camera from raw-record coordinates or a generic material/plant match."
+  },
+  "limitations": [
+    "Manually read source anchor coordinates are approximate. The source near-post vertical convergence and some source photo lens distortion remain imperfect in a pinhole model.",
+    "The last B post is only56mm wide in the model; its apparent width is included as a soft check, rather than fitting its centerline alone.",
+    "Candidate eyes lie about1.2m beyond the slab end at Z36.65. A roof wedge can be visible from outside the veranda end; source roof visibility alone is not proof that the camera stands beneath it.",
+    "Independent live whole-frame review is required, especially near-post size/roof wedge, far-right kitchen window/door/front tank context, foreground occlusions and plausible open ground.",
+    "Do not promote either photo merely for a woodland resemblance or numerical residual."
+  ],
+  "runtimeGeometryVerification": {
+    "initialized": "Current complete inline model runtime plus hope-photo-kitchen-repair.js and hope-photo-building-details.js executed. All referenced B/kitchen model parts remained at the fit coordinates.",
+    "kitchenCornerPosts": [
+      {
+        "id": "HOPE-PHOTO-KITCHEN-VERANDA-CORNER-WEST",
+        "source": "R28-KITCHEN-VERANDA-POST--10.7",
+        "cornerX": -11.569999694824219,
+        "z": 43.97999954223633
+      },
+      {
+        "id": "HOPE-PHOTO-KITCHEN-VERANDA-CORNER-EAST",
+        "source": "R28-KITCHEN-VERANDA-POST--2.2",
+        "cornerX": -1.4700000286102295,
+        "z": 43.97999954223633
+      }
+    ],
+    "meshes": [
+      {
+        "id": "EX-Bveranda_roof",
+        "bounds": [
+          11.600000381469727,
+          2.9100000858306885,
+          11.489999771118164,
+          15.199999809265137,
+          3.190000057220459,
+          36.95000076293945
+        ]
+      },
+      {
+        "id": "V9-B-THIN-VERANDA-POST-1080",
+        "bounds": [
+          12.07699966430664,
+          0.03999999910593033,
+          36.073368072509766,
+          12.133000373840332,
+          2.869999885559082,
+          36.12662887573242
+        ]
+      },
+      {
+        "id": "R28-KITCHEN-VERANDA-ROOF",
+        "bounds": [
+          -11.920000076293945,
+          2.630000114440918,
+          43.849998474121094,
+          -1.1200000047683716,
+          2.7200000286102295,
+          45.150001525878906
+        ]
+      },
+      {
+        "id": "HOPE-PHOTO-KITCHEN-VERANDA-CORNER-WEST",
+        "bounds": [
+          -11.602334976196289,
+          0,
+          43.94599914550781,
+          -11.537664413452148,
+          2.630000114440918,
+          44.013999938964844
+        ]
+      }
+    ]
+  }
+}

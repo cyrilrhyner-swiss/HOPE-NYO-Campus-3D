@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-17",
+  "version": 171,
+  "commit_sha": "379e7e86eb01be2cc0acadce7b6f984bc59a470c",
+  "deployment_id": "private-reference-omitted",
+  "status": "succeeded",
+  "url": "https://hope-nyo-campus-3d.cyrilrhyner.chatgpt.site/",
+  "review": {"active": 80, "good": 66, "needs_work": 9, "unverified": 5, "percent_good": 82.5},
+  "changes": ["Storage and adjacent tank view independently checked as useful approximate positioning.", "Garden office and veranda framing improved provisionally; still needs work."],
+  "checks": ["Original photos and camera records preserved", "Saved and draft camera priority", "Photo display optimization", "Offline export and all 85 saved views", "Published storage view and progress visibly verified"],
+  "proof": "docs/qa/photo-positioning-pass14-published.jpg"
+}

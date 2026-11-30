@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-17",
+  "version": 170,
+  "commit": "f7d55fec8c7dd14d4cbeec1ff2bdfdef0d203167",
+  "deployment": "private-reference-omitted",
+  "status": "succeeded",
+  "url": "https://hope-nyo-campus-3d.cyrilrhyner.chatgpt.site/",
+  "optimized_copies": 110,
+  "maximum_long_edge_pixels": 2048,
+  "quality": 82,
+  "active_photos": {"optimized": 67, "smaller_original": 12, "registered_svg": 1},
+  "active_ordinary_photos_bytes": {"before": 40675835, "after": 33128258},
+  "originals_retained": true,
+  "offline_export": "Keeps original photos and saved views; no offline size reduction claimed.",
+  "verification": ["All 80 active photo selections and overlays", "All generated copies decoded and checked for EXIF orientation and aspect", "Original on error and in zoom", "Registered SVG", "Camera and reference identity", "Offline export", "Boundary and ground regression", "Live site: optimized comparison and original inspector both loaded"],
+  "proof": "docs/qa/photo-optimization-v170.jpg"
+}

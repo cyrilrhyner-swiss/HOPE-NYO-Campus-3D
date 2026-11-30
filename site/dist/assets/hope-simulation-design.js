@@ -40,7 +40,7 @@
     if (!panel || panel.querySelector('.simHeader')) return;
     panel.classList.add('hopeSimPanel'); panel.dataset.simTopic = topic;
     const heading = panel.querySelector('h2');
-    const close = panel.querySelector('[aria-label^="Close"]');
+    const close = panel.querySelector('button[aria-label^="Close"],button[aria-label*="schliessen" i]');
     if (!heading || !close) return;
     const oldHeader = heading.parentElement !== panel ? heading.parentElement : null;
     const header = doc.createElement('header'); header.className = 'simHeader';
@@ -99,6 +99,6 @@
   if (livingPlay) el('hopeLivingPanel').querySelector('.simHeader').after(livingPlay.parentElement);
   el('hopeEvacPlan')?.insertAdjacentHTML('beforebegin', '<div class="simSectionLabel">CAMPUS ROUTE MAP</div>');
   const plan = el('hopeEvacPlan');
-  if (plan?.nextElementSibling?.tagName === 'P') plan.nextElementSibling.innerHTML = '<span class="simLegend"><span><i style="--dot:#278f8c"></i>Moving</span><span><i style="--dot:#cb9638"></i>Waiting</span><span><i style="--dot:#477f4e"></i>Assembled</span><span><i style="--dot:#ca583e"></i>Blocked</span></span><span class="simMapHint">White rings: teachers · 3D caps: blocked pupils</span>';
+  if (plan?.nextElementSibling?.tagName === 'P') plan.nextElementSibling.innerHTML = '<span class="simLegend"><span><i style="--dot:#278f8c"></i>Moving · room colours</span><span><i style="--dot:#cb9638"></i>Waiting</span><span><i style="--dot:#477f4e"></i>Assembled</span><span><i style="--dot:#ca583e"></i>Blocked</span></span><span class="simMapHint">White rings: teachers · purple teacher uniforms in 3D</span>';
   el('hopeAirChart')?.insertAdjacentHTML('beforebegin', '<div class="simSectionLabel">CONCENTRATION OVER TIME</div>');
 })(window);

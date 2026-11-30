@@ -1,0 +1,53 @@
+{
+  "photoKey": "wa27_0018",
+  "sourcePhotoSha256": "a2d03ddb467cc82f92586c71e0309c24dc553c0888e47df53470aa40eda0b54a",
+  "status": "retired reference; no camera repair applied",
+  "reason": "V47 user-requested removal filters this key from REFERENCE_PHOTOS, every visible folder/gallery and active photo sets; source identity/saved camera retained only for safe import/recovery. Do not reintroduce a user-removed photograph merely to repair an inaccessible saved angle.",
+  "incorrectTaskImageHash": "b933af454addc06145ae1f3adfb38ede09d8d84f5bdaef662cc03cb5ead1584b",
+  "incorrectTaskImageActualUse": "wa27_0020 current kitchen / garden exterior, not desk rows",
+  "candidatePose": null,
+  "historicalRecords": [
+    {
+      "commit": "28e822126d8660cd77a53145cc1571ceb7b9e095",
+      "eye": [
+        34.09747995379879,
+        71.57873001156693,
+        -4.728900843435028
+      ],
+      "yaw": 2.69286034059121,
+      "el": 1.0974055129122493,
+      "dist": 78.06935675700703,
+      "fovDeg": 75,
+      "updatedAt": "2026-10-28T16:12:12.357Z",
+      "filteredAsRemoved": true
+    },
+    {
+      "commit": "d257cb542bcfb575fa46912a83be9b78f82a5d8b",
+      "eye": [
+        34.09747995379879,
+        71.57873001156693,
+        -4.728900843435028
+      ],
+      "yaw": 2.69286034059121,
+      "el": 1.0974055129122493,
+      "dist": 78.06935675700703,
+      "fovDeg": 75,
+      "updatedAt": "2026-10-28T16:12:12.357Z",
+      "filteredAsRemoved": true
+    },
+    {
+      "commit": "add3b783cf90e84d756620dda323221d0413f4a4",
+      "eye": [
+        34.09747995379879,
+        71.57873001156693,
+        -4.728900843435028
+      ],
+      "yaw": 2.69286034059121,
+      "el": 1.0974055129122493,
+      "dist": 78.06935675700703,
+      "fovDeg": 75,
+      "updatedAt": "2026-10-28T16:12:12.357Z",
+      "filteredAsRemoved": true
+    }
+  ]
+}

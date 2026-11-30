@@ -1,0 +1,1777 @@
+{
+  "date": "2026-11-17",
+  "source": "p_0515_0052",
+  "sourceMaskNormalized": [
+    [
+      [
+        0,
+        0.01
+      ],
+      [
+        0.213,
+        0.18
+      ],
+      [
+        0.206,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ]
+  ],
+  "method": "Source wall-only masked SIFT/CLAHE, mutual Lowe ratio, MAGSAC4px; no vegetation features accepted. Positive identity needs spatially coherent distinctive masonry matches and visual confirmation.",
+  "sourceFilesAndExactRawRecords": {
+    "p_0515_0052": {
+      "asset": "dist/assets/media/590a3574b5cd3c64ce459891e39f06268b9e681bb8e2723c449028b44f380535.jpg",
+      "sha256": "590a3574b5cd3c64ce459891e39f06268b9e681bb8e2723c449028b44f380535",
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "p_0515_0052",
+        "photoSha256": "590a3574b5cd3c64ce459891e39f06268b9e681bb8e2723c449028b44f380535",
+        "photoTitle": "Block B corner / gutter \u00b7 0515-0052",
+        "eye": [
+          -13.149447692784994,
+          1.2687550958934957,
+          53.17817853126182
+        ],
+        "yaw": 0.1002947223342332,
+        "el": -0.0006175631052701483,
+        "dist": 6.494812605082783,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-25T18:59:26.518Z",
+        "updatedAt": "2026-10-29T15:15:50.220Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 2058,
+          "height": 950
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      }
+    },
+    "wa27_0020": {
+      "asset": "dist/assets/media/b933af454addc06145ae1f3adfb38ede09d8d84f5bdaef662cc03cb5ead1584b.jpg",
+      "sha256": "b933af454addc06145ae1f3adfb38ede09d8d84f5bdaef662cc03cb5ead1584b",
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "wa27_0020",
+        "photoSha256": "b933af454addc06145ae1f3adfb38ede09d8d84f5bdaef662cc03cb5ead1584b",
+        "photoTitle": "Current kitchen \u00b7 garden side",
+        "eye": [
+          2.1017346352899953,
+          1.7089468700114194,
+          40.57077165278561
+        ],
+        "yaw": 2.9788992721907395,
+        "el": -0.02665711106332868,
+        "dist": 10.919698035676863,
+        "fovDeg": 75,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-28T15:44:17.722Z",
+        "updatedAt": "2026-10-28T15:44:17.723Z",
+        "photoAspect": 1.3333333333333333,
+        "viewport": {
+          "width": 1393,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      }
+    },
+    "wa27_0021": {
+      "asset": "dist/assets/media/ff79e8ce34519ad0b3c63e74b9874f3d674c17f36cd08a10075ceb0f7622ab05.jpg",
+      "sha256": "ff79e8ce34519ad0b3c63e74b9874f3d674c17f36cd08a10075ceb0f7622ab05",
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "wa27_0021",
+        "photoSha256": "ff79e8ce34519ad0b3c63e74b9874f3d674c17f36cd08a10075ceb0f7622ab05",
+        "photoTitle": "Current kitchen \u00b7 blue doors",
+        "eye": [
+          -14.009224318619225,
+          2.132643872621942,
+          41.23773250646852
+        ],
+        "yaw": -2.0302054078145204,
+        "el": 0.04837952388786371,
+        "dist": 8.946195761147592,
+        "fovDeg": 75,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-28T15:44:57.608Z",
+        "updatedAt": "2026-10-28T15:44:57.609Z",
+        "photoAspect": 0.75,
+        "viewport": {
+          "width": 784,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      }
+    },
+    "wa27_0022": {
+      "asset": "dist/assets/media/b6eb4da070adfd4f63f549028f4292990186c53ced83a446d08ac516552be633.jpg",
+      "sha256": "b6eb4da070adfd4f63f549028f4292990186c53ced83a446d08ac516552be633",
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "wa27_0022",
+        "photoSha256": "b6eb4da070adfd4f63f549028f4292990186c53ced83a446d08ac516552be633",
+        "photoTitle": "Current kitchen \u00b7 cooking room",
+        "eye": [
+          -11.539219406003749,
+          1.5220386513444923,
+          49.71252999573418
+        ],
+        "yaw": -1.5397888208732784,
+        "el": 0.03663236697543553,
+        "dist": 3.3321884512956372,
+        "fovDeg": 75,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-28T15:45:26.213Z",
+        "updatedAt": "2026-10-29T15:15:50.214Z",
+        "photoAspect": 0.75,
+        "viewport": {
+          "width": 784,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      }
+    },
+    "wa27_0023": {
+      "asset": "dist/assets/media/83bd62dda232f1fbbe5d08650e0211d0a547e75925f0b3dd2fc964b706eb82b9.jpg",
+      "sha256": "83bd62dda232f1fbbe5d08650e0211d0a547e75925f0b3dd2fc964b706eb82b9",
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "wa27_0023",
+        "photoSha256": "83bd62dda232f1fbbe5d08650e0211d0a547e75925f0b3dd2fc964b706eb82b9",
+        "photoTitle": "Current kitchen \u00b7 side entrance",
+        "eye": [
+          -15.090558678191943,
+          2.264458177724437,
+          53.019876570777264
+        ],
+        "yaw": -1.676196326794896,
+        "el": 0.19098474258739662,
+        "dist": 3.5003571246374277,
+        "fovDeg": 75,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-28T15:45:42.943Z",
+        "updatedAt": "2026-10-29T15:15:50.219Z",
+        "photoAspect": 0.75,
+        "viewport": {
+          "width": 784,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      }
+    },
+    "wa27_0024": {
+      "asset": "dist/assets/media/32eb81a88e9c02df3b42731ecb046df6ac002a5cea21040082a524ef81096b2c.jpg",
+      "sha256": "32eb81a88e9c02df3b42731ecb046df6ac002a5cea21040082a524ef81096b2c",
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "wa27_0024",
+        "photoSha256": "32eb81a88e9c02df3b42731ecb046df6ac002a5cea21040082a524ef81096b2c",
+        "photoTitle": "Current kitchen \u00b7 fence passage",
+        "eye": [
+          -0.9732593053205678,
+          1.7263783606197072,
+          54.61143576007437
+        ],
+        "yaw": 1.509954227601746,
+        "el": 0.0684,
+        "dist": 1.117513887927348,
+        "fovDeg": 75,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-28T15:46:02.991Z",
+        "updatedAt": "2026-10-28T15:46:02.992Z",
+        "photoAspect": 0.75,
+        "viewport": {
+          "width": 784,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      }
+    },
+    "wa27_0026": {
+      "asset": "dist/assets/media/3ff272005014bcaee440cb63c12211cc3e5656f1b4284a642e548ef01bd39d21.jpg",
+      "sha256": "3ff272005014bcaee440cb63c12211cc3e5656f1b4284a642e548ef01bd39d21",
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "wa27_0026",
+        "photoSha256": "3ff272005014bcaee440cb63c12211cc3e5656f1b4284a642e548ef01bd39d21",
+        "photoTitle": "Garden \u00b7 kitchen approach",
+        "eye": [
+          26.306866605969525,
+          1.8771051154654046,
+          41.70213682765706
+        ],
+        "yaw": 1.7864974355881778,
+        "el": 0.0021011248481494008,
+        "dist": 36.69709216295914,
+        "fovDeg": 75,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-28T15:46:48.582Z",
+        "updatedAt": "2026-10-28T15:46:48.583Z",
+        "photoAspect": 0.75,
+        "viewport": {
+          "width": 784,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      }
+    },
+    "wa27_0027": {
+      "asset": "dist/assets/media/b7db57ad1f814a985f7cf3d65b3486663f2120a062993d5c0ad2dd0d31d05df8.jpg",
+      "sha256": "b7db57ad1f814a985f7cf3d65b3486663f2120a062993d5c0ad2dd0d31d05df8",
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "wa27_0027",
+        "photoSha256": "b7db57ad1f814a985f7cf3d65b3486663f2120a062993d5c0ad2dd0d31d05df8",
+        "photoTitle": "Current kitchen \u00b7 garden context",
+        "eye": [
+          11.760175345534439,
+          2.006131713152445,
+          42.26612427823408
+        ],
+        "yaw": 1.9621046033699727,
+        "el": 0.010434920687248724,
+        "dist": 19.754386280617396,
+        "fovDeg": 75,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-28T15:47:06.275Z",
+        "updatedAt": "2026-10-28T15:47:06.276Z",
+        "photoAspect": 1.3333333333333333,
+        "viewport": {
+          "width": 1393,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      }
+    },
+    "oct26_kitchen": {
+      "asset": "dist/assets/media/d365915594c102b2c3dac7065dabf288b956bf5d559df22bcee81deb414bb969.jpg",
+      "sha256": "d365915594c102b2c3dac7065dabf288b956bf5d559df22bcee81deb414bb969",
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "oct26_kitchen",
+        "photoSha256": "d365915594c102b2c3dac7065dabf288b956bf5d559df22bcee81deb414bb969",
+        "photoTitle": "School kitchen \u00b7 forest-side building",
+        "eye": [
+          10.47673627401473,
+          1.6199654948270572,
+          35.24314396945617
+        ],
+        "yaw": 2.2602114285813997,
+        "el": -0.020559880276233837,
+        "dist": 8.757210016337176,
+        "fovDeg": 50,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-28T14:19:13.092Z",
+        "updatedAt": "2026-10-28T15:37:24.173Z",
+        "photoAspect": 0.75,
+        "viewport": {
+          "width": 784,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      }
+    },
+    "oct26_kitchen_cooking": {
+      "asset": "dist/assets/media/d93432bfd0fde27926f4c964b39056d3cd3cab42129ca0877cce250c4e4d7573.jpg",
+      "sha256": "d93432bfd0fde27926f4c964b39056d3cd3cab42129ca0877cce250c4e4d7573",
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "oct26_kitchen_cooking",
+        "photoSha256": "d93432bfd0fde27926f4c964b39056d3cd3cab42129ca0877cce250c4e4d7573",
+        "photoTitle": "Current kitchen \u00b7 two cooking vessels",
+        "eye": [
+          -7.925376493176568,
+          0.6288905818759168,
+          49.8674139457942
+        ],
+        "yaw": -2.387019829856607,
+        "el": 0.15887244861491376,
+        "dist": 0.6559956507648345,
+        "fovDeg": 70,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-29T05:54:52.623Z",
+        "updatedAt": "2026-10-29T15:15:50.215Z",
+        "photoAspect": 1.3333333333333333,
+        "viewport": {
+          "width": 1393,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      }
+    },
+    "oct26_kitchen_flues": {
+      "asset": "dist/assets/media/9dfc5f6b1024a4efc80566cf607f1d5084f7afb0dd34d093486be99edb6e0461.jpg",
+      "sha256": "9dfc5f6b1024a4efc80566cf607f1d5084f7afb0dd34d093486be99edb6e0461",
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "oct26_kitchen_flues",
+        "photoSha256": "9dfc5f6b1024a4efc80566cf607f1d5084f7afb0dd34d093486be99edb6e0461",
+        "photoTitle": "Current kitchen \u00b7 metal exhaust ducts",
+        "eye": [
+          -1.9307509077214746,
+          1.332902413704281,
+          50.37562727731118
+        ],
+        "yaw": -2.9896194786766923,
+        "el": 0.1542462594830407,
+        "dist": 2.5118468062236436,
+        "fovDeg": 70,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-29T05:55:56.200Z",
+        "updatedAt": "2026-10-29T05:55:56.201Z",
+        "photoAspect": 0.75,
+        "viewport": {
+          "width": 784,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      }
+    },
+    "p_0518_0040": {
+      "asset": "dist/assets/media/85f9e15cd7c5d36f8d53a0478126a3bdf65f2ebfb69a04a856249eb8ff1eaf48.jpg",
+      "sha256": "85f9e15cd7c5d36f8d53a0478126a3bdf65f2ebfb69a04a856249eb8ff1eaf48",
+      "originalRecord": {
+        "photoKey": "p_0518_0040",
+        "photoSha256": "85f9e15cd7c5d36f8d53a0478126a3bdf65f2ebfb69a04a856249eb8ff1eaf48",
+        "photoTitle": "Kitchen frontage \u00b7 0518-0040",
+        "eye": [
+          58.59780934015345,
+          1.5304162727750814,
+          -5.500003582485102
+        ],
+        "yaw": 2.8883065367328067,
+        "el": -0.11030933532714844,
+        "dist": 10.624296123827493,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-25T19:07:20.539Z",
+        "updatedAt": "2026-10-25T19:07:20.540Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      }
+    },
+    "p_0518_0042": {
+      "asset": "dist/assets/media/2f4af2040f3cedcf2d928e84779acd469f889db744f49cd1e53ad221b6e303e1.jpg",
+      "sha256": "2f4af2040f3cedcf2d928e84779acd469f889db744f49cd1e53ad221b6e303e1",
+      "originalRecord": {
+        "photoKey": "p_0518_0042",
+        "photoSha256": "2f4af2040f3cedcf2d928e84779acd469f889db744f49cd1e53ad221b6e303e1",
+        "photoTitle": "Kitchen frontage / approach \u00b7 0518-0042",
+        "eye": [
+          59.29009997214203,
+          1.6767537666611325,
+          -4.711266789898869
+        ],
+        "yaw": 2.752629929982323,
+        "el": -0.09976760559082014,
+        "dist": 10.273331645048493,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-25T19:07:57.377Z",
+        "updatedAt": "2026-10-25T19:07:57.378Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      }
+    },
+    "p_0518_0045": {
+      "asset": "dist/assets/media/5b3dcc759cf7195200a2c4da15d86d7da52ba247d3799315e4875f9101eab04d.jpg",
+      "sha256": "5b3dcc759cf7195200a2c4da15d86d7da52ba247d3799315e4875f9101eab04d",
+      "originalRecord": {
+        "photoKey": "p_0518_0045",
+        "photoSha256": "5b3dcc759cf7195200a2c4da15d86d7da52ba247d3799315e4875f9101eab04d",
+        "photoTitle": "Kitchen side and long block \u00b7 0518-0045",
+        "eye": [
+          58.94493326658975,
+          1.3246047720302347,
+          -1.6239020968926905
+        ],
+        "yaw": 2.701720644833328,
+        "el": -0.08456977907738594,
+        "dist": 6.351453572311879,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-25T19:08:36.409Z",
+        "updatedAt": "2026-10-25T19:08:36.410Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "source": "p_0515_0052",
+      "target": "wa27_0020",
+      "sourceRegion": "brick",
+      "targetRegion": "all",
+      "contrast": "clahe",
+      "loweRatio": 0.65,
+      "sourceFeatures": 1279,
+      "targetFeatures": 10000,
+      "mutualRatioMatches": 0,
+      "inliers": 0,
+      "accepted": false
+    },
+    {
+      "source": "p_0515_0052",
+      "target": "wa27_0020",
+      "sourceRegion": "brick",
+      "targetRegion": "all",
+      "contrast": "clahe",
+      "loweRatio": 0.72,
+      "sourceFeatures": 1279,
+      "targetFeatures": 10000,
+      "mutualRatioMatches": 1,
+      "inliers": 0,
+      "accepted": false
+    },
+    {
+      "source": "p_0515_0052",
+      "target": "wa27_0020",
+      "sourceRegion": "brick",
+      "targetRegion": "all",
+      "contrast": "clahe",
+      "loweRatio": 0.82,
+      "sourceFeatures": 1279,
+      "targetFeatures": 10000,
+      "mutualRatioMatches": 6,
+      "inliers": 4,
+      "inlierRatio": 0.6666666666666666,
+      "medianReprojectionPx": 0.00027925800532102585,
+      "sourceSpread": 0.06548556500805962,
+      "targetSpread": 0.246014852896805,
+      "uniqueSourceInliers": 4,
+      "uniqueTargetInliers": 4,
+      "homography": [
+        [
+          -1.6645115226999314,
+          -0.9838296071760098,
+          513.7563086670124
+        ],
+        [
+          -2.731375335642254,
+          -1.7543293210478463,
+          865.1152398432646
+        ],
+        [
+          -0.0027597493919781606,
+          -0.0023310723854646654,
+          1.0
+        ]
+      ],
+      "inlierPairsOriginalPx": [
+        {
+          "source": [
+            59.23150634765625,
+            456.23956298828125
+          ],
+          "target": [
+            936.4703979492188,
+            1454.6522216796875
+          ]
+        },
+        {
+          "source": [
+            169.8265838623047,
+            142.42942810058594
+          ],
+          "target": [
+            667.3882446289062,
+            1121.0960693359375
+          ]
+        },
+        {
+          "source": [
+            286.1816711425781,
+            371.6317138671875
+          ],
+          "target": [
+            1800.9168701171875,
+            1036.855712890625
+          ]
+        },
+        {
+          "source": [
+            320.0471496582031,
+            321.60614013671875
+          ],
+          "target": [
+            281.9556579589844,
+            137.83045959472656
+          ]
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "source": "p_0515_0052",
+      "target": "wa27_0021",
+      "sourceRegion": "brick",
+      "targetRegion": "all",
+      "contrast": "clahe",
+      "loweRatio": 0.65,
+      "sourceFeatures": 1279,
+      "targetFeatures": 10001,
+      "mutualRatioMatches": 0,
+      "inliers": 0,
+      "accepted": false
+    },
+    {
+      "source": "p_0515_0052",
+      "target": "wa27_0021",
+      "sourceRegion": "brick",
+      "targetRegion": "all",
+      "contrast": "clahe",
+      "loweRatio": 0.72,
+      "sourceFeatures": 1279,
+      "targetFeatures": 10001,
+      "mutualRatioMatches": 0,
+      "inliers": 0,
+      "accepted": false
+    },
+    {
+      "source": "p_0515_0052",
+      "target": "wa27_0021",
+      "sourceRegion": "brick",
+      "targetRegion": "all",
+      "contrast": "clahe",
+      "loweRatio": 0.82,
+      "sourceFeatures": 1279,
+      "targetFeatures": 10001,
+      "mutualRatioMatches": 13,
+      "inliers": 4,
+      "inlierRatio": 0.3076923076923077,
+      "medianReprojectionPx": 7.62939453125e-06,
+      "sourceSpread": 0.07286466055872136,
+      "targetSpread": 0.007471922523330037,
+      "uniqueSourceInliers": 4,
+      "uniqueTargetInliers": 4,
+      "homography": [
+        [
+          10.692820160483798,
+          -0.02245812987128644,
+          941.3798792912589
+        ],
+        [
+          12.638453919826041,
+          18.424617178635902,
+          -1438.9225958492532
+        ],
+        [
+          7.45605629646098e-05,
+          0.023628485348152508,
+          1.0
+        ]
+      ],
+      "inlierPairsOriginalPx": [
+        {
+          "source": [
+            69.5778579711914,
+            670.91015625
+          ],
+          "target": [
+            174.83253479003906,
+            824.9364624023438
+          ]
+        },
+        {
+          "source": [
+            134.58766174316406,
+            506.6080017089844
+          ],
+          "target": [
+            292.7815856933594,
+            843.8272094726562
+          ]
+        },
+        {
+          "source": [
+            321.2258605957031,
+            580.7506713867188
+          ],
+          "target": [
+            431.7372131347656,
+            1069.3831787109375
+          ]
+        },
+        {
+          "source": [
+            387.68548583984375,
+            749.5147094726562
+          ],
+          "target": [
+            391.4761962890625,
+            1120.71923828125
+          ]
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "source": "p_0515_0052",
+      "target": "wa27_0022",
+      "sourceRegion": "brick",
+      "targetRegion": "all",
+      "contrast": "clahe",
+      "loweRatio": 0.65,
+      "sourceFeatures": 1279,
+      "targetFeatures": 10000,
+      "mutualRatioMatches": 0,
+      "inliers": 0,
+      "accepted": false
+    },
+    {
+      "source": "p_0515_0052",
+      "target": "wa27_0022",
+      "sourceRegion": "brick",
+      "targetRegion": "all",
+      "contrast": "clahe",
+      "loweRatio": 0.72,
+      "sourceFeatures": 1279,
+      "targetFeatures": 10000,
+      "mutualRatioMatches": 4,
+      "inliers": 0,
+      "accepted": false
+    },
+    {
+      "source": "p_0515_0052",
+      "target": "wa27_0022",
+      "sourceRegion": "brick",
+      "targetRegion": "all",
+      "contrast": "clahe",
+      "loweRatio": 0.82,
+      "sourceFeatures": 1279,
+      "targetFeatures": 10000,
+      "mutualRatioMatches": 15,
+      "inliers": 5,
+      "inlierRatio": 0.3333333333333333,
+      "medianReprojectionPx": 0.0,
+      "sourceSpread": 0.1611341178773236,
+      "targetSpread": 0.1440645348925558,
+      "uniqueSourceInliers": 4,
+      "uniqueTargetInliers": 4,
+      "homography": [
+        [
+          1.1602348127377173,
+          -0.5292071577300564,
+          310.01210447477314
+        ],
+        [
+          -1.4227612338243711,
+          -0.38957488209993624,
+          584.4262681533062
+        ],
+        [
+          -0.0016472951468669503,
+          -0.0009654673786196413,
+          1.0
+        ]
+      ],
+      "inlierPairsOriginalPx": [
+        {
+          "source": [
+            48.70903015136719,
+            912.2388305664062
+          ],
+          "target": [
+            170.8723907470703,
+            1037.9549560546875
+          ]
+        },
+        {
+          "source": [
+            48.70903015136719,
+            912.2388305664062
+          ],
+          "target": [
+            170.8723907470703,
+            1037.9549560546875
+          ]
+        },
+        {
+          "source": [
+            228.0746612548828,
+            1122.3475341796875
+          ],
+          "target": [
+            1204.6248779296875,
+            1365.090576171875
+          ]
+        },
+        {
+          "source": [
+            279.1587829589844,
+            647.5558471679688
+          ],
+          "target": [
+            1141.3846435546875,
+            744.124755859375
+          ]
+        },
+        {
+          "source": [
+            384.6071472167969,
+            270.7291564941406
+          ],
+          "target": [
+            1416.13427734375,
+            555.2415771484375
+          ]
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "source": "p_0515_0052",
+      "target": "wa27_0023",
+      "sourceRegion": "brick",
+      "targetRegion": "all",
+      "contrast": "clahe",
+      "loweRatio": 0.65,
+      "sourceFeatures": 1279,
+      "targetFeatures": 10000,
+      "mutualRatioMatches": 1,
+      "inliers": 0,
+      "accepted": false
+    },
+    {
+      "source": "p_0515_0052",
+      "target": "wa27_0023",
+      "sourceRegion": "brick",
+      "targetRegion": "all",
+      "contrast": "clahe",
+      "loweRatio": 0.72,
+      "sourceFeatures": 1279,
+      "targetFeatures": 10000,
+      "mutualRatioMatches": 3,
+      "inliers": 0,
+      "accepted": false
+    },
+    {
+      "source": "p_0515_0052",
+      "target": "wa27_0023",
+      "sourceRegion": "brick",
+      "targetRegion": "all",
+      "contrast": "clahe",
+      "loweRatio": 0.82,
+      "sourceFeatures": 1279,
+      "targetFeatures": 10000,
+      "mutualRatioMatches": 12,
+      "inliers": 4,
+      "inlierRatio": 0.3333333333333333,
+      "medianReprojectionPx": 3.0517578125e-05,
+      "sourceSpread": 0.2135063254534693,
+      "targetSpread": 0.0947435238432527,
+      "uniqueSourceInliers": 4,
+      "uniqueTargetInliers": 4,
+      "homography": [
+        [
+          -20.66598982580247,
+          1.6257593003804027,
+          300.25630023175734
+        ],
+        [
+          -26.381135692564158,
+          -1.3831614573292836,
+          1251.2562782915716
+        ],
+        [
+          -0.025959913603354,
+          -0.0004798302054719973,
+          1.0
+        ]
+      ],
+      "inlierPairsOriginalPx": [
+        {
+          "source": [
+            57.813507080078125,
+            407.5567321777344
+          ],
+          "target": [
+            1424.4796142578125,
+            155.90647888183594
+          ]
+        },
+        {
+          "source": [
+            146.7089080810547,
+            235.07928466796875
+          ],
+          "target": [
+            1270.9996337890625,
+            1247.817138671875
+          ]
+        },
+        {
+          "source": [
+            217.9799346923828,
+            1030.6961669921875
+          ],
+          "target": [
+            692.0349731445312,
+            1512.8643798828125
+          ]
+        },
+        {
+          "source": [
+            350.5530700683594,
+            224.19293212890625
+          ],
+          "target": [
+            1127.9522705078125,
+            1321.2081298828125
+          ]
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "source": "p_0515_0052",
+      "target": "wa27_0024",
+      "sourceRegion": "brick",
+      "targetRegion": "all",
+      "contrast": "clahe",
+      "loweRatio": 0.65,
+      "sourceFeatures": 1279,
+      "targetFeatures": 10001,
+      "mutualRatioMatches": 0,
+      "inliers": 0,
+      "accepted": false
+    },
+    {
+      "source": "p_0515_0052",
+      "target": "wa27_0024",
+      "sourceRegion": "brick",
+      "targetRegion": "all",
+      "contrast": "clahe",
+      "loweRatio": 0.72,
+      "sourceFeatures": 1279,
+      "targetFeatures": 10001,
+      "mutualRatioMatches": 1,
+      "inliers": 0,
+      "accepted": false
+    },
+    {
+      "source": "p_0515_0052",
+      "target": "wa27_0024",
+      "sourceRegion": "brick",
+      "targetRegion": "all",
+      "contrast": "clahe",
+      "loweRatio": 0.82,
+      "sourceFeatures": 1279,
+      "targetFeatures": 10001,
+      "mutualRatioMatches": 14,
+      "inliers": 5,
+      "inlierRatio": 0.35714285714285715,
+      "medianReprojectionPx": 0.000492081162519753,
+      "sourceSpread": 0.11220816674816221,
+      "targetSpread": 0.13623996039195102,
+      "uniqueSourceInliers": 4,
+      "uniqueTargetInliers": 4,
+      "homography": [
+        [
+          18.120662999028138,
+          -14.56622915637665,
+          -80.94585922834214
+        ],
+        [
+          78.96241033847622,
+          -70.982419646714,
+          1885.212252013375
+        ],
+        [
+          0.07552117631752586,
+          -0.06377208858244507,
+          0.9999999999999999
+        ]
+      ],
+      "inlierPairsOriginalPx": [
+        {
+          "source": [
+            60.829280853271484,
+            117.74726104736328
+          ],
+          "target": [
+            798.6351928710938,
+            440.8111877441406
+          ]
+        },
+        {
+          "source": [
+            159.469482421875,
+            758.634765625
+          ],
+          "target": [
+            319.0357666015625,
+            1465.85546875
+          ]
+        },
+        {
+          "source": [
+            288.7803649902344,
+            525.0472412109375
+          ],
+          "target": [
+            339.73663330078125,
+            1508.7523193359375
+          ]
+        },
+        {
+          "source": [
+            208.60067749023438,
+            279.31256103515625
+          ],
+          "target": [
+            1440.66259765625,
+            723.461181640625
+          ]
+        },
+        {
+          "source": [
+            208.60067749023438,
+            279.31256103515625
+          ],
+          "target": [
+            1440.66259765625,
+            723.461181640625
+          ]
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "source": "p_0515_0052",
+      "target": "wa27_0026",
+      "sourceRegion": "brick",
+      "targetRegion": "all",
+      "contrast": "clahe",
+      "loweRatio": 0.65,
+      "sourceFeatures": 1279,
+      "targetFeatures": 10001,
+      "mutualRatioMatches": 0,
+      "inliers": 0,
+      "accepted": false
+    },
+    {
+      "source": "p_0515_0052",
+      "target": "wa27_0026",
+      "sourceRegion": "brick",
+      "targetRegion": "all",
+      "contrast": "clahe",
+      "loweRatio": 0.72,
+      "sourceFeatures": 1279,
+      "targetFeatures": 10001,
+      "mutualRatioMatches": 0,
+      "inliers": 0,
+      "accepted": false
+    },
+    {
+      "source": "p_0515_0052",
+      "target": "wa27_0026",
+      "sourceRegion": "brick",
+      "targetRegion": "all",
+      "contrast": "clahe",
+      "loweRatio": 0.82,
+      "sourceFeatures": 1279,
+      "targetFeatures": 10001,
+      "mutualRatioMatches": 7,
+      "inliers": 0,
+      "accepted": false
+    },
+    {
+      "source": "p_0515_0052",
+      "target": "wa27_0027",
+      "sourceRegion": "brick",
+      "targetRegion": "all",
+      "contrast": "clahe",
+      "loweRatio": 0.65,
+      "sourceFeatures": 1279,
+      "targetFeatures": 10001,
+      "mutualRatioMatches": 0,
+      "inliers": 0,
+      "accepted": false
+    },
+    {
+      "source": "p_0515_0052",
+      "target": "wa27_0027",
+      "sourceRegion": "brick",
+      "targetRegion": "all",
+      "contrast": "clahe",
+      "loweRatio": 0.72,
+      "sourceFeatures": 1279,
+      "targetFeatures": 10001,
+      "mutualRatioMatches": 0,
+      "inliers": 0,
+      "accepted": false
+    },
+    {
+      "source": "p_0515_0052",
+      "target": "wa27_0027",
+      "sourceRegion": "brick",
+      "targetRegion": "all",
+      "contrast": "clahe",
+      "loweRatio": 0.82,
+      "sourceFeatures": 1279,
+      "targetFeatures": 10001,
+      "mutualRatioMatches": 9,
+      "inliers": 4,
+      "inlierRatio": 0.4444444444444444,
+      "medianReprojectionPx": 0.0,
+      "sourceSpread": 0.10867175263637731,
+      "targetSpread": 0.2096141743996127,
+      "uniqueSourceInliers": 4,
+      "uniqueTargetInliers": 4,
+      "homography": [
+        [
+          -12.958949172765031,
+          4.43274687223938,
+          855.1980501860946
+        ],
+        [
+          -3.1444508716234427,
+          -0.4936622274135246,
+          1324.4991822312204
+        ],
+        [
+          0.002963263207472215,
+          0.0001371155330675467,
+          1.0
+        ]
+      ],
+      "inlierPairsOriginalPx": [
+        {
+          "source": [
+            28.86478042602539,
+            196.21151733398438
+          ],
+          "target": [
+            1124.763671875,
+            1182.63671875
+          ]
+        },
+        {
+          "source": [
+            139.72354125976562,
+            354.3146057128906
+          ],
+          "target": [
+            579.833740234375,
+            779.4244384765625
+          ]
+        },
+        {
+          "source": [
+            176.69895935058594,
+            800.1171875
+          ],
+          "target": [
+            1214.78125,
+            569.2483520507812
+          ]
+        },
+        {
+          "source": [
+            359.878662109375,
+            801.15234375
+          ],
+          "target": [
+            114.68004608154297,
+            249.29483032226562
+          ]
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "source": "p_0515_0052",
+      "target": "oct26_kitchen",
+      "sourceRegion": "brick",
+      "targetRegion": "all",
+      "contrast": "clahe",
+      "loweRatio": 0.65,
+      "sourceFeatures": 1279,
+      "targetFeatures": 10001,
+      "mutualRatioMatches": 0,
+      "inliers": 0,
+      "accepted": false
+    },
+    {
+      "source": "p_0515_0052",
+      "target": "oct26_kitchen",
+      "sourceRegion": "brick",
+      "targetRegion": "all",
+      "contrast": "clahe",
+      "loweRatio": 0.72,
+      "sourceFeatures": 1279,
+      "targetFeatures": 10001,
+      "mutualRatioMatches": 1,
+      "inliers": 0,
+      "accepted": false
+    },
+    {
+      "source": "p_0515_0052",
+      "target": "oct26_kitchen",
+      "sourceRegion": "brick",
+      "targetRegion": "all",
+      "contrast": "clahe",
+      "loweRatio": 0.82,
+      "sourceFeatures": 1279,
+      "targetFeatures": 10001,
+      "mutualRatioMatches": 9,
+      "inliers": 4,
+      "inlierRatio": 0.4444444444444444,
+      "medianReprojectionPx": 1.52587890625e-05,
+      "sourceSpread": 0.20719654468678256,
+      "targetSpread": 0.23718347803942702,
+      "uniqueSourceInliers": 4,
+      "uniqueTargetInliers": 4,
+      "homography": [
+        [
+          -8.318261381144568,
+          0.5985230954497317,
+          953.6090920146831
+        ],
+        [
+          -1.6901050614104687,
+          -1.233056372591898,
+          1095.7224946608542
+        ],
+        [
+          -0.006540250093046256,
+          0.0005962018484712196,
+          1.0
+        ]
+      ],
+      "inlierPairsOriginalPx": [
+        {
+          "source": [
+            11.333675384521484,
+            1107.3416748046875
+          ],
+          "target": [
+            997.7853393554688,
+            204.21157836914062
+          ]
+        },
+        {
+          "source": [
+            197.02439880371094,
+            606.8366088867188
+          ],
+          "target": [
+            441.5917053222656,
+            1048.8096923828125
+          ]
+        },
+        {
+          "source": [
+            228.82615661621094,
+            1113.84912109375
+          ],
+          "target": [
+            440.2818603515625,
+            82.44902801513672
+          ]
+        },
+        {
+          "source": [
+            63.971866607666016,
+            272.68023681640625
+          ],
+          "target": [
+            901.068603515625,
+            1020.2609252929688
+          ]
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "source": "p_0515_0052",
+      "target": "p_0518_0040",
+      "sourceRegion": "brick",
+      "targetRegion": "all",
+      "contrast": "clahe",
+      "loweRatio": 0.65,
+      "sourceFeatures": 1279,
+      "targetFeatures": 10001,
+      "mutualRatioMatches": 0,
+      "inliers": 0,
+      "accepted": false
+    },
+    {
+      "source": "p_0515_0052",
+      "target": "p_0518_0040",
+      "sourceRegion": "brick",
+      "targetRegion": "all",
+      "contrast": "clahe",
+      "loweRatio": 0.72,
+      "sourceFeatures": 1279,
+      "targetFeatures": 10001,
+      "mutualRatioMatches": 2,
+      "inliers": 0,
+      "accepted": false
+    },
+    {
+      "source": "p_0515_0052",
+      "target": "p_0518_0040",
+      "sourceRegion": "brick",
+      "targetRegion": "all",
+      "contrast": "clahe",
+      "loweRatio": 0.82,
+      "sourceFeatures": 1279,
+      "targetFeatures": 10001,
+      "mutualRatioMatches": 17,
+      "inliers": 5,
+      "inlierRatio": 0.29411764705882354,
+      "medianReprojectionPx": 0.0006439498392865062,
+      "sourceSpread": 0.14519462524985782,
+      "targetSpread": 0.16261236412124058,
+      "uniqueSourceInliers": 5,
+      "uniqueTargetInliers": 5,
+      "homography": [
+        [
+          -0.23303983042145981,
+          -0.042018750802099804,
+          24.02861286362404
+        ],
+        [
+          -0.811439159088594,
+          -0.989557084108613,
+          431.4921266911616
+        ],
+        [
+          -0.0017789014501129975,
+          -0.002321241264028722,
+          1.0
+        ]
+      ],
+      "inlierPairsOriginalPx": [
+        {
+          "source": [
+            69.5778579711914,
+            670.91015625
+          ],
+          "target": [
+            502.6015625,
+            139.39990234375
+          ]
+        },
+        {
+          "source": [
+            119.12342834472656,
+            1071.98388671875
+          ],
+          "target": [
+            52.82027053833008,
+            706.76513671875
+          ]
+        },
+        {
+          "source": [
+            220.55258178710938,
+            565.6918334960938
+          ],
+          "target": [
+            1509.273193359375,
+            842.1384887695312
+          ]
+        },
+        {
+          "source": [
+            337.1750793457031,
+            512.6151733398438
+          ],
+          "target": [
+            813.6632690429688,
+            835.8590087890625
+          ]
+        },
+        {
+          "source": [
+            401.80706787109375,
+            566.25634765625
+          ],
+          "target": [
+            353.32611083984375,
+            772.96728515625
+          ]
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "source": "p_0515_0052",
+      "target": "p_0518_0042",
+      "sourceRegion": "brick",
+      "targetRegion": "all",
+      "contrast": "clahe",
+      "loweRatio": 0.65,
+      "sourceFeatures": 1279,
+      "targetFeatures": 10001,
+      "mutualRatioMatches": 0,
+      "inliers": 0,
+      "accepted": false
+    },
+    {
+      "source": "p_0515_0052",
+      "target": "p_0518_0042",
+      "sourceRegion": "brick",
+      "targetRegion": "all",
+      "contrast": "clahe",
+      "loweRatio": 0.72,
+      "sourceFeatures": 1279,
+      "targetFeatures": 10001,
+      "mutualRatioMatches": 0,
+      "inliers": 0,
+      "accepted": false
+    },
+    {
+      "source": "p_0515_0052",
+      "target": "p_0518_0042",
+      "sourceRegion": "brick",
+      "targetRegion": "all",
+      "contrast": "clahe",
+      "loweRatio": 0.82,
+      "sourceFeatures": 1279,
+      "targetFeatures": 10001,
+      "mutualRatioMatches": 11,
+      "inliers": 4,
+      "inlierRatio": 0.36363636363636365,
+      "medianReprojectionPx": 0.0,
+      "sourceSpread": 0.14620904431100532,
+      "targetSpread": 0.3473165521319018,
+      "uniqueSourceInliers": 4,
+      "uniqueTargetInliers": 4,
+      "homography": [
+        [
+          7.7519162826222034,
+          -3.729557615328948,
+          1370.547483812631
+        ],
+        [
+          1.106366634924801,
+          1.3117156224718503,
+          -472.0362322052938
+        ],
+        [
+          0.0038135069441719936,
+          -0.0015494792401193798,
+          1.0
+        ]
+      ],
+      "inlierPairsOriginalPx": [
+        {
+          "source": [
+            106.71420288085938,
+            706.43798828125
+          ],
+          "target": [
+            811.6766357421875,
+            439.1910095214844
+          ]
+        },
+        {
+          "source": [
+            159.4204559326172,
+            912.21337890625
+          ],
+          "target": [
+            228.1941375732422,
+            1134.5428466796875
+          ]
+        },
+        {
+          "source": [
+            215.5850067138672,
+            555.185791015625
+          ],
+          "target": [
+            1928.9573974609375,
+            184.24835205078125
+          ]
+        },
+        {
+          "source": [
+            514.0545043945312,
+            1116.184814453125
+          ],
+          "target": [
+            1850.0345458984375,
+            1094.5235595703125
+          ]
+        }
+      ],
+      "accepted": false
+    },
+    {
+      "source": "p_0515_0052",
+      "target": "p_0518_0045",
+      "sourceRegion": "brick",
+      "targetRegion": "all",
+      "contrast": "clahe",
+      "loweRatio": 0.65,
+      "sourceFeatures": 1279,
+      "targetFeatures": 10001,
+      "mutualRatioMatches": 0,
+      "inliers": 0,
+      "accepted": false
+    },
+    {
+      "source": "p_0515_0052",
+      "target": "p_0518_0045",
+      "sourceRegion": "brick",
+      "targetRegion": "all",
+      "contrast": "clahe",
+      "loweRatio": 0.72,
+      "sourceFeatures": 1279,
+      "targetFeatures": 10001,
+      "mutualRatioMatches": 2,
+      "inliers": 0,
+      "accepted": false
+    },
+    {
+      "source": "p_0515_0052",
+      "target": "p_0518_0045",
+      "sourceRegion": "brick",
+      "targetRegion": "all",
+      "contrast": "clahe",
+      "loweRatio": 0.82,
+      "sourceFeatures": 1279,
+      "targetFeatures": 10001,
+      "mutualRatioMatches": 16,
+      "inliers": 5,
+      "inlierRatio": 0.3125,
+      "medianReprojectionPx": 0.0,
+      "sourceSpread": 0.09612412429739348,
+      "targetSpread": 0.1025086293750922,
+      "uniqueSourceInliers": 4,
+      "uniqueTargetInliers": 4,
+      "homography": [
+        [
+          -2.0735490706837387,
+          1.7832685692057941,
+          305.74052263671035
+        ],
+        [
+          -7.147674581708113,
+          1.9212049195604004,
+          442.32703354028985
+        ],
+        [
+          -0.003417707720463524,
+          0.001101189678008642,
+          1.0
+        ]
+      ],
+      "inlierPairsOriginalPx": [
+        {
+          "source": [
+            63.28559112548828,
+            325.6203918457031
+          ],
+          "target": [
+            883.5817260742188,
+            838.8411254882812
+          ]
+        },
+        {
+          "source": [
+            177.3468017578125,
+            366.58905029296875
+          ],
+          "target": [
+            905.5457153320312,
+            197.9276885986328
+          ]
+        },
+        {
+          "source": [
+            177.3468017578125,
+            366.58905029296875
+          ],
+          "target": [
+            905.5457153320312,
+            197.9276885986328
+          ]
+        },
+        {
+          "source": [
+            217.9799346923828,
+            1030.6961669921875
+          ],
+          "target": [
+            1536.1290283203125,
+            939.4979248046875
+          ]
+        },
+        {
+          "source": [
+            274.2779541015625,
+            1048.6400146484375
+          ],
+          "target": [
+            1601.9371337890625,
+            700.11279296875
+          ]
+        }
+      ],
+      "accepted": false
+    }
+  ],
+  "appChanged": false,
+  "originalBytesChanged": false
+}

@@ -1,0 +1,39 @@
+{
+  "version": 158,
+  "version_id": "private-reference-omitted~private-reference-omitted",
+  "deployment_id": "private-reference-omitted",
+  "status": "succeeded",
+  "deployedSourceCommit": "e88f3d99e9e9d1e6199e993fdae962509cb8622b",
+  "url": "https://hope-nyo-campus-3d.cyrilrhyner.chatgpt.site/",
+  "activePhotos": 80,
+  "counts": {
+    "good": 57,
+    "needs_work": 17,
+    "unverified": 6
+  },
+  "confirmedGoodPercent": 71.25,
+  "newGood": [
+    "p_0515_0054",
+    "p_0515_0060",
+    "oct26_a_baby"
+  ],
+  "retainedGoodAfterHingeCorrection": [
+    "nursery74",
+    "nursery76",
+    "nursery78"
+  ],
+  "provisional": [
+    "wa27_0031"
+  ],
+  "verification": {
+    "allSevenDefaults": "published-v157-camera-fields.json",
+    "unchangedCameraAndModelGeometryInV158": true,
+    "finalReload": "published-v158-final-check.json",
+    "finalScreenshot": "baby88-final-published-v158.jpg",
+    "sourceIdentityCameraIntegration": "tools/test_photo_identity_registration.cjs passed",
+    "doorGeometryAndPhysicalControls": "tools/test_baby_door_frame_pass8.cjs passed"
+  },
+  "sourcePhotosAndRawCalibrationsPreserved": true,
+  "archivedPhotos": 41,
+  "extraArchivesInThisPass": 0
+}

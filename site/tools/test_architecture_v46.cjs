@@ -25,7 +25,7 @@ function parse(h,parent){for(const m of h.matchAll(/<([a-z0-9]+)\b([^>]*)>/gi)){
 function query(q){if(q.includes(' '))q=q.split(/\s+/).at(-1);if(q.startsWith('#'))return ids.has(q.slice(1))?[ids.get(q.slice(1))]:[];if(q.startsWith('[')){let m=q.match(/^\[([^=\]]+)(?:=["']?([^"'\]]+)["']?)?\]$/);if(m)return els.filter(e=>m[2]===undefined?Object.hasOwn(e.attrs,m[1]):e.attrs[m[1]]===m[2]);}if(q.startsWith('.'))return els.filter(e=>e.className.split(' ').includes(q.slice(1)));return []}
 document={getElementById:id=>ids.get(id)||null,createElement:t=>new El(t),querySelector:q=>query(q)[0]||null,querySelectorAll:query,addEventListener(){},removeEventListener(){},dispatchEvent(){},baseURI:'https://example.test/',body:new El('body'),head:new El('head'),documentElement:new El('html'),readyState:'complete',fullscreenElement:null};parse(html,document.body);document.documentElement._html=html;
 const localStorage={getItem:()=>null,setItem(){},removeItem(){}};let tasks=[];let context={console,document,localStorage,sessionStorage:localStorage,navigator:{userAgent:'Node test',maxTouchPoints:0},location:{href:'https://example.test/',origin:'https://example.test',protocol:'https:'},performance:{now:()=>1},atob:s=>Buffer.from(s,'base64').toString('binary'),btoa:s=>Buffer.from(s,'binary').toString('base64'),TextDecoder,TextEncoder,URL,URLSearchParams,Blob,Float32Array,Uint8Array,Uint32Array,Float64Array,ArrayBuffer,Math,Date,Map,Set,JSON,Number,requestAnimationFrame:f=>{tasks.push(f);return tasks.length},cancelAnimationFrame(){},setTimeout(){return 1},clearTimeout(){},setInterval(){return 1},clearInterval(){},Image:class{set src(v){this._src=v}addEventListener(){}},CustomEvent:class{constructor(type,init){this.type=type;Object.assign(this,init)}},ResizeObserver:class{observe(){}},MutationObserver:class{observe(){}},devicePixelRatio:1,innerWidth:1200,innerHeight:800,matchMedia:()=>({matches:false,addEventListener(){}}),addEventListener(){},removeEventListener(){},dispatchEvent(){},getComputedStyle:()=>({display:'block',getPropertyValue:()=>''}),confirm:()=>false,alert(){}};context.window=context;context.globalThis=context;vm.createContext(context);
-const scripts=[...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m=>!m[1].includes('application/json')).map(m=>m[2]);
+const scripts=[...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m=>!m[1].includes('application/json')).map(require('./model-script-source.cjs'));
 for(let i=0;i<scripts.length;i++){try{vm.runInContext(i===4?scripts[i].replace(/\}\)\(\);\s*$/, 'redrawNow=()=>{};v8Wake=()=>{};window.__audit={meshes,canRender,hopeCpuRoom,hopeRoomIndex,hopeSourcePositions,hopeRoomPowers,hopeWindowPower,FS,state,hopeLampGeometry,hopeLightRooms};})();'):scripts[i],context,{timeout:30000,filename:'hope-script-'+i+'.js'})}catch(e){console.error(e.stack);process.exit(1)}}
 console.log('All five complete scripts initialized with original mesh data.');
 
@@ -85,7 +85,13 @@ function rayHits(raw,origin,maxDistance){
  return false;
 }
 const vents=a.meshes.filter(m=>m.v46MatchesExisting),existingVent=a.meshes.find(m=>m.id.startsWith('EX-A-OPEN-COURTYARD-VENT-')&&!m.hidden);
-assert.equal(vents.length,12);assert(existingVent);
+// The current proposal includes a matching ventilation band above every
+// window and each of the six classroom doors.
+assert.equal(vents.length,roofData.windows.length+roofData.doors.length);assert(existingVent);
+for(const [i] of roofData.doors.entries()){
+ const vent=vents.find(m=>m.id==='V33-PLAN-B-R28-DOOR-'+i+'-MASONRY-OPEN-VENT');
+ assert(vent,'door ventilation band '+i);assert(vent.v46VentCells>=3);assert.deepEqual(Array.from(vent.col),Array.from(existingVent.col));
+}
 for(const [i,w] of roofData.windows.entries()){
  const vent=vents.find(m=>m.id==='V33-PLAN-B-R28-WINDOW-'+i+'-MASONRY-OPEN-VENT');assert(vent);assert.equal(vent.v46VentCells,6);assert.deepEqual(Array.from(vent.col),Array.from(existingVent.col));
  const [left,right]=w.x,step=(right-left-.07)/6,z0=w.face==='rear'?roofData.bounds[1]:roofData.bounds[3]-.20;

@@ -1,0 +1,178 @@
+{
+  "oct26_office_tank": {
+    "reviewed": true,
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "oct26_office_tank",
+      "photoSha256": "ebd03b483ac24446e65895051df0b70318aa29f205d61a437194a1ab97347c98",
+      "photoTitle": "Block A office · garden-side tank",
+      "eye": [
+        49.39866275325325,
+        1.9746765725248854,
+        38.46685921901678
+      ],
+      "yaw": -1.5825970114513321,
+      "el": -0.2733716974489567,
+      "dist": 6.0201744160779915,
+      "fovDeg": 96,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T14:17:07.662Z",
+      "updatedAt": "2026-10-28T15:36:17.175Z",
+      "photoAspect": 0.75,
+      "viewport": {
+        "width": 784,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "ebd03b483ac24446e65895051df0b70318aa29f205d61a437194a1ab97347c98",
+    "candidatePose": {
+      "eye": [
+        50.2666030761,
+        2.2887268129,
+        37.8443582301
+      ],
+      "yaw": -1.6001522436,
+      "el": -0.090946707,
+      "dist": 6.0201744161,
+      "fovDeg": 103.4343347,
+      "rollDeg": 2.75147545,
+      "geometryFrame": "V33"
+    },
+    "notes": "Provisional office and tank view: the roof and office window are framed closer to the photograph. The tank position and proportions still differ; the pose and building details are approximate."
+  },
+  "wa27_0022": {
+    "reviewed": true,
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "wa27_0022",
+      "photoSha256": "b6eb4da070adfd4f63f549028f4292990186c53ced83a446d08ac516552be633",
+      "photoTitle": "Current kitchen · cooking room",
+      "eye": [
+        -11.539219406003749,
+        1.5220386513444923,
+        49.71252999573418
+      ],
+      "yaw": -1.5397888208732784,
+      "el": 0.03663236697543553,
+      "dist": 3.3321884512956372,
+      "fovDeg": 75,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T15:45:26.213Z",
+      "updatedAt": "2026-10-29T15:15:50.214Z",
+      "photoAspect": 0.75,
+      "viewport": {
+        "width": 784,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "b6eb4da070adfd4f63f549028f4292990186c53ced83a446d08ac516552be633",
+    "candidatePose": {
+      "eye": [
+        -11.3,
+        1.52,
+        49.3
+      ],
+      "yaw": -1.75,
+      "el": 0.036632367,
+      "dist": 3.33218845,
+      "fovDeg": 75,
+      "rollDeg": 0,
+      "geometryFrame": "V33"
+    },
+    "notes": "Provisional cooking-room view: both modeled vessels and more of the left brick wall are visible. The far wall and near blue doorway differ from the photograph and the room layout remains unconfirmed."
+  },
+  "p_0515_0043": {
+    "reviewed": true,
+    "originalRecord": {
+      "photoKey": "p_0515_0043",
+      "photoSha256": "5f9656eeaa1660653a81bec91053dfc691a25fa5f62632480f1fd8fabdbe5ea6",
+      "photoTitle": "Entrance toward Block B · 0515-0043",
+      "eye": [
+        2.789996217946804,
+        0.10635877191590337,
+        -9.290835926756042
+      ],
+      "yaw": -3.100612466202193,
+      "el": -0.15286540573787413,
+      "dist": 8.495664895576084,
+      "fovDeg": 46,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-25T18:56:38.993Z",
+      "updatedAt": "2026-10-25T18:56:38.994Z",
+      "photoAspect": 2.1658206429780034,
+      "viewport": {
+        "width": 374,
+        "height": 173
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "5f9656eeaa1660653a81bec91053dfc691a25fa5f62632480f1fd8fabdbe5ea6",
+    "candidatePose": {
+      "eye": [
+        11.336033319899043,
+        1.9,
+        -10
+      ],
+      "yaw": -3.4073853376505783,
+      "el": -0.15965052029443513,
+      "dist": 8.495664895576084,
+      "fovDeg": 65.89379523940711,
+      "rollDeg": -0.3351499669969738,
+      "geometryFrame": "V33"
+    },
+    "notes": "Provisional entrance view: the two gate piers are closer to their photographed framing. Block B and the trees still differ; the relative site layout needs further evidence."
+  }
+}

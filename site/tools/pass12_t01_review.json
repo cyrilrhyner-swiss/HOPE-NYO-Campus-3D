@@ -1,0 +1,1001 @@
+{
+  "date": "2026-11-17",
+  "pass": 12,
+  "photoKey": "t01",
+  "scope": "Read-only source-to-world landmark and current-geometry camera review; root owns native acceptance.",
+  "appEdits": true,
+  "originalRecord": {
+    "photoKey": "t01",
+    "photoSha256": "fd67477f3f953d50983599bd8977b42df960480dac068f49ee017b40367717ed",
+    "photoTitle": "T-01 · main toilets and screened entrance",
+    "eye": [
+      37.60700582219813,
+      1.999581231400731,
+      37.00800265522629
+    ],
+    "yaw": 2.403163323308462,
+    "el": 0.05610045618863861,
+    "dist": 2.647726866228141,
+    "fovDeg": 70,
+    "rollDeg": 0,
+    "notes": "",
+    "createdAt": "2026-10-23T07:51:39.647Z",
+    "updatedAt": "2026-10-23T07:51:39.648Z",
+    "photoAspect": 1.3333333333333333,
+    "viewport": {
+      "width": 1393,
+      "height": 1045
+    },
+    "viewState": {
+      "roof": true,
+      "roofA": true,
+      "roofB": true,
+      "roofNew": true,
+      "trees": true,
+      "photo": true,
+      "furniture": true,
+      "tanks": true,
+      "section": {
+        "enabled": false,
+        "axis": "y",
+        "value": 2.4,
+        "reverse": false,
+        "includeSite": false
+      }
+    }
+  },
+  "source": {
+    "path": "dist/assets/media/fd67477f3f953d50983599bd8977b42df960480dac068f49ee017b40367717ed.jpg",
+    "actualSha256": "fd67477f3f953d50983599bd8977b42df960480dac068f49ee017b40367717ed",
+    "size": [
+      2560,
+      1920
+    ]
+  },
+  "currentReviewedPoseRetained": {
+    "eye": [
+      46.35353296710809,
+      1.800187476563895,
+      34.46546750165159
+    ],
+    "yaw": 2.15,
+    "el": -0.05,
+    "fovDeg": 70,
+    "rollDeg": 0,
+    "dist": 9,
+    "geometryFrame": "V33"
+  },
+  "projection": {
+    "geometryFrame": "V33",
+    "standard": false,
+    "aspect": 1.3333333333333333
+  },
+  "newFindings": [
+    "Front upper brick infill reachesY2.7455 in the actual initialized model, while the priorpass9 fit usedY2.65 at front brick/eave corners. This is a stale anchor, not justification to move geometry.",
+    "Fascia midpoint matters: roof slab front spansY2.75..2.90 and backY3.101..3.251. Mid-fascia anchors avoid mixing top/underside.",
+    "Privacy-screen base and plinth-top are separate image features; source mask/ground points remain manually marked and approximate.",
+    "The close photo clearly shows the same screened3-door entrance and right accessible cubicle. Its visible right wall strip is relatively narrower than currentdoor1m/rightstrip~1m. A partlyopen leaf andperspective do not establish a measured aperturewidth.",
+    "Signed angle search−88..+88 degrees finds inward−14.875 degrees off its bounds; the previous5degree lowerbound reflected an incorrect outwards-only hypothesis."
+  ],
+  "leafAngleDiagnostic": {
+    "openingHypothesis": [
+      41.596094,
+      43.036094,
+      36.98553
+    ],
+    "leafAngle": -14.875371433394905,
+    "candidatePose": {
+      "geometryFrame": "V33",
+      "eye": [
+        44.52915759753793,
+        1.2391656512568157,
+        34.56925627140412
+      ],
+      "yaw": 2.395252103159335,
+      "el": -0.0841434494827571,
+      "fovDeg": 62.380905707666784,
+      "rollDeg": 2.613242471629307,
+      "dist": 9
+    },
+    "rmsPixels": 102.34566389740726,
+    "leafProjection": [
+      [
+        1204.2616163005887,
+        797.4284164638036
+      ],
+      [
+        1585.2009381362982,
+        695.7926376265593
+      ],
+      [
+        1164.6915323796716,
+        1587.1301857717447
+      ],
+      [
+        1551.6997596639253,
+        1819.5872280513274
+      ]
+    ],
+    "masonryProjection": [
+      {
+        "name": "screen right coping",
+        "source": [
+          922,
+          978
+        ],
+        "world": [
+          39.98,
+          1.58,
+          36.89553
+        ],
+        "projected": [
+          699.0577968225108,
+          954.4476492517473
+        ]
+      },
+      {
+        "name": "screen right plinth",
+        "source": [
+          911,
+          1535
+        ],
+        "world": [
+          39.98,
+          0.22,
+          36.89553
+        ],
+        "projected": [
+          664.0378222661008,
+          1411.6554963094516
+        ]
+      },
+      {
+        "name": "accessible front left upper brick corner",
+        "source": [
+          1075,
+          476
+        ],
+        "world": [
+          41.050857,
+          2.7455,
+          36.98553
+        ],
+        "projected": [
+          959.0814150373692,
+          514.2925730198211
+        ]
+      },
+      {
+        "name": "accessible front left base",
+        "source": [
+          1055,
+          1738
+        ],
+        "world": [
+          41.050857,
+          0.02,
+          36.90553
+        ],
+        "projected": [
+          864.5515286424315,
+          1565.3740420016352
+        ]
+      },
+      {
+        "name": "accessible near front right upper brick corner",
+        "source": [
+          1770,
+          233
+        ],
+        "world": [
+          43.530857,
+          2.7455,
+          36.98553
+        ],
+        "projected": [
+          1875.9337730891866,
+          187.26503131748288
+        ]
+      },
+      {
+        "name": "accessible near front right ground corner",
+        "source": [
+          1790,
+          1856
+        ],
+        "world": [
+          43.610857,
+          0.02,
+          36.90553
+        ],
+        "projected": [
+          1882.6512250311512,
+          1993.1046236751758
+        ]
+      },
+      {
+        "name": "side rear plinth",
+        "source": [
+          2208,
+          1571
+        ],
+        "world": [
+          43.610857,
+          0.22,
+          41.86553
+        ],
+        "projected": [
+          2415.5563563144515,
+          1422.1379316860496
+        ]
+      },
+      {
+        "name": "roof left low fascia midpoint",
+        "source": [
+          166,
+          686
+        ],
+        "world": [
+          33.830857,
+          2.825,
+          36.68553
+        ],
+        "projected": [
+          147.03998800181068,
+          758.9432994185374
+        ]
+      },
+      {
+        "name": "roof right rear fascia midpoint",
+        "source": [
+          2460,
+          653
+        ],
+        "world": [
+          43.830857,
+          3.176,
+          42.08553
+        ],
+        "projected": [
+          2482.317283813334,
+          645.7528935575413
+        ]
+      }
+    ],
+    "status": "uninstalled diagnostic; source geometry/CAD unchanged"
+  },
+  "decision": "Bounded repair and signed photo angle are functional and independently pass native approximate-positioning review. Root owns final camera default, ledger and publication.",
+  "countChange": 0,
+  "reproduction": [
+    "node tools/review_t01_runtime_pass12.cjs",
+    "python tools/review_t01_fit_pass12.py",
+    "python tools/review_t01_jamb_rectification_pass12.py",
+    "python tools/review_t01_aperture_diagnostic_pass12.py",
+    "node tools/test_t01_aperture_pass12.cjs"
+  ],
+  "diagnostic": "docs/qa/pass12-t01-current-infill-diagnostic.jpg",
+  "preservation": {
+    "originalSourceBytesVerified": true,
+    "rawCalibrationCopiedExactly": true,
+    "applicationFilesEdited": [
+      "dist/index.html",
+      "dist/assets/hope-photo-door-angles.js"
+    ]
+  },
+  "applicationFilesEdited": [
+    "dist/index.html",
+    "dist/assets/hope-photo-door-angles.js"
+  ],
+  "preRepairCandidates": {
+    "actual-infill-and-fascia": {
+      "originalRecord": {
+        "photoKey": "t01",
+        "photoSha256": "fd67477f3f953d50983599bd8977b42df960480dac068f49ee017b40367717ed",
+        "photoTitle": "T-01 · main toilets and screened entrance",
+        "eye": [
+          37.60700582219813,
+          1.999581231400731,
+          37.00800265522629
+        ],
+        "yaw": 2.403163323308462,
+        "el": 0.05610045618863861,
+        "dist": 2.647726866228141,
+        "fovDeg": 70,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-23T07:51:39.647Z",
+        "updatedAt": "2026-10-23T07:51:39.648Z",
+        "photoAspect": 1.3333333333333333,
+        "viewport": {
+          "width": 1393,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceSha256": "fd67477f3f953d50983599bd8977b42df960480dac068f49ee017b40367717ed",
+      "candidatePose": {
+        "geometryFrame": "V33",
+        "eye": [
+          44.515895924099105,
+          1.2746016328951268,
+          34.78524456911574
+        ],
+        "yaw": 2.3795147902625255,
+        "el": -0.06594589187360474,
+        "fovDeg": 65.14709480794113,
+        "rollDeg": 3.8721616936344776,
+        "dist": 9
+      },
+      "status": "unaccepted; root native whole-frame review required",
+      "cameraOnly": true,
+      "geometryChanged": false,
+      "rmsPixels": 98.9659816729099,
+      "points": [
+        {
+          "name": "screen right coping",
+          "world": [
+            39.98,
+            1.58,
+            36.89553
+          ],
+          "source": [
+            922,
+            978
+          ],
+          "projected": [
+            694.0872810244448,
+            921.064416931711
+          ],
+          "weight": 1
+        },
+        {
+          "name": "screen right plinth",
+          "world": [
+            39.98,
+            0.22,
+            36.89553
+          ],
+          "source": [
+            911,
+            1535
+          ],
+          "projected": [
+            652.5435310924086,
+            1364.6437349242076
+          ],
+          "weight": 0.6
+        },
+        {
+          "name": "accessible front left upper brick corner",
+          "world": [
+            41.050857,
+            2.7455,
+            36.98553
+          ],
+          "source": [
+            1075,
+            476
+          ],
+          "projected": [
+            946.4912306175142,
+            491.71863233969907
+          ],
+          "weight": 1
+        },
+        {
+          "name": "accessible front left base",
+          "world": [
+            41.050857,
+            0.02,
+            36.90553
+          ],
+          "source": [
+            1055,
+            1738
+          ],
+          "projected": [
+            832.3974862685003,
+            1522.9512271170286
+          ],
+          "weight": 0.7
+        },
+        {
+          "name": "accessible near front right upper brick corner",
+          "world": [
+            43.530857,
+            2.7455,
+            36.98553
+          ],
+          "source": [
+            1770,
+            233
+          ],
+          "projected": [
+            1848.1299840796082,
+            158.69746940284085
+          ],
+          "weight": 1
+        },
+        {
+          "name": "accessible near front right plinth",
+          "world": [
+            43.610857,
+            0.22,
+            36.90553
+          ],
+          "source": [
+            1790,
+            1856
+          ],
+          "projected": [
+            1803.8347662896604,
+            1858.54361646407
+          ],
+          "weight": 0.8
+        },
+        {
+          "name": "side rear plinth",
+          "world": [
+            43.610857,
+            0.22,
+            41.86553
+          ],
+          "source": [
+            2208,
+            1571
+          ],
+          "projected": [
+            2374.8353487631957,
+            1414.562244078099
+          ],
+          "weight": 0.8
+        },
+        {
+          "name": "roof left low fascia midpoint",
+          "world": [
+            33.830857,
+            2.825,
+            36.68553
+          ],
+          "source": [
+            166,
+            686
+          ],
+          "projected": [
+            202.15272133693887,
+            721.6434752446073
+          ],
+          "weight": 0.8
+        },
+        {
+          "name": "roof right rear fascia midpoint",
+          "world": [
+            43.830857,
+            3.176,
+            42.08553
+          ],
+          "source": [
+            2460,
+            653
+          ],
+          "projected": [
+            2467.625127897005,
+            650.6744115548403
+          ],
+          "weight": 0.8
+        }
+      ],
+      "roofLines": [
+        {
+          "name": "front fascia physical low eave",
+          "source": [
+            [
+              166,
+              686
+            ],
+            [
+              1395,
+              0
+            ]
+          ],
+          "rmsPixels": 128.80159420615576
+        },
+        {
+          "name": "right side fascia",
+          "source": [
+            [
+              2117,
+              0
+            ],
+            [
+              2460,
+              653
+            ]
+          ],
+          "rmsPixels": 32.94766207122477
+        }
+      ],
+      "openLeafHoldouts": {
+        "angle": 60,
+        "source": [
+          [
+            1190.0,
+            754.0
+          ],
+          [
+            1580.0,
+            712.0
+          ],
+          [
+            1195.0,
+            1809.0
+          ],
+          [
+            1600.0,
+            1900.0
+          ]
+        ],
+        "projected": [
+          [
+            847.2561419322894,
+            633.2342883893467
+          ],
+          [
+            1354.0566281783895,
+            703.7701062654705
+          ],
+          [
+            748.1663949456419,
+            1759.0650724777367
+          ],
+          [
+            1287.4911877967295,
+            1725.3669044417231
+          ]
+        ]
+      },
+      "clearance": "EyeX44.33..44.52 lies outside the current east wall maxX43.61; eyeZ34.24..34.79 is in front of current facadeZ36.91. Native trees/pipe occlusion still requires check.",
+      "limits": [
+        "Opening/rightwallstrip and screen/roof proportions still differ; no survey accuracy asserted.",
+        "Residual score does not establish whole-frame acceptance.",
+        "Source image corners/line marks are manually read and approximately10–20px uncertain."
+      ]
+    },
+    "joint-current60-degree-leaf": {
+      "originalRecord": {
+        "photoKey": "t01",
+        "photoSha256": "fd67477f3f953d50983599bd8977b42df960480dac068f49ee017b40367717ed",
+        "photoTitle": "T-01 · main toilets and screened entrance",
+        "eye": [
+          37.60700582219813,
+          1.999581231400731,
+          37.00800265522629
+        ],
+        "yaw": 2.403163323308462,
+        "el": 0.05610045618863861,
+        "dist": 2.647726866228141,
+        "fovDeg": 70,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-23T07:51:39.647Z",
+        "updatedAt": "2026-10-23T07:51:39.648Z",
+        "photoAspect": 1.3333333333333333,
+        "viewport": {
+          "width": 1393,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceSha256": "fd67477f3f953d50983599bd8977b42df960480dac068f49ee017b40367717ed",
+      "candidatePose": {
+        "geometryFrame": "V33",
+        "eye": [
+          44.32660062357777,
+          1.3531866065139975,
+          34.24350993571477
+        ],
+        "yaw": 2.431817076205224,
+        "el": -0.05538964254093493,
+        "fovDeg": 62.87192644763811,
+        "rollDeg": 1.7949700542721656,
+        "dist": 9
+      },
+      "status": "unaccepted; root native whole-frame review required",
+      "cameraOnly": true,
+      "geometryChanged": false,
+      "rmsPixels": 112.3853956823909,
+      "points": [
+        {
+          "name": "screen right coping",
+          "world": [
+            39.98,
+            1.58,
+            36.89553
+          ],
+          "source": [
+            922,
+            978
+          ],
+          "projected": [
+            771.7704274166317,
+            957.5881934837344
+          ],
+          "weight": 1
+        },
+        {
+          "name": "screen right plinth",
+          "world": [
+            39.98,
+            0.22,
+            36.89553
+          ],
+          "source": [
+            911,
+            1535
+          ],
+          "projected": [
+            749.762269120527,
+            1404.0534315762507
+          ],
+          "weight": 0.6
+        },
+        {
+          "name": "accessible front left upper brick corner",
+          "world": [
+            41.050857,
+            2.7455,
+            36.98553
+          ],
+          "source": [
+            1075,
+            476
+          ],
+          "projected": [
+            1037.659545550746,
+            528.2068607265237
+          ],
+          "weight": 1
+        },
+        {
+          "name": "accessible front left base",
+          "world": [
+            41.050857,
+            0.02,
+            36.90553
+          ],
+          "source": [
+            1055,
+            1738
+          ],
+          "projected": [
+            972.1682488319109,
+            1552.4985201549873
+          ],
+          "weight": 0.7
+        },
+        {
+          "name": "accessible near front right upper brick corner",
+          "world": [
+            43.530857,
+            2.7455,
+            36.98553
+          ],
+          "source": [
+            1770,
+            233
+          ],
+          "projected": [
+            1998.242948754768,
+            249.4602783473076
+          ],
+          "weight": 1
+        },
+        {
+          "name": "accessible near front right plinth",
+          "world": [
+            43.610857,
+            0.22,
+            36.90553
+          ],
+          "source": [
+            1790,
+            1856
+          ],
+          "projected": [
+            2027.5943477511119,
+            1807.7413250622815
+          ],
+          "weight": 0.8
+        },
+        {
+          "name": "side rear plinth",
+          "world": [
+            43.610857,
+            0.22,
+            41.86553
+          ],
+          "source": [
+            2208,
+            1571
+          ],
+          "projected": [
+            2392.793277781961,
+            1370.7658890615248
+          ],
+          "weight": 0.8
+        },
+        {
+          "name": "roof left low fascia midpoint",
+          "world": [
+            33.830857,
+            2.825,
+            36.68553
+          ],
+          "source": [
+            166,
+            686
+          ],
+          "projected": [
+            144.14685512102068,
+            747.1249506700585
+          ],
+          "weight": 0.8
+        },
+        {
+          "name": "roof right rear fascia midpoint",
+          "world": [
+            43.830857,
+            3.176,
+            42.08553
+          ],
+          "source": [
+            2460,
+            653
+          ],
+          "projected": [
+            2459.4168983361033,
+            633.2351925644083
+          ],
+          "weight": 0.8
+        }
+      ],
+      "roofLines": [
+        {
+          "name": "front fascia physical low eave",
+          "source": [
+            [
+              166,
+              686
+            ],
+            [
+              1395,
+              0
+            ]
+          ],
+          "rmsPixels": 248.0706997623106
+        },
+        {
+          "name": "right side fascia",
+          "source": [
+            [
+              2117,
+              0
+            ],
+            [
+              2460,
+              653
+            ]
+          ],
+          "rmsPixels": 10.307656440557098
+        }
+      ],
+      "openLeafHoldouts": {
+        "angle": 60,
+        "source": [
+          [
+            1190.0,
+            754.0
+          ],
+          [
+            1580.0,
+            712.0
+          ],
+          [
+            1195.0,
+            1809.0
+          ],
+          [
+            1600.0,
+            1900.0
+          ]
+        ],
+        "projected": [
+          [
+            1045.1593910438462,
+            701.1833317491223
+          ],
+          [
+            1508.100528101144,
+            748.9468600749258
+          ],
+          [
+            1001.981943969402,
+            1780.6444628638378
+          ],
+          [
+            1485.3145809131968,
+            1720.367748667073
+          ]
+        ]
+      },
+      "clearance": "EyeX44.33..44.52 lies outside the current east wall maxX43.61; eyeZ34.24..34.79 is in front of current facadeZ36.91. Native trees/pipe occlusion still requires check.",
+      "limits": [
+        "Opening/rightwallstrip and screen/roof proportions still differ; no survey accuracy asserted.",
+        "Residual score does not establish whole-frame acceptance.",
+        "Source image corners/line marks are manually read and approximately10–20px uncertain."
+      ]
+    }
+  },
+  "candidates": {
+    "repaired-opening-inward15": {
+      "originalRecord": {
+        "photoKey": "t01",
+        "photoSha256": "fd67477f3f953d50983599bd8977b42df960480dac068f49ee017b40367717ed",
+        "photoTitle": "T-01 · main toilets and screened entrance",
+        "eye": [
+          37.60700582219813,
+          1.999581231400731,
+          37.00800265522629
+        ],
+        "yaw": 2.403163323308462,
+        "el": 0.05610045618863861,
+        "dist": 2.647726866228141,
+        "fovDeg": 70,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-23T07:51:39.647Z",
+        "updatedAt": "2026-10-23T07:51:39.648Z",
+        "photoAspect": 1.3333333333333333,
+        "viewport": {
+          "width": 1393,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceSha256": "fd67477f3f953d50983599bd8977b42df960480dac068f49ee017b40367717ed",
+      "candidatePose": {
+        "geometryFrame": "V33",
+        "eye": [
+          44.52915759753793,
+          1.2391656512568157,
+          34.56925627140412
+        ],
+        "yaw": 2.395252103159335,
+        "el": -0.0841434494827571,
+        "fovDeg": 62.380905707666784,
+        "rollDeg": 2.613242471629307,
+        "dist": 9
+      },
+      "status": "Native broad whole-frame check and independent review passed; root owns default camera/count update.",
+      "cameraOnly": false,
+      "modelDetailRequired": "Right jamb +0.44m, associated1.44m leaf/header/vent/rightframe and source-specific inward−15degree angle",
+      "limits": [
+        "Screen/roof and front-ground proportions remain approximate; residualRMS102px does not certify whole-frame framing.",
+        "Nominal1.44m opening is photo-informed conditional on retained outerbay, not measured or accessibility-certified.",
+        "Source leaf angle rounded from signed diagnostic−14.875degrees; normal60degree visitor basis restores on exit."
+      ]
+    }
+  },
+  "implementedRepair": {
+    "sourceEvidence": "tools/pass12_t01_jamb_rectification.json",
+    "originalOpening": [
+      41.596094,
+      42.596094,
+      36.98553
+    ],
+    "revisedOpening": [
+      41.596094,
+      43.036094,
+      36.98553
+    ],
+    "nominalWidth": 1.44,
+    "preserved": [
+      "Original115 T01 buffers retained byte-exact",
+      "22 superseded source meshes recoverable hidden",
+      "Outerbay, roof, sidewalls, floor, three child doors and rear teacher door unchanged",
+      "All original photos and raw camera calibrations unchanged"
+    ],
+    "doorAngle": {
+      "normal": 60,
+      "photo": -15,
+      "direction": "small inward estimate",
+      "restoration": "Exit/switch restores prior visitor angle unless deliberately changed during same photo"
+    },
+    "navigation": "Revised opening is a real structural void; active closed and photo-ajar wide leaf now participate in walk collision."
+  },
+  "verification": {
+    "pass": true,
+    "nominalOpening": [
+      41.596094,
+      43.036094,
+      36.98553
+    ],
+    "originalBuffersRetained": 115,
+    "retiredRecoverable": 22,
+    "outerAndUnrelatedGeometryPreserved": true,
+    "realWidenedOpening": true,
+    "closedAndInwardLeafCollision": true,
+    "normalOpenAngleRestores": 60,
+    "photoAngle": -15,
+    "rigidNormalsPreserved": true,
+    "samePhotoManualChoice": true,
+    "A1AngleHandlerPreserved": true,
+    "savedCamerasAndOriginalPhotoPreserved": true,
+    "rawCalibrationJsonByteExact": true,
+    "rawCalibrationSha256": "aefbe23ae03f9c8f58911bab9a3e08d116b8088cabaf22dc57e2dbcca9278c48"
+  },
+  "nativeReview": {
+    "screenshot": "docs/qa/t01-wider-inward-pass12.jpg",
+    "independentVisualReview": true,
+    "recommendation": "good under existing broad approximate-positioning criterion",
+    "basis": [
+      "Correct accessible right cubicle, recessed child-door face and privacy screen are clear.",
+      "Leaf and mint header/vent occupy close corresponding frame regions.",
+      "Left roof edge frames close to source; exterior physical eye is unobstructed."
+    ],
+    "limits": [
+      "Near brick corner remains about6–8% frame-width left of source.",
+      "Modeled endwall is more prominent; privacy-screen/access-gap proportions differ.",
+      "Upper masonry, roof, door angle and exact dimensions remain photo-informed."
+    ],
+    "distantSourceCrossCheck": "Front photos IMG-20260520-WA0022 and WA0030 show a narrow rightbrickstrip relative to the green door, consistent with this bounded split. Their small scale does not certify1.44m. Overall bay/roof and child/rear door set-out are unchanged."
+  }
+}

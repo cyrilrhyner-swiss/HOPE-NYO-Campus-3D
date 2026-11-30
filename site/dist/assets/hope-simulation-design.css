@@ -1,4 +1,10 @@
 /* One visual language for every campus simulation. */
+.hopeSimPanel .evacMovement{margin:12px 0;color:#657b70;font-size:11px;line-height:1.6}
+.hopeSimPanel .evacViews{display:flex;gap:6px;margin:12px 0}
+.hopeSimPanel .evacViews button{flex:1;min-width:0;font-size:11px}
+.hopeSimPanel .evacRoomRow{display:grid;grid-template-columns:10px 1fr auto;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid #dce5d8;font-size:11px}
+.hopeSimPanel .evacRoomRow i{width:9px;height:9px;border-radius:50%}
+.hopeSimPanel .evacRoomRow strong{font-variant-numeric:tabular-nums;color:#355f49}
 :is(#hopeSunPanel,#hopeEvacPanel,#hopeAirPanel,#hopeConstructionPanel,#hopeLivingPanel,#hopeSupportPanel,#hopeRainPanel,#hopeLightPanel).hopeSimPanel{
   --sim-accent:#176b55;--sim-soft:#eaf3ed;--sim-ink:#183d33;
   top:76px;right:18px;bottom:auto;width:min(400px,calc(100vw - 36px));max-height:calc(100dvh - 94px);

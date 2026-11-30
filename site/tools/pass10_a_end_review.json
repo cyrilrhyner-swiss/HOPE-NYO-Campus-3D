@@ -1,0 +1,1055 @@
+{
+  "date": "2026-11-17",
+  "pass": 10,
+  "scope": "Read-only A opposite/garden-end camera study for0066/0069, with separate uninstalled roof-height diagnostic",
+  "appEdits": false,
+  "projection": {
+    "geometryFrame": "V33",
+    "standard": false,
+    "aspect": 2.1658206429780034,
+    "doubleRegistration": false
+  },
+  "method": "Fit8 identifiable fixed blue aperture corners, the full actual RT03 body/rim vertex silhouette (left/top only because source tank is cropped), and point-to-line samples on the actual opposite-wall fascia. The roof line is not an invented cropped corner or a tank centreline.",
+  "runtimeBasis": "All current inline scripts initialized plus late building/band/storage/roof/kitchen/landscape/garden/path and camera adapters. Actual canRender state afteropenCompare0066.",
+  "sources": {
+    "p_0518_0066": {
+      "path": "assets/media/2a6b392881635d1c4f3315d1c0aadf4d9371bfe135c3a50be99c545926ce7b95.jpg",
+      "sha256": "2a6b392881635d1c4f3315d1c0aadf4d9371bfe135c3a50be99c545926ce7b95",
+      "originalRecord": {
+        "photoKey": "p_0518_0066",
+        "photoSha256": "2a6b392881635d1c4f3315d1c0aadf4d9371bfe135c3a50be99c545926ce7b95",
+        "photoTitle": "Block B classroom facade \u00b7 0518-0066",
+        "eye": [
+          58.29038069473976,
+          2.0810173514774033,
+          40.89356001842478
+        ],
+        "yaw": 0.8163638377808233,
+        "el": 0.019109796815769953,
+        "dist": 4.955909443887544,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-25T19:12:18.681Z",
+        "updatedAt": "2026-10-25T19:12:18.682Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "recordKind": "embedded original personal calibration"
+    },
+    "p_0518_0069": {
+      "path": "assets/media/793b9272da5d27dfd6cce9749e7cdc7da071d8ec03775274ae7155892e257d93.jpg",
+      "sha256": "793b9272da5d27dfd6cce9749e7cdc7da071d8ec03775274ae7155892e257d93",
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "p_0518_0069",
+        "photoSha256": "793b9272da5d27dfd6cce9749e7cdc7da071d8ec03775274ae7155892e257d93",
+        "photoTitle": "Block B end and RT-01 \u00b7 0518-0069",
+        "eye": [
+          -5.0855759481503355,
+          9.231524547529531,
+          4.219308646558588
+        ],
+        "yaw": -1.72,
+        "el": 0.31,
+        "dist": 26,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "Recovered exact factory fallback from source views.photoTank; no embedded personal saved camera existed. Recovery timestamps mark reconstruction, not a user save; viewport metadata uses the source image dimensions.",
+        "photoAspect": 2.1658206429780034,
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        },
+        "createdAt": "2026-11-16T15:31:11.414Z",
+        "updatedAt": "2026-11-16T15:31:11.414Z",
+        "viewport": {
+          "width": 2560,
+          "height": 1182
+        }
+      },
+      "recordKind": "exact recovered factory fallback already preserved in source pilots; no embedded personal record exists"
+    }
+  },
+  "candidates": {
+    "p_0518_0066": {
+      "originalRecord": {
+        "photoKey": "p_0518_0066",
+        "photoSha256": "2a6b392881635d1c4f3315d1c0aadf4d9371bfe135c3a50be99c545926ce7b95",
+        "photoTitle": "Block B classroom facade \u00b7 0518-0066",
+        "eye": [
+          58.29038069473976,
+          2.0810173514774033,
+          40.89356001842478
+        ],
+        "yaw": 0.8163638377808233,
+        "el": 0.019109796815769953,
+        "dist": 4.955909443887544,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-25T19:12:18.681Z",
+        "updatedAt": "2026-10-25T19:12:18.682Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "photoSha256": "2a6b392881635d1c4f3315d1c0aadf4d9371bfe135c3a50be99c545926ce7b95",
+      "candidatePose": {
+        "geometryFrame": "V33",
+        "eye": [
+          62.58871171704538,
+          1.8027157691526787,
+          42.38328087347692
+        ],
+        "yaw": 0.6237973571673675,
+        "el": -0.06658329127664311,
+        "fovDeg": 34.137563484659914,
+        "rollDeg": 5.9295769102005025,
+        "dist": 4.955909443887544
+      },
+      "status": "requires_native_review; unaccepted",
+      "metrics": {
+        "apertureRmsPixels": 31.010779330368518,
+        "tankMinErrorPixels": [
+          4.232772322355061,
+          -42.43079792043504
+        ],
+        "fasciaLineRmsPixels": 32.63358968120002,
+        "activeBounds": []
+      },
+      "clearanceBasis": "Eyes lie outside the A shell and roof and beyond RT03; exact tree/foreground obstruction must be checked in native whole-frame view.",
+      "limits": [
+        "Tank top remains about40pixels above source",
+        "Some fixed aperture corners still differ about20\u201340pixels",
+        "0069 reaches6-degree roll bound; whole-frame verticals and source roof/body relation determine acceptance"
+      ]
+    },
+    "p_0518_0069": {
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "p_0518_0069",
+        "photoSha256": "793b9272da5d27dfd6cce9749e7cdc7da071d8ec03775274ae7155892e257d93",
+        "photoTitle": "Block B end and RT-01 \u00b7 0518-0069",
+        "eye": [
+          -5.0855759481503355,
+          9.231524547529531,
+          4.219308646558588
+        ],
+        "yaw": -1.72,
+        "el": 0.31,
+        "dist": 26,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "Recovered exact factory fallback from source views.photoTank; no embedded personal saved camera existed. Recovery timestamps mark reconstruction, not a user save; viewport metadata uses the source image dimensions.",
+        "photoAspect": 2.1658206429780034,
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        },
+        "createdAt": "2026-11-16T15:31:11.414Z",
+        "updatedAt": "2026-11-16T15:31:11.414Z",
+        "viewport": {
+          "width": 2560,
+          "height": 1182
+        }
+      },
+      "photoSha256": "793b9272da5d27dfd6cce9749e7cdc7da071d8ec03775274ae7155892e257d93",
+      "candidatePose": {
+        "geometryFrame": "V33",
+        "eye": [
+          62.86189716193888,
+          1.86046945977046,
+          43.62497773060786
+        ],
+        "yaw": 0.5646793158372769,
+        "el": -0.0813883840910417,
+        "fovDeg": 33.83434382771539,
+        "rollDeg": 5.999999999999999,
+        "dist": 26
+      },
+      "status": "requires_native_review; unaccepted",
+      "metrics": {
+        "apertureRmsPixels": 27.244615324395948,
+        "tankMinErrorPixels": [
+          2.6996032324925068,
+          -40.003906475933164
+        ],
+        "fasciaLineRmsPixels": 27.585520556896828,
+        "activeBounds": [
+          6
+        ]
+      },
+      "clearanceBasis": "Eyes lie outside the A shell and roof and beyond RT03; exact tree/foreground obstruction must be checked in native whole-frame view.",
+      "limits": [
+        "Tank top remains about40pixels above source",
+        "Some fixed aperture corners still differ about20\u201340pixels",
+        "0069 reaches6-degree roll bound; whole-frame verticals and source roof/body relation determine acceptance"
+      ]
+    }
+  },
+  "study": {
+    "sourceRoofLines": {
+      "66": [
+        [
+          0.003125,
+          0.46446700507614214
+        ],
+        [
+          0.544921875,
+          0.031302876480541454
+        ]
+      ],
+      "69": [
+        [
+          0.059765625,
+          0.505922165820643
+        ],
+        [
+          0.587890625,
+          0.11844331641285956
+        ]
+      ]
+    },
+    "sourceTankMin": {
+      "66": [
+        0.914,
+        0.457
+      ],
+      "69": [
+        0.848,
+        0.523
+      ]
+    },
+    "actualTankVertices": 74,
+    "currentGeometry": {
+      "66": {
+        "pose": {
+          "geometryFrame": "V33",
+          "eye": [
+            62.58871171704538,
+            1.8027157691526787,
+            42.38328087347692
+          ],
+          "yaw": 0.6237973571673675,
+          "el": -0.06658329127664311,
+          "fovDeg": 34.137563484659914,
+          "rollDeg": 5.9295769102005025,
+          "dist": 4.955909443887544
+        },
+        "roofOffsetDiagnostic": 0.0,
+        "edgeHypothesis": "near",
+        "apertureRmsPixels": 31.010779330368518,
+        "tankMinErrorPixels": [
+          4.232772322355061,
+          -42.43079792043504
+        ],
+        "fasciaLineRmsPixels": 32.63358968120002,
+        "projectedApertureCorners": [
+          [
+            0.2859852012872652,
+            0.45201295582758333
+          ],
+          [
+            0.3161391975381045,
+            0.4488513717099388
+          ],
+          [
+            0.26415989016880204,
+            0.8357345199336766
+          ],
+          [
+            0.29281010541786984,
+            0.8681272735409463
+          ],
+          [
+            0.22068258417788073,
+            0.4546941022731167
+          ],
+          [
+            0.26251758947721254,
+            0.4496507939778544
+          ],
+          [
+            0.2090447091867434,
+            0.650074698424975
+          ],
+          [
+            0.24941789648258383,
+            0.6760866522584033
+          ]
+        ],
+        "projectedTankBBox": [
+          0.91565342668842,
+          0.4211025398304272,
+          1.3319858265635367,
+          1.353203264135506
+        ],
+        "projectedRoofSamples": [
+          [
+            0.06703646738960578,
+            0.41188655844295163
+          ],
+          [
+            0.10031463397503321,
+            0.38958841239354747
+          ],
+          [
+            0.1618682202327381,
+            0.34834422747982907
+          ],
+          [
+            0.3143524204547627,
+            0.2461716826658309
+          ],
+          [
+            0.5203960113225102,
+            0.10811149025954048
+          ]
+        ],
+        "activeBounds": []
+      },
+      "69": {
+        "pose": {
+          "geometryFrame": "V33",
+          "eye": [
+            62.86189716193888,
+            1.86046945977046,
+            43.62497773060786
+          ],
+          "yaw": 0.5646793158372769,
+          "el": -0.0813883840910417,
+          "fovDeg": 33.83434382771539,
+          "rollDeg": 5.999999999999999,
+          "dist": 26
+        },
+        "roofOffsetDiagnostic": 0.0,
+        "edgeHypothesis": "near",
+        "apertureRmsPixels": 27.244615324395948,
+        "tankMinErrorPixels": [
+          2.6996032324925068,
+          -40.003906475933164
+        ],
+        "fasciaLineRmsPixels": 27.585520556896828,
+        "projectedApertureCorners": [
+          [
+            0.3182349493457607,
+            0.5042396332304011
+          ],
+          [
+            0.34359192011008766,
+            0.5025824348644417
+          ],
+          [
+            0.29845956308568844,
+            0.8476519785516139
+          ],
+          [
+            0.32261033715418663,
+            0.8750930999060904
+          ],
+          [
+            0.26193144455525996,
+            0.5044391033795372
+          ],
+          [
+            0.2980458380750863,
+            0.501572450332083
+          ],
+          [
+            0.2512303174727378,
+            0.681631098656377
+          ],
+          [
+            0.28613792313220227,
+            0.7047798487236223
+          ]
+        ],
+        "projectedTankBBox": [
+          0.8490545325126924,
+          0.48915574748229007,
+          1.185739149191212,
+          1.2750248416913537
+        ],
+        "projectedRoofSamples": [
+          [
+            0.12280775366821162,
+            0.4581372181572351
+          ],
+          [
+            0.15398309566589585,
+            0.439271626085317
+          ],
+          [
+            0.2101129261918157,
+            0.40530495826667484
+          ],
+          [
+            0.3411536504305428,
+            0.32600636232889235
+          ],
+          [
+            0.5020384876784367,
+            0.22864776044727803
+          ]
+        ],
+        "activeBounds": [
+          6
+        ]
+      }
+    },
+    "roofLineHoldout": {
+      "66": {
+        "pose": {
+          "geometryFrame": "V33",
+          "eye": [
+            62.77170667678593,
+            1.9863018562675718,
+            39.82655057163708
+          ],
+          "yaw": 0.846960023853692,
+          "el": -0.06588197965216896,
+          "fovDeg": 46.93482141079747,
+          "rollDeg": 3.990327852347377,
+          "dist": 4.955909443887544
+        },
+        "roofOffsetDiagnostic": 0.0,
+        "edgeHypothesis": "near",
+        "apertureRmsPixels": 19.381628538077884,
+        "tankMinErrorPixels": [
+          -8.934127548321555,
+          -8.868902558332048
+        ],
+        "fasciaLineRmsPixels": 94.26182420799053,
+        "projectedApertureCorners": [
+          [
+            0.28937890800621924,
+            0.4703936713673492
+          ],
+          [
+            0.3281733378217706,
+            0.4689597249144728
+          ],
+          [
+            0.273397969284212,
+            0.830497513248422
+          ],
+          [
+            0.3114647823809201,
+            0.865361243338463
+          ],
+          [
+            0.20866432380408573,
+            0.4701430427360949
+          ],
+          [
+            0.2615859964243357,
+            0.46763937299288305
+          ],
+          [
+            0.19979235404226436,
+            0.6511209862427241
+          ],
+          [
+            0.25183900256824016,
+            0.6796009311303655
+          ]
+        ],
+        "projectedTankBBox": [
+          0.9105101064264369,
+          0.4494966983432047,
+          1.2880816926938108,
+          1.2312707093809832
+        ],
+        "projectedRoofSamples": [
+          [
+            0.022801036391858764,
+            0.42465818290456336
+          ],
+          [
+            0.06207459264748444,
+            0.405977963936304
+          ],
+          [
+            0.13662555054020326,
+            0.37051827170306006
+          ],
+          [
+            0.3327379439442544,
+            0.27723865049095353
+          ],
+          [
+            0.6269474693212156,
+            0.1372997480697583
+          ]
+        ],
+        "activeBounds": []
+      },
+      "69": {
+        "pose": {
+          "geometryFrame": "V33",
+          "eye": [
+            63.32504170858657,
+            2.053542600785808,
+            41.031187812904626
+          ],
+          "yaw": 0.7808756421559138,
+          "el": -0.09093601641165733,
+          "fovDeg": 46.114265284340256,
+          "rollDeg": 4.185891258117558,
+          "dist": 26
+        },
+        "roofOffsetDiagnostic": 0.0,
+        "edgeHypothesis": "near",
+        "apertureRmsPixels": 18.274546351835472,
+        "tankMinErrorPixels": [
+          -4.45696485213972,
+          -5.650675963383669
+        ],
+        "fasciaLineRmsPixels": 84.96895763003442,
+        "projectedApertureCorners": [
+          [
+            0.32044361402677024,
+            0.5235925247729974
+          ],
+          [
+            0.3525189816698229,
+            0.5237771703057482
+          ],
+          [
+            0.3055532042671032,
+            0.8358875764588962
+          ],
+          [
+            0.3371244626877683,
+            0.8644551233745277
+          ],
+          [
+            0.25189035968772605,
+            0.5206622665357005
+          ],
+          [
+            0.29710407275911555,
+            0.5205322947098343
+          ],
+          [
+            0.243442511241369,
+            0.6799991776198886
+          ],
+          [
+            0.2879846744765724,
+            0.704741434494115
+          ]
+        ],
+        "projectedTankBBox": [
+          0.8462589981046329,
+          0.5182193942780172,
+          1.1397930370344969,
+          1.1716052693053962
+        ],
+        "projectedRoofSamples": [
+          [
+            0.08415014481399735,
+            0.47168040222651153
+          ],
+          [
+            0.12132078936764867,
+            0.45698523304528543
+          ],
+          [
+            0.1895879655885105,
+            0.42999625515327866
+          ],
+          [
+            0.3560345528107599,
+            0.36419269462211257
+          ],
+          [
+            0.5750881655512532,
+            0.27759129349940553
+          ]
+        ],
+        "activeBounds": []
+      }
+    },
+    "farEdgeHypothesis": {
+      "66": {
+        "pose": {
+          "geometryFrame": "V33",
+          "eye": [
+            65.36078600873964,
+            2.599999999999994,
+            42.81376205163455
+          ],
+          "yaw": 0.7974561966767743,
+          "el": 0.06740540812147246,
+          "fovDeg": 29.839372176978465,
+          "rollDeg": -5.326901603305923,
+          "dist": 4.955909443887544
+        },
+        "roofOffsetDiagnostic": 0.0,
+        "edgeHypothesis": "far",
+        "apertureRmsPixels": 42.61875466358932,
+        "tankMinErrorPixels": [
+          -74.11149787205261,
+          -293.9782460846014
+        ],
+        "fasciaLineRmsPixels": 161.58808591159558,
+        "projectedApertureCorners": [
+          [
+            0.27428082759907496,
+            0.4366839491092685
+          ],
+          [
+            0.31852756928955334,
+            0.4289675224596954
+          ],
+          [
+            0.2933936027568896,
+            0.8107877768022653
+          ],
+          [
+            0.3382570687370936,
+            0.8276985665124101
+          ],
+          [
+            0.17453381627218884,
+            0.45224845785993917
+          ],
+          [
+            0.24200939172744967,
+            0.44026265421426847
+          ],
+          [
+            0.18561148080115092,
+            0.6547064023602953
+          ],
+          [
+            0.2538465055900939,
+            0.6667688526075102
+          ]
+        ],
+        "projectedTankBBox": [
+          0.8850501961437295,
+          0.20828743986074333,
+          1.160560569924444,
+          0.834740846875865
+        ],
+        "projectedRoofSamples": [
+          [
+            0.10977336663106979,
+            0.3460677504099939
+          ],
+          [
+            0.21457565422004848,
+            0.3028320499844941
+          ],
+          [
+            0.3748270610710279,
+            0.23672107112354723
+          ],
+          [
+            0.6503620862355604,
+            0.12305036718369267
+          ],
+          [
+            0.8752896380078876,
+            0.030257543004040433
+          ]
+        ],
+        "activeBounds": [
+          1
+        ]
+      },
+      "69": {
+        "pose": {
+          "geometryFrame": "V33",
+          "eye": [
+            66.13006278684418,
+            2.5999999999999996,
+            46.48415951827012
+          ],
+          "yaw": 0.6492875425144459,
+          "el": 0.02809721706134705,
+          "fovDeg": 25.000000000000004,
+          "rollDeg": -5.173355808379332,
+          "dist": 26
+        },
+        "roofOffsetDiagnostic": 0.0,
+        "edgeHypothesis": "far",
+        "apertureRmsPixels": 35.94201927478373,
+        "tankMinErrorPixels": [
+          -62.85730263504348,
+          -265.1304132863798
+        ],
+        "fasciaLineRmsPixels": 124.38235643341322,
+        "projectedApertureCorners": [
+          [
+            0.30775056737159523,
+            0.49078261743707086
+          ],
+          [
+            0.3420126741739047,
+            0.4850227820912874
+          ],
+          [
+            0.3230136510747531,
+            0.8360731913519952
+          ],
+          [
+            0.3579898913131601,
+            0.850034510261833
+          ],
+          [
+            0.22767430553051482,
+            0.50252103062677
+          ],
+          [
+            0.28154182312544895,
+            0.49328605770281436
+          ],
+          [
+            0.23623412931648186,
+            0.6918471861753965
+          ],
+          [
+            0.2908488489689308,
+            0.7022782883293338
+          ]
+        ],
+        "projectedTankBBox": [
+          0.8234463661581861,
+          0.2986933897746364,
+          1.0685649714141654,
+          0.8651581358095788
+        ],
+        "projectedRoofSamples": [
+          [
+            0.1921056478613401,
+            0.3879507198681783
+          ],
+          [
+            0.2908281820856435,
+            0.34632596710839975
+          ],
+          [
+            0.4403682808848861,
+            0.28327481380181285
+          ],
+          [
+            0.6935623794660623,
+            0.176519635397145
+          ],
+          [
+            0.8966581389571243,
+            0.09088760779777894
+          ]
+        ],
+        "activeBounds": [
+          1,
+          5
+        ]
+      }
+    },
+    "sharedOffsetDiagnostic": {
+      "offset": 0.5105577150966507,
+      "66": {
+        "pose": {
+          "geometryFrame": "V33",
+          "eye": [
+            62.32910459306603,
+            1.8747372908349649,
+            39.386655966259504
+          ],
+          "yaw": 0.8578790027856075,
+          "el": -0.0959337593267991,
+          "fovDeg": 51.57414666930841,
+          "rollDeg": 4.580447513076063,
+          "dist": 4.955909443887544
+        },
+        "roofOffsetDiagnostic": 0.5105577150966507,
+        "edgeHypothesis": "near",
+        "apertureRmsPixels": 20.769320133769256,
+        "tankMinErrorPixels": [
+          -10.112124042450148,
+          -11.885522448011994
+        ],
+        "fasciaLineRmsPixels": 6.718533541698579,
+        "projectedApertureCorners": [
+          [
+            0.2906865935587538,
+            0.47462520894117877
+          ],
+          [
+            0.32781262018103174,
+            0.47157052631534824
+          ],
+          [
+            0.27053059893113873,
+            0.8304253581399035
+          ],
+          [
+            0.3067973536339588,
+            0.866642319928112
+          ],
+          [
+            0.21481327028341146,
+            0.477227924361868
+          ],
+          [
+            0.26410037152346183,
+            0.47251285660920167
+          ],
+          [
+            0.20363957358127394,
+            0.6525602100679799
+          ],
+          [
+            0.25181911915508853,
+            0.6801510877683803
+          ]
+        ],
+        "projectedTankBBox": [
+          0.910049951545918,
+          0.44694456645684266,
+          1.3374984497791966,
+          1.289523074545421
+        ],
+        "projectedRoofSamples": [
+          [
+            0.05153849854179754,
+            0.4177809284330963
+          ],
+          [
+            0.08615107428787533,
+            0.3905540019022586
+          ],
+          [
+            0.15312992044328883,
+            0.3378671363892122
+          ],
+          [
+            0.337738785887698,
+            0.19265020560457352
+          ],
+          [
+            0.6399662686821647,
+            -0.045087821464314226
+          ]
+        ],
+        "activeBounds": []
+      },
+      "69": {
+        "pose": {
+          "geometryFrame": "V33",
+          "eye": [
+            62.67623172228397,
+            1.998528363843747,
+            40.2547126008884
+          ],
+          "yaw": 0.8005789389368929,
+          "el": -0.11306738258940047,
+          "fovDeg": 52.37249178978837,
+          "rollDeg": 4.311531624518658,
+          "dist": 26
+        },
+        "roofOffsetDiagnostic": 0.5105577150966507,
+        "edgeHypothesis": "near",
+        "apertureRmsPixels": 18.992820265811353,
+        "tankMinErrorPixels": [
+          0.10671584774314624,
+          -15.912596518384769
+        ],
+        "fasciaLineRmsPixels": 5.384110691262884,
+        "projectedApertureCorners": [
+          [
+            0.31978065663939226,
+            0.5251277825026052
+          ],
+          [
+            0.35036390603899603,
+            0.5240705393216529
+          ],
+          [
+            0.30287677826139053,
+            0.8333670193568143
+          ],
+          [
+            0.332886810808915,
+            0.863889878263995
+          ],
+          [
+            0.25593514836190495,
+            0.5246059286125422
+          ],
+          [
+            0.2975528040672535,
+            0.5227048061713356
+          ],
+          [
+            0.24640875398266182,
+            0.6783213254501335
+          ],
+          [
+            0.28721766192534837,
+            0.7029538360383631
+          ]
+        ],
+        "projectedTankBBox": [
+          0.8480416858780246,
+          0.5095375663973056,
+          1.1944249806109979,
+          1.2227116418179298
+        ],
+        "projectedRoofSamples": [
+          [
+            0.11230016593786835,
+            0.4637750551578466
+          ],
+          [
+            0.1436983516604997,
+            0.44158884337079257
+          ],
+          [
+            0.20303687089774136,
+            0.3996597661127167
+          ],
+          [
+            0.3575059968350439,
+            0.29051063332903715
+          ],
+          [
+            0.5849186922591731,
+            0.12981898482694293
+          ]
+        ],
+        "activeBounds": []
+      }
+    }
+  },
+  "decision": "Send current-geometry candidates to root for native whole-frame review. Do not promote from residuals;0069 roll hits6-degree bound. No roof, wall, opening, tank or saved-camera edit is installed.",
+  "roofDiagnostic": {
+    "observedModel": "A opposite (high-X) Actual near opposite edge isX59.383709,Y3.58top/3.46bottom. Far courtyard edgeX52.083710,Y4.46top/4.34bottom. Slope/drainage side are not reversed in this study.",
+    "nearFasciaCentreY": 3.52,
+    "sharedOffsetFitMetres": 0.5105577150966507,
+    "interpretation": "A shared roughly0.51m upward near-fascia diagnostic reduces both source roof-line residuals substantially. This is suggestive upper-wall/eave-height evidence, not a surveyed correction or a recommendation to reverse pitch.",
+    "independentInteriorCheck": {
+      "photo": "nursery76",
+      "sourceMarkerWindowPixels": {
+        "leftTop": [
+          268,
+          442
+        ],
+        "leftBottom": [
+          268,
+          707
+        ],
+        "rightTop": [
+          731,
+          505
+        ],
+        "rightBottom": [
+          731,
+          699
+        ]
+      },
+      "approximateRoofWallJointPixels": [
+        [
+          75,
+          95
+        ],
+        [
+          1330,
+          414
+        ]
+      ],
+      "roughHeightIntervalMetres": [
+        4.1,
+        4.3
+      ],
+      "basis": "Known modeled1.5m window clear height provides an approximate same-Z vertical scale. Image tilt/overhang/plane offsets make this a rough corroboration only. Current inner opposite soffit is about3.56m atX58.75.",
+      "status": "Not sufficient for a local source mutation; many alreadygood A views would need regressions."
+    },
+    "requiredRegressionsBeforeAnyGlobalHeightProposal": [
+      "nursery74",
+      "nursery76",
+      "nursery78",
+      "oct26_a_baby",
+      "oct26_a_middle",
+      "Block A front/opposite exterior views",
+      "p_0518_0061",
+      "RT03 collector/low-eave connection",
+      "office/teacher room roof returns"
+    ],
+    "limits": [
+      "Fascia source lines manually marked at approximately10\u201320px uncertainty; near physical wall eave must not be confused with far high roof silhouette.",
+      "No roof plane, upper-wall height, drainage pitch or surveyed elevation is changed.",
+      "Global roof elevation would require simultaneous wall/soffit/steel/rooflight/pipe review; this is outside the bounded camera recommendation."
+    ]
+  }
+}

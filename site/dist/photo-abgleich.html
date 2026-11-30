@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo alignment · HOPE</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,-apple-system,sans-serif;color:#183e33;background:#f3f5ef}
+*{box-sizing:border-box}
+body{margin:0}main{max-width:1120px;margin:auto;padding:24px clamp(16px,4vw,40px) 56px}
+a{color:#175844}a:focus-visible,summary:focus-visible{outline:3px solid #2b775c;outline-offset:3px}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-size:.95rem;font-weight:650}
+h1{margin:16px 0 8px;font-size:clamp(1.9rem,4vw,3rem);letter-spacing:-.045em}
+h2{font-size:1.23rem;margin:26px 0 12px;letter-spacing:-.018em}
+p,ol{line-height:1.55}.summary{max-width:64ch;margin:0 0 14px}
+.field-list .field-illustrated{grid-column:1/-1;display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,1.9fr);gap:18px}.field-illustrated figure{margin:0}.field-illustrated figure img{display:block;width:100%;height:auto;border-radius:5px}.field-illustrated figcaption{font-size:.86rem;line-height:1.45;margin-top:5px;color:#3d5850}.camera-help{margin:14px 0}.camera-help summary{font-weight:650;cursor:pointer;padding:8px 0}.field-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}.field-list>li{background:white;border:1px solid #d6e1d7;border-radius:10px;padding:14px}.field-list h3{margin:0}.field-list p{font-size:.94rem;margin:7px 0}.field-photos{display:flex;flex-wrap:wrap;gap:7px}.field-photos a{display:grid;gap:2px;text-align:center;font:600 .78rem/1.5 system-ui}.field-photos img{width:72px;height:46px;object-fit:cover;border-radius:4px}.steps{max-width:75ch;padding-left:1.25rem;margin:0 0 13px}.steps li+li{margin-top:5px}
+.groups{display:flex;flex-wrap:wrap;gap:8px 18px;margin:5px 0 0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;background:#fff;border:1px solid #d6e1d7;border-radius:14px;padding:14px;scroll-margin-top:12px}
+.card:target{border-color:#257155;box-shadow:0 0 0 2px #b6d3c5}
+.card-head{display:flex;align-items:center;gap:12px;min-height:76px}
+.card-head img{object-fit:cover;border-radius:7px;width:112px;height:76px;background:#e8eee6}
+h3{font-size:1.03rem;line-height:1.26;margin:4px 0 0}
+.reference{color:#4b635a;font-size:.84rem;line-height:1.3;margin:0}
+.camera-note{color:#4b635a;font-size:.88rem;line-height:1.35;margin:0}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:7px 10px;font-size:.94rem;line-height:1.4;margin:0 0 1px}
+dt{font-weight:700}dd{margin:0}
+.open{margin-top:auto;display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border-radius:8px;background:#205d49;color:white;font-weight:650;text-decoration:none}
+.open:hover{background:#184839}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:690px){.field-list .field-illustrated{display:block}.field-illustrated figure{margin-top:12px}.cards{grid-template-columns:1fr}.card-head img{width:96px;height:66px}.card-head{min-height:66px}}
+@media print {
+ @page{margin:12mm}
+ body{background:white;color:black}main{max-width:none;padding:0}
+ main>nav,main>h1,main>.summary,main>.camera-help,main>section:not(#field-checks){display:none}
+ #field-checks h2{margin-top:0}.field-list{display:block}.field-list>li{break-inside:avoid;border:0;border-bottom:1px solid #bbb;border-radius:0;padding:8px 0}
+ .field-list .field-illustrated{display:grid;grid-template-columns:1fr 1.1fr}.field-illustrated figure{margin:0}
+ .field-photos a{color:black;text-decoration:none}.field-photos img{width:64px;height:40px}
+}
+</style>
+<link rel="stylesheet" href="assets/hope-language.css?rev=text-fit-1">
+<script type="application/x-hope-lazy" data-hope-group="language" data-hope-src="assets/hope-de.js?rev=owner-fence-40"></script>
+<script type="application/x-hope-lazy" data-hope-group="language-es" data-hope-src="assets/hope-es.js?rev=owner-fence-40"></script>
+<script type="application/x-hope-lazy" data-hope-group="language-fr" data-hope-src="assets/hope-fr.js?rev=owner-fence-40"></script>
+<script defer src="assets/hope-photo-alignment-labels.js?rev=r39-camera-import"></script>
+<script defer src="assets/hope-language.js?rev=text-fit-1"></script>
+</head>
+<body><main>
+<nav aria-label="Campus" class="groups"><a data-hope-language-link href="./">Back to the 3D campus</a><a data-hope-language-link href="photo-geometry.html">Compare all 78 photos</a><div data-hope-language-menu></div></nav>
+<h1>Photos awaiting alignment</h1>
+<p class="summary"><strong>13 of 78 views still need alignment.</strong> Each card opens the matching photo and camera view.</p>
+<p class="summary">29 saved camera angles were updated. The totals reflect the last visual checks.</p>
+<details class="camera-help"><summary>Adjust a camera in the model</summary>
+<ol class="steps">
+<li>Open a comparison and line up the first landmarks. Under “More options”, choose the suggested angle if one is available.</li>
+<li>Move the camera in 0.1 m steps for fine adjustments. Adjust the lens angle, then check the second landmark.</li>
+<li>Choose “Save view” when the landmarks line up. You can download your saved camera angles as a JSON file.</li>
+</ol></details>
+<nav class="groups" aria-label="Alignment groups"><a href="#field-checks">On-site photo checklist</a><a href="#feinabgleich">Fine adjustments (10)</a><a href="#referenzpunkt">Identify a landmark first (3)</a></nav>
+<section id="field-checks" aria-labelledby="field-title"><h2 id="field-title">On-site photo checklist</h2>
+<p class="summary">Choose a photo below for its comparison card and camera notes. You can print this list for the site visit.</p><ul class="field-list"><li class="field-illustrated"><div><h3>Main gate</h3><p>Take two horizontal measurements. Start at the inside street-facing corner at the foot of each gate pillar and measure to the same mint-green corner of Block B, at the veranda end nearest the road. Mark all three points on a photo.</p><div class="field-photos"><a href="#p_0515_0039"><img src="assets/media/privacy-photo-omitted.svg" width="80" height="53" loading="lazy" decoding="async" alt=""><span translate="no">WA0039</span></a><a href="#p_0515_0043"><img src="assets/media/privacy-photo-omitted.svg" width="80" height="53" loading="lazy" decoding="async" alt=""><span translate="no">WA0043</span></a><a href="#p_0515_0058"><img src="assets/media/privacy-photo-omitted.svg" width="80" height="53" loading="lazy" decoding="async" alt=""><span translate="no">WA0058</span></a></div></div><figure><img src="assets/media/privacy-photo-omitted.svg" width="1345" height="650" loading="lazy" decoding="async" alt=""><figcaption>A and B mark the starting points. C marks the roof tip above the destination. Both distances end at the foot of the mint-green corner behind the banner.</figcaption></figure></li><li><div><h3>Woodland fence</h3><p>Take overlapping photos from a known fence corner to the blue posts and the forked stump. Include the roof and a recognisable classroom window where they come into view.</p><div class="field-photos"><a href="#p_0515_0029"><img src="assets/media/privacy-photo-omitted.svg" width="80" height="53" loading="lazy" decoding="async" alt=""><span translate="no">WA0029</span></a><a href="#p_0515_0046"><img src="assets/media/privacy-photo-omitted.svg" width="80" height="53" loading="lazy" decoding="async" alt=""><span translate="no">WA0046</span></a><a href="#p_0515_0047"><img src="assets/media/privacy-photo-omitted.svg" width="80" height="53" loading="lazy" decoding="async" alt=""><span translate="no">WA0047</span></a></div><p>Measure from the broad forked trunk in WA0075 to two fixed points, such as the woodland-side gate pillar and the nearest corner of Block B. Mark the points in one photo.</p><div class="field-photos"><a href="#p_0515_0075"><img src="assets/media/privacy-photo-omitted.svg" width="80" height="53" loading="lazy" decoding="async" alt=""><span translate="no">WA0075</span></a></div></div></li><li><div><h3>Block B</h3><p>Measure the height of each blue roof edge from the same ground level. Mark both ends of the measurements on a side view that also shows the entrance steps and RT01.</p><div class="field-photos"><a href="#b"><img src="assets/media/privacy-photo-omitted.svg" width="80" height="53" loading="lazy" decoding="async" alt=""><span translate="no">WA0067</span></a></div><p>Note the classroom number. From its numbered entrance, photograph the timber cupboard and the exit facing the woods together.</p><div class="field-photos"><a href="#wa27_0015"><img src="assets/media/privacy-photo-omitted.svg" width="80" height="53" loading="lazy" decoding="async" alt=""><span translate="no">WA0015</span></a></div></div></li><li><div><h3>Block A garden</h3><p>From the garden, take overlapping views from one spot showing the office corner, RT03 and the nearest corner of toilet block T01.</p><div class="field-photos"><a href="#wa27_0025"><img src="assets/media/privacy-photo-omitted.svg" width="80" height="53" loading="lazy" decoding="async" alt=""><span translate="no">WA0025</span></a><a href="#oct26_office_tank"><img src="assets/media/privacy-photo-omitted.svg" width="80" height="53" loading="lazy" decoding="async" alt=""><span translate="no">RT03</span></a></div></div></li><li><div><h3>Kitchen</h3><p>From just outside the kitchen, photograph both blue door frames, the drain and the rear wall corner together. If the door blocks the view, add a second photo from inside.</p><div class="field-photos"><a href="#wa27_0022"><img src="assets/media/privacy-photo-omitted.svg" width="80" height="53" loading="lazy" decoding="async" alt=""><span translate="no">WA0022</span></a></div></div></li><li><div><h3>RT02 by the storeroom</h3><p>Take one uncropped landscape photo from several metres to the side of the video position. Include the tank lid and base, both tree bases, the green storeroom corner and the roof edge. Mark where you stood on the plan.</p><div class="field-photos"><a href="#oct26_video_rt02_trees"><img src="assets/media/privacy-photo-omitted.svg" width="80" height="53" loading="lazy" decoding="async" alt=""><span translate="no">RT02</span></a></div></div></li></ul></section>
+<section id="feinabgleich" aria-labelledby="feinabgleich-title"><h2 id="feinabgleich-title">Fine adjustments</h2><div class="cards"><article id="oct26_office_tank" class="card">
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">October garden view</p><h3>Block A office and RT03</h3></div></div>
+ <p class="camera-note">Saved camera updated. The field check remains open.</p>
+ <dl><dt>Align first</dt><dd>Align the tip of the upper blue roof edge and the base of the mint-green corner column where it meets the dark plinth. Then use the right edge of the blue office window.</dd><dt>Then check</dt><dd>The window, office door and wall light line up better from the adjusted viewpoint. Distances to the corner column would help position the roof edge and RT03.</dd></dl>
+ <a class="open" data-hope-language-link href="./?align=oct26_office_tank">Open comparison<span class="sr-only"> · <span>Block A office and RT03</span></span></a>
+</article>
+<article id="wa27_0015" class="card">
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0015 · October</p><h3>Classroom facing the woods</h3></div></div>
+ <p class="camera-note">Saved camera updated. The field check remains open.</p>
+ <dl><dt>Align first</dt><dd>Trees are visible through the windows on the left. First align this side facing the woods and the corner of the blackboard on the right.</dd><dt>Then check</dt><dd>Check the wooden cabinet to the right of the blackboard. A photo of the entrance or a room identifier would be the best way to confirm the exact classroom number.</dd></dl>
+ <a class="open" data-hope-language-link href="./?align=wa27_0015">Open comparison<span class="sr-only"> · <span>Classroom facing the woods</span></span></a>
+</article>
+<article id="wa27_0022" class="card">
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0022</p><h3>Drain inside the kitchen</h3></div></div>
+ <dl><dt>Align first</dt><dd>The suggested angle follows both channel edges and the floor joint at the back. Also check where the brick wall on the left meets the rear wall.</dd><dt>Then check</dt><dd>A second interior view or a dimensioned floor plan is needed to locate the two blue doors precisely.</dd></dl>
+ <a class="open" data-hope-language-link href="./?align=wa27_0022">Open comparison<span class="sr-only"> · <span>Drain inside the kitchen</span></span></a>
+</article>
+<article id="wa27_0025" class="card">
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0025 · October</p><h3>Block A seen from the garden</h3></div></div>
+ <p class="camera-note">Saved camera updated. The field check remains open.</p>
+ <dl><dt>Align first</dt><dd>Align both roof tips on the brick end wall and the ends of its dark plinth. Check the top edge of the blue office window at the corner.</dd><dt>Then check</dt><dd>A second photo from the same spot that includes a corner of toilet block T01 would help locate the camera.</dd></dl>
+ <a class="open" data-hope-language-link href="./?align=wa27_0025">Open comparison<span class="sr-only"> · <span>Block A seen from the garden</span></span></a>
+</article>
+<article id="b" class="card">
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">May · WA0067</p><h3>Block B steps and RT01</h3></div></div>
+ <dl><dt>Align first</dt><dd>Align the top and base of the tall mint-green corner column. Then use the three visible step edges.</dd><dt>Then check</dt><dd>Check the blue roof edge opposite and the entire stone base of RT01. The tree in the foreground should leave the building corner visible.</dd></dl>
+ <a class="open" data-hope-language-link href="./?align=b">Open comparison<span class="sr-only"> · <span>Block B steps and RT01</span></span></a>
+</article>
+<article id="p_0515_0039" class="card">
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0039 · 15 May</p><h3>Main entrance with the gate open</h3></div></div>
+ <dl><dt>Align first</dt><dd>The two concrete pillars and the two more distant blue roof edges now line up better.</dd><dt>Then check</dt><dd>The nearer roof tip should be outside the frame on the right. Distances from the gate pillars to the mint-green building corner and the flowering tree would help refine the alignment.</dd></dl>
+ <a class="open" data-hope-language-link href="./?align=p_0515_0039">Open comparison<span class="sr-only"> · <span>Main entrance with the gate open</span></span></a>
+</article>
+<article id="p_0515_0043" class="card">
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0043 · 15 May</p><h3>Block B seen from the entrance</h3></div></div>
+ <dl><dt>Align first</dt><dd>Compare both concrete pillars from top to bottom. Then check the base of the wooden pole and the upper left corner of the banner above the fence.</dd><dt>Then check</dt><dd>The nearer mint-green corner of Block B sits too far to the left in the model. WA0071 shows the same corner from the courtyard. One distance from each pillar base to this corner would help locate it.</dd></dl>
+ <a class="open" data-hope-language-link href="./?align=p_0515_0043">Open comparison<span class="sr-only"> · <span>Block B seen from the entrance</span></span></a>
+</article>
+<article id="p_0515_0058" class="card">
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0058 · 15 May</p><h3>Gate and Block B seen from above</h3></div></div>
+ <dl><dt>Align first</dt><dd>The open entrance is visible between the pillars. Use the base of the left pillar and the upper left corner of the banner as reference points. Foliage hides the base of the second pillar.</dd><dt>Then check</dt><dd>Follow the long blue roof edge of Block B. It recedes to the left in the photo and to the right in this model view. A distance from each gate pier to the same building corner would help resolve the difference.</dd></dl>
+ <a class="open" data-hope-language-link href="./?align=p_0515_0058">Open comparison<span class="sr-only"> · <span>Gate and Block B seen from above</span></span></a>
+</article>
+<article id="p_0515_0075" class="card">
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0075 · 15 May</p><h3>Roof seen from the edge of the woods</h3></div></div>
+ <dl><dt>Align first</dt><dd>Look for the gnarled stump, the low dark root to its right and the base of the multistemmed tree. All three are also visible in WA0071.</dd><dt>Then check</dt><dd>Check the narrow blue strip of roof on the far right. The root positions in the model are approximate.</dd></dl>
+ <a class="open" data-hope-language-link href="./?align=p_0515_0075">Open comparison<span class="sr-only"> · <span>Roof seen from the edge of the woods</span></span></a>
+</article>
+<article id="oct26_video_rt02_trees" class="card">
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">October video still</p><h3>RT02 by the storeroom and tree line</h3></div></div>
+ <p class="camera-note">Saved camera updated. The field check remains open.</p>
+ <dl><dt>Align first</dt><dd>Use the foot of TR07, the wide trunk about 62% of the way across the image from the left.</dd><dt>Then check</dt><dd>Use the other courtyard views to compare RT02 and the storage corner. This angle is provisional.</dd></dl>
+ <a class="open" data-hope-language-link href="./?align=oct26_video_rt02_trees">Open comparison<span class="sr-only"> · <span>RT02 by the storeroom and tree line</span></span></a>
+</article></div></section>
+<section id="referenzpunkt" aria-labelledby="referenzpunkt-title"><h2 id="referenzpunkt-title">Identify a landmark first</h2><div class="cards"><article id="p_0515_0029" class="card">
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0029 · 15 May</p><h3>Blue roof edges seen from the woods</h3></div></div>
+ <dl><dt>Align first</dt><dd>First identify the correct classroom using a second photograph. Then align the high roof edge and the lower blue canopy edge on the right.</dd><dt>Then check</dt><dd>Several window bays look alike. A marked window or a wider photo from the same spot would clarify the position.</dd></dl>
+ <a class="open" data-hope-language-link href="./?align=p_0515_0029">Open comparison<span class="sr-only"> · <span>Blue roof edges seen from the woods</span></span></a>
+</article>
+<article id="p_0515_0046" class="card">
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0046 · 15 May</p><h3>Partly hidden roof at the edge of the woods</h3></div></div>
+ <dl><dt>Align first</dt><dd>Look for the dark stump with two trunk ends to the right of the image centre, the smooth trunk on the left and the sunlit patch of ground below.</dd><dt>Then check</dt><dd>A narrow black ribbed strip is visible between the trunks on the right. A wider photo showing the possible tank together with the roof edge or the fence would help pinpoint the location.</dd></dl>
+ <a class="open" data-hope-language-link href="./?align=p_0515_0046">Open comparison<span class="sr-only"> · <span>Partly hidden roof at the edge of the woods</span></span></a>
+</article>
+<article id="p_0515_0047" class="card">
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0047 · 15 May</p><h3>Woodland fence with blue posts</h3></div></div>
+ <dl><dt>Align first</dt><dd>Align the caps and bases of the three blue posts in front. The reddish mark appears on at least two posts.</dd><dt>Then check</dt><dd>Also check the two blue roof strips on the left. A photo following the fence line to an identifiable corner or building would clarify the exact location.</dd></dl>
+ <a class="open" data-hope-language-link href="./?align=p_0515_0047">Open comparison<span class="sr-only"> · <span>Woodland fence with blue posts</span></span></a>
+</article></div></section>
+</main></body></html>

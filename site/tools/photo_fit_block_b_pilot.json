@@ -1,0 +1,836 @@
+{
+  "photoKey": "oct26_b_overview",
+  "photoSha256": "9a30b7f180f072f560b4e667e0adc62327c19cbb656dcfbb02da15c29fa9cc3c",
+  "sourcePhoto": "dist/assets/media/9a30b7f180f072f560b4e667e0adc62327c19cbb656dcfbb02da15c29fa9cc3c.jpg",
+  "width": 1600,
+  "height": 1200,
+  "aspect": 1.3333333333333333,
+  "standard": false,
+  "coordinateBasis": "Current V33-registered scene metres, Y vertical. Original full image normalized coordinates.",
+  "pose": {
+    "eye": [
+      28.770134273754316,
+      2.167492351878722,
+      32.175058260451586
+    ],
+    "yaw": 1.5459963267948957,
+    "el": -0.15383900526130703,
+    "dist": 7.390759460735531,
+    "fovDeg": 78,
+    "rollDeg": 0
+  },
+  "points": [
+    {
+      "label": "W0 upper-left",
+      "world": [
+        21.965999603271484,
+        2.4649999141693115,
+        13.6850004196167
+      ],
+      "photo": [
+        0.43875,
+        0.47
+      ],
+      "pixels": [
+        702,
+        564
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually estimated glazing corners; model aperture dimensions approximate."
+    },
+    {
+      "label": "W0 upper-right",
+      "world": [
+        21.965999603271484,
+        2.4649999141693115,
+        15.71500015258789
+      ],
+      "photo": [
+        0.473125,
+        0.47
+      ],
+      "pixels": [
+        757,
+        564
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually estimated glazing corners; model aperture dimensions approximate."
+    },
+    {
+      "label": "W0 lower-left",
+      "world": [
+        21.965999603271484,
+        1.034999966621399,
+        13.6850004196167
+      ],
+      "photo": [
+        0.43875,
+        0.5
+      ],
+      "pixels": [
+        702,
+        600
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually estimated glazing corners; model aperture dimensions approximate."
+    },
+    {
+      "label": "W0 lower-right",
+      "world": [
+        21.965999603271484,
+        1.034999966621399,
+        15.71500015258789
+      ],
+      "photo": [
+        0.473125,
+        0.5
+      ],
+      "pixels": [
+        757,
+        600
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually estimated glazing corners; model aperture dimensions approximate."
+    },
+    {
+      "label": "W2 upper-left",
+      "world": [
+        21.965999603271484,
+        2.4649999141693115,
+        21.864999771118164
+      ],
+      "photo": [
+        0.579375,
+        0.4691666666666667
+      ],
+      "pixels": [
+        927,
+        563
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually estimated glazing corners; model aperture dimensions approximate."
+    },
+    {
+      "label": "W2 upper-right",
+      "world": [
+        21.965999603271484,
+        2.4649999141693115,
+        23.895000457763672
+      ],
+      "photo": [
+        0.6125,
+        0.4691666666666667
+      ],
+      "pixels": [
+        980,
+        563
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually estimated glazing corners; model aperture dimensions approximate."
+    },
+    {
+      "label": "W2 lower-left",
+      "world": [
+        21.965999603271484,
+        1.034999966621399,
+        21.864999771118164
+      ],
+      "photo": [
+        0.579375,
+        0.5
+      ],
+      "pixels": [
+        927,
+        600
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually estimated glazing corners; model aperture dimensions approximate."
+    },
+    {
+      "label": "W2 lower-right",
+      "world": [
+        21.965999603271484,
+        1.034999966621399,
+        23.895000457763672
+      ],
+      "photo": [
+        0.6125,
+        0.5
+      ],
+      "pixels": [
+        980,
+        600
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually estimated glazing corners; model aperture dimensions approximate."
+    },
+    {
+      "label": "W5 upper-left",
+      "world": [
+        21.965999603271484,
+        2.4649999141693115,
+        33.584999084472656
+      ],
+      "photo": [
+        0.775,
+        0.4683333333333333
+      ],
+      "pixels": [
+        1240,
+        562
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually estimated glazing corners; model aperture dimensions approximate."
+    },
+    {
+      "label": "W5 upper-right",
+      "world": [
+        21.965999603271484,
+        2.4649999141693115,
+        35.64500045776367
+      ],
+      "photo": [
+        0.81,
+        0.4675
+      ],
+      "pixels": [
+        1296,
+        561
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually estimated glazing corners; model aperture dimensions approximate."
+    },
+    {
+      "label": "W5 lower-left",
+      "world": [
+        21.965999603271484,
+        1.034999966621399,
+        33.584999084472656
+      ],
+      "photo": [
+        0.775,
+        0.5
+      ],
+      "pixels": [
+        1240,
+        600
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually estimated glazing corners; model aperture dimensions approximate."
+    },
+    {
+      "label": "W5 lower-right",
+      "world": [
+        21.965999603271484,
+        1.034999966621399,
+        35.64500045776367
+      ],
+      "photo": [
+        0.81,
+        0.5
+      ],
+      "pixels": [
+        1296,
+        600
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually estimated glazing corners; model aperture dimensions approximate."
+    }
+  ],
+  "holdout": [
+    {
+      "label": "W1 upper-left",
+      "world": [
+        21.965999603271484,
+        2.4649999141693115,
+        16.809999465942383
+      ],
+      "photo": [
+        0.491875,
+        0.4691666666666667
+      ],
+      "pixels": [
+        787,
+        563
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually estimated glazing corners; model aperture dimensions approximate."
+    },
+    {
+      "label": "W1 lower-right",
+      "world": [
+        21.965999603271484,
+        1.034999966621399,
+        18.84000015258789
+      ],
+      "photo": [
+        0.526875,
+        0.5
+      ],
+      "pixels": [
+        843,
+        600
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually estimated glazing corners; model aperture dimensions approximate."
+    },
+    {
+      "label": "W3 upper-left",
+      "world": [
+        21.965999603271484,
+        2.4649999141693115,
+        25.03499984741211
+      ],
+      "photo": [
+        0.629375,
+        0.4675
+      ],
+      "pixels": [
+        1007,
+        561
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually estimated glazing corners; model aperture dimensions approximate."
+    },
+    {
+      "label": "W3 lower-right",
+      "world": [
+        21.965999603271484,
+        1.034999966621399,
+        27.065000534057617
+      ],
+      "photo": [
+        0.664375,
+        0.5
+      ],
+      "pixels": [
+        1063,
+        600
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually estimated glazing corners; model aperture dimensions approximate."
+    },
+    {
+      "label": "W4 lower-left",
+      "world": [
+        21.965999603271484,
+        1.034999966621399,
+        30.03499984741211
+      ],
+      "photo": [
+        0.718125,
+        0.5
+      ],
+      "pixels": [
+        1149,
+        600
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually estimated glazing corners; model aperture dimensions approximate."
+    },
+    {
+      "label": "W4 lower-right",
+      "world": [
+        21.965999603271484,
+        1.034999966621399,
+        32.064998626708984
+      ],
+      "photo": [
+        0.7525,
+        0.5
+      ],
+      "pixels": [
+        1204,
+        600
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually estimated glazing corners; model aperture dimensions approximate."
+    }
+  ],
+  "uncertainValidation": [
+    {
+      "label": "Courtyard low roof entrance-end tip",
+      "world": [
+        22.3,
+        3.6,
+        7.55
+      ],
+      "pixels": [
+        518,
+        528
+      ],
+      "photo": [
+        0.32375,
+        0.44
+      ],
+      "pixelUncertainty": 8,
+      "evidence": "Approximate silhouette or ground corner for independent whole-facade validation only; overhang and terrain uncertain."
+    },
+    {
+      "label": "Courtyard low roof woodland-end tip",
+      "world": [
+        22.3,
+        3.6,
+        36.95
+      ],
+      "pixels": [
+        1349,
+        521
+      ],
+      "photo": [
+        0.843125,
+        0.43416666666666665
+      ],
+      "pixelUncertainty": 8,
+      "evidence": "Approximate silhouette or ground corner for independent whole-facade validation only; overhang and terrain uncertain."
+    },
+    {
+      "label": "Facade entrance-end floor corner",
+      "world": [
+        21.966,
+        0.03,
+        8
+      ],
+      "pixels": [
+        540,
+        628
+      ],
+      "photo": [
+        0.3375,
+        0.5233333333333333
+      ],
+      "pixelUncertainty": 8,
+      "evidence": "Approximate silhouette or ground corner for independent whole-facade validation only; overhang and terrain uncertain."
+    },
+    {
+      "label": "Facade woodland-end floor corner",
+      "world": [
+        21.966,
+        0.03,
+        36.5
+      ],
+      "pixels": [
+        1317,
+        623
+      ],
+      "photo": [
+        0.823125,
+        0.5191666666666667
+      ],
+      "pixelUncertainty": 8,
+      "evidence": "Approximate silhouette or ground corner for independent whole-facade validation only; overhang and terrain uncertain."
+    }
+  ],
+  "candidatePose": {
+    "eye": [
+      49.07134642163679,
+      1.6,
+      16.68669948892239
+    ],
+    "yaw": 1.591794442130891,
+    "el": 0.01894284680267157,
+    "dist": 7.390759460735531,
+    "fovDeg": 78,
+    "rollDeg": -0.14187230718725205
+  },
+  "notes": "Block B overview camera fit. Retained existing 78 degree FOV and assumed a standing eye height of 1.60m; uncertain terrain and facade dimensions remain. Compare the whole building before using residual differences for drawing edits.",
+  "report": {
+    "before": {
+      "rms": 1.0173236110261925,
+      "mean": 0.8790462094858028,
+      "max": 1.546185358703536,
+      "residuals": [
+        {
+          "error": 1.487952044295768,
+          "projected": [
+            -0.6746909941852475,
+            0.569998896993853
+          ]
+        },
+        {
+          "error": 1.3701825926114473,
+          "projected": [
+            -0.5517812825985391,
+            0.5698202963660992
+          ]
+        },
+        {
+          "error": 1.546185358703536,
+          "projected": [
+            -0.7114560369855363,
+            0.6968134003271668
+          ]
+        },
+        {
+          "error": 1.4245094828806584,
+          "projected": [
+            -0.5849351023193206,
+            0.6975366406047656
+          ]
+        },
+        {
+          "error": 1.0025586303147103,
+          "projected": [
+            -0.16878688931935104,
+            0.5692637655746527
+          ]
+        },
+        {
+          "error": 0.8740381842726832,
+          "projected": [
+            -0.038732007622387266,
+            0.5690747822696426
+          ]
+        },
+        {
+          "error": 1.0455469099025914,
+          "projected": [
+            -0.19033526740384854,
+            0.6997923186464874
+          ]
+        },
+        {
+          "error": 0.9139020936589564,
+          "projected": [
+            -0.056217904862279955,
+            0.7005589829046299
+          ]
+        },
+        {
+          "error": 0.24333725935377037,
+          "projected": [
+            0.6085526995766615,
+            0.5681342100923207
+          ]
+        },
+        {
+          "error": 0.12667877336470454,
+          "projected": [
+            0.7520885231295101,
+            0.5679256375730238
+          ]
+        },
+        {
+          "error": 0.2981383820729426,
+          "projected": [
+            0.6122044906450709,
+            0.7043799315891727
+          ]
+        },
+        {
+          "error": 0.2155248023978656,
+          "projected": [
+            0.7606351980829548,
+            0.7052284162003144
+          ]
+        }
+      ]
+    },
+    "after": {
+      "rms": 0.001135148496161166,
+      "mean": 0.001056767217741496,
+      "max": 0.0015451675578251336,
+      "residuals": [
+        {
+          "error": 0.0012692264234295553,
+          "projected": [
+            0.4387429874313731,
+            0.46873080801699635
+          ]
+        },
+        {
+          "error": 0.0014799076179713908,
+          "projected": [
+            0.4735746201665211,
+            0.46864695379428123
+          ]
+        },
+        {
+          "error": 0.0014153723955292181,
+          "projected": [
+            0.4388649702761987,
+            0.5014070465731725
+          ]
+        },
+        {
+          "error": 0.001459275486012823,
+          "projected": [
+            0.47366157708761,
+            0.5012718632421912
+          ]
+        },
+        {
+          "error": 0.0014749272779376887,
+          "projected": [
+            0.5784325045748118,
+            0.4683945172674187
+          ]
+        },
+        {
+          "error": 0.0009590203154119292,
+          "projected": [
+            0.6128258687264521,
+            0.4683117181394127
+          ]
+        },
+        {
+          "error": 0.0015451675578251336,
+          "projected": [
+            0.5784146814570734,
+            0.5008649019066782
+          ]
+        },
+        {
+          "error": 0.0008175192391918995,
+          "projected": [
+            0.6127738944772593,
+            0.5007314178318908
+          ]
+        },
+        {
+          "error": 0.0008147799229469864,
+          "projected": [
+            0.7755266295128419,
+            0.46792002975849056
+          ]
+        },
+        {
+          "error": 0.0004262509914117685,
+          "projected": [
+            0.8098047431509361,
+            0.46783750808639096
+          ]
+        },
+        {
+          "error": 0.0004311481706642165,
+          "projected": [
+            0.7753145513575429,
+            0.5000999543235076
+          ]
+        },
+        {
+          "error": 0.0005886112145653428,
+          "projected": [
+            0.8095592395062805,
+            0.49996691517295333
+          ]
+        }
+      ]
+    },
+    "holdoutBefore": {
+      "rms": 0.892835265298899,
+      "mean": 0.8250190950938173,
+      "max": 1.3060728012061984,
+      "residuals": [
+        {
+          "error": 1.3060728012061984,
+          "projected": [
+            -0.4847720514183893,
+            0.5697229249655844
+          ]
+        },
+        {
+          "error": 1.2340489625067417,
+          "projected": [
+            -0.386588943271474,
+            0.69867046032803
+          ]
+        },
+        {
+          "error": 0.7988093787470396,
+          "projected": [
+            0.03512089864056944,
+            0.5689674662955855
+          ]
+        },
+        {
+          "error": 0.7056757635000982,
+          "projected": [
+            0.15721553949648698,
+            0.7017790471094523
+          ]
+        },
+        {
+          "error": 0.51670338179416,
+          "projected": [
+            0.36174127539080847,
+            0.7029481915707585
+          ]
+        },
+        {
+          "error": 0.38880428280866636,
+          "projected": [
+            0.5041495112718195,
+            0.7037622495155773
+          ]
+        }
+      ]
+    },
+    "holdoutAfter": {
+      "rms": 0.0026134778403488837,
+      "mean": 0.0023781343639300502,
+      "max": 0.0037041796390270333,
+      "residuals": [
+        {
+          "error": 0.0008168699537305052,
+          "projected": [
+            0.4923175876759949,
+            0.468601831678306
+          ]
+        },
+        {
+          "error": 0.0010806665216828502,
+          "projected": [
+            0.527014281480392,
+            0.5010645902648068
+          ]
+        },
+        {
+          "error": 0.0037041796390270333,
+          "projected": [
+            0.6320931898885439,
+            0.46826533368617346
+          ]
+        },
+        {
+          "error": 0.0025073881932583977,
+          "projected": [
+            0.6662140489012657,
+            0.5005238051148708
+          ]
+        },
+        {
+          "error": 0.0027903894294193025,
+          "projected": [
+            0.7160469129722314,
+            0.5003302065667721
+          ]
+        },
+        {
+          "error": 0.003369312446462211,
+          "projected": [
+            0.749977399942464,
+            0.5001983880743739
+          ]
+        }
+      ]
+    },
+    "uncertainValidationBefore": {
+      "rms": 1.3447591242314352,
+      "mean": 1.0240912711108698,
+      "max": 1.9224241208932875,
+      "residuals": [
+        {
+          "error": 1.8583557341801804,
+          "projected": [
+            -1.06981423846516,
+            0.47168197030123193
+          ]
+        },
+        {
+          "error": 0.026432698873830998,
+          "projected": [
+            0.8518231760898265,
+            0.4579192240755427
+          ]
+        },
+        {
+          "error": 1.9224241208932875,
+          "projected": [
+            -1.0907024770580809,
+            0.7869056842971969
+          ]
+        },
+        {
+          "error": 0.28915253049618006,
+          "projected": [
+            0.8308326501396486,
+            0.808136512671458
+          ]
+        }
+      ]
+    },
+    "uncertainValidationAfter": {
+      "rms": 0.008287247834048394,
+      "mean": 0.007481926513603694,
+      "max": 0.012254329767703727,
+      "residuals": [
+        {
+          "error": 0.009470724561907241,
+          "projected": [
+            0.3306389956533644,
+            0.4423074621883127
+          ]
+        },
+        {
+          "error": 0.012254329767703727,
+          "projected": [
+            0.8358747467220521,
+            0.44169777711297425
+          ]
+        },
+        {
+          "error": 0.0048788016528297845,
+          "projected": [
+            0.3409863233708593,
+            0.5248148168154363
+          ]
+        },
+        {
+          "error": 0.0033238500719740254,
+          "projected": [
+            0.823558891226125,
+            0.5224397832272235
+          ]
+        }
+      ]
+    },
+    "cameraSanity": "Camera at courtyard edge beside Block A veranda; fixed1.60m eye height and unchanged78deg FOV provide a plausible review station. Neither lens nor height can be inferred uniquely from the coplanar window band."
+  },
+  "unconstrainedCandidatePose": {
+    "eye": [
+      49.06140838620123,
+      1.0048441363530052,
+      16.686698064368674
+    ],
+    "yaw": 1.5917928853641032,
+    "el": -0.002982670399876819,
+    "dist": 7.390759460735531,
+    "fovDeg": 78,
+    "rollDeg": -0.1653862092086264
+  },
+  "method": {
+    "solver": "Bounded robust least squares in source projection convention",
+    "fitKeys": [
+      "eye.x",
+      "eye.z",
+      "yaw",
+      "el",
+      "rollDeg"
+    ],
+    "fixedFovDeg": 78,
+    "fixedEyeY": 1.6,
+    "heightChoice": "1.60m standing-phone assumption. Unconstrained planar fit chose about1.00m but changes to1.60m add less than0.01px fitting RMS, so source image does not constrain eye height.",
+    "lensDepthChoice": "Retain78deg; 65\u2013120deg planar alternatives have nearly identical window errors but markedly different camera depth. No claim of surveyed lens calibration."
+  },
+  "reviewed": true,
+  "visualQA": "Original-photo 50% overlay checked in managed preview. Full facade, windows and roofline align closely; foreground trees and planting remain displaced. No geometry changed."
+}

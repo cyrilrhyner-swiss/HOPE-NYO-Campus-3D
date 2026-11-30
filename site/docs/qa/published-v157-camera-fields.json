@@ -1,0 +1,307 @@
+{
+  "version": 157,
+  "deployedCommit": "6eb4de3719bdd256f8d122a331639c7a8eb1a681",
+  "cameraChecks": [
+    {
+      "key": "nursery78",
+      "fields": [
+        {
+          "id": "v15Fov",
+          "value": "57.16"
+        },
+        {
+          "id": "v15Roll",
+          "value": "1.67"
+        },
+        {
+          "id": "v15Yaw",
+          "value": "-47.61"
+        },
+        {
+          "id": "v15Tilt",
+          "value": "0.77"
+        },
+        {
+          "id": "v15Eye0",
+          "value": "52.692"
+        },
+        {
+          "id": "v15Eye1",
+          "value": "2.017"
+        },
+        {
+          "id": "v15Eye2",
+          "value": "16.304"
+        }
+      ],
+      "matchesReviewedPoseToDisplayedPrecision": true,
+      "differencesFromReviewed": {
+        "v15Fov": 0.0026754318995187987,
+        "v15Roll": -0.004640688670559223,
+        "v15Yaw": -0.004331775240700608,
+        "v15Tilt": -0.000292222857123825,
+        "v15Eye0": 0.00043695367079266134,
+        "v15Eye1": -0.00038476416829791305,
+        "v15Eye2": -0.0004420614446125626
+      }
+    },
+    {
+      "key": "nursery74",
+      "fields": [
+        {
+          "id": "v15Fov",
+          "value": "65.27"
+        },
+        {
+          "id": "v15Roll",
+          "value": "0.00"
+        },
+        {
+          "id": "v15Yaw",
+          "value": "47.47"
+        },
+        {
+          "id": "v15Tilt",
+          "value": "-2.76"
+        },
+        {
+          "id": "v15Eye0",
+          "value": "58.084"
+        },
+        {
+          "id": "v15Eye1",
+          "value": "1.693"
+        },
+        {
+          "id": "v15Eye2",
+          "value": "16.113"
+        }
+      ],
+      "matchesReviewedPoseToDisplayedPrecision": true,
+      "differencesFromReviewed": {
+        "v15Fov": 0.0047689615711021816,
+        "v15Roll": 0.0,
+        "v15Yaw": -0.0020934486191208634,
+        "v15Tilt": -0.002401106455075741,
+        "v15Eye0": -0.00031017799087607045,
+        "v15Eye1": 0.0001550058805164234,
+        "v15Eye2": -0.00031161460000106445
+      }
+    },
+    {
+      "key": "nursery76",
+      "fields": [
+        {
+          "id": "v15Fov",
+          "value": "66.85"
+        },
+        {
+          "id": "v15Roll",
+          "value": "0.00"
+        },
+        {
+          "id": "v15Yaw",
+          "value": "-49.39"
+        },
+        {
+          "id": "v15Tilt",
+          "value": "-3.51"
+        },
+        {
+          "id": "v15Eye0",
+          "value": "52.868"
+        },
+        {
+          "id": "v15Eye1",
+          "value": "1.578"
+        },
+        {
+          "id": "v15Eye2",
+          "value": "15.252"
+        }
+      ],
+      "matchesReviewedPoseToDisplayedPrecision": true,
+      "differencesFromReviewed": {
+        "v15Fov": 0.0007682812619265178,
+        "v15Roll": 0.0,
+        "v15Yaw": 0.0011251772857576725,
+        "v15Tilt": -0.0009901716399007832,
+        "v15Eye0": 0.00027440469837358705,
+        "v15Eye1": -0.0003986640900146554,
+        "v15Eye2": -3.606299999958651e-06
+      }
+    },
+    {
+      "key": "p_0515_0054",
+      "fields": [
+        {
+          "id": "v15Fov",
+          "value": "64.54"
+        },
+        {
+          "id": "v15Roll",
+          "value": "0.00"
+        },
+        {
+          "id": "v15Yaw",
+          "value": "59.80"
+        },
+        {
+          "id": "v15Tilt",
+          "value": "-7.87"
+        },
+        {
+          "id": "v15Eye0",
+          "value": "12.317"
+        },
+        {
+          "id": "v15Eye1",
+          "value": "1.606"
+        },
+        {
+          "id": "v15Eye2",
+          "value": "37.906"
+        }
+      ],
+      "matchesReviewedPoseToDisplayedPrecision": true,
+      "differencesFromReviewed": {
+        "v15Fov": 0.0021836928889342744,
+        "v15Roll": 0.0,
+        "v15Yaw": -0.0009490631551329898,
+        "v15Tilt": -0.0034770732140625427,
+        "v15Eye0": -0.00037797888818147385,
+        "v15Eye1": 0.0002944708220118386,
+        "v15Eye2": -0.00028524081612602004
+      }
+    },
+    {
+      "key": "p_0515_0060",
+      "fields": [
+        {
+          "id": "v15Fov",
+          "value": "64.76"
+        },
+        {
+          "id": "v15Roll",
+          "value": "0.00"
+        },
+        {
+          "id": "v15Yaw",
+          "value": "59.59"
+        },
+        {
+          "id": "v15Tilt",
+          "value": "-1.42"
+        },
+        {
+          "id": "v15Eye0",
+          "value": "12.319"
+        },
+        {
+          "id": "v15Eye1",
+          "value": "1.580"
+        },
+        {
+          "id": "v15Eye2",
+          "value": "37.849"
+        }
+      ],
+      "matchesReviewedPoseToDisplayedPrecision": true,
+      "differencesFromReviewed": {
+        "v15Fov": -0.0027575045635899187,
+        "v15Roll": 0.0,
+        "v15Yaw": -0.0019242152276603974,
+        "v15Tilt": 0.0012432595306146599,
+        "v15Eye0": -0.00019415133612099567,
+        "v15Eye1": -0.00021108002579683927,
+        "v15Eye2": -0.00018188643672090166
+      }
+    },
+    {
+      "key": "wa27_0031",
+      "fields": [
+        {
+          "id": "v15Fov",
+          "value": "81.15"
+        },
+        {
+          "id": "v15Roll",
+          "value": "-1.06"
+        },
+        {
+          "id": "v15Yaw",
+          "value": "-182.89"
+        },
+        {
+          "id": "v15Tilt",
+          "value": "-5.01"
+        },
+        {
+          "id": "v15Eye0",
+          "value": "49.628"
+        },
+        {
+          "id": "v15Eye1",
+          "value": "1.050"
+        },
+        {
+          "id": "v15Eye2",
+          "value": "39.378"
+        }
+      ],
+      "matchesReviewedPoseToDisplayedPrecision": true,
+      "differencesFromReviewed": {
+        "v15Fov": -0.004188919708269623,
+        "v15Roll": 0.004669189763051307,
+        "v15Yaw": -0.004626044694475695,
+        "v15Tilt": -0.004011476125686642,
+        "v15Eye0": -0.0004373196121250089,
+        "v15Eye1": -2.220446049250313e-16,
+        "v15Eye2": 0.0001865625429360307
+      }
+    },
+    {
+      "key": "oct26_a_baby",
+      "fields": [
+        {
+          "id": "v15Fov",
+          "value": "79.34"
+        },
+        {
+          "id": "v15Roll",
+          "value": "-2.35"
+        },
+        {
+          "id": "v15Yaw",
+          "value": "-48.22"
+        },
+        {
+          "id": "v15Tilt",
+          "value": "-13.95"
+        },
+        {
+          "id": "v15Eye0",
+          "value": "52.440"
+        },
+        {
+          "id": "v15Eye1",
+          "value": "1.902"
+        },
+        {
+          "id": "v15Eye2",
+          "value": "16.890"
+        }
+      ],
+      "matchesReviewedPoseToDisplayedPrecision": true,
+      "differencesFromReviewed": {
+        "v15Fov": -0.0007141728853952145,
+        "v15Roll": -0.0012031151053308875,
+        "v15Yaw": 0.0004923552383502283,
+        "v15Tilt": -0.0007377407595576813,
+        "v15Eye0": 0.0,
+        "v15Eye1": -0.0004002079497353872,
+        "v15Eye2": 0.0
+      }
+    }
+  ]
+}

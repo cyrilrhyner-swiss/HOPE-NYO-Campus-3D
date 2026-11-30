@@ -1,0 +1,267 @@
+[
+  {
+    "key": "wa27_0029",
+    "inputs": [
+      {
+        "id": "v15OverlayEnabled",
+        "value": "on"
+      },
+      {
+        "id": "v15OverlayOpacity",
+        "value": "45"
+      },
+      {
+        "id": "v15Fov",
+        "value": "74.00"
+      },
+      {
+        "id": "v15Roll",
+        "value": "0.00"
+      },
+      {
+        "id": "v15Yaw",
+        "value": "-172.60"
+      },
+      {
+        "id": "v15Tilt",
+        "value": "-4.40"
+      },
+      {
+        "id": "v15Eye0",
+        "value": "48.146"
+      },
+      {
+        "id": "v15Eye1",
+        "value": "2.447"
+      },
+      {
+        "id": "v15Eye2",
+        "value": "43.216"
+      },
+      {
+        "id": "v26Target0",
+        "value": "51.443"
+      },
+      {
+        "id": "v26Target1",
+        "value": "4.416"
+      },
+      {
+        "id": "v26Target2",
+        "value": "68.599"
+      }
+    ]
+  },
+  {
+    "key": "wa27_0026",
+    "inputs": [
+      {
+        "id": "v15OverlayEnabled",
+        "value": "on"
+      },
+      {
+        "id": "v15OverlayOpacity",
+        "value": "45"
+      },
+      {
+        "id": "v15Fov",
+        "value": "75.00"
+      },
+      {
+        "id": "v15Roll",
+        "value": "0.00"
+      },
+      {
+        "id": "v15Yaw",
+        "value": "110.41"
+      },
+      {
+        "id": "v15Tilt",
+        "value": "-2.87"
+      },
+      {
+        "id": "v15Eye0",
+        "value": "26.307"
+      },
+      {
+        "id": "v15Eye1",
+        "value": "1.877"
+      },
+      {
+        "id": "v15Eye2",
+        "value": "41.702"
+      },
+      {
+        "id": "v26Target0",
+        "value": "-8.042"
+      },
+      {
+        "id": "v26Target1",
+        "value": "3.714"
+      },
+      {
+        "id": "v26Target2",
+        "value": "54.486"
+      }
+    ]
+  },
+  {
+    "key": "wa27_0017",
+    "inputs": [
+      {
+        "id": "v15OverlayEnabled",
+        "value": "on"
+      },
+      {
+        "id": "v15OverlayOpacity",
+        "value": "45"
+      },
+      {
+        "id": "v15Fov",
+        "value": "75.00"
+      },
+      {
+        "id": "v15Roll",
+        "value": "0.00"
+      },
+      {
+        "id": "v15Yaw",
+        "value": "93.46"
+      },
+      {
+        "id": "v15Tilt",
+        "value": "-3.83"
+      },
+      {
+        "id": "v15Eye0",
+        "value": "19.229"
+      },
+      {
+        "id": "v15Eye1",
+        "value": "1.730"
+      },
+      {
+        "id": "v15Eye2",
+        "value": "26.985"
+      },
+      {
+        "id": "v26Target0",
+        "value": "14.548"
+      },
+      {
+        "id": "v26Target1",
+        "value": "2.044"
+      },
+      {
+        "id": "v26Target2",
+        "value": "27.268"
+      }
+    ]
+  },
+  {
+    "key": "aRear",
+    "inputs": [
+      {
+        "id": "v15OverlayEnabled",
+        "value": "on"
+      },
+      {
+        "id": "v15OverlayOpacity",
+        "value": "45"
+      },
+      {
+        "id": "v15Fov",
+        "value": "70.00"
+      },
+      {
+        "id": "v15Roll",
+        "value": "0.00"
+      },
+      {
+        "id": "v15Yaw",
+        "value": "131.47"
+      },
+      {
+        "id": "v15Tilt",
+        "value": "-7.87"
+      },
+      {
+        "id": "v15Eye0",
+        "value": "62.991"
+      },
+      {
+        "id": "v15Eye1",
+        "value": "1.413"
+      },
+      {
+        "id": "v15Eye2",
+        "value": "8.320"
+      },
+      {
+        "id": "v26Target0",
+        "value": "58.783"
+      },
+      {
+        "id": "v26Target1",
+        "value": "2.189"
+      },
+      {
+        "id": "v26Target2",
+        "value": "12.040"
+      }
+    ]
+  },
+  {
+    "key": "oct26_garden",
+    "inputs": [
+      {
+        "id": "v15OverlayEnabled",
+        "value": "on"
+      },
+      {
+        "id": "v15OverlayOpacity",
+        "value": "45"
+      },
+      {
+        "id": "v15Fov",
+        "value": "76.00"
+      },
+      {
+        "id": "v15Roll",
+        "value": "0.00"
+      },
+      {
+        "id": "v15Yaw",
+        "value": "195.50"
+      },
+      {
+        "id": "v15Tilt",
+        "value": "-3.80"
+      },
+      {
+        "id": "v15Eye0",
+        "value": "51.000"
+      },
+      {
+        "id": "v15Eye1",
+        "value": "1.600"
+      },
+      {
+        "id": "v15Eye2",
+        "value": "38.900"
+      },
+      {
+        "id": "v26Target0",
+        "value": "57.094"
+      },
+      {
+        "id": "v26Target1",
+        "value": "3.115"
+      },
+      {
+        "id": "v26Target2",
+        "value": "60.874"
+      }
+    ]
+  }
+]

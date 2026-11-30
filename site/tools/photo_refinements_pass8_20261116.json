@@ -1,0 +1,809 @@
+{
+  "p_0515_0054": {
+    "reviewed": true,
+    "originalRecord": {
+      "photoKey": "p_0515_0054",
+      "photoSha256": "28985d16a54bb9e88eabea447777ffdda1d15af4542f234122a97dff0ab044cf",
+      "photoTitle": "Open ground at Block B \u00b7 0515-0054",
+      "eye": [
+        14.123793951371475,
+        0.5864208386713077,
+        40.52400647525036
+      ],
+      "yaw": 1.084440833237899,
+      "el": -0.10962095270990861,
+      "dist": 9.359156369713068,
+      "fovDeg": 46,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-25T19:00:17.981Z",
+      "updatedAt": "2026-10-25T19:00:17.982Z",
+      "photoAspect": 2.1658206429780034,
+      "viewport": {
+        "width": 374,
+        "height": 173
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "28985d16a54bb9e88eabea447777ffdda1d15af4542f234122a97dff0ab044cf",
+    "candidatePose": {
+      "eye": [
+        12.317377978888182,
+        1.6057055291779883,
+        37.906285240816125
+      ],
+      "yaw": 1.0437234569694753,
+      "el": -0.13729672575603544,
+      "fovDeg": 64.53781630711107,
+      "rollDeg": 0,
+      "dist": 9.359156369713068,
+      "geometryFrame": "V33"
+    },
+    "notes": "Reviewed B forest-veranda camera using the near-left last post and eave together with the far-right kitchen corner. Source family is identified through the matching dish-end veranda context, not generic woodland alone. Major fixed features frame reasonably; tree positions, foliage and ground detail remain approximate. Original source camera is retained.",
+    "review": {
+      "date": "2026-11-16",
+      "quality": "good",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "screenshot": "docs/qa/woodland54-published-v157.jpg",
+      "basis": [
+        "Near-left fixed post and canopy wedge",
+        "Far-right current kitchen roof and corner post",
+        "Source family ties to the uniquely identified Block B dish end",
+        "Physically clear standing eye outside the veranda end"
+      ],
+      "limits": [
+        "Prominent model tree positions and foliage differ from the source",
+        "Pinhole framing and post convergence remain approximate"
+      ],
+      "publishedVersionChecked": 157
+    },
+    "fitEvidence": {
+      "standardProjection": false,
+      "sourceLandmarksApproxPx": {
+        "kitchen_west_veranda_roof_corner": [
+          2190,
+          676
+        ],
+        "kitchen_west_corner_post_top": [
+          2198,
+          681
+        ],
+        "kitchen_west_corner_post_base": [
+          2208,
+          824
+        ],
+        "B_eave_line": [
+          [
+            589,
+            0
+          ],
+          [
+            0,
+            473
+          ]
+        ],
+        "B_near_post_center_line": [
+          [
+            128,
+            0
+          ],
+          [
+            -38,
+            1182
+          ]
+        ],
+        "B_near_post_width_at_v0_2_px": 84.48
+      },
+      "worldLandmarks": {
+        "kitchen_west_roof_corner": [
+          -11.92,
+          2.72,
+          43.85
+        ],
+        "kitchen_west_corner_post_top": [
+          -11.57,
+          2.63,
+          43.98
+        ],
+        "kitchen_west_corner_post_base": [
+          -11.57,
+          0,
+          43.98
+        ],
+        "B_eave_line": [
+          [
+            11.6,
+            2.91,
+            33.5
+          ],
+          [
+            11.6,
+            2.91,
+            36.95
+          ]
+        ],
+        "B_near_post_center_line": [
+          [
+            12.105,
+            0.04,
+            36.1
+          ],
+          [
+            12.105,
+            2.87,
+            36.1
+          ]
+        ],
+        "B_near_post_section_xz": [
+          12.077,
+          36.07337,
+          12.133,
+          36.12663
+        ]
+      },
+      "fitRmsAspectNormalized": 0.012087566113790691
+    }
+  },
+  "p_0515_0060": {
+    "reviewed": true,
+    "originalRecord": {
+      "photoKey": "p_0515_0060",
+      "photoSha256": "64546dd80006f463831c485d2f9d7fa11ea54246aa02e091826e2cae4847099f",
+      "photoTitle": "Woodland side of Block B \u00b7 0515-0060",
+      "eye": [
+        11.773800157320608,
+        2.1795875832560743,
+        39.54624019662239
+      ],
+      "yaw": 0.7652712646702327,
+      "el": 0.23825189249693476,
+      "dist": 7.837094033942936,
+      "fovDeg": 70,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-24T08:01:46.676Z",
+      "updatedAt": "2026-10-25T19:02:58.698Z",
+      "photoAspect": 2.1658206429780034,
+      "viewport": {
+        "width": 374,
+        "height": 173
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "64546dd80006f463831c485d2f9d7fa11ea54246aa02e091826e2cae4847099f",
+    "candidatePose": {
+      "eye": [
+        12.319194151336122,
+        1.580211080025797,
+        37.84918188643672
+      ],
+      "yaw": 1.0400752851546606,
+      "el": -0.024805374350585503,
+      "fovDeg": 64.7627575045636,
+      "rollDeg": 0,
+      "dist": 7.837094033942936,
+      "geometryFrame": "V33"
+    },
+    "notes": "Reviewed B forest-veranda camera using the near-left last post and eave together with the far-right kitchen corner. Source family is identified through the matching dish-end veranda context, not generic woodland alone. Major fixed features frame reasonably; tree positions, foliage and ground detail remain approximate. Original source camera is retained.",
+    "review": {
+      "date": "2026-11-16",
+      "quality": "good",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "screenshot": "docs/qa/woodland60-published-v157.jpg",
+      "basis": [
+        "Near-left fixed post and canopy wedge",
+        "Far-right current kitchen roof and corner post",
+        "Source family ties to the uniquely identified Block B dish end",
+        "Physically clear standing eye outside the veranda end"
+      ],
+      "limits": [
+        "Prominent model tree positions and foliage differ from the source",
+        "Pinhole framing and post convergence remain approximate"
+      ],
+      "publishedVersionChecked": 157
+    },
+    "fitEvidence": {
+      "standardProjection": false,
+      "sourceLandmarksApproxPx": {
+        "kitchen_west_veranda_roof_corner": [
+          2191,
+          561
+        ],
+        "kitchen_west_corner_post_top": [
+          2199,
+          567
+        ],
+        "kitchen_west_corner_post_base": [
+          2210,
+          706
+        ],
+        "B_eave_line": [
+          [
+            366,
+            0
+          ],
+          [
+            0,
+            340
+          ]
+        ],
+        "B_near_post_center_line": [
+          [
+            69,
+            0
+          ],
+          [
+            54,
+            1182
+          ]
+        ],
+        "B_near_post_width_at_v0_2_px": 84.48
+      },
+      "worldLandmarks": {
+        "kitchen_west_roof_corner": [
+          -11.92,
+          2.72,
+          43.85
+        ],
+        "kitchen_west_corner_post_top": [
+          -11.57,
+          2.63,
+          43.98
+        ],
+        "kitchen_west_corner_post_base": [
+          -11.57,
+          0,
+          43.98
+        ],
+        "B_eave_line": [
+          [
+            11.6,
+            2.91,
+            33.5
+          ],
+          [
+            11.6,
+            2.91,
+            36.95
+          ]
+        ],
+        "B_near_post_center_line": [
+          [
+            12.105,
+            0.04,
+            36.1
+          ],
+          [
+            12.105,
+            2.87,
+            36.1
+          ]
+        ],
+        "B_near_post_section_xz": [
+          12.077,
+          36.07337,
+          12.133,
+          36.12663
+        ]
+      },
+      "fitRmsAspectNormalized": 0.005832005227511046
+    }
+  },
+  "wa27_0031": {
+    "reviewed": true,
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "wa27_0031",
+      "photoSha256": "fe09c6d335af17be51ef28e1882968a75bb230f21a8ccbce05de6db7109a726f",
+      "photoTitle": "Garden \u00b7 path and fence",
+      "eye": [
+        44.354309957510374,
+        1.8328474826999683,
+        50.87713851266498
+      ],
+      "yaw": -3.0003450445889897,
+      "el": 0.018327893858882352,
+      "dist": 7.248782730748792,
+      "fovDeg": 120,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T16:10:22.545Z",
+      "updatedAt": "2026-10-28T16:10:22.546Z",
+      "photoAspect": 1.3333333333333333,
+      "viewport": {
+        "width": 1393,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "fe09c6d335af17be51ef28e1882968a75bb230f21a8ccbce05de6db7109a726f",
+    "candidatePose": {
+      "geometryFrame": "V33",
+      "eye": [
+        49.628437319612125,
+        1.0500000000000003,
+        39.377813437457064
+      ],
+      "yaw": -3.191951929261166,
+      "el": -0.08737098205865752,
+      "dist": 7.248782730748792,
+      "fovDeg": 81.15418891970828,
+      "rollDeg": -1.0646691897630514
+    },
+    "notes": "Provisional clear garden-path view matching the two gate-opening posts and distant T02. The low-held phone height is a fit estimate on the current flat ground, not a measured camera elevation. The dominant modeled path still crosses and curves differently from the source, so this remains needs work and is not counted good. Original camera and source photo are retained.",
+    "review": {
+      "date": "2026-11-16",
+      "quality": "needs_work",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "screenshot": "docs/qa/garden31-provisional-published-v157.jpg",
+      "clearanceMetres": 1.039,
+      "limits": [
+        "Large foreground crosspath and narrow straight continuation differ from source broad curved path",
+        "Ground slope and missing canopy remain unresolved"
+      ],
+      "publishedVersionChecked": 157
+    },
+    "fitEvidence": {
+      "standardProjection": false,
+      "fitAnchors": [
+        {
+          "name": "left fence opening post ground",
+          "worldV33": [
+            47.6,
+            0.0,
+            43.53217
+          ],
+          "sourceUV": [
+            0.303,
+            0.708
+          ],
+          "projectedUV": [
+            0.31082029938386163,
+            0.7043821925248415
+          ],
+          "errorPixels": [
+            12.512479014178624,
+            -4.341368970190196
+          ],
+          "errorPixelNorm": 13.244229521402547,
+          "fitWeight": 1
+        },
+        {
+          "name": "left post observed/partially obscured top",
+          "worldV33": [
+            47.6,
+            1.25,
+            43.53217
+          ],
+          "sourceUV": [
+            0.308,
+            0.5
+          ],
+          "projectedUV": [
+            0.3132902756002962,
+            0.5282068337266803
+          ],
+          "errorPixels": [
+            8.46444096047394,
+            33.84820047201637
+          ],
+          "errorPixelNorm": 34.89050638737074,
+          "fitWeight": 1
+        },
+        {
+          "name": "right fence opening post ground",
+          "worldV33": [
+            51.4,
+            0.0,
+            42.805142
+          ],
+          "sourceUV": [
+            0.767,
+            0.706
+          ],
+          "projectedUV": [
+            0.7666113571895137,
+            0.7351244047003183
+          ],
+          "errorPixels": [
+            -0.6218284967781429,
+            34.94928564038196
+          ],
+          "errorPixelNorm": 34.9548170850945,
+          "fitWeight": 1
+        },
+        {
+          "name": "right post observed/partially obscured top",
+          "worldV33": [
+            51.4,
+            1.25,
+            42.805142
+          ],
+          "sourceUV": [
+            0.762,
+            0.49
+          ],
+          "projectedUV": [
+            0.7548661336978437,
+            0.5097184723937713
+          ],
+          "errorPixels": [
+            -11.414186083450062,
+            23.662166872525603
+          ],
+          "errorPixelNorm": 26.27131106456001,
+          "fitWeight": 1
+        },
+        {
+          "name": "T02 right front fascia end",
+          "worldV33": [
+            55.70968,
+            3.03,
+            72.094617
+          ],
+          "sourceUV": [
+            0.604375,
+            0.525
+          ],
+          "projectedUV": [
+            0.6044750675472768,
+            0.5127592734993148
+          ],
+          "errorPixels": [
+            0.16010807564281748,
+            -14.688871800822234
+          ],
+          "errorPixelNorm": 14.689744360501194,
+          "fitWeight": 2
+        },
+        {
+          "name": "T02 right dark transom centre",
+          "worldV33": [
+            54.62968,
+            2.059,
+            72.738617
+          ],
+          "sourceUV": [
+            0.5925,
+            0.5379166666666667
+          ],
+          "projectedUV": [
+            0.588930642499336,
+            0.5310384227238633
+          ],
+          "errorPixels": [
+            -5.710972001062409,
+            -8.253892731364143
+          ],
+          "errorPixelNorm": 10.037028764419508,
+          "fitWeight": 2
+        }
+      ],
+      "holdoutAnchors": [
+        {
+          "name": "adjacent dark transom centre",
+          "worldV33": [
+            53.70968,
+            2.059,
+            72.738617
+          ],
+          "sourceUV": [
+            0.584375,
+            0.5375
+          ],
+          "projectedUV": [
+            0.5766453421609647,
+            0.5313678156116591
+          ],
+          "errorPixels": [
+            -12.36745254245637,
+            -7.358621266009013
+          ],
+          "errorPixelNorm": 14.391080200126417
+        },
+        {
+          "name": "right breeze-block centre",
+          "worldV33": [
+            54.62968,
+            2.56,
+            72.69
+          ],
+          "sourceUV": [
+            0.5925,
+            0.5325
+          ],
+          "projectedUV": [
+            0.5887867249318104,
+            0.5221468284811092
+          ],
+          "errorPixels": [
+            -5.941240109103418,
+            -12.423805822668976
+          ],
+          "errorPixelNorm": 13.771321111404045
+        },
+        {
+          "name": "adjacent breeze-block centre",
+          "worldV33": [
+            53.70968,
+            2.56,
+            72.69
+          ],
+          "sourceUV": [
+            0.584375,
+            0.5325
+          ],
+          "projectedUV": [
+            0.5764998968257754,
+            0.5224886718754481
+          ],
+          "errorPixels": [
+            -12.600165078759318,
+            -12.013593749462226
+          ],
+          "errorPixelNorm": 17.40949725836745
+        },
+        {
+          "name": "right long privacy-screen mint coping below the dark transom",
+          "worldV33": [
+            54.629682,
+            1.77,
+            71.454617
+          ],
+          "sourceUV": [
+            0.5925,
+            0.54
+          ],
+          "projectedUV": [
+            0.5917354735968534,
+            0.5355732061616747
+          ],
+          "errorPixels": [
+            -1.2232422450345837,
+            -5.312152605990406
+          ],
+          "errorPixelNorm": 5.45117298380522,
+          "identityLimit": "Coping depth/occlusion uncertain; this is a separate height consistency check, not a surveyed control."
+        }
+      ]
+    }
+  },
+  "oct26_a_baby": {
+    "reviewed": true,
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "oct26_a_baby",
+      "photoSha256": "f98e3ac3a0bd525588a770430ba325a3b795cda5b019427a0faac51bd8bc3a5e",
+      "photoTitle": "Block A \u00b7 Baby Class",
+      "eye": [
+        53.37990868183146,
+        1.4467022084350107,
+        16.430989750730575
+      ],
+      "yaw": -0.6424851157202589,
+      "el": 0.07129067455050518,
+      "dist": 8.523189800776766,
+      "fovDeg": 82,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T15:33:35.932Z",
+      "updatedAt": "2026-10-29T06:13:15.226Z",
+      "photoAspect": 1.3333333333333333,
+      "viewport": {
+        "width": 1393,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "f98e3ac3a0bd525588a770430ba325a3b795cda5b019427a0faac51bd8bc3a5e",
+    "candidatePose": {
+      "geometryFrame": "V33",
+      "eye": [
+        52.44,
+        1.9024002079497353,
+        16.89
+      ],
+      "yaw": -0.8416063585316642,
+      "el": -0.24346055464792848,
+      "dist": 8.523189800776766,
+      "fovDeg": 79.3407141728854,
+      "rollDeg": -2.348796884894669
+    },
+    "notes": "A1 threshold camera fitted after source-supported correction of the courtyard leaf hinge to the opposite jamb. The closed door body/glazing and opening are preserved; the asymmetric grille and handle mirror with the hinge (overall grille bounds change by 1 mm). Glass is on the photographed left of the near free stile; the opposite green reveal and far room anchor the view. The normal 88-degree open leaf is retained. Live and independent whole-frame review passed: near-left pane, opposite green arch, far windows and board frame reasonably. Rooflight appearance, roof steel and furnishing remain approximate model details. Door dimensions, roof members, furnishing and angle are photo-informed estimates. Original camera is retained.",
+    "review": {
+      "date": "2026-11-16",
+      "quality": "good",
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "sourceHingeIndependentlyReviewed": true,
+      "modelDetailRequired": "A1 high-Z courtyard hinge; May78 estimated partial angle40 only",
+      "priorDisplayPose": null,
+      "priorPass8TrialPose": {
+        "geometryFrame": "V33",
+        "eye": [
+          52.508252408530794,
+          1.928091134732309,
+          16.878902909336823
+        ],
+        "yaw": -0.8212591716989782,
+        "el": -0.2560259175504487,
+        "dist": 8.523189800776766,
+        "fovDeg": 82.53996809252071,
+        "rollDeg": -3.530512672922359
+      },
+      "screenshot": "docs/qa/baby88-final-published-v157.jpg",
+      "publishedVersionChecked": 157,
+      "clearanceMm": {
+        "blueLeaf": 47.79,
+        "glass": 96.31,
+        "reveal": 104.34
+      }
+    },
+    "fitEvidence": {
+      "standardProjection": false,
+      "weightedRms": 0.0224867,
+      "paneFreeStileHoldoutReviewed": true
+    }
+  },
+  "nursery78": {
+    "reviewed": true,
+    "originalRecord": {
+      "photoKey": "nursery78",
+      "photoSha256": "7b4fd48408d60ef045962cd1c52db561d1d8301ca8c2d2f62ddd4fc9c5eda52e",
+      "photoTitle": "Nursery classroom \u00b7 doorway view",
+      "eye": [
+        50.11786648540949,
+        1.1708858584928847,
+        32.92537889729656
+      ],
+      "yaw": -0.951204442336909,
+      "el": -0.025668064779475194,
+      "dist": 16.719658030041373,
+      "fovDeg": 70,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-23T08:01:18.240Z",
+      "updatedAt": "2026-10-23T08:02:20.236Z",
+      "photoAspect": 2.1658206429780034,
+      "viewport": {
+        "width": 2058,
+        "height": 950
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": false,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "7b4fd48408d60ef045962cd1c52db561d1d8301ca8c2d2f62ddd4fc9c5eda52e",
+    "candidatePose": {
+      "geometryFrame": "V33",
+      "eye": [
+        52.69156304632921,
+        2.017384764168298,
+        16.30444206144461
+      ],
+      "yaw": -0.8308756531340938,
+      "el": 0.013444135491362733,
+      "dist": 16.719658030041373,
+      "fovDeg": 57.15732456810048,
+      "rollDeg": 1.6746406886705592
+    },
+    "notes": "A1 threshold camera fitted after source-supported correction of the courtyard leaf hinge to the opposite jamb. The closed door body/glazing and opening are preserved; the asymmetric grille and handle mirror with the hinge (overall grille bounds change by 1 mm). Glass is on the photographed left of the near free stile; the opposite green reveal and far room anchor the view. The May doorway comparison uses an estimated 40-degree partial opening, restored to the prior setting on exit. Door dimensions, roof members, furnishing and angle are photo-informed estimates. Original camera is retained.",
+    "review": {
+      "date": "2026-11-16",
+      "quality": "good",
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "sourceHingeIndependentlyReviewed": true,
+      "modelDetailRequired": "A1 high-Z courtyard hinge; May78 estimated partial angle40 only",
+      "priorDisplayPose": {
+        "geometryFrame": "V33",
+        "eye": [
+          52.76,
+          1.55,
+          16.02
+        ],
+        "yaw": -0.8768285721671174,
+        "el": -0.058942821889293374,
+        "dist": 16.719658030041373,
+        "fovDeg": 57.54154294772794,
+        "rollDeg": 0
+      },
+      "screenshot": "docs/qa/nursery78-40-published-v157.jpg",
+      "publishedVersionChecked": 157,
+      "countChange": 0,
+      "clearanceMm": {
+        "blueLeaf": 216.51,
+        "glass": 235.32
+      }
+    },
+    "fitEvidence": {
+      "standardProjection": false,
+      "weightedRms": 0.02173346,
+      "paneFreeStileHoldoutReviewed": true
+    }
+  }
+}

@@ -1,0 +1,1086 @@
+{
+  "date": "2026-11-17",
+  "pass": 10,
+  "scope": "Current kitchen21 front camera, door handing and independent exterior-source checks",
+  "decision": {
+    "appCorrection": "Explicit outer-jamb kitchen double-door hinges with opposite physical sides of the front plane; scoped collision classification. Root-approved, tested.",
+    "camera": "Retain provisional pass7 camera; no new candidate passes all fixed post/window/roof holdouts. Root may inspect the corrected leaves with that existing pose.",
+    "quality": "Keep wa27_0021 needs_work until root whole-frame review. No good count change from this report.",
+    "geometry": "No roof/canopy/banana/shell/aperture dimensions or positions changed."
+  },
+  "sources": {
+    "wa27_0020": {
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "wa27_0020",
+        "photoSha256": "b933af454addc06145ae1f3adfb38ede09d8d84f5bdaef662cc03cb5ead1584b",
+        "photoTitle": "Current kitchen · garden side",
+        "eye": [
+          2.1017346352899953,
+          1.7089468700114194,
+          40.57077165278561
+        ],
+        "yaw": 2.9788992721907395,
+        "el": -0.02665711106332868,
+        "dist": 10.919698035676863,
+        "fovDeg": 75,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-28T15:44:17.722Z",
+        "updatedAt": "2026-10-28T15:44:17.723Z",
+        "photoAspect": 1.3333333333333333,
+        "viewport": {
+          "width": 1393,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceFile": "dist/assets/media/b933af454addc06145ae1f3adfb38ede09d8d84f5bdaef662cc03cb5ead1584b.jpg",
+      "actualSha256": "b933af454addc06145ae1f3adfb38ede09d8d84f5bdaef662cc03cb5ead1584b"
+    },
+    "wa27_0021": {
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "wa27_0021",
+        "photoSha256": "ff79e8ce34519ad0b3c63e74b9874f3d674c17f36cd08a10075ceb0f7622ab05",
+        "photoTitle": "Current kitchen · blue doors",
+        "eye": [
+          -14.009224318619225,
+          2.132643872621942,
+          41.23773250646852
+        ],
+        "yaw": -2.0302054078145204,
+        "el": 0.04837952388786371,
+        "dist": 8.946195761147592,
+        "fovDeg": 75,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-28T15:44:57.608Z",
+        "updatedAt": "2026-10-28T15:44:57.609Z",
+        "photoAspect": 0.75,
+        "viewport": {
+          "width": 784,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceFile": "dist/assets/media/ff79e8ce34519ad0b3c63e74b9874f3d674c17f36cd08a10075ceb0f7622ab05.jpg",
+      "actualSha256": "ff79e8ce34519ad0b3c63e74b9874f3d674c17f36cd08a10075ceb0f7622ab05"
+    },
+    "wa27_0023": {
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "wa27_0023",
+        "photoSha256": "83bd62dda232f1fbbe5d08650e0211d0a547e75925f0b3dd2fc964b706eb82b9",
+        "photoTitle": "Current kitchen · side entrance",
+        "eye": [
+          -15.090558678191943,
+          2.264458177724437,
+          53.019876570777264
+        ],
+        "yaw": -1.676196326794896,
+        "el": 0.19098474258739662,
+        "dist": 3.5003571246374277,
+        "fovDeg": 75,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-28T15:45:42.943Z",
+        "updatedAt": "2026-10-29T15:15:50.219Z",
+        "photoAspect": 0.75,
+        "viewport": {
+          "width": 784,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceFile": "dist/assets/media/83bd62dda232f1fbbe5d08650e0211d0a547e75925f0b3dd2fc964b706eb82b9.jpg",
+      "actualSha256": "83bd62dda232f1fbbe5d08650e0211d0a547e75925f0b3dd2fc964b706eb82b9"
+    },
+    "wa27_0024": {
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "wa27_0024",
+        "photoSha256": "32eb81a88e9c02df3b42731ecb046df6ac002a5cea21040082a524ef81096b2c",
+        "photoTitle": "Current kitchen · fence passage",
+        "eye": [
+          -0.9732593053205678,
+          1.7263783606197072,
+          54.61143576007437
+        ],
+        "yaw": 1.509954227601746,
+        "el": 0.0684,
+        "dist": 1.117513887927348,
+        "fovDeg": 75,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-28T15:46:02.991Z",
+        "updatedAt": "2026-10-28T15:46:02.992Z",
+        "photoAspect": 0.75,
+        "viewport": {
+          "width": 784,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceFile": "dist/assets/media/32eb81a88e9c02df3b42731ecb046df6ac002a5cea21040082a524ef81096b2c.jpg",
+      "actualSha256": "32eb81a88e9c02df3b42731ecb046df6ac002a5cea21040082a524ef81096b2c"
+    },
+    "wa27_0026": {
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "wa27_0026",
+        "photoSha256": "3ff272005014bcaee440cb63c12211cc3e5656f1b4284a642e548ef01bd39d21",
+        "photoTitle": "Garden · kitchen approach",
+        "eye": [
+          26.306866605969525,
+          1.8771051154654046,
+          41.70213682765706
+        ],
+        "yaw": 1.7864974355881778,
+        "el": 0.0021011248481494008,
+        "dist": 36.69709216295914,
+        "fovDeg": 75,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-28T15:46:48.582Z",
+        "updatedAt": "2026-10-28T15:46:48.583Z",
+        "photoAspect": 0.75,
+        "viewport": {
+          "width": 784,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceFile": "dist/assets/media/3ff272005014bcaee440cb63c12211cc3e5656f1b4284a642e548ef01bd39d21.jpg",
+      "actualSha256": "3ff272005014bcaee440cb63c12211cc3e5656f1b4284a642e548ef01bd39d21"
+    },
+    "wa27_0027": {
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "wa27_0027",
+        "photoSha256": "b7db57ad1f814a985f7cf3d65b3486663f2120a062993d5c0ad2dd0d31d05df8",
+        "photoTitle": "Current kitchen · garden context",
+        "eye": [
+          11.760175345534439,
+          2.006131713152445,
+          42.26612427823408
+        ],
+        "yaw": 1.9621046033699727,
+        "el": 0.010434920687248724,
+        "dist": 19.754386280617396,
+        "fovDeg": 75,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-28T15:47:06.275Z",
+        "updatedAt": "2026-10-28T15:47:06.276Z",
+        "photoAspect": 1.3333333333333333,
+        "viewport": {
+          "width": 1393,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceFile": "dist/assets/media/b7db57ad1f814a985f7cf3d65b3486663f2120a062993d5c0ad2dd0d31d05df8.jpg",
+      "actualSha256": "b7db57ad1f814a985f7cf3d65b3486663f2120a062993d5c0ad2dd0d31d05df8"
+    },
+    "p_0518_0040": {
+      "originalRecord": {
+        "photoKey": "p_0518_0040",
+        "photoSha256": "85f9e15cd7c5d36f8d53a0478126a3bdf65f2ebfb69a04a856249eb8ff1eaf48",
+        "photoTitle": "Kitchen frontage · 0518-0040",
+        "eye": [
+          58.59780934015345,
+          1.5304162727750814,
+          -5.500003582485102
+        ],
+        "yaw": 2.8883065367328067,
+        "el": -0.11030933532714844,
+        "dist": 10.624296123827493,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-25T19:07:20.539Z",
+        "updatedAt": "2026-10-25T19:07:20.540Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceFile": "dist/assets/media/85f9e15cd7c5d36f8d53a0478126a3bdf65f2ebfb69a04a856249eb8ff1eaf48.jpg",
+      "actualSha256": "85f9e15cd7c5d36f8d53a0478126a3bdf65f2ebfb69a04a856249eb8ff1eaf48"
+    },
+    "p_0518_0042": {
+      "originalRecord": {
+        "photoKey": "p_0518_0042",
+        "photoSha256": "2f4af2040f3cedcf2d928e84779acd469f889db744f49cd1e53ad221b6e303e1",
+        "photoTitle": "Kitchen frontage / approach · 0518-0042",
+        "eye": [
+          59.29009997214203,
+          1.6767537666611325,
+          -4.711266789898869
+        ],
+        "yaw": 2.752629929982323,
+        "el": -0.09976760559082014,
+        "dist": 10.273331645048493,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-25T19:07:57.377Z",
+        "updatedAt": "2026-10-25T19:07:57.378Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceFile": "dist/assets/media/2f4af2040f3cedcf2d928e84779acd469f889db744f49cd1e53ad221b6e303e1.jpg",
+      "actualSha256": "2f4af2040f3cedcf2d928e84779acd469f889db744f49cd1e53ad221b6e303e1"
+    }
+  },
+  "sourceIdentity": {
+    "currentKitchen": [
+      "wa27_0020",
+      "wa27_0021",
+      "wa27_0023",
+      "wa27_0024",
+      "wa27_0026",
+      "wa27_0027"
+    ],
+    "formerKitchen": [
+      "p_0518_0040",
+      "p_0518_0042"
+    ],
+    "formerKitchenEvidence": [
+      "0040/0042 have KITCHEN lettering over a single central blue door between two windows, a left shelf recess and separate tank; current21 has double leaves, one closed front shutter and a long separate canopy.",
+      "0040/0042 raw source eyes x58.6..59.3,z−5.5..−4.71 place their view at the Block A/storage end, distinct from current forest kitchen x−11.57..−1.47,z45.18..54.08.",
+      "Actual catalogue entity kitchen/view v17Kitchen is the former kitchen/storage; current kitchen uses kitchenForest. Existing catalogue titles remain historically ambiguous rather than entity-wrong."
+    ],
+    "captionRecommendation": {
+      "p_0518_0040": "Former kitchen / storage · frontage · 0518-0040",
+      "p_0518_0042": "Former kitchen / storage · approach · 0518-0042"
+    },
+    "preserve": [
+      "Entity kitchen, view v17Kitchen and support category for0040/0042",
+      "Every raw original calibration title/record",
+      "Current kitchen20/21/23/24/26/27 source identity"
+    ]
+  },
+  "catalogueBaseline": {
+    "p_0518_0040": {
+      "pose": {
+        "geometryFrame": "V33",
+        "photoKey": "p_0518_0040",
+        "photoSha256": "85f9e15cd7c5d36f8d53a0478126a3bdf65f2ebfb69a04a856249eb8ff1eaf48",
+        "photoTitle": "Kitchen frontage · 0518-0040",
+        "eye": [
+          61.28151837279812,
+          1.5304162727750814,
+          -5.500003582485102
+        ],
+        "yaw": 2.888306536732806,
+        "el": -0.11030933532714844,
+        "dist": 10.624296123827493,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-25T19:07:20.539Z",
+        "updatedAt": "2026-11-17T05:57:31.063Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 1200,
+          "height": 800
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "catalog": {
+        "key": "p_0518_0040",
+        "title": "Kitchen frontage · 0518-0040",
+        "description": "kitchen frontage",
+        "filename": "IMG-20260518-WA0040.jpg",
+        "date": "2026-05-18",
+        "sourceKind": "photo-original",
+        "originalReviewed": false,
+        "sha256": "85f9e15cd7c5d36f8d53a0478126a3bdf65f2ebfb69a04a856249eb8ff1eaf48",
+        "width": 2560,
+        "height": 1182,
+        "aspect": 2.1658206429780034,
+        "view": "v17Kitchen",
+        "entity": "kitchen",
+        "categories": [
+          "support"
+        ],
+        "source": {
+          "omitted": true
+        },
+        "registerConfidence": "MEDIUM"
+      },
+      "defaults": {
+        "view": "v17Kitchen",
+        "entity": "kitchen"
+      },
+      "meta": {
+        "sha256": "85f9e15cd7c5d36f8d53a0478126a3bdf65f2ebfb69a04a856249eb8ff1eaf48",
+        "width": 2560,
+        "height": 1182,
+        "aspect": 2.1658206429780034,
+        "title": "Kitchen frontage · 0518-0040",
+        "originalFilename": "IMG-20260518-WA0040.jpg",
+        "sourceFileId": "private-source-omitted"
+      },
+      "reference": {
+        "key": "p_0518_0040",
+        "title": "Kitchen frontage · 0518-0040",
+        "caption": "IMG-20260518-WA0040.jpg · original source photograph, 2026-05-18. kitchen frontage. The starting camera is approximate; adjust it and save the view.",
+        "data": "",
+        "src": "assets/media/85f9e15cd7c5d36f8d53a0478126a3bdf65f2ebfb69a04a856249eb8ff1eaf48.jpg"
+      }
+    },
+    "p_0518_0042": {
+      "pose": {
+        "geometryFrame": "V33",
+        "photoKey": "p_0518_0042",
+        "photoSha256": "2f4af2040f3cedcf2d928e84779acd469f889db744f49cd1e53ad221b6e303e1",
+        "photoTitle": "Kitchen frontage / approach · 0518-0042",
+        "eye": [
+          61.9738090047867,
+          1.6767537666611325,
+          -4.711266789898869
+        ],
+        "yaw": 2.752629929982323,
+        "el": -0.09976760559082014,
+        "dist": 10.273331645048493,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-25T19:07:57.377Z",
+        "updatedAt": "2026-11-17T05:57:31.082Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 1200,
+          "height": 800
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "catalog": {
+        "key": "p_0518_0042",
+        "title": "Kitchen frontage / approach · 0518-0042",
+        "description": "kitchen frontage / approach",
+        "filename": "IMG-20260518-WA0042.jpg",
+        "date": "2026-05-18",
+        "sourceKind": "photo-original",
+        "originalReviewed": false,
+        "sha256": "2f4af2040f3cedcf2d928e84779acd469f889db744f49cd1e53ad221b6e303e1",
+        "width": 2560,
+        "height": 1182,
+        "aspect": 2.1658206429780034,
+        "view": "v17Kitchen",
+        "entity": "kitchen",
+        "categories": [
+          "support"
+        ],
+        "source": {
+          "omitted": true
+        },
+        "registerConfidence": "MEDIUM"
+      },
+      "defaults": {
+        "view": "v17Kitchen",
+        "entity": "kitchen"
+      },
+      "meta": {
+        "sha256": "2f4af2040f3cedcf2d928e84779acd469f889db744f49cd1e53ad221b6e303e1",
+        "width": 2560,
+        "height": 1182,
+        "aspect": 2.1658206429780034,
+        "title": "Kitchen frontage / approach · 0518-0042",
+        "originalFilename": "IMG-20260518-WA0042.jpg",
+        "sourceFileId": "private-source-omitted"
+      },
+      "reference": {
+        "key": "p_0518_0042",
+        "title": "Kitchen frontage / approach · 0518-0042",
+        "caption": "IMG-20260518-WA0042.jpg · original source photograph, 2026-05-18. kitchen frontage / approach. The starting camera is approximate; adjust it and save the view.",
+        "data": "",
+        "src": "assets/media/2f4af2040f3cedcf2d928e84779acd469f889db744f49cd1e53ad221b6e303e1.jpg"
+      }
+    }
+  },
+  "doorEvidence": {
+    "diagnostic": "docs/qa/pass10-kitchen21-door-crop.jpg",
+    "cropBoxOriginalPixels": [
+      0,
+      900,
+      700,
+      1800
+    ],
+    "observations": [
+      "The left leaf carries the visible brass latch on its near free stile; its free edge extends in front of the closed blue shutter while the hinge is at the opening’s left jamb.",
+      "The right glazed leaf is recessed relative to the right jamb; exact opening angle is not measured.",
+      "Existing generic V53 code pivoted both closed horizontal leaves at their low-X bounds and +90degrees, so right hinged at the opening middle and both moved into the kitchen."
+    ],
+    "closedBounds": {
+      "L": [
+        -6.71999979019165,
+        0.029999999329447746,
+        45.04999923706055,
+        -5.840000152587891,
+        2.1500000953674316,
+        45.119998931884766
+      ],
+      "R": [
+        -5.800000190734863,
+        0.029999999329447746,
+        45.04999923706055,
+        -4.920000076293945,
+        2.1500000953674316,
+        45.119998931884766
+      ]
+    },
+    "implementedHingesAndAngle": {
+      "L": {
+        "hinge": [
+          -6.71999979019165,
+          45.084999084472656
+        ],
+        "closedBounds": [
+          -6.71999979019165,
+          0.029999999329447746,
+          45.04999923706055,
+          -5.840000152587891,
+          2.1500000953674316,
+          45.119998931884766
+        ],
+        "openBounds": [
+          -6.754978179931641,
+          0.029999999329447746,
+          44.204315185546875,
+          -6.6543097496032715,
+          2.1500000953674316,
+          45.086219787597656
+        ]
+      },
+      "R": {
+        "hinge": [
+          -4.920000076293945,
+          45.084999084472656
+        ],
+        "closedBounds": [
+          -5.800000190734863,
+          0.029999999329447746,
+          45.04999923706055,
+          -4.920000076293945,
+          2.1500000953674316,
+          45.119998931884766
+        ],
+        "openBounds": [
+          -4.985690116882324,
+          0.029999999329447746,
+          45.083778381347656,
+          -4.885021686553955,
+          2.1500000953674316,
+          45.96568298339844
+        ]
+      }
+    },
+    "angleStatus": "−88degrees is a representative open state, not a source measurement. Closed parts and opening are untouched.",
+    "barrierIssue": "Original generic DOOR IDs were absent from the architectural walking classifier. The added hopeDoorKey /^kitchen-double-[LR]$/ branch includes only these physical leaves."
+  },
+  "functionalTest": {
+    "command": "node tools/test_kitchen_double_handing_pass10.cjs",
+    "result": "passed",
+    "report": "tools/pass10_kitchen_door_runtime_check.json",
+    "checks": [
+      "All14 original closed buffers exact; aperture unchanged",
+      "Rigid transformed positions and normals; original winding/normal signs preserved",
+      "L outside/right inside from outer jambs",
+      "Both closed and open leaves block walking, usable doorway centre stays clear",
+      "Unrelated architectural barriers unchanged",
+      "Prior left/right combinations, same-photo manual choices, side-photo switch and exit restoration",
+      "Every source photo hash and saved camera record unchanged"
+    ]
+  },
+  "cameraTrials": {
+    "status": "Unaccepted; do not install from numeric residual alone",
+    "method": "Joint fixed shutter-right head/sill, aperture heads, middle and far posts, far canopy tip; unfit main-roof endpoint held out. Manual source points approximate. Established mirror projection standard=false at1536x2048.",
+    "roll8": {
+      "pose": {
+        "geometryFrame": "V33",
+        "eye": [
+          -10.988198853272495,
+          1.2977183289508438,
+          43.167982686656266
+        ],
+        "yaw": -1.715692225023709,
+        "el": -0.14550211731931376,
+        "fovDeg": 84.96600629816311,
+        "rollDeg": -7.999999999999999,
+        "dist": 8.946195761147592
+      },
+      "rmsPxPerCoordinate": 42.322598249407704,
+      "activeBounds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -1
+      ],
+      "fit": [
+        {
+          "name": "windowR_head",
+          "world": [
+            -8.38,
+            1.92,
+            45.085
+          ],
+          "sourcePx": [
+            194,
+            1004
+          ],
+          "projectedPx": [
+            180.28304867015217,
+            1028.665380489252
+          ]
+        },
+        {
+          "name": "windowR_sill",
+          "world": [
+            -8.38,
+            1.05,
+            45.085
+          ],
+          "sourcePx": [
+            205,
+            1388
+          ],
+          "projectedPx": [
+            201.712904986625,
+            1370.3198191581184
+          ]
+        },
+        {
+          "name": "door_left_head",
+          "world": [
+            -6.72,
+            2.15,
+            45.18
+          ],
+          "sourcePx": [
+            405,
+            1040
+          ],
+          "projectedPx": [
+            429.9704014372607,
+            1025.0610554260315
+          ]
+        },
+        {
+          "name": "door_right_head",
+          "world": [
+            -4.92,
+            2.15,
+            45.18
+          ],
+          "sourcePx": [
+            593,
+            1086
+          ],
+          "projectedPx": [
+            575.3831142959225,
+            1063.4157969909015
+          ]
+        },
+        {
+          "name": "middle_post_top",
+          "world": [
+            -6.6,
+            2.63,
+            43.98
+          ],
+          "sourcePx": [
+            559,
+            839
+          ],
+          "projectedPx": [
+            704.4577745027898,
+            868.2635054305487
+          ]
+        },
+        {
+          "name": "far_post_top",
+          "world": [
+            -1.47,
+            2.63,
+            43.98
+          ],
+          "sourcePx": [
+            845,
+            1016
+          ],
+          "projectedPx": [
+            834.6876546035824,
+            1022.1768769431108
+          ]
+        },
+        {
+          "name": "far_post_base",
+          "world": [
+            -1.47,
+            0,
+            43.98
+          ],
+          "sourcePx": [
+            844,
+            1322
+          ],
+          "projectedPx": [
+            881.2315614989533,
+            1333.710926386785
+          ]
+        },
+        {
+          "name": "canopy_far_outer",
+          "world": [
+            -1.12,
+            2.63,
+            43.85
+          ],
+          "sourcePx": [
+            907,
+            1040
+          ],
+          "projectedPx": [
+            853.1934719986665,
+            1024.718645951049
+          ]
+        }
+      ],
+      "holdouts": [
+        {
+          "name": "main_roof_far_front",
+          "world": [
+            -1.07,
+            2.95,
+            44.78
+          ],
+          "sourcePx": [
+            797,
+            874
+          ],
+          "projectedPx": [
+            747.543954558213,
+            1007.1197554388908
+          ]
+        }
+      ]
+    },
+    "roll3": {
+      "pose": {
+        "geometryFrame": "V33",
+        "eye": [
+          -11.225605358884257,
+          1.5249749282605864,
+          43.01353990754423
+        ],
+        "yaw": -1.7333786934767559,
+        "el": -0.11296413337258893,
+        "fovDeg": 83.17182666465943,
+        "rollDeg": -2.9999999999999996,
+        "dist": 8.946195761147592
+      },
+      "rmsPxPerCoordinate": 45.19560569455565,
+      "activeBounds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -1
+      ],
+      "fit": [
+        {
+          "name": "windowR_head",
+          "world": [
+            -8.38,
+            1.92,
+            45.085
+          ],
+          "sourcePx": [
+            194,
+            1004
+          ],
+          "projectedPx": [
+            191.24482578423115,
+            1040.3025429133204
+          ]
+        },
+        {
+          "name": "windowR_sill",
+          "world": [
+            -8.38,
+            1.05,
+            45.085
+          ],
+          "sourcePx": [
+            205,
+            1388
+          ],
+          "projectedPx": [
+            189.8258010030886,
+            1365.3240387793276
+          ]
+        },
+        {
+          "name": "door_left_head",
+          "world": [
+            -6.72,
+            2.15,
+            45.18
+          ],
+          "sourcePx": [
+            405,
+            1040
+          ],
+          "projectedPx": [
+            431.404580701073,
+            1022.4517103010345
+          ]
+        },
+        {
+          "name": "door_right_head",
+          "world": [
+            -4.92,
+            2.15,
+            45.18
+          ],
+          "sourcePx": [
+            593,
+            1086
+          ],
+          "projectedPx": [
+            574.0820672902491,
+            1055.15071588631
+          ]
+        },
+        {
+          "name": "middle_post_top",
+          "world": [
+            -6.6,
+            2.63,
+            43.98
+          ],
+          "sourcePx": [
+            559,
+            839
+          ],
+          "projectedPx": [
+            711.8521580581648,
+            891.1735939486202
+          ]
+        },
+        {
+          "name": "far_post_top",
+          "world": [
+            -1.47,
+            2.63,
+            43.98
+          ],
+          "sourcePx": [
+            845,
+            1016
+          ],
+          "projectedPx": [
+            841.2273279790069,
+            1020.7305217136771
+          ]
+        },
+        {
+          "name": "far_post_base",
+          "world": [
+            -1.47,
+            0,
+            43.98
+          ],
+          "sourcePx": [
+            844,
+            1322
+          ],
+          "projectedPx": [
+            860.0277770245239,
+            1335.9833415908051
+          ]
+        },
+        {
+          "name": "canopy_far_outer",
+          "world": [
+            -1.12,
+            2.63,
+            43.85
+          ],
+          "sourcePx": [
+            907,
+            1040
+          ],
+          "projectedPx": [
+            860.0830964563856,
+            1023.8792591023213
+          ]
+        }
+      ],
+      "holdouts": [
+        {
+          "name": "main_roof_far_front",
+          "world": [
+            -1.07,
+            2.95,
+            44.78
+          ],
+          "sourcePx": [
+            797,
+            874
+          ],
+          "projectedPx": [
+            755.5244387994009,
+            996.4365278297332
+          ]
+        }
+      ]
+    },
+    "blockingEvidence": [
+      "Both fits hit their negative roll bound.",
+      "Roll3 fit places the middle post top atx711.85px instead of559px, despite reasonably fitting shutter/aperture heads.",
+      "Roll3 main-roof endpoint holdout is(755.52,996.44) versus approximate source(797,874).",
+      "Exact roof-end correspondence is visually inferred, so its residual alone cannot establish a structural dimension change.",
+      "The near-camera fit moves behind much of the foreground banana row but does not resolve the fixed architectural disagreement."
+    ]
+  },
+  "bananaReview": {
+    "inventory": [
+      {
+        "id": "KITCHEN-BANANA-1",
+        "x": -15.3,
+        "z": 46.65,
+        "height": 3.3,
+        "positionBasis": "Approximate photo-informed placement, shifted 3 m west as requested; not surveyed"
+      },
+      {
+        "id": "KITCHEN-BANANA-2",
+        "x": -15.3,
+        "z": 49.05,
+        "height": 3.6,
+        "positionBasis": "Approximate photo-informed placement, shifted 3 m west as requested; not surveyed"
+      },
+      {
+        "id": "KITCHEN-BANANA-3",
+        "x": -15.3,
+        "z": 51.25,
+        "height": 3.2,
+        "positionBasis": "Approximate photo-informed placement, shifted 3 m west as requested; not surveyed"
+      },
+      {
+        "id": "KITCHEN-BANANA-4",
+        "x": -14.85,
+        "z": 39.85,
+        "height": 3.6,
+        "positionBasis": "Approximate photo-informed placement, shifted 3 m west as requested; not surveyed"
+      },
+      {
+        "id": "KITCHEN-BANANA-5",
+        "x": -12.15,
+        "z": 40.2,
+        "height": 3.9,
+        "positionBasis": "Approximate photo-informed placement, shifted 3 m west as requested; not surveyed"
+      },
+      {
+        "id": "KITCHEN-BANANA-6",
+        "x": -9.2,
+        "z": 40.35,
+        "height": 3.5,
+        "positionBasis": "Approximate photo-informed placement, shifted 3 m west as requested; not surveyed"
+      },
+      {
+        "id": "KITCHEN-BANANA-7",
+        "x": -6.25,
+        "z": 40.7,
+        "height": 3.2,
+        "positionBasis": "Approximate photo-informed placement, shifted 3 m west as requested; not surveyed"
+      }
+    ],
+    "evidence": [
+      "Banana clumps beside the west boundary are visible in current side-entry23 and passage24.",
+      "Those sources do not uniquely establish the seven representative front/west clump centres or a specific relocation/scale factor.",
+      "The current code explicitly records a user-requested3m west shift; no plant positions should be undone merely to clear camera21."
+    ],
+    "decision": "No banana relocation, pruning or scaling from these views."
+  },
+  "limits": [
+    "Photo states and camera fit are illustrative, not surveyed set-out.",
+    "Current roof/canopy and front-wall opening relationships remain approximate.",
+    "0040/0042 must not be used as current-kitchen multi-view corroboration."
+  ]
+}

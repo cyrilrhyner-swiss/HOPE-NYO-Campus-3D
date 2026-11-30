@@ -1,0 +1,1885 @@
+{
+  "sourceVersion": 99,
+  "sourceCommit": "d257cb542bcfb575fa46912a83be9b78f82a5d8b",
+  "date": "2026-11-02",
+  "implementation": "SciPy 1.17.0",
+  "photos": {
+    "oct26_a_overview": {
+      "photoSha256": "72f52d03c7b978e98fea09df712e213edc1fb97f7a13fe9028413477b67ba187",
+      "sourceEvidence": "tools/photo_fit_block_a_pilot.json",
+      "previousPose": {
+        "eye": [
+          29.523567705243355,
+          1.2289557269189453,
+          17.959593471390075
+        ],
+        "yaw": -1.4883588450773542,
+        "el": -0.15128041932532474,
+        "dist": 11.710649790945443,
+        "fovDeg": 85,
+        "rollDeg": -0.16041613382309886
+      },
+      "candidatePose": {
+        "eye": [
+          25.02450196917318,
+          1.65,
+          19.26819186514181
+        ],
+        "yaw": -1.4534231217589508,
+        "el": -0.11149520138702727,
+        "dist": 11.710649790945443,
+        "fovDeg": 75.0,
+        "rollDeg": -0.08918869096641474
+      },
+      "recommendedPose": {
+        "eye": [
+          25.02450196917318,
+          1.65,
+          19.26819186514181
+        ],
+        "yaw": -1.4534231217589508,
+        "el": -0.11149520138702727,
+        "dist": 11.710649790945443,
+        "fovDeg": 75.0,
+        "rollDeg": -0.08918869096641474
+      },
+      "recommendation": "Accept a further balanced overview trial after checking courtyard placement and full-photo overlay.",
+      "previousScores": {
+        "fit": {
+          "rmsPixels": 15.186840512086702,
+          "meanPixels": 11.365666986268547,
+          "maxPixels": 38.4448449625019,
+          "rms": 0.01265570042673892,
+          "max": 0.032037370802084915,
+          "residuals": [
+            {
+              "label": "W0 upper-left",
+              "projectedPixels": [
+                285.01617506542897,
+                666.292940485968
+              ],
+              "deltaPixels": [
+                6.016175065428975,
+                -3.7070595140320073
+              ],
+              "errorPixels": 7.066587058719687
+            },
+            {
+              "label": "W0 upper-right",
+              "projectedPixels": [
+                354.87137684805737,
+                666.3836728355104
+              ],
+              "deltaPixels": [
+                3.871376848057384,
+                -3.616327164489608
+              ],
+              "errorPixels": 5.29767693053287
+            },
+            {
+              "label": "W0 lower-left",
+              "projectedPixels": [
+                280.1361392373745,
+                708.611069917727
+              ],
+              "deltaPixels": [
+                1.1361392373745005,
+                2.6110699177269936
+              ],
+              "errorPixels": 2.847542533828206
+            },
+            {
+              "label": "W0 lower-right",
+              "projectedPixels": [
+                350.7038612598545,
+                708.3528477789434
+              ],
+              "deltaPixels": [
+                -0.2961387401454907,
+                2.352847778943401
+              ],
+              "errorPixels": 2.3714111461941503
+            },
+            {
+              "label": "W2 upper-left",
+              "projectedPixels": [
+                583.6796773227001,
+                665.4682603468384
+              ],
+              "deltaPixels": [
+                -2.320322677300002,
+                -3.531739653161603
+              ],
+              "errorPixels": 4.225764108951976
+            },
+            {
+              "label": "W2 upper-right",
+              "projectedPixels": [
+                646.6630259040359,
+                665.5593437237056
+              ],
+              "deltaPixels": [
+                8.663025904035848,
+                -3.440656276294396
+              ],
+              "errorPixels": 9.321273165485504
+            },
+            {
+              "label": "W2 lower-left",
+              "projectedPixels": [
+                581.7007840442286,
+                707.7077422091705
+              ],
+              "deltaPixels": [
+                -4.299215955771363,
+                6.707742209170631
+              ],
+              "errorPixels": 7.967249423674922
+            },
+            {
+              "label": "W2 lower-right",
+              "projectedPixels": [
+                645.3047910373122,
+                707.4734557859942
+              ],
+              "deltaPixels": [
+                7.304791037312164,
+                6.47345578599432
+              ],
+              "errorPixels": 9.760409925408844
+            },
+            {
+              "label": "W5 upper-left",
+              "projectedPixels": [
+                895.8744607535158,
+                663.4601692507124
+              ],
+              "deltaPixels": [
+                -15.125539246484188,
+                -4.539830749287521
+              ],
+              "errorPixels": 15.792149971714109
+            },
+            {
+              "label": "W5 upper-right",
+              "projectedPixels": [
+                959.7998461164808,
+                663.5724652637107
+              ],
+              "deltaPixels": [
+                3.799846116480765,
+                -4.42753473628934
+              ],
+              "errorPixels": 5.834543199770027
+            },
+            {
+              "label": "W5 lower-left",
+              "projectedPixels": [
+                896.8656137768155,
+                703.4981140764704
+              ],
+              "deltaPixels": [
+                -14.134386223184414,
+                3.4981140764704044
+              ],
+              "errorPixels": 14.560826762177543
+            },
+            {
+              "label": "W5 lower-right",
+              "projectedPixels": [
+                961.3653527604843,
+                703.2853574442452
+              ],
+              "deltaPixels": [
+                5.365352760484221,
+                3.285357444245074
+              ],
+              "errorPixels": 6.291310179993685
+            },
+            {
+              "label": "Veranda front roof left tip",
+              "projectedPixels": [
+                168.85612357039798,
+                640.6328127294777
+              ],
+              "deltaPixels": [
+                -29.14387642960201,
+                -3.3671872705222317
+              ],
+              "errorPixels": 29.33774843880625
+            },
+            {
+              "label": "Veranda front roof right tip",
+              "projectedPixels": [
+                1050.031354556179,
+                644.3766402557718
+              ],
+              "deltaPixels": [
+                38.03135455617905,
+                -5.623359744228207
+              ],
+              "errorPixels": 38.4448449625019
+            }
+          ]
+        },
+        "windowFit": {
+          "rmsPixels": 8.613227031259946,
+          "meanPixels": 7.611395367204293,
+          "maxPixels": 15.792149971714109,
+          "rms": 0.007177689192716621,
+          "max": 0.013160124976428423,
+          "residuals": [
+            {
+              "label": "W0 upper-left",
+              "projectedPixels": [
+                285.01617506542897,
+                666.292940485968
+              ],
+              "deltaPixels": [
+                6.016175065428975,
+                -3.7070595140320073
+              ],
+              "errorPixels": 7.066587058719687
+            },
+            {
+              "label": "W0 upper-right",
+              "projectedPixels": [
+                354.87137684805737,
+                666.3836728355104
+              ],
+              "deltaPixels": [
+                3.871376848057384,
+                -3.616327164489608
+              ],
+              "errorPixels": 5.29767693053287
+            },
+            {
+              "label": "W0 lower-left",
+              "projectedPixels": [
+                280.1361392373745,
+                708.611069917727
+              ],
+              "deltaPixels": [
+                1.1361392373745005,
+                2.6110699177269936
+              ],
+              "errorPixels": 2.847542533828206
+            },
+            {
+              "label": "W0 lower-right",
+              "projectedPixels": [
+                350.7038612598545,
+                708.3528477789434
+              ],
+              "deltaPixels": [
+                -0.2961387401454907,
+                2.352847778943401
+              ],
+              "errorPixels": 2.3714111461941503
+            },
+            {
+              "label": "W2 upper-left",
+              "projectedPixels": [
+                583.6796773227001,
+                665.4682603468384
+              ],
+              "deltaPixels": [
+                -2.320322677300002,
+                -3.531739653161603
+              ],
+              "errorPixels": 4.225764108951976
+            },
+            {
+              "label": "W2 upper-right",
+              "projectedPixels": [
+                646.6630259040359,
+                665.5593437237056
+              ],
+              "deltaPixels": [
+                8.663025904035848,
+                -3.440656276294396
+              ],
+              "errorPixels": 9.321273165485504
+            },
+            {
+              "label": "W2 lower-left",
+              "projectedPixels": [
+                581.7007840442286,
+                707.7077422091705
+              ],
+              "deltaPixels": [
+                -4.299215955771363,
+                6.707742209170631
+              ],
+              "errorPixels": 7.967249423674922
+            },
+            {
+              "label": "W2 lower-right",
+              "projectedPixels": [
+                645.3047910373122,
+                707.4734557859942
+              ],
+              "deltaPixels": [
+                7.304791037312164,
+                6.47345578599432
+              ],
+              "errorPixels": 9.760409925408844
+            },
+            {
+              "label": "W5 upper-left",
+              "projectedPixels": [
+                895.8744607535158,
+                663.4601692507124
+              ],
+              "deltaPixels": [
+                -15.125539246484188,
+                -4.539830749287521
+              ],
+              "errorPixels": 15.792149971714109
+            },
+            {
+              "label": "W5 upper-right",
+              "projectedPixels": [
+                959.7998461164808,
+                663.5724652637107
+              ],
+              "deltaPixels": [
+                3.799846116480765,
+                -4.42753473628934
+              ],
+              "errorPixels": 5.834543199770027
+            },
+            {
+              "label": "W5 lower-left",
+              "projectedPixels": [
+                896.8656137768155,
+                703.4981140764704
+              ],
+              "deltaPixels": [
+                -14.134386223184414,
+                3.4981140764704044
+              ],
+              "errorPixels": 14.560826762177543
+            },
+            {
+              "label": "W5 lower-right",
+              "projectedPixels": [
+                961.3653527604843,
+                703.2853574442452
+              ],
+              "deltaPixels": [
+                5.365352760484221,
+                3.285357444245074
+              ],
+              "errorPixels": 6.291310179993685
+            }
+          ]
+        },
+        "holdout": {
+          "rmsPixels": 8.723456166326674,
+          "meanPixels": 7.97712576329112,
+          "maxPixels": 14.1724435137503,
+          "rms": 0.007269546805272228,
+          "max": 0.011810369594791916,
+          "residuals": [
+            {
+              "label": "W1 upper-left",
+              "projectedPixels": [
+                398.65768327919125,
+                666.1010652289043
+              ],
+              "deltaPixels": [
+                -2.342316720808757,
+                -3.8989347710956856
+              ],
+              "errorPixels": 4.548421700968288
+            },
+            {
+              "label": "W1 lower-right",
+              "projectedPixels": [
+                464.1571370195349,
+                707.9428491213923
+              ],
+              "deltaPixels": [
+                -2.8428629804650996,
+                2.9428491213923547
+              ],
+              "errorPixels": 4.091727126407462
+            },
+            {
+              "label": "W3 upper-left",
+              "projectedPixels": [
+                693.9385554096059,
+                665.3962446356913
+              ],
+              "deltaPixels": [
+                9.938555409605954,
+                -3.603755364308592
+              ],
+              "errorPixels": 10.571751811104473
+            },
+            {
+              "label": "W3 lower-right",
+              "projectedPixels": [
+                753.0397554517796,
+                705.5518404973692
+              ],
+              "deltaPixels": [
+                13.039755451779556,
+                5.551840497369165
+              ],
+              "errorPixels": 14.1724435137503
+            },
+            {
+              "label": "W4 upper-left",
+              "projectedPixels": [
+                810.1400977062298,
+                664.0091768250994
+              ],
+              "deltaPixels": [
+                -3.85990229377029,
+                -4.9908231749005605
+              ],
+              "errorPixels": 6.3092916940475705
+            },
+            {
+              "label": "W4 lower-right",
+              "projectedPixels": [
+                872.1268274549826,
+                703.9928475188034
+              ],
+              "deltaPixels": [
+                7.126827454982632,
+                3.992847518803311
+              ],
+              "errorPixels": 8.169118733468622
+            }
+          ]
+        },
+        "uncertainRoofValidation": {
+          "rmsPixels": 35.32408639675065,
+          "meanPixels": 35.32408639675065,
+          "maxPixels": 35.32408639675065,
+          "rms": 0.029436738663958874,
+          "max": 0.029436738663958874,
+          "residuals": [
+            {
+              "label": "Main high roof garden-end corner",
+              "projectedPixels": [
+                123.66754932908756,
+                600.221201929517
+              ],
+              "deltaPixels": [
+                34.667549329087564,
+                -6.778798070483072
+              ],
+              "errorPixels": 35.32408639675065
+            }
+          ]
+        }
+      },
+      "candidateScores": {
+        "fit": {
+          "rmsPixels": 12.119480464445424,
+          "meanPixels": 9.349906690891691,
+          "maxPixels": 31.008803660699037,
+          "rms": 0.01009956705370452,
+          "max": 0.025840669717249198,
+          "residuals": [
+            {
+              "label": "W0 upper-left",
+              "projectedPixels": [
+                282.1168568559385,
+                666.264715806679
+              ],
+              "deltaPixels": [
+                3.1168568559385434,
+                -3.735284193321098
+              ],
+              "errorPixels": 4.864888967415962
+            },
+            {
+              "label": "W0 upper-right",
+              "projectedPixels": [
+                352.97876399636266,
+                666.3720633896247
+              ],
+              "deltaPixels": [
+                1.978763996362698,
+                -3.627936610375304
+              ],
+              "errorPixels": 4.132484845973755
+            },
+            {
+              "label": "W0 lower-left",
+              "projectedPixels": [
+                279.06524632465863,
+                708.6994721774472
+              ],
+              "deltaPixels": [
+                0.0652463246586521,
+                2.699472177447104
+              ],
+              "errorPixels": 2.700260565147829
+            },
+            {
+              "label": "W0 lower-right",
+              "projectedPixels": [
+                350.3796818984831,
+                708.386791996662
+              ],
+              "deltaPixels": [
+                -0.6203181015168369,
+                2.38679199666203
+              ],
+              "errorPixels": 2.4660840582590393
+            },
+            {
+              "label": "W2 upper-left",
+              "projectedPixels": [
+                583.404435434704,
+                665.5093735847867
+              ],
+              "deltaPixels": [
+                -2.595564565295927,
+                -3.4906264152133826
+              ],
+              "errorPixels": 4.349876800922672
+            },
+            {
+              "label": "W2 upper-right",
+              "projectedPixels": [
+                646.4036522778276,
+                665.6158907172126
+              ],
+              "deltaPixels": [
+                8.403652277827689,
+                -3.3841092827874064
+              ],
+              "errorPixels": 9.059446299001193
+            },
+            {
+              "label": "W2 lower-left",
+              "projectedPixels": [
+                582.1770333665168,
+                707.5690563765075
+              ],
+              "deltaPixels": [
+                -3.8229666334832935,
+                6.569056376507598
+              ],
+              "errorPixels": 7.600498375663383
+            },
+            {
+              "label": "W2 lower-right",
+              "projectedPixels": [
+                645.5599525380601,
+                707.2893254974819
+              ],
+              "deltaPixels": [
+                7.559952538060077,
+                6.289325497481935
+              ],
+              "errorPixels": 9.834047874146098
+            },
+            {
+              "label": "W5 upper-left",
+              "projectedPixels": [
+                893.852415932917,
+                663.5938632499478
+              ],
+              "deltaPixels": [
+                -17.147584067082988,
+                -4.40613675005217
+              ],
+              "errorPixels": 17.704623136283885
+            },
+            {
+              "label": "W5 upper-right",
+              "projectedPixels": [
+                956.861277090898,
+                663.7237689623261
+              ],
+              "deltaPixels": [
+                0.8612770908980494,
+                -4.276231037673961
+              ],
+              "errorPixels": 4.362103863375094
+            },
+            {
+              "label": "W5 lower-left",
+              "projectedPixels": [
+                894.4407542287834,
+                703.1875844883335
+              ],
+              "deltaPixels": [
+                -16.559245771216524,
+                3.187584488333428
+              ],
+              "errorPixels": 16.863253404423958
+            },
+            {
+              "label": "W5 lower-right",
+              "projectedPixels": [
+                957.7945231374846,
+                702.9369059365189
+              ],
+              "deltaPixels": [
+                1.7945231374845605,
+                2.9369059365187855
+              ],
+              "errorPixels": 3.441762596537814
+            },
+            {
+              "label": "Veranda front roof left tip",
+              "projectedPixels": [
+                185.48998782882774,
+                643.8830060249607
+              ],
+              "deltaPixels": [
+                -12.510012171172269,
+                -0.11699397503930342
+              ],
+              "errorPixels": 12.510559224633958
+            },
+            {
+              "label": "Veranda front roof right tip",
+              "projectedPixels": [
+                1042.930531309495,
+                647.7981513721136
+              ],
+              "deltaPixels": [
+                30.9305313094951,
+                -2.2018486278863936
+              ],
+              "errorPixels": 31.008803660699037
+            }
+          ]
+        },
+        "windowFit": {
+          "rmsPixels": 8.842535918371043,
+          "meanPixels": 7.281610898929223,
+          "maxPixels": 17.704623136283885,
+          "rms": 0.0073687799319758695,
+          "max": 0.014753852613569905,
+          "residuals": [
+            {
+              "label": "W0 upper-left",
+              "projectedPixels": [
+                282.1168568559385,
+                666.264715806679
+              ],
+              "deltaPixels": [
+                3.1168568559385434,
+                -3.735284193321098
+              ],
+              "errorPixels": 4.864888967415962
+            },
+            {
+              "label": "W0 upper-right",
+              "projectedPixels": [
+                352.97876399636266,
+                666.3720633896247
+              ],
+              "deltaPixels": [
+                1.978763996362698,
+                -3.627936610375304
+              ],
+              "errorPixels": 4.132484845973755
+            },
+            {
+              "label": "W0 lower-left",
+              "projectedPixels": [
+                279.06524632465863,
+                708.6994721774472
+              ],
+              "deltaPixels": [
+                0.0652463246586521,
+                2.699472177447104
+              ],
+              "errorPixels": 2.700260565147829
+            },
+            {
+              "label": "W0 lower-right",
+              "projectedPixels": [
+                350.3796818984831,
+                708.386791996662
+              ],
+              "deltaPixels": [
+                -0.6203181015168369,
+                2.38679199666203
+              ],
+              "errorPixels": 2.4660840582590393
+            },
+            {
+              "label": "W2 upper-left",
+              "projectedPixels": [
+                583.404435434704,
+                665.5093735847867
+              ],
+              "deltaPixels": [
+                -2.595564565295927,
+                -3.4906264152133826
+              ],
+              "errorPixels": 4.349876800922672
+            },
+            {
+              "label": "W2 upper-right",
+              "projectedPixels": [
+                646.4036522778276,
+                665.6158907172126
+              ],
+              "deltaPixels": [
+                8.403652277827689,
+                -3.3841092827874064
+              ],
+              "errorPixels": 9.059446299001193
+            },
+            {
+              "label": "W2 lower-left",
+              "projectedPixels": [
+                582.1770333665168,
+                707.5690563765075
+              ],
+              "deltaPixels": [
+                -3.8229666334832935,
+                6.569056376507598
+              ],
+              "errorPixels": 7.600498375663383
+            },
+            {
+              "label": "W2 lower-right",
+              "projectedPixels": [
+                645.5599525380601,
+                707.2893254974819
+              ],
+              "deltaPixels": [
+                7.559952538060077,
+                6.289325497481935
+              ],
+              "errorPixels": 9.834047874146098
+            },
+            {
+              "label": "W5 upper-left",
+              "projectedPixels": [
+                893.852415932917,
+                663.5938632499478
+              ],
+              "deltaPixels": [
+                -17.147584067082988,
+                -4.40613675005217
+              ],
+              "errorPixels": 17.704623136283885
+            },
+            {
+              "label": "W5 upper-right",
+              "projectedPixels": [
+                956.861277090898,
+                663.7237689623261
+              ],
+              "deltaPixels": [
+                0.8612770908980494,
+                -4.276231037673961
+              ],
+              "errorPixels": 4.362103863375094
+            },
+            {
+              "label": "W5 lower-left",
+              "projectedPixels": [
+                894.4407542287834,
+                703.1875844883335
+              ],
+              "deltaPixels": [
+                -16.559245771216524,
+                3.187584488333428
+              ],
+              "errorPixels": 16.863253404423958
+            },
+            {
+              "label": "W5 lower-right",
+              "projectedPixels": [
+                957.7945231374846,
+                702.9369059365189
+              ],
+              "deltaPixels": [
+                1.7945231374845605,
+                2.9369059365187855
+              ],
+              "errorPixels": 3.441762596537814
+            }
+          ]
+        },
+        "holdout": {
+          "rmsPixels": 8.363267073235699,
+          "meanPixels": 7.7019051045903355,
+          "maxPixels": 13.56980653888946,
+          "rms": 0.006969389227696416,
+          "max": 0.011308172115741217,
+          "residuals": [
+            {
+              "label": "W1 upper-left",
+              "projectedPixels": [
+                397.2631022652087,
+                666.0984235569993
+              ],
+              "deltaPixels": [
+                -3.736897734791267,
+                -3.901576443000776
+              ],
+              "errorPixels": 5.402471973168088
+            },
+            {
+              "label": "W1 lower-right",
+              "projectedPixels": [
+                464.5385007074692,
+                707.8913838097404
+              ],
+              "deltaPixels": [
+                -2.461499292530789,
+                2.891383809740411
+              ],
+              "errorPixels": 3.7972462525307136
+            },
+            {
+              "label": "W3 upper-left",
+              "projectedPixels": [
+                693.564751754128,
+                665.4649041314508
+              ],
+              "deltaPixels": [
+                9.564751754128054,
+                -3.5350958685492095
+              ],
+              "errorPixels": 10.19712601265324
+            },
+            {
+              "label": "W3 lower-right",
+              "projectedPixels": [
+                752.4875224657595,
+                705.3105020638391
+              ],
+              "deltaPixels": [
+                12.487522465759504,
+                5.310502063839051
+              ],
+              "errorPixels": 13.56980653888946
+            },
+            {
+              "label": "W4 upper-left",
+              "projectedPixels": [
+                809.0441433221558,
+                664.1147061279819
+              ],
+              "deltaPixels": [
+                -4.955856677844217,
+                -4.885293872018082
+              ],
+              "errorPixels": 6.95892316578582
+            },
+            {
+              "label": "W4 lower-right",
+              "projectedPixels": [
+                870.0878889477984,
+                703.6912572808096
+              ],
+              "deltaPixels": [
+                5.087888947798369,
+                3.6912572808095234
+              ],
+              "errorPixels": 6.285856684514698
+            }
+          ]
+        },
+        "uncertainRoofValidation": {
+          "rmsPixels": 28.322424615891983,
+          "meanPixels": 28.322424615891983,
+          "maxPixels": 28.322424615891983,
+          "rms": 0.023602020513243317,
+          "max": 0.023602020513243317,
+          "residuals": [
+            {
+              "label": "Main high roof garden-end corner",
+              "projectedPixels": [
+                116.34342871240105,
+                599.6178158805997
+              ],
+              "deltaPixels": [
+                27.343428712401042,
+                -7.382184119400326
+              ],
+              "errorPixels": 28.322424615891983
+            }
+          ]
+        }
+      },
+      "fitting": {
+        "heightAssumptionMetres": 1.65,
+        "fixedVerticalFovDegrees": 75,
+        "otherBounds": {
+          "eyeX": [
+            21.9,
+            47
+          ],
+          "eyeZ": [
+            0,
+            50
+          ],
+          "yawRadians": [
+            -2.6,
+            -0.5
+          ],
+          "tiltRadians": [
+            -0.4,
+            0.3
+          ],
+          "rollDegrees": [
+            -3,
+            3
+          ]
+        },
+        "loss": "Huber",
+        "fScalePixels": 10,
+        "additionalRoofWeight": 0.05,
+        "roofInFitLabels": [
+          "Main high roof garden-end corner"
+        ],
+        "method": "Bounded least_squares; standard:false reflected source projection. Fixed-height/FOV trials used to reduce planar focal-depth ambiguity.",
+        "nfev": 14
+      },
+      "notes": [
+        "No mesh, drawing or original photo changes.",
+        "Aperture and roof dimensions are inherited estimates. Image residuals are not physical dimensional accuracy.",
+        "Camera height is a plausible standing-phone assumption, not measured terrain or EXIF.",
+        "FOV sweep 65\u2013105\u00b0 showed weak planar identifiability; do not chase sub-pixel improvements by allowing arbitrary lens/eye coordinates."
+      ]
+    },
+    "oct26_a_oblique": {
+      "photoSha256": "84890968261317bf50c21a9fac53746f3e8c79e316db65c77a110979b99da475",
+      "sourceEvidence": "tools/photo_fit_block_a_oblique_check.json",
+      "previousPose": {
+        "eye": [
+          33.41911385165296,
+          2.357257631424506,
+          38.088290271810116
+        ],
+        "yaw": -1.0117675881440138,
+        "el": -0.05269037747185695,
+        "dist": 20.9,
+        "fovDeg": 80,
+        "rollDeg": 1.134432820198123
+      },
+      "candidatePose": {
+        "eye": [
+          33.40251839737266,
+          1.65,
+          38.08353189879364
+        ],
+        "yaw": -1.0107298288760937,
+        "el": -0.08402581145243011,
+        "dist": 20.9,
+        "fovDeg": 80.0,
+        "rollDeg": 0.017497569512710826
+      },
+      "recommendedPose": {
+        "eye": [
+          33.41911385165296,
+          2.357257631424506,
+          38.088290271810116
+        ],
+        "yaw": -1.0117675881440138,
+        "el": -0.05269037747185695,
+        "dist": 20.9,
+        "fovDeg": 80,
+        "rollDeg": 1.134432820198123
+      },
+      "recommendation": "Retain previous 80\u00b0 oblique fit. Physically lower-height alternative does not materially improve image registration and slightly worsens held-out error; it is recorded for review only.",
+      "previousScores": {
+        "fit": {
+          "rmsPixels": 5.96056873476044,
+          "meanPixels": 5.803517955664469,
+          "maxPixels": 7.874264382301732,
+          "rms": 0.004967140612300367,
+          "max": 0.006561886985251443,
+          "residuals": [
+            {
+              "label": "W0 upper-left",
+              "projectedPixels": [
+                575.0949574248566,
+                632.8371557492272
+              ],
+              "deltaPixels": [
+                0.09495742485654546,
+                -7.162844250772782
+              ],
+              "errorPixels": 7.163473645750648
+            },
+            {
+              "label": "W0 upper-right",
+              "projectedPixels": [
+                654.5717077374826,
+                634.4358187978407
+              ],
+              "deltaPixels": [
+                5.571707737482612,
+                -5.564181202159224
+              ],
+              "errorPixels": 7.874264382301732
+            },
+            {
+              "label": "W0 lower-left",
+              "projectedPixels": [
+                573.185840406061,
+                685.4219202019997
+              ],
+              "deltaPixels": [
+                -1.8141595939390243,
+                6.4219202019997645
+              ],
+              "errorPixels": 6.673247643624032
+            },
+            {
+              "label": "W0 lower-right",
+              "projectedPixels": [
+                653.0635006797427,
+                683.961407517569
+              ],
+              "deltaPixels": [
+                4.06350067974266,
+                4.961407517569016
+              ],
+              "errorPixels": 6.413080564725459
+            },
+            {
+              "label": "W2 upper-left",
+              "projectedPixels": [
+                866.8036944234927,
+                637.4681189981361
+              ],
+              "deltaPixels": [
+                -4.196305576507342,
+                -3.5318810018639457
+              ],
+              "errorPixels": 5.484812111891718
+            },
+            {
+              "label": "W2 upper-right",
+              "projectedPixels": [
+                915.0984488686724,
+                638.4950275435651
+              ],
+              "deltaPixels": [
+                -0.9015511313275937,
+                -2.504972456434862
+              ],
+              "errorPixels": 2.6622699806547363
+            },
+            {
+              "label": "W2 lower-left",
+              "projectedPixels": [
+                866.1688652699579,
+                680.2663917665143
+              ],
+              "deltaPixels": [
+                -4.83113473004213,
+                5.266391766514289
+              ],
+              "errorPixels": 7.146659710538115
+            },
+            {
+              "label": "W2 lower-right",
+              "projectedPixels": [
+                914.6373948227726,
+                679.3711116154324
+              ],
+              "deltaPixels": [
+                -1.362605177227394,
+                4.371111615432355
+              ],
+              "errorPixels": 4.5785706965792885
+            },
+            {
+              "label": "W5 upper-left",
+              "projectedPixels": [
+                1075.3023313872027,
+                639.7977144278091
+              ],
+              "deltaPixels": [
+                -2.6976686127973437,
+                -5.2022855721909345
+              ],
+              "errorPixels": 5.860135759442601
+            },
+            {
+              "label": "W5 upper-right",
+              "projectedPixels": [
+                1109.9447635986712,
+                640.6182625842732
+              ],
+              "deltaPixels": [
+                3.9447635986711305,
+                -4.381737415726805
+              ],
+              "errorPixels": 5.895827561062232
+            },
+            {
+              "label": "W5 lower-left",
+              "projectedPixels": [
+                1075.3195330085512,
+                673.8303264682191
+              ],
+              "deltaPixels": [
+                -2.6804669914486823,
+                3.8303264682191696
+              ],
+              "errorPixels": 4.675072635305925
+            },
+            {
+              "label": "W5 lower-right",
+              "projectedPixels": [
+                1110.0445276284254,
+                673.2917994163204
+              ],
+              "deltaPixels": [
+                4.044527628425421,
+                3.291799416320318
+              ],
+              "errorPixels": 5.214800776097141
+            }
+          ]
+        },
+        "windowFit": {
+          "rmsPixels": 5.96056873476044,
+          "meanPixels": 5.803517955664469,
+          "maxPixels": 7.874264382301732,
+          "rms": 0.004967140612300367,
+          "max": 0.006561886985251443,
+          "residuals": [
+            {
+              "label": "W0 upper-left",
+              "projectedPixels": [
+                575.0949574248566,
+                632.8371557492272
+              ],
+              "deltaPixels": [
+                0.09495742485654546,
+                -7.162844250772782
+              ],
+              "errorPixels": 7.163473645750648
+            },
+            {
+              "label": "W0 upper-right",
+              "projectedPixels": [
+                654.5717077374826,
+                634.4358187978407
+              ],
+              "deltaPixels": [
+                5.571707737482612,
+                -5.564181202159224
+              ],
+              "errorPixels": 7.874264382301732
+            },
+            {
+              "label": "W0 lower-left",
+              "projectedPixels": [
+                573.185840406061,
+                685.4219202019997
+              ],
+              "deltaPixels": [
+                -1.8141595939390243,
+                6.4219202019997645
+              ],
+              "errorPixels": 6.673247643624032
+            },
+            {
+              "label": "W0 lower-right",
+              "projectedPixels": [
+                653.0635006797427,
+                683.961407517569
+              ],
+              "deltaPixels": [
+                4.06350067974266,
+                4.961407517569016
+              ],
+              "errorPixels": 6.413080564725459
+            },
+            {
+              "label": "W2 upper-left",
+              "projectedPixels": [
+                866.8036944234927,
+                637.4681189981361
+              ],
+              "deltaPixels": [
+                -4.196305576507342,
+                -3.5318810018639457
+              ],
+              "errorPixels": 5.484812111891718
+            },
+            {
+              "label": "W2 upper-right",
+              "projectedPixels": [
+                915.0984488686724,
+                638.4950275435651
+              ],
+              "deltaPixels": [
+                -0.9015511313275937,
+                -2.504972456434862
+              ],
+              "errorPixels": 2.6622699806547363
+            },
+            {
+              "label": "W2 lower-left",
+              "projectedPixels": [
+                866.1688652699579,
+                680.2663917665143
+              ],
+              "deltaPixels": [
+                -4.83113473004213,
+                5.266391766514289
+              ],
+              "errorPixels": 7.146659710538115
+            },
+            {
+              "label": "W2 lower-right",
+              "projectedPixels": [
+                914.6373948227726,
+                679.3711116154324
+              ],
+              "deltaPixels": [
+                -1.362605177227394,
+                4.371111615432355
+              ],
+              "errorPixels": 4.5785706965792885
+            },
+            {
+              "label": "W5 upper-left",
+              "projectedPixels": [
+                1075.3023313872027,
+                639.7977144278091
+              ],
+              "deltaPixels": [
+                -2.6976686127973437,
+                -5.2022855721909345
+              ],
+              "errorPixels": 5.860135759442601
+            },
+            {
+              "label": "W5 upper-right",
+              "projectedPixels": [
+                1109.9447635986712,
+                640.6182625842732
+              ],
+              "deltaPixels": [
+                3.9447635986711305,
+                -4.381737415726805
+              ],
+              "errorPixels": 5.895827561062232
+            },
+            {
+              "label": "W5 lower-left",
+              "projectedPixels": [
+                1075.3195330085512,
+                673.8303264682191
+              ],
+              "deltaPixels": [
+                -2.6804669914486823,
+                3.8303264682191696
+              ],
+              "errorPixels": 4.675072635305925
+            },
+            {
+              "label": "W5 lower-right",
+              "projectedPixels": [
+                1110.0445276284254,
+                673.2917994163204
+              ],
+              "deltaPixels": [
+                4.044527628425421,
+                3.291799416320318
+              ],
+              "errorPixels": 5.214800776097141
+            }
+          ]
+        },
+        "holdout": {
+          "rmsPixels": 6.459258816998326,
+          "meanPixels": 6.124874254470611,
+          "maxPixels": 10.127802163939469,
+          "rms": 0.005382715680831938,
+          "max": 0.008439835136616225,
+          "residuals": [
+            {
+              "label": "W1 upper-left",
+              "projectedPixels": [
+                700.4169265860484,
+                634.9671009516904
+              ],
+              "deltaPixels": [
+                -4.583073413951588,
+                -5.0328990483095914
+              ],
+              "errorPixels": 6.806954880719092
+            },
+            {
+              "label": "W1 lower-right",
+              "projectedPixels": [
+                765.8609754901206,
+                681.9045646084192
+              ],
+              "deltaPixels": [
+                -3.1390245098794622,
+                2.904564608419191
+              ],
+              "errorPixels": 4.27667749989467
+            },
+            {
+              "label": "W3 upper-left",
+              "projectedPixels": [
+                949.0333326719767,
+                638.9955434611293
+              ],
+              "deltaPixels": [
+                3.033332671976652,
+                -3.0044565388708033
+              ],
+              "errorPixels": 4.269410520533782
+            },
+            {
+              "label": "W3 lower-right",
+              "projectedPixels": [
+                988.9274126229079,
+                676.609710240482
+              ],
+              "deltaPixels": [
+                5.927412622907902,
+                2.609710240481933
+              ],
+              "errorPixels": 6.47648113881946
+            },
+            {
+              "label": "W4 upper-left",
+              "projectedPixels": [
+                1025.0635878077114,
+                639.2341932685626
+              ],
+              "deltaPixels": [
+                -8.936412192288579,
+                -4.765806731437294
+              ],
+              "errorPixels": 10.127802163939469
+            },
+            {
+              "label": "W4 lower-right",
+              "projectedPixels": [
+                1061.37691830323,
+                674.399840227225
+              ],
+              "deltaPixels": [
+                3.376918303229992,
+                3.399840227225015
+              ],
+              "errorPixels": 4.7919193229171935
+            }
+          ]
+        },
+        "uncertainRoofValidation": {
+          "rmsPixels": 50.202151191461425,
+          "meanPixels": 44.08163042915903,
+          "maxPixels": 68.10382522808182,
+          "rms": 0.04183512599288452,
+          "max": 0.05675318769006818,
+          "residuals": [
+            {
+              "label": "Veranda garden-end front roof tip",
+              "projectedPixels": [
+                574.7140922211745,
+                607.706147015246
+              ],
+              "deltaPixels": [
+                19.71409222117453,
+                3.7061470152460085
+              ],
+              "errorPixels": 20.059435630236237
+            },
+            {
+              "label": "Main high roof garden-end tip",
+              "projectedPixels": [
+                363.64765317052206,
+                534.8693094498739
+              ],
+              "deltaPixels": [
+                67.64765317052203,
+                7.869309449873851
+              ],
+              "errorPixels": 68.10382522808182
+            }
+          ]
+        }
+      },
+      "candidateScores": {
+        "fit": {
+          "rmsPixels": 5.96600401966359,
+          "meanPixels": 5.822416386408611,
+          "maxPixels": 7.684228336638176,
+          "rms": 0.004971670016386325,
+          "max": 0.006403523613865147,
+          "residuals": [
+            {
+              "label": "W0 upper-left",
+              "projectedPixels": [
+                574.8445163133741,
+                632.7725212280076
+              ],
+              "deltaPixels": [
+                -0.15548368662585688,
+                -7.227478771992368
+              ],
+              "errorPixels": 7.229151027361863
+            },
+            {
+              "label": "W0 upper-right",
+              "projectedPixels": [
+                654.245184670872,
+                634.3843608646885
+              ],
+              "deltaPixels": [
+                5.2451846708720495,
+                -5.61563913531149
+              ],
+              "errorPixels": 7.684228336638176
+            },
+            {
+              "label": "W0 lower-left",
+              "projectedPixels": [
+                573.4386658223772,
+                685.3813471174594
+              ],
+              "deltaPixels": [
+                -1.561334177622875,
+                6.381347117459413
+              ],
+              "errorPixels": 6.569578026610298
+            },
+            {
+              "label": "W0 lower-right",
+              "projectedPixels": [
+                653.3828599116405,
+                683.9347508513598
+              ],
+              "deltaPixels": [
+                4.382859911640491,
+                4.934750851359837
+              ],
+              "errorPixels": 6.600092951622873
+            },
+            {
+              "label": "W2 upper-left",
+              "projectedPixels": [
+                866.3280401558351,
+                637.4550336003499
+              ],
+              "deltaPixels": [
+                -4.671959844164952,
+                -3.5449663996500735
+              ],
+              "errorPixels": 5.864639422857795
+            },
+            {
+              "label": "W2 upper-right",
+              "projectedPixels": [
+                914.6104716474292,
+                638.4904656798558
+              ],
+              "deltaPixels": [
+                -1.389528352570757,
+                -2.50953432014418
+              ],
+              "errorPixels": 2.868545196886309
+            },
+            {
+              "label": "W2 lower-left",
+              "projectedPixels": [
+                866.648107528966,
+                680.2777534397312
+              ],
+              "deltaPixels": [
+                -4.351892471034091,
+                5.277753439731203
+              ],
+              "errorPixels": 6.840588384783707
+            },
+            {
+              "label": "W2 lower-right",
+              "projectedPixels": [
+                915.1476898340292,
+                679.3910570689956
+              ],
+              "deltaPixels": [
+                -0.8523101659708487,
+                4.391057068995519
+              ],
+              "errorPixels": 4.473009591113434
+            },
+            {
+              "label": "W5 upper-left",
+              "projectedPixels": [
+                1074.7532103638557,
+                639.824306106282
+              ],
+              "deltaPixels": [
+                -3.2467896361442428,
+                -5.175693893717881
+              ],
+              "errorPixels": 6.109783156777516
+            },
+            {
+              "label": "W5 upper-right",
+              "projectedPixels": [
+                1109.405519432067,
+                640.6511344118609
+              ],
+              "deltaPixels": [
+                3.405519432067017,
+                -4.348865588139139
+              ],
+              "errorPixels": 5.523603398677971
+            },
+            {
+              "label": "W5 lower-left",
+              "projectedPixels": [
+                1075.8396342332974,
+                673.8735805240866
+              ],
+              "deltaPixels": [
+                -2.1603657667025544,
+                3.873580524086595
+              ],
+              "errorPixels": 4.43529100764801
+            },
+            {
+              "label": "W5 lower-right",
+              "projectedPixels": [
+                1110.5812798533364,
+                673.3415996054489
+              ],
+              "deltaPixels": [
+                4.581279853336362,
+                3.3415996054489305
+              ],
+              "errorPixels": 5.670486135925392
+            }
+          ]
+        },
+        "windowFit": {
+          "rmsPixels": 5.96600401966359,
+          "meanPixels": 5.822416386408611,
+          "maxPixels": 7.684228336638176,
+          "rms": 0.004971670016386325,
+          "max": 0.006403523613865147,
+          "residuals": [
+            {
+              "label": "W0 upper-left",
+              "projectedPixels": [
+                574.8445163133741,
+                632.7725212280076
+              ],
+              "deltaPixels": [
+                -0.15548368662585688,
+                -7.227478771992368
+              ],
+              "errorPixels": 7.229151027361863
+            },
+            {
+              "label": "W0 upper-right",
+              "projectedPixels": [
+                654.245184670872,
+                634.3843608646885
+              ],
+              "deltaPixels": [
+                5.2451846708720495,
+                -5.61563913531149
+              ],
+              "errorPixels": 7.684228336638176
+            },
+            {
+              "label": "W0 lower-left",
+              "projectedPixels": [
+                573.4386658223772,
+                685.3813471174594
+              ],
+              "deltaPixels": [
+                -1.561334177622875,
+                6.381347117459413
+              ],
+              "errorPixels": 6.569578026610298
+            },
+            {
+              "label": "W0 lower-right",
+              "projectedPixels": [
+                653.3828599116405,
+                683.9347508513598
+              ],
+              "deltaPixels": [
+                4.382859911640491,
+                4.934750851359837
+              ],
+              "errorPixels": 6.600092951622873
+            },
+            {
+              "label": "W2 upper-left",
+              "projectedPixels": [
+                866.3280401558351,
+                637.4550336003499
+              ],
+              "deltaPixels": [
+                -4.671959844164952,
+                -3.5449663996500735
+              ],
+              "errorPixels": 5.864639422857795
+            },
+            {
+              "label": "W2 upper-right",
+              "projectedPixels": [
+                914.6104716474292,
+                638.4904656798558
+              ],
+              "deltaPixels": [
+                -1.389528352570757,
+                -2.50953432014418
+              ],
+              "errorPixels": 2.868545196886309
+            },
+            {
+              "label": "W2 lower-left",
+              "projectedPixels": [
+                866.648107528966,
+                680.2777534397312
+              ],
+              "deltaPixels": [
+                -4.351892471034091,
+                5.277753439731203
+              ],
+              "errorPixels": 6.840588384783707
+            },
+            {
+              "label": "W2 lower-right",
+              "projectedPixels": [
+                915.1476898340292,
+                679.3910570689956
+              ],
+              "deltaPixels": [
+                -0.8523101659708487,
+                4.391057068995519
+              ],
+              "errorPixels": 4.473009591113434
+            },
+            {
+              "label": "W5 upper-left",
+              "projectedPixels": [
+                1074.7532103638557,
+                639.824306106282
+              ],
+              "deltaPixels": [
+                -3.2467896361442428,
+                -5.175693893717881
+              ],
+              "errorPixels": 6.109783156777516
+            },
+            {
+              "label": "W5 upper-right",
+              "projectedPixels": [
+                1109.405519432067,
+                640.6511344118609
+              ],
+              "deltaPixels": [
+                3.405519432067017,
+                -4.348865588139139
+              ],
+              "errorPixels": 5.523603398677971
+            },
+            {
+              "label": "W5 lower-left",
+              "projectedPixels": [
+                1075.8396342332974,
+                673.8735805240866
+              ],
+              "deltaPixels": [
+                -2.1603657667025544,
+                3.873580524086595
+              ],
+              "errorPixels": 4.43529100764801
+            },
+            {
+              "label": "W5 lower-right",
+              "projectedPixels": [
+                1110.5812798533364,
+                673.3415996054489
+              ],
+              "deltaPixels": [
+                4.581279853336362,
+                3.3415996054489305
+              ],
+              "errorPixels": 5.670486135925392
+            }
+          ]
+        },
+        "holdout": {
+          "rmsPixels": 6.701680666668229,
+          "meanPixels": 6.294695201637238,
+          "maxPixels": 10.598711282764368,
+          "rms": 0.00558473388889019,
+          "max": 0.00883225940230364,
+          "residuals": [
+            {
+              "label": "W1 upper-left",
+              "projectedPixels": [
+                700.0482082672377,
+                634.9240097477613
+              ],
+              "deltaPixels": [
+                -4.951791732762345,
+                -5.075990252238682
+              ],
+              "errorPixels": 7.091256475792963
+            },
+            {
+              "label": "W1 lower-right",
+              "projectedPixels": [
+                766.2666881002764,
+                681.8977132555212
+              ],
+              "deltaPixels": [
+                -2.733311899723656,
+                2.8977132555212393
+              ],
+              "errorPixels": 3.9834326971086687
+            },
+            {
+              "label": "W3 upper-left",
+              "projectedPixels": [
+                948.534798266817,
+                638.997298304828
+              ],
+              "deltaPixels": [
+                2.5347982668169067,
+                -3.0027016951720498
+              ],
+              "errorPixels": 3.9295571918025436
+            },
+            {
+              "label": "W3 lower-right",
+              "projectedPixels": [
+                989.4435201570344,
+                676.6397616387735
+              ],
+              "deltaPixels": [
+                6.443520157034399,
+                2.6397616387734857
+              ],
+              "errorPixels": 6.963281806996518
+            },
+            {
+              "label": "W4 upper-left",
+              "projectedPixels": [
+                1024.5247144094537,
+                639.2511428919179
+              ],
+              "deltaPixels": [
+                -9.475285590546356,
+                -4.7488571080820385
+              ],
+              "errorPixels": 10.598711282764368
+            },
+            {
+              "label": "W4 lower-right",
+              "projectedPixels": [
+                1061.901076987261,
+                674.4411760092836
+              ],
+              "deltaPixels": [
+                3.901076987260943,
+                3.4411760092835753
+              ],
+              "errorPixels": 5.201931755358364
+            }
+          ]
+        },
+        "uncertainRoofValidation": {
+          "rmsPixels": 50.07699939602577,
+          "meanPixels": 43.758181368136285,
+          "maxPixels": 68.10828263821021,
+          "rms": 0.04173083283002148,
+          "max": 0.05675690219850851,
+          "residuals": [
+            {
+              "label": "Veranda garden-end front roof tip",
+              "projectedPixels": [
+                574.3031011141192,
+                601.9840980998827
+              ],
+              "deltaPixels": [
+                19.303101114119148,
+                -2.0159019001172673
+              ],
+              "errorPixels": 19.40808009806236
+            },
+            {
+              "label": "Main high roof garden-end tip",
+              "projectedPixels": [
+                363.6744346794736,
+                534.6752234325772
+              ],
+              "deltaPixels": [
+                67.67443467947362,
+                7.675223432577294
+              ],
+              "errorPixels": 68.10828263821021
+            }
+          ]
+        }
+      },
+      "fitting": {
+        "heightAssumptionMetres": 1.65,
+        "fixedVerticalFovDegrees": 80,
+        "otherBounds": {
+          "eyeX": [
+            21.9,
+            47
+          ],
+          "eyeZ": [
+            0,
+            50
+          ],
+          "yawRadians": [
+            -2.6,
+            -0.5
+          ],
+          "tiltRadians": [
+            -0.4,
+            0.3
+          ],
+          "rollDegrees": [
+            -3,
+            3
+          ]
+        },
+        "loss": "Huber",
+        "fScalePixels": 10,
+        "additionalRoofWeight": 0,
+        "roofInFitLabels": [],
+        "method": "Bounded least_squares; standard:false reflected source projection. Fixed-height/FOV trials used to reduce planar focal-depth ambiguity.",
+        "nfev": 12
+      },
+      "notes": [
+        "No mesh, drawing or original photo changes.",
+        "Aperture and roof dimensions are inherited estimates. Image residuals are not physical dimensional accuracy.",
+        "Camera height is a plausible standing-phone assumption, not measured terrain or EXIF.",
+        "FOV sweep 65\u2013105\u00b0 showed weak planar identifiability; do not chase sub-pixel improvements by allowing arbitrary lens/eye coordinates."
+      ]
+    }
+  },
+  "limits": [
+    "First overview 75\u00b0 lens is a stable compromise among 70\u201385\u00b0 trials, not a measured lens calibration.",
+    "The two images contain substantially coplanar facade references. Roof marks are uncertain; roof lengths/heights should be corrected separately only after multi-photo review.",
+    "Oblique prior fit remains more defensible than a numerical near-tie constrained to an assumed camera height."
+  ]
+}

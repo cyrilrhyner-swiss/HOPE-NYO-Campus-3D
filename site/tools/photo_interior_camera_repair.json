@@ -1,0 +1,168 @@
+{
+  "purpose": "Interior camera review evidence. Tested camera changes were not adopted after final composition checks; source and personal saved views remain intact. Photo-specific open door states and green wall finishes are applied separately.",
+  "records": {
+    "wa27_0005": {
+      "title": "Block A teacher room · table and door",
+      "sha256": "b4a93e45a9a09c8e7c1b53152b1582f693b752dfd16bfc4d99499f604fe99026",
+      "originalPose": {
+        "eye": [
+          57.60872450258757,
+          1.2011144961379565,
+          36.232610510749815
+        ],
+        "yaw": 0.4066338844544237,
+        "el": 0.24834146808566349,
+        "fovDeg": 120,
+        "rollDeg": 0
+      },
+      "observation": "Standing aisle candidate avoided the table but enlarged the near window and doorway relative to the original photograph. Final review retained the original camera. The photographed door now opens temporarily during comparison, and the roof and green upper-wall finish are corrected independently.",
+      "candidatePose": {
+        "eye": [
+          56.6,
+          1.65,
+          37.0
+        ],
+        "yaw": 0.1,
+        "el": -0.08,
+        "dist": 2.305577169846276,
+        "fovDeg": 85,
+        "rollDeg": 0
+      },
+      "status": "Candidate not adopted after final browser comparison; original camera retained",
+      "reviewed": false
+    },
+    "wa27_0006": {
+      "title": "Block B teacher room · entrance and window",
+      "sha256": "159e2c79a2b381d2477c9f94c348eeed4355f7829c2fd53da50d9341c977418e",
+      "originalPose": {
+        "eye": [
+          21.324473222956513,
+          1.9307270063953543,
+          9.836680492124712
+        ],
+        "yaw": 1.8664978503947633,
+        "el": -0.22276442666844282,
+        "fovDeg": 90,
+        "rollDeg": 0
+      },
+      "observation": "Block B teacher room: preview showed neighbouring classroom and angular surface artifacts; camera/occlusion need separate review.",
+      "candidatePose": null,
+      "status": "needs independent visual and landmark validation"
+    },
+    "wa27_0007": {
+      "title": "Block B teacher room · furniture",
+      "sha256": "4a0af70852c8bddbdcf42a932e9920c8739db12b3cd3f0c75f0691c444a341f5",
+      "originalPose": {
+        "eye": [
+          19.439460623672407,
+          1.614764650756265,
+          11.323686901069431
+        ],
+        "yaw": -0.7996370730080802,
+        "el": 0.12479338755100311,
+        "fovDeg": 90,
+        "rollDeg": 0
+      },
+      "observation": "Block B teacher furniture: preview showed a large pale foreground surface obscuring furniture and blue exterior roof bleeding through ceiling in Canvas.",
+      "candidatePose": null,
+      "status": "needs independent visual and landmark validation"
+    },
+    "wa27_0009": {
+      "title": "Block B teacher room · doorway",
+      "sha256": "3f3e288630707bc6950b435e53f7940e881bced579f670c2673e47d6430df1dc",
+      "originalPose": {
+        "eye": [
+          18.007012490210446,
+          1.5835464608934404,
+          8.604123455967242
+        ],
+        "yaw": -2.037010317257823,
+        "el": 0.04622520189528817,
+        "fovDeg": 75,
+        "rollDeg": 0
+      },
+      "observation": "Block B doorway: observed preview was almost completely blue, consistent with camera or closed-door occlusion; source photo looks into teacher room.",
+      "candidatePose": null,
+      "status": "needs independent visual and landmark validation"
+    },
+    "wa27_0024": {
+      "title": "Current kitchen · fence passage",
+      "sha256": "32eb81a88e9c02df3b42731ecb046df6ac002a5cea21040082a524ef81096b2c",
+      "originalPose": {
+        "eye": [
+          -0.9732593053205678,
+          1.7263783606197072,
+          54.61143576007437
+        ],
+        "yaw": 1.509954227601746,
+        "el": 0.0684,
+        "fovDeg": 75,
+        "rollDeg": 0
+      },
+      "observation": "Kitchen passage: source photo shows fence, narrow passage and ventilation openings; saved view position is outside the kitchen. Wall identity and direction require photo anchors.",
+      "candidatePose": null,
+      "status": "needs independent visual and landmark validation"
+    },
+    "nursery74": {
+      "title": "Nursery classroom · original overview",
+      "sha256": "be40304267aef7de8199c6da5a519bc12b93f1d949ab741337d560b2bc134589",
+      "originalPose": {
+        "eye": [
+          55.046879793236045,
+          1.3484860169795732,
+          32.806249881748926
+        ],
+        "yaw": 0.9773843811168241,
+        "el": 0.04843193522052469,
+        "fovDeg": 70,
+        "rollDeg": 0
+      },
+      "observation": "Earlier nursery overview: saved eye is in the A3 bay. Photo shows board, two windows and a door; no candidate visually validated.",
+      "candidatePose": null,
+      "status": "needs independent visual and landmark validation"
+    },
+    "nursery76": {
+      "title": "Nursery classroom · tables and teacher desk",
+      "sha256": "6e7d2fc79ac55772266f8e59f09a5bf7281809ae360eadcc05f3ddd6df25866e",
+      "originalPose": {
+        "eye": [
+          50.37940634246997,
+          1.3379450572546099,
+          23.591313182853494
+        ],
+        "yaw": -0.9162978572970228,
+        "el": 0.014231935220525075,
+        "fovDeg": 70,
+        "rollDeg": 0
+      },
+      "observation": "Source photo shows two rear-wall windows, narrow door at their low-Z end, and main board on perpendicular low-Z partition. Current saved direction and teacher-desk placement agree better with that wall sequence than a reversed camera. Reversing the camera merely brings the existing high-Z board into view while misplacing other landmarks; rejected.",
+      "candidatePose": null,
+      "status": "needs independent visual and landmark validation"
+    },
+    "nursery78": {
+      "title": "Nursery classroom · doorway view",
+      "sha256": "7b4fd48408d60ef045962cd1c52db561d1d8301ca8c2d2f62ddd4fc9c5eda52e",
+      "originalPose": {
+        "eye": [
+          50.11786648540949,
+          1.1708858584928847,
+          32.92537889729656
+        ],
+        "yaw": -0.951204442336909,
+        "el": -0.025668064779475194,
+        "fovDeg": 70,
+        "rollDeg": 0
+      },
+      "observation": "Earlier nursery doorway: saved eye is outside the courtyard wall; photo includes foreground blue doorway frame. Adjust only with that foreground reference retained.",
+      "candidatePose": null,
+      "status": "needs independent visual and landmark validation"
+    },
+    "oct26_a_middle": {
+      "title": "Block A · Middle Class",
+      "sha256": "4d8949464c33a2853d42b147ec4a17345dc2022c90d30c1e737665a7ce6ca60a",
+      "candidatePose": null,
+      "status": "camera flip rejected; original retained",
+      "observation": "Saved low-X camera points toward two rear/high-X windows and their low-Z door, with teacher desk below near window. Photo has same sequence and main board on perpendicular wall at right. Existing board at high-Z is outside that view; model board orientation needs architectural review. A reversed camera reveals that board but has wrong furniture/roof-strip composition. Do not shift a camera solely to expose an existing board."
+    }
+  }
+}

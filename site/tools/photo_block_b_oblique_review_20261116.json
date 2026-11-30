@@ -1,0 +1,424 @@
+{
+  "photoKey": "oct26_b_oblique",
+  "date": "2026-11-16",
+  "browserChecked": true,
+  "cameraOnly": true,
+  "fixed": [
+    "eye",
+    "fovDeg"
+  ],
+  "metrics": {
+    "before": {
+      "fitRmsPx": 59.72874541438453,
+      "holdoutRmsPx": 65.28038367584153
+    },
+    "after": {
+      "fitRmsPx": 30.056434671424327,
+      "holdoutRmsPx": 29.938825404224822
+    }
+  },
+  "sourcePhoto": "dist/assets/media/4877168e15ed288e289f90dcca96ad18746057cf51a7c4fe474f158fcba8ee03.jpg",
+  "pixelUncertainty": 4,
+  "method": "Robust angular-only fit of W0/W2/W5, independently checked on W1/W3/W4. Camera remains at original physically clear eye.",
+  "visualCheck": "Live native browser screenshot confirmed unobstructed Block B facade; window band and facade framing closer to the reference photograph. Tree, roof and landscape differences remain model approximations.",
+  "candidatePose": {
+    "eye": [
+      31.096105706115544,
+      1.443132352817859,
+      37.232133947092514
+    ],
+    "yaw": 0.7495618590717689,
+    "el": -0.23592500640346814,
+    "dist": 10.042683405061126,
+    "fovDeg": 100,
+    "rollDeg": 0.7754031658155249
+  },
+  "originalRecord": {
+    "geometryFrame": "V33",
+    "photoKey": "oct26_b_oblique",
+    "photoSha256": "4877168e15ed288e289f90dcca96ad18746057cf51a7c4fe474f158fcba8ee03",
+    "photoTitle": "Block B \u00b7 courtyard approach",
+    "eye": [
+      31.096105706115544,
+      1.443132352817859,
+      37.232133947092514
+    ],
+    "yaw": 0.8113328099172179,
+    "el": -0.15152161789229007,
+    "dist": 10.042683405061126,
+    "fovDeg": 100,
+    "rollDeg": 0,
+    "notes": "",
+    "createdAt": "2026-10-28T14:28:49.751Z",
+    "updatedAt": "2026-10-28T15:37:28.094Z",
+    "photoAspect": 1.3333333333333333,
+    "viewport": {
+      "width": 1393,
+      "height": 1045
+    },
+    "viewState": {
+      "roof": true,
+      "roofA": true,
+      "roofB": true,
+      "roofNew": true,
+      "trees": true,
+      "photo": true,
+      "furniture": true,
+      "tanks": true,
+      "section": {
+        "enabled": false,
+        "axis": "y",
+        "value": 2.4,
+        "reverse": false,
+        "includeSite": false
+      }
+    }
+  },
+  "sourcePhotoSha256": "4877168e15ed288e289f90dcca96ad18746057cf51a7c4fe474f158fcba8ee03",
+  "points": [
+    {
+      "label": "W0 upper-left",
+      "world": [
+        21.965999603271484,
+        2.4649999141693115,
+        13.6850004196167
+      ],
+      "photo": [
+        0.334375,
+        0.5725
+      ],
+      "pixels": [
+        535,
+        687
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually marked corresponding outer window corners in 1600x1200 source photo; model apertures approximate."
+    },
+    {
+      "label": "W0 upper-right",
+      "world": [
+        21.965999603271484,
+        2.4649999141693115,
+        15.71500015258789
+      ],
+      "photo": [
+        0.36,
+        0.5725
+      ],
+      "pixels": [
+        576,
+        687
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually marked corresponding outer window corners in 1600x1200 source photo; model apertures approximate."
+    },
+    {
+      "label": "W0 lower-left",
+      "world": [
+        21.965999603271484,
+        1.034999966621399,
+        13.6850004196167
+      ],
+      "photo": [
+        0.334375,
+        0.6125
+      ],
+      "pixels": [
+        535,
+        735
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually marked corresponding outer window corners in 1600x1200 source photo; model apertures approximate."
+    },
+    {
+      "label": "W0 lower-right",
+      "world": [
+        21.965999603271484,
+        1.034999966621399,
+        15.71500015258789
+      ],
+      "photo": [
+        0.360625,
+        0.6125
+      ],
+      "pixels": [
+        577,
+        735
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually marked corresponding outer window corners in 1600x1200 source photo; model apertures approximate."
+    },
+    {
+      "label": "W2 upper-left",
+      "world": [
+        21.965999603271484,
+        2.4649999141693115,
+        21.864999771118164
+      ],
+      "photo": [
+        0.424375,
+        0.5691666666666667
+      ],
+      "pixels": [
+        679,
+        683
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually marked corresponding outer window corners in 1600x1200 source photo; model apertures approximate."
+    },
+    {
+      "label": "W2 upper-right",
+      "world": [
+        21.965999603271484,
+        2.4649999141693115,
+        23.895000457763672
+      ],
+      "photo": [
+        0.45625,
+        0.5675
+      ],
+      "pixels": [
+        730,
+        681
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually marked corresponding outer window corners in 1600x1200 source photo; model apertures approximate."
+    },
+    {
+      "label": "W2 lower-left",
+      "world": [
+        21.965999603271484,
+        1.034999966621399,
+        21.864999771118164
+      ],
+      "photo": [
+        0.425,
+        0.6141666666666666
+      ],
+      "pixels": [
+        680,
+        737
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually marked corresponding outer window corners in 1600x1200 source photo; model apertures approximate."
+    },
+    {
+      "label": "W2 lower-right",
+      "world": [
+        21.965999603271484,
+        1.034999966621399,
+        23.895000457763672
+      ],
+      "photo": [
+        0.45625,
+        0.6141666666666666
+      ],
+      "pixels": [
+        730,
+        737
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually marked corresponding outer window corners in 1600x1200 source photo; model apertures approximate."
+    },
+    {
+      "label": "W5 upper-left",
+      "world": [
+        21.965999603271484,
+        2.4649999141693115,
+        33.584999084472656
+      ],
+      "photo": [
+        0.6625,
+        0.555
+      ],
+      "pixels": [
+        1060,
+        666
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually marked corresponding outer window corners in 1600x1200 source photo; model apertures approximate."
+    },
+    {
+      "label": "W5 upper-right",
+      "world": [
+        21.965999603271484,
+        2.4649999141693115,
+        35.64500045776367
+      ],
+      "photo": [
+        0.7475,
+        0.5491666666666667
+      ],
+      "pixels": [
+        1196,
+        659
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually marked corresponding outer window corners in 1600x1200 source photo; model apertures approximate."
+    },
+    {
+      "label": "W5 lower-left",
+      "world": [
+        21.965999603271484,
+        1.034999966621399,
+        33.584999084472656
+      ],
+      "photo": [
+        0.665,
+        0.6233333333333333
+      ],
+      "pixels": [
+        1064,
+        748
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually marked corresponding outer window corners in 1600x1200 source photo; model apertures approximate."
+    },
+    {
+      "label": "W5 lower-right",
+      "world": [
+        21.965999603271484,
+        1.034999966621399,
+        35.64500045776367
+      ],
+      "photo": [
+        0.749375,
+        0.6241666666666666
+      ],
+      "pixels": [
+        1199,
+        749
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually marked corresponding outer window corners in 1600x1200 source photo; model apertures approximate."
+    }
+  ],
+  "holdout": [
+    {
+      "label": "W1 upper-left",
+      "world": [
+        21.965999603271484,
+        2.4649999141693115,
+        16.809999465942383
+      ],
+      "photo": [
+        0.365,
+        0.5716666666666667
+      ],
+      "pixels": [
+        584,
+        686
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually marked corresponding outer window corners in 1600x1200 source photo; model apertures approximate."
+    },
+    {
+      "label": "W1 lower-right",
+      "world": [
+        21.965999603271484,
+        1.034999966621399,
+        18.84000015258789
+      ],
+      "photo": [
+        0.389375,
+        0.6125
+      ],
+      "pixels": [
+        623,
+        735
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually marked corresponding outer window corners in 1600x1200 source photo; model apertures approximate."
+    },
+    {
+      "label": "W3 upper-left",
+      "world": [
+        21.965999603271484,
+        2.4649999141693115,
+        25.03499984741211
+      ],
+      "photo": [
+        0.466875,
+        0.5658333333333333
+      ],
+      "pixels": [
+        747,
+        679
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually marked corresponding outer window corners in 1600x1200 source photo; model apertures approximate."
+    },
+    {
+      "label": "W3 lower-right",
+      "world": [
+        21.965999603271484,
+        1.034999966621399,
+        27.065000534057617
+      ],
+      "photo": [
+        0.50375,
+        0.6175
+      ],
+      "pixels": [
+        806,
+        741
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually marked corresponding outer window corners in 1600x1200 source photo; model apertures approximate."
+    },
+    {
+      "label": "W4 lower-left",
+      "world": [
+        21.965999603271484,
+        1.034999966621399,
+        30.03499984741211
+      ],
+      "photo": [
+        0.5675,
+        0.62
+      ],
+      "pixels": [
+        908,
+        744
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually marked corresponding outer window corners in 1600x1200 source photo; model apertures approximate."
+    },
+    {
+      "label": "W4 lower-right",
+      "world": [
+        21.965999603271484,
+        1.034999966621399,
+        32.064998626708984
+      ],
+      "photo": [
+        0.630625,
+        0.6216666666666667
+      ],
+      "pixels": [
+        1009,
+        746
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visually marked corresponding outer window corners in 1600x1200 source photo; model apertures approximate."
+    }
+  ]
+}

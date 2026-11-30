@@ -1,0 +1,49 @@
+{
+  "version": 159,
+  "version_id": "private-reference-omitted~private-reference-omitted",
+  "deployment_id": "private-reference-omitted",
+  "status": "succeeded",
+  "deployedSourceCommit": "baef71838f7b0ac96bb62554e0b8c177376513d9",
+  "url": "https://hope-nyo-campus-3d.cyrilrhyner.chatgpt.site/",
+  "activePhotos": 80,
+  "counts": {
+    "good": 58,
+    "needs_work": 16,
+    "unverified": 6
+  },
+  "confirmedGoodPercent": 72.5,
+  "newGood": [
+    "wa27_0031"
+  ],
+  "cameraChangedForNewGood": false,
+  "modelRepair": "Bounded near garden soil/grass margin, retaining exact distant path and original buffers",
+  "photoContextOnly": [
+    "p_0515_0039",
+    "p_0515_0043",
+    "t01"
+  ],
+  "retainedGoodNeighbourViews": [
+    "oct26_garden",
+    "wa27_0028"
+  ],
+  "verification": {
+    "localPreviewAndIndependentWholeFrameReview": true,
+    "publishedCameraChecks": "published-v159-camera-fields.json",
+    "finalScreenshot": "garden31-final-published-v159.jpg",
+    "functionalTestsPassed": [
+      "tools/test_photo_identity_registration.cjs",
+      "tools/test_garden_path_pass9.cjs",
+      "tools/test_gate_photo_context_pass9.cjs",
+      "tools/test_t01_photo_context_pass9.cjs"
+    ]
+  },
+  "sourcePhotosAndRawCalibrationsPreserved": true,
+  "archivedPhotos": 41,
+  "extraArchivesInThisPass": 0,
+  "remainingLimits": [
+    "Far path remains too straight",
+    "Vegetation and distant T02 exposure differ",
+    "Ground slope, eye height and exact widths remain estimates",
+    "Gate/building, tank and toilet-framing blockers remain needs_work; six woodland references remain unverified"
+  ]
+}

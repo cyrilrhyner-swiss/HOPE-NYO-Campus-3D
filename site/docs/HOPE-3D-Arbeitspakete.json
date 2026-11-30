@@ -1,0 +1,171 @@
+{
+  "version": 308,
+  "round": 47,
+  "next": "Als Nächstes Höhe und Überstand der unteren blauen Vordachkante von Block A im Hofbild und im Foto vom Durchgang zum Lager vergleichen.",
+  "latestPhoto": {"key": "oct26_a_corner", "label": "Die Verandaecke von Block A mit der Oktoberaufnahme vergleichen"},
+  "survey": [
+    {
+      "title": "Block B · Stirnwand bei RT01",
+      "fieldStatus": "open",
+      "model": [
+        {"label": "Tank und Wand", "value": "1,73 m von der Stirnwand bis zur nahen Sockelkante. Bis zur äusseren Tankrippe sind es rund 2,11 m. RT01 steht im Modell 1,09 m näher am Gebäude als in Version 296."},
+        {"label": "Zaun bei RT01", "value": "Im Modell beträgt der kleinste waagrechte Abstand vom Zaun zum Steinsockel rund 1,3 m und zum gerippten Tankmantel rund 1,7 m. Der Zaunverlauf und die Lage des Torpfeilers sind aus der markierten Draufsicht abgeleitet."},
+        {"label": "Stirnwand und Dach", "value": "Die Stirnwand ist im Campusplan 6,85 m breit. Die Dachkanten liegen im Modell bei rund 4,46 m auf der Verandaseite und 3,60 m auf der Hofseite über Modellnull."}
+      ],
+      "photo": {
+        "key": "p_0518_0057",
+        "src": "assets/media/display-73e21667034b02bb0bc22732b1dc1de0e08f9e33b60af20c98be1f3cef2a8ca9-1024.webp",
+        "width": 1024,
+        "height": 473,
+        "alt": "Block B mit Eingangsstufen, blauem Hauptdach, Vordach und Tank RT01 rechts."
+      },
+      "checks": [
+        {"label": "Stirnwandbreite", "instruction": "Die waagrechte Breite zwischen den beiden Aussenecken der Stirnwand bei RT01 messen. Am Foto markieren, ob die Endpunkte auf dem Mauerwerk oder den Eckstützen liegen."},
+        {"label": "Hauptdach und Vordach", "instruction": "Die Höhe der unteren blauen Hauptdachkante an der Hof- und Waldseite ab derselben Bezugshöhe erfassen. Beim tieferen Vordach auch den waagrechten Abstand von der Fassadenfläche zur Blechkante und den Längsversatz des Vordachendes zur Stirnwand messen."},
+        {"label": "Zaunabstand", "instruction": "Den kürzesten waagrechten Abstand vom Maschendraht zum äussersten Tankmantel messen. Beide Endpunkte in einem Foto markieren. Eine zweite Aufnahme vom Hof soll den Zaunverlauf zwischen Tank und Torpfeiler zeigen."},
+        {"label": "Lage von RT01", "instruction": "Waagrecht und rechtwinklig von der Stirnwand bei RT01 bis zum Tankmantel messen. Für die zweite Richtung entlang derselben Wand von der Ecke bei den Eingangsstufen bis auf Höhe der Tankmitte messen. Beide Anfangs- und Endpunkte am Foto markieren."}
+      ],
+      "note": "Das Projektteam meldete am 26. Oktober 1,73 m zwischen Tank und Primary-1-Wand, einschliesslich des 0,67 m breiten Gehwegs. Die Endpunkte fehlen in der Notiz. Die Sockelkante als Endpunkt ergab im Vergleich mit WA0053, WA0057 und WA0067 die beste Übereinstimmung der geprüften Varianten."
+    },
+    {
+      "title": "Block A · Büroseite bei RT03",
+      "fieldStatus": "open",
+      "model": [
+        {"label": "Tank und Gartenweg", "value": "Rund 1,30 m von der gartenseitigen Stirnwand zum Tankmantel. Die Tankmitte liegt entlang der Wand rund 3,20 m von der hofseitigen Büroecke entfernt. Die Lage wurde mit zwei Oktoberfotos geprüft."},
+        {"label": "Bürodach", "value": "Geschätzter Überstand am Gartenende 0,45 m. Die hohe und die tiefe Dachkante liegen im Modell bei rund 4,46 m und 3,58 m über Modellnull."}
+      ],
+      "photo": {
+        "key": "oct26_office_tank",
+        "src": "assets/media/ebd03b483ac24446e65895051df0b70318aa29f205d61a437194a1ab97347c98.jpg",
+        "width": 1200,
+        "height": 1600,
+        "alt": "Büroseite von Block A mit grüner Eckstütze, sichtbarer Dachunterseite und Tank RT03 links."
+      },
+      "checks": [
+        {"label": "Dachkante beim Büro", "instruction": "Am Büroende die Höhe der unteren Dachkante auf beiden Seiten ab derselben Bezugshöhe erfassen. Den waagrechten Überstand von der Bürowand bis zur Blechkante auf der Gartenseite messen."},
+        {"label": "Lage von RT03", "instruction": "Waagrecht und rechtwinklig von der gartenseitigen Bürowand bis zum Tankmantel messen. Für die zweite Richtung parallel zur Wand von der grünen Büroecke bis auf Höhe der Tankmitte messen. Die Bezugspunkte am Foto markieren."}
+      ],
+      "note": "RT03 steht neben dem Lehrerbüro am Garten. Das gemeldete Mass von 2,80 m gehört zum Tank RT02 beim Lager."
+    }
+  ],
+  "phases": [
+    {
+      "title": "Geometrie und Zugänge",
+      "packages": [
+        {"title": "Block B · Rampe und Stufen am Eingang", "status": "done"},
+        {
+          "title": "Block B · Dach, Stirnwand und RT01", "status": "done", "reviewKey": "p_0518_0057",
+          "checks": [
+            {"title": "Dachgefälle, Stirnwand und Anschluss der Eckstütze in zwei Originalen", "done": true},
+            {"title": "M1 und Tankstandort in drei Aufnahmen verglichen", "done": true},
+            {"title": "Tank, Anschluss, Wasserweg und räumliche Zuordnung im Modell geprüft", "done": true}
+          ]
+        },
+        {"title": "Block A · Bürozugang und Gartenweg", "status": "done"},
+        {"title": "Block A · drei rückseitige Nursery-Zugänge", "status": "done"},
+        {
+          "title": "Block A · Dachkante und Lage von RT03", "status": "done", "reviewKey": "oct26_office_tank",
+          "checks": [
+            {"title": "Tankkontur, Wandabstand und Dachkanten aus zwei Blickrichtungen geprüft", "done": true},
+            {"title": "Blechprofil über dem Büro anhand der Oktoberaufnahme modelliert", "done": true},
+            {"title": "Regenzulauf, Dachumschaltung und Weg am Büro geprüft", "done": true}
+          ]
+        },
+        {"title": "Bestehende Küche · Vordachbereich, Betonweg und Türen", "status": "done"},
+        {"title": "Lager · Zugänge und Weg am RT02", "status": "done"},
+        {
+          "title": "Toiletten, Gartenwege, Gelände und Zaunverlauf",
+          "status": "done",
+          "checks": [
+            {"title": "Zugänge T01", "done": true},
+            {"title": "Zugänge T02", "done": true},
+            {"title": "Gartenwege und Gelände", "done": true},
+            {"title": "Zaun und Toranschlüsse an der gewählten Zaunlinie", "done": true},
+            {"title": "Gartenseite der Küche · Maschendraht und blaue Pfosten in WA0020", "done": true}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Feste Details und Innenräume",
+      "packages": [
+        {
+          "title": "Stützen, Dachunterseiten und Bauwerksanschlüsse",
+          "status": "done",
+          "checks": [
+            {"title": "Veranda Block A", "done": true},
+            {"title": "Veranda Block B", "done": true},
+            {"title": "Dach- und Wandanschlüsse bei Büro und Klassenräumen", "done": true}
+          ]
+        },
+        {
+          "title": "Dachrinnen, Leitungen und Entwässerungsdetails",
+          "status": "done",
+          "checks": [
+            {"title": "Block B · Wasserweg zu RT01", "done": true},
+            {"title": "Block A · Leitungen zu RT02 und RT03", "done": true},
+            {"title": "Heutige Küche und ehemaliger Küchenbau · sichtbare Entwässerung", "done": true}
+          ]
+        },
+        {
+          "title": "Innenräume, Möblierung und Bewegungsflächen",
+          "status": "done",
+          "checks": [
+            {"title": "Block A · Vorschulräume und Durchgänge", "done": true},
+            {"title": "Block B · Primarschulräume und Durchgänge", "done": true},
+            {"title": "Büros, Küche und Lager · sichtbare Einrichtung und modellierte Durchgänge", "done": true}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Materialien und Gelände",
+      "packages": [
+        {
+          "title": "Mauerwerk, Anstriche, Blech und Fenster",
+          "status": "done",
+          "checks": [
+            {"title": "Block A und B · Mauerwerk und mintgrüne Anstriche", "done": true},
+            {"title": "Fensterrahmen, Verglasung und blaues Dachblech", "done": true},
+            {"title": "Darstellung in Schnell und voller Qualität", "done": true}
+          ]
+        },
+        {
+          "title": "Betonflächen und Abnutzung",
+          "status": "done",
+          "checks": [
+            {"title": "Block A · Veranda, Büro und rückseitige Schwellen", "done": true},
+            {"title": "Block B · Veranda, Podest und Tritt am Gartenende", "done": true},
+            {"title": "Darstellung in Schnell und voller Qualität", "done": true}
+          ]
+        },
+        {
+          "title": "Boden, Vegetation und Übergänge",
+          "status": "done",
+          "checks": [
+            {"title": "RT03 · Erdstreifen am Betonrand und Bewuchs am Sockel", "done": true},
+            {"title": "Garten · Bodenübergang am Beginn des Gartenwegs", "done": true},
+            {"title": "T02 · ausgetretener Gartenweg, Betontritt und Wegränder", "done": true}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Rundgang und Bedienung",
+      "packages": [
+        {
+          "title": "Intro, Kamerafahrten und Tourstationen",
+          "status": "done",
+          "checks": [
+            {"title": "Start, Titel und Kamerafahrten im Intro", "done": true},
+            {"title": "Intro überspringen und Rundgang beginnen", "done": true},
+            {"title": "Tourstationen und Baudetails in der Browseransicht", "done": true}
+          ]
+        },
+        {"title": "Direkte Fotovergleiche auf grossen und kleinen Bildschirmen", "status": "done"},
+        {"title": "Übergänge zwischen Tour und Simulationen", "status": "done"},
+        {"title": "Bedienung, Qualitätsstufen und Ladezeit", "status": "done"}
+      ]
+    }
+  ]
+}

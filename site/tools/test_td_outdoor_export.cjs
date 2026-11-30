@@ -1,0 +1,16 @@
+// Exercise actual export functions without requiring a browser/GPU.
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const source=fs.readFileSync(path.join(__dirname,'td-outdoor-controller.js'),'utf8');
+const functions=source.slice(source.indexOf(' function exportNotice('),source.indexOf('\n window.hopeTDOutdoor='));
+const ids=new Map(),created=[],clicks=[],text=[],urls=[],revoked=[],timeouts=[];
+let blobResult={type:'image/png',size:1200},mime,draws=0;
+class El{constructor(tag){this.tag=tag;this.children=[];this.style={};this.attrs={};created.push(this);}set id(v){this._id=v;ids.set(v,this)}get id(){return this._id}setAttribute(k,v){this.attrs[k]=v}appendChild(e){this.children.push(e);return e}replaceChildren(...a){this.children=a}remove(){}click(){clicks.push(this)}getContext(){return {fillRect(){},drawImage(){draws++},fillText(t){text.push(t)}}}toBlob(cb,type){mime=type;cb(blobResult)}}
+for(const id of ['tdOutdoorPanel','tdOutdoorToolbar']){const e=new El('div');e.id=id;}
+const ctx={enabled:true,mode:'plan',downloadUrl:null,gl:null,canvas:{width:1000,height:600},drawCpu(){},draw(){},open(){throw Error('Unexpected open')},get:()=>({enabled:true}),document:{getElementById:id=>ids.get(id),createElement:t=>new El(t),createTextNode:t=>({textContent:t}),body:new El('body')},URL:{createObjectURL:b=>{assert.equal(b.type,'image/png');const url='blob:test-'+urls.length;urls.push(url);return url},revokeObjectURL:u=>revoked.push(u)},setTimeout:f=>timeouts.push(f),Math,Error};
+vm.createContext(ctx);vm.runInContext(functions,ctx);ctx.save();
+assert.equal(mime,'image/png');assert.equal(draws,1);assert.equal(clicks.length,1);assert.equal(clicks[0].href,'blob:test-0');assert.equal(clicks[0].download,'TC_LTD_Rwanda_extension_idea_plan.png');assert(text.includes('TC LTD Rwanda extension idea'));assert(text.includes('HOPE will not finance these additions.'));assert(text.some(t=>t.includes('40 × 20 m')));assert(text.some(t=>t.includes('football pitch in the garden')));
+for(const host of ['tdOutdoorPanel','tdOutdoorToolbar']){const n=ids.get(host+'Download');assert.equal(n.attrs.role,'status');assert(n.children[0].textContent.includes('PNG ready'));const link=n.children[1];assert.equal(link.tag,'a');assert.equal(link.href,'blob:test-0');assert.equal(link.download,clicks[0].download);assert.equal(link.textContent,'Download PNG');}
+ctx.hopeLanguage={translate:value=>'Translated: '+value};ctx.mode='3d';ctx.save();assert(text.includes('Translated: HOPE will not finance these additions.'));assert.equal(clicks[1].download,'TC_LTD_Rwanda_extension_idea_3d.png');assert.equal(ids.get('tdOutdoorPanelDownload').children[1].href,'blob:test-1');assert.deepEqual(revoked,[],'old URL stays alive until delayed cleanup');timeouts.forEach(f=>f());assert.deepEqual(revoked,['blob:test-0']);
+blobResult=null;ctx.save();assert.equal(clicks.length,2);assert(ids.get('tdOutdoorPanelDownload').children[0].textContent.includes('PNG creation failed'));
+assert(!functions.includes('toDataURL'),'export uses Blob URL, not a potentially huge data URL');
+console.log('PASS: PNG Blob download, 3D/plan names, persistent accessible download links, attribution/financing footer, delayed URL cleanup and visible failure.');

@@ -1,0 +1,82 @@
+{
+  "purpose": "Reviewed photo camera correction only. Source geometry, factory records and visitor saved angles remain intact. Root can append the pilots mapping after browser QA.",
+  "pilots": {
+    "oct26_b_tank": {
+      "reviewed": true,
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "oct26_b_tank",
+        "photoSha256": "0816f4f3623ffed90d36289c1425481d0cc4da40d07e6d88b610e9d81088dbd3",
+        "photoTitle": "Block B · entrance-side tank and fence",
+        "eye": [
+          28.81622940264326,
+          4.340106517078709,
+          7.215504974408404
+        ],
+        "yaw": 1.4195950356235443,
+        "el": 0.18714527031796369,
+        "dist": 7.202752707614618,
+        "fovDeg": 80,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-28T14:18:41.533Z",
+        "updatedAt": "2026-10-29T15:15:50.218Z",
+        "photoAspect": 1.3333333333333333,
+        "viewport": {
+          "width": 1393,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "photoSha256": "0816f4f3623ffed90d36289c1425481d0cc4da40d07e6d88b610e9d81088dbd3",
+      "candidatePose": {
+        "eye": [
+          26.8,
+          1.65,
+          7.215504974408404
+        ],
+        "yaw": 1.4195950356235443,
+        "el": -0.03,
+        "dist": 7.202752707614618,
+        "fovDeg": 80,
+        "rollDeg": 0
+      },
+      "points": [],
+      "holdout": [],
+      "notes": "Restored a standing-height RT-01 / Block B end view, with the tank left and the building corner and existing collector right. The previous camera was 4.34 m above ground. Original saved view remains available; exact alignment and building/landscape proportions remain approximate."
+    }
+  },
+  "evidence": {
+    "photo": "October 14 / oct26_b_tank",
+    "sourceAsset": "assets/media/0816f4f3623ffed90d36289c1425481d0cc4da40d07e6d88b610e9d81088dbd3.jpg",
+    "observations": [
+      "Source photo is taken below the roof at standing height, with RT-01 left of the Block B corner.",
+      "Saved camera eye Y4.34m incorrectly exposes the roof top and looks down at the tank.",
+      "Reviewed camera is standing height, retains original yaw, FOV, roll and Z position, and moves X by2.02m toward the scene.",
+      "The existing tank, collector, blue fence and green-framed building remain visible together. Geometry is not altered."
+    ],
+    "validation": "Actual scene Canvas depth renders; source/current/candidate compared. Candidate geometry and composition are approximate, not a surveyed calibration.",
+    "candidateImage": "./tank-closer.ppm",
+    "contactSheet": "./camera-tank-next3.jpg",
+    "rejected": [
+      "Earlier25 is an elevated source photograph, so its elevated camera was retained.",
+      "October30/31 garden labels/landmark mapping need further evidence; no guessed camera changes applied."
+    ]
+  }
+}

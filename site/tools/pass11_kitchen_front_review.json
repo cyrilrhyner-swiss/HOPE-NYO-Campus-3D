@@ -1,0 +1,341 @@
+{
+  "date": "2026-11-17",
+  "pass": 11,
+  "scope": "Kitchen21 current-vertex camera study and bounded visible-detail review",
+  "appEdits": false,
+  "source": {
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "wa27_0021",
+      "photoSha256": "ff79e8ce34519ad0b3c63e74b9874f3d674c17f36cd08a10075ceb0f7622ab05",
+      "photoTitle": "Current kitchen \u00b7 blue doors",
+      "eye": [
+        -14.009224318619225,
+        2.132643872621942,
+        41.23773250646852
+      ],
+      "yaw": -2.0302054078145204,
+      "el": 0.04837952388786371,
+      "dist": 8.946195761147592,
+      "fovDeg": 75,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T15:44:57.608Z",
+      "updatedAt": "2026-10-28T15:44:57.609Z",
+      "photoAspect": 0.75,
+      "viewport": {
+        "width": 784,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "sourceFile": "dist/assets/media/ff79e8ce34519ad0b3c63e74b9874f3d674c17f36cd08a10075ceb0f7622ab05.jpg",
+    "actualSha256": "ff79e8ce34519ad0b3c63e74b9874f3d674c17f36cd08a10075ceb0f7622ab05"
+  },
+  "sourcesReviewed": [
+    "wa27_0020",
+    "wa27_0021",
+    "wa27_0023",
+    "wa27_0024",
+    "wa27_0026",
+    "wa27_0027"
+  ],
+  "runtime": "tools/pass11_kitchen_front_runtime.json",
+  "reproduce": [
+    "node tools/review_kitchen_front_runtime_pass11.cjs",
+    "python tools/review_kitchen_front_fit_pass11.py"
+  ],
+  "newFinding": {
+    "stalePass10Anchor": {
+      "id": "R28-KITCHEN-ROOF",
+      "cornerXZ": [
+        -1.07,
+        44.78
+      ],
+      "priorY": 2.95,
+      "actualLowerY": 3.2100000381469727,
+      "actualUpperY": 3.3499999046325684,
+      "explanation": "Pass10 used the pre-slope bottom height at the street/front corner. Y2.95 belongs to the opposite high-Z end. Actual scene has the V36 0.26m slope applied once."
+    },
+    "effect": "Correcting the numeric holdout reduces its quoted current-camera discrepancy; it does not remove the window/door/post conflict."
+  },
+  "candidate": {
+    "status": "unaccepted; root native whole-frame review required",
+    "pose": {
+      "geometryFrame": "V33",
+      "eye": [
+        -11.46076209534249,
+        1.4878793726739634,
+        42.75626082365871
+      ],
+      "yaw": -1.7654949248208824,
+      "el": -0.10357098990643969,
+      "fovDeg": 80.47877074216728,
+      "rollDeg": -4.999999999999999,
+      "dist": 8.946195761147592
+    },
+    "metrics": {
+      "rmsPerCoordinatePx": 42.62934972690364,
+      "activeBounds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -1
+      ],
+      "anchors": [
+        {
+          "name": "shutter_right_head",
+          "world": [
+            -8.38,
+            1.92,
+            45.085
+          ],
+          "sourcePx": [
+            194,
+            1004
+          ],
+          "projectedPx": [
+            184.11660815007033,
+            1050.5284977428032
+          ],
+          "errorPx": [
+            -9.883391849929666,
+            46.52849774280321
+          ]
+        },
+        {
+          "name": "shutter_right_sill",
+          "world": [
+            -8.38,
+            1.05,
+            45.085
+          ],
+          "sourcePx": [
+            205,
+            1388
+          ],
+          "projectedPx": [
+            195.48089405467647,
+            1357.1989347980893
+          ],
+          "errorPx": [
+            -9.519105945323531,
+            -30.80106520191066
+          ]
+        },
+        {
+          "name": "door_left_head",
+          "world": [
+            -6.72,
+            2.15,
+            45.18
+          ],
+          "sourcePx": [
+            405,
+            1040
+          ],
+          "projectedPx": [
+            424.1836226088666,
+            1023.6668905398219
+          ],
+          "errorPx": [
+            19.183622608866585,
+            -16.333109460178093
+          ]
+        },
+        {
+          "name": "door_right_head",
+          "world": [
+            -4.92,
+            2.15,
+            45.18
+          ],
+          "sourcePx": [
+            593,
+            1086
+          ],
+          "projectedPx": [
+            574.953200718641,
+            1050.2578007292404
+          ],
+          "errorPx": [
+            -18.04679928135897,
+            -35.742199270759556
+          ]
+        },
+        {
+          "name": "middle_post_top",
+          "world": [
+            -6.6,
+            2.63,
+            43.98
+          ],
+          "sourcePx": [
+            559,
+            839
+          ],
+          "projectedPx": [
+            693.6637370739429,
+            883.1099399323232
+          ],
+          "errorPx": [
+            134.6637370739429,
+            44.109939932323186
+          ]
+        },
+        {
+          "name": "far_post_top",
+          "world": [
+            -1.47,
+            2.63,
+            43.98
+          ],
+          "sourcePx": [
+            845,
+            1016
+          ],
+          "projectedPx": [
+            854.3506050464175,
+            1004.6467330279405
+          ],
+          "errorPx": [
+            9.350605046417513,
+            -11.353266972059487
+          ]
+        },
+        {
+          "name": "far_post_base",
+          "world": [
+            -1.47,
+            0,
+            43.98
+          ],
+          "sourcePx": [
+            844,
+            1322
+          ],
+          "projectedPx": [
+            884.8008559600956,
+            1324.8616629382143
+          ],
+          "errorPx": [
+            40.800855960095646,
+            2.8616629382142946
+          ]
+        },
+        {
+          "name": "canopy_far_outer",
+          "world": [
+            -1.12,
+            2.63,
+            43.85
+          ],
+          "sourcePx": [
+            907,
+            1040
+          ],
+          "projectedPx": [
+            874.6500238569225,
+            1007.0646745967763
+          ],
+          "errorPx": [
+            -32.34997614307747,
+            -32.935325403223715
+          ]
+        },
+        {
+          "name": "main_roof_far_front",
+          "world": [
+            -1.07,
+            3.21,
+            44.78
+          ],
+          "sourcePx": [
+            797,
+            874
+          ],
+          "projectedPx": [
+            764.7012614291751,
+            954.1291704406492
+          ],
+          "errorPx": [
+            -32.29873857082487,
+            80.1291704406492
+          ]
+        },
+        {
+          "name": "far_wall_base",
+          "world": [
+            -1.47,
+            0.13,
+            45.18
+          ],
+          "sourcePx": [
+            746,
+            1305
+          ],
+          "projectedPx": [
+            740.0086578453243,
+            1317.2899273156615
+          ],
+          "errorPx": [
+            -5.991342154675749,
+            12.289927315661544
+          ]
+        }
+      ]
+    },
+    "basis": "Fit real shutter-right head/sill, front aperture heads, middle/far post, actual main-roof front lower edge, far canopy and visible wall-base corner. Projection standard=false at original1536\u00d72048. All fixed source marks approximate.",
+    "limits": [
+      "Roll reaches\u22125degreebound.",
+      "Middlepost still135pxright/44pxlow despite shutter/aperture framing.",
+      "Actual front roof lower tip still80pxlow; no roof change justified from this alone.",
+      "Physical eye is outside main kitchen wall and south of canopy edge, but exact foliage obstruction requires native frame."
+    ],
+    "independentNativeReview": {
+      "screenshot": "./photo-positioning-pass11/kitchen21-current-roof-trial.jpg",
+      "exactRollConfirmedByRoot": -5,
+      "decision": "Clear improvement over pass7 banana obstruction. Accept as better provisional, retain needs_work. Roof/canopy framing, door/post width and source tree placement still differ.",
+      "basis": "Fresh equal-size source/model screenshot after root verified every committed UI field."
+    }
+  },
+  "postIdentity": {
+    "independentVisualReview": true,
+    "sourceObservation": "Source21 thinpost at roughly(559,839) carries red triangular transverse framing back to the mint strip between the shutter and double doorway, around(300,800).",
+    "currentModel": "MiddlepostX\u22126.6 sits within the left edge of the doorwayX\u22126.72..\u22124.92. The facade has mint aperture jambs and horizontal band, but no separate inter-opening full-height mint pier.",
+    "stationDiagnostic": "Free station fit findsX\u22128.29185, but inferred wallpier is nearerX\u22127.8..\u22127.55. Roof/door/wall relationships and manually marked correspondence remain inconsistent; do not relocate post from this single fit.",
+    "neighbourSources": "20/27 confirm outer cornerposts and broad front geometry, but vegetation prevents a reliable middle-station or roofheight set-out."
+  },
+  "boundedDetailProposal": {
+    "status": "Source-visible paint/pier proposal only; root approval/native review needed, no app mutation",
+    "visibleFeature": "Mint vertical wall strip/pier visible above the horizontal band between shutter and double doorway.",
+    "safeScope": "Optional thin mint overlay only within existing solid wall above bandY2.36..2.8, centered approximatelyX\u22127.55 with estimated0.14mwidth; no aperture, wall, roof, post, plant or footprint change. Root can test source/native before approval.",
+    "limit": "Full lower continuation is hidden by the open leaf; do not claim a measured structural column or extend it above current wall. Middle red truss is visible but station remains unresolved, so no speculative diagonal bracket.",
+    "neighbourLimit": "20/27 support corner supports and broad canopy form but their framing/foliage cannot independently set the middle pier or brace station. Do not state that they prove its exact centre.",
+    "decision": "No new app detail recommended in this pass: visible inter-opening mint strip is real, but exact model placement and middle brace station are not sufficiently cross-checked. Preserve all existing geometry until root elects an explicitly estimated visible-only detail."
+  },
+  "planting": {
+    "decision": "Preserve every banana centre and scale.",
+    "basis": "Explicit recorded user-requested3m west shift; photos do not justify undoing it merely to clear21."
+  },
+  "qualityDecision": "No automatic good-count change. Candidate may improve foreground clearance but remains approximate until root visual review. Current baseline remains needs_work."
+}

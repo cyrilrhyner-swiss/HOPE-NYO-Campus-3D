@@ -1,0 +1,107 @@
+// Use the existing DOM/clock fixture and resolve the version deployed by index.html.
+const fs = require('node:fs'), path = require('node:path');
+const fixture = fs.readFileSync(path.join(__dirname,'test_airflow_speed_v124.cjs'),'utf8');
+const index = fs.readFileSync(path.join(__dirname,'../dist/index.html'),'utf8');
+const asset = index.match(/data-hope-src="assets\/(hope-airflow-co2[^"?]*\.js)/)[1];
+const setup = fixture.slice(0,fixture.indexOf('for(const speed of [30')).replace("../dist/assets/hope-airflow-co2.js","../dist/assets/"+asset);
+const assertions = String.raw`
+// The picking router supplies a physical leaf's stable ID. Only the selected room may consume it.
+const scene=context.hopeAirflowScene;
+let activeRoom=0,shown;
+const cameraPresets=[],cutaways=[];
+scene.data=()=>({rooms:[0,1,2].map(i=>({id:'CL0'+(i+1),building:'new',area:56,meanHeight:3.8,volume:212.8+i}))});
+scene.selectRoom=i=>{activeRoom=i;};
+scene.setCutaway=value=>cutaways.push(value);
+context.hopeSimulationView={setPreset:preset=>cameraPresets.push([preset,activeRoom])};
+scene.roomOpenings=()=>[...Array.from({length:4},(_,index)=>({kind:'window',index,id:'W'+activeRoom+'-'+index})),
+ ...Array.from({length:2},(_,index)=>({kind:'door',index,doorKey:'D'+activeRoom+'-'+index}))];
+scene.setOpeningIndicators=o=>{shown=JSON.parse(JSON.stringify(o));};
+assert(!api.toggleObject('window','W0-1'));
+assert(api.applySettings(settings));
+assert(api.startLesson({play:false,room:2,view:'desk'}));
+assert.equal(ids.get('hopeAirRoom').value,'2');
+assert.equal(api.getLesson().settings.room,2);
+assert.equal(api.get().params.volume,scene.data().rooms[2].volume);
+assert.equal(api.get().time,0);
+assert.equal(api.get().playing,false);
+assert.equal(api.getLesson().settings.cutaway,false);
+assert.equal(cutaways.at(-1),false);
+assert.deepEqual(cameraPresets,[['desk',2]]);
+const tourLesson=JSON.stringify(api.getLesson());
+for(const room of [-1,1.5,3,'2']) assert.equal(api.startLesson({play:false,room,view:'desk'}),false);
+assert.equal(api.startLesson({play:false,room:1,view:'campus'}),false);
+assert.equal(JSON.stringify(api.getLesson()),tourLesson,'invalid starting room or preset keeps the lesson');
+assert.equal(activeRoom,2);
+assert(api.applySettings({...settings,room:1}));
+assert(api.startLesson());
+assert.equal(api.getLesson().settings.room,1,'direct lessons use the selected room');
+assert(api.get().playing,'direct lessons start playing by default');
+assert.equal(api.getLesson().settings.cutaway,true);
+assert.deepEqual(cameraPresets,[['desk',2]],'direct lessons keep their current camera');
+api.pause();
+assert(api.applySettings({...settings,speed:1200}));
+const comparison = api.get().comparison;
+const addedCases = comparison.slice(4);
+assert.equal(addedCases.map(s=>s.id).join(','),'four,door-one,door-both');
+for (const [index,scenario] of addedCases.entries()) {
+ const ach = M.openingACH([true,true,true,true],[index>0,index>1],settings.weather,settings.wind);
+ near(scenario.ach,ach);
+ near(scenario.ppm45,M.concentration({...api.get().params,ach},45*60));
+}
+assert(addedCases[0].ppm45>addedCases[1].ppm45 && addedCases[1].ppm45>addedCases[2].ppm45);
+assert.match(ids.get('hopeAirCompareRows').innerHTML,/Four windows \+ both doors/);
+for (const [index,scenario] of addedCases.entries()) {
+ fire('hopeAirPreset_'+scenario.id);
+ assert(api.get().openings.windows.every(Boolean));
+ assert.equal(api.get().openings.doors.join(','),[index>0,index>1].join(','));
+ assert.equal(ids.get('hopeAirPreset_'+scenario.id).getAttribute('aria-pressed'),'true');
+}
+assert(api.applySettings({...settings,speed:1200}));
+assert(api.startLesson({play:false}));
+const room = api.get().params.volume;
+const solve = (initial,ach,seconds,extra={})=>M.concentration({...settings,initial,ach,volume:room,...extra},seconds);
+const a = solve(420,.5,900), b = solve(a,2.4,900), c = solve(b,5.8,900);
+const end = api.getLessonReading(45);
+near(end.ppm,c); near(end.closed,solve(420,.5,2700)); assert(end.breezy < end.ppm && end.ppm < end.calm);
+near(api.ppmAtMinute(15),a);near(api.ppmAtMinute(30),b);
+assert.equal(api.ppmAtMinute(-1),null); assert.equal(api.getLessonReading(46),null);
+const seek = m=>{ids.get('hopeAirLessonSeek').value=m;fire('hopeAirLessonSeek','input')};
+seek(8);const beforeTap=api.get().currentPPM;
+assert(!api.toggleObject('window','W1-2'));assert(!api.toggleObject('door','W0-0'));
+assert(api.toggleObject('window','W0-2'));assert(shown.windows[2]);assert.equal(ids.get('hopeAirWindow2').getAttribute('aria-pressed'),'true');
+near(api.get().currentPPM,beforeTap);near(api.get().params.ach,2.4);
+assert(api.toggleObject('door','D0-0'));assert(shown.doors[0]);assert.equal(api.getLesson().events.length,1);
+near(api.get().currentPPM,beforeTap);near(api.get().params.ach,7.2);
+seek(6);assert(!shown.windows.some(Boolean)&&!shown.doors.some(Boolean));seek(45);assert(shown.windows[2]&&shown.doors[0]);
+assert(api.applySettings({...settings,speed:1200}));assert(api.startLesson({play:false}));
+seek(15);assert.equal(api.get().openings.windows.filter(Boolean).length,1);
+seek(30);assert.equal(api.get().openings.windows.filter(Boolean).length,2);
+seek(8);assert.equal(api.get().openings.windows.filter(Boolean).length,0);
+fire('hopeAirPlay');for(let i=0;i<6;i++)tick();
+near(api.get().time,2700);near(api.get().currentPPM,c);assert.equal(api.get().playing,false);assert.equal(pending.size,0);
+fire('hopeAirPlay');near(api.get().time,0);assert(api.get().playing);api.pause();
+seek(18);const unchanged=api.get().currentPPM;
+fire('hopeAirDoor0');near(api.get().currentPPM,unchanged);
+const afterDoor=api.getLessonReading(45);
+seek(33);assert.equal(api.get().openings.windows.filter(Boolean).length,1); assert(api.get().openings.doors[0]);
+fire('hopeAirSport');const afterSport=api.getLessonReading(45);
+assert(afterSport.ppm>afterDoor.ppm && afterSport.closed>afterDoor.closed);
+seek(20);assert.equal(api.get().activity,'class');
+const snapshot=api.getLesson(),invalid={...snapshot,events:[{minute:2,changes:{generation:Infinity}}]};
+assert.equal(api.applyLesson(invalid),false);assert.equal(JSON.stringify(snapshot),JSON.stringify(api.getLesson()));
+const filtered=M.normalizeLesson({...snapshot,extra:'drop',settings:{...snapshot.settings,extra:'drop'}});
+assert(!('extra' in filtered) && !('extra' in filtered.settings));
+assert(api.applyLesson(snapshot));near(api.get().time,1200);near(api.getLessonReading(45).closed,afterSport.closed);
+seek(9);ids.get('hopeAirWeather').value='breezy';fire('hopeAirWeather','change');seek(32);
+assert.equal(api.get().openings.windows.filter(Boolean).length,2); assert(!api.get().openings.doors.some(Boolean));assert.equal(api.get().activity,'class');
+fire('hopeAirReset');near(api.get().time,0);assert(api.getLesson());
+assert(api.applySettings(settings));assert.equal(api.getLesson(),null);assert.equal(api.getLessonReading(20),null);
+ids.get('hopeAirRoom').value='1';fire('hopeAirRoom','change');
+assert(!api.toggleObject('window','W0-0'));assert(api.toggleObject('door','D1-1'));assert(shown.doors[1]);
+ids.get('hopeAirRoom').value='0';fire('hopeAirRoom','change');assert(!shown.doors[1]);
+ids.get('hopeAirRoom').value='1';fire('hopeAirRoom','change');assert(shown.doors[1]);
+api.close();assert(!api.toggleObject('door','D1-1'));
+
+console.log('PASS guided lesson, exact phase changes, paired exposure and weather runs, live edits, rewind/branch, replay, bounded sharing and free exploration');
+`;
+new Function('require','__dirname','process',setup+assertions+'\x60)(require,__dirname,process);')(require,__dirname,process);

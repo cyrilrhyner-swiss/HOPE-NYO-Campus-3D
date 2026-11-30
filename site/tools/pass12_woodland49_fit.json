@@ -1,0 +1,183 @@
+{
+  "near-physical-plus-distant-context": {
+    "candidatePose": {
+      "geometryFrame": "V33",
+      "eye": [
+        -12.734120966266504,
+        1.954362659555257,
+        45.968132546274525
+      ],
+      "yaw": -0.2686219471136895,
+      "el": 0.007210033351484582,
+      "fovDeg": 35.78930204244313,
+      "rollDeg": 1.6074221111136648,
+      "dist": 0.45816184847367925
+    },
+    "rmsPixels": 7.786537054277061,
+    "postProjectedPixels": [
+      [
+        751.8889416238602,
+        2079.460782999222
+      ],
+      [
+        777.4628504348836,
+        1100.9037481598818
+      ],
+      [
+        805.3927555394689,
+        32.19714861549243
+      ]
+    ],
+    "postWidthPixels": 76.87227026220114,
+    "pipeProjectedPixels": [
+      1115.552829847228,
+      -0.29897994804648675
+    ],
+    "cornerProjectedPixels": [
+      [
+        -138.13940456311485,
+        3379.9747671543864
+      ],
+      [
+        -97.84360635501287,
+        1606.654770659766
+      ],
+      [
+        -38.20443844021497,
+        -1017.9198435824281
+      ]
+    ],
+    "BcontextHoldouts": [
+      {
+        "name": "main high roof near-end corner",
+        "world": [
+          14.55,
+          4.46,
+          7.55
+        ],
+        "target": [
+          600,
+          452
+        ],
+        "projected": [
+          617.3793061502427,
+          455.5456206029934
+        ]
+      },
+      {
+        "name": "lower canopy near-end corner",
+        "world": [
+          11.6,
+          2.91,
+          11.49
+        ],
+        "target": [
+          640,
+          521
+        ],
+        "projected": [
+          621.9381165899624,
+          515.2443881455813
+        ]
+      }
+    ],
+    "boundsHit": [],
+    "limits": [
+      "Near pipe level/fittings are approximate current geometry.",
+      "Distant B corner identification remains an approximate architectural holdout; native whole-frame review required.",
+      "Wall exclusion prevents inheriting the rejected near-wall composition from camera52."
+    ]
+  },
+  "near-physical-only": {
+    "candidatePose": {
+      "geometryFrame": "V33",
+      "eye": [
+        -12.190107178486258,
+        2.2683361774425483,
+        45.325986342242196
+      ],
+      "yaw": -2.2110190667877887e-17,
+      "el": 0.2173056132622345,
+      "fovDeg": 56.45049040017579,
+      "rollDeg": 6.999999999999999,
+      "dist": 0.45816184847367925
+    },
+    "rmsPixels": 1.0186185618894261,
+    "postProjectedPixels": [
+      [
+        762.0754193599043,
+        1664.9381167324075
+      ],
+      [
+        777.331384459691,
+        1006.6012408060143
+      ],
+      [
+        801.0263734104146,
+        -15.902737073938711
+      ]
+    ],
+    "postWidthPixels": 69.64079664334292,
+    "pipeProjectedPixels": [
+      1131.7395972050253,
+      -0.059158768916514726
+    ],
+    "cornerProjectedPixels": [
+      [
+        -38.3439282819171,
+        3761.477161171593
+      ],
+      [
+        -439.90484510682336,
+        2756.0857531559827
+      ],
+      [
+        -5574.405456224999,
+        -10099.20614050208
+      ]
+    ],
+    "BcontextHoldouts": [
+      {
+        "name": "main high roof near-end corner",
+        "world": [
+          14.55,
+          4.46,
+          7.55
+        ],
+        "target": [
+          600,
+          452
+        ],
+        "projected": [
+          515.4098813258142,
+          183.81973174590675
+        ]
+      },
+      {
+        "name": "lower canopy near-end corner",
+        "world": [
+          11.6,
+          2.91,
+          11.49
+        ],
+        "target": [
+          640,
+          521
+        ],
+        "projected": [
+          522.1167391669171,
+          230.86075437900377
+        ]
+      }
+    ],
+    "boundsHit": [
+      3,
+      6
+    ],
+    "limits": [
+      "Near pipe level/fittings are approximate current geometry.",
+      "Distant B corner identification remains an approximate architectural holdout; native whole-frame review required.",
+      "Wall exclusion prevents inheriting the rejected near-wall composition from camera52."
+    ]
+  }
+}

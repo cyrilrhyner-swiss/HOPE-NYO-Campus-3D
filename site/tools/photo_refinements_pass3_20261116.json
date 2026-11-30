@@ -1,0 +1,863 @@
+{
+  "wa27_0029": {
+    "reviewed": true,
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "wa27_0029",
+      "photoSha256": "2ced77ad68686a4aa6fc3e1200c1a292932e005c4c8853105b4a02a3d45195a0",
+      "photoTitle": "Garden · path to pupils’ toilets",
+      "eye": [
+        48.14610813834099,
+        2.446536364073145,
+        43.215887009815816
+      ],
+      "yaw": -2.9980551737561747,
+      "el": 0.0251876174904,
+      "dist": 25.67153211520809,
+      "fovDeg": 120,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T16:09:33.205Z",
+      "updatedAt": "2026-10-28T16:09:33.206Z",
+      "photoAspect": 0.75,
+      "viewport": {
+        "width": 784,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "2ced77ad68686a4aa6fc3e1200c1a292932e005c4c8853105b4a02a3d45195a0",
+    "candidatePose": {
+      "eye": [
+        48.14610813834099,
+        2.446536364073145,
+        43.215887009815816
+      ],
+      "yaw": -3.0124382889422128,
+      "el": -0.07679448708775051,
+      "dist": 25.67153211520809,
+      "fovDeg": 74,
+      "rollDeg": 0
+    },
+    "notes": "Fixed-eye direction, tilt and lens bring the distant toilet and terminal path to the photographed scale and frame position. Garden, path width and vegetation remain schematic.",
+    "review": {
+      "date": "2026-11-16",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "quality": "good",
+      "screenshot": "docs/qa/garden34-candidate.jpg",
+      "coordinateFrame": "V33",
+      "method": "Whole-frame live equal-size comparison; small residual geometry and landscape differences remain. No surveyed or pixel-perfect accuracy claimed."
+    }
+  },
+  "wa27_0026": {
+    "reviewed": true,
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "wa27_0026",
+      "photoSha256": "3ff272005014bcaee440cb63c12211cc3e5656f1b4284a642e548ef01bd39d21",
+      "photoTitle": "Garden · kitchen approach",
+      "eye": [
+        26.306866605969525,
+        1.8771051154654046,
+        41.70213682765706
+      ],
+      "yaw": 1.7864974355881778,
+      "el": 0.0021011248481494008,
+      "dist": 36.69709216295914,
+      "fovDeg": 75,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T15:46:48.582Z",
+      "updatedAt": "2026-10-28T15:46:48.583Z",
+      "photoAspect": 0.75,
+      "viewport": {
+        "width": 784,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "3ff272005014bcaee440cb63c12211cc3e5656f1b4284a642e548ef01bd39d21",
+    "candidatePose": {
+      "eye": [
+        26.306866605969525,
+        1.8771051154654046,
+        41.70213682765706
+      ],
+      "yaw": 1.9270837068363207,
+      "el": -0.05008421978648104,
+      "dist": 36.69709216295914,
+      "fovDeg": 75,
+      "rollDeg": 0
+    },
+    "notes": "Fixed-eye direction and tilt align the kitchen approach, visible side window, front corner and base. Landscape and fence details remain approximate.",
+    "review": {
+      "date": "2026-11-16",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "quality": "good",
+      "screenshot": "docs/qa/kitchen31-candidate.jpg",
+      "coordinateFrame": "V33",
+      "method": "Whole-frame live equal-size comparison; small residual geometry and landscape differences remain. No surveyed or pixel-perfect accuracy claimed."
+    },
+    "points": [
+      {
+        "label": "East/front mint corner bottom",
+        "world": [
+          -1.47,
+          0,
+          45.18
+        ],
+        "pixels": [
+          373,
+          919
+        ],
+        "weight": 1,
+        "photo": [
+          0.31083333333333335,
+          0.574375
+        ],
+        "pixelUncertainty": 8
+      },
+      {
+        "label": "East veranda post base",
+        "world": [
+          -1.47,
+          0,
+          43.98
+        ],
+        "pixels": [
+          326,
+          925
+        ],
+        "weight": 1,
+        "photo": [
+          0.27166666666666667,
+          0.578125
+        ],
+        "pixelUncertainty": 8
+      },
+      {
+        "label": "Far side window outer UL",
+        "world": [
+          -1.47,
+          1.94,
+          51.55
+        ],
+        "pixels": [
+          570,
+          851
+        ],
+        "weight": 0.7,
+        "photo": [
+          0.475,
+          0.531875
+        ],
+        "pixelUncertainty": 8
+      },
+      {
+        "label": "Far side window outer UR",
+        "world": [
+          -1.47,
+          1.94,
+          52.8
+        ],
+        "pixels": [
+          607,
+          853
+        ],
+        "weight": 0.7,
+        "photo": [
+          0.5058333333333334,
+          0.533125
+        ],
+        "pixelUncertainty": 8
+      },
+      {
+        "label": "Far side window outer LL",
+        "world": [
+          -1.47,
+          1.02,
+          51.55
+        ],
+        "pixels": [
+          570,
+          885
+        ],
+        "weight": 0.7,
+        "photo": [
+          0.475,
+          0.553125
+        ],
+        "pixelUncertainty": 8
+      },
+      {
+        "label": "Far side window outer LR",
+        "world": [
+          -1.47,
+          1.02,
+          52.8
+        ],
+        "pixels": [
+          607,
+          887
+        ],
+        "weight": 0.7,
+        "photo": [
+          0.5058333333333334,
+          0.554375
+        ],
+        "pixelUncertainty": 8
+      }
+    ],
+    "metrics": {
+      "beforeRmsPx": 163.7880939623543,
+      "afterRmsPx": 17.94131170905982,
+      "alternativeRmsPx": 3.452760276669227
+    }
+  },
+  "wa27_0017": {
+    "reviewed": true,
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "wa27_0017",
+      "photoSha256": "a824ff110bd2c35baddde13401ec0356e6c096ad5970d766ccce54b0dcf36a97",
+      "photoTitle": "Primary 2 · woodland-side door",
+      "eye": [
+        19.228907162991774,
+        1.7303660832253156,
+        26.984707939403425
+      ],
+      "yaw": 1.539796326794896,
+      "el": 0.0171,
+      "dist": 4.699999999999999,
+      "fovDeg": 75,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T15:43:14.071Z",
+      "updatedAt": "2026-10-28T15:43:14.072Z",
+      "photoAspect": 0.75,
+      "viewport": {
+        "width": 784,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "a824ff110bd2c35baddde13401ec0356e6c096ad5970d766ccce54b0dcf36a97",
+    "candidatePose": {
+      "eye": [
+        19.228907162991774,
+        1.7303660832253156,
+        26.984707939403425
+      ],
+      "yaw": 1.631200821161896,
+      "el": -0.06686430327126448,
+      "dist": 4.699999999999999,
+      "fovDeg": 75.0,
+      "rollDeg": 0
+    },
+    "notes": "Fixed-eye direction and tilt balance the open woodland exit, adjacent window and near board edge in the current representative classroom. Exact photographed classroom number, aperture widths and board height remain unconfirmed.",
+    "review": {
+      "date": "2026-11-16",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "quality": "good",
+      "screenshot": "docs/qa/woodland24-candidate.jpg",
+      "coordinateFrame": "V33",
+      "method": "Whole-frame live equal-size comparison; small residual geometry and landscape differences remain. No surveyed or pixel-perfect accuracy claimed."
+    },
+    "points": [
+      {
+        "label": "Door UL",
+        "world": [
+          15.18,
+          2.24,
+          26.712868
+        ],
+        "pixels": [
+          628,
+          951
+        ],
+        "photo": [
+          0.4088541666666667,
+          0.46435546875
+        ],
+        "weight": 1,
+        "pixelUncertainty": 10
+      },
+      {
+        "label": "Door UR",
+        "world": [
+          15.18,
+          2.24,
+          27.712868
+        ],
+        "pixels": [
+          924,
+          944
+        ],
+        "photo": [
+          0.6015625,
+          0.4609375
+        ],
+        "weight": 1,
+        "pixelUncertainty": 10
+      },
+      {
+        "label": "Door LL",
+        "world": [
+          15.18,
+          0.08,
+          26.712868
+        ],
+        "pixels": [
+          614,
+          1626
+        ],
+        "photo": [
+          0.3997395833333333,
+          0.7939453125
+        ],
+        "weight": 1,
+        "pixelUncertainty": 10
+      },
+      {
+        "label": "Door LR",
+        "world": [
+          15.18,
+          0.08,
+          27.712868
+        ],
+        "pixels": [
+          936,
+          1635
+        ],
+        "photo": [
+          0.609375,
+          0.79833984375
+        ],
+        "weight": 1,
+        "pixelUncertainty": 10
+      },
+      {
+        "label": "Window right top",
+        "world": [
+          15.18,
+          2.33,
+          26.45
+        ],
+        "pixels": [
+          451,
+          970
+        ],
+        "photo": [
+          0.2936197916666667,
+          0.4736328125
+        ],
+        "weight": 0.6,
+        "pixelUncertainty": 10
+      },
+      {
+        "label": "Window right bottom",
+        "world": [
+          15.18,
+          1.06,
+          26.45
+        ],
+        "pixels": [
+          444,
+          1341
+        ],
+        "photo": [
+          0.2890625,
+          0.65478515625
+        ],
+        "weight": 0.6,
+        "pixelUncertainty": 10
+      },
+      {
+        "label": "Board near upper",
+        "world": [
+          16,
+          2.25,
+          28.032868
+        ],
+        "pixels": [
+          1073,
+          927
+        ],
+        "photo": [
+          0.6985677083333334,
+          0.45263671875
+        ],
+        "weight": 0.6,
+        "pixelUncertainty": 10
+      },
+      {
+        "label": "Board near lower",
+        "world": [
+          16,
+          1,
+          28.032868
+        ],
+        "pixels": [
+          1127,
+          1580
+        ],
+        "photo": [
+          0.7337239583333334,
+          0.771484375
+        ],
+        "weight": 0.6,
+        "pixelUncertainty": 10
+      }
+    ],
+    "metrics": {
+      "beforeRmsPx": 123.04785180596625,
+      "afterRmsPx": 42.644100454986635
+    }
+  },
+  "aRear": {
+    "reviewed": true,
+    "originalRecord": {
+      "photoKey": "aRear",
+      "photoSha256": "d25f2fb0ea475b914e3dc491f87e257bc0aadc3d1c7ff51afb6e6c4e78dd7c05",
+      "photoTitle": "Block A · opposite facade",
+      "eye": [
+        60.21913351426259,
+        1.9115550950846616,
+        6.867208466785749
+      ],
+      "yaw": 2.395284767171667,
+      "el": -0.0026442889907644235,
+      "dist": 5.669410781684954,
+      "fovDeg": 70,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-23T07:48:32.366Z",
+      "updatedAt": "2026-10-23T07:49:21.927Z",
+      "photoAspect": 1.3333333333333333,
+      "viewport": {
+        "width": 1393,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "d25f2fb0ea475b914e3dc491f87e257bc0aadc3d1c7ff51afb6e6c4e78dd7c05",
+    "candidatePose": {
+      "eye": [
+        62.9906926923267,
+        1.4131804257107816,
+        8.320422914624812
+      ],
+      "yaw": 2.294620285254659,
+      "el": -0.13730369609231782,
+      "dist": 5.669410781684954,
+      "fovDeg": 70,
+      "rollDeg": 0
+    },
+    "notes": "Exterior camera refined against the opposite-facade near doorway and first window, checked against the second window. The camera remains outside the wall; original raw calibration and its one-time registration are preserved. Roof, steps and opening details remain approximate.",
+    "review": {
+      "date": "2026-11-16",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "quality": "good",
+      "screenshot": "docs/qa/aRear-candidate.jpg",
+      "coordinateFrame": "V33",
+      "method": "Whole-frame live equal-size comparison; small residual geometry and landscape differences remain. No surveyed or pixel-perfect accuracy claimed.",
+      "sourceXRegistration": 2.6837090326446678
+    },
+    "points": [
+      {
+        "label": "near door UL",
+        "world": [
+          59.03370903264467,
+          2.472444126054228,
+          9.479675421605881
+        ],
+        "photo": [
+          0.24765625,
+          0.40520833333333334
+        ],
+        "modelPixel": [
+          405,
+          336
+        ],
+        "sourceHalfPixel": [
+          317,
+          389
+        ],
+        "evidence": "Manually matched current model rendered corners; scene coordinate recovered by intersection of current camera ray with known opposite-facade plane X59.033709. Not surveyed aperture geometry."
+      },
+      {
+        "label": "near door UR",
+        "world": [
+          59.03370903264467,
+          2.3912841694969664,
+          10.499497332893034
+        ],
+        "photo": [
+          0.38359375,
+          0.4395833333333333
+        ],
+        "modelPixel": [
+          500,
+          355
+        ],
+        "sourceHalfPixel": [
+          491,
+          422
+        ],
+        "evidence": "Manually matched current model rendered corners; scene coordinate recovered by intersection of current camera ray with known opposite-facade plane X59.033709. Not surveyed aperture geometry."
+      },
+      {
+        "label": "near door LL",
+        "world": [
+          59.03370903264467,
+          0.1429578719810094,
+          9.490594363532544
+        ],
+        "photo": [
+          0.2171875,
+          0.8614583333333333
+        ],
+        "modelPixel": [
+          406,
+          633
+        ],
+        "sourceHalfPixel": [
+          278,
+          827
+        ],
+        "evidence": "Manually matched current model rendered corners; scene coordinate recovered by intersection of current camera ray with known opposite-facade plane X59.033709. Not surveyed aperture geometry."
+      },
+      {
+        "label": "near door LR",
+        "world": [
+          59.03370903264467,
+          0.13447962090789667,
+          10.512585789467769
+        ],
+        "photo": [
+          0.38203125,
+          0.80625
+        ],
+        "modelPixel": [
+          501,
+          602
+        ],
+        "sourceHalfPixel": [
+          489,
+          774
+        ],
+        "evidence": "Manually matched current model rendered corners; scene coordinate recovered by intersection of current camera ray with known opposite-facade plane X59.033709. Not surveyed aperture geometry."
+      },
+      {
+        "label": "first window UL",
+        "world": [
+          59.03370903264467,
+          2.4447995937068105,
+          11.154069967883503
+        ],
+        "photo": [
+          0.46171875,
+          0.46770833333333334
+        ],
+        "modelPixel": [
+          548,
+          354
+        ],
+        "sourceHalfPixel": [
+          591,
+          449
+        ],
+        "evidence": "Manually matched current model rendered corners; scene coordinate recovered by intersection of current camera ray with known opposite-facade plane X59.033709. Not surveyed aperture geometry."
+      },
+      {
+        "label": "first window UR",
+        "world": [
+          59.03370903264467,
+          2.3950213497174877,
+          13.196323727919607
+        ],
+        "photo": [
+          0.58515625,
+          0.5010416666666667
+        ],
+        "modelPixel": [
+          657,
+          369
+        ],
+        "sourceHalfPixel": [
+          749,
+          481
+        ],
+        "evidence": "Manually matched current model rendered corners; scene coordinate recovered by intersection of current camera ray with known opposite-facade plane X59.033709. Not surveyed aperture geometry."
+      },
+      {
+        "label": "first window LL",
+        "world": [
+          59.03370903264467,
+          0.981164922035302,
+          11.154000194239735
+        ],
+        "photo": [
+          0.4609375,
+          0.6520833333333333
+        ],
+        "modelPixel": [
+          548,
+          501
+        ],
+        "sourceHalfPixel": [
+          590,
+          626
+        ],
+        "evidence": "Manually matched current model rendered corners; scene coordinate recovered by intersection of current camera ray with known opposite-facade plane X59.033709. Not surveyed aperture geometry."
+      },
+      {
+        "label": "first window LR",
+        "world": [
+          59.03370903264467,
+          1.002921092004724,
+          13.19493848161116
+        ],
+        "photo": [
+          0.58671875,
+          0.6333333333333333
+        ],
+        "modelPixel": [
+          657,
+          480
+        ],
+        "sourceHalfPixel": [
+          751,
+          608
+        ],
+        "evidence": "Manually matched current model rendered corners; scene coordinate recovered by intersection of current camera ray with known opposite-facade plane X59.033709. Not surveyed aperture geometry."
+      }
+    ],
+    "holdout": [
+      {
+        "label": "second window UL",
+        "world": [
+          59.03370903264467,
+          2.4771354738398426,
+          14.041690814239761
+        ],
+        "photo": [
+          0.6375,
+          0.5239583333333333
+        ],
+        "modelPixel": [
+          690,
+          366
+        ],
+        "sourceHalfPixel": [
+          816,
+          503
+        ],
+        "evidence": "Manually matched current model rendered corners; scene coordinate recovered by intersection of current camera ray with known opposite-facade plane X59.033709. Not surveyed aperture geometry."
+      },
+      {
+        "label": "second window UR",
+        "world": [
+          59.03370903264467,
+          2.3678583763586003,
+          16.376005538481728
+        ],
+        "photo": [
+          0.7,
+          0.540625
+        ],
+        "modelPixel": [
+          759,
+          380
+        ],
+        "sourceHalfPixel": [
+          896,
+          519
+        ],
+        "evidence": "Manually matched current model rendered corners; scene coordinate recovered by intersection of current camera ray with known opposite-facade plane X59.033709. Not surveyed aperture geometry."
+      },
+      {
+        "label": "second window LL",
+        "world": [
+          59.03370903264467,
+          1.047867125007732,
+          14.03970814676954
+        ],
+        "photo": [
+          0.64140625,
+          0.6333333333333333
+        ],
+        "modelPixel": [
+          690,
+          471
+        ],
+        "sourceHalfPixel": [
+          821,
+          608
+        ],
+        "evidence": "Manually matched current model rendered corners; scene coordinate recovered by intersection of current camera ray with known opposite-facade plane X59.033709. Not surveyed aperture geometry."
+      },
+      {
+        "label": "second window LR",
+        "world": [
+          59.03370903264467,
+          1.0756800464337215,
+          16.372813643705868
+        ],
+        "photo": [
+          0.70078125,
+          0.6166666666666667
+        ],
+        "modelPixel": [
+          759,
+          458
+        ],
+        "sourceHalfPixel": [
+          897,
+          592
+        ],
+        "evidence": "Manually matched current model rendered corners; scene coordinate recovered by intersection of current camera ray with known opposite-facade plane X59.033709. Not surveyed aperture geometry."
+      }
+    ]
+  },
+  "oct26_garden": {
+    "reviewed": true,
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "oct26_garden",
+      "photoSha256": "3513c42d579a2a069b58f5a9cd8ce3de60727e7bc7bcf1e069c1ef5227f21b1b",
+      "photoTitle": "Garden · toilets and rainwater tank 3",
+      "eye": [
+        51.92104721875306,
+        1.5999999999999999,
+        36.991723745148846
+      ],
+      "yaw": 3.009500867304716,
+      "el": -0.024068197553658154,
+      "dist": 22.853938391445798,
+      "fovDeg": 76,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T14:16:32.600Z",
+      "updatedAt": "2026-10-28T15:36:14.123Z",
+      "photoAspect": 1.3333333333333333,
+      "viewport": {
+        "width": 1393,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "3513c42d579a2a069b58f5a9cd8ce3de60727e7bc7bcf1e069c1ef5227f21b1b",
+    "candidatePose": {
+      "eye": [
+        51,
+        1.6,
+        38.9
+      ],
+      "yaw": 3.4121186876489142,
+      "el": -0.06632251157578452,
+      "dist": 22.853938391445798,
+      "fovDeg": 76,
+      "rollDeg": 0
+    },
+    "notes": "Garden-entry camera moved approximately two metres, retaining standing height and lens. Distant toilet, route and right-edge tank now frame reasonably close to the source. Vegetation, paths and garden boundaries remain unsurveyed.",
+    "review": {
+      "date": "2026-11-16",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "quality": "good",
+      "screenshot": "docs/qa/garden8-candidate.jpg",
+      "coordinateFrame": "V33",
+      "method": "Whole-frame live equal-size comparison; small residual geometry and landscape differences remain. No surveyed or pixel-perfect accuracy claimed."
+    }
+  }
+}

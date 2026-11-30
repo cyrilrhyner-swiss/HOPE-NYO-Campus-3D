@@ -1,0 +1,795 @@
+{
+  "photoKey": "wa27_0021",
+  "sourceSize": [
+    1536,
+    2048
+  ],
+  "decision": "No accepted camera; keep needs_work and all user-directed planting.",
+  "limitations": [
+    "All points are manually identified within a photographic frame.",
+    "Canopy, roof and aperture geometry remain estimates.",
+    "A lower selected-anchor error does not establish a good whole-frame match."
+  ],
+  "cases": [
+    {
+      "name": "all_anchor",
+      "pose": [
+        -11.582728478969083,
+        1.5181401349961454,
+        42.49400335737877,
+        -1.7924673906582764,
+        -0.10383418486793375,
+        81.27148378038837,
+        -4.748702936668281
+      ],
+      "fitIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "baselineRms": 30.96073335549589,
+      "candidateRms": 30.70434289598852,
+      "activeBounds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "marks": [
+        {
+          "name": "shutter_right_head",
+          "source": [
+            194,
+            1004
+          ],
+          "baselineError": [
+            -9.883391849929666,
+            46.52849774280321
+          ],
+          "candidateError": [
+            -9.98439688667878,
+            63.092545488772885
+          ],
+          "fit": true
+        },
+        {
+          "name": "shutter_right_sill",
+          "source": [
+            205,
+            1388
+          ],
+          "baselineError": [
+            -9.519105945323531,
+            -30.80106520191066
+          ],
+          "candidateError": [
+            -11.933019850078153,
+            -36.03149852375418
+          ],
+          "fit": true
+        },
+        {
+          "name": "door_left_head",
+          "source": [
+            405,
+            1040
+          ],
+          "baselineError": [
+            19.183622608866585,
+            -16.333109460178093
+          ],
+          "candidateError": [
+            18.193869631489974,
+            -4.2028887708988805
+          ],
+          "fit": true
+        },
+        {
+          "name": "door_right_head",
+          "source": [
+            593,
+            1086
+          ],
+          "baselineError": [
+            -18.04679928135897,
+            -35.742199270759556
+          ],
+          "candidateError": [
+            -16.55486384469441,
+            -28.18343728572472
+          ],
+          "fit": true
+        },
+        {
+          "name": "middle_post_top",
+          "source": [
+            559,
+            839
+          ],
+          "baselineError": [
+            50.129435639663825,
+            -19.82825260659945
+          ],
+          "candidateError": [
+            26.74562346500852,
+            8.25942954824393
+          ],
+          "fit": true
+        },
+        {
+          "name": "far_post_top",
+          "source": [
+            845,
+            1016
+          ],
+          "baselineError": [
+            9.350605046417513,
+            -11.353266972059487
+          ],
+          "candidateError": [
+            12.266423083147629,
+            -5.195670619460657
+          ],
+          "fit": true
+        },
+        {
+          "name": "far_post_base",
+          "source": [
+            844,
+            1322
+          ],
+          "baselineError": [
+            40.800855960095646,
+            2.8616629382142946
+          ],
+          "candidateError": [
+            41.596614067154405,
+            0.12874525877282395
+          ],
+          "fit": true
+        },
+        {
+          "name": "canopy_far_outer",
+          "source": [
+            907,
+            1040
+          ],
+          "baselineError": [
+            -32.34997614307747,
+            -32.935325403223715
+          ],
+          "candidateError": [
+            -29.121784888046477,
+            -27.062237285049036
+          ],
+          "fit": true
+        },
+        {
+          "name": "main_roof_far_front",
+          "source": [
+            797,
+            874
+          ],
+          "baselineError": [
+            -32.29873857082487,
+            80.1291704406492
+          ],
+          "candidateError": [
+            -25.27054070217696,
+            87.1905409367696
+          ],
+          "fit": true
+        },
+        {
+          "name": "far_wall_base",
+          "source": [
+            746,
+            1305
+          ],
+          "baselineError": [
+            -5.991342154675749,
+            12.289927315661544
+          ],
+          "candidateError": [
+            -0.28168749511030455,
+            8.562896139968643
+          ],
+          "fit": true
+        }
+      ]
+    },
+    {
+      "name": "aperture_and_post",
+      "pose": [
+        -11.388020821537433,
+        1.4629464463369106,
+        42.71363379138599,
+        -1.7559901969662621,
+        -0.1210956672038649,
+        84.6601223278745,
+        -4.9999999999999964
+      ],
+      "fitIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "baselineRms": 27.170394224998372,
+      "candidateRms": 23.489445741292887,
+      "activeBounds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -1
+      ],
+      "marks": [
+        {
+          "name": "shutter_right_head",
+          "source": [
+            194,
+            1004
+          ],
+          "baselineError": [
+            -9.883391849929666,
+            46.52849774280321
+          ],
+          "candidateError": [
+            -8.506205588343448,
+            56.52453689527215
+          ],
+          "fit": true
+        },
+        {
+          "name": "shutter_right_sill",
+          "source": [
+            205,
+            1388
+          ],
+          "baselineError": [
+            -9.519105945323531,
+            -30.80106520191066
+          ],
+          "candidateError": [
+            -12.455470587538628,
+            -34.86968618284618
+          ],
+          "fit": true
+        },
+        {
+          "name": "door_left_head",
+          "source": [
+            405,
+            1040
+          ],
+          "baselineError": [
+            19.183622608866585,
+            -16.333109460178093
+          ],
+          "candidateError": [
+            17.23901794587107,
+            -1.918512286019677
+          ],
+          "fit": true
+        },
+        {
+          "name": "door_right_head",
+          "source": [
+            593,
+            1086
+          ],
+          "baselineError": [
+            -18.04679928135897,
+            -35.742199270759556
+          ],
+          "candidateError": [
+            -24.753598674550744,
+            -21.30791673231988
+          ],
+          "fit": true
+        },
+        {
+          "name": "middle_post_top",
+          "source": [
+            559,
+            839
+          ],
+          "baselineError": [
+            50.129435639663825,
+            -19.82825260659945
+          ],
+          "candidateError": [
+            34.351660984063074,
+            5.130012291358298
+          ],
+          "fit": true
+        },
+        {
+          "name": "far_post_top",
+          "source": [
+            845,
+            1016
+          ],
+          "baselineError": [
+            9.350605046417513,
+            -11.353266972059487
+          ],
+          "candidateError": [
+            -11.730732313956878,
+            7.597801316812479
+          ],
+          "fit": true
+        },
+        {
+          "name": "far_post_base",
+          "source": [
+            844,
+            1322
+          ],
+          "baselineError": [
+            40.800855960095646,
+            2.8616629382142946
+          ],
+          "candidateError": [
+            17.684626832707067,
+            2.018803700636454
+          ],
+          "fit": true
+        },
+        {
+          "name": "canopy_far_outer",
+          "source": [
+            907,
+            1040
+          ],
+          "baselineError": [
+            -32.34997614307747,
+            -32.935325403223715
+          ],
+          "candidateError": [
+            -54.600974758307984,
+            -14.029808943304033
+          ],
+          "fit": false
+        },
+        {
+          "name": "main_roof_far_front",
+          "source": [
+            797,
+            874
+          ],
+          "baselineError": [
+            -32.29873857082487,
+            80.1291704406492
+          ],
+          "candidateError": [
+            -47.03703439974993,
+            102.52626743528617
+          ],
+          "fit": false
+        },
+        {
+          "name": "far_wall_base",
+          "source": [
+            746,
+            1305
+          ],
+          "baselineError": [
+            -5.991342154675749,
+            12.289927315661544
+          ],
+          "candidateError": [
+            -20.060190109154632,
+            12.03729164744459
+          ],
+          "fit": false
+        }
+      ]
+    },
+    {
+      "name": "facade_roof_holdout_post",
+      "pose": [
+        -11.194354092091721,
+        1.6789407996689474,
+        43.109995813655395,
+        -1.7304983778649945,
+        -0.0845114778200821,
+        82.05370863631093,
+        -1.2792533489076112
+      ],
+      "fitIds": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        8
+      ],
+      "baselineRms": 32.61572480368538,
+      "candidateRms": 30.462715898126184,
+      "activeBounds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "marks": [
+        {
+          "name": "shutter_right_head",
+          "source": [
+            194,
+            1004
+          ],
+          "baselineError": [
+            -9.883391849929666,
+            46.52849774280321
+          ],
+          "candidateError": [
+            4.341386028898256,
+            40.63396428992178
+          ],
+          "fit": true
+        },
+        {
+          "name": "shutter_right_sill",
+          "source": [
+            205,
+            1388
+          ],
+          "baselineError": [
+            -9.519105945323531,
+            -30.80106520191066
+          ],
+          "candidateError": [
+            -12.951405013287285,
+            -6.076321434554757
+          ],
+          "fit": true
+        },
+        {
+          "name": "door_left_head",
+          "source": [
+            405,
+            1040
+          ],
+          "baselineError": [
+            19.183622608866585,
+            -16.333109460178093
+          ],
+          "candidateError": [
+            33.99721928025264,
+            -25.61245707603257
+          ],
+          "fit": true
+        },
+        {
+          "name": "door_right_head",
+          "source": [
+            593,
+            1086
+          ],
+          "baselineError": [
+            -18.04679928135897,
+            -35.742199270759556
+          ],
+          "candidateError": [
+            -12.827773977784659,
+            -43.173868176603264
+          ],
+          "fit": true
+        },
+        {
+          "name": "middle_post_top",
+          "source": [
+            559,
+            839
+          ],
+          "baselineError": [
+            50.129435639663825,
+            -19.82825260659945
+          ],
+          "candidateError": [
+            108.3450779216912,
+            -18.7286132854166
+          ],
+          "fit": false
+        },
+        {
+          "name": "far_post_top",
+          "source": [
+            845,
+            1016
+          ],
+          "baselineError": [
+            9.350605046417513,
+            -11.353266972059487
+          ],
+          "candidateError": [
+            5.330377244877923,
+            -8.948094142919103
+          ],
+          "fit": true
+        },
+        {
+          "name": "far_post_base",
+          "source": [
+            844,
+            1322
+          ],
+          "baselineError": [
+            40.800855960095646,
+            2.8616629382142946
+          ],
+          "candidateError": [
+            15.44213383922181,
+            7.099214631996347
+          ],
+          "fit": true
+        },
+        {
+          "name": "canopy_far_outer",
+          "source": [
+            907,
+            1040
+          ],
+          "baselineError": [
+            -32.34997614307747,
+            -32.935325403223715
+          ],
+          "candidateError": [
+            -37.81732815835949,
+            -29.691658007342653
+          ],
+          "fit": false
+        },
+        {
+          "name": "main_roof_far_front",
+          "source": [
+            797,
+            874
+          ],
+          "baselineError": [
+            -32.29873857082487,
+            80.1291704406492
+          ],
+          "candidateError": [
+            -35.07541171439152,
+            75.16038757140996
+          ],
+          "fit": true
+        },
+        {
+          "name": "far_wall_base",
+          "source": [
+            746,
+            1305
+          ],
+          "baselineError": [
+            -5.991342154675749,
+            12.289927315661544
+          ],
+          "candidateError": [
+            -31.513360577616368,
+            7.333842253944795
+          ],
+          "fit": false
+        }
+      ]
+    },
+    {
+      "name": "aperture_post_roof",
+      "pose": [
+        -11.641077552096805,
+        1.5453776419300984,
+        42.55569532797498,
+        -1.7788457372331532,
+        -0.09639157745270506,
+        80.30530997391688,
+        -4.999999999999047
+      ],
+      "fitIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "baselineRms": 33.35333283717559,
+      "candidateRms": 32.789806161833354,
+      "activeBounds": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -1
+      ],
+      "marks": [
+        {
+          "name": "shutter_right_head",
+          "source": [
+            194,
+            1004
+          ],
+          "baselineError": [
+            -9.883391849929666,
+            46.52849774280321
+          ],
+          "candidateError": [
+            -10.015178273113179,
+            66.0286535698765
+          ],
+          "fit": true
+        },
+        {
+          "name": "shutter_right_sill",
+          "source": [
+            205,
+            1388
+          ],
+          "baselineError": [
+            -9.519105945323531,
+            -30.80106520191066
+          ],
+          "candidateError": [
+            -9.308919396424045,
+            -29.907647938825676
+          ],
+          "fit": true
+        },
+        {
+          "name": "door_left_head",
+          "source": [
+            405,
+            1040
+          ],
+          "baselineError": [
+            19.183622608866585,
+            -16.333109460178093
+          ],
+          "candidateError": [
+            13.331227083089459,
+            -4.902199465573858
+          ],
+          "fit": true
+        },
+        {
+          "name": "door_right_head",
+          "source": [
+            593,
+            1086
+          ],
+          "baselineError": [
+            -18.04679928135897,
+            -35.742199270759556
+          ],
+          "candidateError": [
+            -23.41484338549367,
+            -30.440236873035474
+          ],
+          "fit": true
+        },
+        {
+          "name": "middle_post_top",
+          "source": [
+            559,
+            839
+          ],
+          "baselineError": [
+            50.129435639663825,
+            -19.82825260659945
+          ],
+          "candidateError": [
+            28.61245089949182,
+            6.555100565526345
+          ],
+          "fit": true
+        },
+        {
+          "name": "far_post_top",
+          "source": [
+            845,
+            1016
+          ],
+          "baselineError": [
+            9.350605046417513,
+            -11.353266972059487
+          ],
+          "candidateError": [
+            5.046007568346226,
+            -10.23474722317087
+          ],
+          "fit": true
+        },
+        {
+          "name": "far_post_base",
+          "source": [
+            844,
+            1322
+          ],
+          "baselineError": [
+            40.800855960095646,
+            2.8616629382142946
+          ],
+          "candidateError": [
+            35.668588507663685,
+            -1.7262172761202237
+          ],
+          "fit": true
+        },
+        {
+          "name": "canopy_far_outer",
+          "source": [
+            907,
+            1040
+          ],
+          "baselineError": [
+            -32.34997614307747,
+            -32.935325403223715
+          ],
+          "candidateError": [
+            -36.35912716992527,
+            -32.223635903424
+          ],
+          "fit": false
+        },
+        {
+          "name": "main_roof_far_front",
+          "source": [
+            797,
+            874
+          ],
+          "baselineError": [
+            -32.29873857082487,
+            80.1291704406492
+          ],
+          "candidateError": [
+            -34.19280674967479,
+            81.53947418890994
+          ],
+          "fit": true
+        },
+        {
+          "name": "far_wall_base",
+          "source": [
+            746,
+            1305
+          ],
+          "baselineError": [
+            -5.991342154675749,
+            12.289927315661544
+          ],
+          "candidateError": [
+            -7.938433968717504,
+            7.4931119429402315
+          ],
+          "fit": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "photoKey": "oct26_b_p2",
+  "reviewed": true,
+  "originalRecord": {
+    "geometryFrame": "V33",
+    "photoKey": "oct26_b_p2",
+    "photoSha256": "bfad6549d750096f655bcc3f8c5dcf497d41064d8ecab7430215e6074da5c162",
+    "photoTitle": "Block B · Primary 2",
+    "eye": [
+      15.781277189580704,
+      1.2123743352793785,
+      27.54487846205745
+    ],
+    "yaw": -0.7659111786373742,
+    "el": -0.250342858307049,
+    "dist": 4.793913571621301,
+    "fovDeg": 80,
+    "rollDeg": 0,
+    "notes": "",
+    "createdAt": "2026-10-28T15:35:19.042Z",
+    "updatedAt": "2026-10-29T15:15:50.216Z",
+    "photoAspect": 1.3333333333333333,
+    "viewport": {
+      "width": 1393,
+      "height": 1045
+    },
+    "viewState": {
+      "roof": true,
+      "roofA": true,
+      "roofB": true,
+      "roofNew": true,
+      "trees": true,
+      "photo": true,
+      "furniture": true,
+      "tanks": true,
+      "section": {
+        "enabled": false,
+        "axis": "y",
+        "value": 2.4,
+        "reverse": false,
+        "includeSite": false
+      }
+    }
+  },
+  "photoSha256": "bfad6549d750096f655bcc3f8c5dcf497d41064d8ecab7430215e6074da5c162",
+  "candidatePose": {
+    "eye": [
+      15.35,
+      1.2123743352793785,
+      27.54487846205745
+    ],
+    "yaw": -0.890117918517108,
+    "el": -0.5462880558742251,
+    "dist": 4.793913571621301,
+    "fovDeg": 80,
+    "rollDeg": 0
+  },
+  "points": [
+    {
+      "world": [
+        21.67,
+        2.465,
+        27.065
+      ],
+      "photo": [
+        0.179375,
+        0.7141666666666666
+      ],
+      "label": "Near window UL",
+      "pixels": [
+        287,
+        857
+      ],
+      "pixelUncertainty": 8,
+      "evidence": "Manually marked visible source aperture corners; model inner-wall aperture plane and exterior frame reveal differ by about0.30m. Dimensions remain approximate."
+    },
+    {
+      "world": [
+        21.67,
+        2.465,
+        25.035
+      ],
+      "photo": [
+        0.34625,
+        0.72
+      ],
+      "label": "Near window UR",
+      "pixels": [
+        554,
+        864
+      ],
+      "pixelUncertainty": 8,
+      "evidence": "Manually marked visible source aperture corners; model inner-wall aperture plane and exterior frame reveal differ by about0.30m. Dimensions remain approximate."
+    },
+    {
+      "world": [
+        21.67,
+        1.035,
+        27.065
+      ],
+      "photo": [
+        0.1375,
+        0.8966666666666666
+      ],
+      "label": "Near window LL",
+      "pixels": [
+        220,
+        1076
+      ],
+      "pixelUncertainty": 8,
+      "evidence": "Manually marked visible source aperture corners; model inner-wall aperture plane and exterior frame reveal differ by about0.30m. Dimensions remain approximate."
+    },
+    {
+      "world": [
+        21.67,
+        1.035,
+        25.035
+      ],
+      "photo": [
+        0.3325,
+        0.8633333333333333
+      ],
+      "label": "Near window LR",
+      "pixels": [
+        532,
+        1036
+      ],
+      "pixelUncertainty": 8,
+      "evidence": "Manually marked visible source aperture corners; model inner-wall aperture plane and exterior frame reveal differ by about0.30m. Dimensions remain approximate."
+    }
+  ],
+  "holdout": [
+    {
+      "world": [
+        21.67,
+        2.465,
+        23.895
+      ],
+      "photo": [
+        0.405625,
+        0.725
+      ],
+      "label": "Middle window check UL",
+      "pixels": [
+        649,
+        870
+      ],
+      "pixelUncertainty": 8,
+      "evidence": "Manually marked visible source aperture corners; model inner-wall aperture plane and exterior frame reveal differ by about0.30m. Dimensions remain approximate."
+    },
+    {
+      "world": [
+        21.67,
+        2.465,
+        21.865
+      ],
+      "photo": [
+        0.50625,
+        0.7308333333333333
+      ],
+      "label": "Middle window check UR",
+      "pixels": [
+        810,
+        877
+      ],
+      "pixelUncertainty": 8,
+      "evidence": "Manually marked visible source aperture corners; model inner-wall aperture plane and exterior frame reveal differ by about0.30m. Dimensions remain approximate."
+    },
+    {
+      "world": [
+        21.67,
+        1.035,
+        23.895
+      ],
+      "photo": [
+        0.40125,
+        0.8516666666666667
+      ],
+      "label": "Middle window check LL",
+      "pixels": [
+        642,
+        1022
+      ],
+      "pixelUncertainty": 8,
+      "evidence": "Manually marked visible source aperture corners; model inner-wall aperture plane and exterior frame reveal differ by about0.30m. Dimensions remain approximate."
+    },
+    {
+      "world": [
+        21.67,
+        1.035,
+        21.865
+      ],
+      "photo": [
+        0.506875,
+        0.84
+      ],
+      "label": "Middle window check LR",
+      "pixels": [
+        811,
+        1008
+      ],
+      "pixelUncertainty": 8,
+      "evidence": "Manually marked visible source aperture corners; model inner-wall aperture plane and exterior frame reveal differ by about0.30m. Dimensions remain approximate."
+    }
+  ],
+  "notes": "Primary 2 entrance camera moved slightly toward the doorway while remaining inside the classroom; direction and tilt refined against the photographed window band. Height, depth position, lens and roll are retained. Previous saved camera remains recoverable; local opening, roof and furniture differences remain approximate.",
+  "review": {
+    "date": "2026-11-16",
+    "cameraOnly": true,
+    "browserChecked": true,
+    "fixed": [
+      "eyeY",
+      "eyeZ",
+      "fovDeg",
+      "rollDeg",
+      "dist"
+    ],
+    "eyeXBefore": 15.781277189580704,
+    "eyeXAfter": 15.35,
+    "metrics": {
+      "before": {
+        "windowFitRmsPx": 261.13783545342733,
+        "heldoutWindowRmsPx": 217.01856968504651
+      },
+      "after": {
+        "windowFitRmsPx": 21.357818541307047,
+        "heldoutWindowRmsPx": 44.31091122790605
+      }
+    },
+    "method": "Near entrance camera retained within the classroom; fixed-lens yaw/pitch alignment fitted against the near window and checked independently against the middle window.",
+    "visualCheck": "Live browser preview confirmed near left green entrance edge, unobstructed camera, closer window-top and window-side framing, and closer board placement.",
+    "caveats": [
+      "Photo corners manually marked within approximately8px.",
+      "Model aperture/reveal geometry remains approximate; residuals compare camera candidates and do not demonstrate surveyed dimensions."
+    ],
+    "sourcePhoto": "dist/assets/media/bfad6549d750096f655bcc3f8c5dcf497d41064d8ecab7430215e6074da5c162.jpg",
+    "screenshot": "docs/qa/primary2-candidate.jpg"
+  }
+}

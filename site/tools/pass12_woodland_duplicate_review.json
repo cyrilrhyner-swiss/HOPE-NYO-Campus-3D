@@ -1,0 +1,83 @@
+{
+  "date": "2026-11-17",
+  "pass": 12,
+  "sources": {
+    "49": "8556783cd2c81b3581d902a55cdfb471a8679e6baa0826765e5801af46351593",
+    "52": "590a3574b5cd3c64ce459891e39f06268b9e681bb8e2723c449028b44f380535"
+  },
+  "method": "Single robust49\u219252 homography from58 strictSIFT ratio.65 matches,44 RANSAC4px inliers/41 unique locations. Bilinear warp;9px erosion excludes resampling border; compare all overlap and fixed narrow/post and broadplant regions. No image edits or new camera/image alignment are applied.",
+  "photometricAgreement": {
+    "all_overlap": {
+      "overlapPixels": 1117495,
+      "grayCorrelation": 0.20783284920314937,
+      "rgbRmse255": 61.190947013546044,
+      "rgbMae255": 45.85901055485707
+    },
+    "visible52_post_strip": {
+      "overlapPixels": 79249,
+      "grayCorrelation": 0.21274623590537173,
+      "rgbRmse255": 61.396702291078924,
+      "rgbMae255": 44.71233285803817
+    },
+    "matched_plant_region": {
+      "overlapPixels": 462151,
+      "grayCorrelation": 0.3255504243221572,
+      "rgbRmse255": 52.86252752607042,
+      "rgbMae255": 38.79842158371037
+    }
+  },
+  "foregroundParallax": {
+    "post49CentrelineSourcePixels": [
+      [
+        800.0,
+        0.0
+      ],
+      [
+        773.0,
+        1182.0
+      ]
+    ],
+    "post52CentrelineSourcePixels": [
+      [
+        759.0,
+        330.0
+      ],
+      [
+        734.0,
+        1181.0
+      ]
+    ],
+    "post49CentrelineMappedInto52": [
+      [
+        638.6347045898438,
+        249.02821350097656
+      ],
+      [
+        642.5904541015625,
+        1008.8074951171875
+      ]
+    ],
+    "perpendicularMismatchPixels": [
+      122.69108902426983,
+      96.4264800989596
+    ],
+    "interpretation": "The foreground support in49 does not follow the same image warp as matching banana/flower patches; it is displaced about100\u2013120px relative to the foliage plane."
+  },
+  "decision": "Distinct adjacent exposures/viewpoints, not an exact crop/zoom duplicate. Retain both gallery entries.",
+  "basis": [
+    "Same physical local planting scene is independently confirmed by strict source-feature matches.",
+    "Photometric agreement is low across the overlap, including the broad matched plant region.",
+    "Foreground support/wall occlusion has large parallax relative to the shared foliage; a crop/resize of one exposure cannot produce this relative displacement.",
+    "49 reveals a distant classroom fragment while52 has close brick/mint wall in the corresponding left region."
+  ],
+  "limits": [
+    "Foreground sourcecentreline readings are approximate manual pixel observations.",
+    "This is a targeted duplicate-cleanup check, not a complete photogrammetry reconstruction or calibrated exposure comparison.",
+    "Moving leaves, camera translation and exposure changes can all reduce pixel correlation; the geometric foreground parallax is the stronger reason to retain distinct views."
+  ],
+  "preservation": {
+    "originalSourceHashesVerified": true,
+    "originalImageBytesUnchanged": true,
+    "appGalleryAndLedgerEdited": false
+  }
+}

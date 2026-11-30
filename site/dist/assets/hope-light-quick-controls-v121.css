@@ -1,0 +1,13 @@
+#hopeLightPanel .hopeLightOriginalTarget{display:none!important}
+#hopeLightPanel .hopeLightQuickControls{display:block!important;margin:8px 0;padding:8px;border:1px solid #c9dacd;border-radius:10px;background:#f4f8f1}
+#hopeLightPanel .lightQuickTarget{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;font:600 11px system-ui;color:#355f50}
+#hopeLightPanel .lightQuickTarget select{margin:0;min-height:44px;padding:7px;width:100%;min-width:0;font-size:12px}
+#hopeLightPanel .lightQuickDoors,#hopeLightPanel .lightQuickSides{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+#hopeLightPanel .hopeLightQuickControls button{min-height:44px;min-width:0;max-width:none;padding:6px;font-size:11px;line-height:1.25}
+#hopeLightPanel .hopeLightQuickControls button[aria-pressed=true]{background:#a96d25;border-color:#a96d25;color:#fff}
+#hopeLightPanel .hopeLightQuickControls button[aria-pressed=mixed]{background:#fff3d9;border-color:#c49a5b;color:#704c20}
+#hopeLightPanel .hopeLightQuickControls button:disabled{cursor:default;opacity:.72}
+#hopeLightPanel .lightQuickDoorStatus{display:block;margin-top:6px;color:#557365;font:10px/1.4 system-ui}
+#hopeLightPanel .lightQuickSides[hidden],#hopeLightPanel .lightQuickSides button[hidden]{display:none!important}
+#hopeLightPanel .hopeLightQuickControls :is(button,select):focus-visible{outline:3px solid #d3ae66;outline-offset:2px}
+@media(max-width:700px){#hopeLightPanel .simMobileLightPower button{font-size:11px;line-height:1.2;white-space:normal}}

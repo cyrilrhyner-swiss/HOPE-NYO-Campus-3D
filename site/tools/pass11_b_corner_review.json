@@ -1,0 +1,756 @@
+{
+  "pass": 11,
+  "date": "2026-11-17",
+  "scope": "Camera-only current-geometry trials for corner52 and Block B office/tank57",
+  "appEdits": false,
+  "runtimeBasis": "All current inline scene scripts plus late building/band/storage/roof/kitchen/landscape/garden/camera/door adapters initialized; current canRender triangles used. Source52 kernel measured against current kitchen geometry after user-saved camera context, not assumed Block B.",
+  "projection": {
+    "geometryFrame": "V33",
+    "standard": false,
+    "aspect": 2.1658206429780034,
+    "doubleRegistration": false
+  },
+  "candidates": {
+    "p_0515_0052": {
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "p_0515_0052",
+        "photoSha256": "590a3574b5cd3c64ce459891e39f06268b9e681bb8e2723c449028b44f380535",
+        "photoTitle": "Block B corner / gutter \u00b7 0515-0052",
+        "eye": [
+          -13.149447692784994,
+          1.2687550958934957,
+          53.17817853126182
+        ],
+        "yaw": 0.1002947223342332,
+        "el": -0.0006175631052701483,
+        "dist": 6.494812605082783,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-25T18:59:26.518Z",
+        "updatedAt": "2026-10-29T15:15:50.220Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 2058,
+          "height": 950
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceOriginal": "assets/media/590a3574b5cd3c64ce459891e39f06268b9e681bb8e2723c449028b44f380535.jpg",
+      "sourceActualSha256": "590a3574b5cd3c64ce459891e39f06268b9e681bb8e2723c449028b44f380535",
+      "sourceSize": [
+        2560,
+        1182
+      ],
+      "candidatePose": {
+        "eye": [
+          -14.500266672687987,
+          1.0000000000000002,
+          48.44618630974822
+        ],
+        "yaw": -0.2922959640341296,
+        "el": -0.14888575089726583,
+        "fovDeg": 38.516376689239266,
+        "rollDeg": 0.5512865041987909,
+        "dist": 6.494812605082783,
+        "geometryFrame": "V33"
+      },
+      "standardProjection": false,
+      "cameraOnly": true,
+      "status": "native preview checked; root accepted good under broad camera criterion",
+      "fit": {
+        "pose": {
+          "eye": [
+            -14.500266672687987,
+            1.0000000000000002,
+            48.44618630974822
+          ],
+          "yaw": -0.2922959640341296,
+          "el": -0.14888575089726583,
+          "fovDeg": 38.516376689239266,
+          "rollDeg": 0.5512865041987909,
+          "dist": 6.494812605082783,
+          "geometryFrame": "V33"
+        },
+        "points": [
+          {
+            "name": "visible blue fascia tip",
+            "world": [
+              -11.92,
+              2.63,
+              43.85
+            ],
+            "target": [
+              980,
+              330
+            ],
+            "projected": [
+              918.7405713312796,
+              318.10300385390127
+            ]
+          },
+          {
+            "name": "thin post top",
+            "world": [
+              -11.57,
+              2.63,
+              43.98
+            ],
+            "target": [
+              759,
+              330
+            ],
+            "projected": [
+              798.3792633836005,
+              314.64058993015857
+            ]
+          },
+          {
+            "name": "thin post ground",
+            "world": [
+              -11.57,
+              0,
+              43.98
+            ],
+            "target": [
+              734,
+              1181
+            ],
+            "projected": [
+              751.5488846562221,
+              1187.6129667293394
+            ]
+          }
+        ],
+        "lines": [
+          {
+            "name": "west near corner",
+            "source": [
+              [
+                559,
+                0
+              ],
+              [
+                510,
+                1182
+              ]
+            ],
+            "rmsPixels": 15.766849861661813
+          },
+          {
+            "name": "west band top",
+            "source": [
+              [
+                0,
+                51
+              ],
+              [
+                388,
+                201
+              ]
+            ],
+            "rmsPixels": 23.782580340665564
+          },
+          {
+            "name": "west band bottom",
+            "source": [
+              [
+                0,
+                109
+              ],
+              [
+                383,
+                251
+              ]
+            ],
+            "rmsPixels": 31.023369331687967
+          }
+        ],
+        "rmsPixels": 22.984653945667073,
+        "activeBounds": [
+          1
+        ]
+      },
+      "recommendedDisplayTitle": "Kitchen \u00b7 corner and gutter \u00b70515-0052",
+      "identity": "Confirmed current forest-kitchen corner from original explicit V57 provenance in dist/index.html: the exact source IMG-20260515-WA0052.jpg and user-marked kitchen view underlie both the collector and boundary planting. Preserved V33 user camera lies at that kitchen and the joint wall-corner/canopy/post fit corroborates it. Legacy Block B caption is incorrect. A unique brick homography is not needed for this existing explicit source attribution.",
+      "nativeScreenshot": "docs/qa/corner52-kitchen-pass11.jpg",
+      "nativeJudgement": "Meets broad good camera criterion: near wall corner at about.20frame versus.21photo, thinpost at.30versus.29, canopytip at.37versus.39, useful croppedwall/overheadroof/outsideplanting composition. Exact subject/camera is approximate.",
+      "limits": [
+        "Eyeheight1.0m hits fit lowerbound and is an estimated low-held phone viewpoint.",
+        "The existing V57 gray PVC collector remains source-informed; exact route/fall and full pipe registration still differ.",
+        "Green paint/column width and modeled vegetation differ.",
+        "Strict brick matching did not yield a unique wall homography; exact plane/camera remains photo-informed, not surveyed."
+      ],
+      "clearance": "EyeX\u221214.50 lies outside kitchen wallX\u221211.67 and inside fenceX\u221216.07; native whole-frame shows clear wall/post view.",
+      "sourceAttributionEvidence": [
+        "dist/index.html V57 visible kitchen collector: window.hopeV52KitchenCollector.source",
+        "dist/index.html kitchen boundary planting source: IMG-20260515-WA0052.jpg and marked view"
+      ]
+    },
+    "p_0518_0057": {
+      "originalRecord": {
+        "photoKey": "p_0518_0057",
+        "photoSha256": "73e21667034b02bb0bc22732b1dc1de0e08f9e33b60af20c98be1f3cef2a8ca9",
+        "photoTitle": "Block B office end / RT-01 \u00b7 0518-0057",
+        "eye": [
+          9.855049545768294,
+          2.075845564739503,
+          0.7318719829581628
+        ],
+        "yaw": -2.4429450728574746,
+        "el": 0.004377071447360538,
+        "dist": 17.327980097333352,
+        "fovDeg": 60,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-25T19:11:04.824Z",
+        "updatedAt": "2026-10-25T19:11:04.825Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceOriginal": "assets/media/73e21667034b02bb0bc22732b1dc1de0e08f9e33b60af20c98be1f3cef2a8ca9.jpg",
+      "sourceActualSha256": "73e21667034b02bb0bc22732b1dc1de0e08f9e33b60af20c98be1f3cef2a8ca9",
+      "sourceSize": [
+        2560,
+        1182
+      ],
+      "candidatePose": {
+        "eye": [
+          9.65390234956012,
+          1.2334539096589037,
+          4.200000000000001
+        ],
+        "yaw": -2.1736340063723207,
+        "el": -0.15731795528068204,
+        "fovDeg": 55.37829265056294,
+        "rollDeg": -1.4136908852114396,
+        "dist": 17.327980097333352,
+        "geometryFrame": "V33"
+      },
+      "standardProjection": false,
+      "cameraOnly": true,
+      "status": "native whole-frame independently reviewed: good under broad camera criterion",
+      "fit": {
+        "pose": {
+          "eye": [
+            9.65390234956012,
+            1.2334539096589037,
+            4.200000000000001
+          ],
+          "yaw": -2.1736340063723207,
+          "el": -0.15731795528068204,
+          "fovDeg": 55.37829265056294,
+          "rollDeg": -1.4136908852114396,
+          "dist": 17.327980097333352,
+          "geometryFrame": "V33"
+        },
+        "points": [
+          {
+            "name": "main high forest roof tip",
+            "world": [
+              14.55,
+              4.46,
+              7.55
+            ],
+            "target": [
+              1165,
+              85
+            ],
+            "projected": [
+              1273.0656075933646,
+              191.6355215486319
+            ],
+            "errorPixels": 151.81999209745663
+          },
+          {
+            "name": "main low courtyard roof tip",
+            "world": [
+              22.3,
+              3.6,
+              7.55
+            ],
+            "target": [
+              1745,
+              500
+            ],
+            "projected": [
+              1675.246631095963,
+              544.6032691644621
+            ],
+            "errorPixels": 82.79483132188943
+          },
+          {
+            "name": "canopy outer front tip",
+            "world": [
+              11.6,
+              2.91,
+              11.49
+            ],
+            "target": [
+              448,
+              507
+            ],
+            "projected": [
+              345.55518163837775,
+              470.1815505268401
+            ],
+            "errorPixels": 108.86018110748027
+          },
+          {
+            "name": "canopy inner front tip",
+            "world": [
+              15.2,
+              3.19,
+              11.49
+            ],
+            "target": [
+              855,
+              475
+            ],
+            "projected": [
+              916.4065881670522,
+              527.9469140501909
+            ],
+            "errorPixels": 81.08110000336858
+          },
+          {
+            "name": "near forest wall base",
+            "world": [
+              15,
+              0.13,
+              8
+            ],
+            "target": [
+              1240,
+              1000
+            ],
+            "projected": [
+              1271.6459473878774,
+              969.5537655684434
+            ],
+            "errorPixels": 43.91399750805668
+          },
+          {
+            "name": "far courtyard wall base",
+            "world": [
+              21.85,
+              0.13,
+              8
+            ],
+            "target": [
+              1715,
+              900
+            ],
+            "projected": [
+              1645.787474424903,
+              866.64649830745
+            ],
+            "errorPixels": 76.82987551492194
+          }
+        ],
+        "tankBox": [
+          1935.390963353468,
+          520.0720148468499,
+          2478.648035334868,
+          940.6352511086695
+        ],
+        "rmsPixels": 70.21964829863883,
+        "activeBounds": [
+          2
+        ]
+      },
+      "identity": "Same known Block B entrance end with separate lower veranda canopy and main roof, recessed green teacher porch and RT01 tank.",
+      "limits": [
+        "Z4.2 lowerbound reached; camera constrained inside current boundary.",
+        "Fixed roof/canopy corner residuals83\u2013152px, wallbase44\u201377px; exact major-feature framing still differs.",
+        "Actual tank predictedbox[1935,520,2479,941] versusphoto[1885,577,2335,940], so right-edge width misses144px.",
+        "Do not flatten either B roof level, hide fence/trees, or useobsolete1.73m tank-top point."
+      ],
+      "clearance": "Eye constrainedX>=8.5,Z>=4.2. Native equal-size screenshot confirms the boundary fence and trunk no longer obstruct the building; only a small leaf fringe remains above the roof. No fence/tree mesh was hidden or moved.",
+      "rejectedOccludedTrial": {
+        "pose": {
+          "eye": [
+            5.976949751483431,
+            1.2322190675181923,
+            0.7114041914858282
+          ],
+          "yaw": -2.218518056245071,
+          "el": -0.09320753038365748,
+          "fovDeg": 34.16642585767005,
+          "rollDeg": -0.7051404024582978,
+          "dist": 17.327980097333352,
+          "geometryFrame": "V33"
+        },
+        "fit": {
+          "pose": {
+            "eye": [
+              5.976949751483431,
+              1.2322190675181923,
+              0.7114041914858282
+            ],
+            "yaw": -2.218518056245071,
+            "el": -0.09320753038365748,
+            "fovDeg": 34.16642585767005,
+            "rollDeg": -0.7051404024582978,
+            "dist": 17.327980097333352,
+            "geometryFrame": "V33"
+          },
+          "points": [
+            {
+              "name": "main high forest roof tip",
+              "world": [
+                14.55,
+                4.46,
+                7.55
+              ],
+              "target": [
+                1165,
+                85
+              ],
+              "projected": [
+                1227.2319772776764,
+                215.52944863968244
+              ],
+              "errorPixels": 144.60551842190785
+            },
+            {
+              "name": "main low courtyard roof tip",
+              "world": [
+                22.3,
+                3.6,
+                7.55
+              ],
+              "target": [
+                1745,
+                500
+              ],
+              "projected": [
+                1767.8161648189907,
+                500.23877557160256
+              ],
+              "errorPixels": 22.81741420102077
+            },
+            {
+              "name": "canopy outer front tip",
+              "world": [
+                11.6,
+                2.91,
+                11.49
+              ],
+              "target": [
+                448,
+                507
+              ],
+              "projected": [
+                376.9976046987223,
+                489.82600846138445
+              ],
+              "errorPixels": 73.04988791153168
+            },
+            {
+              "name": "canopy inner front tip",
+              "world": [
+                15.2,
+                3.19,
+                11.49
+              ],
+              "target": [
+                855,
+                475
+              ],
+              "projected": [
+                862.0473166454578,
+                505.4294300828422
+              ],
+              "errorPixels": 31.234834513215038
+            },
+            {
+              "name": "near forest wall base",
+              "world": [
+                15,
+                0.13,
+                8
+              ],
+              "target": [
+                1240,
+                1000
+              ],
+              "projected": [
+                1222.6276480734346,
+                957.586994156934
+              ],
+              "errorPixels": 45.83297585913872
+            },
+            {
+              "name": "far courtyard wall base",
+              "world": [
+                21.85,
+                0.13,
+                8
+              ],
+              "target": [
+                1715,
+                900
+              ],
+              "projected": [
+                1712.6817841240652,
+                891.5894613420585
+              ],
+              "errorPixels": 8.724178205662977
+            }
+          ],
+          "tankBox": [
+            1913.7066161027224,
+            552.9262705241105,
+            2339.024303457667,
+            934.7565486209494
+          ],
+          "rmsPixels": 46.15756545707084,
+          "activeBounds": []
+        },
+        "nativeScreenshot": "docs/qa/b57-occluded-pass11.jpg",
+        "decision": "Rejected: active foreground boundary fence and tree dominate the frame; do not hide or move them to force calibration."
+      },
+      "nativeScreenshot": "docs/qa/b57-clear-boundary-pass11.jpg",
+      "nativeJudgement": "Correct known Block B entrance end, recessed green teacher porch, distinct lower canopy and adjacent RT01 frame together from a clear physical eye. Near corner lies about3%frame-width from source; tank position/width about3\u20134%. Roof apex remains about9\u201310%image-height low and canopy/window run is more exposed. These residual model proportions do not fail useful approximate camera positioning; no surveyed or pixel-accurate claim.",
+      "review": {
+        "date": "2026-11-17",
+        "quality": "good",
+        "browserChecked": true,
+        "independentVisualReview": true,
+        "method": "Native equal-size whole-frame review of current visible geometry; original physically blocked trial was rejected."
+      }
+    }
+  },
+  "alternative52Hypothesis": {
+    "mainRoofCorner": {
+      "pose": {
+        "eye": [
+          -13.65439446154384,
+          1.3484826926927758,
+          48.06720240278257
+        ],
+        "yaw": -0.04464661000237212,
+        "el": -0.18264754114098294,
+        "fovDeg": 56.196735387039226,
+        "rollDeg": 3.667214979256192,
+        "dist": 6.494812605082783,
+        "geometryFrame": "V33"
+      },
+      "points": [
+        {
+          "name": "visible blue fascia tip",
+          "world": [
+            -11.97,
+            3.21,
+            44.78
+          ],
+          "target": [
+            980,
+            330
+          ],
+          "projected": [
+            837.7608889433097,
+            190.90094437050354
+          ]
+        },
+        {
+          "name": "thin post top",
+          "world": [
+            -11.57,
+            2.63,
+            43.98
+          ],
+          "target": [
+            759,
+            330
+          ],
+          "projected": [
+            804.546527224818,
+            432.29732768755076
+          ]
+        },
+        {
+          "name": "thin post ground",
+          "world": [
+            -11.57,
+            0,
+            43.98
+          ],
+          "target": [
+            734,
+            1181
+          ],
+          "projected": [
+            698.3180407544957,
+            1152.4611570754316
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "name": "west near corner",
+          "source": [
+            [
+              559,
+              0
+            ],
+            [
+              510,
+              1182
+            ]
+          ],
+          "rmsPixels": 73.61401329135722
+        },
+        {
+          "name": "west band top",
+          "source": [
+            [
+              0,
+              51
+            ],
+            [
+              388,
+              201
+            ]
+          ],
+          "rmsPixels": 75.48875862684704
+        },
+        {
+          "name": "west band bottom",
+          "source": [
+            [
+              0,
+              109
+            ],
+            [
+              383,
+              251
+            ]
+          ],
+          "rmsPixels": 81.4228571593045
+        }
+      ],
+      "rmsPixels": 72.89748682242161,
+      "activeBounds": []
+    },
+    "decision": "Rejected in favor of canopy hypothesis; major roof/post point residuals are much worse."
+  },
+  "source52IdentityCrossCheck": "tools/pass11_kitchen52_feature_matches.json",
+  "geometryChecks": {
+    "R28-KITCHEN-VERANDA-ROOF": [
+      -11.920000076293945,
+      2.630000114440918,
+      43.849998474121094,
+      -1.1200000047683716,
+      2.7200000286102295,
+      45.150001525878906
+    ],
+    "HOPE-PHOTO-KITCHEN-VERANDA-CORNER-WEST": [
+      -11.602334976196289,
+      0,
+      43.94599914550781,
+      -11.537664413452148,
+      2.630000114440918,
+      44.013999938964844
+    ],
+    "R28-V36-KITCHEN-SIDE-BAND": [
+      -11.670000076293945,
+      2.1500000953674316,
+      45.18000030517578,
+      -11.470000267028809,
+      2.319999933242798,
+      54.08000183105469
+    ],
+    "EX-B-PULT-MAIN": [
+      14.550000190734863,
+      3.6000001430511475,
+      7.550000190734863,
+      22.299999237060547,
+      4.460000038146973,
+      36.95000076293945
+    ],
+    "EX-Bveranda_roof": [
+      11.600000381469727,
+      2.9100000858306885,
+      11.489999771118164,
+      15.199999809265137,
+      3.190000057220459,
+      36.95000076293945
+    ],
+    "tanks-body": [
+      17.04139518737793,
+      0.30000001192092896,
+      2.593777894973755,
+      19.241395950317383,
+      2.25,
+      4.760434150695801
+    ],
+    "tanks-rim": [
+      17.015615463256836,
+      2.2379629611968994,
+      2.5684263706207275,
+      19.26717758178711,
+      2.3462963104248047,
+      4.785785675048828
+    ],
+    "PHOTO-TANK-LIDS": [
+      17.899394989013672,
+      2.310185194015503,
+      3.435106039047241,
+      18.38339614868164,
+      2.3824074268341064,
+      3.9191060066223145
+    ]
+  },
+  "preservation": [
+    "Original source JPEG bytes verified by SHA.",
+    "Exact embedded originalRecord retained verbatim.",
+    "No original photo, calibration, geometry, tank, roof or vegetation buffer edited.",
+    "Root alone installs accepted defaults after native whole-frame checks."
+  ],
+  "reproduction": [
+    "node tools/review_b_corner_runtime_pass11.cjs",
+    "python tools/review_b_corner_fit_pass11.py",
+    "python tools/review_b57_fit_pass11.py",
+    "python tools/review_b57_clear_fit_pass11.py"
+  ],
+  "decision": "Both52 and clear-boundary57 meet the existing broad camera criterion after native whole-frame review. Root installs accepteddefaults and updatesledger. Kitchen52 attribution is explicit in original V57 user-source provenance. Preserve roof/canopy/paint/collector proportion limits."
+}

@@ -1,0 +1,432 @@
+{
+  "photoKey": "oct26_a_overview",
+  "photoSha256": "72f52d03c7b978e98fea09df712e213edc1fb97f7a13fe9028413477b67ba187",
+  "sourcePhoto": "dist/assets/media/72f52d03c7b978e98fea09df712e213edc1fb97f7a13fe9028413477b67ba187.jpg",
+  "width": 1600,
+  "height": 1200,
+  "aspect": 1.3333333333333333,
+  "coordinateBasis": "Current V33-registered scene metres, scene Y vertical. Photo normalized over complete original image.",
+  "pose": {
+    "eye": [
+      36.714577062409056,
+      2.7002845995538527,
+      13.873404476996306
+    ],
+    "yaw": -1.471596326794896,
+    "el": -0.16294123188843945,
+    "dist": 11.710649790945443,
+    "fovDeg": 120,
+    "rollDeg": 0
+  },
+  "points": [
+    {
+      "label": "W0 upper-left",
+      "world": [
+        52.508708,
+        2.3684921265,
+        33.1005554199
+      ],
+      "photo": [
+        0.174375,
+        0.5583333333333333
+      ],
+      "pixels": [
+        279,
+        670
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W0 upper-right",
+      "world": [
+        52.508708,
+        2.3684921265,
+        30.9115829468
+      ],
+      "photo": [
+        0.219375,
+        0.5583333333333333
+      ],
+      "pixels": [
+        351,
+        670
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W0 lower-left",
+      "world": [
+        52.508708,
+        0.9921767116,
+        33.1005554199
+      ],
+      "photo": [
+        0.174375,
+        0.5883333333333334
+      ],
+      "pixels": [
+        279,
+        706
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W0 lower-right",
+      "world": [
+        52.508708,
+        0.9921767116,
+        30.9115829468
+      ],
+      "photo": [
+        0.219375,
+        0.5883333333333334
+      ],
+      "pixels": [
+        351,
+        706
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W2 upper-left",
+      "world": [
+        52.508708,
+        2.4097619057,
+        23.4834747314
+      ],
+      "photo": [
+        0.36625,
+        0.5575
+      ],
+      "pixels": [
+        586,
+        669
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W2 upper-right",
+      "world": [
+        52.508708,
+        2.4097619057,
+        21.3646202087
+      ],
+      "photo": [
+        0.39875,
+        0.5575
+      ],
+      "pixels": [
+        638,
+        669
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W2 lower-left",
+      "world": [
+        52.508708,
+        0.985490799,
+        23.4834747314
+      ],
+      "photo": [
+        0.36625,
+        0.5841666666666666
+      ],
+      "pixels": [
+        586,
+        701
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W2 lower-right",
+      "world": [
+        52.508708,
+        0.985490799,
+        21.3646202087
+      ],
+      "photo": [
+        0.39875,
+        0.5841666666666666
+      ],
+      "pixels": [
+        638,
+        701
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W5 upper-left",
+      "world": [
+        52.508708,
+        2.4968438148,
+        12.6481285095
+      ],
+      "photo": [
+        0.569375,
+        0.5566666666666666
+      ],
+      "pixels": [
+        911,
+        668
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W5 upper-right",
+      "world": [
+        52.508708,
+        2.4968438148,
+        10.3224000931
+      ],
+      "photo": [
+        0.5975,
+        0.5566666666666666
+      ],
+      "pixels": [
+        956,
+        668
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W5 lower-left",
+      "world": [
+        52.508708,
+        1.091448307,
+        12.6481285095
+      ],
+      "photo": [
+        0.569375,
+        0.5833333333333334
+      ],
+      "pixels": [
+        911,
+        700
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W5 lower-right",
+      "world": [
+        52.508708,
+        1.091448307,
+        10.3224000931
+      ],
+      "photo": [
+        0.5975,
+        0.5833333333333334
+      ],
+      "pixels": [
+        956,
+        700
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "Veranda front roof left tip",
+      "world": [
+        49.133709,
+        2.91,
+        34.01
+      ],
+      "photo": [
+        0.12375,
+        0.5366666666666666
+      ],
+      "pixels": [
+        198,
+        644
+      ],
+      "pixelUncertainty": 7,
+      "weight": 0.35,
+      "evidence": "Medium-certainty silhouette, potentially affected by gutter overhang/model estimate. Use as depth assistance only; reject if inconsistent."
+    },
+    {
+      "label": "Veranda front roof right tip",
+      "world": [
+        49.133709,
+        2.91,
+        8.55
+      ],
+      "photo": [
+        0.6325,
+        0.5416666666666666
+      ],
+      "pixels": [
+        1012,
+        650
+      ],
+      "pixelUncertainty": 7,
+      "weight": 0.35,
+      "evidence": "Medium-certainty silhouette, potentially affected by gutter overhang/model estimate. Use as depth assistance only; reject if inconsistent."
+    }
+  ],
+  "holdout": [
+    {
+      "label": "W1 upper-left",
+      "world": [
+        52.508708,
+        2.3797898293,
+        29.5219459534
+      ],
+      "photo": [
+        0.250625,
+        0.5583333333333333
+      ],
+      "pixels": [
+        401,
+        670
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W1 lower-right",
+      "world": [
+        52.508708,
+        0.9920070767,
+        27.3147754669
+      ],
+      "photo": [
+        0.291875,
+        0.5875
+      ],
+      "pixels": [
+        467,
+        705
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W3 upper-left",
+      "world": [
+        52.508708,
+        2.4177491665,
+        19.7527828217
+      ],
+      "photo": [
+        0.4275,
+        0.5575
+      ],
+      "pixels": [
+        684,
+        669
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W3 lower-right",
+      "world": [
+        52.508708,
+        1.0375201702,
+        17.6997776031
+      ],
+      "photo": [
+        0.4625,
+        0.5833333333333334
+      ],
+      "pixels": [
+        740,
+        700
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W4 upper-left",
+      "world": [
+        52.508708,
+        2.4723289013,
+        15.7091302872
+      ],
+      "photo": [
+        0.50875,
+        0.5575
+      ],
+      "pixels": [
+        814,
+        669
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W4 lower-right",
+      "world": [
+        52.508708,
+        1.0771260262,
+        13.5304193497
+      ],
+      "photo": [
+        0.540625,
+        0.5833333333333334
+      ],
+      "pixels": [
+        865,
+        700
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    }
+  ],
+  "uncertainValidation": [
+    {
+      "label": "Main high roof garden-end corner",
+      "world": [
+        52.083709,
+        4.46,
+        37.95
+      ],
+      "pixels": [
+        89,
+        607
+      ],
+      "photo": [
+        0.055625,
+        0.5058333333333334
+      ],
+      "pixelUncertainty": 8,
+      "reason": "Runtime roof slope confirms high edge at courtyard X52.0837, but exact photo silhouette and overhang interpretation remain uncertain; not used for fitting."
+    }
+  ],
+  "notes": [
+    "Fit points are visually marked estimates, not a field survey or known camera calibration.",
+    "Window corner estimates can be biased by frames/grilles and model shape; allow 4px marking uncertainty plus unknown model error.",
+    "Holdout corners deliberately excluded from fitting. Revert or reject a candidate if they or roof silhouette worsen.",
+    "Do not overwrite user browser-saved angles; present as reversible suggestion.",
+    "Model front door positions appear nonuniform and are deliberately excluded from fitting to avoid uncertain aperture identity."
+  ]
+}
