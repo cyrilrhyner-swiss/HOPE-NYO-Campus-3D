@@ -1,10 +1,10 @@
-# HOPE 3D Symbol
+# HOPE 3D Symbol — V7
 
 A 36-second interactive animation of HOPE’s school on an open book. The book unfolds into a layered map of Rwanda, marks Ngarama, and opens into the school’s construction. Four short demonstrations then show ventilation, moving sunlight, rainwater and school life before the classroom lights come on at dusk.
 
 ## Open and explore
 
-Open `index.html` directly in a modern browser. The 1.34 MB file contains the original model, animation, renderers and controls, and works offline. German is the default language. Add `?lang=en`, `?lang=fr` or `?lang=es` for the other supported languages.
+Open `index.html` directly in a modern browser. The 1.35 MB file contains the original model, animation, renderers and controls, and works offline. German is the default language. Add `?lang=en`, `?lang=fr` or `?lang=es` for the other supported languages.
 
 The **Ansichten** menu appears as **Explore** in English.
 
@@ -20,11 +20,13 @@ The **Ansichten** menu appears as **Explore** in English.
 | Dusk | The classroom lights switch on and window grilles cast their patterns across the pages. |
 | Play the tour | Start the complete sequence from the beginning. |
 
-Selecting a simulation holds the building at that scene and animates its effects. The playback button pauses and resumes that scene. Dragging to orbit continues the selected simulation. Use **Play the tour** to return to the complete sequence.
+The complete tour keeps progressing while you rotate, pan, pinch or zoom the model, including its movement after you release a drag. Selecting a simulation holds the building at that scene while its effects keep animating during camera movement. Only deliberate Pause or timeline/inspection actions stop playback. Use **Play the tour** to return to the complete sequence.
 
-Drag the timeline to hold any moment of the tour. Its arrow keys move the playhead, and Home and End go to its ends. Drag the model to orbit, Shift-drag to pan, or use the wheel or a two-finger pinch to zoom. On phones, a horizontal swipe orbits the model and a vertical swipe scrolls the surrounding page. Double-click to reset the view.
+**Centre the view** restores the camera without changing the selected scene, simulation time, window state or playback. The same action is available through `R` and double-click. Airflow has moving twin filaments and tapered bright tails; sunlight adds a compact corona and roof glints; rain creates roof-plane impact rings, runoff trails, downpipe packets and tank ripples. Pupils turn and greet each other after arriving. Jade and blue reflections move across the finished book and roof surfaces as the view and tour change.
 
-The menu supports keyboard navigation and Escape. With reduced motion enabled, the model and selected scenes start still. Press Play to start a scene deliberately. Playback suspends when the embed is outside the viewport or the browser tab is hidden.
+Drag the timeline to hold any moment of the tour. Its arrow keys move the playhead, and Home and End go to its ends. Drag the model to orbit, Shift-drag to pan, or use the wheel or a two-finger pinch to zoom. In the website embed, a horizontal swipe orbits the model and a vertical swipe scrolls the surrounding page. The standalone file captures touch orbit in both directions. Double-click or press `R` to centre the view without rewinding. Press Space to pause or resume.
+
+The menu supports keyboard navigation and Escape. With reduced motion enabled, the model and selected scenes start still. Press Play to start a scene deliberately. Playback suspends when the embed is outside the viewport or the browser tab is hidden, and resumes without skipping the hidden interval. A frame contributes at most 250 ms to the animation clock, so a device rendering below four frames per second slows the choreography instead of jumping through a scene. Small embeds below 301 pixels place the timeline on its own row.
 
 ## Embed on hopeducation.org
 
@@ -51,13 +53,15 @@ The Rwanda outline uses Natural Earth’s public-domain 1:50 million country bou
 
 The file retains the exact original 4,399,940-byte GLB through lossless LZ4 compression. WebGL 2 provides shadow mapping and depth-tested effects. The Canvas 2D fallback uses the same geometry and demonstration paths with simpler lighting.
 
-The revised scenes were inspected in a browser at 640 × 420 and 324 × 220 pixels. Checks included window toggling, chapter selection, pause/resume, the Canvas fallback and reduced-motion behavior. Geometry checks covered the rainfall roof intersections, door/window hinge anchors and pupil routes through the model’s clear aisles. Browser performance depends on the device and renderer.
+V7 was inspected in a browser at 640 × 420, 324 × 220 and 280 × 220 pixels. Actual mouse holds and drags advanced both the tour and a selected airflow scene; explicit Pause kept the effect clock frozen through a further drag. Centre the view preserved the active tour, while window toggling, localized compact controls and all four simulation scenes were also checked.
 
-Browser inspection and the recorded preview used the software renderer. All nine WebGL shader programs also compiled and linked successfully in a native OpenGL ES 3.2 context. Rendering through WebGL 2 in a browser remains unverified in this environment.
+Twelve timing regressions exercise the real motion and input functions, including wheel and repeated key input, pinch/pan, inertia, all four simulations, Pause/resume, timeline inspection, reduced-motion opt-in and visibility restoration. Additional camera-reset checks cover twelve state combinations. Geometry checks sample 1,080 effect states for finite coordinates, bounded stroke counts, actual roof-plane impacts and unchanged window-route registration. The original pupil foot routes and door/window hinge geometry are retained. Browser performance depends on the device and renderer.
+
+Browser inspection used the software renderer. All 17 exact V7 shader strings and all nine WebGL shader programs compiled and linked successfully in a native OpenGL ES 3.2 context. Rendering through WebGL 2 in a browser remains unverified in this environment.
 
 ## Restore the Git history
 
-The ZIP includes this README, the standalone HTML and a Git bundle containing the original model import and all six animation revisions. From the extracted directory, restore it with the following command.
+The ZIP includes this README, the standalone HTML and a Git bundle containing the original model import and all seven animation revisions. From the extracted directory, restore it with the following command.
 
 ```sh
 git clone -b main HOPE-3D-Symbol.bundle hope-symbol

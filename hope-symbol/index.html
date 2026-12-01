@@ -83,6 +83,37 @@ html.standalone{background:radial-gradient(ellipse at 50% 42%,#28342d,#1a1e1b 63
 @media(min-width:520px){#viewMenu{grid-template-columns:1fr 1fr 1fr}#viewMenu #tour{grid-column:1/-1}#windows span{font-size:11px}#scene-caption{font-size:13px;top:18px;left:21px}}
 @media(max-width:359px){#viewMenuToggle span{padding:0 7px}#viewMenuToggle svg{width:14px}#windows span{padding:0 5px;font-size:9px}#timeline{width:21%;max-width:calc(100% - 246px)}}
 
+/* Quiet controls leave the school as the focal point. */
+html.standalone #webgl{touch-action:none}
+html.standalone .stage:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse at 53% 46%,rgba(var(--scene-rgb,80,162,124),.12),transparent 64%);
+ transition:background 1.2s ease}
+#viewMenu button,#viewMenu #rooms,#viewMenu #dusk{min-height:44px;font-size:14px}
+#viewMenu #recenter{grid-column:1/-1;justify-content:center;min-height:44px;
+ border-top:1px solid #436455;margin-top:2px;border-radius:0 0 9px 9px;color:#d7ebe0}
+#viewMenu #tour{min-height:44px;font-size:14px}
+#viewMenuToggle span,#tierFocus span{font-size:12px;height:31px}
+#windows span{font-size:12px;height:31px}
+#scene-caption{padding:5px 8px;border-left:2px solid rgb(var(--scene-rgb,140,219,181));
+ border-radius:0 6px 6px 0;background:#10251c70;color:#e7f4ec;backdrop-filter:blur(5px)}
+#exploreHint{position:absolute;z-index:3;bottom:56px;left:16px;right:16px;margin:0;
+ color:#cbdfd3a6;text-align:center;font:400 12px/1.4 system-ui,sans-serif;
+ pointer-events:none;opacity:1;transition:opacity .45s ease}
+html:not(.standalone) #exploreHint,#exploreHint[hidden]{display:none}
+.stage[data-explored=true] #exploreHint{opacity:0}
+@media(max-width:359px){
+ #viewMenuToggle span,#tierFocus span{font-size:11px}
+ #windows span{font-size:11px;padding:0 5px}
+ #timeline{max-width:calc(100% - 255px)}
+ #scene-caption{font-size:11px;left:10px;top:9px}
+}
+@media(max-height:300px){#exploreHint{display:none}}
+@media(max-width:300px){
+ #timeline{left:8px;right:8px;bottom:48px;width:calc(100% - 16px);max-width:none;height:32px}
+ #viewMenu{bottom:84px;max-height:calc(100dvh - 96px);grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){#exploreHint{display:none}}
+
 </style></head><body><div class="stage" id="stage"><canvas id="webgl" tabindex="0" aria-label="Drehbares 3D-Logo mit Buch und Schule"></canvas><div id="fallback"></div>
 <div id="views"><button type="button" id="viewMenuToggle" aria-expanded="false" aria-controls="viewMenu"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2.5 7 9.5-5 9.5 5-9.5 5-9.5-5Zm1 5.5L12 17l8.5-4.5M4 17l8 4 8-4"/></svg><b></b><i class="chev" aria-hidden="true">⌄</i></span></button><button id="tierFocus" type="button" hidden><span><b></b></span></button><div id="viewMenu" role="group" aria-labelledby="viewMenuToggle" hidden><button type="button" id="atlas"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v15l-6 3-6-3-6 3z M9 3v15m6-13v16"/></svg><b></b></button><button type="button" id="assembly"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2.5 7 9.5-5 9.5 5-9.5 5-9.5-5Zm1 5.5L12 17l8.5-4.5M4 17l8 4 8-4"/></svg><b></b></button><button type="button" id="rooms"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 9 9-5 9 5-9 5-9-5Zm1 4 8 4 8-4M5 16v2l7 3.5 7-3.5v-2"/></svg><b></b></button><button type="button" id="dusk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19.5 14.8a7.9 7.9 0 0 1-10.3-10A8.2 8.2 0 1 0 19.5 14.8Z M16.7 4.2v4m-2-2h4"/></svg><b></b></button></div></div>
 <input id="timeline" type="range" min="0" max="18" step="0.05" value="0">
@@ -263,6 +294,8 @@ if (finishedSurface>.5) {
   float gilding = studio.y*leafEdge*(.30+.70*ribbon);
   c = mix(c,vec3(1.18,.56,.19)*(.21+finishValue),.68*gilding);
   c += ribbon * (brightEdge*.48+.09) * mix(vec3(.14,.37,.34),vec3(.22,.52,.78),studio.x);
+  float pearl = pow(brightEdge,1.5) * (.04+.10*studio.x);
+  c += mix(vec3(.22,.43,.34),vec3(.14,.28,.56),.5+.5*sin(3.8*ribbonCoord+2.*studio.z))*pearl;
 }
 vec2 lampDelta = (gl_FragCoord.xy-pointerLamp.xy)*pointerLamp.z;
 float lamp = pointerLamp.w * exp(-dot(lampDelta,lampDelta)*36.) * (.13+.75*brightEdge);
@@ -576,9 +609,9 @@ function signatureAt(seconds) {
     roofTint:envelope(t,4.86,5.72,6.15,7.45),
     scan:envelope(t,.05,.70,5.16,6.30),
     scanX:4.92-4.12*cutAway,
-    enamel:Math.max(envelope(t,.28,1.71,5,7.03),.25*effects.rain),
+    enamel:Math.max(.12,envelope(t,.28,1.71,5,7.03),.52*effects.rain,.32*effects.air,.20*effects.sun,.16*effects.people),
     gilding:envelope(t,7.25,10.1,33,35.56),
-    stripOffset:-.31+.96*easeBetween(.42,5.64,t)-.96*easeBetween(30.5,35.4,t),
+    stripOffset:-.31+.96*easeBetween(.42,5.64,t)-.96*easeBetween(30.5,35.4,t)+.15*Math.sin(t*Math.PI/6),
     pullBack:.024+.015*school+.025*fan+.21*reveal+.125*paperView-.01*lanternView
       +.144*descent+.43*stack+.15*Math.max(0,roofSpread-stack)+.12*effects.sun+.08*effects.rain
   };
@@ -633,11 +666,14 @@ function advanceMotion(dt,t){
    if(Object.values(inertia).every(v=>Math.abs(v)<.008))stopInertia();
   }
  }
- const elapsed = previousAutoTime === null ? 0 : Math.max(0, (t - previousAutoTime) / 1000);
+ // Playback and camera input have separate clocks. Dragging, wheel zoom,
+ // keyboard orbit and inertia never pause the school or its simulations.
+ // Bound a stalled frame so returning from a busy tab cannot skip scenes.
+ const elapsed = previousAutoTime === null ? 0 : limit((t-previousAutoTime)/1000,0,.25);
  previousAutoTime = t;
- if (isSpin && simulationMode) simulationTime += elapsed;
- if (isSpin && !simulationMode && !R.dragging && !coastUntil && (!R.lastInteraction || t - R.lastInteraction > 1700)) {
-   groupMotionTime = (groupMotionTime + elapsed) % cycleSeconds;
+ if (isSpin) {
+   if (simulationMode) simulationTime += elapsed;
+   else groupMotionTime = (groupMotionTime + elapsed) % cycleSeconds;
  }
  // The inspection pose can be entered from any frame, including paused playback.
  const goal = inside ? 1 : 0;
@@ -741,7 +777,9 @@ function sceneSettled() {
    Math.abs(r.roofOpacity-r.targetRoofOpacity)+Math.abs(r.explode-r.targetExplode)<.0002;
 }
 function wakeScene() {
- lastWake=performance.now(); previousAutoTime=null;
+ // An input burst should request a draw, not restart animation timing.
+ // Explicit playback changes and visibilityChanged reset the clock.
+ lastWake=performance.now();
  if(queuedDraw) queueSceneFrame(queuedDraw,true);
 }
 for(const event of ['pointerdown','pointerup','pointercancel','wheel','keydown','click','resize']) {
@@ -1248,7 +1286,7 @@ function makeReliefPixels(){
 // compressed weather sequence are illustrative, in the logo's own coordinates.
 let weatherRoofTriangles;
 
-function weatherRoofHeight(x, z) {
+function weatherRoofSurface(x, z) {
   if (!weatherRoofTriangles) {
     weatherRoofTriangles = [];
     for (const part of readStudioParts(MODEL_BLOCK)) {
@@ -1259,18 +1297,26 @@ function weatherRoofHeight(x, z) {
       }
     }
   }
-  let height = -Infinity;
+  let height = -Infinity, slopeX = 0, slopeZ = 0;
   for (const [a, b, c] of weatherRoofTriangles) {
     const determinant = (b[2] - c[2]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[2] - c[2]);
     if (Math.abs(determinant) < 1e-8) continue;
     const u = ((b[2] - c[2]) * (x - c[0]) + (c[0] - b[0]) * (z - c[2])) / determinant;
     const v = ((c[2] - a[2]) * (x - c[0]) + (a[0] - c[0]) * (z - c[2])) / determinant;
     if (u >= -1e-5 && v >= -1e-5 && u + v <= 1.00001) {
-      height = Math.max(height, u * a[1] + v * b[1] + (1 - u - v) * c[1]);
+      const candidate = u * a[1] + v * b[1] + (1 - u - v) * c[1];
+      if(candidate > height) {
+        height=candidate;
+        const ab=b.map((value,i)=>value-a[i]),ac=c.map((value,i)=>value-a[i]);
+        const normal=[ab[1]*ac[2]-ab[2]*ac[1],ab[2]*ac[0]-ab[0]*ac[2],ab[0]*ac[1]-ab[1]*ac[0]];
+        slopeX=-normal[0]/normal[1];slopeZ=-normal[2]/normal[1];
+      }
     }
   }
-  return height;
+  return {height,slopeX,slopeZ};
 }
+
+function weatherRoofHeight(x,z) { return weatherRoofSurface(x,z).height; }
 
 function weatherSunPoint(progress, state) {
   const angle = Math.PI * (.11 + .78 * progress);
@@ -1307,13 +1353,14 @@ function weatherRing(draw, center, radius, alpha, color, segments = 28) {
   }
 }
 
-let weatherDrops, weatherStreams;
+let weatherDrops, weatherStreams, weatherSunTargets;
 function prepareWeatherPaths() {
   if (weatherDrops) return;
   weatherDrops = Array.from({length: 88}, (_, i) => {
     const x = -4.48 + 8.96 * ((i * .61803398875) % 1);
     const z = -2.38 + 4.86 * ((i * .41421356237 + .12) % 1);
-    return {x, z, floor: weatherRoofHeight(x, z) + .025, phase: (i * .754877666) % 1};
+    const roof=weatherRoofSurface(x,z);
+    return {x,z,floor:roof.height+.025,slopeX:roof.slopeX,slopeZ:roof.slopeZ,phase:(i*.754877666)%1};
   });
   weatherStreams = Array.from({length: 18}, (_, i) => {
     const x = -4.2 + i * 8.4 / 17;
@@ -1334,22 +1381,42 @@ function appendSun(draw, state) {
   for (let i = 0; i < 36; i++) {
     draw.line(arc(i / 36), arc((i + .68) / 36), gold, .34 * state.sun, .8);
   }
+  const clock=state.sunTime??state.time;
   const alpha = state.sun * sun.strength;
-  draw.dot(sun.position, gold, .13 * alpha, 10);
-  draw.dot(sun.position, gold, .40 * alpha, 5);
-  draw.dot(sun.position, [1, .96, .76], alpha, 2.8);
+  const breath=.94+.06*Math.sin(clock*1.7);
+  draw.dot(sun.position, gold, .10 * alpha, 12*breath);
+  draw.dot(sun.position, gold, .24 * alpha, 7*breath);
+  draw.dot(sun.position, gold, .50 * alpha, 4.2);
+  draw.dot(sun.position, [1, .98, .84], alpha, 2.5);
+  // A fine, slowly turning corona is smaller than the existing sun rays.
+  for(let i=0;i<20;i++) {
+    const a=i*Math.PI/10+clock*.13,b=a+Math.PI*.075;
+    const radius=.145+.012*Math.sin(clock*1.7);
+    const point=angle=>[sun.position[0]+Math.cos(angle)*radius,
+      sun.position[1]+Math.sin(angle)*radius,sun.position[2]+Math.sin(angle)*.035];
+    draw.line(point(a),point(b),[1,.86,.51],alpha*.48,.8);
+  }
   for (let i = 0; i < 8; i++) {
-    const angle = i * Math.PI / 4;
+    const angle = i * Math.PI / 4+clock*.045;
     const point = distance => [sun.position[0] + Math.cos(angle) * distance,
       sun.position[1] + Math.sin(angle) * distance, sun.position[2]];
-    draw.line(point(.23), point(.37), gold, .7 * alpha, 1.1);
+    draw.line(point(.23), point(.35+.02*Math.sin(clock*1.2+i)), gold, .68 * alpha, 1.1);
   }
   // Three sparse incident rays tie the source to the roof as its shadow moves.
-  for (const x of [-2.9, 0, 2.9]) {
-    const end = [x, weatherRoofHeight(x, -.25) + .02, -.25];
+  if(!weatherSunTargets)weatherSunTargets=[-2.9,0,2.9].map(x=>[x,weatherRoofHeight(x,-.25)+.025,-.25]);
+  for (const end of weatherSunTargets) {
+    const x=end[0];
     const point = u => sun.position.map((value, axis) => value + (end[axis] - value) * u);
-    const travel = ((state.sunTime ?? state.time) * .47 + (x + 3) * .07) % 1;
-    draw.line(point(.22 + .59 * travel), point(.27 + .59 * travel), gold, .4 * alpha, 1);
+    const travel = (clock * .47 + (x + 3) * .07) % 1;
+    for(let tail=0;tail<3;tail++) {
+      const t=.18+.80*travel-tail*.025;
+      draw.line(point(t-.025),point(t),gold,(.55-tail*.13)*alpha,1.25-tail*.17);
+    }
+    if(travel>.84) {
+      const impact=(travel-.84)/.16;
+      weatherRing(draw,end,.04+.14*impact,(1-impact)*alpha*.55,gold,10);
+      draw.dot(end,[1,.93,.68],(1-impact)*alpha*.60,1.5);
+    }
   }
 }
 
@@ -1360,17 +1427,29 @@ function appendRain(draw, state) {
   const water = [.22, .76, 1], pale = [.69, .92, 1], metal = [.49, .77, .76];
   for (const drop of weatherDrops) {
     const phase = (time * 1.04 + drop.phase) % 1;
-    const y = drop.floor + (1 - phase) * 2.1;
-    const fade = Math.min(1, phase * 6) * alpha;
-    draw.line([drop.x - .035, y + .18, drop.z - .01], [drop.x, y, drop.z], pale, .58 * fade, .9);
-    if (phase > .92) {
-      const radius = (phase - .92) * .9;
-      draw.line([drop.x - radius, drop.floor, drop.z], [drop.x + radius, drop.floor, drop.z], water, .45 * fade, 1);
+    if(phase<.80) {
+      const y = drop.floor + (1 - phase/.80) * 2.1;
+      const fade = Math.min(1, phase * 7) * alpha;
+      draw.line([drop.x-.035,y+.18,drop.z-.01],[drop.x,y,drop.z],pale,.60*fade,.9);
+    } else {
+      // The droplet reaches the cached roof plane before its ripple expands.
+      const impact=(phase-.80)/.20,radius=.025+.11*impact;
+      const opacity=(1-impact)**2*alpha;
+      const point=angle=>{
+        const x=radius*Math.cos(angle),z=radius*Math.sin(angle);
+        return [drop.x+x,drop.floor+x*drop.slopeX+z*drop.slopeZ,drop.z+z];
+      };
+      for(let i=0;i<8;i++)draw.line(point(i*Math.PI/4),point((i+1)*Math.PI/4),water,opacity*.66,.85);
+      if(impact<.28)draw.dot([drop.x,drop.floor+.018,drop.z],pale,(1-impact/.28)*alpha*.75,1.1);
     }
   }
   for (const stream of weatherStreams) {
     const index = Math.floor(((time * .48 + stream.phase) % 1) * 27);
-    draw.line(stream.points[index], stream.points[index + 2], water, .84 * alpha, 1.25);
+    for(let tail=0;tail<3;tail++) {
+      const at=index-tail;
+      if(at<0)continue;
+      draw.line(stream.points[at],stream.points[at+1],tail?water:pale,(.93-tail*.20)*alpha,1.6-tail*.25);
+    }
   }
   const gutter = [[-4.53, 3.30, 2.59], [4.54, 3.30, 2.59], [4.77, 3.25, 2.59], [4.96, 3.08, 2.20]];
   for (let i = 0; i < gutter.length - 1; i++) draw.line(gutter[i], gutter[i + 1], metal, .6 * alpha, 1.25);
@@ -1387,12 +1466,22 @@ function appendRain(draw, state) {
   }
   const fill = .15 + .74 * (1 - Math.exp(-time * .43));
   const level = tank[1] + fill;
-  weatherRing(draw, [tank[0], level, tank[2]], radius * .92, .95 * alpha, water);
-  for (let i = 0; i < 10; i++) {
-    const angle = i * Math.PI / 5;
-    draw.line([tank[0], level, tank[2]], [tank[0] + radius * .9 * Math.cos(angle), level, tank[2] + radius * .9 * Math.sin(angle)], water, .16 * alpha, 2);
+  weatherRing(draw,[tank[0],level,tank[2]],radius*.92,.95*alpha,water,24);
+  // Quiet submerged contours make the rising water legible at logo scale.
+  for(const fraction of [.28,.58,.84]) {
+    weatherRing(draw,[tank[0],tank[1]+fill*fraction,tank[2]],radius*.90,.17*alpha,water,16);
   }
-  draw.line([4.96, 3.08, 2.20], [4.96, level, 2.20], pale, .72 * alpha, 1.3);
+  for(let wave=0;wave<2;wave++) {
+    const phase=(time*.88+wave*.5)%1;
+    weatherRing(draw,[tank[0],level+.008,tank[2]],radius*(.10+.77*phase),
+      .45*(1-phase)*alpha,pale,12);
+  }
+  draw.line([4.96,3.08,2.20],[4.96,level,2.20],metal,.32*alpha,2.4);
+  for(let packet=0;packet<4;packet++) {
+    const phase=(time*.95+packet*.25)%1;
+    const y=3.08-(3.08-level)*phase;
+    draw.line([4.96,Math.min(3.08,y+.065),2.20],[4.96,y,2.20],pale,.92*alpha,1.4);
+  }
 }
 
 function appendWeather(draw, state) {
@@ -1541,10 +1630,13 @@ function appendLife(primitives, state) {
   }
   for (const route of schoolLifeRoutes) {
     const distance = Math.max(0, clock-.30-route.room*.16)*.86;
-    const {position, forward} = schoolLifePosition(route, Math.min(distance, route.length));
+    const routePose = schoolLifePosition(route, Math.min(distance, route.length));
+    const position=routePose.position;let forward=routePose.forward;
     const walking = distance > 0 && distance < route.length;
+    const arrived=distance>=route.length;
+    if(arrived){const facing=(route.pupil%2?-.55:.55)+.08*Math.sin(clock*1.8+route.room);forward=[Math.sin(facing),0,Math.cos(facing)];}
     const swing = walking ? Math.sin(clock*10 + route.pupil*.37)*.078 : 0;
-    const bob = walking ? Math.abs(Math.sin(clock*10 + route.pupil*.37))*.012 : 0;
+    const bob = walking ? Math.abs(Math.sin(clock*10 + route.pupil*.37))*.012 : arrived?.004*Math.sin(clock*2.4+route.pupil):0;
     const side = [forward[2], 0, -forward[0]];
     const point = (across, height, along=0) => [
       position[0]+side[0]*across+forward[0]*along,
@@ -1552,14 +1644,17 @@ function appendLife(primitives, state) {
       position[2]+side[2]*across+forward[2]*along
     ];
     const shirt = schoolLifeColors[route.pupil];
+    primitives.dot([position[0],schoolLifeFloor+.002,position[2]],[.06,.16,.14],.28*presence,2.0);
+    const greeting=arrived&&route.pupil%2===0 ? .5+.5*Math.sin(clock*5.2+route.room*.6) : 0;
+    const hand=arrived&&route.pupil%2===0 ? point(.10+.012*greeting,.40+.09*greeting,.015) : point(.095,.245,swing);
     // Separate feet and hands preserve the silhouette even in the small embed.
     primitives.line(point(-.040, .015, swing), point(-.030, .215), trousers, .96*presence, 1.55);
     primitives.line(point(.040, .015, -swing), point(.030, .215), trousers, .96*presence, 1.55);
     primitives.line(point(0, .205), point(0, .395), shirt, presence, 3.0);
     primitives.line(point(-.065, .365), point(-.095, .245, -swing), shirt, presence, 1.30);
-    primitives.line(point(.065, .365), point(.095, .245, swing), shirt, presence, 1.30);
+    primitives.line(point(.065, .365), hand, shirt, presence, 1.30);
     primitives.dot(point(-.095, .245, -swing), skin, .95*presence, .65);
-    primitives.dot(point(.095, .245, swing), skin, .95*presence, .65);
+    primitives.dot(hand, skin, .95*presence, .65);
     primitives.dot(point(0, .467), skin, presence, 1.55);
     primitives.line(point(-.026, .514), point(.026, .514), [.20,.23,.18], .80*presence, .85);
   }
@@ -1790,32 +1885,49 @@ function airflowPigment(progress) {
   return [.36+.40*warm,.96-.015*warm,1-.18*warm];
 }
 
+// Subtle moving curvature between the original route knots. The perturbation
+// is exactly zero at each opening, so the ribbons stay registered to the GLB.
+function sampleAirRibbon(route, progress, clock, lane=0) {
+  const point=sampleAirCurve(route.points,progress);
+  const interval=progress*(route.points.length-1);
+  const taper=Math.sin(Math.PI*(interval-Math.floor(interval)))**2;
+  const phase=clock*1.9-progress*11+route.room*.67+route.strand*1.7;
+  point[0]+=.034*taper*Math.sin(phase+lane*.8);
+  point[1]+=.029*taper*Math.cos(phase*.82)+lane*.045*taper*Math.sin(Math.PI*progress)**2;
+  return point;
+}
+
 function appendAirflow(primitives,state) {
   if (state.air<.001) return;
   const clock=state.airTime??state.time, opening=Math.max(0,Math.min(1,state.windows));
   for (const route of simulationAirRoutes) {
     const intensity=state.air*opening;
     if (intensity>.001) {
-      let previous=sampleAirCurve(route.points,0);
-      for (let segment=1;segment<=26;segment++) {
-        const t=segment/26, current=sampleAirCurve(route.points,t);
+      let previous=sampleAirRibbon(route,0,clock);
+      for (let segment=1;segment<=24;segment++) {
+        const t=segment/24, current=sampleAirRibbon(route,t,clock);
         // A saturated edge keeps each ribbon legible over the pale desks.
-        primitives.line(previous,current,[.025,.35,.48],intensity*.80,2.0);
-        primitives.line(previous,current,[.10,.70,.76],intensity*.66,.75);
+        primitives.line(previous,current,[.025,.33,.45],intensity*.72,2.2);
+        primitives.line(previous,current,[.12,.74,.78],intensity*.64,.85);
         previous=current;
+      }
+      // A fine companion filament gives the flow depth without a wide glow.
+      for (let segment=1;segment<=16;segment++) {
+        primitives.line(sampleAirRibbon(route,(segment-1)/16,clock,1),
+          sampleAirRibbon(route,segment/16,clock,1),[.55,.93,.91],intensity*.18,.65);
       }
       for (let packet=0;packet<3;packet++) {
         const phase=(clock*(.155+route.room*.012)+route.strand*.16+route.room*.12+packet/3)%1;
         const visibility=Math.min(1,phase*15,(1-phase)*15)*intensity;
-        for (let segment=0;segment<4;segment++) {
+        for (let segment=0;segment<8;segment++) {
           const t=phase-segment*.014;
           if(t<.014) continue;
-          primitives.line(sampleAirCurve(route.points,t-.014),sampleAirCurve(route.points,t),
-            airflowPigment(t),visibility*(.98-segment*.15),2.55-segment*.18);
+          primitives.line(sampleAirRibbon(route,t-.014,clock),sampleAirRibbon(route,t,clock),
+            airflowPigment(t),visibility*(.98-segment*.105),2.85-segment*.23);
         }
-        const point=sampleAirCurve(route.points,phase), color=airflowPigment(phase);
-        primitives.dot(point,color,visibility*.12,3.1);
-        primitives.dot(point,[.91,1,1],visibility*.98,1.15);
+        const point=sampleAirRibbon(route,phase,clock), color=airflowPigment(phase);
+        primitives.dot(point,color,visibility*.13,3.4);
+        primitives.dot(point,[.92,1,1],visibility*.98,1.3);
       }
     }
     // A faint independent strand passes through the permanent ventilation bands.
@@ -1828,7 +1940,8 @@ function appendAirflow(primitives,state) {
         primitives.line(sampleAirCurve(vent,(segment-1)/18),sampleAirCurve(vent,segment/18),[.045,.40,.53],alpha,.95);
       }
       const phase=(clock*.085+route.room*.31)%1,point=sampleAirCurve(vent,phase);
-      primitives.dot(point,[.60,.91,.95],state.air*.6,1.05);
+      if(phase>.025)primitives.line(sampleAirCurve(vent,phase-.025),point,[.50,.87,.95],state.air*.50,1.1);
+      primitives.dot(point,[.72,.95,1],state.air*.75,1.1);
     }
   }
 }
@@ -1907,6 +2020,7 @@ const playbackLabels = {
 }[document.documentElement.lang];
 function syncPlayback() {
  const playing = isSpin || showcase;
+ const hint=$('exploreHint');if(hint)hint.hidden=!playing;
  playback.dataset.playing = String(playing);
  playback.title = playbackLabels[playing ? 1 : 0];
  playback.setAttribute('aria-label', playback.title);
@@ -2000,6 +2114,49 @@ tourButton.addEventListener('click',()=>{
 });
 viewMenu.append(tourButton);
 
+const exploreCopy={
+ de:{reset:'Ansicht zentrieren',hint:'Ziehen zum Entdecken · die Animation läuft weiter',help:'Ziehen zum Drehen. Die Animation läuft weiter. Leertaste zum Pausieren, R zum Zentrieren.'},
+ en:{reset:'Centre the view',hint:'Drag to explore · the animation keeps playing',help:'Drag to rotate. The animation keeps playing. Press Space to pause or R to centre the view.'},
+ fr:{reset:'Recentrer la vue',hint:'Faites pivoter le modèle · l’animation continue',help:'Faites glisser pour pivoter. L’animation continue. Espace pour mettre en pause, R pour recentrer.'},
+ es:{reset:'Centrar la vista',hint:'Arrastra para explorar · la animación continúa',help:'Arrastra para girar. La animación continúa. Espacio para pausar, R para centrar la vista.'}
+}[document.documentElement.lang];
+
+// Camera recovery is independent of the selected scene and its playback clock.
+function resetCameraView(){
+ stopInertia();lastMotionAt=0;
+ const r=renderer;
+ r.targetPanX=0;r.targetPanY=0;r.targetYaw=-.58;r.targetElevation=.34;
+ r.targetDist=adaptiveDistance;r.targetAngle=-.17;
+ r.lastInteraction=performance.now();
+ if(reduced){
+  r.panX=0;r.panY=0;r.yaw=r.targetYaw;r.elevation=r.targetElevation;
+  r.dist=r.targetDist;r.modelAngle=r.targetAngle;
+ }
+ wakeScene();
+}
+const recenterButton=document.createElement('button');
+recenterButton.type='button';recenterButton.id='recenter';
+recenterButton.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0"/></svg><b></b>';
+recenterButton.querySelector('b').textContent=exploreCopy.reset;
+recenterButton.addEventListener('click',resetCameraView);
+viewMenu.insertBefore(recenterButton,tourButton);
+const exploreHint=document.createElement('p');
+exploreHint.id='exploreHint';exploreHint.textContent=exploreCopy.hint;
+exploreHint.hidden=!isSpin;exploreHint.setAttribute('aria-hidden','true');
+stage.append(exploreHint);
+canvas.setAttribute('aria-description',exploreCopy.help);
+canvas.addEventListener('pointerdown',()=>{stage.dataset.explored='true';},{passive:true});
+canvas.addEventListener('keydown',()=>{stage.dataset.explored='true';},{passive:true});
+
+let currentAtmosphere='';
+function syncSceneAtmosphere(state){
+ const key=state.air>.45?'air':state.sun>.45?'sun':state.rain>.45?'rain':state.people>.45?'people':signature.night>.4?'night':signature.atlasLift>.5?'atlas':'school';
+ if(key===currentAtmosphere)return;
+ currentAtmosphere=key;
+ const colours={air:'93,214,212',sun:'237,195,107',rain:'100,175,224',people:'192,211,139',night:'125,158,221',atlas:'91,201,187',school:'110,187,139'};
+ stage.style.setProperty('--scene-rgb',colours[key]);
+}
+
 const allViewIDs = Array.from(viewMenu.querySelectorAll('button'),button=>button.id);
 const windowsButton = document.createElement('button');
 windowsButton.id='windows';
@@ -2036,6 +2193,7 @@ function selectSimulation(key) {
 let lastScienceLabel='';
 function syncSimulationControls() {
   const state=simulationState();
+  syncSceneAtmosphere(state);
   const key=Object.keys(simulationChapters).find(name=>state[name]>.45)||'';
   const caption=key?scienceCopy[key]:'';
   if(caption!==lastScienceLabel){
@@ -2134,6 +2292,7 @@ function syncTimeline() {
  timeline.setAttribute('aria-valuetext',timelineCopy[1].replace('%s',formatSeconds.format(seconds)));
 }
 function holdTimeline() {
+ previousAutoTime=null;
  simulationMode=null;
  const selected=Number(timeline.value);
  stopInertia();
@@ -2201,7 +2360,7 @@ $('inside').onclick=()=>{
  previousAutoTime=null; renderer.lastInteraction=0;
  setPressed('spin',isSpin); setPressed('inside',inside); syncRooms();wakeScene();
 };
-$('reset').onclick=reset;canvas.ondblclick=reset;
+$('reset').onclick=resetCameraView;canvas.ondblclick=resetCameraView;
 $('snap').onclick=()=>{try{const c=document.createElement('canvas');c.width=canvas.width;c.height=canvas.height;const ctx=c.getContext('2d');const grad=ctx.createRadialGradient(c.width*.5,c.height*.42,15,c.width*.5,c.height*.5,c.width*.75);if(blueprint){grad.addColorStop(0,'#143d55');grad.addColorStop(1,'#06101b')}else if(light){grad.addColorStop(0,'#e6f8e9');grad.addColorStop(1,'#e7f1e9')}else{grad.addColorStop(0,'#17432d');grad.addColorStop(1,'#060c0c')}ctx.fillStyle=grad;ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(document.getElementById('software-canvas')||canvas,0,0);const a=document.createElement('a');a.download='HOPE_Engineering_3D.png';a.href=c.toDataURL('image/png');a.click();toast('PNG gespeichert')}catch(e){console.error(e);toast('PNG konnte nicht gespeichert werden')}};
 let pointerId=null,lastX=0,lastY=0,lastDist=0,lastCenter=null,dragMode='rotate';
 const touches=new Map();
@@ -2261,7 +2420,7 @@ function release(e){
 }
 for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,release);
 canvas.addEventListener('wheel',e=>{e.preventDefault();stopInertia();const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?canvas.clientHeight:1);renderer.targetDist=zoomLimit(renderer.targetDist*Math.exp(limit(delta,-120,120)*.00085));renderer.lastInteraction=performance.now();},{passive:false});
-window.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','BUTTON'].includes(e.target.tagName))return;if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-','_','r','R',' ','c','C','e','E'].includes(e.key)){stopInertia();lastMotionAt=0;}if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();const dx=e.key==='ArrowLeft'?-14:e.key==='ArrowRight'?14:0,dy=e.key==='ArrowUp'?-14:e.key==='ArrowDown'?14:0;if(e.shiftKey)panBy(dx,dy);else{renderer.targetYaw-=dx*.006;renderer.targetElevation=Math.max(-.12,Math.min(1.35,renderer.targetElevation+dy*.005));}renderer.lastInteraction=performance.now();return;}if(['+','=','-','_'].includes(e.key)){e.preventDefault();renderer.targetDist=Math.max(8.2,Math.min(Math.max(30,adaptiveDistance*2),renderer.targetDist*(['-','_'].includes(e.key)?1.08:.92)));renderer.lastInteraction=performance.now();return;}if(e.key.toLowerCase()==='r')reset();if(e.key===' '){e.preventDefault();$('spin').click()}if(e.key.toLowerCase()==='b')$('blueprint').click();if(e.key.toLowerCase()==='e')$('explode').click();if(e.key.toLowerCase()==='c')$('showcase').click()});
+window.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','BUTTON'].includes(e.target.tagName))return;if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-','_','r','R',' ','c','C','e','E'].includes(e.key)){stopInertia();lastMotionAt=0;}if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();const dx=e.key==='ArrowLeft'?-14:e.key==='ArrowRight'?14:0,dy=e.key==='ArrowUp'?-14:e.key==='ArrowDown'?14:0;if(e.shiftKey)panBy(dx,dy);else{renderer.targetYaw-=dx*.006;renderer.targetElevation=Math.max(-.12,Math.min(1.35,renderer.targetElevation+dy*.005));}renderer.lastInteraction=performance.now();return;}if(['+','=','-','_'].includes(e.key)){e.preventDefault();renderer.targetDist=Math.max(8.2,Math.min(Math.max(30,adaptiveDistance*2),renderer.targetDist*(['-','_'].includes(e.key)?1.08:.92)));renderer.lastInteraction=performance.now();return;}if(e.key.toLowerCase()==='r')resetCameraView();if(e.key===' '){e.preventDefault();$('spin').click()}if(e.key.toLowerCase()==='b')$('blueprint').click();if(e.key.toLowerCase()==='e')$('explode').click();if(e.key.toLowerCase()==='c')tourButton.click()});
 
 // ULTRA — camera presets, 3D hot spots, choreographed assembly and fullscreen.
 let labelsOn=false;
@@ -2555,6 +2714,8 @@ function sectionPixel(rgba,pixel,tri,u,v,q,d,du,dv,dq) {
       blue=blue*(1-gilding)+.19*(.21+value)*gilding;
       const glint=ribbon*(brightEdge*.48+.09);
       red+=glint*(.14+.08*signature.enamel);green+=glint*(.37+.15*signature.enamel);blue+=glint*(.34+.44*signature.enamel);
+      const pearl=Math.pow(brightEdge,1.5)*(.04+.10*signature.enamel),shift=.5+.5*Math.sin(3.8*ribbonCoord+2*signature.stripOffset);
+      red+=(.22-.08*shift)*pearl;green+=(.43-.15*shift)*pearl;blue+=(.34+.22*shift)*pearl;
      }
      if (pointerLight.strength>.002) {
       const dx=((xx[a]+xx[b]+xx[c])/3-pointerLight.x*w)/h;
