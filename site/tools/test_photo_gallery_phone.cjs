@@ -118,11 +118,9 @@ for(const file of ['hope-photo-places-data.js','hope-photo-places.js','hope-phot
  vm.runInContext(fs.readFileSync(path.join(__dirname,'../dist',source),'utf8'),context);
 }
 
-const toolbar = ids.get('hopeSimpleToolbar'), opener = toolbar.children.find(node=>node.dataset.panel==='photos');
-assert(opener,'the ordinary Photos toolbar action exists');
+context.hopeProgressiveLoading = {requestAction(_label, action, scope) { assert.equal(scope,'photos'); action(); }};
 function openGallery(){
- opener.closest = () => opener;
- for(const handle of toolbar.listeners.click)handle({target:opener});
+ context.HOPESimpleViewer.openPhotos();
  assert(review.getGalleryState().open);
 }
 function chooseClassroom(){
@@ -207,6 +205,21 @@ assert(figure.parentElement===panel,'closing restores the normal photograph DOM'
 openGallery();
 chooseClassroom();
 checkPhoneFrames();
+model.closeCompare();
+for(const [key,place] of [
+ ['oct26_a_overview','blockA'],['oct26_b_overview','blockB'],['wa27_0021','kitchen'],
+ ['oct26_storage_wide','storage'],['p_0515_0039','entrance'],['t01','garden'],['t02','garden']
+]){
+ assert(review.selectPlacePhoto(key),'building shortcut opens '+key);
+ assert.equal(review.getState().key,key);
+ assert.equal(review.getState().folder,place);
+ assert.equal(context.hopeCameraFitBridge.state().photoKey,key);
+ checkPhoneFrames();
+ activate(ids.get('v28AllPhotos'));
+ assert.equal(context.HopePhotoPlaces.getState().place,place,'the photo counter opens the matching place');
+ review.closeGallery();
+ model.closeCompare();
+}
 console.log('PASS normal phone Photos toolbar, place cards, grouped views, filters, matched camera, next/previous, rotation and reopening.');
 })();
 `;

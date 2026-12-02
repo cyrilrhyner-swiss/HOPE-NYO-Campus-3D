@@ -3,7 +3,7 @@
   'use strict';
 
   const BLOCKERS = '#hopeSimpleHeader,#hopeSimpleToolbar,#hopeSimplePanel,#hopeGuidedVisit,#hopeQuickControls,#hopeBuildingInfo,#hopeWalkMap';
-  const priorities = { proposal: 80, blockA: 70, blockB: 70, rt02: 65, rt03: 40, garden: 25 };
+  const priorities = { proposal: 80, blockA: 70, blockB: 70, entrance: 66, rt02: 65, kitchenForest: 51, kitchen: 50, rt03: 40, garden: 25 };
   const tintCache = new WeakMap();
 
   function intersects(a, b, gap) {

@@ -87,6 +87,16 @@ for(const [width,height] of [[709,910],[390,750],[390,480],[1440,900],[1280,560]
   return Math.max(...xs)-Math.min(...xs);
  };
  const widthBefore=projectedWidth();
+ const initialProject=nav.get().project;
+ const cameraBefore=plains(a.view().cam);
+ assert(nav.compareExtension('hope'));
+ assert.equal(nav.get().project,'hope');
+ assert(nav.introProposalPoint(),'the marker projects onto the proposal in the opening frame');
+ assert(nav.compareExtension('existing'));
+ assert.equal(nav.get().project,'existing');
+ assert.deepEqual(plains(a.view().cam),cameraBefore,'both comparison buttons preserve the exact camera');
+ assert.equal(a.view().dest,null,'the layer switch does not queue a camera move');
+ if(initialProject==='hope')assert(nav.compareExtension('hope'));
  assert(nav.focusIntroExtension({includeTank:false}));
  stepCamera(1250);
  for(const rect of [plan.roof,plan.veranda])for(const x of [rect[0],rect[2]])for(const z of [rect[1],rect[3]])for(const y of [0,roof.roofHeightAt(z)])contained([x,y,z],'Extension close-up');

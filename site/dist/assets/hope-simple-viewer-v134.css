@@ -166,6 +166,30 @@ body.hope-construction-intro:not(.hope-construction-intro-exploring) :is(
  text-wrap: balance;
 }
 #hopeConstructionIntroCaption span {display: block; margin-top: 7px; color: #f2cf87;}
+#hopeConstructionIntroCaption[data-phase="reveal"] {
+ inset: auto auto max(24px, env(safe-area-inset-bottom)) 50%;
+ translate: -50% 0;
+ padding: 12px clamp(16px, 3.5vw, 32px);
+ border-color: #e8bd6a;
+ border-radius: 14px;
+}
+#hopeConstructionIntroCaption[data-phase="reveal"] strong {
+ font-size: clamp(20px, 3vw, 30px);
+}
+#hopeConstructionIntroCaption[data-phase="reveal"] span {margin-top: 4px;}
+#hopeIntroProposalMarker {
+ position: absolute;
+ z-index: 8;
+ width: 16px;
+ height: 16px;
+ box-sizing: border-box;
+ translate: -50% -50%;
+ border: 2px solid #283c33;
+ border-radius: 50%;
+ background: #ffda86;
+ box-shadow: 0 0 0 4px #ffda86b0, 0 0 0 6px #283c3366;
+ pointer-events: none;
+}
 #hopeConstructionIntroCaption[hidden] {display: none;}
 #hopeConstructionIntroSkip {
  position: absolute;
@@ -226,18 +250,20 @@ body.hope-construction-intro:not(.hope-construction-intro-exploring) :is(
 #hopeSimplePanel .hope-section-label {color:#526e5e;}
 #hopeSimplePanel .hope-small {font-size:.8125rem; color:#526c5f;}
 
-/* The comparison shares the context row so it never covers the model. */
-.hope-view-context:has(#hopeCompareExtension:not([hidden])){
- display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 12px;margin:4px auto 0;
+#hopeSimpleHeader .hope-projects button[data-project="hope"][aria-pressed="true"] {
+ background: #f5dda7;
+ color: #463713;
+ box-shadow: inset 0 0 0 1px #b99754;
 }
-#hopeSimpleHeader .hope-view-context:has(#hopeCompareExtension:not([hidden])) p{margin:0}
-#hopeCompareExtension{
- line-height:1.2;font-family:inherit;font-size:.875rem;font-weight:600;
- border:1px solid #adc9bb;border-radius:7px;color:#174c40;background:#f1f7f3;
- min-height:32px;padding:5px 12px;cursor:pointer;
+body.hope-simple #label-layer .pin[data-key="proposal"] {
+ background: #f5dda7;
+ border-color: #b99754;
+ color: #463713;
 }
-#hopeCompareExtension:focus-visible{outline:3px solid #a66a19;outline-offset:2px}
-@media(pointer:coarse){#hopeCompareExtension{min-height:44px}}
+body.hope-simple #label-layer .pin[data-key="proposal"] .p-dot {
+ background: #76521f;
+ box-shadow: none;
+}
 
 /* Main sections share the same compact drawer on phones and desktops. */
 #hopeSimpleToolbar button.hope-mode-selected {box-shadow:inset 0 -3px #40856a}

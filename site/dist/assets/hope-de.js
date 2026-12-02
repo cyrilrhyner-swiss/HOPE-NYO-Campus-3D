@@ -1,5 +1,14 @@
 /* German display strings for the NYO campus. Keys are the English source labels. */
 window.hopeGermanLabels = Object.freeze({
+  "On-site measurement guide": "Messpunkte vor Ort",
+  "See original photos": "Originalfotos ansehen",
+  "Main entrance": "Haupteingang",
+  "The school gate on the roadside.": "Das Schultor an der Strasse.",
+  "School today": "Schule heute",
+  "Planned extension": "Geplanter Neubau",
+  "HOPE · 3 planned classrooms · 138 places": "HOPE · 3 geplante Klassenzimmer · 138 Plätze",
+  "Three planned classrooms": "Drei geplante Klassenzimmer",
+  "138 planned places · 2027": "138 geplante Schulplätze · 2027",
   "Share with another app": "Mit einer anderen App teilen",
   "Use Copy link to share this view.": "Mit «Link kopieren» kannst du diese Ansicht teilen.",
   "Our mission": "Unser Ziel",

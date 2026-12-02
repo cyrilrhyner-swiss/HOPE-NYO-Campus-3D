@@ -1,5 +1,14 @@
 /* French display text for the NYO school campus. Keys are the English source labels. */
 window.hopeFrenchLabels = Object.freeze({
+  "On-site measurement guide": "Guide des mesures sur place",
+  "See original photos": "Voir les photos originales",
+  "Main entrance": "Entrée principale",
+  "The school gate on the roadside.": "Le portail de l’école côté route.",
+  "School today": "École aujourd’hui",
+  "Planned extension": "Extension prévue",
+  "HOPE · 3 planned classrooms · 138 places": "HOPE · 3 salles de classe prévues · 138 places",
+  "Three planned classrooms": "Trois salles de classe prévues",
+  "138 planned places · 2027": "138 places prévues · 2027",
   "Share with another app": "Partager avec une autre application",
   "Use Copy link to share this view.": "Utilisez « Copier le lien » pour partager cette vue.",
   "Our mission": "Notre mission",

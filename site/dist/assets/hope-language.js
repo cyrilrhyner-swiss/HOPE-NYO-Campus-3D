@@ -158,6 +158,7 @@
       const href = linkForLanguage(node.href);
       if (href !== node.href) node.href = href;
     }
+    if (node.localName === 'a' && node.hasAttribute('data-hope-donation-link')) updateDonationLink(node);
     for (const attr of attributes) {
       if (node.hasAttribute(attr)) renderValue(node, attr, node.getAttribute(attr));
     }
@@ -192,6 +193,11 @@
     const url = new URL(address, document.baseURI);
     url.searchParams.set('lang', active);
     return url.href;
+  }
+  function updateDonationLink(link) {
+    const path = active === 'de' ? '' : active + '/';
+    const href = 'https://www.hopeducation.org/' + path + '#spenden';
+    if (link.href !== href) link.href = href;
   }
   function updateGroups() {
     for (const group of groups) {
@@ -244,6 +250,7 @@
       const href = linkForLanguage(link.href);
       if (href !== link.href) link.href = href;
     }
+    for (const link of document.querySelectorAll('a[data-hope-donation-link]')) updateDonationLink(link);
     if (remember) {
       try { localStorage.setItem(storageKey, language); } catch {}
       try {
