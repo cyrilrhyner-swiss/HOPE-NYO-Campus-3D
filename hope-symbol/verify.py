@@ -1,0 +1,296 @@
+"""Run browser regressions against the standalone viewer using Python Playwright."""
+
+import argparse
+from pathlib import Path
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
+
+from playwright.sync_api import sync_playwright
+
+
+FORCE_CANVAS = """{
+  const get = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function(type, ...options) {
+    return type === 'webgl2' ? null : get.call(this, type, ...options);
+  };
+}"""
+
+
+class ViewerHandler(SimpleHTTPRequestHandler):
+    def do_GET(self):
+        if self.path.split("?", 1)[0] != "/embed":
+            return super().do_GET()
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.end_headers()
+        lang = self.path.split("lang=", 1)[-1]
+        if lang not in ("de", "en", "fr", "es"):
+            lang = "en"
+        self.wfile.write(f"""<!doctype html><meta name="viewport" content="width=device-width">
+<body style="margin:0;background:#16221b;height:260vh">
+<iframe title="HOPE" src="/index.html?lang={lang}" sandbox="allow-scripts"
+style="display:block;border:0;width:min(100%,324px);height:220px;margin:auto"></iframe>
+</body>""".encode())
+
+    def log_message(self, *_args):
+        pass
+
+
+def state(view):
+    return view.evaluate("""() => ({
+        time:simulationMode ? simulationTime : groupMotionTime,
+        playing:isSpin, scene:simulationMode, sequence, windows:targetWindowOpening,
+        yaw:renderer.targetYaw, pan:renderer.targetPanX, zoom:renderer.targetDist
+    })""")
+
+
+def ready(view):
+    view.locator("#loader").wait_for(state="hidden")
+    assert view.evaluate("renderer.ready")
+
+
+def choose(view, option):
+    view.locator("#viewMenuToggle").click()
+    view.locator(f"#{option}").click()
+
+
+def assert_running(before, after):
+    assert after["playing"] and after["time"] > before["time"], (before, after)
+
+
+def wait_for_motion(view, before):
+    view.wait_for_function(
+        "time => (simulationMode ? simulationTime : groupMotionTime) > time",
+        arg=before["time"], timeout=8000,
+    )
+    after = state(view)
+    assert_running(before, after)
+    return after
+
+
+def verify_desktop(browser, url, fallback):
+    page = browser.new_page(viewport={"width": 640, "height": 420})
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("console", lambda event: errors.append(event.text) if event.type == "error" else None)
+    if fallback:
+        page.add_init_script(FORCE_CANVAS)
+    page.goto(f"{url}/index.html?lang=en")
+    ready(page)
+    assert page.evaluate("!!gl") != fallback
+    assert page.evaluate("canvas.toDataURL().length") > 5000
+    assert page.locator("#timeline").get_attribute("max") == "14"
+    page.mouse.move(208, 148)
+    page.mouse.down()
+    before = state(page)
+    page.mouse.move(320, 177, steps=12)
+    after = wait_for_motion(page, before)
+    assert after["yaw"] != before["yaw"]
+    # Put a final move and release into one event turn to avoid the headless
+    # renderer consuming the 120 ms release window between automation calls.
+    release = page.evaluate("""() => {
+      const point = {pointerId, pointerType:'mouse', clientX:lastX+12, clientY:lastY};
+      canvas.dispatchEvent(new PointerEvent('pointermove', point));
+      const yaw = renderer.targetYaw;
+      canvas.dispatchEvent(new PointerEvent('pointerup', point));
+      return {yaw, coastUntil};
+    }""")
+    page.mouse.up()
+    inertia = wait_for_motion(page, after)
+    assert release["coastUntil"] and inertia["yaw"] != release["yaw"]
+    choose(page, "tour")
+    assert page.locator("#timeline").get_attribute("max") == "42"
+
+    for scene in ("air", "sun", "energy", "rain", "people"):
+        choose(page, f"sim-{scene}")
+        assert page.locator("#scene-note").is_visible()
+        before = state(page)
+        page.keyboard.down("Shift")
+        page.mouse.move(250, 156)
+        page.mouse.down()
+        page.mouse.move(297, 178, steps=8)
+        after = wait_for_motion(page, before)
+        page.mouse.up()
+        page.keyboard.up("Shift")
+        assert after["scene"] == scene and before["pan"] != after["pan"]
+        assert_running(before, after)
+        page.mouse.wheel(0, -80)
+        zoomed = wait_for_motion(page, after)
+        assert zoomed["zoom"] < after["zoom"]
+        assert_running(after, zoomed)
+
+    choose(page, "sim-air")
+    page.locator("#windows").click()
+    assert state(page)["windows"] == 0
+    page.locator("#playback").click()
+    paused = state(page)
+    page.mouse.move(267, 164)
+    page.mouse.down()
+    page.mouse.move(300, 185, steps=10)
+    page.mouse.up()
+    page.mouse.wheel(0, 80)
+    page.locator("#webgl").focus()
+    page.keyboard.press("ArrowLeft")
+    moved = state(page)
+    assert moved["time"] == paused["time"] and moved["yaw"] != paused["yaw"]
+    page.keyboard.press("r")
+    page.wait_for_timeout(200)
+    recentred = state(page)
+    assert not recentred["playing"] and recentred["scene"] == "air"
+    assert recentred["time"] == paused["time"] and recentred["windows"] == 0
+    assert abs(recentred["pan"]) < 0.001
+
+    choose(page, "assembly")
+    assert page.locator("#tierFocus").is_visible()
+    page.locator("#tierFocus").click()
+    assert page.locator("#tierFocus").get_attribute("data-focus") == "1"
+    page.locator("#timeline").press("End")
+    assert state(page)["time"] == 42
+    page.locator("#timeline").press("Home")
+    assert state(page)["time"] == 0
+    choose(page, "intro-mode")
+    assert page.locator("#timeline").get_attribute("max") == "14"
+    page.evaluate("""() => {
+      holdAt(duration()-.15);
+      document.querySelector('#playback').click();
+    }""")
+    page.wait_for_function("groupMotionTime < 1 && isSpin")
+    assert not errors, errors
+    if not fallback:
+        assert page.evaluate("gl.getError()") == 0
+    page.close()
+    print("PASS", "Canvas 2D" if fallback else "WebGL2", flush=True)
+
+
+def verify_touch(browser, url, fallback):
+    context = browser.new_context(
+        viewport={"width": 390, "height": 500}, device_scale_factor=2,
+        is_mobile=True, has_touch=True,
+    )
+    if fallback:
+        context.add_init_script(FORCE_CANVAS)
+    page = context.new_page()
+    page.goto(f"{url}/embed")
+    frame = page.wait_for_selector("iframe").content_frame()
+    ready(frame)
+    assert frame.evaluate("!!gl") != fallback
+    client = context.new_cdp_session(page)
+    start = state(frame)
+    for kind, points in (
+        ("touchStart", [{"x": 139, "y": 106, "id": 3}, {"x": 238, "y": 109, "id": 4}]),
+        ("touchMove", [{"x": 115, "y": 103, "id": 3}, {"x": 257, "y": 113, "id": 4}]),
+        ("touchMove", [{"x": 98, "y": 100, "id": 3}, {"x": 274, "y": 116, "id": 4}]),
+        ("touchEnd", []),
+    ):
+        client.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": points})
+        page.wait_for_timeout(140)
+    pinched = state(frame)
+    assert pinched["zoom"] < start["zoom"] and pinched["pan"] != start["pan"]
+    wait_for_motion(frame, start)
+    for kind, y in (("touchStart", 197), ("touchMove", 154), ("touchMove", 98),
+                    ("touchMove", 28), ("touchEnd", 0)):
+        points = [] if kind == "touchEnd" else [{"x": 195, "y": y, "id": 5}]
+        client.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": points})
+        page.wait_for_timeout(95)
+    assert page.evaluate("scrollY") > 35
+    page.evaluate("scrollTo(0,550)")
+    page.wait_for_timeout(350)
+    hidden = state(frame)
+    page.wait_for_timeout(330)
+    assert state(frame)["time"] == hidden["time"]
+    page.evaluate("scrollTo(0,0)")
+    wait_for_motion(frame, hidden)
+    context.close()
+    print("PASS mobile pinch, embedded scroll and offscreen pause/resume",
+          "Canvas 2D" if fallback else "WebGL2", flush=True)
+
+
+def verify_mobile_layout(browser, url):
+    for width in (280, 324):
+        for lang in ("de", "en", "fr", "es"):
+            page = browser.new_page(viewport={"width": width, "height": 220},
+                                    is_mobile=True, has_touch=True, reduced_motion="reduce")
+            page.goto(f"{url}/embed?lang={lang}")
+            frame = page.wait_for_selector("iframe").content_frame()
+            ready(frame)
+            assert frame.locator("html").get_attribute("lang") == lang
+            assert not state(frame)["playing"]
+            frame.locator("#viewMenuToggle").press("ArrowDown")
+            assert frame.locator("#atlas").evaluate("(el) => el === document.activeElement")
+            assert frame.locator("#viewMenu").evaluate(
+                "(el) => el.scrollWidth <= el.clientWidth + 1"
+            ), (width, lang)
+            frame.locator("#atlas").press("Escape")
+            assert not frame.locator("#viewMenu").is_visible()
+            choose(frame, "sim-air")
+            assert not state(frame)["playing"]
+            for selector in ("#windows", "#timeline", "#playback", "#viewMenuToggle"):
+                assert frame.locator(selector).is_visible(), (width, lang, selector)
+            assert frame.locator("#timeline").evaluate("""el => {
+                const range=el.getBoundingClientRect(), win=document.querySelector('#windows').getBoundingClientRect();
+                return range.left>=win.right || range.bottom<=win.top;
+            }"""), (width, lang, "timeline and windows overlap")
+            frame.locator("#playback").click()
+            now = state(frame)
+            wait_for_motion(frame, now)
+            page.close()
+    print("PASS four languages at both mobile embed sizes", flush=True)
+
+
+def verify_visibility(browser, url):
+    page = browser.new_page(viewport={"width": 324, "height": 220})
+    page.goto(f"{url}/index.html?lang=en&mode=explore")
+    ready(page)
+    assert page.locator("#timeline").get_attribute("max") == "42"
+    page.evaluate("""() => {
+      window.testHidden = true;
+      Object.defineProperty(document,'hidden',{get:() => window.testHidden});
+      document.dispatchEvent(new Event('visibilitychange'));
+    }""")
+    time = state(page)["time"]
+    page.wait_for_timeout(400)
+    assert state(page)["time"] == time
+    page.evaluate("""() => {
+      window.testHidden=false;
+      document.dispatchEvent(new Event('visibilitychange'));
+    }""")
+    page.wait_for_timeout(175)
+    resumed = state(page)["time"]
+    assert 0 < resumed - time < .5, (time, resumed)
+    for mode in ("compact", "explore"):
+        page.evaluate("""mode => {
+          playSequence(mode);
+          holdAt(duration()-.15);
+          document.querySelector('#playback').click();
+        }""", mode)
+        page.wait_for_function("groupMotionTime < 1 && isSpin")
+    page.close()
+    print("PASS visibility event and both loop seams", flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--chromium", help="Optional path to a Chromium executable")
+    args = parser.parse_args()
+    handler = partial(ViewerHandler, directory=Path(__file__).resolve().parent)
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as playwright:
+        Thread(target=server.serve_forever, daemon=True).start()
+        url = f"http://127.0.0.1:{server.server_port}"
+        browser = playwright.chromium.launch(executable_path=args.chromium, args=[
+            "--enable-unsafe-swiftshader", "--use-gl=angle", "--use-angle=swiftshader"
+        ])
+        try:
+            verify_desktop(browser, url, fallback=False)
+            verify_desktop(browser, url, fallback=True)
+            verify_touch(browser, url, fallback=False)
+            verify_touch(browser, url, fallback=True)
+            verify_mobile_layout(browser, url)
+            verify_visibility(browser, url)
+        finally:
+            browser.close()
+            server.shutdown()
+
+
+if __name__ == "__main__":
+    main()

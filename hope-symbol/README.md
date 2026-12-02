@@ -1,12 +1,12 @@
-# HOPE 3D Symbol — V8
+# HOPE 3D Symbol — V9
 
-A 42-second interactive animation of HOPE’s school on an open book. The book unfolds into a layered map of Rwanda, marks Ngarama, and opens into the school’s construction. Five short demonstrations then show ventilation, moving sunlight, solar energy, rainwater and school life before the classroom lights come on at dusk.
+An interactive school-on-a-book logo for Help Organization Pro Education. The 14-second opening film brings Ngarama onto the book, assembles the school and follows the scene from sunlight to lit classrooms. The full 42-second tour and the individual views are available under **Explore**.
 
 ## Open and explore
 
-Open `index.html` directly in a modern browser. The 1.37 MB file contains the original model, animation, renderers and controls, and works offline. German is the default language. Add `?lang=en`, `?lang=fr` or `?lang=es` for the other supported languages.
+Open `index.html` directly in a modern browser. The standalone file works offline and starts with the short film. German is the default language. Add `?lang=en`, `?lang=fr` or `?lang=es` for English, French or Spanish. Use `?lang=en&mode=explore` to open the full tour directly. In the viewer, **Short film** and **Full tour · 42 s** switch between the two sequences.
 
-The **Ansichten** menu appears as **Explore** in English.
+The **Ansichten** menu appears as **Explore** in English. It also contains the pointer-lighting toggle.
 
 | View | What happens |
 | --- | --- |
@@ -19,17 +19,16 @@ The **Ansichten** menu appears as **Explore** in English.
 | Rainwater | Rain stops at the roof surfaces. Animated runoff follows the roof edges and downpipe into a small illustrated tank. |
 | School life | Twelve illustrated pupils walk through the three front classroom doors and gather on the veranda. |
 | Dusk | The classroom lights switch on and window grilles cast their patterns across the pages. |
-| Play the tour | Start the complete sequence from the beginning. |
 
-The complete tour keeps progressing while you rotate, pan, pinch or zoom the model, including its movement after you release a drag. Selecting a simulation holds the building at that scene while its effects keep animating during camera movement. Only deliberate Pause or timeline/inspection actions stop playback. Use **Play the tour** to return to the complete sequence.
+The complete tour keeps progressing while you rotate, pan, pinch or zoom the model, including its movement after you release a drag. Selecting a simulation holds the building at that scene while its effects keep animating during camera movement. Only deliberate Pause or timeline/inspection actions stop playback. Use **Full tour · 42 s** to return to the complete sequence.
 
 **Centre the view** restores the camera by the shortest rotation without changing the selected scene, simulation time, window state or playback. The same action is available through `R` and double-click. Airflow has moving twin filaments and tapered bright tails; sunlight adds a compact corona and roof glints; rain creates roof-plane impact rings, runoff trails, downpipe packets and tank ripples. Pupils turn and greet each other after arriving. Jade and blue reflections move across the finished book and roof surfaces throughout the tour and while a selected simulation plays. A small caption names the current chapter, and the menu highlights it as the tour progresses.
 
 The solar chapter uses a six-second repeating sequence. Cyan charge sweeps cross four panel cell grids, then bright packets follow an exterior feed towards the classrooms. Each room warms as its packet arrives. A slightly darker setting makes the energy-to-light sequence visible while retaining the school’s architectural detail.
 
-Drag the timeline to hold any moment of the tour. Its arrow keys move the playhead, and Home and End go to its ends. Drag the model to orbit, Shift-drag to pan, or use the wheel or a two-finger pinch to zoom. In the website embed, a horizontal swipe orbits the model and a vertical swipe scrolls the surrounding page. The standalone file captures touch orbit in both directions. Double-click or press `R` to centre the view without rewinding. Press Space to pause or resume.
+Drag the timeline to hold any moment of the current sequence. Its arrow keys move the playhead, and Home and End go to its ends. Drag the model to orbit, Shift-drag to pan, or use the wheel or a two-finger pinch to zoom. In the website embed, a horizontal swipe orbits the model and a vertical swipe scrolls the surrounding page. The standalone file captures touch orbit in both directions. Double-click or press `R` to centre the view without rewinding. Press Space to pause or resume.
 
-The menu supports keyboard navigation and Escape. With reduced motion enabled, the model and selected scenes start still. Press Play to start a scene deliberately. Playback suspends when the embed is outside the viewport or the browser tab is hidden, and resumes without skipping the hidden interval. A frame contributes at most 250 ms to the animation clock, so a device rendering below four frames per second slows the choreography instead of jumping through a scene. Small embeds below 301 pixels place the timeline on its own row.
+The menu supports keyboard navigation and Escape. With reduced motion enabled, the model and selected scenes start still. Press Play to start a scene deliberately. Playback suspends when the embed is outside the viewport or the browser tab is hidden, and resumes without skipping the hidden interval. A frame contributes at most 250 ms to the animation clock, so a device rendering below four frames per second slows the choreography instead of jumping through a scene. Embeds at 340 pixels and below place the timeline on its own row.
 
 ## Embed on hopeducation.org
 
@@ -37,7 +36,7 @@ Place `index.html` among the website’s static assets, for example at `/media/h
 
 ```html
 <iframe
-  src="/media/hope-symbol.html?lang=en"
+  src="/media/hope-symbol.html?lang=en&mode=compact"
   title="HOPE – interactive school and book"
   sandbox="allow-scripts"
   style="display:block;width:100%;height:100%;border:0">
@@ -52,20 +51,26 @@ The logo’s airflow curves illustrate movement through openings. It displays no
 
 The Rwanda outline uses Natural Earth’s public-domain 1:50 million country boundaries. The seven inset terraces above the base are an artistic interpretation. The marker uses GeoNames’ town coordinates for Ngarama, 1.544° S and 30.2425° E. [Natural Earth](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/) · [GeoNames](https://www.geonames.org/202987/ngarama.html)
 
-## Rendering and verification
+## V9 changes from V8
 
-The file retains the exact original 4,399,940-byte GLB through lossless LZ4 compression. WebGL 2 provides shadow mapping and depth-tested effects. The Canvas 2D fallback uses the same geometry and demonstration paths with simpler lighting.
+- The short film has its own choreography, camera offsets and 14-second playhead. The original 42-second tour has its own timing. Assembly, classroom inspection and the five individual simulations retain their measured model references and existing paths.
+- The short film places the Ngarama relief on the foreground page, adds a compact assembly, then uses the existing roof-mounted solar illustration and staged classroom lighting. The camera choreography layers over user orbit, pan and zoom. Its clock is independent of camera input.
+- WebGL2 rendering uses directional daylight, reflected skylight, softer shadow sampling, less opaque daytime glazing, subtle page grain and stronger contact under the spine. The Canvas fallback keeps its simpler lighting and shares the same choreography and simulation controls.
+- The depth pass reuses its shadow map when the assets and key light hold position. Canvas reuses per-mesh projection and raster buffers. High-density touch displays use a 1.2 device pixel ratio cap in WebGL2. The final embedded HTML remains a single offline file.
+- The menu and timeline are available in German, English, French and Spanish. Simulation captions identify the visuals as illustrations. Reduced-motion clients start paused and users can toggle pointer lighting independently.
 
-V8 was inspected in a browser at 640 × 420 and 324 × 220 pixels. The solar panels, framing, Rwanda contour lighting and assembly guides were reviewed. An actual mouse drag advanced the selected energy scene by 1.75 seconds while the camera moved; a further drag after explicit Pause advanced its effect clock by zero seconds. Centre the view preserved the selected scene and paused state. The compact French menu accommodates the solar label and keeps the longer list scrollable. Earlier V7 checks also cover the retained 280 × 220 layout, tour and airflow playback during dragging, window toggling and localized controls.
+## Verification
 
-Nineteen timing and choreography checks exercise the real motion and input functions, including wheel and repeated key input, pinch/pan, inertia, all five simulations, Pause/resume, timeline inspection, reduced-motion opt-in, visibility restoration, energy-packet/light synchronization and the 42-second loop seam. The combined choreography and signature effects were sampled across 1,681 tour frames. Solar geometry checks cover 721 states, with all four panels on the roof, clear of rooflights and inside the default 324 × 220 framing. The new contour effects add at most 148 strokes per frame; assembly adds at most 80, and solar at most 244. The original pupil foot routes and door/window hinge geometry are retained. Browser performance depends on the device and renderer.
+The embedded LZ4 payload is byte-for-byte identical to V8. It decompresses to HOPE’s original 4,399,940-byte GLB. The campus model and homepage assets live separately.
 
-Browser inspection used the software renderer. The original embedded model and all 17 shader strings are byte-for-byte unchanged from V7. All nine WebGL shader programs compiled and linked successfully in a native OpenGL ES 3.2 context during V7 verification. Rendering through WebGL 2 in a browser remains unverified in this environment.
-
-## Restore the Git history
-
-The ZIP includes this README, the standalone HTML and a Git bundle containing the original model import and all eight animation revisions. From the extracted directory, restore it with the following command.
+Run the browser regression checks with Python 3 and Playwright.
 
 ```sh
-git clone -b main HOPE-3D-Symbol.bundle hope-symbol
+python -m pip install playwright
+python -m playwright install chromium
+python hope-symbol/verify.py
 ```
+
+Use `--chromium /path/to/chromium` to test with an existing Chromium executable. The script launches an ephemeral local server for the sandboxed mobile embed tests. It exercises real rendering and asserts mode selection, camera gestures during playback, Pause, recentring, window state, timeline seeking, reduced motion, offscreen suspension, the document visibility handler and the two loop seams.
+
+V9 was verified in Chromium using WebGL2 via ANGLE/SwiftShader and with Canvas forced. Both paths were tested with real browser pointer and device-emulated touch input. The 280 × 220 and 324 × 220 sandboxed embeds were checked in all four languages. Firefox was smoke-tested through Canvas, including live rain playback while dragging. Timing and frame-rate observations from this environment apply to its software graphics stack.
