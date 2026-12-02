@@ -4178,7 +4178,7 @@ let modal=document.getElementById('drawingsModal'),mb=document.getElementById('m
 function showTab(tab){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='site'||tab==='siting'){mb.innerHTML='<img class="drawing-img" alt="'+(tab==='site'?'R10 current-site overview':'R10 proposed extension location')+'" src="'+hopeAssetSource(images[tab],'image/png')+'" /><p class="modal-note">Original R10 CAD-derived visual overview. This is a coordination reconstruction, not a measured land survey. True north and property limits have not been verified.</p>'}
  else if(tab==='photos'){let html='<p class="modal-note">Original site photographs and timestamped frames from genuine school footage. Use the photo comparison list to search by subject, adjust a starting camera and save its view. The reconstruction remains photo-informed, with estimated dimensions.</p><div class="photo-grid">';for(const p of REFERENCE_PHOTOS.slice(0,44)){html+='<figure><img src="'+hopePhotoSource(p)+'" alt="'+p.title+'" loading="lazy"><figcaption><strong>'+p.title+'</strong><span>'+v16ReferenceCaption(p)+'</span></figcaption></figure>'}html+='</div>';mb.innerHTML=html}
  else if(tab==='sources'){mb.innerHTML='<h3>Original source records</h3><p class="modal-note">The embedded R10 site drawings and original May 2026 photographs remain available in the adjacent tabs. The source archive contains the preserved V7 HTML. These links open the actual project records when online.</p><div class="modal-links"><a href="#private-source-omitted" target="_blank" rel="noopener">R12 coordination dossier ↗</a><a href="#private-source-omitted" target="_blank" rel="noopener">Original V2 architecture DXF ↗</a><a href="#private-source-omitted" target="_blank" rel="noopener">Original 3D CAD ↗</a><a href="#private-source-omitted" target="_blank" rel="noopener">V7 rollback archive ↗</a></div><p class="modal-note">No unsupplied local DXF/PDF files are assumed by this standalone viewer.</p>';}
- else mb.innerHTML='<h3>What is known, and what remains unverified</h3><p class="modal-note"><strong>R37 classroom concept on the R28 working site:</strong> the main block is 20.95 × 8.75 m, with a 2.70 m veranda. Room furniture and building heights are indicative. The earlier 24.8 × 7.4 m scheme comes from historical DXF drawings and has been superseded for this model. The existing site and proposed location remain working interpretations, not a survey.</p><p class="modal-note"><strong>Illustrative only:</strong> existing school walls, pult roof slopes, roof heights, window elevations, paint colours, tank rib details, veranda steps, woodland canopy heights and flat ground plane are photo-based approximations, not measured 3D survey data. The R10 site coordinates must not be interpreted as surveyed distances.</p><p class="modal-note"><strong>Capacity clarification:</strong> The furniture concept shows 23 occupied double desks, one spare set (gold), a teacher desk and bench, and one centred board per classroom. Two 0.90 m aisles separate groups of desks. The 0.20 m between empty row modules is not an occupied clearance; row access, evacuation and accessibility need further design and review.</p><p class="modal-note"><strong>Open hold points:</strong> HP-SITE-FIT and HP-10, RT-02 position and clearances, roof and veranda clearances, structural design, drainage, accessible route and levels, fire and ventilation review, local permits, geotechnical confirmation and final quantities.</p><p class="modal-note"><strong>Official status:</strong> R12 coordination package / local professional review — NOT FOR CONSTRUCTION. This interactive representation does not constitute approval of design, position or regulatory compliance.</p>';}
+ else mb.innerHTML='<h3>What is known, and what remains unverified</h3><p class="modal-note"><strong>R37 classroom concept on the R28 working site:</strong> the main block is 20.95 × 8.75 m, with a 2.70 m veranda. Room furniture and building heights are indicative. The earlier 24.8 × 7.4 m scheme comes from historical DXF drawings and has been superseded for this model. The existing site and proposed location remain working interpretations, not a survey.</p><p class="modal-note"><strong>Illustrative only:</strong> existing school walls, pult roof slopes, roof heights, window elevations, paint colours, tank rib details, veranda steps, woodland canopy heights and flat ground plane are photo-based approximations, not measured 3D survey data. The R10 site coordinates must not be interpreted as surveyed distances.</p><p class="modal-note"><strong>Capacity clarification:</strong> The furniture concept shows 23 double desks, a teacher desk and bench, and one centred board per classroom. Two 0.90 m aisles separate groups of desks. The 0.20 m between empty row modules is not an occupied clearance; row access, evacuation and accessibility need further design and review.</p><p class="modal-note"><strong>Open hold points:</strong> HP-SITE-FIT and HP-10, RT-02 position and clearances, roof and veranda clearances, structural design, drainage, accessible route and levels, fire and ventilation review, local permits, geotechnical confirmation and final quantities.</p><p class="modal-note"><strong>Official status:</strong> R12 coordination package / local professional review — NOT FOR CONSTRUCTION. This interactive representation does not constitute approval of design, position or regulatory compliance.</p>';}
 function openModal(tab='site'){modal.classList.add('open');showTab(tab)}function closeModal(){modal.classList.remove('open')}
 document.getElementById('openSources').onclick=()=>openModal('site');document.getElementById('learnDrawings').onclick=()=>openModal('sources');document.getElementById('learnPhotos').onclick=()=>openModal('photos');document.getElementById('closeModal').onclick=closeModal;modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
 createLabels();select('campus');draw();document.getElementById('loading').classList.add('hidden');
@@ -11714,14 +11714,14 @@ function r37RoofHeight(z){return 3.35+(z-r28Z0)/(r28Z1-r28Z0);}
 // Furniture study from HOPE_Furniture_Reviewed_EN.dxf: CL02 coordinates in metres.
 // All clearances are empty-furniture geometry, not a demonstrated occupied escape route.
 function r37FurnitureAndBoards(){
- const desks=[],benches=[],spareDesks=[],spareBenches=[],teacherDesks=[],teacherChairs=[];
+ const desks=[],benches=[],teacherDesks=[],teacherChairs=[];
  const rowStarts=[1.425,2.450,3.475,4.500],colStarts=[.075,1.175,3.075,4.175,6.075,7.175];
  for(const room of r28Rooms){
   for(let row=0;row<rowStarts.length;row++)for(let col=0;col<colStarts.length;col++){
    const x=room.x0+rowStarts[row],z=room.y0+colStarts[col];
    const desk=[x+.30,z,x+.75,z+1.10],bench=[x,z,x+.25,z+1.10];
-   if(row===0&&col===2){spareDesks.push(desk);spareBenches.push(bench)}
-   else{desks.push(desk);benches.push(bench)}
+   if(row===0&&col===2)continue; // The former spare was only a visual placeholder.
+   desks.push(desk);benches.push(bench);
   }
   teacherDesks.push([room.x0+5.75,room.y0+6.60,room.x0+6.20,room.y0+7.70]);
   teacherChairs.push([room.x0+6.25,room.y0+6.925,room.x0+6.65,room.y0+7.375]);
@@ -11752,11 +11752,9 @@ function r37FurnitureAndBoards(){
  }
  r28FurnitureMesh('CONCEPT-PUPIL-DESKS-69','#a88b6b',desks,'desk');
  r28FurnitureMesh('CONCEPT-PUPIL-BENCHES-69','#9f886c',benches,'bench');
- r28FurnitureMesh('CONCEPT-SPARE-DESKS-3','#d4a84f',spareDesks,'desk');
- r28FurnitureMesh('CONCEPT-SPARE-BENCHES-3','#c49944',spareBenches,'bench');
  r28FurnitureMesh('CONCEPT-TEACHER-DESKS-3','#765b43',teacherDesks,'desk');
  r28FurnitureMesh('CONCEPT-TEACHER-CHAIRS-3','#765b43',teacherChairs,'bench');
- window.hopeR37Furniture={desksPerRoom:23,spareDesksPerRoom:1,illustrativePlacesPerRoom:46,teacherDesksPerRoom:1,teacherChairsPerRoom:1,boardsPerRoom:2,shelfMarkersPerRoom:2,illustrativeBookshelvesPerRoom:2,bookshelf_m:[.33,.55,1.24],desk_m:[1.10,.45],bench_m:[1.10,.25],chair_m:[.40,.45],aisles_m:[.80,.80],emptyModuleGap_m:.275,source:'HOPE_Furniture_Reviewed_EN.dxf: four rows, six double desks per row; room wall-face datum',status:'Preliminary layout: the .275 m gap is between empty furniture footprints, not an occupied passage. Seating access, both exits, teacher chair and accessibility remain unresolved. Compact shelf models and contents are illustrative; the CAD 2 m shelf labels and fit require review.'};
+ window.hopeR37Furniture={desksPerRoom:23,spareDesksPerRoom:0,illustrativePlacesPerRoom:46,teacherDesksPerRoom:1,teacherChairsPerRoom:1,boardsPerRoom:2,shelfMarkersPerRoom:2,illustrativeBookshelvesPerRoom:2,bookshelf_m:[.33,.55,1.24],desk_m:[1.10,.45],bench_m:[1.10,.25],chair_m:[.40,.45],aisles_m:[.80,.80],emptyModuleGap_m:.275,source:'HOPE_Furniture_Reviewed_EN.dxf: four rows with 23 double desks in total; room wall-face datum',status:'Preliminary layout: the .275 m gap is between empty furniture footprints, not an occupied passage. Seating access, both exits, teacher chair and accessibility remain unresolved. Compact shelf models and contents are illustrative; the CAD 2 m shelf labels and fit require review.'};
 }
 function r28RoofRaw(){
  const [x0,z0,x1,z1]=r28Proposal.roof,ordinary=[],clear=[];
@@ -12008,7 +12006,7 @@ v33PlanningBuild=function(){
  r37FurnitureAndBoards();r37AddServices();r40AddLightningConcept();
  v33PlanningBuilt=true;walkBarrierCache=null;return v33PlanningState();
 };
-v33PlanningOptions=function(){return [{key:'B',option:'B',title:'R47 classroom capacity study on R28 site',size:[r28Cfg.length_m,r28Cfg.depth_m],walls:[...r28Cfg.walls],roof:[...r28Cfg.roof],verandaDepth:2.7,doorsPerRoom:2,doorNominalWidth:1.2,treeConflicts:r28Proposal.conflicts,estimatedBoundary:true,tankRelocationProposed:false,status:'Preliminary; tree positions, escape routes, structure and accreditation remain to be checked',modeledFurniture:'R47 count test: 23 double desks and one spare per room; occupied circulation and exits unresolved'}]};
+v33PlanningOptions=function(){return [{key:'B',option:'B',title:'R47 classroom capacity study on R28 site',size:[r28Cfg.length_m,r28Cfg.depth_m],walls:[...r28Cfg.walls],roof:[...r28Cfg.roof],verandaDepth:2.7,doorsPerRoom:2,doorNominalWidth:1.2,treeConflicts:r28Proposal.conflicts,estimatedBoundary:true,tankRelocationProposed:false,status:'Preliminary; tree positions, escape routes, structure and accreditation remain to be checked',modeledFurniture:'R47 count test: 23 double desks per room; occupied circulation and exits unresolved'}]};
 const r28OldSetOption=window.hopePlanningOptions.setOption;
 window.hopePlanningOptions.build=v33PlanningBuild;window.hopePlanningOptions.getOptions=v33PlanningOptions;
 window.hopePlanningOptions.setOption=function(choice){return r28OldSetOption(choice==='A'?'B':choice)};
@@ -12019,12 +12017,12 @@ v33SyncPlanning=function(){
  if(show){
   if(v33QuickSummary)v33QuickSummary.innerHTML='';
   const title=v33ReviewNote.querySelector('strong');if(title)title.textContent='R37 concept with updated windows · R28 site';
-  if(entities.proposal){entities.proposal.name='Three-classroom proposal · R37';entities.proposal.desc='Preliminary 20.95 × 8.75 m footprint. The four-row furniture study shows 23 occupied double desks, one spare set, a teacher desk and chair, two boards and two illustrative compact bookshelves per room. Occupied circulation, exits, teacher access and usable capacity require further design and review. Bookshelf dimensions and contents are illustrative and require coordination. Roof conductors and downleads show a lightning-protection concept; engineering design and earthing remain required.';entities.proposal.meta='R37 concept · site and structural review pending';}
+  if(entities.proposal){entities.proposal.name='Three-classroom proposal · R37';entities.proposal.desc='Preliminary 20.95 × 8.75 m footprint. The four-row furniture study shows 23 double desks, a teacher desk and chair, two boards and two illustrative compact bookshelves per room. Occupied circulation, exits, teacher access and usable capacity require further design and review. Bookshelf dimensions and contents are illustrative and require coordination. Roof conductors and downleads show a lightning-protection concept; engineering design and earthing remain required.';entities.proposal.meta='R37 concept · site and structural review pending';}
   const badge=document.getElementById('stageBadge');if(badge)badge.textContent='R37 CONCEPT · PRELIMINARY · TREE CONFLICTS';
  }
 };
 window.hopeR28Proposal={getData:()=>JSON.parse(JSON.stringify(r28Proposal)),getState:()=>v33PlanningState(),build:()=>v33PlanningBuild(),setOption:choice=>window.hopePlanningOptions.setOption(choice)};
-Object.assign(v8Info,{proposalR28:{planVersion:r28Proposal.plan_version,cadSha256:r28Proposal.cad_sha256,dimensions:[20.95,8.75],veranda:2.7,deskBenchPairs:72,occupiedDeskBenchPairs:69,spareDeskBenchPairs:3,roofStrips:3,heights:'illustrative; not measured',status:'Not a construction, egress or NESA accreditation approval; tree conflicts require field verification.'}});
+Object.assign(v8Info,{proposalR28:{planVersion:r28Proposal.plan_version,cadSha256:r28Proposal.cad_sha256,dimensions:[20.95,8.75],veranda:2.7,deskBenchPairs:69,occupiedDeskBenchPairs:69,spareDeskBenchPairs:0,roofStrips:3,heights:'illustrative; not measured',status:'Not a construction, egress or NESA accreditation approval; tree conflicts require field verification.'}});
 v33SyncPlanning();
 }
 
@@ -14144,7 +14142,7 @@ const hopeSimulationPeople=(()=>{
  function open(){if(enabled)return get();peopleHistory.clear();prior=capture();doorPrior=window.hopeDoorControls.getState();enabled=true;stopV8Tour();stopMovement();if(!comparePanel.hidden)closeCompare();stage();
  window.hopeDoorControls.setStates(Object.fromEntries(Array.from({length:6},(_,i)=>['proposal-'+i,true])));
  setNavigationMode('orbit');cam={yaw:-2.31,el:1.2,dist:32,t:[36.475,0,5.9]};dest=null;savedOrbit=null;root.dataset.panel='explore';root.classList.remove('comparing','v15-photo-frame','v15-editing','v15-compact');return redraw();}
- function data(){const d=window.hopeR28Proposal.getData(),rows=[1.425,2.450,3.475,4.500],columns=[.075,1.175,3.075,4.175,6.075,7.175];return {rooms:d.rooms.map((r,i)=>{const room={id:'CL0'+(i+1),x0:r[0],y0:r[1],x1:r[2],y1:r[3],seats:[],obstacles:[],teacherSeats:[{x:r[0]+6.4,z:r[1]+7.1}]};for(const row of rows)for(const col of columns){const x=r[0]+row,z=r[1]+col;room.obstacles.push([x+.30,z,x+.75,z+1.10]);for(const dz of [.275,.825])room.seats.push({x:x+.12,z:z+dz,yaw:Math.PI/2});}room.obstacles.push([r[0]+5.75,r[1]+6.6,r[0]+6.2,r[1]+7.7],[r[0],r[1],r[0]+.39,r[1]+.65],[r[2]-.39,r[3]-.65,r[2],r[3]]);return room;}),doors:d.doors,rows,columns};}
+ function data(){const d=window.hopeR28Proposal.getData(),rows=[1.425,2.450,3.475,4.500],columns=[.075,1.175,3.075,4.175,6.075,7.175];return {rooms:d.rooms.map((r,i)=>{const room={id:'CL0'+(i+1),x0:r[0],y0:r[1],x1:r[2],y1:r[3],seats:[],obstacles:[],teacherSeats:[{x:r[0]+6.4,z:r[1]+7.1}]};for(const row of rows)for(const col of columns){if(row===rows[0]&&col===columns[2])continue;const x=r[0]+row,z=r[1]+col;room.obstacles.push([x+.30,z,x+.75,z+1.10]);for(const dz of [.275,.825])room.seats.push({x:x+.12,z:z+dz,yaw:Math.PI/2});}room.obstacles.push([r[0]+5.75,r[1]+6.6,r[0]+6.2,r[1]+7.7],[r[0],r[1],r[0]+.39,r[1]+.65],[r[2]-.39,r[3]-.65,r[2],r[3]]);return room;}),doors:d.doors,rows,columns};}
 
  function existingData(){const inventory=window.hopeR28Interiors.getInventory(),uses=window.hopeClassrooms.getRoomUses(),records=[];
   for(const [block,names] of [['A',['nursery_baby','nursery_middle','nursery_top']],['B',['P1','P2','P3']]])for(let i=0;i<3;i++){
@@ -14311,14 +14309,14 @@ const hopeSimulationPeople=(()=>{
 
 
 
- function data(){const d=window.hopeR28Proposal.getData(),f=window.hopeR37Furniture;return {rooms:copy(d.rooms),doorsPerRoom:d.doors.length/d.rooms.length,nominalPlacesPerRoom:f?.illustrativePlacesPerRoom||46,desksPerRoom:f?.desksPerRoom||23,sparesPerRoom:f?.spareDesksPerRoom||1};}
+ function data(){const d=window.hopeR28Proposal.getData(),f=window.hopeR37Furniture;return {rooms:copy(d.rooms),doorsPerRoom:d.doors.length/d.rooms.length,nominalPlacesPerRoom:f?.illustrativePlacesPerRoom||46,desksPerRoom:f?.desksPerRoom||23,sparesPerRoom:f?.spareDesksPerRoom??0};}
  function paint(){
   if(!marker){marker=pushRuntimeMesh('HOPE-SUPPORT-ROOM-OUTLINES','details','#e2b45c',1,[],false,false);marker.hopeSupport=true;}
   const raw=[],w=.055,y=.018,top=.045;
   const outline=(x0,z0,x1,z1)=>{raw.push(...boxRaw(x0,y,z0,x1,top,z0+w),...boxRaw(x0,y,z1-w,x1,top,z1),...boxRaw(x0,y,z0,x0+w,top,z1),...boxRaw(x1-w,y,z0,x1,top,z1));};
   for(const [x0,z0,x1,z1]of data().rooms.slice(0,count)){
    if(topic!=='furniture'){outline(x0+.07,z0+.07,x1-.07,z1-.07);continue;}
-   if(item==='desks')for(const dx of [1.425,2.450,3.475,4.500])for(const dz of [.075,1.175,3.075,4.175,6.075,7.175])outline(x0+dx,z0+dz,x0+dx+.75,z0+dz+1.10);
+   if(item==='desks')for(const dx of [1.425,2.450,3.475,4.500])for(const dz of [.075,1.175,3.075,4.175,6.075,7.175]){if(dx===1.425&&dz===3.075)continue;outline(x0+dx,z0+dz,x0+dx+.75,z0+dz+1.10);}
    if(item==='teacher')outline(x0+5.75,z0+6.60,x0+6.65,z0+7.70);
    if(item==='boards'){outline(x0+.075,z0+3.175,x0+.18,z0+5.175);outline(x0+6.57,z0+3.175,x0+6.675,z0+5.175);}
    if(item==='shelves'){outline(x0+.06,z0+.10,x0+.39,z0+.65);outline(x1-.39,z1-.65,x1-.06,z1-.10);}

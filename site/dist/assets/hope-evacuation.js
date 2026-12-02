@@ -8,8 +8,9 @@ function build(data,options={}){
  for(let ri=0;ri<data.rooms.length;ri++){
   const r=data.rooms[ri],obstacles=[],seats=[];
   if(r.obstacles){obstacles.push(...r.obstacles);seats.push(...r.seats);}else {for(let row=0;row<data.rows.length;row++)for(let col=0;col<data.columns.length;col++){
+   if(row===0&&col===2)continue; // Former spare placeholder removed from model.
    const x=r.x0+data.rows[row],z=r.y0+data.columns[col];obstacles.push([x,z,x+.25,z+1.10],[x+.30,z,x+.75,z+1.10]);
-   if(!(row===0&&col===2))for(const dz of [.275,.825])seats.push({x:x-.19,z:z+dz});
+   for(const dz of [.275,.825])seats.push({x:x-.19,z:z+dz});
   }
   obstacles.push([r.x0+5.75,r.y0+6.60,r.x0+6.20,r.y0+7.70],[r.x0+6.25,r.y0+6.925,r.x0+6.65,r.y0+7.375],[r.x0,r.y0,r.x0+.39,r.y0+.65],[r.x1-.39,r.y1-.65,r.x1,r.y1]);}
   const doors=data.doors.filter(d=>d.room===ri+1&&(options.exits==='rear'?d.face==='rear':options.exits==='courtyard'?d.face==='courtyard':true));
