@@ -46,20 +46,34 @@ Drag the timeline to hold any moment of the current sequence. Its arrow keys mov
 
 The menu supports keyboard navigation and Escape. With reduced motion enabled, the model and selected scenes start still. Press Play to start a scene deliberately. Playback suspends when the embed is outside the viewport or the browser tab is hidden, and resumes without skipping the hidden interval. A frame contributes at most 250 ms to the animation clock, so a device rendering below four frames per second slows the choreography instead of jumping through a scene. On small screens the timeline sits beside Play along the bottom edge. The Explore control folds down to its icon when the window or part selector needs the extra space.
 
-## Embed on hopeducation.org
+## Lightweight website version
 
-Place `index.html` and `embed.js` among the website’s static assets. The example names them `/media/hope-symbol.html` and `/media/hope-logo-embed.js`. Pass the website’s current language in the iframe URL. The host script opens a large, dismissible viewer from a narrow header. Closing the viewer restores focus to the original book. A page that embeds only the HTML can still show the reveal in the available frame.
+Build the web edition of the same viewer using Python 3. The standalone `hope-symbol/index.html` remains usable as a single offline file.
+
+```sh
+python hope-symbol/build_web.py /tmp/hope-schule
+```
+
+Copy the output directory, including its `hope-logo/` subdirectory, to the website’s static assets. The following example uses `/hope-schule/`. Set the iframe language to match the page. Use `--entry name.html` if the host expects a specific entry filename.
 
 ```html
 <iframe
   data-hope-logo
-  src="/media/hope-symbol.html?lang=en&amp;mode=compact"
-  title="HOPE – interactive school and book"
-  sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
-  style="display:block;width:100%;height:100%;border:0">
+  loading="lazy"
+  src="/hope-schule/index.html?lang=de&amp;mode=compact"
+  title="HOPE – interaktive Schule in Ngarama"
+  sandbox="allow-scripts"
+  width="480" height="280"
+  style="display:block;width:100%;max-width:480px;border:0">
 </iframe>
-<script defer src="/media/hope-logo-embed.js"></script>
+<script defer src="/hope-schule/embed.js"></script>
 ```
+
+A website header shows a 16.6 kB WebP taken from the original WebGL school. After the header loads and comes into view, a muted five-second film adds 79.8 kB. Visitors can pause the film and open the full school, ventilation or rain directly. The film pauses offscreen and in hidden tabs. Reduced motion, data saving and very slow connections keep the still image until the visitor chooses a view. Direct links such as `?simulation=rain` open the requested simulation.
+
+Opening the interactive viewer requests the rendering code and the losslessly packed school. The campus geometry loads when a visitor selects rainwater or Block B solar. Ordinary rain in the opening film runs on the school geometry. The hashed resource names keep downloaded geometry reusable across languages, simulations and repeated visits where HTTP caching is enabled. A fallback uses the original packed data on browsers without native gzip decoding. The host can give the hashed assets a long immutable cache lifetime and revalidate the HTML entry points and `embed.js`.
+
+The host script opens a larger reader from the website header and restores focus when the reader closes. An iframe used without the host script can display the model in place. The packaged viewer supports the website’s existing `allow-scripts` sandbox setting.
 
 Inside a classroom, **Explore Ngarama** opens the full campus in the selected language. The link uses the same `view=extension` entry point as the campus project overview. It shows the planned three-classroom block and its veranda within the existing school grounds. The full campus requires internet access. In an older embed that blocks new tabs, the viewer offers the same link for copying.
 
@@ -89,9 +103,10 @@ Run the browser regression checks with Python 3 and Playwright.
 python -m pip install playwright
 python -m playwright install chromium
 python hope-symbol/verify.py
+python hope-symbol/verify_web.py
 ```
 
-Use `--chromium /path/to/chromium` to test with an existing Chromium executable. The script launches an ephemeral local server for the sandboxed mobile embed tests. It exercises real rendering and asserts mode selection, camera gestures during playback, Pause, recentring, independent window and door states, timeline seeking, reduced motion, offscreen suspension, the document visibility handler and the two loop seams.
+Both scripts accept `--chromium /path/to/chromium` for an existing Chromium executable. The web check builds a temporary hosted edition, tests the deferred downloads in the same sandbox as the website, and compares rendered frames with the offline studio. The script launches an ephemeral local server for the sandboxed mobile embed tests. It exercises real rendering and asserts mode selection, camera gestures during playback, Pause, recentring, independent window and door states, timeline seeking, reduced motion, offscreen suspension, the document visibility handler and the two loop seams.
 
 The regression checks cover moving daylight in each of the three rooms, the four combinations of door and window states, the opening film’s air and rain effects, tank placement, campus drainage and the location of the solar array.
 
