@@ -1,0 +1,55 @@
+{
+  "revision": "v112 follow-up garden context",
+  "module": "assets/hope-photo-garden-context.js",
+  "sourcePhotos": [
+    {
+      "number": 25,
+      "key": "wa27_0020",
+      "sha256": "b933af454addc06145ae1f3adfb38ede09d8d84f5bdaef662cc03cb5ead1584b",
+      "observation": "Dense mixed foliage alongside kitchen and softer cultivated-ground boundary."
+    },
+    {
+      "number": 30,
+      "key": "wa27_0025",
+      "sha256": "23f96cfae56dc6ca2b2dca9f869bafe1b8b49c5ee61831078c0225356512c35d",
+      "observation": "Mixed low crops, grass and irregular soil margins near the central-toilet view."
+    },
+    {
+      "number": 31,
+      "key": "wa27_0026",
+      "sha256": "3ff272005014bcaee440cb63c12211cc3e5656f1b4284a642e548ef01bd39d21",
+      "observation": "Mixed cultivated edge and denser garden foliage in kitchen approach."
+    },
+    {
+      "number": 32,
+      "key": "wa27_0027",
+      "sha256": "b7db57ad1f814a985f7cf3d65b3486663f2120a062993d5c0ad2dd0d31d05df8",
+      "observation": "Irregular low planting extends beside kitchen and fence; bare courtyard access stays clear."
+    }
+  ],
+  "changes": {
+    "lettuceHeads": 96,
+    "lettuceCentres": "All retained exactly; bounded variations in width, height, rotation and lean only.",
+    "soilBeds": "Six shallow tapered irregular outlines inside their existing bed rectangles.",
+    "nearKitchenCADMarkersReplaced": 16,
+    "distantCADMarkersRetainedExactly": 61,
+    "mixedLowCropClumps": 383,
+    "grassClumps": 163,
+    "lowFoliageMasses": 7,
+    "treeCentresAndTrunks": "Unchanged; no new tree trunks or collisions."
+  },
+  "estimated": "Individual crop/clump positions, species, density and heights are representative visual estimates, not a field survey.",
+  "preserved": [
+    "Buildings and roofs",
+    "Kitchen perimeter",
+    "Fences",
+    "Existing source garden boundary",
+    "T01 garden footprint",
+    "Existing paths/slabs",
+    "Original mesh buffers",
+    "Original tree inventory",
+    "Source camera records"
+  ],
+  "validation": "tools/test_photo_garden_context.cjs passes 40,878 near-field vertex checks, 64,944 T01 vertex checks, source retention, path clearance and tree visibility checks.",
+  "comparison": "./hope-garden-context-review.jpg"
+}

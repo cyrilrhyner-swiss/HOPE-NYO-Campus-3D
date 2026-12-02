@@ -1,0 +1,79 @@
+/* October 10/11: Block A's canopy sits just outside the posts, with joined
+   red/brown steel below the silver sheet. Sections/overhang are visual estimates. */
+(function(root){'use strict';
+ let initialized=false;
+ function init(api){
+  if(initialized)return root.hopePhotoAVerandaRepair;
+  if(!api?.meshes||!api.pushRuntimeMesh||!api.addQuad||!api.v17TubeRaw)return null;
+  const find=id=>api.meshes.find(o=>o.id===id&&!o.hidden&&o.raw?.length);
+  const bounds=o=>{const b=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity];for(let i=0;i<o.raw.length;i+=6)for(let j=0;j<3;j++){b[j]=Math.min(b[j],o.raw[i+j]);b[j+3]=Math.max(b[j+3],o.raw[i+j]);}return b;};
+  const ids=['EX-Averanda_roof','EX-A-V9-CORRUGATED-VERANDA-SOFFIT','EX-A-VERANDA-EDGES','EX-A-VERANDA-GUTTER','EX-A-V23-CANOPY-TRANSVERSE-FRAMING','EX-A-V25-CANOPY-DIAGONAL-BRACKETS','V17-RT02-MAIN-ROOF-COLLECTOR','V46-RT02-COLLECTOR-CONNECTION','V52-RT02-VERANDA-GUTTER-ELBOW'];
+  const source=Object.fromEntries(ids.map(id=>[id,find(id)]));
+  const posts=api.meshes.filter(o=>!o.hidden&&o.id.startsWith('V9-A-THIN-VERANDA-POST-'));
+  const purlins=[0,1,2].map(i=>find('EX-A-V9-EXPOSED-PURLIN-'+i));
+  const route=root.hopeV52RT02Collector;
+  if(ids.some(id=>!source[id])||posts.length!==6||purlins.some(o=>!o)||!route?.junction||!route?.support||!route?.bridge)return null;
+  const roofBounds=bounds(source['EX-Averanda_roof']),postBounds=posts.map(bounds),postX=postBounds.reduce((s,b)=>s+(b[0]+b[3])/2,0)/posts.length;
+  if(postBounds.some(b=>Math.abs((b[0]+b[3])/2-postX)>.003))return null;
+  const oldOuter=roofBounds[0],inner=roofBounds[3],outer=postX-.28,scale=(inner-outer)/(inner-oldOuter);
+  if(!(scale>.65&&scale<.9))return null;
+  const made=[],retired=[],frames=[],rails=[],drainage=[];
+  const norm=v=>{const d=Math.hypot(...v)||1;return v.map(x=>x/d);},cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const color=o=>'#'+o.col.map(c=>Math.round(Math.max(0,Math.min(1,c))*255).toString(16).padStart(2,'0')).join('');
+  function mesh(id,raw,col,roof,cat='existing',material=9,original=null){
+   const o=api.pushRuntimeMesh(id,cat,col,1,raw,roof,false);o.v8Material=material;o.v14Building='A';o.hopePhotoAVerandaRepair=true;
+   if(original)for(const key of ['v17Rainwater','v17Tank','v17PipeKind','v37DrainageCandidate','v52RT02Pipe','hopeRain'])if(original[key]!==undefined)o[key]=original[key];
+   made.push(id);return o;
+  }
+  function retire(o){o.hidden=true;retired.push(o.id);}
+  function beam(raw,a,b,width,depth){
+   const d=norm(b.map((x,i)=>x-a[i])),ref=Math.abs(d[1])>.95?[1,0,0]:[0,1,0],u=norm(cross(d,ref)),v=norm(cross(d,u));
+   const ring=p=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([s,t])=>p.map((x,i)=>x+u[i]*s*width/2+v[i]*t*depth/2));
+   const p=ring(a),q=ring(b);api.addQuad(raw,p[3],p[2],p[1],p[0],d.map(x=>-x));api.addQuad(raw,q[0],q[1],q[2],q[3],d);
+   for(let j=0;j<4;j++){const k=(j+1)%4,n=norm(p[j].map((x,i)=>(x+p[k][i])/2-a[i]));api.addQuad(raw,p[j],p[k],q[k],q[j],n);}
+  }
+  // Only the small canopy is remapped. Its inner attachment and both edge
+  // heights stay exact; the main roof and the separate office porch stay exact.
+  const newSurface={};
+  for(const id of ids.slice(0,4)){
+   const old=source[id],raw=Array.from(old.raw),gutter=id.endsWith('GUTTER');
+   for(let i=0;i<raw.length;i+=6){raw[i]=gutter?raw[i]+outer-oldOuter:inner+(raw[i]-inner)*scale;if(!gutter){const n=norm([raw[i+3]/scale,raw[i+4],raw[i+5]]);raw.splice(i+3,3,...n);}}
+   const next=mesh('HOPE-PHOTO-A-VERANDA-'+(['SHEET','SOFFIT','FASCIA','GUTTER'][ids.indexOf(id)]),raw,color(old),true,old.cat,old.v8Material,old);newSurface[id]=next;retire(old);
+  }
+  const soffit=newSurface['EX-A-V9-CORRUGATED-VERANDA-SOFFIT'],sb=bounds(soffit),at=x=>sb[1]+(sb[4]-sb[1])*(x-sb[0])/(sb[3]-sb[0]);
+  const wall=inner-.20,z0=roofBounds[2]+.02,z1=roofBounds[5]-.02,steel=[];
+  for(const x of [outer+.10,(outer+wall)/2,wall-.10]){
+   const a=[x,at(x)-.036,z0],b=[x,at(x)-.036,z1];beam(steel,a,b,.050,.068);rails.push({a,b,width:.050,depth:.068});
+  }
+  mesh('HOPE-PHOTO-A-VERANDA-LONGITUDINAL-STEEL',steel,'#67413a',true);
+  for(const old of purlins)retire(old);
+  const transverse=[];
+  for(let i=0;i<posts.length;i++){
+   const old=posts[i],b=postBounds[i],x=(b[0]+b[3])/2,z=(b[2]+b[5])/2;
+   const upper=u=>at(u)-.101,lower=u=>upper(x)-.018+(u-x)/(wall+.02-x)*(upper(wall+.02)-.28-(upper(x)-.018));
+   const a=[outer+.045,upper(outer+.045),z],end=[wall+.02,upper(wall+.02),z];beam(transverse,a,end,.050,.066);
+   const lowA=[x,lower(x),z],lowB=[wall+.02,lower(wall+.02),z];beam(transverse,lowA,lowB,.038,.044);
+   for(const u of [x+(wall+.02-x)*.80,wall+.02])beam(transverse,[u,lower(u),z],[u,upper(u),z],.032,.034);
+   // Retain the exact six source centres, feet and cross sections. The top
+   // terminates inside the rafter underside rather than a detached arm frame.
+   const top=upper(x)-.033+.004,raw=Array.from(old.raw),sy=(top-b[1])/(b[4]-b[1]);
+   for(let k=0;k<raw.length;k+=6){raw[k+1]=b[1]+(raw[k+1]-b[1])*sy;const n=norm([raw[k+3],raw[k+4]/sy,raw[k+5]]);raw.splice(k+3,3,...n);}
+   mesh('HOPE-PHOTO-A-VERANDA-POST-'+i,raw,color(old),false,old.cat,old.v8Material);retire(old);
+   frames.push({sourcePost:old.id,x,z,foot:b[1],oldTop:b[4],top,upper:[a,end],lower:[lowA,lowB],width:.050,depth:.066,postOverlap:.004});
+  }
+  mesh('HOPE-PHOTO-A-VERANDA-TRANSVERSE-STEEL',transverse,'#67413a',true);retire(source[ids[4]]);retire(source[ids[5]]);
+  function rounded(points,r){const out=[[...points[0]]];for(let i=1;i<points.length-1;i++){const p=points[i],delta=(a,b)=>a.map((x,j)=>x-b[j]),len=a=>Math.hypot(...a),cut=Math.min(r,len(delta(points[i-1],p))*.25,len(delta(points[i+1],p))*.25),a=p.map((x,j)=>x+norm(delta(points[i-1],p))[j]*cut),b=p.map((x,j)=>x+norm(delta(points[i+1],p))[j]*cut);out.push(a);for(let k=1;k<=7;k++){const t=k/7;out.push(p.map((x,j)=>(1-t)*(1-t)*a[j]+2*(1-t)*t*x+t*t*b[j]));}}out.push([...points.at(-1)]);return out;}
+  // Move only the canopy connection. The photographed tank inlet, bridge
+  // and existing passage support keep their exact current coordinates.
+  const junction=[route.junction[0]+outer-oldOuter,route.junction[1],route.junction[2]],drop=[[route.canopyGutter[0]+outer-oldOuter,route.canopyGutter[1],route.canopyGutter[2]],[route.canopyGutter[0]+outer-oldOuter,2.81,8.55],junction];
+  const originalMain=source['V17-RT02-MAIN-ROOF-COLLECTOR'],mainStart=[0,0,0];
+  // The first ring of the existing 14-sided tube retains the exact main-roof
+  // outlet centre; do not infer it from an axis-aligned tube bounding box.
+  for(let j=0;j<14;j++)for(let k=0;k<3;k++)mainStart[k]+=originalMain.raw[j*36+k]/14;
+  const routes=[['V17-RT02-MAIN-ROOF-COLLECTOR',[mainStart,[mainStart[0],3.20,8.58],junction],.063,.08],['V46-RT02-COLLECTOR-CONNECTION',[junction,[...route.support],[...route.bridge]],.063,.01],['V52-RT02-VERANDA-GUTTER-ELBOW',drop,.067,.035]];
+  for(const [id,points,r,bend] of routes){const old=source[id],next=mesh('HOPE-PHOTO-A-VERANDA-'+id,api.v17TubeRaw(rounded(points,bend),r,14),color(old),!!old.roof,old.cat,old.v8Material,old);next.v17Rainwater=true;next.v17Tank='RT02';retire(old);drainage.push({source:id,id:next.id,points,radius:r});}
+  initialized=true;root.hopePhotoAVerandaRepair={made,retired,frames,rails,drainage,canopy:{oldOuter,outer,inner,postX,overhang:.28,scale,soffit:{x0:sb[0],x1:sb[3],y0:sb[1],y1:sb[4]}},junction,support:[...route.support],bridge:[...route.bridge],sources:['oct26_a_corner','oct26_passage','oct26_office_tank'],status:'Photo-observed joined steel and short outer overhang; sections, post heights and 0.28 m overhang are visual estimates. Main roof, office porch, measured slab/post centres, tank inlet and saved cameras remain exact.'};
+  api.refresh?.();return root.hopePhotoAVerandaRepair;
+ }
+ root.HopePhotoAVerandaRepair={init};if(root.hopePhotoCorrectionScene)init(root.hopePhotoCorrectionScene);
+})(typeof window!=='undefined'?window:globalThis);

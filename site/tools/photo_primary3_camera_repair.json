@@ -1,0 +1,65 @@
+{
+  "purpose": "Reviewed Primary 3 room correction; installed as a recoverable default after browser comparison with photo 7.",
+  "pilots": {
+    "oct26_b_p3": {
+      "reviewed": true,
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "oct26_b_p3",
+        "photoSha256": "ff36240d0545b281be0f6094ea92db87d8b43be325c178973d7438efc5481b6c",
+        "photoTitle": "Block B \u00b7 Primary 3",
+        "eye": [
+          21.466679172119786,
+          1.3754751460058243,
+          12.24135712961289
+        ],
+        "yaw": 2.334735022912634,
+        "el": 0.06560089175457934,
+        "dist": 3.7446336284896877,
+        "fovDeg": 81,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-28T14:15:35.069Z",
+        "updatedAt": "2026-10-28T15:36:08.715Z",
+        "photoAspect": 1.3333333333333333,
+        "viewport": {
+          "width": 1393,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "photoSha256": "ff36240d0545b281be0f6094ea92db87d8b43be325c178973d7438efc5481b6c",
+      "candidatePose": {
+        "eye": [
+          21.466679172119786,
+          1.3754751460058243,
+          28.61562212961289
+        ],
+        "yaw": 2.334735022912634,
+        "el": 0.06560089175457934,
+        "dist": 3.7446336284896877,
+        "fovDeg": 81,
+        "rollDeg": 0
+      },
+      "points": [],
+      "holdout": [],
+      "notes": "Reviewed Primary 3 doorway camera moved from B1 into B3 by the exact classroom-repeat offset in Z. Height, direction, lens and roll are retained. Original and personal saved views remain available; local furniture dimensions remain approximate."
+    }
+  }
+}
