@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offene Fotoabgleiche · HOPE</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,-apple-system,sans-serif;color:#183e33;background:#f3f5ef}
+*{box-sizing:border-box}
+body{margin:0}main{max-width:1120px;margin:auto;padding:24px clamp(16px,4vw,40px) 56px}
+a{color:#175844}a:focus-visible{outline:3px solid #2b775c;outline-offset:3px}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-size:.95rem;font-weight:650}
+h1{margin:16px 0 8px;font-size:clamp(1.9rem,4vw,3rem);letter-spacing:-.045em}
+h2{font-size:1.23rem;margin:26px 0 12px;letter-spacing:-.018em}
+p,ol{line-height:1.55}.summary{max-width:64ch;margin:0 0 14px}
+.steps{max-width:75ch;padding-left:1.25rem;margin:0 0 13px}.steps li+li{margin-top:5px}
+.groups{display:flex;flex-wrap:wrap;gap:8px 18px;margin:5px 0 0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;background:#fff;border:1px solid #d6e1d7;border-radius:14px;padding:14px;scroll-margin-top:12px}
+.card:target{border-color:#257155;box-shadow:0 0 0 2px #b6d3c5}
+.card-head{display:flex;align-items:center;gap:12px;min-height:76px}
+.card-head img{object-fit:cover;border-radius:7px;width:112px;height:76px;background:#e8eee6}
+h3{font-size:1.03rem;line-height:1.26;margin:4px 0 0}
+.reference{color:#4b635a;font-size:.84rem;line-height:1.3;margin:0}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:7px 10px;font-size:.94rem;line-height:1.4;margin:0 0 1px}
+dt{font-weight:700}dd{margin:0}
+.open{margin-top:auto;display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border-radius:8px;background:#205d49;color:white;font-weight:650;text-decoration:none}
+.open:hover{background:#184839}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:690px){.cards{grid-template-columns:1fr}.card-head img{width:96px;height:66px}.card-head{min-height:66px}}
+</style>
+</head>
+<body><main>
+<nav aria-label="Campus" class="groups"><a href="./">Zum 3D-Modell</a><a href="photo-geometry.html">Modellabgleich aller 80 Fotos</a></nav>
+<h1>Offene Fotoabgleiche</h1>
+<p class="summary"><strong>14 von 80 Ansichten sind offen.</strong> Jede Karte öffnet direkt den passenden Fotovergleich.</p>
+<ol class="steps">
+<li>Öffne eine Ansicht und richte die unter <strong>Start</strong> genannten Fixpunkte aus. In <strong>More options</strong> kannst du den vorgeschlagenen Winkel wählen, falls einer vorliegt.</li>
+<li>Verschiebe die Kamera mit <strong>Move camera</strong> und wähle für Feinarbeit <strong>0,1 m</strong>. Passe den Bildausschnitt unter <strong>Lens angle</strong> an. Prüfe danach den zweiten Bezugspunkt.</li>
+<li>Speichere einen passenden Winkel mit <strong>Save view</strong>. Mit <strong>Download angles</strong> kannst du deine Winkel als JSON sichern.</li>
+</ol>
+<nav class="groups" aria-label="Zu den Fotoansichten"><a href="#feinabgleich">Feinabgleich (10)</a><a href="#referenzpunkt">Erst Referenzpunkt klären (4)</a></nav>
+<section id="feinabgleich" aria-labelledby="feinabgleich-title"><h2 id="feinabgleich-title">Feinabgleich</h2><div class="cards"><article id="oct26_office_tank" class="card">
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">Oktober · Gartenansicht</p><h3>Büro von Block A und RT03</h3></div></div>
+ <dl><dt>Start</dt><dd>Richte die Spitze der oberen blauen Dachkante und den Fuss des mintgrünen Eckpfeilers am dunklen Sockel aus. Nimm die rechte Kante des blauen Bürofensters dazu.</dd><dt>Kontrolle</dt><dd>Prüfe den Umriss von RT03 und die Oberkante der Bürotür. Links vom Pfeiler soll ein schmaler Streifen der Backsteinwand sichtbar bleiben.</dd></dl>
+ <a class="open" href="./?align=oct26_office_tank">Vergleich öffnen<span class="sr-only"> · Büro von Block A und RT03</span></a>
+</article>
+<article id="wa27_0021" class="card">
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0021</p><h3>Kücheneingang mit blauen Türen</h3></div></div>
+ <dl><dt>Start</dt><dd>Richte das obere und untere Eck der rechten Türzarge aus. Nimm danach den Fuss der hinteren grünen Vordachstütze dazu.</dd><dt>Kontrolle</dt><dd>Prüfe die Spitzen beider blauen Dachkanten und den mittleren grünen Pfosten. Beide Dachkanten sollen gleichzeitig sichtbar bleiben.</dd></dl>
+ <a class="open" href="./?align=wa27_0021">Vergleich öffnen<span class="sr-only"> · Kücheneingang mit blauen Türen</span></a>
+</article>
+<article id="wa27_0022" class="card">
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0022</p><h3>Kücheninnenraum am Ablauf</h3></div></div>
+ <dl><dt>Start</dt><dd>Richte die zwei sichtbaren Ränder der Ablaufrinne nahe ihrem hinteren Ende aus. Nimm die lange Backsteinwand links als Orientierung.</dd><dt>Kontrolle</dt><dd>Prüfe die vergitterte blaue Tür vorne rechts und die geschlossene blaue Tür am Ende des Raums.</dd></dl>
+ <a class="open" href="./?align=wa27_0022">Vergleich öffnen<span class="sr-only"> · Kücheninnenraum am Ablauf</span></a>
+</article>
+<article id="wa27_0025" class="card">
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0025 · Oktober</p><h3>Block A aus dem Garten</h3></div></div>
+ <dl><dt>Start</dt><dd>Richte beide Dachspitzen der Backstein-Stirnwand und die Enden ihres dunklen Sockels aus. Prüfe die Oberkante des blauen Bürofensters an der Ecke.</dd><dt>Kontrolle</dt><dd>Bürotür und erstes Vordach der Vorschule sollen sichtbar bleiben. Bei grösserem Abstand kann das WC-Gebäude die Sicht im Modell verdecken.</dd></dl>
+ <a class="open" href="./?align=wa27_0025">Vergleich öffnen<span class="sr-only"> · Block A aus dem Garten</span></a>
+</article>
+<article id="b" class="card">
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">Mai · WA0067</p><h3>Block B mit Treppe und RT01</h3></div></div>
+ <dl><dt>Start</dt><dd>Richte Kopf und Fuss des hohen mintgrünen Eckpfeilers aus. Nimm danach die drei sichtbaren Stufenkanten dazu.</dd><dt>Kontrolle</dt><dd>Prüfe die gegenüberliegende blaue Dachkante und den ganzen Steinsockel von RT01. Der vordere Baum soll die Gebäudeecke frei lassen.</dd></dl>
+ <a class="open" href="./?align=b">Vergleich öffnen<span class="sr-only"> · Block B mit Treppe und RT01</span></a>
+</article>
+<article id="p_0515_0025" class="card">
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0025 · 15. Mai</p><h3>Block B durch die Bepflanzung</h3></div></div>
+ <dl><dt>Start</dt><dd>Beginne beim mintgrünen Pfeiler etwa ein Drittel vom linken Bildrand. Gleiche danach die beiden blauen Dachkanten links davon ab.</dd><dt>Kontrolle</dt><dd>Prüfe den Abstand zwischen der kürzeren Vordachkante und dem Pfeiler. Nutze die Pflanzen nur zur Orientierung.</dd></dl>
+ <a class="open" href="./?align=p_0515_0025">Vergleich öffnen<span class="sr-only"> · Block B durch die Bepflanzung</span></a>
+</article>
+<article id="p_0515_0039" class="card">
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0039 · 15. Mai</p><h3>Haupteingang am offenen Tor</h3></div></div>
+ <dl><dt>Start</dt><dd>Richte die Köpfe und Füsse beider Betonpfeiler aus. Prüfe die Breite der Öffnung.</dd><dt>Kontrolle</dt><dd>Prüfe das niedrige blaue Vordach und den Stamm in der Öffnung. Die Ecke des höheren Dachs liegt rechts ausserhalb des Fotos.</dd></dl>
+ <a class="open" href="./?align=p_0515_0039">Vergleich öffnen<span class="sr-only"> · Haupteingang am offenen Tor</span></a>
+</article>
+<article id="p_0515_0043" class="card">
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0043 · 15. Mai</p><h3>Eingang mit Blick auf Block B</h3></div></div>
+ <dl><dt>Start</dt><dd>Richte die Köpfe und Füsse der beiden Betonpfeiler aus. Prüfe danach den Abstand zwischen ihnen.</dd><dt>Kontrolle</dt><dd>Prüfe Dachspitze und Sockel an der vorderen mintgrünen Gebäudeecke rechts.</dd></dl>
+ <a class="open" href="./?align=p_0515_0043">Vergleich öffnen<span class="sr-only"> · Eingang mit Blick auf Block B</span></a>
+</article>
+<article id="p_0515_0075" class="card">
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0075 · 15. Mai</p><h3>Waldkante mit Blick auf ein Dach</h3></div></div>
+ <dl><dt>Start</dt><dd>Suche den knorrigen Stumpf, die niedrige dunkle Wurzel rechts davon und den Fuss des mehrstämmigen Baums. Alle drei sind auch auf WA0071 zu sehen.</dd><dt>Kontrolle</dt><dd>Prüfe den schmalen blauen Dachstreifen ganz rechts. Die Positionen der Wurzeln sind im Modell ungefähr.</dd></dl>
+ <a class="open" href="./?align=p_0515_0075">Vergleich öffnen<span class="sr-only"> · Waldkante mit Blick auf ein Dach</span></a>
+</article>
+<article id="oct26_video_rt02_trees" class="card">
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">Oktober · Standbild aus dem Video</p><h3>RT02 beim Lager mit Baumreihe</h3></div></div>
+ <dl><dt>Start</dt><dd>Richte den Fuss des dicken Stamms (TR07) bei rund 62 % der Bildbreite und die linke mintgrüne Ecke des Lagers aus.</dd><dt>Kontrolle</dt><dd>Prüfe die hintere Dachecke und ob Tank und Sockel vollständig sichtbar bleiben.</dd></dl>
+ <a class="open" href="./?align=oct26_video_rt02_trees">Vergleich öffnen<span class="sr-only"> · RT02 beim Lager mit Baumreihe</span></a>
+</article></div></section>
+<section id="referenzpunkt" aria-labelledby="referenzpunkt-title"><h2 id="referenzpunkt-title">Erst Referenzpunkt klären</h2><div class="cards"><article id="p_0515_0029" class="card">
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0029 · 15. Mai</p><h3>Blaue Dachkanten im Wald</h3></div></div>
+ <dl><dt>Start</dt><dd>Identifiziere zuerst das richtige Klassenzimmer an einer zweiten Aufnahme. Gleiche dann die hohe Dachkante und die tiefere blaue Vordachkante rechts ab.</dd><dt>Kontrolle</dt><dd>Mehrere Fensterachsen sehen gleich aus. Ein markiertes Fenster oder ein Übersichtsbild von derselben Stelle würde die Position klären.</dd></dl>
+ <a class="open" href="./?align=p_0515_0029">Vergleich öffnen<span class="sr-only"> · Blaue Dachkanten im Wald</span></a>
+</article>
+<article id="p_0515_0046" class="card">
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0046 · 15. Mai</p><h3>Waldrand mit verdeckter Dachkante</h3></div></div>
+ <dl><dt>Start</dt><dd>Suche den dunklen Stumpf mit zwei Stammenden rechts der Bildmitte, den glatten Stamm links und die sonnige Bodenlücke darunter.</dd><dt>Kontrolle</dt><dd>Markiere den Standort im Modell oder nimm von dort ein breiteres Bild mit einer klar erkennbaren Gebäudeecke auf.</dd></dl>
+ <a class="open" href="./?align=p_0515_0046">Vergleich öffnen<span class="sr-only"> · Waldrand mit verdeckter Dachkante</span></a>
+</article>
+<article id="p_0515_0047" class="card">
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0047 · 15. Mai</p><h3>Waldzaun mit blauen Pfosten</h3></div></div>
+ <dl><dt>Start</dt><dd>Identifiziere den nahen Pfosten mit dem rötlichen Band. Richte seine Kappe sowie den Fuss des mittleren und die Kappe des fernen Pfostens aus.</dd><dt>Kontrolle</dt><dd>Prüfe den braunen Bodenstreifen rechts und die zwei kleinen blauen Dachstreifen links. Ein breiteres Foto nach links kann die Pfostenposition klären.</dd></dl>
+ <a class="open" href="./?align=p_0515_0047">Vergleich öffnen<span class="sr-only"> · Waldzaun mit blauen Pfosten</span></a>
+</article>
+<article id="oct26_kitchen_flues" class="card">
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">Oktober · Metallrohre</p><h3>Nahaufnahme der Küchenabluftrohre</h3></div></div>
+ <dl><dt>Start</dt><dd>Suche eine Übersicht derselben Wand mit beiden Rohren, der tiefen quadratischen Klappe und einer Tür, einem Fenster oder einer Gebäudeecke.</dd><dt>Kontrolle</dt><dd>Ordne damit zuerst Wand und Blickrichtung zu. Die Rohre selbst fehlen noch im Modell.</dd></dl>
+ <a class="open" href="./?align=oct26_kitchen_flues">Vergleich öffnen<span class="sr-only"> · Nahaufnahme der Küchenabluftrohre</span></a>
+</article></div></section>
+</main></body></html>

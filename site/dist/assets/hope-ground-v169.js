@@ -71,9 +71,41 @@
   const road=meshes.find(m=>m.id==='site-P_ROAD');if(!road)throw Error('Road mesh missing');
   update(road,strip(roadInner,outer,-.10));road.col=parseColor('#70553f');road.v8Material=32;road.hopeGroundFitted=true;
   const verge=pushRuntimeMesh('HOPE-GROUND-ROAD-OUTER-VERGE','terrain','#79985e',1,strip(outer,vergeOuter,-.101),false,false);verge.v8Material=28;
-  // Light campus earth joins the entrance; dark road earth stops at the fence.
-  const gate=definition.entrance,a=gate.a,b=gate.b,approach=[a,b,[b[0],2.0],[a[0],2.0]],entry=[];
-  surface(entry,approach[0],approach[1],approach[2],-.074);surface(entry,approach[0],approach[2],approach[3],-.074);
+  // May 0039 and 0043 show a continuous earth threshold at the piers. Tie
+  // the road edge to the first edge of the existing campus soil at each end.
+  const gate=definition.entrance,a=gate.a,b=gate.b;
+  const ux=(b[0]-a[0])/gate.clearWidth,uz=(b[1]-a[1])/gate.clearWidth;
+  const campus=meshes.find(m=>m.id==='site-P_CAMPUS');
+  function campusEdge(x){
+   let nearest=null;
+   for(let i=0;i<campus.raw.length;i+=18)for(let j=0;j<3;j++){
+    const k=i+j*6,l=i+((j+1)%3)*6,dx=campus.raw[l]-campus.raw[k];
+    if(Math.abs(dx)<1e-7)continue;
+    const t=(x-campus.raw[k])/dx;
+    if(t<0||t>1)continue;
+    const z=campus.raw[k+2]+t*(campus.raw[l+2]-campus.raw[k+2]);
+    if(!nearest||z<nearest[2])nearest=[x,campus.raw[k+1]+t*(campus.raw[l+1]-campus.raw[k+1]),z];
+   }
+   return nearest;
+  }
+  const entry=[],shoulder=.50;
+  const left=[a[0]-ux*shoulder,-.10,a[1]-uz*shoulder];
+  const right=[b[0]+ux*shoulder,-.10,b[1]+uz*shoulder];
+  const leftSoil=campusEdge(left[0]),rightSoil=campusEdge(right[0]);
+  function grade(p,q,r){
+   const v=q.map((n,i)=>n-p[i]),w=r.map((n,i)=>n-p[i]);
+   const normal=[v[1]*w[2]-v[2]*w[1],v[2]*w[0]-v[0]*w[2],v[0]*w[1]-v[1]*w[0]];
+   const length=Math.hypot(...normal);
+   addTri(entry,p,q,r,normal.map(n=>n/length));
+  }
+  grade(left,rightSoil,right);
+  grade(left,leftSoil,rightSoil);
+  // Close the two short shoulders where the parcel underlay is lower.
+  for(const [start,end,normal] of [[left,leftSoil,[-1,0,0]],[rightSoil,right,[1,0,0]]]){
+   const lowStart=[start[0],-.245,start[2]],lowEnd=[end[0],-.245,end[2]];
+   addTri(entry,start,lowStart,lowEnd,normal);
+   addTri(entry,start,lowEnd,end,normal);
+  }
   const entryMesh=pushRuntimeMesh('HOPE-GROUND-ENTRANCE-LIGHT-EARTH','terrain','#c5a27d',1,entry,false,false);entryMesh.v8Material=4;
   const layout=scene.layout();
   const planting=root.HopeWestPlanting.install({...scene,points,inside,distanceToFence,layout});

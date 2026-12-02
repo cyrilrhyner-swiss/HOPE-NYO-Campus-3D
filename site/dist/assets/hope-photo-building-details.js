@@ -42,24 +42,31 @@
    // Keep the exact current wall envelope. Only the photographed rear wall
    // is perforated; the side doorway and east window are separate meshes.
    // The bank set-out and brick spacing are photo estimates, not a survey.
-   const bx0=x0+.60,bx1=x1-.60,by0=1.34,by1=2.06;
-   if(x1-x0>9&&y1>2.7&&z1-z0>.14&&z1-z0<.20){
+   const bx0=x0+.60,bx1=x1-.60,by0=1.34,by1=2.06,upperBase=2.38,upperTop=Math.min(y1-.04,2.76);
+   if(x1-x0>9&&upperTop-upperBase>.28&&z1-z0>.14&&z1-z0<.20){
     const raw=[],holes=[];
     const box=(a,b,c,d)=>{if(c-a>1e-6&&d-b>1e-6)raw.push(...api.boxRaw(a,b,z0,c,d,z1));};
-    box(x0,y0,x1,by0);box(x0,by1,x1,y1);
-    box(x0,by0,bx0,by1);box(bx1,by0,x1,by1);
-    const rows=6,rowPitch=(by1-by0)/rows,bed=.012,brick=.26,gap=.12,pitch=brick+gap;
-    for(let row=0;row<rows;row++){
-     const lo=by0+row*rowPitch,hi=lo+rowPitch;
-     box(bx0,lo,bx1,lo+bed);
-     const offset=row%2?pitch/2:0;
-     for(let x=bx0-pitch+offset;x<bx1;x+=pitch){
-      const a=Math.max(bx0,x),b=Math.min(bx1,x+brick);
-      if(b>a)box(a,lo+bed,b,hi);
-      const ga=Math.max(bx0,x+brick),gb=Math.min(bx1,x+pitch);
-      if(gb-ga>.02)holes.push({x0:ga,x1:gb,y0:lo+bed,y1:hi});
+    const rows=6,upperRows=4,bed=.012,brick=.26,pitch=.38;
+    function perforatedBank(bottom,top,count){
+     box(x0,bottom,bx0,top);box(bx1,bottom,x1,top);
+     const rowPitch=(top-bottom)/count;
+     for(let row=0;row<count;row++){
+      const lo=bottom+row*rowPitch,hi=lo+rowPitch;
+      box(bx0,lo,bx1,lo+bed);
+      const offset=row%2?pitch/2:0;
+      for(let x=bx0-pitch+offset;x<bx1;x+=pitch){
+       const a=Math.max(bx0,x),b=Math.min(bx1,x+brick);
+       if(b>a)box(a,lo+bed,b,hi);
+       const ga=Math.max(bx0,x+brick),gb=Math.min(bx1,x+pitch);
+       if(gb-ga>.02)holes.push({x0:ga,x1:gb,y0:lo+bed,y1:hi});
+      }
      }
     }
+    box(x0,y0,x1,by0);
+    perforatedBank(by0,by1,rows);
+    box(x0,by1,x1,upperBase);
+    perforatedBank(upperBase,upperTop,upperRows);
+    box(x0,upperTop,x1,y1);
     const color='#'+rear.col.map(c=>Math.round(Math.max(0,Math.min(1,c))*255).toString(16).padStart(2,'0')).join('');
     const wall=api.pushRuntimeMesh('HOPE-PHOTO-KITCHEN-REAR-VENTED-WALL',rear.cat,color,rear.alpha,raw,!!rear.roof,false);
     wall.v8Material=rear.v8Material;
@@ -71,8 +78,9 @@
     band.v8Material=2;band.hopePhotoBuildingDetail=true;
     // Retain the source for reversibility; its solid face would fill the gaps.
     rear.hidden=true;
-    rearVent={source:'wa27_0024',sourceMesh:rear.id,bounds,bank:[bx0,by0,bx1,by1],rows,holes,
-     status:'Rear-wall placement confirmed by the fence-passage photo; bank size and brick spacing are visually estimated.'};
+    rearVent={source:'wa27_0024',sourceMesh:rear.id,bounds,bank:[bx0,by0,bx1,by1],rows,
+     upperBank:[bx0,upperBase,bx1,upperTop],upperRows,holes,
+     status:'Both banks flank the mint band in the passage photo. Bank sizes and brick spacing are visually estimated.'};
     root.hopePhotoKitchenRearVent=rearVent;
    }
   }

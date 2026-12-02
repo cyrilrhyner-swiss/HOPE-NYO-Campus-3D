@@ -3,7 +3,7 @@
 (function(root){'use strict';
  const bridge=root.hopeCameraFitBridge,doors=root.hopeDoorControls;
  if(!bridge?.subscribe||!doors?.getState||!doors?.setStates)return;
- const evidence={t01:{'t01-wide':true},p_0515_0039:{entranceGate:true},p_0515_0043:{entranceGate:true},wa27_0005:{'teacher-A':true},wa27_0006:{'teacher-B':true},wa27_0009:{'teacher-B':true},wa27_0017:{'B-front-1':true},wa27_0021:{'kitchen-double-L':true,'kitchen-double-R':true},wa27_0023:{'kitchen-west':true},nursery74:{'A-front-2':true},nursery76:{'A-front-2':true},nursery78:{'A-front-2':true},oct26_a_baby:{'A-front-2':true},oct26_b_p3:{'B-rear-2':true}};
+ const evidence={t01:{'t01-wide':true},p_0515_0039:{entranceGate:true},p_0515_0043:{entranceGate:true},office:{'teacher-A':true},wa27_0005:{'teacher-A':true},wa27_0006:{'teacher-B':true},wa27_0009:{'teacher-B':true},wa27_0017:{'B-front-1':true},wa27_0021:{'kitchen-double-L':true,'kitchen-double-R':true},wa27_0023:{'kitchen-west':true},nursery74:{'A-front-2':true},nursery76:{'A-front-2':true},nursery78:{'A-front-2':true},oct26_a_baby:{'A-front-2':true},oct26_b_p3:{'B-rear-2':true}};
  let selection=null,prior=null;
  function sync(){
   const current=bridge.state(),next=current.open?current.photoKey:null;

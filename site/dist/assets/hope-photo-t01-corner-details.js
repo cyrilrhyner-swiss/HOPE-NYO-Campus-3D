@@ -1,0 +1,65 @@
+// The visible fittings at the T01 cubicle corner in photos WA0097/0098.
+(function (root) {
+ 'use strict';
+ const scene = root.hopePhotoCorrectionScene;
+ if (!scene || root.hopePhotoT01CornerDetails) return;
+ const find = id => scene.meshes.find(mesh => mesh.id === id && !mesh.hidden && mesh.raw?.length);
+ const prior = find('R28-T01-PHOTO-DOWNPIPE');
+ const side = find('R28-T01-WALL-D75');
+ const roof = find('R28-T01-V46-ROOF-UNDERSIDE');
+ if (!prior || !side || !roof) return;
+
+ function bounds(mesh) {
+  const min = [Infinity,Infinity,Infinity], max = [-Infinity,-Infinity,-Infinity];
+  for (let i=0;i<mesh.raw.length;i+=6) {
+   for (let j=0;j<3;j++) {
+    min[j]=Math.min(min[j],mesh.raw[i+j]);
+    max[j]=Math.max(max[j],mesh.raw[i+j]);
+   }
+  }
+  return {min,max};
+ }
+ function mount(id, color, material, raw) {
+  const mesh=scene.pushRuntimeMesh('HOPE-PHOTO-T01-'+id,prior.cat,color,1,raw,false,false);
+  mesh.v8Material=material;
+  mesh.v11Toilet=true;
+  return mesh.id;
+ }
+ const pipe=bounds(prior), wall=bounds(side), eave=bounds(roof);
+ const z=(pipe.min[2]+pipe.max[2])*.5;
+ const roofDepth=eave.max[2]-eave.min[2];
+ if (roofDepth<=0 || z<wall.min[2] || z>wall.max[2]) return;
+ const eaveHeight=eave.min[1]+(eave.max[1]-eave.min[1])*(z-eave.min[2])/roofDepth;
+ const outsideWall=wall.max[0], stemX=outsideWall+.081, inletX=eave.max[0]+.02;
+ const radius=.055, outletHeight=.16, outletX=stemX+.21;
+ if (inletX-stemX<.10) return;
+
+ // The upper offset meets the edge of the sheet. The exposed stem sits
+ // clear of the masonry and the short outlet turns away from the plinth.
+ const route=[
+  [inletX,eaveHeight+.04,z], [inletX,eaveHeight-.036,z],
+  [inletX-.036,eaveHeight-.074,z], [stemX+.050,eaveHeight-.111,z],
+  [stemX+.014,eaveHeight-.145,z], [stemX,eaveHeight-.193,z],
+  [stemX,outletHeight+.065,z], [stemX+.016,outletHeight+.022,z],
+  [stemX+.055,outletHeight,z], [outletX,outletHeight,z]
+ ];
+ const ids=[mount('DOWNPIPE','#919892',9,scene.v17TubeRaw(route,radius,12))];
+ const collars=[], brackets=[];
+ for (const y of [.77,1.80]) {
+  collars.push(...scene.v17TubeRaw([[stemX,y-.016,z],[stemX,y+.016,z]],.059,12));
+  brackets.push(...scene.boxRaw(outsideWall-.002,y-.019,z-.019,stemX,y+.019,z+.019));
+ }
+ ids.push(mount('DOWNPIPE-SUPPORTS','#777e77',9,collars.concat(brackets)));
+ const lip=[], interior=[], count=12;
+ const ring=(angle, inset, r)=>[outletX+inset,outletHeight+Math.cos(angle)*r,z+Math.sin(angle)*r];
+ for(let i=0;i<count;i++){
+  const a=i*Math.PI*2/count,b=(i+1)*Math.PI*2/count;
+  scene.addQuad(lip,ring(a,0,radius),ring(b,0,radius),ring(b,0,.044),ring(a,0,.044),[1,0,0]);
+  for(const p of [[outletX-.035,outletHeight,z],ring(a,-.035,.044),ring(b,-.035,.044)]) interior.push(...p,1,0,0);
+ }
+ ids.push(mount('DOWNPIPE-LIP','#a7ada4',9,lip),mount('DOWNPIPE-INTERIOR','#303932',0,interior));
+ prior.hidden=true;
+
+ root.hopePhotoT01CornerDetails={photos:['t01','WA0097','WA0098'],pipe:route,radius,sourceMesh:prior.id,meshes:ids};
+ scene.refresh();
+})(window);

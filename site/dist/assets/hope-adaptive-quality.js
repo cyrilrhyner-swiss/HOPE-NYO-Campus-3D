@@ -2,7 +2,7 @@
 (function(root){'use strict';
 const modes=['auto','low','balanced','high'];
 function createController(onChange,options={}){
- let mode='auto',quality=options.backend==='Canvas2D'?'low':'balanced',lastAt=null,slow=0,fast=0,fastSince=0,lastChange=-Infinity,visible=true;
+ let mode='auto',quality=modes.slice(1).includes(options.initialQuality)?options.initialQuality:options.backend==='Canvas2D'?'low':'balanced',lastAt=null,slow=0,fast=0,fastSince=0,lastChange=-Infinity,visible=true;
  const clear=()=>{lastAt=null;slow=0;fast=0;fastSince=0;};
  function select(value,now=0){if(!modes.includes(value))return false;mode=value;clear();lastChange=now;const next=value==='auto'?(options.backend==='Canvas2D'?'low':'balanced'):value;if(next!==quality){quality=next;onChange(next);}return true;}
  function sample(ms,now){
@@ -27,20 +27,20 @@ root.HopeAdaptiveQualityMath={createController,modes};
 if(!root.document||!root.hopeRenderQuality)return;
 const doc=root.document,el=id=>doc.getElementById(id),originalSelect=el('v8Quality'),left=doc.querySelector('.panel.left'),storageKey='hope.rendering.preference.v1';
 let pending=false,applying=false;
-const controller=createController(scheduleApply,{backend:root.hopeRenderStats?.backend});
+const controller=createController(scheduleApply,{backend:root.hopeRenderStats?.backend,initialQuality:root.hopeRenderStats?.quality});
 function scheduleApply(){if(pending)return;pending=true;const defer=root.queueMicrotask||((fn)=>root.setTimeout(fn,0));defer(()=>{pending=false;apply();});}
-function label(mode){return mode==='low'?'Low power':mode[0].toUpperCase()+mode.slice(1);}
-function sync(){const s=controller.get();for(const node of [originalSelect,el('hopeQualityMode')])if(node)node.value=s.mode;const note=el('hopeQualityStatus');if(note)note.textContent=s.mode==='auto'?`Automatic · ${label(s.quality)}`:`${label(s.quality)} · fixed`;const old=el('v58HighQuality');if(old){old.setAttribute('aria-pressed',String(s.mode==='high'));old.textContent=`Visual quality: ${s.mode==='auto'?'Automatic · ':''}${label(s.quality)}`;}const inspectNote=el('v8QualityNote');if(inspectNote)inspectNote.textContent=s.mode==='auto'?'Adapts during navigation and playback.':'Your chosen quality stays fixed.';}
-function apply(){if(applying)return;applying=true;try{const s=controller.get();if(root.hopeRenderStats?.quality!==s.quality)root.hopeRenderQuality(s.quality);sync();}finally{applying=false;}}
-function choose(value){if(!controller.select(value,root.performance?.now?.()||0))return false;try{root.localStorage?.setItem(storageKey,value);}catch(e){}apply();return true;}
-if(originalSelect){if(!Array.from(originalSelect.options).some(o=>o.value==='auto')){const option=doc.createElement('option');option.value='auto';option.textContent='Automatic';originalSelect.insertBefore(option,originalSelect.firstChild);}originalSelect.addEventListener('change',()=>choose(originalSelect.value));}
+function label(mode){return {low:'Fast',high:'Full quality',auto:'Automatic',balanced:'Balanced'}[mode];}
+function sync(){const s=controller.get();for(const node of [originalSelect,el('hopeQualityMode'),el('hopeHeaderQuality'),el('hopeSimpleQuality')])if(node)node.value=s.mode;const note=el('hopeQualityStatus');if(note)note.textContent=s.mode==='auto'?`Automatic · ${label(s.quality)}`:`${label(s.quality)} · fixed`;const old=el('v58HighQuality');if(old){old.setAttribute('aria-pressed',String(s.mode==='high'));old.textContent=`Visual quality: ${s.mode==='auto'?'Automatic · ':''}${label(s.quality)}`;}const inspectNote=el('v8QualityNote');if(inspectNote)inspectNote.textContent=s.mode==='auto'?'Adapts during navigation and playback.':'Your chosen quality stays fixed.';}
+function apply(){if(applying)return;applying=true;try{const s=controller.get();if(root.hopeRenderStats?.quality!==s.quality||root.hopeRenderStats?.detailError)root.hopeRenderQuality(s.quality);sync();}finally{applying=false;}}
+function choose(value){if(!controller.select(value,root.performance?.now?.()||0))return false;root.hopeRenderPreference=value;try{root.localStorage?.setItem(storageKey,value);}catch(e){}apply();return true;}
+if(originalSelect){if(!Array.from(originalSelect.options).some(o=>o.value==='auto')){const option=doc.createElement('option');option.value='auto';option.textContent='Automatic';originalSelect.insertBefore(option,originalSelect.firstChild);}for(const option of originalSelect.options)option.textContent=label(option.value);originalSelect.addEventListener('change',()=>choose(originalSelect.value));}
 if(left&&!el('hopeQualityMode')){
  const row=doc.createElement('div');row.className='hope-quality-control';const text=doc.createElement('label');text.htmlFor='hopeQualityMode';text.textContent='Visual quality';const select=doc.createElement('select');select.id='hopeQualityMode';for(const mode of modes){const option=doc.createElement('option');option.value=mode;option.textContent=mode==='auto'?'Automatic':label(mode);select.appendChild(option);}select.addEventListener('change',()=>choose(select.value));row.appendChild(text);row.appendChild(select);const note=doc.createElement('p');note.id='hopeQualityStatus';note.className='hope-quality-status';const prior=el('v58HighQuality');if(prior){prior.before(row);prior.before(note);prior.hidden=true;const heading=row.previousElementSibling;if(heading?.classList.contains('small-title')&&heading.textContent==='VISUAL QUALITY')heading.hidden=true;}else{left.appendChild(row);left.appendChild(note);}
  // Move existing nodes, preserving their event listeners, values and IDs.
  // Everyday views and navigation remain visible; specialist views stay a click away.
  const advanced=doc.createElement('details');advanced.id='hopeExploreAdvanced';advanced.className='hope-explore-advanced';const summary=doc.createElement('summary');summary.textContent='More views & display options';advanced.appendChild(summary);const specialist=doc.createElement('div');specialist.className='hope-detail-views';const basic=new Set(['overview','extension','courtyard','plan','photoRegistered']);for(const button of Array.from(left.querySelectorAll('.views [data-camera]')))if(!basic.has(button.dataset.camera))specialist.appendChild(button);if(specialist.childElementCount)advanced.appendChild(specialist);const review=left.querySelector('.v11-review');if(review)advanced.appendChild(review);const tree=el('treeShowAll')?.closest('[role="group"]');if(tree&&left.contains(tree)){const heading=tree.previousElementSibling;if(heading?.classList.contains('small-title'))advanced.appendChild(heading);advanced.appendChild(tree);}const before=el('navBar');if(before&&before.parentElement===left)left.insertBefore(advanced,before);else left.appendChild(advanced);
 }
-let preference='auto';try{const stored=root.localStorage?.getItem(storageKey);if(modes.includes(stored))preference=stored;}catch(e){}
+let preference=root.hopeRenderPreference||'low';try{const stored=root.localStorage?.getItem(storageKey);if(modes.includes(stored))preference=stored;}catch(e){}
 controller.select(preference,root.performance?.now?.()||0);apply();
 doc.addEventListener('visibilitychange',()=>controller.setVisible(!doc.hidden));controller.setVisible(!doc.hidden);
 root.hopeAdaptiveQuality={choose,get:controller.get,recordFrame(ms,now){if(!applying)controller.sample(ms,now);}};

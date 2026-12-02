@@ -17,6 +17,12 @@
   }
   const {center,u}=nearest,at=(s)=>[center[0]+u[0]*s,center[1]+u[1]*s];
   const entrance={center:[...center],a:at(-2),b:at(2),clearWidth:4};
+  // The bare pole and the blue chain-link end post are distinct in May 0039,
+  // 0043 and the reverse view 0071. Their offsets are relative to the gate,
+  // so they follow its owner-selected station independently of photo cameras.
+  const woodlandEndPost=at(-2.64),woodlandPole=at(-2.80);
+  woodlandPole[0]-=u[1]*.22;
+  woodlandPole[1]+=u[0]*.22;
   const fenceRuns=[];
   for(let i=0;i<points.length;i++){
    if(i===nearest.i){fenceRuns.push({handle:'BOUNDARY-'+i+'a',start:[...points[i]],end:entrance.a},{handle:'BOUNDARY-'+i+'b',start:entrance.b,end:[...points[(i+1)%10]]});}
@@ -61,6 +67,10 @@
     if(distance([q[0],q[2]],entrance.a)<.06||distance([q[0],q[2]],entrance.b)<.06)continue;
     posts.push(...boxRaw(q[0]-.026,-.245,q[2]-.026,q[0]+.026,1.92,q[2]+.026));
    }
+   if(run.end===entrance.a){
+    const [x,z]=woodlandEndPost;
+    posts.push(...boxRaw(x-.024,-.25,z-.024,x+.024,2.04,z+.024));
+   }
    for(const slope of [-1,1])for(let origin=-1.72;origin<=len+1.72;origin+=pitch){
     let lo=Math.max(0,slope>0?-origin:origin-len),hi=Math.min(1.72,slope>0?len-origin:origin);
     if(hi-lo>.012)tube(wire,p(origin+slope*lo,.08+lo),p(origin+slope*hi,.08+hi),.0023,4);
@@ -77,16 +87,35 @@
    const raw=boxRaw(-w/2,y0,-d/2,w/2,y1,d/2);
    for(let i=0;i<raw.length;i+=6){const x=raw[i],z=raw[i+2],nx=raw[i+3],nz=raw[i+5];raw[i]=c[0]+u[0]*x-u[1]*z;raw[i+2]=c[1]+u[1]*x+u[0]*z;raw[i+3]=u[0]*nx-u[1]*nz;raw[i+5]=u[1]*nx+u[0]*nz;}dest.push(...raw);
   };
-  for(const c of pierCenters){orientedBox(piers,c,.36,.32,0,2.04);orientedBox(base,c,.366,.326,-.01,.20);}
+  // The soil varies from the road datum to the lower campus underlay.
+  // Seat both original piers through it on all faces.
+  for(const c of pierCenters){orientedBox(piers,c,.36,.32,-.25,2.04);orientedBox(base,c,.366,.326,-.25,.20);}
   // Reuse the active concrete-pier batch; do not leave an old duplicate pair.
   scene.update(pier,piers);pier.hopeBoundaryFence=true;
   for(const s of [-.10,0,.10]){
    const c=pierCenters[0];tube(bars,[c[0]+u[0]*s,2.04,c[1]+u[1]*s],[c[0]+u[0]*s,2.23,c[1]+u[1]*s],.008,4);
   }
+  for(const across of [-.10,.10])for(const depth of [-.085,.085]){
+   const [x,z]=pierCenters[1],px=x+u[0]*across-u[1]*depth,pz=z+u[1]*across+u[0]*depth;
+   tube(bars,[px,2.04,pz],[px,2.20,pz],.008,4);
+  }
   for(const sign of [-1,1])tube(stays,[...at(sign*4.1).slice(0,1),1.50,at(sign*4.1)[1]],[at(sign*4.95)[0],.02,at(sign*4.95)[1]],.022,4);
   mesh('HOPE-BOUNDARY-FENCE-PIER-BASES',base,'#88887b',2);
   mesh('HOPE-BOUNDARY-FENCE-PIER-REBAR',bars,'#6e6558');
   mesh('HOPE-BOUNDARY-FENCE-ENTRANCE-STAYS',stays,'#266e9d');
+  const [px,pz]=woodlandPole,poleRadius=.095,tipRadius=.070,poleBase=-.25,poleTop=6.75,pole=[];
+  const rim=(angle,y,r)=>[px+r*Math.cos(angle),y,pz+r*Math.sin(angle)];
+  const taper=(poleRadius-tipRadius)/(poleTop-poleBase);
+  for(let j=0;j<10;j++){
+   const a=j*Math.PI/5,b=(j+1)*Math.PI/5,m=(a+b)/2;
+   const foot=rim(a,poleBase,poleRadius),nextFoot=rim(b,poleBase,poleRadius);
+   const tip=rim(a,poleTop,tipRadius),nextTip=rim(b,poleTop,tipRadius);
+   const normal=[Math.cos(m),taper,Math.sin(m)].map(n=>n/Math.hypot(1,taper));
+   addTri(pole,foot,tip,nextTip,normal);
+   addTri(pole,foot,nextTip,nextFoot,normal);
+   addTri(pole,[px,poleTop,pz],nextTip,tip,[0,1,0]);
+  }
+  mesh('HOPE-BOUNDARY-ENTRANCE-TIMBER-POLE',pole,'#92734f',6);
   // Relocate all open/closed gate assemblies with the reused concrete piers.
   // Door controls retain their existing state and toggle the same mesh objects.
   const oldLeft=[10.975,.7293],oldRight=[14.975,.457754],oldCenter=[12.975,(.7293+.457754)/2];
@@ -97,12 +126,14 @@
    scene.update(gate,raw);gateMeshes.push(gate.id);
   }
   const report={points:points.map(p=>[...p]),fenceRuns,entrance,piers:{source:pierSource,reused:2,width:.36,depth:.32,height:2.04,centers:pierCenters},retired,gateMeshes,scale:1.943729766,schematic:true,upi:'5/03/10/01/774',officialUrl:'https://landinformation.lands.rw/',source:'Owner-adjusted DXF, 17 November 2026',status:'Enlarged planning outline; not the surveyed cadastral boundary.'};
+  report.entrance.landmarks={sources:['p_0515_0039','p_0515_0043','p_0515_0071'],meshEndPost:woodlandEndPost,timberPole:{center:woodlandPole,baseRadius:poleRadius,tipRadius,height:poleTop-poleBase,estimated:true}};
   const copy=v=>JSON.parse(JSON.stringify(v));
   const beforeFences=scene.r28.fences;
   scene.r28.fences=()=>[...beforeFences().filter(r=>['224','225'].includes(r.handle)),...copy(fenceRuns)];
   const entities=scene.entities;
   if(entities.boundary)Object.assign(entities.boundary,{pos:[center[0],1.2,center[1]],desc:'Fence follows the owner-adjusted planning outline. The two photo-informed concrete entrance piers are reused at the relocated open entrance. Outline and fence set-out are illustrative, not surveyed.'});
   function blocked(x,z){
+   if(Math.hypot(x-px,z-pz)<poleRadius+.22)return true;
    for(const run of fenceRuns){const a=run.start,b=run.end,dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz)));if(Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz)<.23)return true;}return false;
   }
   return {get:()=>copy(report),blocked,referenceMesh:created.find(m=>m.hopeBoundaryFence),projectPoint:scene.projectPoint};
