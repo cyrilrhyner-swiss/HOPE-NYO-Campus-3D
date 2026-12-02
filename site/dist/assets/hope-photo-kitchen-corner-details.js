@@ -1,4 +1,4 @@
-// Low kitchen-corner planting and the joined cooking platform.
+// Low kitchen-corner planting, the cooking platform and photographed utensils.
 (function (root) {
  'use strict';
 
@@ -99,6 +99,79 @@
   housing.hidden=true;
   report.cooking={source:'oct26_kitchen_cooking',vessels:vessels.map(vessel=>vessel.id),
    estimatedHousingTop:.925,originals:[connector.id,housing.id]};
+ }
+
+ // In WA0022, two yellow jerrycans and a small metal pail are on the
+ // lower floor. A red basin sits across the drain on the raised strip.
+ // All four are movable. The illustrated positions follow the comparison
+ // camera and the existing floor levels, with clearance from the drain.
+ const lowerFloor=active('R28-V47-KITCHEN-FLOOR-49.49');
+ const raisedFloor=active('R28-V47-KITCHEN-RAISED-WORK-STRIP');
+ const placeholders=[0,1,2].map(index=>active('R28-KITCHEN-CONTAINER-'+index));
+ if(lowerFloor&&raisedFloor&&placeholders.every(Boolean)){
+  const lower=bounds(lowerFloor).max[1],raised=bounds(raisedFloor).max[1];
+  const emit=(name,color,raw,material=9)=>{
+   const object=mesh('HOPE-PHOTO-KITCHEN-'+name,'details',color,material,raw);
+   object.r28KitchenFurniture=true;
+   return object.id;
+  };
+  function skin(raw, rings) {
+   for(let i=1;i<rings.length;i++){
+    const from=rings[i-1],to=rings[i];
+    for(let j=0;j<from.length;j++){
+     const k=(j+1)%from.length,a=from[j],b=to[j],c=to[k],d=from[k];
+     const [ux,uy,uz]=b.map((v,axis)=>v-a[axis]);
+     const [vx,vy,vz]=d.map((v,axis)=>v-a[axis]);
+     const n=[uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx],length=Math.hypot(...n);
+     if(length>1e-9)scene.addQuad(raw,a,b,c,d,n.map(v=>v/length));
+    }
+   }
+  }
+  function cap(raw, ring, y, x, z) {
+   for(let i=0;i<ring.length;i++)triangle(raw,[x,y,z],ring[(i+1)%ring.length],ring[i],[0,1,0]);
+  }
+  const containers=[],closures=[];
+  for(const [x,z] of [[-7.56,51.66],[-4.72,50.89]]){
+   const makeCanRing=(high,halfX,halfZ)=>{
+    const corner=.018;
+    return [[halfX,-halfZ+corner],[halfX,halfZ-corner],[halfX-corner,halfZ],[-halfX+corner,halfZ],
+     [-halfX,halfZ-corner],[-halfX,-halfZ+corner],[-halfX+corner,-halfZ],[halfX-corner,-halfZ]]
+     .map(([dx,dz])=>[x+dx,lower+high,z+dz]);
+   };
+   const rings=[[0,.062,.140],[.020,.080,.162],[.322,.080,.162],[.357,.064,.143]]
+    .map(level=>makeCanRing(...level));
+   skin(containers,rings);
+   cap(containers,rings.at(-1),lower+.357,x,z);
+   containers.push(...scene.v17TubeRaw([[x,lower+.348,z-.060],[x,lower+.399,z-.044],
+    [x,lower+.399,z+.037],[x,lower+.348,z+.055]],.012,6));
+   const capRings=[.355,.381].map(height=>Array.from({length:8},(_,i)=>{
+    const angle=i*Math.PI/4;
+    return [x+.026*Math.cos(angle),lower+height,z+.108+.026*Math.sin(angle)];
+   }));
+   skin(closures,capRings);
+   cap(closures,capRings.at(-1),lower+.381,x,z+.108);
+  }
+  function openVessel(x,y,z,profile){
+   const raw=[],rings=profile.map(([height,radius])=>Array.from({length:16},(_,i)=>{
+    const angle=i*Math.PI/8;
+    return [x+radius*Math.cos(angle),y+height,z+radius*Math.sin(angle)];
+   }));
+   skin(raw,rings);
+   cap(raw,rings.at(-1),y+profile.at(-1)[0],x,z);
+   return raw;
+  }
+  const pail=openVessel(-2.50,lower,50.94,[[0,.095],[.245,.142],[.255,.145],
+   [.255,.134],[.024,.094]]);
+  const basin=openVessel(-8.11,raised,48.69,[[0,.133],[.024,.173],[.132,.244],
+   [.145,.251],[.147,.235],[.034,.132],[.019,.110]]);
+  const objects=[
+   emit('YELLOW-JERRYCANS','#c8ad38',containers),
+   emit('JERRYCAN-CAPS','#776533',closures),
+   emit('METAL-PAIL','#8c9c9b',pail),
+   emit('WASH-BASIN','#a82d38',basin)
+  ];
+  for(const placeholder of placeholders)placeholder.hidden=true;
+  report.utensils={source:'wa27_0022',objects,lower,raised,positions:'Illustrative placements of movable items'};
  }
  root.hopePhotoKitchenCornerDetails=report;
  scene.refresh?.();

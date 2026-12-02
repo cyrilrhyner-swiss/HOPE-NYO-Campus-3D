@@ -1,6 +1,6 @@
-/* The May roof-end close-ups show short dark steel members between the
-   end walls and the blue verge. Continue the corresponding interior steel
-   to the existing roof edge. The section sizes are visual estimates. */
+/* The May roof-end close-ups show dark steel between the end walls and the
+   blue verge. WA0028 also shows the shaded underside of the garden end.
+   Continue the same steel and distinguish the soffit and folded verge. */
 (function(root){
  'use strict';
  const scene=root.hopePhotoCorrectionScene;
@@ -77,6 +77,44 @@
  // The pale rooflights follow the same corrugation spacing as the adjacent
  // nursery sheets. Use the existing filtered profile without another texture.
  for(const o of scene.meshes)if(o.v36DaylightRoof)o.hopeClassroomSheet=6;
- root.hopeClassroomEaves={members,porches,batches,sources:['aRear','p_0520_0029','p_0520_0041','p_0518_0066','p_0520_0068','p_0520_0082','p_0520_0086']};
+ const gardenEnd=finishGardenEnd();
+ root.hopeClassroomEaves={members,porches,batches,gardenEnd,sources:['aRear','p_0520_0029','p_0520_0041','p_0518_0066','p_0520_0068','p_0520_0082','p_0520_0086']};
  scene.refresh();
+
+ function finishGardenEnd(){
+  const soffit=active('EX-A-ROOF-SOFFIT'),side=active('EX-Awall');
+  if(!soffit||!side||!scene.clipPolygon||!scene.replaceMesh)return null;
+  const wallZ=extent(side,2)[1],edgeZ=extent(soffit,2)[1],fold=.038;
+  if(edgeZ-wallZ<.40||edgeZ-wallZ>.50)return null;
+  const room=[],sheets=[],returnLip=[];
+  function triangulate(raw,poly){
+   for(let i=1;i+1<poly.length;i++)raw.push(...poly[0],...poly[i],...poly[i+1]);
+  }
+  for(let i=0;i<soffit.raw.length;i+=18){
+   const verts=Array.from(soffit.raw.slice(i,i+18));
+   if(verts[4]>-.8||Math.max(verts[2],verts[8],verts[14])<=wallZ){room.push(...verts);continue;}
+   const tri=[verts.slice(0,6),verts.slice(6,12),verts.slice(12,18)];
+   const end=scene.clipPolygon(tri,[[2,wallZ,true]]);
+   for(const p of end.outside)triangulate(room,p);
+   const tip=scene.clipPolygon(end.inside,[[2,edgeZ-fold,true]]);
+   for(const p of tip.outside)triangulate(sheets,p);
+   triangulate(returnLip,tip.inside);
+  }
+  if(!room.length||!sheets.length||!returnLip.length)return null;
+  scene.replaceMesh(soffit,room);
+  delete soffit.pickBounds;
+  // Keep the same sheet plane, corrugations and cutaway controls. The dark
+  // narrow lip is the folded return immediately under the blue fascia.
+  const add=(id,color,raw,sheet)=>{
+   const o=scene.pushRuntimeMesh(id,soffit.cat,color,soffit.alpha,raw,soffit.roof,soffit.photoOnly);
+   o.v8Material=soffit.v8Material;
+   o.v14Building='A';
+   if(sheet)o.hopeClassroomSheet=soffit.hopeClassroomSheet;
+   return id;
+  };
+  const panel=add('EX-A-RT03-GARDEN-SOFFIT','#60676d',sheets,true);
+  const lip=add('EX-A-RT03-GARDEN-SOFFIT-VERGE','#3a414a',returnLip,false);
+  return {sources:['wa27_0028','oct26_office_tank','p_0520_0070','p_0520_0049'],panel,lip,wallZ,edgeZ,fold,
+   status:'The finish follows the existing roof underside. Fold width and finish colours are visual estimates.'};
+ }
 })(window);

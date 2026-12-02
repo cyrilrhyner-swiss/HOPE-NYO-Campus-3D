@@ -1,6 +1,6 @@
-/* October 2026 photographs 11–13: storage corner paint meets the roof,
-   and the tank-facing brick wall has a further vertical mint strip.
-   Strip position/width are photo estimates, not surveyed dimensions. */
+/* The October and May passage photographs show paint rising to the workshop
+   roof, a mint strip behind RT02 and a dark overhead cable across the gap.
+   Paint and cable set-out are visual estimates. */
 (function(root){'use strict';
  let report=null;
  function init(api){
@@ -39,10 +39,39 @@
   // existing exterior surface and stops above the retained black plinth.
   const west=Math.min(...boxes.map(b=>b.lo[0])),pierZ=4.25,pierWidth=.20;
   slopedPaint('HOPE-PHOTO-STORAGE-RT02-WALL-PIER',west,.13,pierZ-pierWidth/2,west+.006,pierZ+pierWidth/2,corners[0]);
+  // The dark span and the finer line underneath are visible in May 0069.
+  // The October photographs show the same main span below the rain collector
+  // in the frame. Anchor it to the high masonry and under the storage eave.
+  const classroom=api.meshes.find(o=>o.id==='EX-Awall'&&!o.hidden&&o.raw?.length);
+  let overheadSpan=null;
+  if(classroom&&api.v17TubeRaw){
+   const wall=bounds(classroom);
+   const rear=Math.max(...boxes.map(b=>b.hi[2]));
+   const x=wall.lo[0]+1.27,z=rear+.004;
+   const classroomEnd=[x,wall.hi[1]+.08,wall.lo[2]-.005];
+   const workshopEnd=[x,roofY(x,z)-.060,z];
+   const gap=classroomEnd[2]-workshopEnd[2];
+   if(gap>1.9&&gap<2.3&&x>west&&workshopEnd[1]>2.8){
+    const paths=[];
+    for(const [suffix,segments,sides,radius,sag,lateral] of [['MAIN',12,8,.016,.185,0],['LOWER',10,6,.004,.246,.025]]){
+     const points=Array.from({length:segments+1},(_,i)=>{
+      const t=i/segments,curve=4*t*(1-t);
+      return [x+lateral*curve,classroomEnd[1]+(workshopEnd[1]-classroomEnd[1])*t-sag*curve,classroomEnd[2]-gap*t];
+     });
+     const id='HOPE-PHOTO-STORAGE-OVERHEAD-CABLE-'+suffix;
+     const o=api.pushRuntimeMesh(id,'details',suffix==='MAIN'?'#262723':'#505149',1,api.v17TubeRaw(points,radius,sides),false,false);
+     o.v8Material=9;o.hopePhotoStorageCable=true;
+     paths.push({id,points,radius,sag,lateral});
+    }
+    overheadSpan={sources:['oct26_passage','oct26_storage_tank','oct26_a_corner','p_0520_0069'],classroomEnd,workshopEnd,gap,paths,
+     status:'Visible span only. Anchor locations, line thickness and sag are estimated from the original views. Function and concealed routing are unknown.'};
+   }
+  }
   report={initialized:true,sources:['oct26_passage','oct26_storage_tank','oct26_storage_wide'],
    retained:corners.map(o=>o.id).concat(roof.id),created:added,
    cornerTop:'Retained roof underside, with a 2 mm clearance',
    tankWallPier:{axis:'z',center:pierZ,width:pierWidth,wall:'storage west exterior'},
+   overheadSpan,
    status:'Photographed green paint continued to the roof; one photographed strip behind RT02 added. The extra strip position/width remain photo estimates. Roof, masonry, openings, tank and saved views are unchanged.'};
   root.hopePhotoStorageBands=report;api.refresh?.();return report;
  }

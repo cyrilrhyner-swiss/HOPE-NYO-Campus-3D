@@ -127,22 +127,58 @@
   rooms.push({room,targets,stored,active,current:null});
  }
  if(!rooms.length)return;
- // A tall green end panel beside a natural timber face is repeated in both
- // October interiors and the May Baby Class views. Anchor it to the solid
- // end pier beyond the nearer window, in the gap beside the existing desk.
+ // Both October interiors show a high mint unit beside the window. The
+ // May and October Baby Class views also show a shorter timber panel
+ // beside it, with a small sheet on the timber and larger taped sheets
+ // on the green face. Keep the body against the solid end pier.
  const cases=[];
  for(const entry of rooms){
   const baby=entry.room==='nursery_baby',z1=baby?17.12:25.31,z0=z1-.77;
-  const x1=58.69,x0=x1-.49,y0=floor,y1=floor+1.70;
-  const timber=scene.boxRaw(x0,y0,z0,x1,y1,z1);
-  const panel=scene.boxRaw(x0-.012,y0+.014,z0+.012,x0,y1-.012,z1-.012);
-  for(const [id,color,mat,raw] of [['TIMBER','#ac8156',6,timber],['PAINTED-SIDE','#91aa81',2,panel]]){
+  const x1=58.69,x0=x1-.502,y0=floor,y1=baby?2.10:2.06;
+  const meshes=[];
+  function emitCase(id,color,mat,raw){
    const mesh=scene.pushRuntimeMesh('HOPE-PHOTO-'+(baby?'A1':'A2')+'-WINDOW-CUPBOARD-'+id,'details',color,1,raw,false,false);
    mesh.v8Material=mat;mesh.v28Room=entry.room;mesh.v28Furniture=true;mesh.v14Building='A';
+   meshes.push(mesh.id);
   }
-  const bounds=[x0-.012,z0,x1,z1];
+  emitCase('BODY','#8aa77f',2,scene.boxRaw(x0,y0+.086,z0,x1,y1,z1));
+  emitCase('TOE','#353b32',2,scene.boxRaw(x0,y0,z0,x1,y0+.086,z1));
+  let board=null;
+  if(baby){
+   const wood=[],panelLo=z0-.25,panelHi=z0+.09,panelTop=1.96;
+   const panelX=y=>x0+.315+.055*(y-y0);
+   const px=(y,z,depth=0)=>[panelX(y)+depth,y,z];
+   const face=[px(y0,panelLo),px(y0,panelHi),px(panelTop,panelHi),px(panelTop,panelLo)];
+   const rear=face.map(([x,y,z])=>[x+.022,y,z]);
+   const norm=Math.hypot(1,.055),front=[-1/norm,.055/norm,0];
+   scene.addQuad(wood,...face,front);
+   scene.addQuad(wood,...rear.slice().reverse(),front.map(v=>-v));
+   const edges=[[0,1,[0,-1,0]],[1,2,[0,0,1]],[2,3,[0,1,0]],[3,0,[0,0,-1]]];
+   for(const [a,b,n] of edges)scene.addQuad(wood,face[b],face[a],rear[a],rear[b],n);
+   emitCase('TIMBER-PANEL','#9e7655',6,wood);
+   const note=[];
+   scene.addQuad(note,px(1.48,panelLo+.032,-.003),px(1.486,panelLo+.208,-.003),
+    px(1.735,panelLo+.213,-.003),px(1.728,panelLo+.028,-.003),front);
+   emitCase('TIMBER-NOTE','#ddd6c5',0,note);
+   // Raised folds keep the large taped sheet legible as paper in Fast.
+   const paper=[],folds=[
+    [[z0+.12,1.34],[z0+.35,1.35],[z0+.54,1.325]],
+    [[z0+.115,1.55],[z0+.35,1.57],[z0+.55,1.54]],
+    [[z0+.105,1.78],[z0+.34,1.77],[z0+.55,1.76]]
+   ];
+   const p=(row,col)=>[x0-.004-((row+col)%2)*.009,folds[row][col][1],folds[row][col][0]];
+   for(let row=0;row<2;row++)for(let col=0;col<2;col++)
+    scene.addQuad(paper,p(row,col),p(row,col+1),p(row+1,col+1),p(row+1,col),[-1,0,0]);
+   emitCase('FOLDED-PAPER','#d0c9b5',0,paper);
+   const tape=[];
+   for(const z of [z0+.13,z0+.52])addBox(tape,x0-.018,1.745,z-.022,x0-.013,1.811,z+.022);
+   emitCase('PAPER-TAPE','#c6b28e',0,tape);
+   board={z:[panelLo,panelHi],top:panelTop,thickness:.022};
+  }
+  const bounds=[x0,board?.z[0]??z0,x1,z1];
   interiors.setFurnitureFootprint('PHOTO-'+(baby?'A1':'A2')+'-WINDOW-CUPBOARD',entry.room,bounds);
-  cases.push({room:entry.room,bounds,height:y1-y0});
+  const sources=baby?['nursery76','nursery78','oct26_a_baby']:['oct26_a_middle'];
+  cases.push({room:entry.room,bounds,height:y1-y0,board,meshes,sources});
  }
  // These are the same teaching desks in three independent views. Keep the
  // registered worktops and their walking bounds while rebuilding the frame.
@@ -252,7 +288,7 @@
   rooms:rooms.map(e=>({room:e.room,chairs:e.stored.chairBases.length,tables:e.stored.footprints.size-e.stored.chairBases.length,storedSupports:e.stored.supports})),
   cases,teacherDesks,floorPads:padDefinitions.map(({room,id,height,outline})=>({room,id,height,outline})),activeLayout:()=>rooms[0].current===rooms[0].active?'May classroom use':'October chair storage',
   sources:['oct26_a_baby','oct26_a_middle','nursery74','nursery76','nursery78'],
-  limits:'The photos distinguish storage from classroom use. Chair and table spacing, dimensions of the desk frames and rail, and the obscured edges and thickness of the floor pads are estimated.'
+  limits:'The photos distinguish storage from classroom use. Chair and table spacing, cupboard and panel dimensions, desk frames and rail, and the obscured edges and thickness of the floor pads are estimated.'
  };
  root.hopeCameraFitBridge?.subscribe(sync);sync();
 })(typeof window!=='undefined'?window:globalThis);

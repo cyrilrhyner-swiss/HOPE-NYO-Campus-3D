@@ -79,6 +79,33 @@ body.hope-simple #main.nav-free #hopeNorthCompass{display:none!important}
 body.hope-construction-intro :is(#hopeSchoolTourLaunch, #label-layer) {
  display: none !important;
 }
+#hopeConstructionIntroCaption {
+ position: absolute;
+ z-index: 79;
+ inset: 50% auto auto 50%;
+ translate: -50% -50%;
+ transform-origin: center;
+ box-sizing: border-box;
+ width: max-content;
+ max-width: min(590px, calc(100% - 28px));
+ padding: clamp(12px, 2.8vw, 24px) clamp(20px, 4.5vw, 44px);
+ border: 1px solid #c3d9ca80;
+ border-radius: 18px;
+ background: linear-gradient(145deg, #1c4b3ef5, #102f29fa);
+ box-shadow: 0 12px 42px #102d2b62;
+ color: #fff;
+ font: 400 14px/1.35 system-ui, sans-serif;
+ text-align: center;
+ pointer-events: none;
+}
+#hopeConstructionIntroCaption strong {
+ display: block;
+ font-size: clamp(27px, 4vw, 43px);
+ line-height: 1.1;
+ text-wrap: balance;
+}
+#hopeConstructionIntroCaption span {display: block; margin-top: 7px; color: #f2cf87;}
+#hopeConstructionIntroCaption[hidden] {display: none;}
 #hopeConstructionIntroSkip {
  position: absolute;
  z-index: 81;
@@ -86,17 +113,20 @@ body.hope-construction-intro :is(#hopeSchoolTourLaunch, #label-layer) {
  right: 16px;
  min-height: 44px;
  padding: 0 14px;
- border: 1px solid #b7cabb;
+ border: 1px solid #ffffffa8;
  border-radius: 11px;
- background: #fbfcf8f5;
- color: #245644;
- font: 650 14px/1.2 system-ui, sans-serif;
+ background: #195643;
+ color: #fff;
+ box-shadow: 0 4px 16px #163c3732;
+ font: 700 14px/1.2 system-ui, sans-serif;
  cursor: pointer;
 }
+#hopeConstructionIntroSkip:hover { background: #246b53; }
 #hopeConstructionIntroSkip:focus-visible {
  outline: 3px solid #9b742c;
  outline-offset: 2px;
 }
 @media (max-width: 700px) {
  #hopeConstructionIntroSkip { top: 9px; right: 8px; }
+ #main.nav-free #hopeConstructionIntroCaption {display: none;}
 }

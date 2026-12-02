@@ -1,5 +1,5 @@
-/* The kitchen veranda wraps around the garden-side corner in WA0020.
-   Continue the existing slab level and material to the end of the side wall. */
+/* The poured concrete wraps around the kitchen in WA0020, WA0023 and WA0024.
+   Retain the slab levels and runs, with a weathered exterior concrete finish. */
 (function(root){'use strict';
  function bounds(o){
   const b=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity];
@@ -30,20 +30,30 @@
    const length=Math.hypot(bx-ax,bz-az);
    api.addQuad(raw,[ax,bottom,az],[bx,bottom,bz],[bx,top,bz],[ax,top,az],[(bz-az)/length,0,(ax-bx)/length]);
   }
-  const color='#'+veranda.col.map(c=>Math.round(c*255).toString(16).padStart(2,'0')).join('');
+  const color='#ae9a82';
   const apron=api.pushRuntimeMesh('HOPE-PHOTO-KITCHEN-VERANDA-APRON',veranda.cat,color,veranda.alpha,raw,false,false);
   apron.v8Material=veranda.v8Material??2;
   veranda.hidden=true;
-  const report={id:apron.id,clearWidth,top,frontZ,endZ,sources:['oct26_kitchen','wa27_0020']};
+  const finish={key:'kitchenApron',meshes:[]};
+  const applyFinish=o=>{
+   o.col=apron.col.slice();
+   o.hopeSurfaceSwatch=finish.key;
+   finish.meshes.push(o.id);
+  };
+  applyFinish(apron);
+  const report={id:apron.id,clearWidth,top,frontZ,endZ,
+   sources:['oct26_kitchen','wa27_0020','wa27_0023','wa27_0024'],finish};
   // WA0024 shows the same narrow walk along the fence-facing masonry.
   // Join the two side strips at their existing corner line.
   const northWall=api.meshes.find(o=>o.id==='R28-KITCHEN-WALL-NORTH'&&o.raw?.length);
   const westWalk=api.meshes.find(o=>o.id==='V58-KITCHEN-FENCE-SIDE-CONCRETE'&&!o.hidden&&o.raw?.length);
+  if(westWalk)applyFinish(westWalk);
   if(northWall&&westWalk){
    const rearFace=bounds(northWall)[5],westEdge=bounds(westWalk)[0];
    const rear=api.pushRuntimeMesh('HOPE-PHOTO-KITCHEN-REAR-WALK',veranda.cat,color,veranda.alpha,
     api.boxRaw(westEdge,bottom,endZ,outer,top,rearFace+clearWidth),false,false);
    rear.v8Material=apron.v8Material;
+   applyFinish(rear);
    report.rearWalk={id:rear.id,clearWidth,source:'wa27_0024'};
   }
   root.hopePhotoKitchenApron=report;

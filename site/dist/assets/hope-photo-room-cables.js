@@ -30,6 +30,48 @@
    box(room+'-HIGH-TERMINATION','B',[x-.021,bottom-.055,z-.026],[x+.021,bottom+.01,z+.026]);
    primary.push({room,photo,x,z,top,bottom});
   }
+  function edge(id,axis,upper=false){
+   const mesh=api.meshes.find(o=>o.id===id&&!o.hidden&&o.raw?.length);
+   if(!mesh)return NaN;
+   let value=upper?-Infinity:Infinity;
+   for(let i=axis;i<mesh.raw.length;i+=6)value=upper?Math.max(value,mesh.raw[i]):Math.min(value,mesh.raw[i]);
+   return value;
+  }
+  const classroomFittings=[];
+  // WA0017 shows the cream switch on the pier beside the open woodland
+  // doorway and the high exposed conduit starting at the roof steel.
+  // WA0015 shows the same fitting types at its photographed doorway.
+  const door='EX-B-V21-FRONT-DOOR-1-MINT-REVEALS';
+  const window='EX-B-V12-FRONT-WALL-WINDOW-3-BATCH-GLAZING';
+  const left=edge(window,2,true)+.035,right=edge(door,2),wallX=edge(door,0,true),sill=edge(door,1);
+  if(right-left>.12&&right-left<.55&&Number.isFinite(wallX+sill)){
+   const x=wallX+.013,z=left+(right-left)*.45,y=sill+1.08;
+   const plate=box('B2-WOODLAND-DOOR-SWITCH','B',[wallX,y-.044,z-.034],[x+.012,y+.044,z+.034],'#c9c8ae',2);
+   const rocker=box('B2-WOODLAND-DOOR-SWITCH-ROCKER','B',[x+.012,y-.022,z-.021],[x+.016,y+.022,z+.021],'#aaa996',2);
+   const fittings={room:'B2',sources:['wa27_0017','wa27_0015'],nearWindowEdge:left,doorJamb:right,meshes:[plate.id,rocker.id],height:y};
+   const room=root.hopePhotoRoofDetails?.rooms.find(r=>r.block==='B'&&r.index===2);
+   const bearing=room?.trusses.map(t=>t.bottom.a).filter(p=>p[2]<z).sort((a,b)=>b[2]-a[2])[0];
+   if(bearing){
+    const endZ=Math.min(z+.055,right-.026),level=bearing[1]-.025;
+    const high=tube('B2-WOODLAND-HIGH-CONDUIT','B',[[x,bearing[1],bearing[2]],[x,level,bearing[2]+.026],[x,level,endZ]],.005,'#535746');
+    const termination=box('B2-WOODLAND-HIGH-END-FITTING','B',[wallX,level-.024,endZ-.023],[x+.014,level+.024,endZ+.025]);
+    fittings.meshes.push(high.id,termination.id);
+    fittings.high={startZ:bearing[2],endZ,level};
+   }
+   classroomFittings.push(fittings);
+  }
+  // The October Primary 3 doorway photo shows a tan loose lead curved
+  // down from the sheets just inside the classroom, clear of the opening.
+  const p3Door='EX-B-V11-REAR-DOOR-2-WALL-REVEALS',p3X=edge(p3Door,0)-.99;
+  const p3Z=edge(p3Door,2)+.53,ceiling=roofAt('B',p3X);
+  if(ceiling!==null&&Number.isFinite(p3X+p3Z+ceiling)){
+   const top=ceiling-.014;
+   const path=[[p3X,top,p3Z],[p3X-.12,top-.20,p3Z-.045],[p3X-.22,top-.36,p3Z-.068],
+    [p3X-.45,top-.54,p3Z-.17],[p3X-.60,top-.70,p3Z-.23],[p3X-.78,top-.835,p3Z-.255],
+    [p3X-.77,top-.91,p3Z-.21],[p3X-.71,top-.887,p3Z-.19],[p3X-.68,top-.815,p3Z-.18]];
+   const lead=tube('B3-COURTYARD-DOOR-LOOSE-TAN-LEAD','B',path,.007,'#ad8154');
+   classroomFittings.push({room:'B3',sources:['oct26_b_p3'],meshes:[lead.id],path});
+  }
   // Block A's old wires were left on the unrecessed porch coordinates.
   // Put the photographed switch/drop between the actual door and window.
   for(const id of ['VERTICAL-CABLE','SWITCH','DARK-FITTING','LOOSE-WIRES','HIGH-WIRE','HIGH-FITTING'])retire('V52-A-TEACHER-'+id);
@@ -53,13 +95,13 @@
    tube('B-TEACHER-ABOVE-DOOR-LEAD','B',[[bx,2.635,8.98],[bx,2.72,9.20],[bx,2.96,9.36],[bx,3.30,9.43],[bx,top-.03,9.46]],.0035);
    box('B-TEACHER-HIGH-FITTING','B',[bx-.015,top-.14,9.42],[bx+.015,top-.025,9.49]);
   }
-  const report={retired,meshes:made,primary,rooms:{
+  const report={retired,meshes:made,primary,classroomFittings,rooms:{
    A1:'October 2: retain observed pendant drops; no added long wall run.',
    A2:'October 3: retain pendant drops and existing photograph-supported nursery wiring; no generic black wall run added.',
    A3:'Earlier nursery photos: existing pale paired surface leads retained.',
    B1:'October 5: short vertical lead and termination above the window wall, not a long horizontal wall cable.',
-   B2:'October 6: same observed short upward lead; former generic horizontal fitting retired.',
-   B3:'October 7: short high lead; position within physical B3 estimated. Existing loose wires are not extended into an invented circuit.',
+   B2:'October 6 short upward lead and WA0017 woodland door switch and high conduit visible at the lower edge of the roof steel.',
+   B3:'October 7 short high lead and loose tan drop inside the courtyard doorway.',
    teacherA:'October 18: vertical switch wire between door/window and separate high drop; formerly misplaced porch wires retired.',
    teacherB:'October 19: corner riser, roof-edge sag and lead above the doorway; wall-lamp controls retained.'
   },limits:'Appearance and dimensions are photo estimates, not an electrical installation design. No concealed circuits, destinations or electrical functions are inferred.'};

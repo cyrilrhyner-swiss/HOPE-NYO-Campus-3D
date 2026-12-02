@@ -231,6 +231,38 @@
    return raw;
   }
 
+  // WA0023 shows exposed brick above the continuous mint head and dark
+  // painted jamb feet. Keep the original lintel and opening as authored.
+  const lintel=find('R28-KITCHEN-WALL-LINTEL-W');
+  const sideWalls=[45.18,53.55].map(z=>find('R28-V36-KITCHEN-SIDE-WALL-'+z));
+  const jambs=[52.6,53.55].map(z=>find('R28-V36-KITCHEN-SIDE-DOOR-JAMB-'+z));
+  const frontPlinth=find('R28-KITCHEN-PLINTH');
+  if(lintel&&sideWalls.every(Boolean)&&jambs.every(Boolean)&&frontPlinth&&api.addQuad){
+   lintel.col=sideWalls[0].col.slice();
+   lintel.v8Material=sideWalls[0].v8Material;
+   // The west band is about 11% of the adjacent door height in WA0023.
+   const raw=[],offset=.0015,h=.23;
+   function paintFace(x,z0,z1){
+    api.addQuad(raw,[x,0,z0],[x,0,z1],[x,h,z1],[x,h,z0],[-1,0,0]);
+   }
+   function paintReturn(z,x0,x1,sign){
+    const points=[[x0,0,z],[x1,0,z],[x1,h,z],[x0,h,z]];
+    api.addQuad(raw,...(sign>0?points:points.reverse()),[0,0,sign]);
+   }
+   for(const [i,wall] of sideWalls.entries()){
+    const [wx,,wz0,,,wz1]=bounds(wall.raw),[jx,,jz0,,,jz1]=bounds(jambs[i].raw);
+    const wallFace=wx-offset,jambFace=jx-offset;
+    paintFace(wallFace,i?jz1:wz0,i?wz1:jz0);
+    paintFace(jambFace,jz0,jz1);
+    paintReturn(i?jz1+offset:jz0-offset,jambFace,wallFace,i?1:-1);
+    // Only the outside lip turns into the reveal. There is no coating
+    // across the threshold or inside the clear doorway.
+    paintReturn(i?jz0-offset:jz1+offset,jambFace,wx+.015,i?-1:1);
+   }
+   const plinth=emit('KITCHEN-WEST-PAINTED-PLINTH',raw,{cat:lintel.cat,col:color(frontPlinth),material:2});
+   repairs.westEntrance={sources:['wa27_0023','wa27_0020','wa27_0021'],lintel:lintel.id,plinth:plinth.id,height:h};
+  }
+
   // WA0020 shows seven staggered courses of open brickwork on the front,
   // just above the veranda and inboard of the garden-side corner pier.
   const upperFront=find('R28-V47-KITCHEN-TOP-END-0');
@@ -321,21 +353,37 @@
    };
    const y0=endY(z0),fall=(endY(z1)-y0)/(z1-z0);
    const count=Math.round((x1-x0)/.24),width=(x1-x0)/count;
-   const depth=.018,profile=[[0,0],[.11,depth],[.24,depth],[.35,0],[1,0]],sheet=[],returns=[];
+   const depth=.018,profile=[[0,0],[.11,depth],[.24,depth],[.35,0],[1,0]],sheet=[],returns=[],eaves=[];
+   const rearWall=find('HOPE-PHOTO-KITCHEN-REAR-VENTED-WALL');
+   const west=sideWalls[0]?bounds(sideWalls[0].raw)[0]:x0;
+   const rear=rearWall?bounds(rearWall.raw)[5]:z1;
    const corner=(x,z,offset)=>[x,y0+fall*(z-z0)-offset,z];
    for(let i=0;i<count;i++)for(let j=1;j<profile.length;j++){
     const [left,dl]=profile[j-1],[right,dr]=profile[j];
     const xa=x0+(i+left)*width,xb=x0+(i+right)*width;
     const slope=(dl-dr)/(xb-xa),len=Math.hypot(slope,1,fall);
+    const normal=[slope/len,-1/len,fall/len],drop=x=>dl-slope*(x-xa);
+    function fold(raw,a,b,near,far){
+     if(b-a<1e-7||far-near<1e-7)return;
+     api.addQuad(raw,corner(a,near,drop(a)),corner(a,far,drop(a)),corner(b,far,drop(b)),corner(b,near,drop(b)),normal);
+    }
     const face=j===1||j===3?returns:sheet;
-    api.addQuad(face,corner(xa,z0,dl),corner(xa,z1,dl),corner(xb,z1,dr),corner(xb,z0,dr),[slope/len,-1/len,fall/len]);
+    // The two October exterior views show darker metal past the wall line.
+    // Partition the same folds at the wall faces so the interior keeps its
+    // finish and the visible roof edge keeps its pitch and profile.
+    fold(eaves,xa,Math.min(xb,west),z0,z1);
+    const a=Math.max(xa,west);
+    fold(face,a,xb,z0,rear);
+    fold(eaves,a,xb,rear,z1);
    }
    api.replaceMesh(soffit,sheet);
    // Physical folds supply the rib shading in both renderers.
    soffit.v8Material=9;
    // Less diffuse light reaches the sides of each return than the flats.
    const sides=emit('KITCHEN-ROOF-PROFILE-FLANKS',returns,{cat:soffit.cat,col:'#a8afa7',material:9,roof:true,photoOnly:soffit.photoOnly});
-   repairs.operatingKitchenRoof={flanks:sides.id,source:'wa27_0022',mesh:soffit.id,pitch:width,depth,triangles:(sheet.length+returns.length)/18};
+   const shade=eaves.length?emit('KITCHEN-WEST-REAR-EAVE-SOFFIT',eaves,{cat:soffit.cat,col:'#555e65',material:9,roof:true,photoOnly:soffit.photoOnly}):null;
+   repairs.operatingKitchenRoof={flanks:sides.id,source:'wa27_0022',mesh:soffit.id,pitch:width,depth,triangles:(sheet.length+returns.length+eaves.length)/18,
+    exterior:shade?{mesh:shade.id,west,rear,sources:['wa27_0023','wa27_0024']}:null};
   }
 
   // Both cooking views show a flat inset lid inside a wide folded lip, two
@@ -433,9 +481,58 @@
    const frame=furniture(emit('KITCHEN-FAR-TABLE-RAILS',apron,{cat:worktop.cat,col:'#503c2e',material:worktop.v8Material??2}));
    repairs.worktable={source:'wa27_0022',top:worktop.id,frame:frame.id,height,leg,footprint:[x0,z0,x1,z1]};
   }
+  // WA0022 shows cool, worn concrete on both sides of the channel and
+  // darker damp sediment at the bottom. Keep the photographed surface
+  // palette at all quality levels, with the rectified grain in Full.
+  const cookingFloor=[];
+  for(const o of api.meshes){
+   if(o.hidden||o.r28Retired)continue;
+   if(/^R28-V47-KITCHEN-FLOOR-/.test(o.id))o.col=[.52,.553,.564];
+   else if(o.id==='R28-V47-KITCHEN-RAISED-WORK-STRIP')o.col=[.55,.575,.578];
+   else if(/^R28-V47-KITCHEN-DRAIN-EDGE-/.test(o.id))o.col=[.588,.596,.582];
+   else if(o.id==='R28-V47-KITCHEN-DRAIN-BOTTOM'){
+    o.col=[.38,.373,.334];
+    o.hopeKitchenConcrete='kitchenDrain';
+    o.hopeRoomRepeat=[1.7,.32];
+   }
+   else continue;
+   o.hopeKitchenConcrete??='kitchenCement';
+   cookingFloor.push(o.id);
+  }
+  if(cookingFloor.length)repairs.cookingFloor={source:'wa27_0022',surfaces:cookingFloor};
+  const lowerSlab=find('R28-V47-KITCHEN-FLOOR-49.49');
+  if(lowerSlab&&api.addQuad){
+   // Trace the irregular dark mark between the vessels and the channel,
+   // and the narrower streak along the lower lip, from the uncropped photo.
+   // Both tints sit inside the existing slab and leave the rim exposed.
+   const [x0,,z0,x1,top,z1]=bounds(lowerSlab.raw),y=top+.0015;
+   const traces=[
+    [[-6.52,50.79,.025],[-6.26,50.67,.075],[-6.12,50.52,.094],[-5.96,50.41,.058],
+     [-5.75,50.41,.073],[-5.62,50.31,.111],[-5.49,50.17,.064],[-5.31,50.07,.055],
+     [-5.21,49.96,.048],[-5.04,49.87,.028],[-4.95,49.93,.014]],
+    [[-8.83,49.55,.014],[-8.74,49.55,.035],[-8.64,49.568,.027],[-8.59,49.539,.021],
+     [-8.47,49.541,.021],[-8.36,49.535,.017],[-8.29,49.533,.014],[-8.22,49.549,.026],
+     [-8.13,49.552,.014],[-8.04,49.57,.01]]
+   ];
+   const core=[],edges=[],margin=.03;
+   function point([x,z,width],scale){
+    const halfWidth=Math.min(width,(z-z0-margin)/1.5,(z1-margin-z)/1.5);
+    return [x,y,z+scale*halfWidth];
+   }
+   function strip(raw,a,b,lo,hi){api.addQuad(raw,point(a,hi),point(b,hi),point(b,lo),point(a,lo),[0,1,0]);}
+   if(traces.every(trace=>trace.every(([x,z])=>x>x0+margin&&x<x1-margin&&z>z0+margin&&z<z1-margin))){
+    for(const trace of traces)for(let i=1;i<trace.length;i++){
+     const [a,b]=[trace[i-1],trace[i]];
+     strip(core,a,b,-1,1);strip(edges,a,b,-1.5,-1);strip(edges,a,b,1,1.5);
+    }
+    const marks=[['CORE',core,.29],['EDGES',edges,.095]].map(([part,raw,alpha])=>
+     emit('KITCHEN-FLOOR-DAMP-'+part,raw,{cat:lowerSlab.cat,col:'#403b33',material:lowerSlab.v8Material??2,alpha}).id);
+    repairs.cookingFloor.damp={source:'wa27_0022',surface:lowerSlab.id,marks};
+   }
+  }
   report={status:'Photo-informed visual details. Apron widths, vent openings, steel sections and lid edges are estimates.',created,repairs};
   root.hopePhotoFinalKitchen=report;
-  if(created.length)api.refresh?.();
+  if(created.length||cookingFloor.length)api.refresh?.();
   return report;
  }
  root.HopePhotoFinalKitchen={init};

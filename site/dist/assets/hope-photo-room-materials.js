@@ -19,6 +19,15 @@
  const crops={chalkBaby:{source:'oct26_a_baby',corners:[[480,371],[624,362],[637,403],[481,407]],preview:[780,585]},chalkMiddle:{source:'oct26_a_middle',upper:[[464,324],[640,325],[640,347],[464,347]],lowerSample:[[489,347],[530,347],[530,363],[489,362]],preview:[780,585]},chalkP2:{source:'wa27_0016',corners:[[411,238],[622,220],[618,295],[411,280]],preview:[780,585]},cement:[[174,481],[322,462],[398,558],[116,566]],wood:[[513,442],[774,505],[774,534],[495,459]],
   paint:[[334,4],[436,14],[544,93],[426,68]],alloy:[[484,301],[597,296],[609,442],[486,462]],
   chalk:[[544,434],[699,424],[716,502],[555,485]],tank:{pixelsAt1600x1200:[1040,535,1067,725]}};
+ crops.kitchenCement={source:'wa27_0022',corners:[[173,552],[292,552],[245,710],[65,710]],preview:[600,800]};
+ crops.kitchenDrain={source:'wa27_0022',corners:[[794,1620],[898,1620],[918,1942],[752,1942]],preview:[1536,2048]};
+ crops.kitchenApron={source:'wa27_0023',corners:[[362,717],[468,719],[480,754],[355,751]],preview:[675,900]};
+ crops.blockBPlinthEnd={source:'p_0520_0059',corners:[[700,1457],[1822,1466],[1822,1496],[700,1488]],preview:[2560,1920]};
+ crops.blockBPlinthSide={source:'p_0520_0082',corners:[[503,1315],[1014,1634],[1013,1676],[503,1342]],preview:[2560,1920]};
+ // Rectify unoccupied Baby classroom patches on the floor and rear wall.
+ // Both swatches retain local wear with the photographed light gradients removed.
+ crops.nurseryCement={source:'nursery76',corners:[[753,1025],[691,928],[296,995],[195,1160]],preview:[2560,1182]};
+ crops.nurseryPaint={source:'nursery76',corners:[[931,632],[839,631],[838,675],[930,674]],preview:[2560,1182]};
  const masonry={
   kitchenBrick:{repeat:[2.04,.46],colour:[.71,.594,.474],source:'oct26_kitchen_cooking',crop:[[212,82],[532,58],[532,125],[212,146]]},
   storeBrick:{repeat:[1.82,.48],colour:[.73,.626,.493],source:'p_0520_0069',crop:[[431,360],[589,362],[590,403],[431,409]]},
@@ -64,7 +73,7 @@
  function texture(gl,o){
   const m=o.hopeRoomFinish;if(!m)return null;
   let cache=textures.get(gl);if(!cache){cache=new Map();textures.set(gl,cache);}
-  const key=o.hopeNurseryBoard||(o.hopePrimary2Board?'chalkP2':o.hopeServiceBrick||finishes[m].name);
+  const key=o.hopeSurfaceSwatch||o.hopeNurseryBoard||(o.hopePrimary2Board?'chalkP2':o.hopeServiceBrick||o.hopeKitchenConcrete||finishes[m].name);
   if(cache.has(key))return cache.get(key);
   const t=tile(m,key),tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
   const format=m===59?gl.RGB:gl.LUMINANCE,wrap=m===59?gl.MIRRORED_REPEAT:gl.REPEAT;
@@ -78,7 +87,7 @@
   if(!m||!options?.inverseVP)return null;
   const boardFace=f[7].hopePrimary2Board&&f[13]<24&&Math.abs(f[10])>.95;
   const nurseryFace=f[7].hopeNurseryBoard&&Math.abs(f[10])>.95;
-  const key=nurseryFace?f[7].hopeNurseryBoard:boardFace?'chalkP2':f[7].hopeServiceBrick||finishes[m].name;
+  const key=f[7].hopeSurfaceSwatch||(nurseryFace?f[7].hopeNurseryBoard:boardFace?'chalkP2':f[7].hopeServiceBrick||f[7].hopeKitchenConcrete||finishes[m].name);
   const t=tile(m,key),horizontal=Math.abs(f[9])>.65,ux=horizontal||Math.abs(f[10])>=Math.abs(f[8])?0:2;
   const inv=options.inverseVP,near=options.near||.12,far=options.far||360,A=(far+near)/(far-near),B=-2*far*near/(far-near);
   function axis(j){return [2*inv[j]/w,-2*inv[4+j]/h,-inv[j]+inv[4+j]+A*inv[8+j]+inv[12+j],B*inv[8+j]];}
@@ -95,7 +104,7 @@
    if(horizontal)return null;
    [periodU,periodV]=masonry[key].repeat;v=v.map(k=>-k);
   }else{
-   [periodU,periodV]=finishes[m].repeat;
+   [periodU,periodV]=f[7].hopeRoomRepeat??finishes[m].repeat;
    if(f[7].hopeTimberLegTop&&f[12]<f[7].hopeTimberLegTop-.0001&&Math.abs(f[9])<.25){
     u=axis(1);v=axis(Math.abs(f[8])>Math.abs(f[10])?2:0);
    }
@@ -109,13 +118,18 @@
  for(const o of scene.meshes){
   if(o.hidden || !o.raw?.length || o.v9Decal)continue;
   const id=o.id;let m=0,col;
-  if(/^EX-[AB]floor$/.test(id)){m=44;if(id==='EX-Afloor')col=[.655,.616,.554];}
+  if(o.hopeKitchenConcrete||['kitchenApron','blockBPlinthEnd','blockBPlinthSide'].includes(o.hopeSurfaceSwatch))m=44;
+  else if(id==='EX-Afloor'||id==='V16-INTERIOR-A3-FLOOR'){m=44;o.hopeSurfaceSwatch='nurseryCement';col=[.655,.616,.554];}
+  else if(id==='EX-Bfloor')m=44;
   else if(/^(?:R28-V47-KITCHEN-FLOOR(?:-|$)|R28-(?:STORAGE|KITCHEN|T01)-FLOOR$|EX-toilet-V26-T0[12]-common-FLOOR$)/.test(id))m=44;
   else if(/^(?:R28-V41-KITCHEN-PLINTH-(?:TOP|LOBE|CONNECTOR)|HOPE-PHOTO-KITCHEN-COOKING-PLINTH-BRIDGE|HOPE-PHOTO-FINAL-STORAGE-ENTRY-(?:RAMP|STEP|THRESHOLD)|HOPE-PHOTO-RT0[13]-PLINTH-(?:CAP|FACE)|V9-OTHER-TANK-BASES-SOURCE)/.test(id))m=44;
   else if(o.hopeCupboardTimber){m=45;o.hopeTimberLegTop=3;}
   else if(/^R28-EXISTING-(?:P[123]-(?:pupil-(?:desk|bench|shelves|joinery)|teacher-desk|round-teacher-table)|nursery_(?:baby|middle|top)-nursery-round-table|teacher_[AB]-(?:teacher-table|bench))$/.test(id))m=45;
   else if(o.hopePrimary3Plaster)m=46;
-  else if(/^(?:V36-[AB]-ROOM-PAINT|V56-[AB]-END-INTERIOR-(?:HIGH|LOW)|EX-(?:A-UPPER|B-V65-UPPER)-PARTITION-INFILL|EX-[AB]-CLASSROOM-UPPER-INTERIOR-(?:FRONT|REAR)|V16-INTERIOR-A3-MINT)$/.test(id))m=46;
+  else if(/^(?:V36-A-ROOM-PAINT|V56-A-END-INTERIOR-(?:HIGH|LOW)|EX-A-(?:UPPER-PARTITION-INFILL|CLASSROOM-UPPER-INTERIOR-(?:FRONT|REAR))|V16-INTERIOR-A3-(?:MINT|UPPER-END-PAINT))$/.test(id)){
+   m=46;o.hopeSurfaceSwatch='nurseryPaint';
+  }
+  else if(/^(?:V36-B-ROOM-PAINT|V56-B-END-INTERIOR-(?:HIGH|LOW)|EX-B-(?:V65-UPPER-PARTITION-INFILL|CLASSROOM-UPPER-INTERIOR-(?:FRONT|REAR)))$/.test(id))m=46;
   else if(id==='tanks-body'||id==='PHOTO-RIBBED-TANK-SHELLS'){m=47;col=[.094,.101,.11];}
   else if(id==='tanks-rim'||id==='PHOTO-TANK-LIDS')col=[.105,.111,.117];
   else if(/^R28-V41-KITCHEN-(?:COOKING-VESSEL|VESSEL-RIM)-[12]$/.test(id)){m=48;if(id.includes('COOKING-VESSEL'))col=[.76,.762,.752];}

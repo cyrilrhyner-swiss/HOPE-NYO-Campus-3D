@@ -117,10 +117,87 @@
   beds.hidden = true;
   shoots.hidden = true;
  }
+
+ function finishGardenShoulders() {
+  const garden=active('site-P_GARDEN');
+  if(!garden) return null;
+  const ground=garden.raw[1];
+  if(Math.abs(level-ground)<.015||garden.raw.some((v,i)=>i%6===1&&Math.abs(v-ground)>.002)) return null;
+  const soil=[],verge=[],leaves=[];
+  function triangle(raw,a,b,c) {
+   const u=b.map((v,i)=>v-a[i]),v=c.map((value,i)=>value-a[i]);
+   const normal=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+   const length=Math.hypot(...normal);
+   if(length<1e-8) return;
+   const direction=normal[1]<0?-1:1,n=normal.map(value=>value*direction/length);
+   for(const point of direction<0?[a,c,b]:[a,b,c]) raw.push(...point,...n);
+  }
+  function strip(raw,a,b,c,d) {triangle(raw,a,b,c);triangle(raw,a,c,d);}
+  // WA0029 and WA0031 show a compact track with ragged, low margins.
+  // Fill the open edge down to the retained garden surface, without moving
+  // the established walking ribbon or changing the flat model datum.
+  const stations=[];
+  for(let i=1;i<sections.length;i++) {
+   const [z0,a0,b0]=sections[i-1],[z1,a1,b1]=sections[i];
+   const count=Math.ceil((z1-z0)/.40);
+   for(let j=0;j<count;j++) {
+    const t=j/count;
+    stations.push([z0+(z1-z0)*t,a0+(a1-a0)*t,b0+(b1-b0)*t]);
+   }
+  }
+  stations.push(sections.at(-1));
+  for(const side of [-1,1]) {
+   const column=side<0?1:2;
+   function leafPoint(offset,y,z) {
+    const i=Math.max(1,sections.findIndex(s=>s[0]>=z));
+    const a=sections[i-1],b=sections[i],t=(z-a[0])/(b[0]-a[0]);
+    return [a[column]+(b[column]-a[column])*t+side*offset,y,z];
+   }
+   const rows=stations.map(([z,left,right],i)=>{
+    const x=side<0?left:right;
+    const endTaper=Math.min(1,(z-sections[0][0])/.7,(cut-z)/.8);
+    const width=(.32+.066*Math.sin(i*1.83+side)+.036*Math.sin(i*.86))*endTaper;
+    const rise=(level-ground)*endTaper;
+    const soilPoint=[x+side*width*.58,level-rise*.54,z];
+    const vergePoint=[x+side*width,level-rise+.003*endTaper,z];
+    return {width,inner:[x,level,z],soil:soilPoint,outer:vergePoint};
+   });
+   for(let i=1;i<rows.length;i++) {
+    const a=rows[i-1],b=rows[i];
+    strip(soil,a.inner,b.inner,b.soil,a.soil);
+    strip(verge,a.soil,b.soil,b.outer,a.outer);
+    if(Math.sin(i*14.81+side)>.66||b.width<.17) continue;
+    const [,y,z]=b.outer;
+    // A few low leaves at irregular intervals, as in the orchard margin.
+    for(let j=0;j<4;j++) {
+     const spread=.018+.012*(j%3),length=.08+.022*Math.sin(i+j*2);
+     const offset=b.width-.032,baseZ=z+(j-1.5)*.035;
+     const mid=offset+length*.55,midY=y+.055+.023*Math.sin(i*2+j),midZ=baseZ+.013;
+     const base=leafPoint(offset,y+.002,baseZ),middle=leafPoint(mid,midY,midZ);
+     const tip=leafPoint(offset+length,y+.031+(j%3)*.013,baseZ+(j-1.5)*.033);
+     const left=leafPoint(mid,midY-.008,midZ-spread),right=leafPoint(mid,midY-.008,midZ+spread);
+     triangle(leaves,base,left,middle);
+     triangle(leaves,middle,left,tip);
+     triangle(leaves,base,middle,right);
+     triangle(leaves,middle,tip,right);
+    }
+   }
+  }
+  const additions=[];
+  for(const [kind,raw,color,material] of [['SOIL',soil,'#97745e',4],['VERGE',verge,'#827552',4],['LOW-LEAVES',leaves,'#596e41',5]]) {
+   const id='HOPE-PHOTO-GARDEN-BEND-'+kind;
+   const detail=scene.pushRuntimeMesh(id,'terrain',color,1,raw,false,false);
+   detail.v8Material=material;
+   additions.push(id);
+   meshIds.push(id);
+  }
+  return {sources:['wa27_0029','wa27_0031','oct26_garden'],ground,meshIds:additions};
+ }
+
  root.hopePhotoFinalLandscape = {
   sources:['wa27_0029','wa27_0031','oct26_garden'], pathSections:sections, level,
-  replacedPath:path.id, clearedMarkerPairs:cleared, meshIds,
-  limits:'Approximate mid-garden path margins from the October photos.'
+  replacedPath:path.id, clearedMarkerPairs:cleared, meshIds,shoulders:finishGardenShoulders(),
+  limits:'Approximate mid-garden path margins from the October photos. The graded edge is visual and follows the existing model levels.'
  };
  scene.refresh?.();
 })(window);

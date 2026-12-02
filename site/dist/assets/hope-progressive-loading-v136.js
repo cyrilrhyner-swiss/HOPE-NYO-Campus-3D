@@ -29,8 +29,10 @@
  function entries(scope){
   const nodes=[...doc.querySelectorAll('script[data-hope-src]')];
   const quality=node=>node.getAttribute('data-hope-quality')==='full';
+  const scenery=node=>node.getAttribute('data-hope-group')==='scenery';
   if(scope==='quality')return nodes.filter(quality);
-  const optional=nodes.filter(node=>!quality(node));
+  if(scope==='scenery')return nodes.filter(scenery);
+  const optional=nodes.filter(node=>!quality(node)&&!scenery(node));
   if(scope==='simulations')return optional.filter(node=>!['photos','extras'].includes(node.getAttribute('data-hope-group')));
   if(scope==='photos'){
    const photos=optional.filter(node=>node.getAttribute('data-hope-group')==='photos');
@@ -129,16 +131,31 @@
   event.preventDefault();event.stopImmediatePropagation();request(node);
  },true);
  function sharedView(){if(!ready&&String(root.location.hash||'').startsWith('#hope='))ensure('Opening shared view').catch(()=>{});}
- function finishStartup(){
+ function prepareScenery(){
   finishDom();
-  // A returning visitor's stored setting can request full rendering on first paint.
-  const mode=root.hopeRenderStats?.quality;
-  if(mode==='high'||mode==='balanced'){
-   if(root.hopeRenderQuality)root.hopeRenderQuality(mode,{prepare:true});
-   else root.hopeLoadQualityAssets(mode).catch(()=>{});
-  }
+  run('scenery').catch(()=>{});
+  const stats=root.hopeRenderStats;
+  const enhance=()=>{
+   const wasStarting=stats?.starting;
+   if(wasStarting)stats.starting=false;
+   // Read the preference now in case the visitor changed it during startup.
+   const mode=root.hopeAdaptiveQuality?.get().quality??stats?.quality;
+   if(mode==='high'||mode==='balanced'){
+    if(root.hopeRenderQuality)root.hopeRenderQuality(mode,{prepare:true});
+    else root.hopeLoadQualityAssets(mode).catch(()=>{});
+   }else if(wasStarting)root.hopeCampusNavigation?.refresh?.();
+  };
+  // Initial ground textures and the saved rendering level can wait until
+  // after the first frame. Give an early click or orbit gesture a turn too.
+  if(stats?.starting&&typeof root.requestIdleCallback==='function')root.requestIdleCallback(enhance,{timeout:1100});
+  else enhance();
+ }
+ function finishStartup(){
   const startup=el('hopeStartupStatus');if(startup)startup.hidden=true;doc.body.classList?.remove('hope-booting');
   el('main')?.setAttribute('aria-busy','false');
+  if(typeof root.requestAnimationFrame==='function'){
+   root.requestAnimationFrame(()=>root.requestAnimationFrame(prepareScenery));
+  }else prepareScenery();
   const params=new URLSearchParams(root.location.search||'');
   if(params.get('lesson')==='airflow' && !root.location.hash && !params.has('align')){
    requestAction('Opening classroom lesson',()=>{
@@ -161,17 +178,51 @@
    root.hopeSupportSchool.openExpansion();
   },'simulations');
  }
+ function openTourPhoto(key,beforeOpen,openFailed){
+  requestAction('Opening photo comparison',()=>{
+   const review=root.hopePhotoReview;
+   if(!review?.getKeys().includes(key)||beforeOpen(()=>review.close())===false)return;
+   const layout=root.hopePhotoCompareLayout;
+   let opened=false;
+   try{
+    layout?.beginTourComparison();
+    opened=review.select(key)&&!el('photoComparePanel')?.hidden;
+   }finally{
+    if(!opened){layout?.close();openFailed();}
+   }
+  },'photos');
+ }
  function openSimulation(kind,beforeOpen){
-  if(kind!=='rain'&&kind!=='airflow')return;
-  const rain=kind==='rain';
-  requestAction(rain?'Opening Rainwater':'Opening classroom airflow',()=>{
-   if(beforeOpen?.()===false)return;
-   if(rain){
+  const actions={
+   rain:['Rainwater',()=>{
     const panel=el('hopeRainPanel');
     if(panel?.hidden)el('hopeRainButton')?.click();
     panel?.querySelector('.rain-close')?.focus({preventScroll:true});
-   }else root.hopeAirflowCO2.open();
+   },()=>root.hopeSimulationToolbar?.close?.()],
+   airflow:['the airflow lesson',()=>{
+    root.hopeAirflowCO2.open();
+    root.hopeAirflowCO2.startLesson?.({play:false});
+   },()=>root.hopeAirflowCO2.close()],
+   sun:['Sunlight',()=>{
+    root.hopeSunSimulation.open();
+    const controls=el('hopeSolarControls');
+    if(controls)controls.open=true;
+    root.hopeSunSimulation.set({enabled:true});
+   },()=>{root.hopeSunSimulation.close();root.hopeSunSimulation.suspend();}],
+   living:['Living School',()=>root.hopeLivingSchool.open(),()=>root.hopeLivingSchool.close()],
+   evacuation:['Classroom evacuation',()=>root.hopeEvacuation.open(),()=>root.hopeEvacuation.close()],
+   construction:['the construction timeline',()=>root.hopeConstructionControls.open(),()=>root.hopeConstructionControls.close()],
+   lighting:['Classroom lighting',()=>{
+    const panel=el('hopeLightPanel');
+    if(panel?.hidden)el('hopeLightButton')?.click();
+    panel?.querySelector('.lightClose')?.focus({preventScroll:true});
+   },()=>root.hopeSimulationToolbar?.close?.()]
+  };
+  if(!Object.hasOwn(actions,kind))return;
+  const [label,open,close]=actions[kind];
+  requestAction('Opening '+label,()=>{
+   if(beforeOpen?.(close)!==false)open();
   },'simulations');
  }
- root.hopeProgressiveLoading=Object.freeze({ensure,openExpansion,openSimulation,get:()=>({ready,loading:jobs.size>0,loaded:loaded.size,total:entries('tools').length+entries('quality').length})});
+ root.hopeProgressiveLoading=Object.freeze({ensure,openExpansion,openTourPhoto,openSimulation,get:()=>({ready,loading:jobs.size>0,loaded:loaded.size,total:entries('tools').length+entries('quality').length+entries('scenery').length})});
 })(window);

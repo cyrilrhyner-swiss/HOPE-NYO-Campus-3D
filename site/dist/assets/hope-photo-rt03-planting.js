@@ -5,7 +5,8 @@
 
  const scene = root.hopePhotoCorrectionScene;
  const grass = root.hopePhotoGardenPath;
- if (!scene || !grass?.initialized || root.hopePhotoRT03Planting) return;
+ const tank = scene?.entities.rt03?.pos;
+ if (!tank || !grass?.initialized || root.hopePhotoRT03Planting) return;
 
  const y = .006;
  const bushes = [
@@ -29,7 +30,7 @@
    const [ax,az]=p[i], [bx,bz]=p[j];
    if ((az>z)!==(bz>z) && x<(bx-ax)*(z-az)/(bz-az)+ax) inside=!inside;
   }
-  return inside && Math.hypot(x-55.7337,z-40.5)>1.42;
+  return inside && Math.hypot(x-tank[0],z-tank[2])>1.42;
  };
  function addLeaf(raw, p, heading, length, halfWidth, rise) {
   const [x,yy,z]=p, vx=Math.cos(heading),vz=Math.sin(heading);

@@ -1,0 +1,32 @@
+'use strict';
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),cp=require('node:child_process'),vm=require('node:vm'),assert=require('node:assert/strict');
+const root=path.join(__dirname,'..'),pure=fs.readFileSync(path.join(root,'dist/assets/hope-rain-days.js'),'utf8'),ctx={};vm.createContext(ctx);vm.runInContext(pure,ctx);const calculate=ctx.HopeRainDays.calculate,ids=['RT01','RT02','RT03'],plain=x=>JSON.parse(JSON.stringify(x)),near=(a,b,msg)=>assert(Math.abs(a-b)<1e-7,msg||`${a} ≈ ${b}`);
+function input(){return {runoff:.8,rainDays:[20,0,0,0,0,0,0],tanks:{RT01:{capacity:1000,area:100,initialPercent:0,dailyUse:100},RT02:{capacity:1000,area:25,initialPercent:50,dailyUse:50},RT03:{capacity:1000,area:0,initialPercent:100,dailyUse:0}}};}
+function conservation(result){for(const tank of result.tanks){for(const day of tank.days){near(day.start+day.inflow,day.stored+day.excess+day.supplied,'daily water conservation');near(day.requested,day.supplied+day.unmet,'daily demand balance');assert(day.stored>=0&&day.stored<=tank.capacity);}near(tank.initial+tank.inflow,tank.stored+tank.excess+tank.supplied,'tank water conservation');near(tank.requested,tank.supplied+tank.unmet);}near(result.totals.initial+result.totals.inflow,result.totals.stored+result.totals.excess+result.totals.supplied,'campus water conservation');}
+const scenario=input(),before=JSON.stringify(scenario),r=calculate(scenario);conservation(r);assert.equal(JSON.stringify(scenario),before,'pure model leaves caller settings intact');assert.equal(r.tanks[0].excess,600,'rain before use overflows before withdrawing demand');assert.equal(r.tanks[0].stored,300);assert.equal(r.tanks[1].stored,550);assert.equal(r.tanks[2].stored,1000);assert.equal(r.dryDaysLeft,3,'independent tanks use limiting positive-demand tank, not pooled water');assert.equal(r.tanks[2].dryDaysLeft,null,'zero demand does not imply zero days');
+const dry=input();dry.rainDays.fill(0);dry.tanks.RT01.initialPercent=10;dry.tanks.RT02.dailyUse=0;const d=calculate(dry);conservation(d);assert.equal(d.tanks[0].supplied,100);assert.equal(d.tanks[0].unmet,600);assert.equal(d.tanks[0].stored,0);assert.equal(d.dryDaysLeft,0);assert.equal(d.tanks[1].stored,500,'no cross-tank transfer');
+const zero=input();zero.rainDays.fill(0);for(const t of Object.values(zero.tanks)){t.initialPercent=0;t.dailyUse=0;}const z=calculate(zero);conservation(z);assert.equal(z.totals.inflow+z.totals.stored+z.totals.supplied+z.totals.unmet+z.totals.excess,0);assert.equal(z.dryDaysLeft,null);
+for(const rainDays of [[0,50,0,1,250,0,10],[250,250,250,250,250,250,250],[0,0,0,0,0,0,1]]){const x=input();x.rainDays=rainDays;x.tanks.RT01.dailyUse=50000;x.tanks.RT02.dailyUse=1;conservation(calculate(x));}
+for(const change of [x=>x.rainDays.pop(),x=>x.rainDays[0]=NaN,x=>x.rainDays[0]=-1,x=>x.rainDays[0]=251,x=>x.rainDays[0]='20',x=>x.tanks.RT01.dailyUse=50001,x=>x.tanks.RT01.capacity=0,x=>x.tanks.RT02.initialPercent=101]){const x=input();change(x);assert.throws(()=>calculate(x));}
+const work=fs.mkdtempSync(path.join(os.tmpdir(),'hope-rain-days-test-')),target=path.join(work,'index.html');try{
+ fs.copyFileSync(process.argv[2]||path.join(root,'dist/index.html'),target);
+ const install=()=>cp.execFileSync(process.execPath,[path.join(__dirname,'install-rain-days-v121.cjs'),target],{encoding:'utf8'});install();const html=fs.readFileSync(target,'utf8');install();assert.equal(fs.readFileSync(target,'utf8'),html,'installation is idempotent');
+ for(const script of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi))if(!script[1].includes('application/json'))new vm.Script(script[2]);
+ const mctx={window:{},Math,Number,Map,Float32Array};vm.createContext(mctx);vm.runInContext(html.match(/<script id="rainwater-model">([\s\S]*?)<\/script>/)[1],mctx);const m=mctx.window.HopeRainModel;
+ assert.deepEqual(plain(m.getStorage().dailyByTank),{RT01:0,RT02:0,RT03:0});assert.deepEqual(plain(m.getStorage().rainDays),[0,0,0,0,0,0,0]);
+ m.configureStorage({initial:{RT01:50},capacities:{RT01:1000},hours:24,dailyUse:300});let event=m.storageResult('RT01',10);near(event.used,100,'legacy event uses equal thirds');near(500+event.inflow,event.stored+event.excess+event.used);assert.equal(m.storageResult('RT01',10,0).stored,500);
+ m.configureStorage({dailyByTank:{RT01:200,RT02:0,RT03:25},rainDays:[20,0,0,0,0,0,0]});assert.equal(m.getStorage().dailyUse,225);assert.equal(m.storageResult('RT01',10).used,200);assert.equal(m.storageResult('RT02',10).used,0);
+ const settings=m.getStorage();settings.rainDays[0]=200;settings.dailyByTank.RT01=999;settings.initial.RT01=99;assert.equal(m.getStorage().rainDays[0],20);assert.equal(m.getStorage().dailyByTank.RT01,200);assert.equal(m.getStorage().initial.RT01,50);
+ const sequence=m.sequenceResult('A');conservation(sequence);near(sequence.tanks[0].initial,500,'forecast starts at initial level independently of current storm');near(sequence.tanks[0].area,m.storageResult('RT01',0,1,'A').area,'forecast uses actual routed roof area');assert.equal(sequence.tanks[0].requested,1400);assert.equal(sequence.tanks[1].requested,0);
+ const existing=m.sequenceResult('existing'),split=m.sequenceResult('B');
+ conservation(existing);
+ near(sequence.totals.inflow-existing.totals.inflow,270*20*.8,'A includes main roof and veranda');
+ near(split.totals.inflow-existing.totals.inflow,227*20*.8,'B includes only the connected scenario for the split main roof');
+ near(existing.tanks[0].area,182.4*.4+6.85*28.5,'existing scope counts only assigned existing catchments');
+ m.setExistingSplit(25);
+ near(m.sequenceResult('existing').tanks[2].area,182.4*.25,'existing scope uses the selected Block A split');
+ near(m.sequenceResult('A').tanks[2].area,182.4*.25,'existing catchment assumptions are shared by A and B');
+ m.configureStorage({dailyUse:999999,dailyByTank:{RT02:-5},rainDays:[-1,0,0,0,0,0,0]});assert.deepEqual(plain(m.getStorage().dailyByTank),{RT01:50000,RT02:0,RT03:50000});assert.equal(m.getStorage().dailyUse,100000);assert.equal(m.getStorage().rainDays[0],20,'invalid complete weather sequence rejected');
+ m.configureStorage({dailyUse:0});assert.equal(m.getStorage().dailyUse,0);assert.equal(m.sequenceResult().dryDaysLeft,null);
+ console.log('PASS rain-days pure model, dry spells, independent demand, rain-before-use, conservation, bounds, legacy storm compatibility, route areas and idempotent integration.');
+}finally{fs.rmSync(work,{recursive:true,force:true});}

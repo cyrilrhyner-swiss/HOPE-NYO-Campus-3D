@@ -8,7 +8,7 @@
   construction:{progress:[0,100],cutaway:'bool',speed:[.5,2]},
   support:{topic:['classrooms','furniture','services'],item:['desks','teacher','boards','shelves'],count:[0,3],cutaway:'bool',basis:['unit','classroom','selection'],service:['gutters','downpipe','electrical','lightning','handwash']},
   sun:{minutes:[0,1440],speed:[1,60],enabled:'bool',shadows:'bool'},
-  rain:{amount:[0,50],split:[0,100],variant:['A','B']},
+  rain:{amount:[0,50],split:[0,100],variant:['existing','A','B']},
   light:{target:['all','new','A','B','other'],layout:['design','custom'],boards:'bool',veranda:'bool',mode:['normal','dim','dark'],lumens:[400,4000],dimmer:[0,1],count:[2,6]}
  };
  // Stable public room-door IDs only. Campus gate/access covers and arbitrary

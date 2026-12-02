@@ -1,5 +1,5 @@
 /* Diffuse daylight and furniture contact in the six photographed classrooms.
-   The field follows the existing window openings and furniture inventory.
+   The field follows the existing window openings, nursery rooflights and furniture.
    This visual approximation is independent of the sun and lamp controls. */
 (function(root){
  'use strict';
@@ -12,11 +12,13 @@
  const clamp=(x,lo=0,hi=1)=>Math.max(lo,Math.min(hi,x));
  const activeRooms=rooms.filter(r=>/^(P[123]|nursery_)/.test(r.room));
  const inventory=root.hopeR28Interiors.getInventory();
+ const nurserySheets=root.hopeV36ClassroomEnvelope?.getReport().roof?.sheets??[];
  for(const room of activeRooms){
   const [x0,z0,x1,z1]=room.bounds,wing=x0>30?1:0;
   // Only the measured glazing holes are used. Door leaves and their open /
   // closed overlays are a separate user control and do not enter this bake.
   const windows=apertures.filter(q=>!q.door&&!q.closedDoorKey&&q.axis==='x'&&q.room<=5&&q.aperture.plane>=x0-.45&&q.aperture.plane<=x1+.45&&(q.aperture.lo+q.aperture.hi)/2>=z0&&(q.aperture.lo+q.aperture.hi)/2<=z1).map(q=>q.aperture);
+  const rooflights=wing?nurserySheets.filter(s=>s.z0>=z0&&s.z1<=z1&&s.x0<x1&&s.x1>x0):[];
   const bodies=inventory.filter(o=>o.room===room.room&&/pupil-desk|pupil-bench|nursery-round-table|teacher-desk|cupboard/.test(o.kind));
   const xlo=Math.max(0,Math.floor((x0-xStart[wing]-.24)/spanX*wingWidth)),xhi=Math.min(wingWidth-1,Math.ceil((x1-xStart[wing]+.24)/spanX*wingWidth));
   const zlo=Math.max(0,Math.floor((z0-zStart-.11)/spanZ*height)),zhi=Math.min(height-1,Math.ceil((z1-zStart+.11)/spanZ*height));
@@ -32,6 +34,13 @@
      high+=size/3*(dx+.95)/Math.pow(rad2+1.85,1.5);
     }
    }
+   // The translucent strips cast a broad wash below and more concentrated
+   // light onto upper walls. Reuse the modeled apertures for its position.
+   for(const s of rooflights){
+    const dx=Math.max(s.x0-x,0,x-s.x1),dz=Math.max(s.z0-z,0,z-s.z1);
+    low+=.24*Math.exp(-.5*((dx/1.0)**2+(dz/1.55)**2));
+    high+=.60*Math.exp(-.5*((dx/.52)**2+(dz/.75)**2));
+   }
    for(const o of bodies){
     const [left,near,right,far]=o.bounds;
     const dx=Math.max(left-x,0,x-right),dz=Math.max(near-z,0,z-far);
@@ -41,7 +50,7 @@
    }
    const corner=1-.145*Math.exp(-Math.max(0,Math.min(x-x0,x1-x,z-z0,z1-z))/.25);
    const idx=(j*width+wing*wingWidth+i)*4;
-   // R/G carry low and high window exposure. B isolates furniture occlusion
+   // R/G carry low and high daylight exposure. B isolates furniture occlusion
    // so hiding the furniture also clears its contact shadows. A is wall contact.
    field[idx]=Math.round(255*clamp(low/1.15));field[idx+1]=Math.round(255*clamp(high/1.8));
    field[idx+2]=Math.round(255*contact);field[idx+3]=Math.round(255*corner);
@@ -61,7 +70,7 @@
     field[i+1]=Math.round(255*best.bottom/4);field[i+2]=Math.round(255*best.top/4);field[i+3]=0;
    }
   }
-  room.windowCount=windows.length;room.furnitureCount=bodies.length;
+  room.windowCount=windows.length;room.furnitureCount=bodies.length;room.rooflightCount=rooflights.length;
  }
  // A viewer whose eye has stepped into a classroom adapts to its softer
  // daylight. When viewed across the sunlit yard, the same room reads darker.
@@ -147,6 +156,6 @@
    rgb[0]+=20*sheen;rgb[1]+=30*sheen;rgb[2]+=39*sheen;
   };
  }
- root.HopeClassroomDaylight={bind,sampler,exposure,rooms:activeRooms.map(r=>({id:r.room,windows:r.windowCount,furniture:r.furnitureCount})),field,width,height};
+ root.HopeClassroomDaylight={bind,sampler,exposure,rooms:activeRooms.map(r=>({id:r.room,windows:r.windowCount,rooflights:r.rooflightCount,furniture:r.furnitureCount})),field,width,height};
  scene.refresh?.();
 })(typeof window!=='undefined'?window:globalThis);

@@ -80,16 +80,59 @@
   report.bluePosts.push(id);
  }
 
- // A narrow patch of bare soil is visible around the rendered concrete base.
+ // WA0028 and the office view show grass reaching the garden-side plinth
+ // and a wider, irregular strip of bare earth on the side toward the apron.
  const tank=scene.entities?.rt03?.pos;
  if(tank&&root.hopePhotoGardenPath?.initialized){
   const [x,,z]=tank,centre=[x,.0078,z],raw=[],segments=36;
   function edge(i){
-   const a=i*Math.PI*2/segments,r=1.51+.07*Math.sin(a*3+.57)+.04*Math.cos(a*7);
+   const a=i*Math.PI*2/segments;
+   const wallSide=Math.max(0,-Math.sin(a));
+   const irregularEdge=.034*Math.sin(a*7+.57)+.022*Math.cos(a*13);
+   const r=Math.min(1.55,1.24+.28*wallSide*wallSide+irregularEdge);
    return [x+r*Math.cos(a),centre[1],z+r*Math.sin(a)];
   }
   for(let i=0;i<segments;i++)triangle(raw,centre,edge(i+1),edge(i));
   mesh('HOPE-PHOTO-RT03-BARE-SOIL','terrain','#8e7757',raw,4);
+
+  // The October close views also show a separate line of exposed soil along
+  // the concrete. Use the authored apron edge, where the raised lawn overlay
+  // previously covered the outermost part of the retained concrete surface.
+  const apron=active('site-P_SLAB-HOPE-PHOTO-RETAINED')||active('site-P_SLAB-V30-RETAINED');
+  const lawn=active('HOPE-PHOTO-GARDEN-CURVED-GRASS-MARGIN');
+  if(apron&&lawn&&scene.clipPolygon&&scene.replaceMesh){
+   const corners=[];
+   for(let i=0;i<apron.raw.length;i+=6){
+    const point=apron.raw.slice(i,i+3);
+    if(point[0]>x-6&&point[0]<x+2&&point[2]>z-2.42&&point[2]<z-1.35)corners.push(point);
+   }
+   const outside=Math.max(...corners.map(p=>p[2])),inside=Math.min(...corners.map(p=>p[2]));
+   const edgeX=corners.filter(p=>Math.abs(p[2]-outside)<.001).map(p=>p[0]);
+   const first=Math.min(...edgeX),last=Math.max(...edgeX);
+   if(last-first>7&&last-first<8&&outside-inside>.74&&outside-inside<.90){
+    const remaining=[],planes=[[0,first,true],[0,last,false],[2,inside,true],[2,outside,false]];
+    for(let i=0;i<lawn.raw.length;i+=18){
+     const face=[0,6,12].map(j=>Array.from(lawn.raw.slice(i+j,i+j+6)));
+     for(const poly of scene.clipPolygon(face,planes).outside){
+      for(let j=1;j+1<poly.length;j++)remaining.push(...poly[0],...poly[j],...poly[j+1]);
+     }
+    }
+    scene.replaceMesh(lawn,remaining);
+    // Follow the broken lawn edge in the ground-level WA0028 comparison.
+    // Only the garden side of the margin varies; the concrete edge stays fixed.
+    const widths=[.12,.16,.23,.25,.215,.235,.21,.235,.24,.20,.22,.17,.12];
+    const strip=[],level=centre[1]+.0022;
+    for(let i=1;i<widths.length;i++){
+     const a=first+(last-first)*(i-1)/(widths.length-1),b=first+(last-first)*i/(widths.length-1);
+     triangle(strip,[a,level,outside],[a,level,outside+widths[i-1]],[b,level,outside]);
+     triangle(strip,[a,level,outside+widths[i-1]],[b,level,outside+widths[i]],[b,level,outside]);
+    }
+    const soil=mesh('HOPE-PHOTO-RT03-APRON-SOIL-MARGIN','terrain','#645245',strip,4);
+    report.apronSoil={mesh:soil.id,apron:apron.id,lawn:lawn.id,edge:[first,last,outside],widths,level,
+     sources:['wa27_0028','oct26_office_tank','p_0520_0070','p_0520_0049'],
+     status:'Thin bare margin beside the retained concrete edge. Width and tone are visual estimates.'};
+   }
+  }
  }
  root.hopePhotoGardenApproach=report;
  scene.refresh?.();

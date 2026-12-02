@@ -4,7 +4,7 @@
  'use strict';
  const points=[[-20.37249776,3.13962619],[18.15542415,-1.89646440],[70.07436805,-5.61218244],[64.10223707,27.49391665],[63.13965777,55.64747552],[64.60059997,83.29309899],[62.39524938,97.67275727],[23.82429328,98.00196675],[-12.26141388,97.48105891],[-13.62052020,56.29526056]];
  root.HopeBoundaryGeometry={install(scene){
-  const {meshes,lines,pushRuntimeMesh,boxRaw,tube,addTri}=scene,retired=[],created=[];
+  const {meshes,lines,pushRuntimeMesh,boxRaw,tube,addTri,kitchenRearFence}=scene,retired=[],created=[];
   const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
   const oldEntrance=[12.975,.59];
   // Keep the entrance by the existing approach, projecting onto road edge 0-1-2.
@@ -28,6 +28,10 @@
    if(i===nearest.i){fenceRuns.push({handle:'BOUNDARY-'+i+'a',start:[...points[i]],end:entrance.a},{handle:'BOUNDARY-'+i+'b',start:entrance.b,end:[...points[(i+1)%10]]});}
    else fenceRuns.push({handle:'BOUNDARY-'+i,start:[...points[i]],end:[...points[(i+1)%10]]});
   }
+  // WA0024 looks along the kitchen's rear wall. Restore the original E0B
+  // line at the reported setback without changing the newer perimeter.
+  const kitchenPassage=kitchenRearFence?{...kitchenRearFence,photo:'wa27_0024'}:null;
+  const physicalRuns=kitchenPassage?[...fenceRuns,kitchenPassage]:fenceRuns;
   const oldPerimeter=/^R28-FENCE-(?:POST|WIRE)-(?:BA0|BA1|E0B|E0C|E0D|D14|446|447|52B)-/;
   for(const m of [...meshes,...lines]){
    if(oldPerimeter.test(m.id)||/^V46-STREET-FENCE-/.test(m.id)||/^V36-SITE-KITCHEN-FENCE-/.test(m.id)||/^V18-BOUNDARY-/.test(m.id)||m.id==='V40-PHOTO14-RT01-CHAIN-LINK'||m.id==='fence-lines'){
@@ -35,7 +39,7 @@
    }
   }
   function mesh(id,raw,color,material=9,cat='landscape'){
-   const m=pushRuntimeMesh(id,cat,color,1,raw,false,false);m.v8Material=material;m.hopeBoundaryFence=cat==='landscape';created.push(m);return m;
+   const m=pushRuntimeMesh(id,cat,color,1,raw,false,false);m.v8Material=material;m.hopeBoundaryFence=cat==='landscape'&&!id.startsWith('HOPE-KITCHEN-PASSAGE-FENCE-');created.push(m);return m;
   }
   // A low earth datum joins the existing ground patches under the relocated fence.
   // Existing building, vegetation and road coordinates are preserved.
@@ -56,10 +60,12 @@
   }
   if(ids.length===3)tri(...ids.map(i=>polygon[i]));
   mesh('HOPE-BOUNDARY-GROUND',ground,'#d8c7b3',4,'terrain');
-  for(const run of fenceRuns){
+  for(const run of physicalRuns){
    const a=run.start,b=run.end,len=distance(a,b),ux=(b[0]-a[0])/len,uz=(b[1]-a[1])/len;
    const p=(s,y)=>[a[0]+ux*s,y,a[1]+uz*s],posts=[],wire=[],tension=[];
-   const n=Math.max(1,Math.ceil(len/3));
+   const kitchen=run===kitchenPassage;
+   const prefix=kitchen?'HOPE-KITCHEN-PASSAGE-FENCE':'HOPE-BOUNDARY-FENCE-'+run.handle;
+   const n=Math.max(1,Math.ceil(len/(kitchen?2.40:3)));
    const frontage=/^BOUNDARY-(?:0[ab]|1)$/.test(run.handle);
    // The woodland-side blue posts in May 0039 and 0043 rise above the mesh.
    // Their shoes stay on the accepted road alignment. Only the two near the
@@ -77,7 +83,7 @@
     if(distance([q[0],q[2]],entrance.a)<.06||distance([q[0],q[2]],entrance.b)<.06)continue;
     const lean=leanAt(j);
     const top=lean?2.03:1.92;
-    const steel=boxRaw(q[0]-.026,-.245,q[2]-.026,q[0]+.026,top,q[2]+.026);
+    const steel=boxRaw(q[0]-.026,kitchen?-.035:-.245,q[2]-.026,q[0]+.026,top,q[2]+.026);
     if(lean)for(let k=0;k<steel.length;k+=6){
      const offset=lean*(steel[k+1]+.245)/(top+.245);
      steel[k]+=ux*offset;steel[k+2]+=uz*offset;
@@ -88,13 +94,13 @@
     const [x,z]=woodlandEndPost;
     posts.push(...boxRaw(x-.024,-.25,z-.024,x+.024,2.04,z+.024));
    }
-   const panels=frontage?n:1, height=frontage?1.68:1.72;
+   const panels=frontage?n:1, height=kitchen?1.57:frontage?1.68:1.72;
    for(let j=0;j<panels;j++){
     const start=frontage?bayStart(j):0,end=frontage?bayStart(j+1):len,span=end-start;
     const point=(s,y)=>wovenPoint(start,end,j,s,y);
     // Read against the visible post height. About ten complete diamonds fit
     // vertically in the clear cloth in 0039. Fit complete links to each bay.
-    const width=frontage?span/Math.max(1,Math.round(span/.165)):.24;
+    const width=frontage?span/Math.max(1,Math.round(span/.165)):kitchen?.16:.24;
     const rise=frontage?height/10:width,slope=width/rise;
     const close=woodland&&j>=n-2||run.handle==='BOUNDARY-0b'||run.handle==='BOUNDARY-1'&&j<3;
     const strands=close?[]:wire;
@@ -103,14 +109,14 @@
      if(upper-lower>.012)tube(strands,point(start+x+sign*slope*lower,.08+lower),point(start+x+sign*slope*upper,.08+upper),frontage?.0018:.0023,4);
     }
     if(close){
-     const cloth=mesh('HOPE-BOUNDARY-FENCE-'+run.handle+'-BAY-'+j,strands,'#9da19d');
+     const cloth=mesh(prefix+'-BAY-'+j,strands,'#9da19d');
      cloth.hopeFenceBay={start:p(start,0),end:p(end,0),leans:[leanAt(j),leanAt(j+1)],width,rise,rows:10};
     }
-    for(const y of frontage?[.11,.91,.08+height]:[.11,.94,1.78])tube(tension,point(start,y),point(end,y),.003,4);
+    for(const y of kitchen?[.11,.08+height]:frontage?[.11,.91,.08+height]:[.11,.94,1.78])tube(tension,point(start,y),point(end,y),.003,4);
    }
-   mesh('HOPE-BOUNDARY-FENCE-'+run.handle+'-POSTS',posts,'#266e9d');
-   if(wire.length)mesh('HOPE-BOUNDARY-FENCE-'+run.handle+'-MESH',wire,frontage?'#9da19d':'#aeb3a7');
-   mesh('HOPE-BOUNDARY-FENCE-'+run.handle+'-TENSION',tension,'#9da398');
+   mesh(prefix+'-POSTS',posts,kitchen?'#317b9a':'#266e9d');
+   if(wire.length)mesh(prefix+'-MESH',wire,kitchen?'#8e9d95':frontage?'#9da19d':'#aeb3a7');
+   mesh(prefix+'-TENSION',tension,'#9da398');
   }
   const pierSource='V46-STREET-ENTRANCE-CONCRETE-PIERS',pier=meshes.find(m=>m.id===pierSource&&!m.hidden);
   if(!pier)throw Error('Existing pair of concrete entrance piers is missing');
@@ -159,14 +165,15 @@
   }
   const report={points:points.map(p=>[...p]),fenceRuns,entrance,piers:{source:pierSource,reused:2,width:.36,depth:.32,height:2.04,centers:pierCenters},retired,gateMeshes,scale:1.943729766,schematic:true,upi:'5/03/10/01/774',officialUrl:'https://landinformation.lands.rw/',source:'Owner-adjusted DXF, 17 November 2026',status:'Enlarged planning outline; not the surveyed cadastral boundary.'};
   report.entrance.landmarks={sources:['p_0515_0039','p_0515_0043','p_0515_0071'],meshEndPost:woodlandEndPost,timberPole:{center:woodlandPole,baseRadius:poleRadius,tipRadius,height:poleTop-poleBase,estimated:true}};
+  report.kitchenPassage=kitchenPassage;
   const copy=v=>JSON.parse(JSON.stringify(v));
   const beforeFences=scene.r28.fences;
-  scene.r28.fences=()=>[...beforeFences().filter(r=>['224','225'].includes(r.handle)),...copy(fenceRuns)];
+  scene.r28.fences=()=>[...beforeFences().filter(r=>['224','225'].includes(r.handle)),...copy(physicalRuns)];
   const entities=scene.entities;
   if(entities.boundary)Object.assign(entities.boundary,{pos:[center[0],1.2,center[1]],desc:'Fence follows the owner-adjusted planning outline. The two photo-informed concrete entrance piers are reused at the relocated open entrance. Outline and fence set-out are illustrative, not surveyed.'});
   function blocked(x,z){
    if(Math.hypot(x-px,z-pz)<poleRadius+.22)return true;
-   for(const run of fenceRuns){const a=run.start,b=run.end,dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz)));if(Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz)<.23)return true;}return false;
+   for(const run of physicalRuns){const a=run.start,b=run.end,dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz)));if(Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz)<.23)return true;}return false;
   }
   return {get:()=>copy(report),blocked,referenceMesh:created.find(m=>m.hopeBoundaryFence),projectPoint:scene.projectPoint};
  }};

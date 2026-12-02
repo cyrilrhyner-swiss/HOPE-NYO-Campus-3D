@@ -8,12 +8,17 @@
   const floor = api.meshes.find(mesh => mesh.id === 'EX-Averanda_floor' && !mesh.hidden);
   if (!floor?.raw?.length) return;
   const edge = [Infinity, Infinity];
+  let upperLevel = -Infinity;
   for (let i = 0; i < floor.raw.length; i += 6) {
    edge[0] = Math.min(edge[0], floor.raw[i]);
    edge[1] = Math.min(edge[1], floor.raw[i+2]);
+   upperLevel = Math.max(upperLevel, floor.raw[i+1]);
   }
   const [x, z] = edge;
-  const level = .006;
+  // Match the adjoining tread at the passage end of the same veranda.
+  const passageTread = root.hopePhotoPassageGround?.surfaces.find(surface => surface.id === 'HOPE-PHOTO-A-VERANDA-END-TREAD');
+  const level = passageTread?.top ?? upperLevel - .10;
+  const bottom = passageTread?.bottom ?? -.168;
   const points = [[x-.84,z-.55], [x,z-.55], [x,z+5.65], [x-.63,z+5.65]];
   const surface = [];
   function addTriangle(raw,a,b,c,normal) {
@@ -27,9 +32,10 @@
   for (const [j,k] of [[0,1],[2,3],[3,0]]) {
    const [dx,dz] = points[k].map((v,i) => v-points[j][i]);
    const length = Math.hypot(dx,dz);
-   quad(p(j,level),p(k,level),p(k,-.14),p(j,-.14),[dz/length,0,-dx/length]);
+   quad(p(j,level),p(k,level),p(k,bottom),p(j,bottom),[dz/length,0,-dx/length]);
   }
   const landing = api.pushRuntimeMesh('EX-A-PHOTO-BABY-VERANDA-LOWER-LANDING','existing','#b2a48f',1,surface,false,false);
+  landing.col = [...floor.col];
   landing.v8Material = 21;
   landing.v14Building = 'A';
 

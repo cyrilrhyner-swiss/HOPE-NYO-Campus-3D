@@ -1,4 +1,4 @@
-// Block B courtyard borders from the May views.
+// Block B courtyard borders and the photographed concrete plinth.
 (function (root) {
  'use strict';
  const scene=root.hopePhotoCorrectionScene;
@@ -13,6 +13,39 @@
   o.v8Material=material;
   created.push(id);
   return o;
+ }
+
+ // WA0059 sees the full garden end square on. WA0082 shows the same
+ // worn gray finish wrapping along the courtyard, corroborated by the
+ // flanking woodland and entrance-end photos. Seat both samples on the
+ // existing vertical faces and leave the cap and apron at their levels.
+ const foundation=look('EX-Bfoundation');
+ let plinth=null;
+ if(foundation&&scene.replaceMesh){
+  const raw=foundation.raw,cap=[],end=[],sides=[];
+  let xmin=Infinity,xmax=-Infinity,bottom=Infinity,top=-Infinity;
+  for(let i=0;i<raw.length;i+=6){
+   xmin=Math.min(xmin,raw[i]);xmax=Math.max(xmax,raw[i]);
+   bottom=Math.min(bottom,raw[i+1]);top=Math.max(top,raw[i+1]);
+  }
+  for(let i=0;i<raw.length;i+=18){
+   const face=Math.abs(raw[i+4])>.9?cap:raw[i+5]>.9?end:sides;
+   face.push(...raw.slice(i,i+18));
+  }
+  if(cap.length===72&&end.length===36&&sides.length===108){
+   const faces=[
+    ['end',end,'blockBPlinthEnd',[xmax-xmin,top-bottom]],
+    ['sides',sides,'blockBPlinthSide',[13.60,top-bottom]]
+   ];
+   const ids=faces.map(([name,triangles,swatch,repeat])=>{
+    const o=mesh('HOPE-PHOTO-B-PLINTH-'+name.toUpperCase(),foundation.cat,'#828580',triangles,2);
+    o.v14Building='B';o.hopeSurfaceSwatch=swatch;o.hopeRoomRepeat=repeat;
+    return o.id;
+   });
+   scene.replaceMesh(foundation,cap);delete foundation.pickBounds;
+   plinth={meshes:ids,foundation:foundation.id,height:top-bottom,
+    sources:['p_0520_0059','p_0520_0082','p_0520_0084','p_0520_0081','p_0518_0053','p_0518_0057']};
+  }
  }
 
  // Photo 42 and the close end views show low edging just outside the walk.
@@ -82,6 +115,6 @@
   }
  }
  scene.replaceMesh(lawn,turf);
- root.hopePhotoFinalBlockB={sources,ranges,created,courtGrass};
+ root.hopePhotoFinalBlockB={sources,ranges,created,courtGrass,plinth};
  scene.refresh();
 })(window);

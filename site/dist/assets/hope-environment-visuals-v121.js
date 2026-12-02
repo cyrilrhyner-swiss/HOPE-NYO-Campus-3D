@@ -75,7 +75,10 @@
     function updateRain() {
       const scenarios = [...rainPanel.querySelectorAll('[data-rain-scenario]')];
       if (!scenarios.length) return;
-      if (!widget || !rainPanel.contains(widget)) { widget = card('envRainVisual'); afterHeading(rainPanel, widget); }
+      if (!widget || !rainPanel.contains(widget)) {
+        widget = card('envRainVisual');
+        rainPanel.querySelector('[data-rain-storage-graphic]')?.append(widget);
+      }
       const state = root.HopeRainModel.getAnimationState();
       const progress = clamp(state.eventProgress, 0, 1);
       const tanks = scenarios.map(node => {
@@ -91,7 +94,7 @@
         const id = String(tank.id).replace('RT0','RT-0');
         return '<div class="envTank"><div class="envTankName">' + id + '</div><div class="envTankBody" aria-hidden="true"><div class="envTankWater" style="height:' + (ratio*100).toFixed(2) + '%"></div><span>' + Math.round(ratio*100) + '%</span></div><strong>' + number(tank.filled) + ' <span>L</span></strong><small>' + (tank.overflow > .5 ? number(tank.overflow) + ' L potential excess' : 'of ' + number(tank.capacity) + ' L assumed capacity') + '</small></div>';
       }).join('');
-      paint(widget, signature, '<div class="envVisualEyebrow">RAIN → ROOF → STORAGE</div><div class="envTankGrid">' + columns + '</div><div class="envVisualCaption">Potential storage from the selected starting levels and water use. Catchments and connections unverified.</div>');
+      paint(widget, signature, '<div class="envVisualEyebrow">SIMULATED TANK STORAGE</div><div class="envTankGrid">' + columns + '</div>');
     }
     updateRain(); watch(rainPanel, () => widget, updateRain);
   }

@@ -4,12 +4,13 @@
    Original comparisons: oct26_storage_tank, p_0518_0057, oct26_office_tank. */
 (function(root){
  'use strict';
- const centres=[[18.141396,1.60,3.677106],[50.783709,1.49,3.7],[55.733709,1.52,40.5]];
+ const captureOrigins=[[18.141396,1.60,3.677106],[50.783709,1.49,3.7],[55.733709,1.52,40.5]];
  const scene=root.hopePhotoCorrectionScene,textures=new WeakMap(),image=new Image();
  let pixels;
  const cap=(v,a,b)=>Math.max(a,Math.min(b,v));
  function register(o){
-  const i=Number(o.id.match(/RT0([123])/)[1])-1,c=centres[i],profile=[];
+  const number=Number(o.id.match(/RT0([123])/)[1]),i=number-1,c=captureOrigins[i],profile=[];
+  const centre=scene.entities['rt0'+number]?.pos??c;
   if(o.id.includes('SHELL')){
    const rows=new Map();
    for(let j=0;j<o.raw.length;j+=6){
@@ -17,7 +18,7 @@
    }
    profile.push(...[...rows.values()].sort((a,b)=>a[0]-b[0]));
   }
-  o.hopePolymer={i,c,profile};
+  o.hopePolymer={i,c,centre,profile};
  }
  for(const o of scene?.meshes||[])if(o.hopeMouldedTank)register(o);
  image.onload=()=>{
@@ -41,7 +42,7 @@
   if(!pixels||!tank||!opts?.inverseVP||!opts.eye||opts.materialTextures===false||!opts.tankLayers)return null;
   const inv=opts.inverseVP,near=opts.near||.12,far=opts.far||360,A=(far+near)/(far-near),B=-2*far*near/(far-near);
   const coeff=j=>[2*inv[j]/w,-2*inv[4+j]/h,-inv[j]+inv[4+j]+A*inv[8+j]+inv[12+j],B*inv[8+j]];
-  const cx=coeff(0),cy=coeff(1),cz=coeff(2),eye=opts.eye,L=opts.tankLight||[.42,.80,.52],c=tank.c,tx=tank.i*128,pix=pixels;
+  const cx=coeff(0),cy=coeff(1),cz=coeff(2),eye=opts.eye,L=opts.tankLight||[.42,.80,.52],c=tank.c,centre=tank.centre,tx=tank.i*128,pix=pixels;
   const day=Math.max(.002,opts.daylight??1)**.45,direct=opts.tankDirect??1,rain=opts.openingOvercast;
   const rows=tank.profile,idx=rows.findIndex(r=>r[0]>f[12]+.000001),lo=rows[idx-1],hi=rows[idx];
   let u=0,v=0;
@@ -55,7 +56,8 @@
    if(lo&&hi){
     const fy=cap((wy-lo[0])/(hi[0]-lo[0]),0,1),rad=lo[1]+(hi[1]-lo[1])*fy;
     ny=lo[2]+(hi[2]-lo[2])*fy;
-    const px=wx-c[0],pz=wz-c[2],len=Math.sqrt(px*px+pz*pz)||1;
+    // Runtime tank position is independent of the precomputed light capture.
+    const px=wx-centre[0],pz=wz-centre[2],len=Math.sqrt(px*px+pz*pz)||1;
     nx=rad*px/len;nz=rad*pz/len;
     const norm=Math.sqrt(nx*nx+ny*ny+nz*nz)||1;nx/=norm;ny/=norm;nz/=norm;
    }
@@ -75,7 +77,7 @@
    const sky=cap(((pix[plate]*.2126+pix[plate+1]*.7152+pix[plate+2]*.0722)/255-.32)/.49,0,1);
    const slope=cap((ny+.15)/.61,0,1),spread=(.12+.88*slope*slope*(3-2*slope))*sky*sky;
    // High-pass sample of plain PE above the ribs in the storage photo.
-   const mu=Math.floor((.5+Math.atan2(wz-c[2],wx-c[0])/(2*Math.PI))*8*128)&127,mv=Math.floor(wy*170)&63;
+   const mu=Math.floor((.5+Math.atan2(wz-centre[2],wx-centre[0])/(2*Math.PI))*8*128)&127,mv=Math.floor(wy*170)&63;
    const wear=pix[(mv*512+384+mu)*4]/255-.5;
    const rgb=[0,0,0];
    for(let k=0;k<3;k++)rgb[k]=(pix[a+k]*(1-fu)+pix[q+k]*fu)*(1-fv)+(pix[t+k]*(1-fu)+pix[s+k]*fu)*fv;

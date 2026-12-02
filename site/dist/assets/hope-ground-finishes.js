@@ -38,6 +38,11 @@
 
  function pixels(finish) {
   if (finish.pixels) return finish.pixels;
+  if (finish.buildPixels) {
+   finish.pixels=finish.buildPixels();
+   finish.buildPixels=null;
+   return finish.pixels;
+  }
   const sample=finish.sample, packed=atob(sample.indices), src=new Uint8Array(128*128);
   for (let i=0;i<packed.length;i++) {
    const pair=packed.charCodeAt(i);
@@ -62,14 +67,24 @@
   return finish.pixels=data;
  }
 
+ function localFinish(finish,repeat,resolution,buildPixels) {
+  return {...finish,repeat,width:resolution,mean:finish.color.slice(),pixels:null,levels:null,buildPixels};
+ }
+
  // Build a local metre-scale colour map only for the court lawn. The live
  // triangulation is rasterized as a union so internal triangle edges never
- // enter the wear mask. The underlying court grain uses the same world phase.
+ // enter the wear mask. Retain its source vertices, but leave work for the
+ // first textured draw. The underlying court grain uses the same world phase.
  function makeLawnMargin(mesh, grass, earth) {
+  const vertices=mesh.raw;
+  return localFinish(grass,32,1024,()=>lawnMarginPixels(vertices,grass,earth));
+ }
+
+ function lawnMarginPixels(vertices,grass,earth) {
   const side=32, maskSize=256, origin=[16,8], metres=side/maskSize, mask=new Float32Array(maskSize*maskSize);
   const toCell=(v,j)=>(v-origin[j])/metres;
-  for(let i=0;i+17<mesh.raw.length;i+=18){
-   const r=mesh.raw, xs=[r[i],r[i+6],r[i+12]].map(x=>toCell(x,0)), zs=[r[i+2],r[i+8],r[i+14]].map(z=>toCell(z,1));
+  for(let i=0;i+17<vertices.length;i+=18){
+   const r=vertices, xs=[r[i],r[i+6],r[i+12]].map(x=>toCell(x,0)), zs=[r[i+2],r[i+8],r[i+14]].map(z=>toCell(z,1));
    const area=(xs[1]-xs[0])*(zs[2]-zs[0])-(zs[1]-zs[0])*(xs[2]-xs[0]);
    if(Math.abs(area)<1e-6)continue;
    const x0=Math.max(0,Math.floor(Math.min(...xs))), x1=Math.min(maskSize-1,Math.ceil(Math.max(...xs)));
@@ -106,7 +121,7 @@
  }
  function makeTrackMouth(left,track,earth) {
   if(!left?.length)return track;
-  return localMix(track,earth,[44,38],8,512,(x,z)=>{
+  return localFinish(track,8,512,()=>localMix(track,earth,[44,38],8,512,(x,z)=>{
    let segment=1;
    while(segment+1<left.length&&left[segment][1]<z)segment++;
    const [xa,za]=left[segment-1],[xb,zb]=left[segment];
@@ -116,7 +131,7 @@
    const across=smooth((x-edge-.08+.065*Math.sin(z*6))/(1.05+.17*Math.sin(z*3.1)));
    const beyond=smooth((z-44.3)/1.45);
    return smooth((z-left[0][1])/1.25)*(beyond+(1-beyond)*across);
-  });
+  }));
  }
  function localMix(top,bottom,origin,side,resolution,coverage) {
   const lower=pixels(bottom),upper=pixels(top),combined=new Uint8Array(resolution*resolution*3);
@@ -139,7 +154,7 @@
     for(let c=0;c<3;c++)combined[out+c]=Math.min(255,Math.round(lower[a+c]*lowRatio[c]*(1-weight)+upper[b+c]*highRatio[c]*weight));
    }
   }
-  return {...top,repeat:side,width:resolution,mean:top.color.slice(),pixels:combined,levels:null};
+  return combined;
  }
 
  const contexts=new WeakMap();

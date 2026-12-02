@@ -104,14 +104,29 @@
  }
  function appendCrown(raw,c,t,detailed){
   for(const a of t.angles){
-   if(t.key==='rt03')appendHood(raw,c,a,t.top,.76,.177,t.height,detailed?20:6,detailed?8:4);
+   if(t.key==='rt03')appendHood(raw,c,a,t.top,.76-t.shoulderInset,.177,t.height,detailed?20:6,detailed?8:4);
    else appendLiftingLug(raw,c,t,a,detailed?20:6);
+  }
+ }
+ // RT03 has a gentle moulded taper. Keep the lower cuff, central lid, seat and
+ // top elevation fixed. Use the same side profile for both rendering tiers.
+ function taperShell(profile,tank){
+  if(!tank.shoulderInset)return;
+  const cuff=tank.seat+.18;
+  for(const ring of profile){
+   const [r,y]=ring;
+   if(r>=.8)ring[0]-=tank.shoulderInset*Math.max(0,Math.min(1,(y-cuff)/(tank.top-cuff)));
   }
  }
  const relief=[
   {key:'rt01',seat:.45,top:2.496,first:.15,last:1.90,ribs:11,bulge:.022,width:.034,angles:[-.38,1.19,2.76,4.33],height:.15},
-  {key:'rt02',seat:.22,top:2.665,first:.22,last:2.16,ribs:24,bulge:.016,width:.032,angles:[2.05,3.72],height:.235},
-  {key:'rt03',seat:.29,top:2.735,first:.23,last:2.17,ribs:24,bulge:.016,width:.032,angles:[.68,3.72],height:.22}
+  // The two October storage views place the lugs nearer the two ends of the
+  // photographed crown. Their bearings are estimated from both comparisons.
+  {key:'rt02',seat:.22,top:2.665,first:.22,last:2.16,ribs:24,bulge:.016,width:.032,angles:[1.56,3.11],height:.235},
+  // WA0028 and the October office photo show a ~5% apparent upper/lower
+  // width difference. May 0057/0070 corroborate the taper. The inset is a
+  // conservative photo estimate accounting for uncertain camera perspective.
+  {key:'rt03',seat:.29,top:2.735,first:.23,last:2.17,ribs:24,bulge:.016,width:.032,angles:[.68,3.72],height:.22,shoulderInset:.055}
  ];
 
  if(relief.some(t=>!scene.entities[t.key]?.pos))return;
@@ -126,12 +141,13 @@
   }
   profile.push([1.10,tank.top-.04],[1.094,tank.top],[1.037,tank.top+.02],
    [.38,tank.top+.047],[.245,tank.top+.049],[.248,tank.top+.089],[.22,tank.top+.10],[0,tank.top+.103]);
+  taperShell(profile,tank);
   revolve(raw,centre,profile,20);
   appendCrown(raw,centre,tank,false);
   const o=scene.pushRuntimeMesh('HOPE-PHOTO-'+tank.key.toUpperCase()+'-FAST-MOULDED-TANK','tanks','#171b21',1,raw,false,true);
   o.hopeFastTank=true;o.v8Material=68;
  }
  for(const o of original)o.hopeLegacyTankShell=true;
- root.hopeTankProfiles={relief,revolve,appendCrown,detailedReady:false};
+ root.hopeTankProfiles={relief,revolve,appendCrown,taperShell,detailedReady:false};
  scene.refresh();
 })(window);

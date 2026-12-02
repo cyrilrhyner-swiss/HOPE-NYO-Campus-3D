@@ -199,5 +199,4 @@
     root.TD_OUTDOOR_GEOMETRY=installed;return installed;
   }
   root.installTDOutdoorGeometry=installTDOutdoorGeometry;
-  if(root.hopePhotoCorrectionScene)installTDOutdoorGeometry(root.hopePhotoCorrectionScene);
 })(window);

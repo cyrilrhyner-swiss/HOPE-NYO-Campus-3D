@@ -7,7 +7,7 @@
  if(original.length!==4)return;
  const profiles=root.hopeTankProfiles;
  if(!profiles||profiles.detailedReady)return;
- const {relief,revolve,appendCrown}=profiles;
+ const {relief,revolve,appendCrown,taperShell}=profiles;
  const vertex=(p,n)=>[...p,...n],tri=(raw,a,b,c)=>raw.push(...a,...b,...c);
  if(relief.some(t=>!scene.entities[t.key]?.pos))return;
  function emit(t,tag,raw,ink){
@@ -16,11 +16,11 @@
   return o;
  }
 
- // Colour masks come from the October Block B view and WA0028. Positive
- // image X turns clockwise around a tank seen from outside. This keeps the
- // RT03 maker's mark on the office-facing quadrant and its letters readable.
+ // The October Block B photo shows RT01's small mark at the left edge.
+ // WA0028 and the October office photo show RT03's wider mark at the right.
+ // Both masks read left to right in the viewer's established projection.
  const marks={
-  rt01:{start:1.65,end:1.39,offset:.046,height:.21,colors:['#665736','#95804f','#c1a55e'],rows:[
+  rt01:{start:-.60,end:-.34,offset:.046,height:.21,colors:['#665736','#95804f','#c1a55e'],rows:[
    '.............',
    '.....b.......',
    '...aaa..a....',
@@ -42,7 +42,7 @@
    '..cccc.......',
    '.............'
   ]},
-  rt03:{start:-3.065,end:-3.78,offset:.038,height:.145,colors:['#71663e','#a38f56','#d1ba78'],rows:[
+  rt03:{start:-2.68,end:-2.10,offset:.038,height:.145,colors:['#71663e','#a38f56','#d1ba78'],rows:[
    '..........................................................................',
    '.......a...........ba..aba..aa.........aaa................................',
    '.....bbbba....abbabba..acb..aba...aba..bbbbba......aaaa...ba....ab...a....',
@@ -80,7 +80,7 @@
     while(x<cols&&line[x]===shade)x++;
     if(shade==='.')continue;
     const raw=inks[shade.charCodeAt(0)-97],a=point(start,j),b=point(x,j),d=point(start,j+1),q=point(x,j+1);
-    tri(raw,a,d,b);tri(raw,d,q,b);
+    tri(raw,a,b,d);tri(raw,d,b,q);
    }
   });
   inks.forEach((raw,i)=>emit(t,'UPPER-BAND-LETTERING'+(i?'-'+i:''),raw,mark.colors[i]));
@@ -92,6 +92,7 @@
    body.push([r,y-w],[r+t.bulge*.46,y-w*.46],[r+t.bulge,y-w*.04],[r+t.bulge*.62,y+w*.39],[r,y+w*.77]);
   }
   body.push([1.100,t.top-.062],[1.104,t.top-.035],[1.098,t.top-.015],[1.081,t.top+.002],[1.035,t.top+.018],[.88,t.top+.032],[.38,t.top+.047],[.245,t.top+.049],[.244,t.top+.066],[.257,t.top+.069],[.254,t.top+.088],[.228,t.top+.099],[.04,t.top+.103],[0,t.top+.103]);
+  taperShell(body,t);
   revolve(raw,c,body);emit(t,'MOULDED-SHELL-AND-ACCESS-LID',raw);
   const raised=[];appendCrown(raised,c,t,true);emit(t,'MOULDED-CROWN',raised);
   if(marks[t.key])addMark(t,c,body,marks[t.key]);

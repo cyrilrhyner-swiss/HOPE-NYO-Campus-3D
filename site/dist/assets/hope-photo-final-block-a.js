@@ -42,12 +42,34 @@
   return mesh;
  }
 
- // The same dark skirt returns around the rear elevation and stops at each blue leaf.
+ // The high part of the dark skirt stops at each blue door opening.
  const skirt=[],skirtX=wallBox.hi[0]+.014;
  const edges=[wallBox.lo[2],...doorGaps.flat(),wallBox.hi[2]];
  for(let i=0;i<edges.length-1;i+=2) {
   const [a,b]=[edges[i],edges[i+1]];
   scene.addQuad(skirt,[skirtX,.08,a],[skirtX,.245,a],[skirtX,.245,b],[skirtX,.08,b],[1,0,0]);
+ }
+ const foundation=find('EX-Afoundation'),floor=find('EX-Afloor');
+ const thresholds=reveals.map((_,i)=>scene.meshes.find(mesh=>
+  mesh.id==='EX-A-V11-REAR-DOOR-'+i+'-WALL-LEAF-closed-LOWER-PANEL'&&mesh.raw?.length));
+ if(foundation&&floor&&thresholds.every(Boolean)){
+  // The lower plinth in aRear and May 0066/0069 follows the face of the
+  // projecting foundation and stays dark directly below the door leaves.
+  const base=bounds(foundation),toe=base.hi[0]+.001;
+  const sidewalk=walkBox.hi[1],wallStart=wallBox.lo[2],wallEnd=wallBox.hi[2];
+  const cap=base.hi[1]+.001;
+  scene.addQuad(skirt,[toe,sidewalk,wallStart],[toe,cap,wallStart],[toe,cap,wallEnd],[toe,sidewalk,wallEnd],[1,0,0]);
+  scene.addQuad(skirt,[skirtX,cap,wallStart],[skirtX,cap,wallEnd],[toe,cap,wallEnd],[toe,cap,wallStart],[0,1,0]);
+
+  // A low finished sill meets the existing floor and the foot of the door.
+  // The outer face is behind the concrete tread and below the leaf swing.
+  const inner=bounds(floor).hi[0];
+  thresholds.forEach((leaf,i)=>{
+   const leafBox=bounds(leaf),outer=leafBox.hi[0],top=leafBox.lo[1];
+   const [start,end]=doorGaps[i];
+   scene.addQuad(skirt,[outer,cap,start],[outer,top,start],[outer,top,end],[outer,cap,end],[1,0,0]);
+   scene.addQuad(skirt,[inner,top,start],[inner,top,end],[outer,top,end],[outer,top,start],[0,1,0]);
+  });
  }
  add('EX-A-HOPE-PHOTO-REAR-SKIRT',skirt,'#302f29',2);
 
@@ -110,6 +132,53 @@
   const unit=normal.map(v=>v/length);
   raw.push(...a,...unit,...b,...unit,...c,...unit);
  }
+
+ // The front and oblique photos show a single broad approach for the
+ // adjoining doors and a separate, narrower one at the Baby classroom.
+ function fitCourtyardApproaches(){
+  const mesh=find('EX-A-V25-VERANDA-ACCESS-APRONS');
+  const entrances=[0,1,2].map(i=>find('EX-A-V21-FRONT-DOOR-'+i+'-MINT-REVEALS'));
+  if(!mesh||entrances.some(door=>!door))return null;
+
+  const slab=bounds(mesh);
+  let outerLevel=-Infinity;
+  for(let i=0;i<mesh.raw.length;i+=6){
+   if(Math.abs(mesh.raw[i]-slab.lo[0])<.001&&mesh.raw[i+4]>.9){
+    outerLevel=Math.max(outerLevel,mesh.raw[i+1]);
+   }
+  }
+  if(!Number.isFinite(outerLevel)||slab.lo[0]>=frontX||slab.hi[0]<frontX)return null;
+
+  const raw=[],approaches=[];
+  for(const doors of [[entrances[0],entrances[1]],[entrances[2]]]){
+   const sides=doors.map(bounds);
+   const near=Math.min(...sides.map(door=>door.lo[2]));
+   const far=Math.max(...sides.map(door=>door.hi[2]));
+   const projection=slab.lo[0];
+   // Keep the inherited flare and X/height anchors. Use the reveals only
+   // to place each approach and distinguish the different widths.
+   const shoulder=.15,flare=.25;
+   const top=[[slab.hi[0],slab.hi[1],near-shoulder],
+    [projection,outerLevel,near-shoulder-flare],
+    [projection,outerLevel,far+shoulder+flare],
+    [slab.hi[0],slab.hi[1],far+shoulder]];
+   const low=top.map(([x,,z])=>[x,groundY,z]);
+   topTriangle(raw,top[0],top[1],top[2]);
+   topTriangle(raw,top[0],top[2],top[3]);
+   scene.addQuad(raw,low[3],low[2],low[1],low[0],[0,-1,0]);
+   top.forEach((p,i)=>{
+    const j=(i+1)%top.length,q=top[j];
+    const dx=q[0]-p[0],dz=q[2]-p[2],length=Math.hypot(dx,dz);
+    scene.addQuad(raw,p,low[i],low[j],q,[-dz/length,0,dx/length]);
+   });
+   approaches.push({doors:doors.map(door=>door.id),top});
+  }
+  scene.replaceMesh(mesh,raw);
+  delete mesh.pickBounds;
+  return {mesh:mesh.id,sources:['a','oct26_a_overview','oct26_a_corner'],approaches};
+ }
+ const courtyardApproaches=fitCourtyardApproaches();
+
  const outerNear=[frontX,frontY,nearZ],outerPorch=[frontX,frontY,porchZ],outerEnd=[frontX,frontY,officeEndZ];
  const innerNear=[innerX,frontY,nearZ],innerPorch=[innerX,porchY,porchZ],innerEnd=[innerX,porchY,officeEndZ];
  const apronRaw=[];
@@ -273,7 +342,7 @@
  const rearPaint=rearFrame();
  root.hopePhotoFinalBlockA={
   sources:['aRear','oct26_a_baby','oct26_a_middle','nursery76','wa27_0028','p_0518_0061','p_0518_0066','p_0518_0069','oct26_a_oblique','oct26_a_overview','office','p_0520_0049','p_0520_0053','p_0520_0070'],
-  created,doorGaps,accessGaps,walk:walk.id,plants,apron,rearContext,rearPaint,
+  created,doorGaps,accessGaps,walk:walk.id,plants,apron,courtyardApproaches,rearContext,rearPaint,
   remaining:'Roof and tank offsets, rear yard extent and levels remain photo estimates.'
  };
  root.HopeCampusCanopies?.sync();

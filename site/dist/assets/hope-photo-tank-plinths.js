@@ -121,20 +121,52 @@
   const point=(offset,y)=>[centre[0]+dx*(radius+offset),y,centre[2]+dz*(radius+offset)];
   const y=seat+.074, end=spout?y-.012:y-.005, axis=point(length,end);
   const tube=(points,r)=>scene.v17TubeRaw(points,r,12);
-  const collar=tube([point(-.015,y),point(.026,y)],.045);
-  const stem=tube([point(.016,y),point(length-.015,end+.002),axis],spout ? .018 : .024);
-  if(spout) stem.push(...tube([axis,point(length+.016,end-.008),point(length+.023,end-.031)],.018));
   const type=(spout?'DRAW-OFF':'LOW-FITTING')+suffix;
-  const color=spout?'#a9aaa2':'#85755f';
-  emit('HOPE-PHOTO-'+tank+'-'+type+'-SOCKET','#655443',9,collar);
-  emit('HOPE-PHOTO-'+tank+'-'+type,color,9,stem);
-  if (!spout && tank==='RT03') {
-   const stemTop=point(.09,y+.045),p=stemTop;
-   const handle=tube([point(.09,y+.008),stemTop],.013);
-   handle.push(...tube([[p[0]-.039*dz,p[1],p[2]+.039*dx],[p[0]+.039*dz,p[1],p[2]-.039*dx]],.012));
-   emit('HOPE-PHOTO-RT03-LOW-FITTING-HANDLE','#805f48',9,handle);
+  const id='HOPE-PHOTO-'+tank+'-'+type;
+  const part=(suffix,color,raw)=>emit(id+suffix,color,9,raw).id;
+  part('-SOCKET','#655443',tube([point(-.015,y),point(.026,y)],.045));
+  function openLip(raw,tip,outer,inner) {
+   const ring=(angle,r,height=0)=>[tip[0]+r*Math.cos(angle),tip[1]+height,tip[2]+r*Math.sin(angle)];
+   for(let i=0;i<12;i++){
+    const angle=a+i*full/12,next=a+(i+1)*full/12;
+    const p=ring(angle,inner),q=ring(next,inner);
+    scene.addQuad(raw,ring(angle,outer),ring(next,outer),q,p,[0,-1,0]);
+    const inward=normal((angle+next)/2).map(v=>-v);
+    scene.addQuad(raw,p,q,ring(next,inner,.010),ring(angle,inner,.010),inward);
+   }
   }
-  outlets.push({tank,type,bearing,seat,shellRadius:radius,length,photos});
+  let assembly;
+  if(tank==='RT02'){
+   // Both October storage views distinguish the pale sleeve, a reduced
+   // metal joint, and the downturned tip beyond the concrete edge.
+   const joint=length*.67;
+   part('','#c2c0af',tube([point(.018,y),point(joint,y-.008)],.018));
+   const coupling=part('-COUPLING','#888070',tube([point(joint-.018,y-.007),point(joint+.023,y-.009)],.024));
+   const tip=point(length+.021,end-.043);
+   const bend=tube([point(joint+.019,y-.009),axis,point(length+.015,end-.010),
+    point(length+.021,end-.025),tip],.013);
+   openLip(bend,tip,.013,.008);
+   assembly={coupling,spout:part('-ELBOW','#aaa18d',bend),tip};
+  }else if(tank==='RT03'){
+   // The May and October views show the same short metal tap and
+   // rust-red top handle. Its detailed casting profile is estimated.
+   const stem=tube([point(.019,y),point(.113,y-.004)],.019);
+   stem.push(...tube([point(.056,y),point(.092,y)],.027));
+   part('','#aba18a',stem);
+   const tip=point(length,end-.031);
+   const bend=tube([point(.106,y-.004),point(.135,end-.005),point(length,end-.018),tip],.014);
+   openLip(bend,tip,.014,.008);
+   const hub=point(.074,y+.050);
+   const handle=tube([point(.074,y+.016),hub],.012);
+   const grip=(d,rad)=>[hub[0]-dz*d+dx*rad,hub[1]+.004,hub[2]+dx*d+dz*rad];
+   handle.push(...tube([grip(-.040,0),grip(-.025,-.006),grip(.019,-.006),grip(.036,0)],.012));
+   assembly={handle:part('-HANDLE','#964f3d',handle),spout:part('-ELBOW','#8f7b5e',bend),tip};
+  }else{
+   const stem=tube([point(.016,y),point(length-.015,end+.002),axis],spout?.018:.024);
+   if(spout) stem.push(...tube([axis,point(length+.016,end-.008),point(length+.023,end-.031)],.018));
+   part('',spout?'#a9aaa2':'#85755f',stem);
+  }
+  outlets.push({tank,type,bearing,seat,shellRadius:radius,length,photos,assembly});
   return true;
  }
  // A long pale pipe and a separate short fitting appear together in the
