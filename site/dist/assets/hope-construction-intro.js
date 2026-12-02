@@ -155,8 +155,10 @@
  function enter(next) {
   const weather = root.HopeIntroWeather, airflow = root.HopeIntroAirflow, life = root.HopeIntroLife;
   const navigation = root.hopeCampusNavigation;
-  if (next === 'construction') {
-   if (!visitorCamera && navigation.frameIntro({cut:false, building:true})) cameraShot = 'construction';
+  if (next === 'build-title' || next === 'construction') {
+   // Settle on the empty site before the foundations appear, then hold the
+   // same framing while the three classrooms rise. Slow frames may skip the title.
+   if (!visitorCamera && cameraShot !== 'construction' && navigation.focusIntroExtension?.({includeTank:false})) cameraShot = 'construction';
   } else if (next === 'life' || next === 'overview') {
    restore(airflow);
    restore(weather);
@@ -332,7 +334,9 @@
  root.addEventListener('hashchange', () => end(false));
  root.addEventListener('pagehide', () => end(false));
  root.addEventListener('resize', () => {
-  if (active && !visitorCamera && captions[phase]) root.hopeCampusNavigation.frameIntro({cut:true});
+  if (!active || visitorCamera) return;
+  if (cameraShot === 'construction' || cameraShot === 'extension') root.hopeCampusNavigation.focusIntroExtension?.({includeTank:cameraShot === 'extension'});
+  else if (phase === 'existing') root.hopeCampusNavigation.frameIntro({cut:true});
  });
  doc.addEventListener('visibilitychange', () => {
   if (doc.hidden) stopFrame();

@@ -18524,6 +18524,12 @@ window.hopeCampusNavigation={
   window.hopePlanningOptions.setOption(choice==='existing'?'existing':'B');state.existing=true;state.proposed=choice!=='existing';state.roof=true;state.roofNew=true;section.enabled=false;v8Only=false;
   v15SyncLayers();syncCompare();root.classList.add('panels-closed');select('campus');goView(choice==='existing'?'overview':'extension');redrawNow();v8Wake();return true;
  },
+ // Compare the actual site and the proposed block without moving the camera.
+ compareExtension(){
+  if(activeCameraKey!=='extension'||nav.mode!=='orbit'||window.hopeTDOutdoor?.get().enabled)return false;
+  window.hopePlanningOptions.setOption(state.proposed?'existing':'B');
+  select('campus');v15SyncLayers();redrawNow();v8Wake();return true;
+ },
  view(key){if(!views[key])return false;window.hopeSchoolTour?.stop();stopV8Tour();goView(key);redrawNow();v8Wake();return true;},
  frameIntro({cut=true,building=false}={}){
   const width=canvas.clientWidth,height=canvas.clientHeight;if(!width||!height)return false;
@@ -18549,12 +18555,12 @@ window.hopeCampusNavigation={
   const tangent=hopePhoneSimulationActive()&&aspect<1.20&&halfY<=Math.tan(52*Math.PI/180)?halfY*Math.max(.1,aspect)/1.20:halfY;
   return moveIntroCamera({yaw,el,dist,t},{cut,fov:2*Math.atan(tangent)*180/Math.PI,duration:building?1650:900});
  },
- focusIntroExtension(){
+ focusIntroExtension({includeTank=true}={}){
   const width=canvas.clientWidth,height=canvas.clientHeight;
   const proposal=pickFootprints.find(([key])=>key==='proposal')?.[1];
   if(!width||!height||!proposal)return false;
   const [x0,x1,z0,z1]=proposal, tank=entities.rt01?.pos;
-  const left=tank?Math.min(x0,tank[0]-1.4):x0;
+  const left=includeTank&&tank?Math.min(x0,tank[0]-1.4):x0;
   const yaw=-2.39,el=.82,t=[(left+x1)/2,1.85,(z0+z1)/2+.75];
   const sy=Math.sin(yaw),cy=Math.cos(yaw),se=Math.sin(el),ce=Math.cos(el);
   const aspect=width/height, lens=hopeViewHalfTangent(v15LensFov,aspect);
@@ -19389,9 +19395,9 @@ window.hopePhotoPlacesBridge = (() => {
 })();
 
 })();</script>
-<script type="application/x-hope-lazy" data-hope-group="language" data-hope-src="assets/hope-de.js?rev=veranda-corner-47"></script>
-<script type="application/x-hope-lazy" data-hope-group="language-es" data-hope-src="assets/hope-es.js?rev=veranda-corner-47"></script>
-<script type="application/x-hope-lazy" data-hope-group="language-fr" data-hope-src="assets/hope-fr.js?rev=veranda-corner-47"></script>
+<script type="application/x-hope-lazy" data-hope-group="language" data-hope-src="assets/hope-de.js?rev=extension-compare-48"></script>
+<script type="application/x-hope-lazy" data-hope-group="language-es" data-hope-src="assets/hope-es.js?rev=extension-compare-48"></script>
+<script type="application/x-hope-lazy" data-hope-group="language-fr" data-hope-src="assets/hope-fr.js?rev=extension-compare-48"></script>
 <script defer src="assets/hope-language.js?rev=text-fit-1"></script>
 <script defer src="assets/hope-sun-shadow-fallback-v124.js?rev=construction-depth-1"></script>
 <script defer src="assets/hope-cpu-visibility-v126.js?rev=construction-region-1"></script>
@@ -19506,7 +19512,7 @@ window.hopePhotoPlacesBridge = (() => {
 <script defer src="assets/hope-guided-visit-v134.js?rev=tc-ltd"></script>
 <link rel="stylesheet" href="assets/hope-visual-clarity-v134.css">
 <script defer src="assets/hope-visual-clarity-v134.js?rev=136-de-en"></script>
-<link rel="stylesheet" href="assets/hope-simple-viewer-v134.css?rev=fullscreen-opening">
+<link rel="stylesheet" href="assets/hope-simple-viewer-v134.css?rev=extension-compare-48">
 <style>
 /* Keep the renderer, its hit targets and the projected campus labels in the
    same rectangle as the unobscured phone scene. Sheets live outside #main. */
@@ -19521,8 +19527,8 @@ body.hopePhoneSim #main #view{touch-action:none;overscroll-behavior:contain}
 <script defer src="assets/hope-intro-weather.js?rev=tour-simulation-handoffs"></script>
 <script defer src="assets/hope-intro-airflow.js"></script>
 <script defer src="assets/hope-intro-life.js"></script>
-<script defer src="assets/hope-construction-intro.js?rev=fullscreen-opening"></script>
-<script defer src="assets/hope-simple-viewer-v134.js?rev=model-progress"></script>
+<script defer src="assets/hope-construction-intro.js?rev=extension-compare-48"></script>
+<script defer src="assets/hope-simple-viewer-v134.js?rev=extension-compare-48"></script>
 <link rel="stylesheet" href="assets/hope-school-tour.css?rev=tour-simulation-handoffs">
 <script defer src="assets/hope-school-tour.js?rev=tour-simulation-handoffs"></script>
 <script defer src="assets/hope-school-tour-ui.js?rev=tour-simulation-handoffs"></script>

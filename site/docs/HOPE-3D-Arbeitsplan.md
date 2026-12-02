@@ -4,7 +4,9 @@ Ziel ist ein möglichst originalgetreues Modell der bestehenden Schule in Ngaram
 
 ## Aktueller Stand
 
-**Version 308 · Runde 47.** Die Ansicht der Verandaecke von Block A ist mit 13 Bildpunkten kalibriert und an 13 weiteren kontrolliert. Der Betonsockel von RT02 zeigt die in zwei Oktoberaufnahmen sichtbare dunkle Verwitterung rechts vom Auslauf. [Verandaecke mit dem Original vergleichen](https://hope-nyo-campus-3d.cyrilrhyner.chatgpt.site/?align=oct26_a_corner&lang=de)
+**Version 309 · Runde 48.** Der Einstieg zeigt den Bauplatz vor dem Aufbau der drei Klassenzimmer. Im [Neubauvergleich](https://hope-nyo-campus-3d.cyrilrhyner.chatgpt.site/?view=extension&lang=de) lässt sich der Entwurf aus derselben Perspektive ein- und ausblenden. Die [Projektübersicht](https://hope-nyo-campus-3d.cyrilrhyner.chatgpt.site/project.html?lang=de) nennt die geplanten 138 Plätze.
+
+**Fotoabgleich aus Runde 47.** Die Ansicht der Verandaecke von Block A ist mit 13 Bildpunkten kalibriert und an 13 weiteren kontrolliert. Der Betonsockel von RT02 zeigt die in zwei Oktoberaufnahmen sichtbare dunkle Verwitterung rechts vom Auslauf. [Verandaecke mit dem Original vergleichen](https://hope-nyo-campus-3d.cyrilrhyner.chatgpt.site/?align=oct26_a_corner&lang=de)
 
 Alle 18 Arbeitspakete des digitalen Modells sind seit Version 297 abgeschlossen. Die verwendeten Modellmasse und die ausstehenden Kontrollmessungen zu den Regenwassertanks und Dachkanten stehen in der [Fortschrittsübersicht](https://hope-nyo-campus-3d.cyrilrhyner.chatgpt.site/arbeitsfortschritt.html).
 
@@ -218,3 +220,9 @@ Zwölf der 13 unabhängigen Kontrollpunkte treffen das Foto genauer. Die obere l
 In den beiden Oktoberaufnahmen von RT02 ist der Betonsockel rechts vom Auslauf dunkler und olivfarben. Dieses Muster hat im Schnellmodus und in voller Qualität dieselbe Ausrichtung. Für die verdeckte Rückseite ist neutrales Betonkorn angenommen. [RT02 mit der Nahaufnahme vergleichen](https://hope-nyo-campus-3d.cyrilrhyner.chatgpt.site/?align=oct26_storage_tank&lang=de)
 
 Stand 18 von 18 Modellpaketen und 65 von 78 bestätigten Fotoansichten. Als Nächstes die Höhe und den Überstand der unteren blauen Vordachkante von Block A im Hofbild und im Foto vom Durchgang zum Lager vergleichen.
+
+## Runde 48 · Neubauvergleich und Vordach von Block A · 30.11.2026
+
+Die Eröffnungssequenz zeigt den freien Bauplatz und den Aufbau aus demselben Blickwinkel. Sechs Bildschirmformate, der Wechsel zum Regenabschnitt und die Kamerasteuerung wurden mit Modelltests geprüft. Von der Projektübersicht aus öffnet sich der Neubau direkt. Im Browser liessen sich die drei Klassenräume in der gleichen Ansicht aus- und wieder einblenden. Der Entwurf bietet 46 Plätze pro Klassenraum, insgesamt 138.
+
+Bei der unteren blauen Vordachkante rechts am Durchgang zum Lager ergeben drei Oktoberfotos unterschiedliche Korrekturen. Als Nächstes am ersten grünen Verandapfosten zwei Randhöhen und den waagrechten Überstand zur Fassadenflucht messen. [Bildpunkte und Befund](qa/round48-block-a-canopy.md). Stand 18 von 18 Modellpaketen und 65 von 78 bestätigten Fotoansichten.

@@ -1,5 +1,7 @@
 /* German display strings for the NYO campus. Keys are the English source labels. */
 window.hopeGermanLabels = Object.freeze({
+  "Show school today": "Schule heute zeigen",
+  "Show planned classrooms": "Geplante Klassenzimmer zeigen",
   "The red line is an approximate planning reference based on the adjusted parcel plan. The blue fence and gate follow the campus photos and marked views.": "Die rote Prüflinie wurde aus dem angepassten Parzellenplan abgeleitet. Der blaue Zaun und das Tor folgen den Fotos und Markierungen.",
   "The fence and gate follow the annotated campus view near RT01. The red line shows the parcel plan used for reference.": "Bei RT01 folgen Zaun und Tor der eingezeichneten Linie. Die rote Linie zeigt den Parzellenplan als Referenz.",
   "In this May comparison, the two foreground fence sections are hidden so you can see RT01 and the classroom wall.": "Für diesen Mai-Vergleich sind die beiden vorderen Zaunabschnitte ausgeblendet. So siehst du RT01 und die Klassenraumfassade.",
