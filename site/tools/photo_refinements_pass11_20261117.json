@@ -1,0 +1,250 @@
+{
+  "p_0515_0052": {
+    "reviewed": true,
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "p_0515_0052",
+      "photoSha256": "590a3574b5cd3c64ce459891e39f06268b9e681bb8e2723c449028b44f380535",
+      "photoTitle": "Block B corner / gutter · 0515-0052",
+      "eye": [
+        -13.149447692784994,
+        1.2687550958934957,
+        53.17817853126182
+      ],
+      "yaw": 0.1002947223342332,
+      "el": -0.0006175631052701483,
+      "dist": 6.494812605082783,
+      "fovDeg": 46,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-25T18:59:26.518Z",
+      "updatedAt": "2026-10-29T15:15:50.220Z",
+      "photoAspect": 2.1658206429780034,
+      "viewport": {
+        "width": 2058,
+        "height": 950
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "590a3574b5cd3c64ce459891e39f06268b9e681bb8e2723c449028b44f380535",
+    "candidatePose": {
+      "eye": [
+        -14.500266672687987,
+        1.0000000000000002,
+        48.44618630974822
+      ],
+      "yaw": -0.2922959640341296,
+      "el": -0.14888575089726583,
+      "fovDeg": 38.516376689239266,
+      "rollDeg": 0.5512865041987909,
+      "dist": 6.494812605082783,
+      "geometryFrame": "V33"
+    },
+    "notes": "Kitchen corner and collector reviewed from a clear exterior camera. Exact source IMG-20260515-WA0052.jpg is already identified by the user-marked kitchen collector and boundary-planting provenance; the legacy Block B caption was incorrect. Cropped brick/mint corner, canopy tip, slender support and visible collector now frame reasonably together. Eye height, pier/roof proportions, vegetation and pipe fittings remain approximate. Original photo and raw camera are retained.",
+    "review": {
+      "date": "2026-11-17",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "quality": "good",
+      "priorQuality": "needs_work",
+      "method": "Native equal-size whole-frame comparison, independently reviewed. Useful approximate positioning, not a surveyed or pixel-perfect match.",
+      "screenshot": "docs/qa/corner52-kitchen-pass11.jpg",
+      "basis": [
+        "Existing exact-source kitchen attribution in V57 collector and boundary planting",
+        "Cropped near wall/mint corner",
+        "Canopy tip and slender support top/base",
+        "Useful unobstructed exterior camera"
+      ],
+      "limits": [
+        "Eye height of about1m is estimated, not surveyed.",
+        "Exact green-pier width, roof/collector level and vegetation differ.",
+        "No unique brick homography was obtained; subject attribution rests on existing user-marked source provenance."
+      ]
+    },
+    "fitEvidence": {
+      "report": "tools/pass11_b_corner_review.json",
+      "standardProjection": false,
+      "modelGeometryChanged": false
+    }
+  },
+  "p_0518_0057": {
+    "reviewed": true,
+    "originalRecord": {
+      "photoKey": "p_0518_0057",
+      "photoSha256": "73e21667034b02bb0bc22732b1dc1de0e08f9e33b60af20c98be1f3cef2a8ca9",
+      "photoTitle": "Block B office end / RT-01 · 0518-0057",
+      "eye": [
+        9.855049545768294,
+        2.075845564739503,
+        0.7318719829581628
+      ],
+      "yaw": -2.4429450728574746,
+      "el": 0.004377071447360538,
+      "dist": 17.327980097333352,
+      "fovDeg": 60,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-25T19:11:04.824Z",
+      "updatedAt": "2026-10-25T19:11:04.825Z",
+      "photoAspect": 2.1658206429780034,
+      "viewport": {
+        "width": 374,
+        "height": 173
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "73e21667034b02bb0bc22732b1dc1de0e08f9e33b60af20c98be1f3cef2a8ca9",
+    "candidatePose": {
+      "eye": [
+        9.65390234956012,
+        1.2334539096589037,
+        4.200000000000001
+      ],
+      "yaw": -2.1736340063723207,
+      "el": -0.15731795528068204,
+      "fovDeg": 55.37829265056294,
+      "rollDeg": -1.4136908852114396,
+      "dist": 17.327980097333352,
+      "geometryFrame": "V33"
+    },
+    "notes": "Clear inside-boundary view of the identified Block B entrance/office end and adjacent RT01. Near green recessed face, end-wall corner, long veranda and right-edge tank now occupy reasonable corresponding parts of the frame. The camera clears the boundary fence and foreground trunk by position; no vegetation or fence was hidden. Main roof/canopy proportions remain different, with roof apex about8–10% image-height low. Original photo and raw camera are retained.",
+    "review": {
+      "date": "2026-11-17",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "quality": "good",
+      "priorQuality": "needs_work",
+      "method": "Native equal-size whole-frame comparison, independently reviewed. Useful approximate positioning, not a surveyed or pixel-perfect match.",
+      "screenshot": "docs/qa/b57-clear-boundary-pass11.jpg",
+      "basis": [
+        "Correct green recessed entrance/office face and brick end",
+        "Clear physical eye inside the boundary",
+        "Near corner within about2–3% frame width",
+        "Tank position/width within about3–4% frame width"
+      ],
+      "limits": [
+        "Main roof apex/fascia remains about8–10% image-height below source.",
+        "Lower canopy, windows and end-wall proportions differ.",
+        "Useful approximate camera; exact coordinates and dimensions are not surveyed."
+      ]
+    },
+    "fitEvidence": {
+      "report": "tools/pass11_b_corner_review.json",
+      "standardProjection": false,
+      "modelGeometryChanged": false
+    }
+  },
+  "wa27_0021": {
+    "reviewed": true,
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "wa27_0021",
+      "photoSha256": "ff79e8ce34519ad0b3c63e74b9874f3d674c17f36cd08a10075ceb0f7622ab05",
+      "photoTitle": "Current kitchen · blue doors",
+      "eye": [
+        -14.009224318619225,
+        2.132643872621942,
+        41.23773250646852
+      ],
+      "yaw": -2.0302054078145204,
+      "el": 0.04837952388786371,
+      "dist": 8.946195761147592,
+      "fovDeg": 75,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T15:44:57.608Z",
+      "updatedAt": "2026-10-28T15:44:57.609Z",
+      "photoAspect": 0.75,
+      "viewport": {
+        "width": 784,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "ff79e8ce34519ad0b3c63e74b9874f3d674c17f36cd08a10075ceb0f7622ab05",
+    "candidatePose": {
+      "geometryFrame": "V33",
+      "eye": [
+        -11.46076209534249,
+        1.4878793726739634,
+        42.75626082365871
+      ],
+      "yaw": -1.7654949248208824,
+      "el": -0.10357098990643969,
+      "fovDeg": 80.47877074216728,
+      "rollDeg": -4.999999999999999,
+      "dist": 8.946195761147592
+    },
+    "notes": "Clearer provisional view from the photographed front/left kitchen side, using the current actual roof vertices. The camera clears most foreground banana obstruction without moving the user-positioned planting. Door, canopy, window and support-post proportions still differ, so this view remains needs_work and is not counted as good. Original photo and raw camera remain available.",
+    "review": {
+      "date": "2026-11-17",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "quality": "needs_work",
+      "priorQuality": "needs_work",
+      "screenshot": "docs/qa/kitchen21-current-roof-pass11.jpg",
+      "limits": [
+        "Door/window, canopy and support-post positions still disagree.",
+        "Roll near−5degrees is an estimate.",
+        "No post, bracket, opening, roof or planting relocation was justified."
+      ]
+    },
+    "fitEvidence": {
+      "report": "tools/pass11_kitchen_front_review.json",
+      "standardProjection": false,
+      "actualCurrentRoofVertices": true,
+      "modelGeometryChanged": false
+    }
+  }
+}

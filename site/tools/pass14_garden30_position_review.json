@@ -1,0 +1,237 @@
+{
+  "date": "2026-11-17",
+  "pass": 14,
+  "photoKey": "wa27_0025",
+  "source_sha256": "23f96cfae56dc6ca2b2dca9f869bafe1b8b49c5ee61831078c0225356512c35d",
+  "source_dimensions": [
+    1200,
+    1600
+  ],
+  "method": "Hand-estimated office/window/door and brick end reference points projected from inherited current model geometry. Source marks and their geometric correspondences are approximate, especially brick end edges and heights; this is comparative evidence, not a survey. Optimization adjusts yaw and elevation only with fixed eye, FOV and roll.",
+  "published_pose": {
+    "eye": [
+      44.8,
+      1.65,
+      39.0
+    ],
+    "yaw": -1.3962634015954636,
+    "el": -0.2617993877991494,
+    "fovDeg": 120.0,
+    "rollDeg": 0.0,
+    "dist": 22.02123315692037,
+    "geometryFrame": "V33"
+  },
+  "trial_pose": {
+    "eye": [
+      44.8,
+      1.65,
+      39.0
+    ],
+    "yaw": -1.6984364185445306,
+    "el": -0.2662463199404986,
+    "fovDeg": 120.0,
+    "rollDeg": 0.0,
+    "dist": 22.02123315692037,
+    "geometryFrame": "V33"
+  },
+  "anchors": [
+    {
+      "name": "brick wall near upper",
+      "world_m": [
+        52.533709,
+        3.89,
+        37.5
+      ],
+      "source_px_approx": [
+        780,
+        855
+      ],
+      "published_projection_px": [
+        607.5738824887645,
+        792.9467950700162
+      ],
+      "trial_projection_px": [
+        746.2889023903999,
+        788.5776268599006
+      ]
+    },
+    {
+      "name": "brick wall far upper",
+      "world_m": [
+        55.925709,
+        3.89,
+        37.5
+      ],
+      "source_px_approx": [
+        700,
+        867
+      ],
+      "published_projection_px": [
+        581.5992598234996,
+        829.9244822880884
+      ],
+      "trial_projection_px": [
+        721.3690421110206,
+        828.9284692468135
+      ]
+    },
+    {
+      "name": "brick wall near base",
+      "world_m": [
+        52.533709,
+        0.135,
+        37.5
+      ],
+      "source_px_approx": [
+        780,
+        955
+      ],
+      "published_projection_px": [
+        608.5939220030177,
+        1024.1504356454784
+      ],
+      "trial_projection_px": [
+        767.4883482294156,
+        1032.350134514723
+      ]
+    },
+    {
+      "name": "brick wall far base",
+      "world_m": [
+        55.925709,
+        0.135,
+        37.5
+      ],
+      "source_px_approx": [
+        700,
+        954
+      ],
+      "published_projection_px": [
+        579.8867887902403,
+        993.1317547214456
+      ],
+      "trial_projection_px": [
+        733.2843972216741,
+        998.0368867405143
+      ]
+    },
+    {
+      "name": "office window left head",
+      "world_m": [
+        55.925709,
+        2.345,
+        36.865
+      ],
+      "source_px_approx": [
+        795,
+        906
+      ],
+      "published_projection_px": [
+        607.0854193256815,
+        893.8781556426748
+      ],
+      "trial_projection_px": [
+        754.4634600489921,
+        894.4769395959137
+      ]
+    },
+    {
+      "name": "office window right head",
+      "world_m": [
+        55.925709,
+        2.345,
+        35.705
+      ],
+      "source_px_approx": [
+        825,
+        906
+      ],
+      "published_projection_px": [
+        653.5919115688912,
+        894.3919586273635
+      ],
+      "trial_projection_px": [
+        807.5520836485845,
+        894.0466440807576
+      ]
+    },
+    {
+      "name": "office door left head",
+      "world_m": [
+        55.925709,
+        2.365,
+        34.985
+      ],
+      "source_px_approx": [
+        837,
+        903
+      ],
+      "published_projection_px": [
+        681.6251618464314,
+        893.8793906365754
+      ],
+      "trial_projection_px": [
+        841.116931348163,
+        892.8640934731515
+      ]
+    },
+    {
+      "name": "office door right head",
+      "world_m": [
+        55.925709,
+        2.365,
+        34.135
+      ],
+      "source_px_approx": [
+        857,
+        903
+      ],
+      "published_projection_px": [
+        713.9959273310786,
+        894.2471422801857
+      ],
+      "trial_projection_px": [
+        881.614372285274,
+        892.5265680052021
+      ]
+    }
+  ],
+  "rms_component_pixels_published": 114.24223466452497,
+  "rms_component_pixels_trial": 35.08888777316951,
+  "visibility": {
+    "office_window_representative_m": [
+      55.925709,
+      1.7,
+      36.3
+    ],
+    "A_end_z_m": 37.5,
+    "ray_at_A_end_m": [
+      50.980949444444434,
+      1.6777777777777776,
+      37.5
+    ],
+    "A_end_wall_x_m": [
+      52.533709,
+      55.925709
+    ],
+    "t01_roof_box_xz_m": [
+      33.830856,
+      36.685532,
+      43.830856,
+      42.085529
+    ],
+    "eye_is_east_of_t01_max_x": true,
+    "limitation": "Line checks are representative; actual whole-frame view required."
+  },
+  "native_review": {
+    "result": "provisional improvement",
+    "source_left_building_displacement_before_px": -47,
+    "source_left_building_displacement_after_px": 12,
+    "comparison_frame_width_px": 524,
+    "screenshot": "docs/qa/garden30-trial-pass14.jpg",
+    "notes": "The horizontal framing is clearer, but the model end-wall/building remains larger than the source and RT03/foliage composition differs."
+  },
+  "quality": "needs_work",
+  "good_count_changed": false,
+  "decision": "Camera-only provisional trial. Do not classify as good based on these approximate anchors. Preserve original record and all site geometry; user-positioned planting and water tanks are not changed."
+}

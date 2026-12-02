@@ -1,0 +1,58 @@
+{
+  "pass": true,
+  "closedBuffersExact": true,
+  "apertureUnchanged": true,
+  "estimatedOpenAngleDeg": -88,
+  "leaves": {
+    "L": {
+      "hinge": [
+        -6.71999979019165,
+        45.084999084472656
+      ],
+      "closedBounds": [
+        -6.71999979019165,
+        0.029999999329447746,
+        45.04999923706055,
+        -5.840000152587891,
+        2.1500000953674316,
+        45.119998931884766
+      ],
+      "openBounds": [
+        -6.754978179931641,
+        0.029999999329447746,
+        44.204315185546875,
+        -6.6543097496032715,
+        2.1500000953674316,
+        45.086219787597656
+      ]
+    },
+    "R": {
+      "hinge": [
+        -4.920000076293945,
+        45.084999084472656
+      ],
+      "closedBounds": [
+        -5.800000190734863,
+        0.029999999329447746,
+        45.04999923706055,
+        -4.920000076293945,
+        2.1500000953674316,
+        45.119998931884766
+      ],
+      "openBounds": [
+        -4.985690116882324,
+        0.029999999329447746,
+        45.083778381347656,
+        -4.885021686553955,
+        2.1500000953674316,
+        45.96568298339844
+      ]
+    }
+  },
+  "rigidNormalsAndWindingPreserved": true,
+  "closedAndOpenCollision": true,
+  "openCentreClear": true,
+  "unrelatedBarriersUnchanged": true,
+  "photoExitAndManualChoice": true,
+  "savedCamerasAndPhotoPreserved": true
+}

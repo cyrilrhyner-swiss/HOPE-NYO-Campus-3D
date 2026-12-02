@@ -1,0 +1,333 @@
+{
+  "pass": 12,
+  "date": "2026-11-17",
+  "scope": "Read-only source identity and projective-ordering audit; no camera fitting or application mutation.",
+  "sources": {
+    "p_0515_0039": {
+      "file": "assets/media/bd7c33ef53f42c2b2ddfbbda2dd604cf24079814736f6fa285a97884562d847c.jpg",
+      "sha256": "bd7c33ef53f42c2b2ddfbbda2dd604cf24079814736f6fa285a97884562d847c",
+      "observations": [
+        "Same main entrance as0043: exposed-rebar concretepiers, bare tall wooden pole immediately left of leftpier, same blue fenceposts and same rounded near-B tree.",
+        "SourceBfront long veranda is visible at right; the near green recessed end/highroof corner continues beyond rightcrop. The mainroof and canopy lines intersect crop and must not be treated as observed endpoint corners.",
+        "Left gatepier centre approximately[1583,1148] atbase, right gatepier centreapproximately[2340,1168]. The Bnearend is not visible as a complete corner insideframe."
+      ],
+      "approximatePixelAnchors": {
+        "gateLeftTop": [
+          1580,
+          780
+        ],
+        "gateLeftBase": [
+          1588,
+          1148
+        ],
+        "gateRightTop": [
+          2320,
+          780
+        ],
+        "gateRightBase": [
+          2340,
+          1168
+        ],
+        "BfarHighRoofTip": [
+          1686,
+          768
+        ],
+        "BfarCanopyOuterTip": [
+          1614,
+          834
+        ]
+      },
+      "sourceSize": [
+        2560,
+        1182
+      ]
+    },
+    "p_0515_0043": {
+      "file": "assets/media/5f9656eeaa1660653a81bec91053dfc691a25fa5f62632480f1fd8fabdbe5ea6.jpg",
+      "sha256": "5f9656eeaa1660653a81bec91053dfc691a25fa5f62632480f1fd8fabdbe5ea6",
+      "observations": [
+        "Same mainentrance and Bfront as0039, with more of the near Bgreenrecess/brickend visible. The highroof/greenpillar/lowcanopy relationship matches the entranceend inMay18-0057.",
+        "Bnear highroof corner and mintcorner base are well RIGHT of the right concretegatepier. This is not a generic-tree identity inference.",
+        "The two blue rooflevels are genuinely distinct; no evidence supports swapping mainroof with lowercanopy or flattening them."
+      ],
+      "approximatePixelAnchors": {
+        "gateLeftTop": [
+          1495,
+          713
+        ],
+        "gateLeftBase": [
+          1497,
+          940
+        ],
+        "gateRightTop": [
+          1934,
+          709
+        ],
+        "gateRightBase": [
+          1957,
+          950
+        ],
+        "BnearHighRoofCorner": [
+          2308,
+          500
+        ],
+        "BnearMintCornerBase": [
+          2370,
+          887
+        ]
+      },
+      "sourceSize": [
+        2560,
+        1182
+      ]
+    }
+  },
+  "comparisonReference": {
+    "key": "p_0518_0057",
+    "file": "assets/media/73e21667034b02bb0bc22732b1dc1de0e08f9e33b60af20c98be1f3cef2a8ca9.jpg",
+    "features": [
+      "Near mintpillar supporting high mainroof over greenrecess",
+      "Lower veranda canopy terminates before the near recessed bay",
+      "Long window/doorfront extends to opposite leftend",
+      "Brick shortend and RT01 lie to right in interior-sideview"
+    ]
+  },
+  "identityDecision": "Both references show the modeled mainentrance and Block Bfront/entranceend. No alternative building identity or swapped-rooflandmark hypothesis is supported by the visible architecture.",
+  "newConstraint": {
+    "kind": "Ground-plane bearing ordering",
+    "BnearFrontCornerXZ": [
+      14.55,
+      7.55
+    ],
+    "rightGatePierCentreXZ": [
+      15.155,
+      0.297754
+    ],
+    "cameraRegionForVisibleModeledWestFrontAndOutsideGate": {
+      "eyeXLessThan": 14.55,
+      "eyeZLessThan": 0.297754
+    },
+    "derivation": "For eye(ex,ez) in thatregion, dxB=14.55−ex>0 anddxG=15.155−ex>dxB; dzB=7.55−ez>dzG=.297754−ez>0. Hence dxB/dzB<dxG/dzG. Front-facing pinhole yaw changes preserve horizontal bearingorder while both depths are positive. The campus standard=false projection preserves that +X-to-screenright order near the source headings. Therefore the modeled Bnearfrontcorner lies LEFT of the rightgatepier for the physical camera region.",
+    "source43Order": "Observed Bnear mintcornerbase x≈2370 >rightgatepierbase x≈1957, a difference≈413px (16.1%framewidth). Highroofcorner has same rightwardorder.",
+    "source39Order": "Bnearend/highroofcorner is beyondrightcrop while rightgatepier remains visible aroundx2340; this is again incompatiblewith the expected ordering ifBnearcorner must be left of thatpier.",
+    "heightAndRollLimit": "The algebra is a ground-plane bearing diagnostic. The photographed bases have similar lowheight and the ordering gap is large; ordinary smallroll/tilt or eave-height changes cannot plausiblyexplain it. It is not a proof against extreme/nonphysicalcamera or arbitrary topology changes.",
+    "inference": "A gate-to-B relative set-out/side issue is more likely than a recoverable camera-only error if current facade/entrance mapping is retained. Parent is auditing current boundary/layout provenance; no gate/buildingmove is authorized here."
+  },
+  "recommendation": "Retain needs_work unless current layout provenance or a corrected physical source-side correspondence resolves this ordering conflict. Do not optimize a cropped roofline endpoint as if it were the nearend vertex. Do not force camera across the wall plane merely to fit gate/roofpixelcoordinates.",
+  "limits": [
+    "Manual sourceanchor readings are approximate byabout10–20px, except clear qualitative left/right ordering.",
+    "No unique masonryfeature matching performed; identity rests on shared gate/pole/tree and distinctive Bnearend architecture.",
+    "No originalsourcebytes orrawcalibrationrecords changed.",
+    "No usergeometry, camera defaults, doorstate or qualitycounts changed."
+  ],
+  "independentGoodNeighbourHoldouts": {
+    "p_0515_0071": {
+      "source": "assets/media/549cf80d4623034b7a74ce8b45b7a207d89805829a98098c52ce7569bf230290.jpg",
+      "sourceSha256": "549cf80d4623034b7a74ce8b45b7a207d89805829a98098c52ce7569bf230290",
+      "sourceSize": [
+        2560,
+        1182
+      ],
+      "status": "Alreadygood baseline; ledgerreason: Near building corner and woodland direction match reasonably.",
+      "visibleGateEvidence": [
+        "Two concretepiers at extremeleft: nearestpier cut byleftimageedge; furtherpier bodyapproximatelyx140–240,top≈775,base≈1080.",
+        "Same bare woodenpole aroundx335–390 andsamefloweringbroadleaf treeas39/43.",
+        "NearBbrick/mintcorner dominantatright aroundx2090, narrowcanopytipbehindit. This is a useful gate-to-B holdout, not just unregisteredwoodland."
+      ],
+      "actualRuntimePose": {
+        "geometryFrame": "V33",
+        "photoKey": "p_0515_0071",
+        "photoSha256": "549cf80d4623034b7a74ce8b45b7a207d89805829a98098c52ce7569bf230290",
+        "photoTitle": "Entrance gate / tree · 0515-0071",
+        "eye": [
+          17.6123941299764,
+          1.7687458410064407,
+          4.57632230553045
+        ],
+        "yaw": 1.9471605021674474,
+        "el": -0.008785690477966207,
+        "dist": 6.972126480451307,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-25T19:04:37.182Z",
+        "updatedAt": "2026-11-17T07:41:53.247Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 1200,
+          "height": 800
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "runtimeState": {
+        "saved": {
+          "geometryFrame": "V33",
+          "photoKey": "p_0515_0071",
+          "photoSha256": "549cf80d4623034b7a74ce8b45b7a207d89805829a98098c52ce7569bf230290",
+          "photoTitle": "Entrance gate / tree · 0515-0071",
+          "eye": [
+            17.6123941299764,
+            1.7687458410064407,
+            4.57632230553045
+          ],
+          "yaw": 1.9471605021674474,
+          "el": -0.008785690477966207,
+          "dist": 6.972126480451307,
+          "fovDeg": 46,
+          "rollDeg": 0,
+          "notes": "",
+          "createdAt": "2026-10-25T19:04:37.182Z",
+          "updatedAt": "2026-10-25T19:04:37.183Z",
+          "photoAspect": 2.1658206429780034,
+          "viewport": {
+            "width": 374,
+            "height": 173
+          },
+          "viewState": {
+            "roof": true,
+            "roofA": true,
+            "roofB": true,
+            "roofNew": true,
+            "trees": true,
+            "photo": true,
+            "furniture": true,
+            "tanks": true,
+            "section": {
+              "enabled": false,
+              "axis": "y",
+              "value": 2.4,
+              "reverse": false,
+              "includeSite": false
+            }
+          }
+        },
+        "default": {
+          "view": "boundaryEntranceInside",
+          "entity": "boundary"
+        }
+      },
+      "projectedGateCentresFromFixedActualPose": {
+        "currentX": {
+          "leftTop": [
+            -501.9,
+            525.7
+          ],
+          "leftBase": [
+            -508.5,
+            1110.8
+          ],
+          "rightTop": [
+            -8224.6,
+            75.1
+          ],
+          "rightBase": [
+            -8468.9,
+            4135.2
+          ]
+        },
+        "deltaXMinus4m": {
+          "leftTop": [
+            31.5,
+            559.3
+          ],
+          "leftBase": [
+            28.9,
+            890.5
+          ],
+          "rightTop": [
+            -714.2,
+            518.1
+          ],
+          "rightBase": [
+            -722.3,
+            1160.8
+          ]
+        },
+        "deltaXMinus7mApproximation": "Farleftpier projects aroundx200; near rightpier remains partly/fullyleftofcrop. LargernegativeX is needed for its centre toreachcrop."
+      },
+      "interpretation": "A negative-X gate shift moves visible gate geometry toward the sourceleftedge from the current severelyoffleft projections, so this existinggoodphoto does not immediately oppose that direction. It does NOT certify a particular shift magnitude; bothpiers and sourcewoodenpole must be considered together, with native wholeframe review.",
+      "limits": [
+        "The baselinegoodcriterion didnotclaimgatepixelaccuracy.",
+        "Currentrawcamera is not a reviewed pilot and has no inlinecorrection; the exact savedview remains active.",
+        "Do not treat a gatecentre behind/nearcamera depth as a stable pixelanchor."
+      ]
+    },
+    "p_0515_0058": {
+      "source": "assets/media/7aadac3178121fee174fcfcd57347c182c2a9f94ad9827cd52b0ffca7c0a3773.jpg",
+      "sourceSha256": "7aadac3178121fee174fcfcd57347c182c2a9f94ad9827cd52b0ffca7c0a3773",
+      "sourceSize": [
+        2560,
+        1182
+      ],
+      "status": "Alreadygood reviewed elevatedcamera; sourceoriginal7.758mheight preserved, direction/tilt adjusted in priorpass.",
+      "reviewedPose": {
+        "eye": [
+          16.889683717762885,
+          7.757909113233724,
+          -7.919531994597143
+        ],
+        "yaw": 2.4221997550610004,
+        "el": 0.19770094245653536,
+        "dist": 16.621040647548956,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "geometryFrame": "V33"
+      },
+      "visibleGateEvidence": [
+        "Two concretepiers partlyvisible throughfoliage atlowercentre-left, roughlyx650–750 andx1000–1060; theirbases runoutofbottomcrop.",
+        "BannerattachedtorightofgateandlongBfront/nearbrickend visibleatright.",
+        "Foliage obscures pier tops/edges, so only weakapproximategateholdouts are available."
+      ],
+      "projectedGateTopsUsingFixedReviewedPose": {
+        "currentX": {
+          "left": [
+            1404.1,
+            1029.2
+          ],
+          "right": [
+            1969.0,
+            1289.8
+          ]
+        },
+        "deltaXMinus4m": {
+          "left": [
+            1079.8,
+            896.0
+          ],
+          "right": [
+            1420.8,
+            1057.7
+          ]
+        },
+        "deltaXMinus8m": {
+          "left": [
+            857.1,
+            804.5
+          ],
+          "right": [
+            1082.8,
+            914.7
+          ]
+        }
+      },
+      "interpretation": "Negative-X also moves projected gate toward the sourceleft, but vertical/topdefinition and occlusion remain uncertain. This supports directionaldiagnosis, notpermission for a geometrymove or a specificmetrevalue."
+    }
+  },
+  "holdoutDecision": "Both71and58 contain actualmain gateconcretepiers plus Bnearcornerevidence. Both fixedcamera sensitivitychecksmovegate towardsource when shiftednegativeX. Nativewholeframe regressionofboth goodviews remains required beforeanysharedgategeometrychange. Noapp/camera/layout mutation authorized orperformed bythisaudit."
+}

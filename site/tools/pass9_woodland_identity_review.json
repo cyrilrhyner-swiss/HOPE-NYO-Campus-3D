@@ -1,0 +1,973 @@
+{
+  "date": "2026-11-17",
+  "scope": "Read-only pass9 full-resolution source identity review of six unverified woodland photos and52 close corner",
+  "decision": "No new good status or camera default justified by this review. Retain six unverified and52 needs_work pending a uniquely registered source-to-model correspondence and live whole-frame check.",
+  "newEvidence": "25/29 do contain identifiable architectural features, beyond generic vegetation. B forest-veranda is a useful hypothesis for a next anchored fit, but the exact corner/bay assignment is still obscured.",
+  "photos": {
+    "p_0515_0025": {
+      "decision": "retain unverified camera; no candidate installed",
+      "sourceObservation": [
+        "A long brick classroom building is visible in the leftmost roughly35\u201337% of the full-resolution frame. It is not purely anonymous woodland.",
+        "Two separate blue roof edges are visible: the upper main roof and lower veranda canopy. The wall below the canopy is plain exposed brick with mint piers and blue openings. A broad mint return/recess-like end is at the right of the visible building.",
+        "This strongly suggests the Block B forest/veranda face when compared with b and0057: A courtyard front has murals, while the rear faces lack the distinct lower veranda roof. However branches obscure the exact return/end and door sequence."
+      ],
+      "identityAssessment": "B forest-veranda is the strongest hypothesis; the absolute end/bay has not been independently registered by a unique dish, opening sequence, lettering or matched brick patch. Do not use the inherited title or raw pose as proof.",
+      "framingFinding": "The raw source pose projects known modeled B end/teacher/divider points at far right, whereas the visible source building ends nearu.35. This is a material camera-framing concern, rather than grounds to call the unchanged default good.",
+      "sourceArchitectureApproxRegionPx": [
+        100,
+        410,
+        1000,
+        720
+      ],
+      "originalRecord": {
+        "photoKey": "p_0515_0025",
+        "photoSha256": "5864993814f064e43ae50930501f66931047beb99a3461a3d03d3dc2682a968d",
+        "photoTitle": "Woodland / cultivation \u00b7 0515-0025",
+        "eye": [
+          -6.840125959919557,
+          1.8856257943610073,
+          19.481413840461943
+        ],
+        "yaw": -1.8959057159423827,
+        "el": -0.009031781005859505,
+        "dist": 12.663699502390502,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-24T07:58:42.350Z",
+        "updatedAt": "2026-10-24T07:58:42.351Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceOriginal": "dist/assets/media/5864993814f064e43ae50930501f66931047beb99a3461a3d03d3dc2682a968d.jpg",
+      "sourceActualSha256": "5864993814f064e43ae50930501f66931047beb99a3461a3d03d3dc2682a968d",
+      "candidatePose": null
+    },
+    "p_0515_0029": {
+      "decision": "retain unverified camera; no candidate installed",
+      "sourceObservation": [
+        "A broad portion of a two-roof brick classroom veranda is visible through the right-hand trees, including mint vent band, blue openings and thin veranda posts.",
+        "Its double roof/plain-brick veranda family agrees with the B forest-face hypothesis for25. The visible classroom bays are repeated and the ends/unique wall details remain occluded."
+      ],
+      "identityAssessment": "Likely B forest-veranda context, but there is no safely identified unique bay or corner correspondence sufficient for a precise new camera.",
+      "sourceArchitectureApproxRegionPx": [
+        1400,
+        460,
+        2559,
+        900
+      ],
+      "originalRecord": {
+        "photoKey": "p_0515_0029",
+        "photoSha256": "31b23263fc860287a607826813a4523568935771ec1b823ee7a999ba7b87cef0",
+        "photoTitle": "Woodland / cultivation \u00b7 0515-0029",
+        "eye": [
+          -8.623615613933513,
+          3.651481496101851,
+          21.25180203051249
+        ],
+        "yaw": -1.7698481628417966,
+        "el": 0.08266328125000004,
+        "dist": 13.945658970144553,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-24T07:59:13.062Z",
+        "updatedAt": "2026-10-24T07:59:13.063Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceOriginal": "dist/assets/media/31b23263fc860287a607826813a4523568935771ec1b823ee7a999ba7b87cef0.jpg",
+      "sourceActualSha256": "31b23263fc860287a607826813a4523568935771ec1b823ee7a999ba7b87cef0",
+      "candidatePose": null
+    },
+    "p_0515_0046": {
+      "decision": "retain unverified",
+      "sourceObservation": [
+        "Full resolution shows a small blue roof/brick fragment beyond the trunks and a circulation strip with children.",
+        "Several cut/forked tree bases are distinctive in the source image, but the illustrative model trees do not establish a one-to-one verified tree identity."
+      ],
+      "identityAssessment": "Woodland next to a school building is supported; exact facade/bay and model tree correspondence remain uncertain.",
+      "originalRecord": {
+        "photoKey": "p_0515_0046",
+        "photoSha256": "da6fad0a733ab2f678b879e54b30fdc231cb89c5047ec6bcd7282cc28c0e0f69",
+        "photoTitle": "Woodland edge \u00b7 0515-0046",
+        "eye": [
+          3.0447146851340605,
+          0.7621857818843738,
+          7.769728562121408
+        ],
+        "yaw": -3.0216989364624025,
+        "el": -0.10590603637695305,
+        "dist": 16.439733874562354,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-24T07:59:33.043Z",
+        "updatedAt": "2026-10-24T07:59:33.044Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceOriginal": "dist/assets/media/da6fad0a733ab2f678b879e54b30fdc231cb89c5047ec6bcd7282cc28c0e0f69.jpg",
+      "sourceActualSha256": "da6fad0a733ab2f678b879e54b30fdc231cb89c5047ec6bcd7282cc28c0e0f69",
+      "candidatePose": null
+    },
+    "p_0515_0047": {
+      "decision": "retain unverified",
+      "sourceObservation": [
+        "Two prominent blue metal fence posts and wire mesh are real fixed features at the right of the photograph. A brown circulation/road strip lies beyond the mesh.",
+        "The model contains blue street-fence posts and separate kitchen-side fence posts. The photograph lacks a uniquely mapped gate, corner or post identification to assign this repeated post sequence safely."
+      ],
+      "identityAssessment": "Boundary/fence context is supported, but exact segment/post indices and camera remain unregistered; do not fit arbitrary repeated posts as surveyed anchors.",
+      "originalRecord": {
+        "photoKey": "p_0515_0047",
+        "photoSha256": "7cdd934cfcef2c37b818d91fcf8a61f5b582e14570d8a7d9e47f5e22c81a5891",
+        "photoTitle": "Woodland and fence \u00b7 0515-0047",
+        "eye": [
+          -6.7140863361513325,
+          2.2609874854432443,
+          3.8335223142256964
+        ],
+        "yaw": -1.6188219524840495,
+        "el": 0.026799459656492653,
+        "dist": 12.613237373915338,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-24T07:59:57.894Z",
+        "updatedAt": "2026-10-25T18:57:36.527Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceOriginal": "dist/assets/media/7cdd934cfcef2c37b818d91fcf8a61f5b582e14570d8a7d9e47f5e22c81a5891.jpg",
+      "sourceActualSha256": "7cdd934cfcef2c37b818d91fcf8a61f5b582e14570d8a7d9e47f5e22c81a5891",
+      "candidatePose": null
+    },
+    "p_0515_0049": {
+      "decision": "retain unverified",
+      "sourceObservation": [
+        "A near green veranda post, grey open-ended pipe, banana planting, maize and orange/yellow flower border dominate the photograph.",
+        "The same near post/pipe/banana/flower source family is visible in52. This is a source-to-source local continuity check, not proof of a specific building or model location."
+      ],
+      "identityAssessment": "The pipe/post/planting family supports local continuity with52;52 itself has unresolved unique corner identity, so that uncertainty cannot be removed by circular reference.",
+      "originalRecord": {
+        "photoKey": "p_0515_0049",
+        "photoSha256": "8556783cd2c81b3581d902a55cdfb471a8679e6baa0826765e5801af46351593",
+        "photoTitle": "Block B veranda toward woodland \u00b7 0515-0049",
+        "eye": [
+          13.221374064598571,
+          1.5580695985215027,
+          24.443932059498042
+        ],
+        "yaw": 1.4798338929824197,
+        "el": 0.05037380990115377,
+        "dist": 0.45816184847367925,
+        "fovDeg": 70,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-25T18:58:36.358Z",
+        "updatedAt": "2026-10-25T18:58:36.359Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceOriginal": "dist/assets/media/8556783cd2c81b3581d902a55cdfb471a8679e6baa0826765e5801af46351593.jpg",
+      "sourceActualSha256": "8556783cd2c81b3581d902a55cdfb471a8679e6baa0826765e5801af46351593",
+      "candidatePose": null
+    },
+    "p_0515_0075": {
+      "decision": "retain unverified",
+      "sourceObservation": [
+        "The main subject is the woodland edge and foreground circulation strip. A small blue roof/plain-brick/mint building fragment appears at far right behind foliage.",
+        "The conifer, multi-stem eucalyptus and tree bases are useful visible source features, but generic model vegetation cannot identify their exact physical equivalents."
+      ],
+      "identityAssessment": "A school-edge location is plausible; exact building fragment and trunk correspondences remain insufficient for good-camera promotion.",
+      "originalRecord": {
+        "photoKey": "p_0515_0075",
+        "photoSha256": "4af59387b3297013b632cd186fcd59b018debcd3ac8bb26c559d8de332e2078e",
+        "photoTitle": "Woodland edge / circulation \u00b7 0515-0075",
+        "eye": [
+          12.692667468292989,
+          1.5754238448646307,
+          23.49909644146874
+        ],
+        "yaw": 1.6358189514160166,
+        "el": -0.1369495361328125,
+        "dist": 6.772367513541249,
+        "fovDeg": 70,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-24T08:02:23.093Z",
+        "updatedAt": "2026-10-25T19:04:39.796Z",
+        "photoAspect": 1.3333333333333333,
+        "viewport": {
+          "width": 235,
+          "height": 176
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceOriginal": "dist/assets/media/4af59387b3297013b632cd186fcd59b018debcd3ac8bb26c559d8de332e2078e.jpg",
+      "sourceActualSha256": "4af59387b3297013b632cd186fcd59b018debcd3ac8bb26c559d8de332e2078e",
+      "candidatePose": null
+    },
+    "p_0515_0052": {
+      "decision": "retain needs_work; no identity/default change",
+      "sourceObservation": [
+        "The full-resolution crop confirms a rough exposed-brick panel, mint corner, low blue-edged roof with dark steel supports, grey open-ended pipe and nearby green post.",
+        "The pipe/post/flower/banana composition links locally with49. No unique brick-by-brick match was confirmed against the B dish end, B teacher end, kitchen or A faces."
+      ],
+      "identityAssessment": "B corner and kitchen corner remain hypotheses; source caption/raw eye are not treated as authoritative identity evidence.",
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "p_0515_0052",
+        "photoSha256": "590a3574b5cd3c64ce459891e39f06268b9e681bb8e2723c449028b44f380535",
+        "photoTitle": "Block B corner / gutter \u00b7 0515-0052",
+        "eye": [
+          -13.149447692784994,
+          1.2687550958934957,
+          53.17817853126182
+        ],
+        "yaw": 0.1002947223342332,
+        "el": -0.0006175631052701483,
+        "dist": 6.494812605082783,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-25T18:59:26.518Z",
+        "updatedAt": "2026-10-29T15:15:50.220Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 2058,
+          "height": 950
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceOriginal": "dist/assets/media/590a3574b5cd3c64ce459891e39f06268b9e681bb8e2723c449028b44f380535.jpg",
+      "sourceActualSha256": "590a3574b5cd3c64ce459891e39f06268b9e681bb8e2723c449028b44f380535",
+      "candidatePose": null
+    }
+  },
+  "sourceFeatureCheck": {
+    "method": "SIFT 10000 features, contrast .025, edge12; descriptor ratio<.7; RANSAC4px; source masks include only conservative brick crop for52 and architecture region with intervening foliage for25/29.",
+    "opencvVersion": "5.0.0",
+    "limitations": "Failure to find a homography is inconclusive when the same wall patch is not visible or source resolution/occlusion differs. A numerical match would still need source-region and whole-image visual confirmation.",
+    "reports": {
+      "p_0515_0052": {
+        "sourceSha256": "590a3574b5cd3c64ce459891e39f06268b9e681bb8e2723c449028b44f380535",
+        "maskPolygonPixels": [
+          [
+            0,
+            200
+          ],
+          [
+            370,
+            330
+          ],
+          [
+            310,
+            1181
+          ],
+          [
+            0,
+            1181
+          ]
+        ],
+        "sourceFeatures": 241,
+        "targets": [
+          {
+            "target": "p_0515_0025",
+            "ratioMatches": 1,
+            "homographyInliers": 0,
+            "targetSha256": "5864993814f064e43ae50930501f66931047beb99a3461a3d03d3dc2682a968d"
+          },
+          {
+            "target": "p_0515_0029",
+            "ratioMatches": 1,
+            "homographyInliers": 0,
+            "targetSha256": "31b23263fc860287a607826813a4523568935771ec1b823ee7a999ba7b87cef0"
+          },
+          {
+            "target": "p_0515_0056",
+            "ratioMatches": 2,
+            "homographyInliers": 0,
+            "targetSha256": "1c078b5d23b936245d450ffe391bf55d17378a4d6a54c2a4cce56d1121eff130"
+          },
+          {
+            "target": "p_0515_0058",
+            "ratioMatches": 1,
+            "homographyInliers": 0,
+            "targetSha256": "7aadac3178121fee174fcfcd57347c182c2a9f94ad9827cd52b0ffca7c0a3773"
+          },
+          {
+            "target": "b",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "16119c4ebc196998f3812db165649132c162dfa28659bb9e0d552b98aa8b4ccf"
+          },
+          {
+            "target": "bRear",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "cb0d096af65da4a266aedf24a0c8319d98a162e8bac6d1da5415110a047d0156"
+          },
+          {
+            "target": "a",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "50c9ffe177f0a0d05aa4b978a04c9597dcdc89a2901c896009927c0b637fc514"
+          },
+          {
+            "target": "aRear",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "d25f2fb0ea475b914e3dc491f87e257bc0aadc3d1c7ff51afb6e6c4e78dd7c05"
+          },
+          {
+            "target": "p_0518_0040",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "85f9e15cd7c5d36f8d53a0478126a3bdf65f2ebfb69a04a856249eb8ff1eaf48"
+          },
+          {
+            "target": "p_0518_0042",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "2f4af2040f3cedcf2d928e84779acd469f889db744f49cd1e53ad221b6e303e1"
+          },
+          {
+            "target": "p_0518_0045",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "5b3dcc759cf7195200a2c4da15d86d7da52ba247d3799315e4875f9101eab04d"
+          },
+          {
+            "target": "p_0518_0053",
+            "ratioMatches": 2,
+            "homographyInliers": 0,
+            "targetSha256": "e6173b8f9592eced316c91f1c6de19d06ac5017a0cfa8473b8e0af0353e1598f"
+          },
+          {
+            "target": "p_0518_0057",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "73e21667034b02bb0bc22732b1dc1de0e08f9e33b60af20c98be1f3cef2a8ca9"
+          },
+          {
+            "target": "oct26_kitchen",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "d365915594c102b2c3dac7065dabf288b956bf5d559df22bcee81deb414bb969"
+          },
+          {
+            "target": "wa27_0020",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "b933af454addc06145ae1f3adfb38ede09d8d84f5bdaef662cc03cb5ead1584b"
+          },
+          {
+            "target": "wa27_0023",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "83bd62dda232f1fbbe5d08650e0211d0a547e75925f0b3dd2fc964b706eb82b9"
+          },
+          {
+            "target": "oct26_b_tank",
+            "ratioMatches": 1,
+            "homographyInliers": 0,
+            "targetSha256": "0816f4f3623ffed90d36289c1425481d0cc4da40d07e6d88b610e9d81088dbd3"
+          },
+          {
+            "target": "oct26_office_tank",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "ebd03b483ac24446e65895051df0b70318aa29f205d61a437194a1ab97347c98"
+          },
+          {
+            "target": "oct26_storage_tank",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "54469f2a0845fdac8d42f2abe1933353b6066750ae4acf7ef6ff2612eed758e5"
+          }
+        ]
+      },
+      "p_0515_0025": {
+        "sourceSha256": "5864993814f064e43ae50930501f66931047beb99a3461a3d03d3dc2682a968d",
+        "maskPolygonPixels": [
+          [
+            120,
+            410
+          ],
+          [
+            1000,
+            480
+          ],
+          [
+            1000,
+            720
+          ],
+          [
+            120,
+            720
+          ]
+        ],
+        "sourceFeatures": 722,
+        "targets": [
+          {
+            "target": "p_0515_0029",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "31b23263fc860287a607826813a4523568935771ec1b823ee7a999ba7b87cef0"
+          },
+          {
+            "target": "p_0515_0056",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "1c078b5d23b936245d450ffe391bf55d17378a4d6a54c2a4cce56d1121eff130"
+          },
+          {
+            "target": "p_0515_0058",
+            "ratioMatches": 2,
+            "homographyInliers": 0,
+            "targetSha256": "7aadac3178121fee174fcfcd57347c182c2a9f94ad9827cd52b0ffca7c0a3773"
+          },
+          {
+            "target": "b",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "16119c4ebc196998f3812db165649132c162dfa28659bb9e0d552b98aa8b4ccf"
+          },
+          {
+            "target": "bRear",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "cb0d096af65da4a266aedf24a0c8319d98a162e8bac6d1da5415110a047d0156"
+          },
+          {
+            "target": "a",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "50c9ffe177f0a0d05aa4b978a04c9597dcdc89a2901c896009927c0b637fc514"
+          },
+          {
+            "target": "aRear",
+            "ratioMatches": 1,
+            "homographyInliers": 0,
+            "targetSha256": "d25f2fb0ea475b914e3dc491f87e257bc0aadc3d1c7ff51afb6e6c4e78dd7c05"
+          },
+          {
+            "target": "p_0518_0040",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "85f9e15cd7c5d36f8d53a0478126a3bdf65f2ebfb69a04a856249eb8ff1eaf48"
+          },
+          {
+            "target": "p_0518_0042",
+            "ratioMatches": 1,
+            "homographyInliers": 0,
+            "targetSha256": "2f4af2040f3cedcf2d928e84779acd469f889db744f49cd1e53ad221b6e303e1"
+          },
+          {
+            "target": "p_0518_0045",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "5b3dcc759cf7195200a2c4da15d86d7da52ba247d3799315e4875f9101eab04d"
+          },
+          {
+            "target": "p_0518_0053",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "e6173b8f9592eced316c91f1c6de19d06ac5017a0cfa8473b8e0af0353e1598f"
+          },
+          {
+            "target": "p_0518_0057",
+            "ratioMatches": 1,
+            "homographyInliers": 0,
+            "targetSha256": "73e21667034b02bb0bc22732b1dc1de0e08f9e33b60af20c98be1f3cef2a8ca9"
+          },
+          {
+            "target": "oct26_kitchen",
+            "ratioMatches": 2,
+            "homographyInliers": 0,
+            "targetSha256": "d365915594c102b2c3dac7065dabf288b956bf5d559df22bcee81deb414bb969"
+          },
+          {
+            "target": "wa27_0020",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "b933af454addc06145ae1f3adfb38ede09d8d84f5bdaef662cc03cb5ead1584b"
+          },
+          {
+            "target": "wa27_0023",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "83bd62dda232f1fbbe5d08650e0211d0a547e75925f0b3dd2fc964b706eb82b9"
+          },
+          {
+            "target": "oct26_b_tank",
+            "ratioMatches": 2,
+            "homographyInliers": 0,
+            "targetSha256": "0816f4f3623ffed90d36289c1425481d0cc4da40d07e6d88b610e9d81088dbd3"
+          },
+          {
+            "target": "oct26_office_tank",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "ebd03b483ac24446e65895051df0b70318aa29f205d61a437194a1ab97347c98"
+          },
+          {
+            "target": "oct26_storage_tank",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "54469f2a0845fdac8d42f2abe1933353b6066750ae4acf7ef6ff2612eed758e5"
+          }
+        ]
+      },
+      "p_0515_0029": {
+        "sourceSha256": "31b23263fc860287a607826813a4523568935771ec1b823ee7a999ba7b87cef0",
+        "maskPolygonPixels": [
+          [
+            1400,
+            470
+          ],
+          [
+            2559,
+            460
+          ],
+          [
+            2559,
+            900
+          ],
+          [
+            1400,
+            900
+          ]
+        ],
+        "sourceFeatures": 1408,
+        "targets": [
+          {
+            "target": "p_0515_0025",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "5864993814f064e43ae50930501f66931047beb99a3461a3d03d3dc2682a968d"
+          },
+          {
+            "target": "p_0515_0056",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "1c078b5d23b936245d450ffe391bf55d17378a4d6a54c2a4cce56d1121eff130"
+          },
+          {
+            "target": "p_0515_0058",
+            "ratioMatches": 1,
+            "homographyInliers": 0,
+            "targetSha256": "7aadac3178121fee174fcfcd57347c182c2a9f94ad9827cd52b0ffca7c0a3773"
+          },
+          {
+            "target": "b",
+            "ratioMatches": 2,
+            "homographyInliers": 0,
+            "targetSha256": "16119c4ebc196998f3812db165649132c162dfa28659bb9e0d552b98aa8b4ccf"
+          },
+          {
+            "target": "bRear",
+            "ratioMatches": 2,
+            "homographyInliers": 0,
+            "targetSha256": "cb0d096af65da4a266aedf24a0c8319d98a162e8bac6d1da5415110a047d0156"
+          },
+          {
+            "target": "a",
+            "ratioMatches": 2,
+            "homographyInliers": 0,
+            "targetSha256": "50c9ffe177f0a0d05aa4b978a04c9597dcdc89a2901c896009927c0b637fc514"
+          },
+          {
+            "target": "aRear",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "d25f2fb0ea475b914e3dc491f87e257bc0aadc3d1c7ff51afb6e6c4e78dd7c05"
+          },
+          {
+            "target": "p_0518_0040",
+            "ratioMatches": 2,
+            "homographyInliers": 0,
+            "targetSha256": "85f9e15cd7c5d36f8d53a0478126a3bdf65f2ebfb69a04a856249eb8ff1eaf48"
+          },
+          {
+            "target": "p_0518_0042",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "2f4af2040f3cedcf2d928e84779acd469f889db744f49cd1e53ad221b6e303e1"
+          },
+          {
+            "target": "p_0518_0045",
+            "ratioMatches": 3,
+            "homographyInliers": 0,
+            "targetSha256": "5b3dcc759cf7195200a2c4da15d86d7da52ba247d3799315e4875f9101eab04d"
+          },
+          {
+            "target": "p_0518_0053",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "e6173b8f9592eced316c91f1c6de19d06ac5017a0cfa8473b8e0af0353e1598f"
+          },
+          {
+            "target": "p_0518_0057",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "73e21667034b02bb0bc22732b1dc1de0e08f9e33b60af20c98be1f3cef2a8ca9"
+          },
+          {
+            "target": "oct26_kitchen",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "d365915594c102b2c3dac7065dabf288b956bf5d559df22bcee81deb414bb969"
+          },
+          {
+            "target": "wa27_0020",
+            "ratioMatches": 3,
+            "homographyInliers": 0,
+            "targetSha256": "b933af454addc06145ae1f3adfb38ede09d8d84f5bdaef662cc03cb5ead1584b"
+          },
+          {
+            "target": "wa27_0023",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "83bd62dda232f1fbbe5d08650e0211d0a547e75925f0b3dd2fc964b706eb82b9"
+          },
+          {
+            "target": "oct26_b_tank",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "0816f4f3623ffed90d36289c1425481d0cc4da40d07e6d88b610e9d81088dbd3"
+          },
+          {
+            "target": "oct26_office_tank",
+            "ratioMatches": 1,
+            "homographyInliers": 0,
+            "targetSha256": "ebd03b483ac24446e65895051df0b70318aa29f205d61a437194a1ab97347c98"
+          },
+          {
+            "target": "oct26_storage_tank",
+            "ratioMatches": 0,
+            "homographyInliers": 0,
+            "targetSha256": "54469f2a0845fdac8d42f2abe1933353b6066750ae4acf7ef6ff2612eed758e5"
+          }
+        ]
+      }
+    }
+  },
+  "affineBrickFollowup": {
+    "source": "p_0515_0052",
+    "sourceCrop": [
+      0,
+      200,
+      400,
+      1182
+    ],
+    "xScales": [
+      0.5,
+      0.8,
+      1.25,
+      1.6,
+      2,
+      2.5,
+      3
+    ],
+    "targets": [
+      "p_0515_0056",
+      "p_0515_0058",
+      "p_0518_0045",
+      "p_0518_0053",
+      "p_0518_0057",
+      "wa27_0023",
+      "oct26_kitchen"
+    ],
+    "maximumRatioMatches": 13,
+    "maximumReportedHomographyInliers": 5,
+    "finding": "No credible unique brick-plane match. The largest five-inlier sets include duplicate keypoint coordinates and disperse to unrelated portions of the target rather than one brick panel. Four arbitrary pairs only define a minimal homography; they are not independent proof.",
+    "bestNumericalButRejected": [
+      {
+        "xScale": 2.5,
+        "target": "p_0518_0045",
+        "ratioMatches": 13,
+        "inliers": 5,
+        "inlierPoints": [
+          {
+            "source": [
+              66.13224792480469,
+              458.759521484375
+            ],
+            "target": [
+              468.6792907714844,
+              323.69256591796875
+            ]
+          },
+          {
+            "source": [
+              296.8605651855469,
+              496.28753662109375
+            ],
+            "target": [
+              1705.3663330078125,
+              589.06298828125
+            ]
+          },
+          {
+            "source": [
+              309.4126281738281,
+              926.9085083007812
+            ],
+            "target": [
+              1898.7025146484375,
+              247.52053833007812
+            ]
+          },
+          {
+            "source": [
+              309.4126281738281,
+              926.9085083007812
+            ],
+            "target": [
+              1898.7025146484375,
+              247.52053833007812
+            ]
+          },
+          {
+            "source": [
+              314.6168518066406,
+              843.8282470703125
+            ],
+            "target": [
+              2004.6094970703125,
+              316.7845153808594
+            ]
+          }
+        ]
+      },
+      {
+        "xScale": 1.25,
+        "target": "p_0515_0058",
+        "ratioMatches": 11,
+        "inliers": 5,
+        "inlierPoints": [
+          {
+            "source": [
+              54.259132385253906,
+              415.05792236328125
+            ],
+            "target": [
+              814.1075439453125,
+              1120.923828125
+            ]
+          },
+          {
+            "source": [
+              67.58724212646484,
+              1177.475341796875
+            ],
+            "target": [
+              2391.94970703125,
+              541.2457885742188
+            ]
+          },
+          {
+            "source": [
+              72.96006774902344,
+              1082.5369873046875
+            ],
+            "target": [
+              1329.384765625,
+              1092.1136474609375
+            ]
+          },
+          {
+            "source": [
+              234.99118041992188,
+              1138.1827392578125
+            ],
+            "target": [
+              1682.488037109375,
+              1152.9852294921875
+            ]
+          },
+          {
+            "source": [
+              234.99118041992188,
+              1138.1827392578125
+            ],
+            "target": [
+              1682.488037109375,
+              1152.9852294921875
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "runtimeGeometryCheck": {
+    "method": "Complete current five-script scene initialized without app edits. Actual B roof/post/recess bounds and current raw25 camera projection inspected.",
+    "standardProjection": false,
+    "p25RawPoseProjectionsPx": {
+      "mainHighNearZ7_55": [
+        2812.33,
+        386.09
+      ],
+      "canopyNearZ11_49": [
+        2535.46,
+        508.04
+      ],
+      "teacherDividerTopZ11_647": [
+        2380.72,
+        418.56
+      ],
+      "teacherDividerBottomZ11_647": [
+        2383.03,
+        741.89
+      ]
+    },
+    "limit": "These projected model labels are diagnostic; the occluded source green return was not assigned one of these points as a fitted anchor."
+  },
+  "preservation": {
+    "sourcePhotoHashesChecked": true,
+    "exactRawOriginalRecordsRetained": true,
+    "appFilesChanged": [],
+    "camerasInstalled": [],
+    "geometryChanges": [],
+    "ledgerChanges": []
+  },
+  "reproducibility": {
+    "sourceFeatureScript": "tools/review_woodland_identity_pass9.py",
+    "dependencies": "NumPy and OpenCV for analysis only; no application dependency changes.",
+    "limits": "A failed feature match is inconclusive when the same surface patch is not visible or occluded. Numerical matches require region/visual confirmation. Generic vegetation, inherited captions and raw camera records are not proof."
+  }
+}

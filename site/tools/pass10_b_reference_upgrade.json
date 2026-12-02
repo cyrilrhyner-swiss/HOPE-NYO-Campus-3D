@@ -1,0 +1,27 @@
+{
+  "kind": "registered-review-wrapper",
+  "legacyFrame": [
+    587,
+    278
+  ],
+  "nativeSize": [
+    2348,
+    1112
+  ],
+  "foregroundLegacyRect": [
+    0,
+    6,
+    586,
+    271
+  ],
+  "sourceOriginalSha256": "16119c4ebc196998f3812db165649132c162dfa28659bb9e0d552b98aa8b4ccf",
+  "higherResolutionSourceSha256": "7ec44b52f4667fe4cc4055f4c91c266cadf33d8322e1bd88db39146c3541ec8b",
+  "originalRasterBytesUnchanged": true,
+  "registrationEvidence": "tools/pass10_b_duplicate_source_review.json",
+  "reviewSrc": "assets/media/b-reference-registered-hires.svg",
+  "svgSha256": "4105626a43643b0339536352d77c19cf0e6cb5213ee17d7d984e645b3dae2638",
+  "bytes": 690094,
+  "sourceOriginal": "assets/media/16119c4ebc196998f3812db165649132c162dfa28659bb9e0d552b98aa8b4ccf.jpg",
+  "higherResolutionSource": "assets/media/7ec44b52f4667fe4cc4055f4c91c266cadf33d8322e1bd88db39146c3541ec8b.jpg",
+  "scope": "Review/gallery/enlarge/overlay source only; original src/hash, raw calibration, original display texture variants and active/archive counts unchanged."
+}

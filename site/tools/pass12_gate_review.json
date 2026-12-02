@@ -1,0 +1,790 @@
+{
+  "pass": 12,
+  "date": "2026-11-17",
+  "scope": "Gate39/43 physical identity, current-setout bearing proof, shared-slide diagnostic and independent already-good71/58 holdouts",
+  "appEdits": false,
+  "cameraDefaultsChanged": false,
+  "qualityCountsChanged": false,
+  "decision": "Retain both needs_work and do not install the shared gate displacement. Parent explicitly retained the large set-out diagnostic pending a properly scoped three-view/layout study.",
+  "photos": {
+    "p_0515_0039": {
+      "originalRecord": {
+        "photoKey": "p_0515_0039",
+        "photoSha256": "bd7c33ef53f42c2b2ddfbbda2dd604cf24079814736f6fa285a97884562d847c",
+        "photoTitle": "Main entrance gate · 0515-0039",
+        "eye": [
+          6.81306845690581,
+          2.0767251950743226,
+          -8.038940351355194
+        ],
+        "yaw": -3.132421104107552,
+        "el": -0.09637307991093659,
+        "dist": 3.359607927202967,
+        "fovDeg": 30,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-25T18:55:02.861Z",
+        "updatedAt": "2026-10-25T18:55:02.862Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceOriginal": "dist/assets/media/bd7c33ef53f42c2b2ddfbbda2dd604cf24079814736f6fa285a97884562d847c.jpg",
+      "sourceActualSha256": "bd7c33ef53f42c2b2ddfbbda2dd604cf24079814736f6fa285a97884562d847c",
+      "status": "needs_work",
+      "newCurrentGeometryCandidate": null,
+      "reason": "Current gate-to-B angular ordering conflicts with the photographed same gate and west-front B corner; no fresh camera-only pose can resolve that correspondence physically."
+    },
+    "p_0515_0043": {
+      "originalRecord": {
+        "photoKey": "p_0515_0043",
+        "photoSha256": "5f9656eeaa1660653a81bec91053dfc691a25fa5f62632480f1fd8fabdbe5ea6",
+        "photoTitle": "Entrance toward Block B · 0515-0043",
+        "eye": [
+          2.789996217946804,
+          0.10635877191590337,
+          -9.290835926756042
+        ],
+        "yaw": -3.100612466202193,
+        "el": -0.15286540573787413,
+        "dist": 8.495664895576084,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-25T18:56:38.993Z",
+        "updatedAt": "2026-10-25T18:56:38.994Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceOriginal": "dist/assets/media/5f9656eeaa1660653a81bec91053dfc691a25fa5f62632480f1fd8fabdbe5ea6.jpg",
+      "sourceActualSha256": "5f9656eeaa1660653a81bec91053dfc691a25fa5f62632480f1fd8fabdbe5ea6",
+      "status": "needs_work",
+      "newCurrentGeometryCandidate": null,
+      "reason": "Current gate-to-B angular ordering conflicts with the photographed same gate and west-front B corner; no fresh camera-only pose can resolve that correspondence physically."
+    }
+  },
+  "sourceIdentity": "Both references show the modeled mainentrance and Block Bfront/entranceend. No alternative building identity or swapped-rooflandmark hypothesis is supported by the visible architecture.",
+  "sourceReviewReport": "tools/pass12_gate_source_identity.json",
+  "newConstraint": {
+    "physicalRegion": "Outside current entrance (eyeZ<0.297754) and west of the visible B front/high eave (eyeX<14.55; west wall itselfX15).",
+    "worldBHighRoofNear": [
+      14.55,
+      4.46,
+      7.55
+    ],
+    "worldBFrontNearBase": [
+      15,
+      0.08,
+      8
+    ],
+    "worldRightPierCentreBase": [
+      15.155,
+      0,
+      0.297754
+    ],
+    "source43BFrontNearBaseApprox": [
+      2370,
+      887
+    ],
+    "source43RightPierBaseApprox": [
+      1957,
+      950
+    ],
+    "sourceObservedXDifferencePixels": 413,
+    "sourceOrdering": "B near corner is right of right gate pier; in39 the near end is beyond the right crop while the right pier is still visible.",
+    "bearingProof": "For ex<14.55 and ez<0.297754: 0<(14.55-ex)/(7.55-ez)<(15.155-ex)/(0.297754-ez). The B near high corner must appear left of the right pier in an ordinary same-facing perspective. Ground baseX15,Z8 gives the same inequality for ex<15. Small source-like roll/tilt cannot reverse the large413px ordering gap.",
+    "limit": "This is a correspondence/physical-region proof, not a claim against arbitrary extreme camera positions or different architecture. Source pixel locations are approximate;39 cropped roof intersections are line constraints, never invented endpoint correspondences."
+  },
+  "gatePositionProvenance": {
+    "v18Evidence": "Explicitly estimates inherited fence alignment, gate axis and source post centres as schematic coordinates; no surveyed ownership/property boundary claimed.",
+    "r28Source": "Current front fence comes from R21_FENCE_C / R28 LINEhandles446and447, preserving their CAD endpoint coordinates.",
+    "currentEndpoints": [
+      [
+        10.975,
+        0.7293
+      ],
+      [
+        14.975,
+        0.457754
+      ]
+    ],
+    "currentClearWidthMetres": 4.0092065586741725,
+    "explicitUserRelocationFound": false,
+    "interpretation": "CAD-backed inherited schematic set-out, not a verified site measurement; this does not itself authorize a large relocation."
+  },
+  "sharedSetoutDiagnostic": {
+    "installed": false,
+    "method": "Two separate source cameras plus one shared gateXslide along the existing left/gap line, with B geometry, gate width and gate rotation fixed. Source39 cropped near roof uses line constraints.",
+    "translationRule": "deltaZ=deltaX*(0.457754-0.7293)/4",
+    "fit": {
+      "fixed_current_gate": {
+        "gateSlideX": 0.0,
+        "gateSlideZ": -0.0,
+        "clearOpening": [
+          [
+            10.975,
+            0.7293
+          ],
+          [
+            14.975,
+            0.457754
+          ]
+        ],
+        "rmsPerCoordinatePixels": 140.13053582753267,
+        "activeBounds": [
+          8
+        ],
+        "photos": {
+          "p_0515_0039": {
+            "pose": {
+              "geometryFrame": "V33",
+              "eye": [
+                10.734413059420525,
+                1.5621782849625068,
+                -10.061537617798221
+              ],
+              "yaw": -3.327551518599603,
+              "el": -0.18485810996299468,
+              "fovDeg": 41.93819804224852,
+              "rollDeg": 0.6310522729934795,
+              "dist": 3.359607927202967
+            },
+            "gateErrorsPixels": [
+              [
+                -0.5665967623110646,
+                27.21954652039884
+              ],
+              [
+                -0.7221579933769817,
+                -19.44172909469007
+              ],
+              [
+                -9.460021816953486,
+                29.11376198921679
+              ],
+              [
+                16.309186067553014,
+                -3.8977382498508404
+              ]
+            ],
+            "gateRmsPixels": 17.095365419530925,
+            "roofErrorsPixels": [
+              [
+                15.882335326976147,
+                16.55779890152551
+              ],
+              [
+                -13.295820552970099,
+                1.4396381705413757
+              ]
+            ],
+            "projectedRoofPixels": [
+              [
+                1701.882335326976,
+                783.5577989015254
+              ],
+              [
+                1920.8515817355021,
+                616.6536234095129
+              ],
+              [
+                1600.70417944703,
+                836.4396381705413
+              ],
+              [
+                1634.5231604213009,
+                782.1510958563699
+              ]
+            ]
+          },
+          "p_0515_0043": {
+            "pose": {
+              "geometryFrame": "V33",
+              "eye": [
+                10.53644326467608,
+                0.8003747011436652,
+                -30.925043511612692
+              ],
+              "yaw": -3.198328863398195,
+              "el": -0.07410305380071809,
+              "fovDeg": 20.00277672722902,
+              "rollDeg": 0.7082817649889367,
+              "dist": 8.495664895576084
+            },
+            "gateErrorsPixels": [
+              [
+                6.463556879372732,
+                -4.0423019126439375
+              ],
+              [
+                -2.185410960916556,
+                -11.548856891423746
+              ],
+              [
+                37.26228753799262,
+                4.599186962737359
+              ],
+              [
+                19.911474249760204,
+                -12.218480588303622
+              ]
+            ],
+            "gateRmsPixels": 16.399918280361952,
+            "roofErrorsPixels": [
+              [
+                121.46509592482232,
+                -41.25902637789467
+              ],
+              [
+                -483.3573889818811,
+                24.81825089201616
+              ],
+              [
+                3.3771484317009026,
+                -0.9656841410446353
+              ],
+              [
+                -536.5209466955027,
+                19.689357537001786
+              ]
+            ],
+            "projectedRoofPixels": [
+              [
+                1668.4650959248222,
+                662.7409736221053
+              ],
+              [
+                1821.642611018119,
+                525.8182508920162
+              ],
+              [
+                1521.377148431701,
+                738.0343158589553
+              ],
+              [
+                1553.4790533044973,
+                675.6893575370018
+              ]
+            ]
+          }
+        }
+      },
+      "shared_slide_diagnostic": {
+        "gateSlideX": -8.762170604821721,
+        "gateSlideZ": 0.5948330947642296,
+        "clearOpening": [
+          [
+            2.2128293951782787,
+            1.3241330947642296
+          ],
+          [
+            6.212829395178279,
+            1.0525870947642297
+          ]
+        ],
+        "rmsPerCoordinatePixels": 27.64557201278032,
+        "activeBounds": [],
+        "photos": {
+          "p_0515_0039": {
+            "pose": {
+              "geometryFrame": "V33",
+              "eye": [
+                -0.5018028508162454,
+                1.5182235326102882,
+                -8.899308552345225
+              ],
+              "yaw": -3.0556551976623263,
+              "el": -0.16842928999203033,
+              "fovDeg": 37.22379281266587,
+              "rollDeg": -1.4148988511921052,
+              "dist": 3.359607927202967
+            },
+            "gateErrorsPixels": [
+              [
+                -8.72309915012238,
+                8.092680388372312
+              ],
+              [
+                2.2477630807208016,
+                8.449733632157434
+              ],
+              [
+                -12.857801055161246,
+                -7.324986738446169
+              ],
+              [
+                17.424120883895853,
+                -35.321320149358215
+              ]
+            ],
+            "gateRmsPixels": 15.764709386535118,
+            "roofErrorsPixels": [
+              [
+                13.239611972429657,
+                0.2145690911908169
+              ],
+              [
+                -20.145043200874397,
+                -6.7913966310926694
+              ]
+            ],
+            "projectedRoofPixels": [
+              [
+                1699.2396119724297,
+                767.2145690911908
+              ],
+              [
+                2609.8166951442545,
+                564.3938711696154
+              ],
+              [
+                1593.8549567991256,
+                828.2086033689073
+              ],
+              [
+                2134.081470550639,
+                751.96353240907
+              ]
+            ]
+          },
+          "p_0515_0043": {
+            "pose": {
+              "geometryFrame": "V33",
+              "eye": [
+                -4.107553102860087,
+                1.05620278593863,
+                -22.334105180380057
+              ],
+              "yaw": -2.9621330823222274,
+              "el": -0.09347598960539566,
+              "fovDeg": 25.450730875637902,
+              "rollDeg": -2.2977609473426104,
+              "dist": 8.495664895576084
+            },
+            "gateErrorsPixels": [
+              [
+                -4.849945885315492,
+                7.383710232095322
+              ],
+              [
+                -1.3480837812960544,
+                3.6033099640528814
+              ],
+              [
+                7.216035814903989,
+                -3.674043127111463
+              ],
+              [
+                3.033648983915498,
+                -25.190324422670866
+              ]
+            ],
+            "gateRmsPixels": 10.013538091749501,
+            "roofErrorsPixels": [
+              [
+                66.52092865223608,
+                -25.936657152930163
+              ],
+              [
+                8.794760772887003,
+                21.976407256799344
+              ],
+              [
+                -22.60101446806175,
+                9.011643550104084
+              ],
+              [
+                -123.3858156831974,
+                17.90695132241632
+              ]
+            ],
+            "projectedRoofPixels": [
+              [
+                1613.5209286522359,
+                678.0633428470697
+              ],
+              [
+                2313.794760772887,
+                522.9764072567993
+              ],
+              [
+                1495.3989855319383,
+                748.011643550104
+              ],
+              [
+                1966.6141843168025,
+                673.9069513224163
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "conclusion": "Joint fit improves RMS from140.1px to27.6px with deltaX≈−8.76m, but displacement is large and independent71 framing remains inconsistent. A low joint residual is insufficient for installation or a survey claim."
+  },
+  "independentHoldouts": {
+    "report": "tools/pass12_gate_source_identity.json",
+    "p_0515_0071": {
+      "actualRuntimePose": {
+        "geometryFrame": "V33",
+        "photoKey": "p_0515_0071",
+        "photoSha256": "549cf80d4623034b7a74ce8b45b7a207d89805829a98098c52ce7569bf230290",
+        "photoTitle": "Entrance gate / tree · 0515-0071",
+        "eye": [
+          17.6123941299764,
+          1.7687458410064407,
+          4.57632230553045
+        ],
+        "yaw": 1.9471605021674474,
+        "el": -0.008785690477966207,
+        "dist": 6.972126480451307,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-25T19:04:37.182Z",
+        "updatedAt": "2026-11-17T07:40:53.657Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 1200,
+          "height": 800
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "nearBuildingContextAtUnchangedCamera": "Bnear wall corner projects aroundx2117–2123 and canopytip≈[2002,408], reasonably matching source right-edge B/canopy context; changing its camera solely to save the gate would risk an already-good view.",
+      "sourceFarPierApprox": {
+        "x": [
+          140,
+          240
+        ],
+        "topY": 775,
+        "baseY": 1080
+      },
+      "exactSlideSensitivityFollowingCurrentGapLine": {
+        "0": [
+          [
+            -501.88458169966765,
+            525.6742935239652
+          ],
+          [
+            -508.4669412589241,
+            1110.8300017939648
+          ],
+          [
+            -8224.585641003016,
+            75.14934759721201
+          ],
+          [
+            -8468.888960292636,
+            4135.173749417072
+          ]
+        ],
+        "-4": [
+          [
+            86.29767868868768,
+            559.7675756239722
+          ],
+          [
+            83.83047215784401,
+            887.238197201168
+          ],
+          [
+            -592.809348017895,
+            519.948511511888
+          ],
+          [
+            -600.2403560790399,
+            1148.4522707742353
+          ]
+        ],
+        "-6": [
+          [
+            221.4142420224296,
+            567.5994458117592
+          ],
+          [
+            219.62120861265447,
+            835.9773017065054
+          ],
+          [
+            -169.3444539194499,
+            544.629113197676
+          ],
+          [
+            -173.38627490997112,
+            986.4302620914082
+          ]
+        ],
+        "-6.5": [
+          [
+            247.91311566067648,
+            569.1354213675073
+          ],
+          [
+            246.24044236202394,
+            825.9285620428205
+          ],
+          [
+            -99.98906206201241,
+            548.6713202968959
+          ],
+          [
+            -103.57133545271324,
+            959.9304411316208
+          ]
+        ],
+        "-7": [
+          [
+            272.22191900765597,
+            570.5444521150089
+          ],
+          [
+            270.6562404010192,
+            816.7116176151552
+          ],
+          [
+            -39.58395407975985,
+            552.1918822860331
+          ],
+          [
+            -42.78785926882648,
+            936.8587139524741
+          ]
+        ],
+        "-8": [
+          [
+            315.27243461342937,
+            573.0398238253514
+          ],
+          [
+            313.88821899338313,
+            800.3915799269573
+          ],
+          [
+            60.513477317311555,
+            558.0258129577627
+          ],
+          [
+            57.89175846715224,
+            898.6435143828079
+          ]
+        ],
+        "-8.7621706048": [
+          [
+            343.91306995764353,
+            574.699944039907
+          ],
+          [
+            342.6438987203868,
+            789.5363335983209
+          ],
+          [
+            122.6699559147633,
+            561.6484492419838
+          ],
+          [
+            120.38164089092632,
+            874.9240825691916
+          ]
+        ],
+        "-9": [
+          [
+            352.2163009215379,
+            575.1812309039594
+          ],
+          [
+            350.9796340223709,
+            786.3896001219296
+          ],
+          [
+            140.07591190253294,
+            562.6629122415887
+          ],
+          [
+            137.87710331493557,
+            868.2832887011575
+          ]
+        ],
+        "-10": [
+          [
+            384.26679535438524,
+            577.0389995272808
+          ],
+          [
+            383.1520194013784,
+            774.244550114957
+          ],
+          [
+            204.83460091869517,
+            566.4372119098161
+          ],
+          [
+            202.9539824909955,
+            843.5819044387949
+          ]
+        ]
+      },
+      "atJointSlide": {
+        "leftPierTopBase": [
+          [
+            343.91306995764353,
+            574.699944039907
+          ],
+          [
+            342.6438987203868,
+            789.5363335983209
+          ]
+        ],
+        "rightPierTopBase": [
+          [
+            122.6699559147633,
+            561.6484492419838
+          ],
+          [
+            120.38164089092632,
+            874.9240825691916
+          ]
+        ]
+      },
+      "decision": "NegativeX direction makes the gate visible at the source-side edge, but joint−8.76m still leaves roughly150–200px vertical and >100px horizontal disagreements in the farther visible pier. Native whole-frame validation and possible terrain/level ambiguity remain unresolved."
+    },
+    "p_0515_0058": {
+      "source": "assets/media/7aadac3178121fee174fcfcd57347c182c2a9f94ad9827cd52b0ffca7c0a3773.jpg",
+      "sourceSha256": "7aadac3178121fee174fcfcd57347c182c2a9f94ad9827cd52b0ffca7c0a3773",
+      "sourceSize": [
+        2560,
+        1182
+      ],
+      "status": "Alreadygood reviewed elevatedcamera; sourceoriginal7.758mheight preserved, direction/tilt adjusted in priorpass.",
+      "reviewedPose": {
+        "eye": [
+          16.889683717762885,
+          7.757909113233724,
+          -7.919531994597143
+        ],
+        "yaw": 2.4221997550610004,
+        "el": 0.19770094245653536,
+        "dist": 16.621040647548956,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "geometryFrame": "V33"
+      },
+      "visibleGateEvidence": [
+        "Two concretepiers partlyvisible throughfoliage atlowercentre-left, roughlyx650–750 andx1000–1060; theirbases runoutofbottomcrop.",
+        "BannerattachedtorightofgateandlongBfront/nearbrickend visibleatright.",
+        "Foliage obscures pier tops/edges, so only weakapproximategateholdouts are available."
+      ],
+      "projectedGateTopsUsingFixedReviewedPose": {
+        "currentX": {
+          "left": [
+            1404.1,
+            1029.2
+          ],
+          "right": [
+            1969.0,
+            1289.8
+          ]
+        },
+        "deltaXMinus4m": {
+          "left": [
+            1079.8,
+            896.0
+          ],
+          "right": [
+            1420.8,
+            1057.7
+          ]
+        },
+        "deltaXMinus8m": {
+          "left": [
+            857.1,
+            804.5
+          ],
+          "right": [
+            1082.8,
+            914.7
+          ]
+        }
+      },
+      "interpretation": "Negative-X also moves projected gate toward the sourceleft, but vertical/topdefinition and occlusion remain uncertain. This supports directionaldiagnosis, notpermission for a geometrymove or a specificmetrevalue."
+    },
+    "conclusion": "Both holdouts support negativeX direction only, not a particular metre value. No independent full-frame pass supports a global gate shift yet."
+  },
+  "implementationImpactsIfFutureRepairIsValidated": [
+    "Retain immutable original R28 CAD arrays and report any runtime adjustment explicitly as photo-informed.",
+    "Cut the new opening in V46 left run; heal the old opening with matching post/wire/fence continuity, without shifting the whole boundary.",
+    "Move both concrete piers and both V48 open/closed leaf sets together, preserving4.009m clear width, hinge relation and rigid buffers.",
+    "Update V18 custom fence-run/pier walk collision data (v18GatePiers and runs) as well as visible geometry; mesh-only movement would leave invisible barriers.",
+    "Update navSpawns.entrance, boundary entity, mapLayout entrance and illustrative boundary review preset positions; keep actual user saved cameras unchanged.",
+    "Recheck already-good71 and58 whole frames, acceptedB57 andsourceb/53 views, and physical opening passage with gate open/closed."
+  ],
+  "preservation": {
+    "allOriginalSourceHashesVerified": true,
+    "exactEmbeddedOriginalRecordsCopied": true,
+    "originalGateBuildingFenceTreeGeometryUnchanged": true,
+    "sourceStateAndDoorContextUnchanged": true
+  },
+  "reproduce": [
+    "node tools/review_gate_runtime_pass12.cjs",
+    "python tools/review_gate_shared_setout_pass12.py"
+  ],
+  "limits": [
+    "Source roof, pier and base picks are approximate; B roof/canopy proportions remain unsurveyed.",
+    "Terrain/relative ground levels could contribute to the71 vertical disagreement; no terrain repair is inferred or installed.",
+    "No new current-geometry gate camera is promoted; no gate/building move or historical gate relocation is asserted."
+  ]
+}

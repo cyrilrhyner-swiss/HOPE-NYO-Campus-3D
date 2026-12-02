@@ -1,0 +1,200 @@
+{
+  "p_0518_0066": {
+    "reviewed": true,
+    "originalRecord": {
+      "photoKey": "p_0518_0066",
+      "photoSha256": "2a6b392881635d1c4f3315d1c0aadf4d9371bfe135c3a50be99c545926ce7b95",
+      "photoTitle": "Block B classroom facade \u00b7 0518-0066",
+      "eye": [
+        58.29038069473976,
+        2.0810173514774033,
+        40.89356001842478
+      ],
+      "yaw": 0.8163638377808233,
+      "el": 0.019109796815769953,
+      "dist": 4.955909443887544,
+      "fovDeg": 46,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-25T19:12:18.681Z",
+      "updatedAt": "2026-10-25T19:12:18.682Z",
+      "photoAspect": 2.1658206429780034,
+      "viewport": {
+        "width": 374,
+        "height": 173
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "2a6b392881635d1c4f3315d1c0aadf4d9371bfe135c3a50be99c545926ce7b95",
+    "candidatePose": {
+      "geometryFrame": "V33",
+      "eye": [
+        62.58871171704538,
+        1.8027157691526787,
+        42.38328087347692
+      ],
+      "yaw": 0.6237973571673675,
+      "el": -0.06658329127664311,
+      "fovDeg": 34.137563484659914,
+      "rollDeg": 5.9295769102005025,
+      "dist": 4.955909443887544
+    },
+    "notes": "Reviewed close exterior view of the identified Block A opposite facade and garden-end wall. Fixed blue window/door sequence, visible end wall and right-edge RT03 tank now frame together from a clear physical camera. Roof/eave height and end-wall proportions still differ; camera, roll and exact dimensions remain approximate. Original source photo and original camera record are preserved.",
+    "review": {
+      "date": "2026-11-17",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "quality": "good",
+      "priorQuality": "needs_work",
+      "method": "Native equal-size whole-frame comparison; useful approximate registration, not a surveyed or pixel-perfect fit.",
+      "screenshot": "docs/qa/a66-actual-eave-pass10.jpg",
+      "basis": [
+        "Correct Block A face and garden end",
+        "Recognizable fixed aperture sequence",
+        "Clear exterior eye outside the building shell",
+        "Adjacent tank visible at the photographed right edge"
+      ],
+      "limits": [
+        "Modeled near roof/eave sits lower than the photograph.",
+        "Main corner and end-wall proportions still differ.",
+        "Roll and camera eye are estimates; no roof or tank geometry change."
+      ]
+    },
+    "fitEvidence": {
+      "report": "tools/pass10_a_end_review.json",
+      "standardProjection": false,
+      "actualTankSilhouette": true,
+      "modelGeometryChanged": false,
+      "metrics": {
+        "apertureRmsPixels": 31.010779330368518,
+        "tankMinErrorPixels": [
+          4.232772322355061,
+          -42.43079792043504
+        ],
+        "fasciaLineRmsPixels": 32.63358968120002,
+        "activeBounds": []
+      }
+    }
+  },
+  "p_0518_0069": {
+    "reviewed": true,
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "p_0518_0069",
+      "photoSha256": "793b9272da5d27dfd6cce9749e7cdc7da071d8ec03775274ae7155892e257d93",
+      "photoTitle": "Block B end and RT-01 \u00b7 0518-0069",
+      "eye": [
+        -5.0855759481503355,
+        9.231524547529531,
+        4.219308646558588
+      ],
+      "yaw": -1.72,
+      "el": 0.31,
+      "dist": 26,
+      "fovDeg": 46,
+      "rollDeg": 0,
+      "notes": "Recovered exact factory fallback from source views.photoTank; no embedded personal saved camera existed. Recovery timestamps mark reconstruction, not a user save; viewport metadata uses the source image dimensions.",
+      "photoAspect": 2.1658206429780034,
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      },
+      "createdAt": "2026-11-16T15:31:11.414Z",
+      "updatedAt": "2026-11-16T15:31:11.414Z",
+      "viewport": {
+        "width": 2560,
+        "height": 1182
+      }
+    },
+    "photoSha256": "793b9272da5d27dfd6cce9749e7cdc7da071d8ec03775274ae7155892e257d93",
+    "candidatePose": {
+      "geometryFrame": "V33",
+      "eye": [
+        62.86189716193888,
+        1.86046945977046,
+        43.62497773060786
+      ],
+      "yaw": 0.5646793158372769,
+      "el": -0.0813883840910417,
+      "fovDeg": 33.83434382771539,
+      "rollDeg": 5.999999999999999,
+      "dist": 26
+    },
+    "notes": "Reviewed close exterior view of the identified Block A opposite facade and garden-end wall. Fixed blue window/door sequence, visible end wall and right-edge RT03 tank now frame together from a clear physical camera. Roof/eave height and end-wall proportions still differ; camera, roll and exact dimensions remain approximate. Original source photo and original camera record are preserved.",
+    "review": {
+      "date": "2026-11-17",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "quality": "good",
+      "priorQuality": "needs_work",
+      "method": "Native equal-size whole-frame comparison; useful approximate registration, not a surveyed or pixel-perfect fit.",
+      "screenshot": "docs/qa/a69-actual-eave-pass10.jpg",
+      "basis": [
+        "Correct Block A face and garden end",
+        "Recognizable fixed aperture sequence",
+        "Clear exterior eye outside the building shell",
+        "Adjacent tank visible at the photographed right edge"
+      ],
+      "limits": [
+        "Modeled near roof/eave sits lower than the photograph.",
+        "Main corner and end-wall proportions still differ.",
+        "Roll and camera eye are estimates; no roof or tank geometry change.",
+        "Near-six-degree roll remains estimated; foreground vegetation differs."
+      ],
+      "originalRecordRecovery": {
+        "factoryPreset": "photoTank",
+        "userSaved": false,
+        "recoveredAt": "2026-11-16T15:31:11.414Z",
+        "viewportBasis": "Source image dimensions; original factory camera had no saved viewport."
+      }
+    },
+    "fitEvidence": {
+      "report": "tools/pass10_a_end_review.json",
+      "standardProjection": false,
+      "actualTankSilhouette": true,
+      "modelGeometryChanged": false,
+      "metrics": {
+        "apertureRmsPixels": 27.244615324395948,
+        "tankMinErrorPixels": [
+          2.6996032324925068,
+          -40.003906475933164
+        ],
+        "fasciaLineRmsPixels": 27.585520556896828,
+        "activeBounds": [
+          6
+        ]
+      }
+    }
+  }
+}

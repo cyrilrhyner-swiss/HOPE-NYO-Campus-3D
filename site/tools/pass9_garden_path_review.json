@@ -1,0 +1,163 @@
+{
+  "date": "2026-11-17",
+  "photoKey": "wa27_0031",
+  "status": "Bounded source-backed near-ground model trial; no camera or quality promotion made by this agent",
+  "source": {
+    "path": "dist/assets/media/fe09c6d335af17be51ef28e1882968a75bb230f21a8ccbce05de6db7109a726f.jpg",
+    "sha256Verified": "fe09c6d335af17be51ef28e1882968a75bb230f21a8ccbce05de6db7109a726f",
+    "dimensions": [
+      1600,
+      1200
+    ],
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "wa27_0031",
+      "photoSha256": "fe09c6d335af17be51ef28e1882968a75bb230f21a8ccbce05de6db7109a726f",
+      "photoTitle": "Garden \u00b7 path and fence",
+      "eye": [
+        44.354309957510374,
+        1.8328474826999683,
+        50.87713851266498
+      ],
+      "yaw": -3.0003450445889897,
+      "el": 0.018327893858882352,
+      "dist": 7.248782730748792,
+      "fovDeg": 120,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T16:10:22.545Z",
+      "updatedAt": "2026-10-28T16:10:22.546Z",
+      "photoAspect": 1.3333333333333333,
+      "viewport": {
+        "width": 1393,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    }
+  },
+  "poseRetained": {
+    "geometryFrame": "V33",
+    "eye": [
+      49.628437319612125,
+      1.0500000000000003,
+      39.377813437457064
+    ],
+    "yaw": -3.191951929261166,
+    "el": -0.08737098205865752,
+    "dist": 7.248782730748792,
+    "fovDeg": 81.15418891970828,
+    "rollDeg": -1.0646691897630514
+  },
+  "standardProjection": false,
+  "observations": {
+    "wa27_0031": "Main soil route curves from lower-left/centre through the opening. Grass at right has a rounded margin, not the inherited straight crossband. Left side contains a branch/tree island, so a continuous left lawn is not established.",
+    "oct26_garden": "Independent nearby original shows the same rounded right-hand soil/crop margin and grass by RT03. The proposed curve projects into its visible margin region, though existing camera/ground assumptions prevent pixel-level correspondence.",
+    "wa27_0028": "RT03 connection close view has grass through the foreground and a soil route beyond the lower-left edge. The new near margin does not introduce a path across its foreground."
+  },
+  "existingGeometry": {
+    "V47Path": "site-P_PATH is an isolated1.45m-wide strip fromZ43.17 to73.42. The user-directed path centreline is preserved beyondZ45.8.",
+    "V49Grass": "V49-RT03-PHOTO-GRASS has a straight north margin atZ42.68 and a left boundary atX48.4; coupled with campus-to-garden ground changingatZ45 this reads as a broad horizontal crosspath.",
+    "levels": "Inherited path overlayY0.005 and grassY0.006 are retained. Underlying terrain/campus/field meshY are not edited."
+  },
+  "method": {
+    "nearRightMarginSourceUV": [
+      [
+        0.445,
+        1
+      ],
+      [
+        0.46,
+        0.95
+      ],
+      [
+        0.475,
+        0.9
+      ],
+      [
+        0.492,
+        0.85
+      ],
+      [
+        0.535,
+        0.8
+      ],
+      [
+        0.567,
+        0.75
+      ],
+      [
+        0.56,
+        0.7
+      ]
+    ],
+    "nearGroundY": 0.005,
+    "projection": "Current established-campus mirrored projection, source aspect4/3, exact retained pass8 camera. Intersect rays with inherited horizontal path overlay plane. Rounded tocentimetres for the model estimate.",
+    "independentCrossSourceDiagrams": [
+      "docs/qa/pass9-wa27_0031-nearpath-diagnostic.jpg",
+      "docs/qa/pass9-oct26_garden-nearpath-diagnostic.jpg",
+      "docs/qa/pass9-wa27_0028-nearpath-diagnostic.jpg"
+    ],
+    "distantLimit": "Do not backproject the small near-horizon path turn: tiny pixel or height changes move its ground intersection by severalmetres. No far curve or terrain slope is invented."
+  },
+  "implementation": {
+    "adapter": "dist/assets/hope-photo-garden-path.js",
+    "loadOrder": "After hope-photo-landscape.js and hope-photo-garden-context.js",
+    "scopeZ": [
+      38.1,
+      45.8
+    ],
+    "changes": [
+      "Retain original source buffers; replace visible grass with curved right boundary and a bounded north extension.",
+      "Add broad near soil corridor, blending over its last2m to the actual retained path cross-section atZ45.8.",
+      "Keep all original distant path triangles above the clipping line; the originalfar triangles aboveZ46 are copied exactly.",
+      "Only old garden low-cover triangles now over bare soil are removed via retained-copy batches.",
+      "Clear CPU-visibility/software-shadow caches and refresh scene."
+    ],
+    "unchanged": [
+      "Saved and original cameras",
+      "Source photo bytes",
+      "Fence and gate posts",
+      "T02 and all building footprints",
+      "Underlying terrain, campus and field ground levels",
+      "All distant path vertices",
+      "Tree centres, crop bed/plant set-out"
+    ]
+  },
+  "limitations": [
+    "The1.05m low-held camera height and flat-ground model are estimates, not metadata/survey.",
+    "Near margins below the camera and the last2m join are representative transition geometry.",
+    "The repaired near right margin is more strongly supported than a precise full soil polygon; no new left lawn is invented.",
+    "The far leftward path/canopy mismatch may still prevent a good whole-frame judgement. Root live review decides quality."
+  ],
+  "sourcePhotoHashPreserved": true,
+  "sourceOriginalRecordPreserved": true,
+  "goodCountChanged": false,
+  "verification": {
+    "test": "tools/test_garden_path_pass9.cjs",
+    "status": "passed",
+    "idempotent": true,
+    "originalBuffersPreserved": true,
+    "originalCamerasPreserved": true,
+    "boundedNearGeometry": true,
+    "exactDistantTriangles": true,
+    "sameLevelWatertightJoin": true,
+    "removedGardenCoverTriangles": 12,
+    "runtimeReport": "tools/pass9_garden_path_runtime_check.json"
+  }
+}

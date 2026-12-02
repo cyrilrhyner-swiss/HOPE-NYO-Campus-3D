@@ -1,0 +1,172 @@
+{
+  "date": "2026-11-17",
+  "method": "Pillow Lanczos size/crop comparison plus bounded SciPy robust affine photometric registration; independent visual identity of people poses, clouds, roof, recess, tank and leaves. No generated image content.",
+  "sources": {
+    "b": {
+      "path": "assets/media/16119c4ebc196998f3812db165649132c162dfa28659bb9e0d552b98aa8b4ccf.jpg",
+      "sha256": "16119c4ebc196998f3812db165649132c162dfa28659bb9e0d552b98aa8b4ccf",
+      "size": [
+        587,
+        278
+      ]
+    },
+    "p_0518_0067": {
+      "path": "assets/media/7ec44b52f4667fe4cc4055f4c91c266cadf33d8322e1bd88db39146c3541ec8b.jpg",
+      "sha256": "7ec44b52f4667fe4cc4055f4c91c266cadf33d8322e1bd88db39146c3541ec8b",
+      "size": [
+        2560,
+        1182
+      ]
+    }
+  },
+  "samePhotograph": true,
+  "originalLowCaptureBorder": {
+    "topRows": 6,
+    "rowRgbStdDev": [
+      3.715554064166795,
+      4.879826343999362,
+      3.5531321783055483,
+      4.204081009352455,
+      4.318180062912501,
+      5.194939508124672,
+      70.8905262741308
+    ],
+    "approxContentRectXYXY": [
+      0,
+      6,
+      586,
+      277
+    ],
+    "precisionPixels": 1
+  },
+  "directCropComparison": {
+    "lowCropSize": [
+      586,
+      271
+    ],
+    "fullSourceResize": [
+      586,
+      271
+    ],
+    "rgbPearsonCorrelation": 0.9913908423432768,
+    "rgbRmse255": 8.933109550810585
+  },
+  "affineRegistration": {
+    "fitSucceeded": true,
+    "evaluations": 41,
+    "lowPixelsToFullSourcePixels": [
+      [
+        4.369122284246854,
+        0.00017858139340611463,
+        -0.007607564865524006
+      ],
+      [
+        6.567378231379253e-05,
+        4.367377640254781,
+        -26.14356701303918
+      ]
+    ],
+    "fullSourcePixelsToLowPixels": [
+      [
+        0.22887892248294178,
+        -9.35882359280234e-06,
+        0.0014965382173785806
+      ],
+      [
+        -3.4417322635015433e-06,
+        0.22897035314681238,
+        5.986101745309735
+      ]
+    ],
+    "reducedGrayCorrelation": 0.9793818781051604,
+    "note": "Approximate affine from reduced images, not an exact surveyed transform or feature homography. Border/crop is the reason natural aspects differ."
+  },
+  "rawOriginalRecords": {
+    "b": {
+      "photoKey": "b",
+      "photoSha256": "16119c4ebc196998f3812db165649132c162dfa28659bb9e0d552b98aa8b4ccf",
+      "photoTitle": "Block B \u00b7 steps and veranda",
+      "eye": [
+        7.652915907751984,
+        0.975752081389761,
+        0.9941703978119909
+      ],
+      "yaw": -2.3250547886025252,
+      "el": 0.029249176075845606,
+      "dist": 4.983828161163122,
+      "fovDeg": 46,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-23T07:44:02.882Z",
+      "updatedAt": "2026-10-23T07:44:02.883Z",
+      "photoAspect": 2.1115107913669067,
+      "viewport": {
+        "width": 2058,
+        "height": 975
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "p_0518_0067": {
+      "photoKey": "p_0518_0067",
+      "photoSha256": "7ec44b52f4667fe4cc4055f4c91c266cadf33d8322e1bd88db39146c3541ec8b",
+      "photoTitle": "Block B veranda / office end \u00b7 0518-0067",
+      "eye": [
+        9.661124543121549,
+        2.5783327756599475,
+        1.59337721808914
+      ],
+      "yaw": -2.3400347641114987,
+      "el": 0.12349372128660067,
+      "dist": 9.281047228683901,
+      "fovDeg": 46,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-25T19:12:43.502Z",
+      "updatedAt": "2026-10-25T19:12:43.503Z",
+      "photoAspect": 2.1658206429780034,
+      "viewport": {
+        "width": 374,
+        "height": 173
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    }
+  },
+  "decision": "Archived0067 supplies genuine higher-resolution pixels for the same b photograph. A display-only upgrade is supported; preserve b key, original asset SHA and raw camera record. Record alternate display-source provenance explicitly.",
+  "limitations": [
+    "b natural587\u00d7278 includes screenshot border, while0067 is a clean2560\u00d71182 source. Simply replacing displayed natural aspect shifts existing image framing by about2.6%.",
+    "To preserve exact legacy image framing, put the full-resolution source on an explicitly documented equivalent legacy-aspect display canvas or otherwise account for the border/crop in display mapping.",
+    "This improves source display quality only; it does not prove a camera fit or justify a good rating. Both original assets and calibrations remain recoverable."
+  ]
+}

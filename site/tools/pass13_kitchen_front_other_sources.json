@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-17",
+  "pass": 13,
+  "scope": "Read-only independent architectural station check in WA20/26/27; parent handles WA21 and current geometry.",
+  "appEdits": false,
+  "method": "Original source image inspection. Coordinates below are approximate manual pixel readings, not calibrated world points.",
+  "sources": {
+    "wa27_0020": {
+      "path": "dist/assets/media/b933af454addc06145ae1f3adfb38ede09d8d84f5bdaef662cc03cb5ead1584b.jpg",
+      "sha256": "b933af454addc06145ae1f3adfb38ede09d8d84f5bdaef662cc03cb5ead1584b",
+      "size": [
+        2048,
+        1536
+      ]
+    },
+    "wa27_0026": {
+      "path": "dist/assets/media/3ff272005014bcaee440cb63c12211cc3e5656f1b4284a642e548ef01bd39d21.jpg",
+      "sha256": "3ff272005014bcaee440cb63c12211cc3e5656f1b4284a642e548ef01bd39d21",
+      "size": [
+        1200,
+        1600
+      ]
+    },
+    "wa27_0027": {
+      "path": "dist/assets/media/b7db57ad1f814a985f7cf3d65b3486663f2120a062993d5c0ad2dd0d31d05df8.jpg",
+      "sha256": "b7db57ad1f814a985f7cf3d65b3486663f2120a062993d5c0ad2dd0d31d05df8",
+      "size": [
+        1600,
+        1200
+      ]
+    }
+  },
+  "observations": {
+    "wa27_0020": {
+      "visible": "Prominent near support sits outward from the clearly visible outer mint corner and carries the outer canopy return/red corner brace.",
+      "limit": "This is an outer corner check, not evidence for the middle support or its wall landing."
+    },
+    "wa27_0026": {
+      "visible": "Distant oblique front/side view confirms broad canopy and corner support arrangement.",
+      "limit": "Dense tree foliage covers the front wall/inter-opening region; central support identity/station is not independently readable at this scale."
+    },
+    "wa27_0027": {
+      "prominentPostApproxPixels": {
+        "head": [
+          347,
+          668
+        ],
+        "base": [
+          332,
+          866
+        ]
+      },
+      "outerMintCornerApproxPixels": [
+        445,
+        834
+      ],
+      "interpretation": "The prominent near post projects in front of the outer mint corner, consistent with the outer corner support seen in WA20. It must not be mistaken for the middle support.",
+      "limit": "The red middle beam wall landing and mint pier between front shutter and double doorway are hidden by the dense small tree; more distant front supports are too foreshortened/occluded to assign an exact wall station."
+    }
+  },
+  "decision": "These sources corroborate outer corners and general canopy form only. They do not independently justify relocating the authored middle post fromX−6.6 to the inter-opening pier or adding a bracket at a newly chosen station. Keep middle-station uncertainty explicit."
+}

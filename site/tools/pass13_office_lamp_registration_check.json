@@ -1,0 +1,83 @@
+{
+  "pass": true,
+  "date": "2026-11-17",
+  "exactDeltaX": 2.68370903264467,
+  "sourceRecordPreserved": true,
+  "registeredRoom": {
+    "id": "teacherA",
+    "label": "Block A · School office",
+    "b": [
+      56.10570903264467,
+      33.845,
+      58.75370903264467,
+      37.32
+    ],
+    "p": [
+      [
+        55.92270903264467,
+        3.38,
+        35.355
+      ]
+    ],
+    "assumed": true
+  },
+  "sourcePosition": [
+    55.92270903264467,
+    3.38,
+    35.355
+  ],
+  "wallFaceX": 55.92570877075195,
+  "lampOutwardGap_m": 0.0029997381072845997,
+  "changedMeshIds": [
+    "V57-A-OFFICE-LAMP-CENTRE",
+    "V57-A-OFFICE-WALL-LAMP",
+    "V57-A-OFFICE-WALL-WIRING"
+  ],
+  "removedDerivedOfficeSpillMeshes": [
+    "HOPE-APERTURE-LIGHT-10:0:open-teacher-A:0",
+    "HOPE-APERTURE-LIGHT-10:0:open-teacher-A:1"
+  ],
+  "allOtherMeshBuffersColorsVisibilityPreserved": true,
+  "meshCount": 5122,
+  "allOtherRoomsAndSourcesPreserved": true,
+  "sourceCamerasPreserved": true,
+  "shaderRoomBoundsRegistered": true,
+  "officeApertureQueries": [
+    {
+      "id": "EX-A-V12-TEACHERROOM-WALL-WINDOW-BATCH-GLAZING",
+      "room": 10,
+      "axis": "x",
+      "side": -1,
+      "door": false,
+      "doorKey": null,
+      "closedDoorKey": null,
+      "aperture": {
+        "lo": 35.70500183105469,
+        "hi": 36.8650016784668,
+        "plane": 55.89870834350586,
+        "bottom": 1.065000057220459,
+        "top": 2.3450000286102295
+      },
+      "sourceSlots": 1
+    },
+    {
+      "id": "teacher-A",
+      "room": 10,
+      "axis": "x",
+      "side": -1,
+      "door": true,
+      "doorKey": "teacher-A",
+      "closedDoorKey": null,
+      "aperture": {
+        "lo": 34.1349983215332,
+        "hi": 34.984798431396484,
+        "plane": 55.9182071685791,
+        "bottom": 0.03,
+        "top": 2.365000009536743
+      },
+      "sourceSlots": 1
+    }
+  ],
+  "apertureRule": "The flush outside wall lamp is not an interior transmitted-window source; existing D threshold keeps those spill queries rejected.",
+  "originalFixtureDimensionsPreserved": true
+}

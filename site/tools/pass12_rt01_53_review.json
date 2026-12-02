@@ -1,0 +1,492 @@
+{
+  "date": "2026-11-17",
+  "pass": 12,
+  "photoKey": "p_0518_0053",
+  "appEdits": false,
+  "status": "Independent native whole-frame review passes existing broad good criterion; root owns final installation/count",
+  "originalRecord": {
+    "photoKey": "p_0518_0053",
+    "photoSha256": "e6173b8f9592eced316c91f1c6de19d06ac5017a0cfa8473b8e0af0353e1598f",
+    "photoTitle": "RT-01 at Block B end \u00b7 0518-0053",
+    "eye": [
+      31.005485803215695,
+      2.361055086871466,
+      -2.039607192859471
+    ],
+    "yaw": 2.5226713113064516,
+    "el": 0.11351593854719183,
+    "dist": 15.883274980448647,
+    "fovDeg": 30,
+    "rollDeg": 0,
+    "notes": "",
+    "createdAt": "2026-10-25T19:10:28.431Z",
+    "updatedAt": "2026-10-25T19:10:28.432Z",
+    "photoAspect": 2.1658206429780034,
+    "viewport": {
+      "width": 374,
+      "height": 173
+    },
+    "viewState": {
+      "roof": true,
+      "roofA": true,
+      "roofB": true,
+      "roofNew": true,
+      "trees": true,
+      "photo": true,
+      "furniture": true,
+      "tanks": true,
+      "section": {
+        "enabled": false,
+        "axis": "y",
+        "value": 2.4,
+        "reverse": false,
+        "includeSite": false
+      }
+    }
+  },
+  "sourceOriginal": "assets/media/e6173b8f9592eced316c91f1c6de19d06ac5017a0cfa8473b8e0af0353e1598f.jpg",
+  "sourceActualSha256": "e6173b8f9592eced316c91f1c6de19d06ac5017a0cfa8473b8e0af0353e1598f",
+  "sourceSize": [
+    2560,
+    1182
+  ],
+  "candidatePose": {
+    "eye": [
+      29.65059273176236,
+      1.4092665984066375,
+      -0.9132875553060856
+    ],
+    "yaw": 2.521522498974266,
+    "el": -0.10447224158247649,
+    "fovDeg": 33.74754360628468,
+    "rollDeg": -0.6148087565920294,
+    "dist": 15.883274980448647,
+    "geometryFrame": "V33"
+  },
+  "alternativeCandidate": {
+    "eye": [
+      29.60889495940735,
+      1.1029268813883608,
+      -0.8282668923814831
+    ],
+    "yaw": 2.5263188941195662,
+    "el": -0.11799079545919572,
+    "fovDeg": 32.531537640557836,
+    "rollDeg": -0.47399953939537215,
+    "dist": 15.883274980448647,
+    "geometryFrame": "V33"
+  },
+  "projection": {
+    "standard": false,
+    "geometryFrame": "V33",
+    "aspect": 2.1658206429780034
+  },
+  "method": "Constrained actual-runtime low/high main roof, near and far wall bases, four near fixed doorway jamb corners and actual RT01 body/rim silhouette. Clipped tank left edge is not treated as an anchor. Camera Z parameter is clearance inside the actual diagonal street boundary, rather than an irrelevant global maximum-Z bound.",
+  "fit": {
+    "candidatePose": {
+      "eye": [
+        29.65059273176236,
+        1.4092665984066375,
+        -0.9132875553060856
+      ],
+      "yaw": 2.521522498974266,
+      "el": -0.10447224158247649,
+      "fovDeg": 33.74754360628468,
+      "rollDeg": -0.6148087565920294,
+      "dist": 15.883274980448647,
+      "geometryFrame": "V33"
+    },
+    "rmsPixels": 54.559158276741364,
+    "tankBoxPixels": [
+      -252.69773279923015,
+      613.9056666114907,
+      268.7443816639137,
+      1047.9865863599182
+    ],
+    "anchors": [
+      {
+        "name": "near courtyard low roof tip",
+        "world": [
+          22.3,
+          3.6,
+          7.55
+        ],
+        "target": [
+          1072,
+          315
+        ],
+        "projected": [
+          1095.0672513510367,
+          418.3591812022467
+        ],
+        "errorPixels": 105.90192832848122
+      },
+      {
+        "name": "far forest high roof tip",
+        "world": [
+          14.55,
+          4.46,
+          7.55
+        ],
+        "target": [
+          333,
+          395
+        ],
+        "projected": [
+          374.6284237529733,
+          429.0019565528964
+        ],
+        "errorPixels": 53.749964777496956
+      },
+      {
+        "name": "far courtyard long roof tip",
+        "world": [
+          22.3,
+          3.6,
+          36.95
+        ],
+        "target": [
+          2190,
+          683
+        ],
+        "projected": [
+          2169.5151312721064,
+          663.563879756829
+        ],
+        "errorPixels": 28.238141172995707
+      },
+      {
+        "name": "near courtyard wall floor corner",
+        "world": [
+          21.85,
+          0.11,
+          8
+        ],
+        "target": [
+          1045,
+          1025
+        ],
+        "projected": [
+          1087.9927243985203,
+          1017.0589459589772
+        ],
+        "errorPixels": 43.71995757648406
+      },
+      {
+        "name": "far forest wall floor corner",
+        "world": [
+          15,
+          0.11,
+          8
+        ],
+        "target": [
+          378,
+          976
+        ],
+        "projected": [
+          438.7786202198876,
+          968.0817500699583
+        ],
+        "errorPixels": 61.29224549474377
+      },
+      {
+        "name": "near fixed door jamb head",
+        "world": [
+          21.905,
+          2.295,
+          12.24
+        ],
+        "target": [
+          1469,
+          674
+        ],
+        "projected": [
+          1452.508510240992,
+          679.4054415161249
+        ],
+        "errorPixels": 17.35476973214307
+      },
+      {
+        "name": "far fixed door jamb head",
+        "world": [
+          21.905,
+          2.295,
+          13.34
+        ],
+        "target": [
+          1533,
+          691
+        ],
+        "projected": [
+          1520.4188329265457,
+          684.9818936391315
+        ],
+        "errorPixels": 13.946446468577411
+      },
+      {
+        "name": "near fixed door jamb bottom",
+        "world": [
+          21.905,
+          0.08,
+          12.24
+        ],
+        "target": [
+          1443,
+          957
+        ],
+        "projected": [
+          1458.241507269067,
+          967.204326983056
+        ],
+        "errorPixels": 18.34207820859308
+      },
+      {
+        "name": "far fixed door jamb bottom",
+        "world": [
+          21.905,
+          0.08,
+          13.34
+        ],
+        "target": [
+          1509,
+          950
+        ],
+        "projected": [
+          1526.8184373383451,
+          956.7202332547272
+        ],
+        "errorPixels": 19.0435880069506
+      }
+    ],
+    "activeBounds": [
+      2
+    ]
+  },
+  "alternativeFit": {
+    "candidatePose": {
+      "eye": [
+        29.60889495940735,
+        1.1029268813883608,
+        -0.8282668923814831
+      ],
+      "yaw": 2.5263188941195662,
+      "el": -0.11799079545919572,
+      "fovDeg": 32.531537640557836,
+      "rollDeg": -0.47399953939537215,
+      "dist": 15.883274980448647,
+      "geometryFrame": "V33"
+    },
+    "rmsPixels": 28.54308603503731,
+    "tankBoxPixels": [
+      -348.8765679055146,
+      569.6439815176913,
+      207.26927067923796,
+      1024.9022383920703
+    ],
+    "anchors": [
+      {
+        "name": "near courtyard low roof tip",
+        "world": [
+          22.3,
+          3.6,
+          7.55
+        ],
+        "target": [
+          1072,
+          315
+        ],
+        "projected": [
+          1074.79859989781,
+          381.1597826939457
+        ],
+        "errorPixels": 66.21894749615204
+      },
+      {
+        "name": "far forest high roof tip",
+        "world": [
+          14.55,
+          4.46,
+          7.55
+        ],
+        "target": [
+          333,
+          395
+        ],
+        "projected": [
+          323.1251880851741,
+          406.2007969098212
+        ],
+        "errorPixels": 14.93217203785997
+      },
+      {
+        "name": "far courtyard long roof tip",
+        "world": [
+          22.3,
+          3.6,
+          36.95
+        ],
+        "target": [
+          2190,
+          683
+        ],
+        "projected": [
+          2194.148250868928,
+          678.5207498903502
+        ],
+        "errorPixels": 6.105052564585982
+      },
+      {
+        "name": "near courtyard wall floor corner",
+        "world": [
+          21.85,
+          0.11,
+          8
+        ],
+        "target": [
+          1045,
+          1025
+        ],
+        "projected": [
+          1064.7530471700288,
+          1009.1825465506373
+        ],
+        "errorPixels": 25.305625977717668
+      },
+      {
+        "name": "far forest wall floor corner",
+        "world": [
+          15,
+          0.11,
+          8
+        ],
+        "target": [
+          378,
+          976
+        ],
+        "projected": [
+          385.1008312311444,
+          969.9082481179667
+        ],
+        "errorPixels": 9.355813442210822
+      },
+      {
+        "name": "near fixed door jamb head",
+        "world": [
+          21.905,
+          2.295,
+          12.24
+        ],
+        "target": [
+          1469,
+          674
+        ],
+        "projected": [
+          1447.9599534959184,
+          669.2664029849954
+        ],
+        "errorPixels": 21.56595691348699
+      },
+      {
+        "name": "far fixed door jamb head",
+        "world": [
+          21.905,
+          2.295,
+          13.34
+        ],
+        "target": [
+          1533,
+          691
+        ],
+        "projected": [
+          1518.8785354732245,
+          677.6004976750594
+        ],
+        "errorPixels": 19.466957207973422
+      },
+      {
+        "name": "near fixed door jamb bottom",
+        "world": [
+          21.905,
+          0.08,
+          12.24
+        ],
+        "target": [
+          1443,
+          957
+        ],
+        "projected": [
+          1453.37553469765,
+          969.7922880767154
+        ],
+        "errorPixels": 16.47101558799013
+      },
+      {
+        "name": "far fixed door jamb bottom",
+        "world": [
+          21.905,
+          0.08,
+          13.34
+        ],
+        "target": [
+          1509,
+          950
+        ],
+        "projected": [
+          1525.1595505032656,
+          961.2807156684817
+        ],
+        "errorPixels": 19.707501578351277
+      }
+    ],
+    "activeBounds": []
+  },
+  "clearance": {
+    "streetFenceSegment": {
+      "a": [
+        14.975,
+        0.457754
+      ],
+      "b": [
+        63.255161,
+        -5.697649
+      ]
+    },
+    "boundaryZAtCameraX": -1.4132875553060857,
+    "eyeZ": -0.9132875553060856,
+    "insideClearanceZ": 0.5000000000000001,
+    "insideBuildingXClearance": 7.350592731762358,
+    "basis": "The eye is on the courtyard side of the actual east fence segment and outside B east wall/roof. B/tank anchor endpoints are also inside this half-plane, so boundary rays remain inside. Exact vegetation obstruction still requires native whole-frame review."
+  },
+  "limits": [
+    "Near low courtyard roof tip remains about103pixels below source in1182pximageheight.",
+    "Tank clipped rightedge269pxversus385pxsource, about4.5%framewidth left; bodytopmatches butbottom about38pxabove source.",
+    "Door jamb spread fits14\u201319pixels but pipe, source openings and roof/end-wall proportions are not surveyed.",
+    "Alternative reduces roof miss to66px but clips more of tank; not a second accepted default.",
+    "Exact wall/roof source anchors were manually marked and remain approximate.",
+    "No tank, roof, boundary, planting, shared preset or saved calibration changed."
+  ],
+  "preservation": {
+    "sourceBytesShaVerified": true,
+    "rawCalibrationExact": true,
+    "modelGeometryChanged": false,
+    "countsChanged": false
+  },
+  "runtimeBasis": "./rt01-views-runtime-pass12.json",
+  "reproduce": "python tools/review_rt01_53_fit_pass12.py",
+  "nativeReview": {
+    "screenshot": "docs/qa/rt01-53-diagonal-fence-pass12.jpg",
+    "independentVisualReview": true,
+    "quality": "good",
+    "basis": [
+      "Correct Block B courtyard/end face and left-cropped RT01",
+      "Near corner within about1\u20132% frame width",
+      "Clear physical eye inside actual diagonal fence; no tree/fence obstruction",
+      "Collector/support and long window/door run occupy reasonable corresponding frame regions"
+    ],
+    "limits": [
+      "Roof apex/fascia remains about9% image-height lower than source.",
+      "Tank body, base, canopy and green end-wall proportions remain approximate.",
+      "Useful approximate camera, not surveyed or pixel-perfect calibration."
+    ]
+  }
+}

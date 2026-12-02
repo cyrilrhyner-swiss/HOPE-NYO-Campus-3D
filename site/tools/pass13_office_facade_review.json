@@ -1,0 +1,438 @@
+{
+  "method": "Manual planar rectification of the May office rear face; independent October window-plane proportion check. No facade, tank, roof or camera installation.",
+  "sources": {
+    "office": "c75cadc1d9a4678424ff90ac60720b8014062283c892313b92c4d4293d0ff24b",
+    "oct26_office_tank": "ebd03b483ac24446e65895051df0b70318aa29f205d61a437194a1ab97347c98",
+    "wa27_0025": "23f96cfae56dc6ca2b2dca9f869bafe1b8b49c5ee61831078c0225356512c35d"
+  },
+  "outerBaySource": [
+    [
+      182,
+      145
+    ],
+    [
+      167,
+      270
+    ],
+    [
+      329,
+      135
+    ],
+    [
+      330,
+      331
+    ]
+  ],
+  "outerBayWorldZY": [
+    [
+      37.312,
+      3.889919
+    ],
+    [
+      37.312,
+      0.135
+    ],
+    [
+      33.853,
+      3.889919
+    ],
+    [
+      33.853,
+      0.135
+    ]
+  ],
+  "homography": [
+    [
+      0.5102258588589125,
+      0.23348203134938966,
+      75.76081574349895
+    ],
+    [
+      0.06092607005035195,
+      -0.1550767883610226,
+      32.50657369583919
+    ],
+    [
+      0.01884242080873383,
+      0.00687769985292071,
+      1.0
+    ]
+  ],
+  "mayMarks": [
+    {
+      "name": "windowNearTop",
+      "sourcePixels": [
+        199,
+        200
+      ],
+      "rectifiedZY": [
+        36.56906496421899,
+        2.2228734762337536
+      ]
+    },
+    {
+      "name": "windowFarTop",
+      "sourcePixels": [
+        248,
+        203
+      ],
+      "rectifiedZY": [
+        35.32188158947503,
+        2.2825629890452293
+      ]
+    },
+    {
+      "name": "windowNearBase",
+      "sourcePixels": [
+        194,
+        245
+      ],
+      "rectifiedZY": [
+        36.5821260382214,
+        0.9987306984100249
+      ]
+    },
+    {
+      "name": "windowFarBase",
+      "sourcePixels": [
+        245,
+        256
+      ],
+      "rectifiedZY": [
+        35.31714455057065,
+        1.048354982086455
+      ]
+    },
+    {
+      "name": "doorNearTop",
+      "sourcePixels": [
+        277,
+        209
+      ],
+      "rectifiedZY": [
+        34.72618799640589,
+        2.216600782035985
+      ]
+    },
+    {
+      "name": "doorFarTop",
+      "sourcePixels": [
+        325,
+        211
+      ],
+      "rectifiedZY": [
+        33.91831583548423,
+        2.2841267090540502
+      ]
+    },
+    {
+      "name": "doorNearBase",
+      "sourcePixels": [
+        276,
+        306
+      ],
+      "rectifiedZY": [
+        34.6810031107992,
+        0.22500335025707774
+      ]
+    },
+    {
+      "name": "doorFarBase",
+      "sourcePixels": [
+        329,
+        328
+      ],
+      "rectifiedZY": [
+        33.86629373662461,
+        0.17832434381320322
+      ]
+    },
+    {
+      "name": "lampCentre",
+      "sourcePixels": [
+        257,
+        159
+      ],
+      "rectifiedZY": [
+        35.180294034852146,
+        3.3891541404538996
+      ]
+    }
+  ],
+  "octoberHomography": [
+    [
+      -0.0032514976279448015,
+      0.020363560481868322,
+      45.30072763016997
+    ],
+    [
+      0.0003856280542442265,
+      -0.013117144523841268,
+      14.981412015074302
+    ],
+    [
+      0.00023103033963232166,
+      0.0005262474614369427,
+      1.0
+    ]
+  ],
+  "octoberConditionalMarks": [
+    {
+      "name": "doorNearTop",
+      "sourcePixels": [
+        1046,
+        867
+      ],
+      "conditionalZY": [
+        35.07530892404698,
+        2.363025445213988
+      ]
+    },
+    {
+      "name": "doorFarTop",
+      "sourcePixels": [
+        1174,
+        861
+      ],
+      "conditionalZY": [
+        34.22578048536517,
+        2.4010955431449705
+      ]
+    },
+    {
+      "name": "doorNearBase",
+      "sourcePixels": [
+        1105,
+        1154
+      ],
+      "conditionalZY": [
+        35.009201329430205,
+        0.1451462545984682
+      ]
+    },
+    {
+      "name": "lampCentre",
+      "sourcePixels": [
+        955,
+        726
+      ],
+      "conditionalZY": [
+        35.55241837887795,
+        3.6355385151229878
+      ]
+    }
+  ],
+  "studies": [
+    {
+      "label": "fixedApertures",
+      "diagnosticOnly": true,
+      "apertureShiftZ": 0,
+      "headDelta": 0,
+      "pose": {
+        "geometryFrame": "V33",
+        "eye": [
+          50.043216501660716,
+          2.1333536696997495,
+          37.9061386374649
+        ],
+        "yaw": -1.6220822510638395,
+        "el": -0.12046244832100171,
+        "fovDeg": 98.03611524821076,
+        "rollDeg": 1.6714214556167202,
+        "dist": 6.0201744160779915
+      },
+      "weightedRmsPixels": 56.32601972411499,
+      "tankBBox": [
+        0.11635241681504288,
+        0.4905709071254624,
+        0.3856453847692751,
+        0.7265605441420842
+      ],
+      "tankErrorPixels": [
+        -128.37709982194855,
+        -94.08654859926004,
+        -71.22553827686986,
+        4.496870627334637
+      ],
+      "anchorErrorPixels": [
+        [
+          86.48314462314362,
+          54.252605590574746
+        ],
+        [
+          83.63708733505901,
+          27.982860532029008
+        ],
+        [
+          4.967001273142024,
+          -7.186730959577048
+        ],
+        [
+          -50.7781812707524,
+          -3.1964878034017374
+        ],
+        [
+          -69.68127197012195,
+          0.8767994461496897
+        ],
+        [
+          -27.31871189463795,
+          -9.28885004834239
+        ],
+        [
+          -40.66021895347514,
+          -3.236349533592886
+        ]
+      ],
+      "activeBounds": []
+    },
+    {
+      "label": "conditionalMayProposal",
+      "diagnosticOnly": true,
+      "apertureShiftZ": -0.3,
+      "headDelta": -0.15,
+      "pose": {
+        "geometryFrame": "V33",
+        "eye": [
+          50.35181353178402,
+          2.107965585960357,
+          37.95079950621708
+        ],
+        "yaw": -1.5962276599012064,
+        "el": -0.13568451930298875,
+        "fovDeg": 105.04505231624212,
+        "rollDeg": 0.589156952710322,
+        "dist": 6.0201744160779915
+      },
+      "weightedRmsPixels": 50.61070261660417,
+      "tankBBox": [
+        0.12418104395559848,
+        0.49450558966826186,
+        0.38260933215400156,
+        0.7232251543639752
+      ],
+      "tankErrorPixels": [
+        -118.98274725328181,
+        -87.79105653078093,
+        -74.86880141519813,
+        -0.8397530176397439
+      ],
+      "anchorErrorPixels": [
+        [
+          70.02487323033695,
+          43.90932582721396
+        ],
+        [
+          64.73176545602884,
+          29.96879499631273
+        ],
+        [
+          14.307615663661855,
+          1.696722575726639
+        ],
+        [
+          -50.92711917818416,
+          6.963491761568541
+        ],
+        [
+          -65.87430104232949,
+          -18.1085473806208
+        ],
+        [
+          -16.007040790451164,
+          3.602257750834603
+        ],
+        [
+          -25.30010440543844,
+          -18.337207903104336
+        ]
+      ],
+      "activeBounds": []
+    }
+  ],
+  "limits": [
+    "May source is only464x347; corners are about2\u20134pixels uncertain and partially occluded.",
+    "Outer bay and roof height are inherited approximate model dimensions, not a user survey.",
+    "The October wall boundary is cropped/occluded, so its window-conditioned homography is not an independent absolute facade set-out.",
+    "The near mint pier has distinct outerZ37.5 and porch-innerZ37.312 edges; earlier diagnostics treated both as the latter.",
+    "The distant garden source confirms subject/sequence, but cannot resolve centimetre-scale opening changes.",
+    "Any repair to common aperture positions/heights must agree across these differently conditioned views."
+  ],
+  "decision": "No camera, facade-aperture, recess-depth, RT03 or roof change justified. Keep oct26_office_tank and wa27_0025 needs_work. Separately repair only the exactly omitted V33 office-light registration.",
+  "fixedLandmarkAudit": {
+    "backWall": {
+      "id": "EX-A-V11-TEACHERROOM-WALL",
+      "frontFaceX": 55.92570903264467,
+      "spanZ": [
+        33.845,
+        37.32
+      ],
+      "topY": 3.889919,
+      "status": "Inherited photo/CAD reconstruction; aperture dimensions not surveyed"
+    },
+    "window": {
+      "id": "EX-A-V12-TEACHERROOM-WALL-WINDOW-BATCH-BLUE-FRAME",
+      "frontFrameX": 55.87370903264467,
+      "apertureZ": [
+        35.67,
+        36.9
+      ],
+      "apertureY": [
+        1.03,
+        2.38
+      ]
+    },
+    "porchEnd": {
+      "id": "EX-A-V11-TEACHERROOM-END-MINT-RETURN",
+      "innerPlaneZ": 37.312,
+      "outerWallPlaneZ": 37.5,
+      "spanX": [
+        52.53370903264467,
+        55.92570903264467
+      ],
+      "note": "Do not combine end return and back wall in one planar rectification; the photographed outer pier edge is not the same Z plane as the mint porch return."
+    },
+    "pierMarkCorrection": {
+      "priorZ": 37.312,
+      "outerEdgeZ": 37.5,
+      "newFitStillFailed": true
+    }
+  },
+  "independentSources": {
+    "office": "May464x347 covered porch: green back wall, window-left/door-right, green returns and mint edge. Low source resolution limits corner precision.",
+    "oct26_office_tank": "October1200x1600 close tank/corner view: same distinctive SCHOOL OFFICE aperture sequence; cropped wall boundary prevents independent outer-bay rectification.",
+    "wa27_0025": "October1200x1600 distant garden: blank brick end then recessed green office and long mural nursery facade. Confirms subject/sequence but not aperture centimetres."
+  },
+  "reportedDimensionsReview": {
+    "source": "v32Measurements M1\u2013M9 and W01\u2013W11 in the current site",
+    "officeBayOrOpeningsReported": false,
+    "relevantReportedItems": [
+      "M5 Block A\u2013B30.7m, with working endpoint interpretation",
+      "M6 Block A walkway2.46m",
+      "M7 Block A\u2013fence12m, endpoints uncertain",
+      "W04 tank diameter\u22482.2m for one unidentified tank"
+    ],
+    "preservedUserLayout": [
+      "RT02+1mX/+2mZ",
+      "Kitchen planting3m west"
+    ],
+    "conclusion": "None establishes an independent office opening, porch depth or RT03 set-out; photographic aperture estimates cannot be promoted to measured dimensions."
+  },
+  "boundedDetailRepair": {
+    "file": "dist/index.html",
+    "scope": "teacherA lighting runtime record only, cloned before fixture/shader/projection generation",
+    "deltaX": 2.68370903264467,
+    "sourceWallX": 53.242,
+    "registeredWallX": 55.92570903264467,
+    "sourceLampX": 53.239,
+    "registeredLampX": 55.92270903264467,
+    "outwardGap_m": 0.003,
+    "provenanceObject": "window.hopeOfficeALightV33Registration",
+    "fixtureParts": [
+      "V57-A-OFFICE-WALL-LAMP",
+      "V57-A-OFFICE-LAMP-CENTRE",
+      "V57-A-OFFICE-WALL-WIRING"
+    ],
+    "check": "tools/test_office_lamp_registration_pass13.cjs"
+  }
+}

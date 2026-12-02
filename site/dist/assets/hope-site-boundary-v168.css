@@ -1,0 +1,8 @@
+#hopeSiteBoundaryOverlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;overflow:hidden;display:none}
+.hope-boundary-menu{padding:0 0 18px;margin:0 0 18px;border-bottom:1px solid #d4dfd5}
+.hope-boundary-switch{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:650;color:#214e40;cursor:pointer}
+.hope-boundary-switch input{width:20px;height:20px;accent-color:#286953;flex:none}
+.hope-boundary-menu .hope-action{width:100%;margin:8px 0}
+.hope-boundary-upi{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px;color:#335d4c}
+.hope-boundary-upi button{min-height:38px;padding:5px 10px;border:1px solid #aec6b6;border-radius:8px;background:#f2f6ef;color:#244f40;font:600 12px system-ui;cursor:pointer}
+.hope-boundary-upi button:focus-visible{outline:2px solid #286953;outline-offset:3px}

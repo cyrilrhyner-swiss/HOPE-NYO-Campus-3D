@@ -1,0 +1,1897 @@
+{
+  "date": "2026-11-17",
+  "pass": 10,
+  "scope": "B entrance end and actual RT01 camera/silhouette joint review; display duplicate proof",
+  "status": "Unaccepted trials only. No app, camera default, source asset, ledger or model geometry edits. Root native review remains required.",
+  "runtimeBasis": "All five complete inline scene scripts plus current deferred photo/detail/roof/landscape/door adapters; active canRender meshes. Camera projection standard=false. Exact source original records are read from embedded calibration JSON, not normalized runtime export.",
+  "sourceIdentity": {
+    "b_and_p_0518_0057": "Forest/veranda side and same blank two-bay entrance end. Full resolution57 confirms distinct lower canopy and upper main roof; preserve both.",
+    "p_0518_0053": "Opposite courtyard face of the same end. Near roof/end corner is the physically LOW courtyard roof edge; far end corner is the physically HIGH forest edge. Their imageY order is reversed by perspective.",
+    "p_0518_0067": "Full-resolution archived original underlying low-resolution activeb, with screenshot-border/crop registration confirmed independently."
+  },
+  "freshAnchorCorrections": {
+    "actualTankBounds": {
+      "tanks-body": [
+        17.04139518737793,
+        0.30000001192092896,
+        2.593777894973755,
+        19.241395950317383,
+        2.25,
+        4.760434150695801
+      ],
+      "tanks-rim": [
+        17.015615463256836,
+        2.2379629611968994,
+        2.5684263706207275,
+        19.26717758178711,
+        2.3462963104248047,
+        4.785785675048828
+      ],
+      "PHOTO-TANK-LIDS": [
+        17.899394989013672,
+        2.310185194015503,
+        3.435106039047241,
+        18.38339614868164,
+        2.3824074268341064,
+        3.9191060066223145
+      ],
+      "V9-RT01-BASE-PHOTO-MASONRY": [
+        16.771394729614258,
+        0,
+        2.3279061317443848,
+        19.511394500732422,
+        0.30000001192092896,
+        5.02630615234375
+      ]
+    },
+    "legacyCaution": "Pass6 referred to RT01 top1.73m. Complete current runtime actual body/rim/lid bounds are higher, so that point was not reused. Correct current triangles were used, but this alone did not remove the roof/tank/end-wall tradeoff.",
+    "roofCorners": {
+      "highForestNear": [
+        14.55,
+        4.46,
+        7.55
+      ],
+      "lowCourtyardNear": [
+        22.3,
+        3.6,
+        7.55
+      ],
+      "lowCourtyardFar": [
+        22.3,
+        3.6,
+        36.95
+      ],
+      "canopyOuterNear": [
+        11.6,
+        2.91,
+        11.49
+      ],
+      "canopyInnerNear": [
+        15.2,
+        3.19,
+        11.49
+      ]
+    },
+    "source57HoldoutCaution": "The far visible canopy endpoint is occluded and cannot be assigned as its physical end. Painted pier/band centreline points are line constraints or holdouts, not structural corners. Tank silhouette uses full body/rim vertices, not tankcentre."
+  },
+  "displayUpgrade": {
+    "evidenceFile": "tools/pass10_b_duplicate_source_review.json",
+    "reproducibleCheck": "tools/review_b_duplicate_source_pass10.py",
+    "activeOriginalSize": [
+      587,
+      278
+    ],
+    "archivedOriginalSize": [
+      2560,
+      1182
+    ],
+    "registeredLowCrop": [
+      0,
+      6,
+      586,
+      277
+    ],
+    "highResResizeForRegistration": [
+      586,
+      271
+    ],
+    "registeredRgbCorrelation": 0.99139084,
+    "preserve": [
+      "b originalSrc and original JPEG bytes",
+      "b originalSha256",
+      "b photoKey and original calibration JSON",
+      "legacy587:278 display canvas/aspect",
+      "80-photo denominator and41 archives"
+    ],
+    "proposal": "Root-owned code-authored SVG review wrapper can keep oldb as the border layer and place unchanged67 JPEG at x0,y6,w586,h271 in viewBox587\u00d7278, intrinsic2348\u00d71112. Embed unchanged raster bytes as data URIs to avoid external-image restrictions of SVG loaded asimg. Only reviewSrc/display derivative should change; no generative image or geometry change."
+  },
+  "candidates": {
+    "p_0518_0057": {
+      "originalRecord": {
+        "photoKey": "p_0518_0057",
+        "photoSha256": "73e21667034b02bb0bc22732b1dc1de0e08f9e33b60af20c98be1f3cef2a8ca9",
+        "photoTitle": "Block B office end / RT-01 \u00b7 0518-0057",
+        "eye": [
+          9.855049545768294,
+          2.075845564739503,
+          0.7318719829581628
+        ],
+        "yaw": -2.4429450728574746,
+        "el": 0.004377071447360538,
+        "dist": 17.327980097333352,
+        "fovDeg": 60,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-25T19:11:04.824Z",
+        "updatedAt": "2026-10-25T19:11:04.825Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceOriginal": "assets/media/73e21667034b02bb0bc22732b1dc1de0e08f9e33b60af20c98be1f3cef2a8ca9.jpg",
+      "sourceActualSha256": "73e21667034b02bb0bc22732b1dc1de0e08f9e33b60af20c98be1f3cef2a8ca9",
+      "sourceSize": [
+        2560,
+        1182
+      ],
+      "candidatePose": {
+        "eye": [
+          8.99255786952428,
+          1.5921863223101835,
+          1.4955525135751844
+        ],
+        "yaw": -2.3238881757188796,
+        "el": -0.060179235282388485,
+        "fovDeg": 45.33772369685351,
+        "rollDeg": 0.5961135921941022,
+        "dist": 17.327980097333352,
+        "geometryFrame": "V33"
+      },
+      "uiDegrees": {
+        "direction": -133.14898452904805,
+        "tilt": -3.448016196005635,
+        "lens": 45.33772369685351,
+        "roll": 0.5961135921941022
+      },
+      "standardProjection": false,
+      "status": "Unaccepted; live whole-frame review required, not good",
+      "cameraOnly": true,
+      "fitPoints": [
+        {
+          "label": "near main high-forest roof tip",
+          "world": [
+            14.55,
+            4.46,
+            7.55
+          ],
+          "pixels": [
+            1165,
+            85
+          ],
+          "weight": 1
+        },
+        {
+          "label": "far main low-courtyard roof tip",
+          "world": [
+            22.3,
+            3.6,
+            7.55
+          ],
+          "pixels": [
+            1745,
+            500
+          ],
+          "weight": 1
+        },
+        {
+          "label": "canopy outer front corner",
+          "world": [
+            11.6,
+            2.91,
+            11.49
+          ],
+          "pixels": [
+            448,
+            507
+          ],
+          "weight": 1
+        },
+        {
+          "label": "canopy inner front corner",
+          "world": [
+            15.2,
+            3.19,
+            11.49
+          ],
+          "pixels": [
+            855,
+            475
+          ],
+          "weight": 1
+        }
+      ],
+      "fitTankBoxPixelReference": [
+        1885,
+        577,
+        2335,
+        940
+      ],
+      "baseBoxPixelReferenceHoldout": [
+        1810,
+        890,
+        2420,
+        1060
+      ],
+      "clippingCaution": "Full blackbody/rim silhouette fitted; top lid and base are separate.",
+      "stages": {
+        "architecture": {
+          "pose": {
+            "eye": [
+              9.138272402279751,
+              0.6500000000000001,
+              1.9418064785365627
+            ],
+            "yaw": -2.311764277337318,
+            "el": -0.13784420412803747,
+            "fovDeg": 46.69384011859384,
+            "rollDeg": -3.777810701461862,
+            "dist": 17.327980097333352,
+            "geometryFrame": "V33"
+          },
+          "rmsAspectNormalized": 0.033719850012247955,
+          "architecturePixels": [
+            {
+              "label": "near main high-forest roof tip",
+              "world": [
+                14.55,
+                4.46,
+                7.55
+              ],
+              "pixels": [
+                1165,
+                85
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                1169.8306209301186,
+                147.16298957389978
+              ],
+              "errorPixels": 62.35039832539382
+            },
+            {
+              "label": "far main low-courtyard roof tip",
+              "world": [
+                22.3,
+                3.6,
+                7.55
+              ],
+              "pixels": [
+                1745,
+                500
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                1743.8023987731735,
+                454.02831296409323
+              ],
+              "errorPixels": 45.98728365130794
+            },
+            {
+              "label": "canopy outer front corner",
+              "world": [
+                11.6,
+                2.91,
+                11.49
+              ],
+              "pixels": [
+                448,
+                507
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                402.37873650735435,
+                470.69162113169716
+              ],
+              "errorPixels": 58.30607222845339
+            },
+            {
+              "label": "canopy inner front corner",
+              "world": [
+                15.2,
+                3.19,
+                11.49
+              ],
+              "pixels": [
+                855,
+                475
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                910.360732208102,
+                490.54814732492105
+              ],
+              "errorPixels": 57.50265694604585
+            }
+          ],
+          "tankBoxPixels": [
+            1887.6547105024797,
+            374.8576585498494,
+            2397.552195425441,
+            800.1867395218912
+          ],
+          "baseBoxPixels": [
+            1887.0488490313423,
+            770.9777566335574,
+            2475.9484429494414,
+            862.8282296969372
+          ],
+          "holdout": [
+            {
+              "label": "near forest pier bottom",
+              "world": [
+                15.0,
+                0.11,
+                7.99
+              ],
+              "pixels": [
+                1240,
+                1000
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                1214.7516824865968,
+                876.300204677363
+              ]
+            },
+            {
+              "label": "far courtyard pier bottom",
+              "world": [
+                21.85,
+                0.11,
+                7.99
+              ],
+              "pixels": [
+                1715,
+                900
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                1720.529132442594,
+                808.6834303675
+              ]
+            }
+          ],
+          "activeBounds": [
+            1
+          ]
+        },
+        "joint": {
+          "pose": {
+            "eye": [
+              8.99255786952428,
+              1.5921863223101835,
+              1.4955525135751844
+            ],
+            "yaw": -2.3238881757188796,
+            "el": -0.060179235282388485,
+            "fovDeg": 45.33772369685351,
+            "rollDeg": 0.5961135921941022,
+            "dist": 17.327980097333352,
+            "geometryFrame": "V33"
+          },
+          "rmsAspectNormalized": 0.035717992312123414,
+          "architecturePixels": [
+            {
+              "label": "near main high-forest roof tip",
+              "world": [
+                14.55,
+                4.46,
+                7.55
+              ],
+              "pixels": [
+                1165,
+                85
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                1179.7511708666166,
+                188.4966701701028
+              ],
+              "errorPixels": 104.54261226043265
+            },
+            {
+              "label": "far main low-courtyard roof tip",
+              "world": [
+                22.3,
+                3.6,
+                7.55
+              ],
+              "pixels": [
+                1745,
+                500
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                1756.4626290770052,
+                477.1076508634773
+              ],
+              "errorPixels": 25.60178732716636
+            },
+            {
+              "label": "canopy outer front corner",
+              "world": [
+                11.6,
+                2.91,
+                11.49
+              ],
+              "pixels": [
+                448,
+                507
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                395.72873126734476,
+                454.7903729128914
+              ],
+              "errorPixels": 73.87916279639613
+            },
+            {
+              "label": "canopy inner front corner",
+              "world": [
+                15.2,
+                3.19,
+                11.49
+              ],
+              "pixels": [
+                855,
+                475
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                904.365552773347,
+                474.3445055661272
+              ],
+              "errorPixels": 49.36990453273069
+            }
+          ],
+          "tankBoxPixels": [
+            1877.8302639520039,
+            534.7489406205793,
+            2334.1339998297235,
+            948.4590471824488
+          ],
+          "baseBoxPixels": [
+            1838.9241167949615,
+            877.6809722698575,
+            2401.1655978919252,
+            1023.6657966720495
+          ],
+          "holdout": [
+            {
+              "label": "near forest pier bottom",
+              "world": [
+                15.0,
+                0.11,
+                7.99
+              ],
+              "pixels": [
+                1240,
+                1000
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                1174.417700690573,
+                916.143856568244
+              ]
+            },
+            {
+              "label": "far courtyard pier bottom",
+              "world": [
+                21.85,
+                0.11,
+                7.99
+              ],
+              "pixels": [
+                1715,
+                900
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                1696.0684775703116,
+                833.8734655650065
+              ]
+            }
+          ],
+          "activeBounds": []
+        },
+        "joint_light": {
+          "pose": {
+            "eye": [
+              8.671899722616127,
+              0.8692862618599427,
+              1.2880734018437197
+            ],
+            "yaw": -2.318155822404639,
+            "el": -0.11797407885348482,
+            "fovDeg": 43.612875239099964,
+            "rollDeg": -1.2319888784511897,
+            "dist": 17.327980097333352,
+            "geometryFrame": "V33"
+          },
+          "rmsAspectNormalized": 0.03223743584076216,
+          "architecturePixels": [
+            {
+              "label": "near main high-forest roof tip",
+              "world": [
+                14.55,
+                4.46,
+                7.55
+              ],
+              "pixels": [
+                1165,
+                85
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                1172.077185299423,
+                170.25229762193322
+              ],
+              "errorPixels": 85.54554811082252
+            },
+            {
+              "label": "far main low-courtyard roof tip",
+              "world": [
+                22.3,
+                3.6,
+                7.55
+              ],
+              "pixels": [
+                1745,
+                500
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                1754.1948270690214,
+                475.2353336591031
+              ],
+              "errorPixels": 26.4165392094642
+            },
+            {
+              "label": "canopy outer front corner",
+              "world": [
+                11.6,
+                2.91,
+                11.49
+              ],
+              "pixels": [
+                448,
+                507
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                400.6492563175841,
+                457.1120624908861
+              ],
+              "errorPixels": 68.78153266823226
+            },
+            {
+              "label": "canopy inner front corner",
+              "world": [
+                15.2,
+                3.19,
+                11.49
+              ],
+              "pixels": [
+                855,
+                475
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                900.0051260981638,
+                484.48531251098245
+              ],
+              "errorPixels": 45.99383141838291
+            }
+          ],
+          "tankBoxPixels": [
+            1871.4441885896588,
+            456.3452318425033,
+            2341.074895896947,
+            861.7001443696503
+          ],
+          "baseBoxPixels": [
+            1851.276540462688,
+            836.2582186148476,
+            2410.904224153753,
+            928.6298256306321
+          ],
+          "holdout": [
+            {
+              "label": "near forest pier bottom",
+              "world": [
+                15.0,
+                0.11,
+                7.99
+              ],
+              "pixels": [
+                1240,
+                1000
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                1186.0986693709024,
+                893.0490266473284
+              ]
+            },
+            {
+              "label": "far courtyard pier bottom",
+              "world": [
+                21.85,
+                0.11,
+                7.99
+              ],
+              "pixels": [
+                1715,
+                900
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                1710.7995115365452,
+                837.3519221324591
+              ]
+            }
+          ],
+          "activeBounds": []
+        }
+      },
+      "independentPaintBandLineHoldout": [
+        {
+          "world": [
+            15.26,
+            2.7,
+            7.985
+          ],
+          "projectedPixels": [
+            1210.9174203277619,
+            502.2199177957498
+          ],
+          "distanceFromSourceBandCentrelinePixels": 35.451131489111276
+        },
+        {
+          "world": [
+            18.425,
+            2.7,
+            7.985
+          ],
+          "projectedPixels": [
+            1494.2036886815386,
+            540.3158121600337
+          ],
+          "distanceFromSourceBandCentrelinePixels": 43.36739852628249
+        },
+        {
+          "world": [
+            21.59,
+            2.7,
+            7.985
+          ],
+          "projectedPixels": [
+            1681.9649166254087,
+            565.5656484723435
+          ],
+          "distanceFromSourceBandCentrelinePixels": 48.61427486896009
+        }
+      ],
+      "paintBandCaution": "Compared as a line only, not an exact source structural corner. Source endpoint readings are independent colour-mask observations from the full-resolution57.",
+      "physicalEyeCheck": {
+        "outsideBMainShellBounds": true,
+        "distanceToBMainShellAabbMetres": 8.854219223323577,
+        "treeFoliageObstruction": "Native review required; no tree positions are moved."
+      }
+    },
+    "p_0518_0053": {
+      "originalRecord": {
+        "photoKey": "p_0518_0053",
+        "photoSha256": "e6173b8f9592eced316c91f1c6de19d06ac5017a0cfa8473b8e0af0353e1598f",
+        "photoTitle": "RT-01 at Block B end \u00b7 0518-0053",
+        "eye": [
+          31.005485803215695,
+          2.361055086871466,
+          -2.039607192859471
+        ],
+        "yaw": 2.5226713113064516,
+        "el": 0.11351593854719183,
+        "dist": 15.883274980448647,
+        "fovDeg": 30,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-25T19:10:28.431Z",
+        "updatedAt": "2026-10-25T19:10:28.432Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceOriginal": "assets/media/e6173b8f9592eced316c91f1c6de19d06ac5017a0cfa8473b8e0af0353e1598f.jpg",
+      "sourceActualSha256": "e6173b8f9592eced316c91f1c6de19d06ac5017a0cfa8473b8e0af0353e1598f",
+      "sourceSize": [
+        2560,
+        1182
+      ],
+      "candidatePose": {
+        "eye": [
+          30.750351388520517,
+          0.998764592512935,
+          -3.485085380756366
+        ],
+        "yaw": 2.5635863328165818,
+        "el": -0.10647627049867667,
+        "fovDeg": 28.45002054023946,
+        "rollDeg": -1.6815630368374048,
+        "dist": 15.883274980448647,
+        "geometryFrame": "V33"
+      },
+      "uiDegrees": {
+        "direction": 146.88267728781014,
+        "tilt": -6.10064091786749,
+        "lens": 28.45002054023946,
+        "roll": -1.6815630368374048
+      },
+      "standardProjection": false,
+      "status": "Unaccepted; live whole-frame review required, not good",
+      "cameraOnly": true,
+      "fitPoints": [
+        {
+          "label": "near low courtyard roof tip",
+          "world": [
+            22.3,
+            3.6,
+            7.55
+          ],
+          "pixels": [
+            1072,
+            315
+          ],
+          "weight": 1
+        },
+        {
+          "label": "far high forest roof tip",
+          "world": [
+            14.55,
+            4.46,
+            7.55
+          ],
+          "pixels": [
+            333,
+            395
+          ],
+          "weight": 1
+        },
+        {
+          "label": "far courtyard long roof tip",
+          "world": [
+            22.3,
+            3.6,
+            36.95
+          ],
+          "pixels": [
+            2190,
+            683
+          ],
+          "weight": 1
+        },
+        {
+          "label": "near courtyard wall floor corner",
+          "world": [
+            21.85,
+            0.11,
+            8
+          ],
+          "pixels": [
+            1045,
+            1025
+          ],
+          "weight": 1
+        },
+        {
+          "label": "far forest wall floor corner",
+          "world": [
+            15,
+            0.11,
+            8
+          ],
+          "pixels": [
+            378,
+            976
+          ],
+          "weight": 1
+        }
+      ],
+      "fitTankBoxPixelReference": [
+        -100,
+        614,
+        385,
+        1086
+      ],
+      "baseBoxPixelReferenceHoldout": [
+        -100,
+        1030,
+        450,
+        1182
+      ],
+      "clippingCaution": "Left body/base and bottom base partly clipped; no minimumX fit and basebox isnotanexactcomplete-silhouette target.",
+      "stages": {
+        "architecture": {
+          "pose": {
+            "eye": [
+              28.159488648369884,
+              1.0517077311100147,
+              1.518383078491812
+            ],
+            "yaw": 2.497075395187286,
+            "el": -0.139145225186174,
+            "fovDeg": 37.40479882140312,
+            "rollDeg": -0.4637216330240002,
+            "dist": 15.883274980448647,
+            "geometryFrame": "V33"
+          },
+          "rmsAspectNormalized": 0.0041209650482430076,
+          "architecturePixels": [
+            {
+              "label": "near low courtyard roof tip",
+              "world": [
+                22.3,
+                3.6,
+                7.55
+              ],
+              "pixels": [
+                1072,
+                315
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                1062.9287857078007,
+                315.798964682819
+              ],
+              "errorPixels": 9.106331495140811
+            },
+            {
+              "label": "far high forest roof tip",
+              "world": [
+                14.55,
+                4.46,
+                7.55
+              ],
+              "pixels": [
+                333,
+                395
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                329.24461131055466,
+                392.978074681732
+              ],
+              "errorPixels": 4.265105649508253
+            },
+            {
+              "label": "far courtyard long roof tip",
+              "world": [
+                22.3,
+                3.6,
+                36.95
+              ],
+              "pixels": [
+                2190,
+                683
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                2189.774145682094,
+                687.2721370287672
+              ],
+              "errorPixels": 4.278102963403406
+            },
+            {
+              "label": "near courtyard wall floor corner",
+              "world": [
+                21.85,
+                0.11,
+                8
+              ],
+              "pixels": [
+                1045,
+                1025
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                1054.2992850933074,
+                1026.9576079512517
+              ],
+              "errorPixels": 9.503101185266466
+            },
+            {
+              "label": "far forest wall floor corner",
+              "world": [
+                15,
+                0.11,
+                8
+              ],
+              "pixels": [
+                378,
+                976
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                381.5831050835328,
+                972.1661520778549
+              ],
+              "errorPixels": 5.247573908938764
+            }
+          ],
+          "tankBoxPixels": [
+            -639.6314340106659,
+            511.384111069636,
+            85.90474117313178,
+            1054.763211101324
+          ],
+          "baseBoxPixels": [
+            -756.4683970218988,
+            994.5475756046573,
+            109.3077470066153,
+            1151.3512713778393
+          ],
+          "holdout": [],
+          "activeBounds": []
+        },
+        "joint": {
+          "pose": {
+            "eye": [
+              30.750351388520517,
+              0.998764592512935,
+              -3.485085380756366
+            ],
+            "yaw": 2.5635863328165818,
+            "el": -0.10647627049867667,
+            "fovDeg": 28.45002054023946,
+            "rollDeg": -1.6815630368374048,
+            "dist": 15.883274980448647,
+            "geometryFrame": "V33"
+          },
+          "rmsAspectNormalized": 0.03889528772941482,
+          "architecturePixels": [
+            {
+              "label": "near low courtyard roof tip",
+              "world": [
+                22.3,
+                3.6,
+                7.55
+              ],
+              "pixels": [
+                1072,
+                315
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                1100.7599496087178,
+                411.4985656157253
+              ],
+              "errorPixels": 100.69313714145777
+            },
+            {
+              "label": "far high forest roof tip",
+              "world": [
+                14.55,
+                4.46,
+                7.55
+              ],
+              "pixels": [
+                333,
+                395
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                317.3336081168651,
+                426.3211298637843
+              ],
+              "errorPixels": 35.02069403338538
+            },
+            {
+              "label": "far courtyard long roof tip",
+              "world": [
+                22.3,
+                3.6,
+                36.95
+              ],
+              "pixels": [
+                2190,
+                683
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                2190.463747788074,
+                655.2441483351396
+              ],
+              "errorPixels": 27.75972556875659
+            },
+            {
+              "label": "near courtyard wall floor corner",
+              "world": [
+                21.85,
+                0.11,
+                8
+              ],
+              "pixels": [
+                1045,
+                1025
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                1099.4374026372784,
+                991.3075021925206
+              ],
+              "errorPixels": 64.02042810228757
+            },
+            {
+              "label": "far forest wall floor corner",
+              "world": [
+                15,
+                0.11,
+                8
+              ],
+              "pixels": [
+                378,
+                976
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                396.5750509243716,
+                981.8592402249244
+              ],
+              "errorPixels": 19.47724859564028
+            }
+          ],
+          "tankBoxPixels": [
+            -160.46215526964318,
+            610.7631619606905,
+            303.67285512695645,
+            1020.8964782397358
+          ],
+          "baseBoxPixels": [
+            -223.52561625258886,
+            986.9650051114746,
+            344.29528257700923,
+            1087.3036824126973
+          ],
+          "holdout": [],
+          "activeBounds": []
+        },
+        "joint_light": {
+          "pose": {
+            "eye": [
+              29.131854513204363,
+              0.966478030242383,
+              -0.08369336308621804
+            ],
+            "yaw": 2.5185270709208636,
+            "el": -0.1296613046351144,
+            "fovDeg": 33.94016442568884,
+            "rollDeg": -0.8164387959710069,
+            "dist": 15.883274980448647,
+            "geometryFrame": "V33"
+          },
+          "rmsAspectNormalized": 0.022215926092677838,
+          "architecturePixels": [
+            {
+              "label": "near low courtyard roof tip",
+              "world": [
+                22.3,
+                3.6,
+                7.55
+              ],
+              "pixels": [
+                1072,
+                315
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                1073.739406894743,
+                353.81414499572213
+              ],
+              "errorPixels": 38.853100109185895
+            },
+            {
+              "label": "far high forest roof tip",
+              "world": [
+                14.55,
+                4.46,
+                7.55
+              ],
+              "pixels": [
+                333,
+                395
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                325.73802287475655,
+                403.3344675191217
+              ],
+              "errorPixels": 11.054395532766751
+            },
+            {
+              "label": "far courtyard long roof tip",
+              "world": [
+                22.3,
+                3.6,
+                36.95
+              ],
+              "pixels": [
+                2190,
+                683
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                2193.1664146479666,
+                679.7629227860772
+              ],
+              "errorPixels": 4.528228197844672
+            },
+            {
+              "label": "near courtyard wall floor corner",
+              "world": [
+                21.85,
+                0.11,
+                8
+              ],
+              "pixels": [
+                1045,
+                1025
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                1067.5146012794532,
+                1004.2253164896047
+              ],
+              "errorPixels": 30.634861607812912
+            },
+            {
+              "label": "far forest wall floor corner",
+              "world": [
+                15,
+                0.11,
+                8
+              ],
+              "pixels": [
+                378,
+                976
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                387.22147524791836,
+                971.052862861278
+              ],
+              "errorPixels": 10.464691663746903
+            }
+          ],
+          "tankBoxPixels": [
+            -419.01449186263534,
+            546.8992108234577,
+            177.8858518278453,
+            1024.8888140783079
+          ],
+          "baseBoxPixels": [
+            -509.2452086971491,
+            982.7585591589935,
+            208.88679243969221,
+            1106.037235326742
+          ],
+          "holdout": [],
+          "activeBounds": []
+        }
+      },
+      "independentWindowHoldouts": [
+        {
+          "label": "first window upper-left",
+          "world": [
+            21.966,
+            2.465,
+            13.685
+          ],
+          "sourceApproxPixels": [
+            1592,
+            691
+          ],
+          "pixelReadingUncertainty": 8,
+          "projectedPixels": [
+            1527.3213965477694,
+            654.149539057624
+          ],
+          "errorPixelNorm": 74.43976233301983
+        },
+        {
+          "label": "first window upper-right",
+          "world": [
+            21.966,
+            2.465,
+            15.715
+          ],
+          "sourceApproxPixels": [
+            1684,
+            707
+          ],
+          "pixelReadingUncertainty": 8,
+          "projectedPixels": [
+            1631.480505048542,
+            665.5481204699574
+          ],
+          "errorPixelNorm": 66.90706738850078
+        },
+        {
+          "label": "first window lower-left",
+          "world": [
+            21.966,
+            1.035,
+            13.685
+          ],
+          "sourceApproxPixels": [
+            1595,
+            879
+          ],
+          "pixelReadingUncertainty": 8,
+          "projectedPixels": [
+            1534.3912788497087,
+            828.3570665756633
+          ],
+          "errorPixelNorm": 78.9817940116301
+        },
+        {
+          "label": "first window lower-right",
+          "world": [
+            21.966,
+            1.035,
+            15.715
+          ],
+          "sourceApproxPixels": [
+            1684,
+            865
+          ],
+          "pixelReadingUncertainty": 8,
+          "projectedPixels": [
+            1638.7370884605969,
+            825.6565076420296
+          ],
+          "errorPixelNorm": 59.97200640253341
+        }
+      ],
+      "physicalEyeCheck": {
+        "outsideBMainShellBounds": true,
+        "distanceToBMainShellAabbMetres": 14.5300874409758,
+        "treeFoliageObstruction": "Native review required; no tree positions are moved."
+      }
+    },
+    "b": {
+      "originalRecord": {
+        "photoKey": "b",
+        "photoSha256": "16119c4ebc196998f3812db165649132c162dfa28659bb9e0d552b98aa8b4ccf",
+        "photoTitle": "Block B \u00b7 steps and veranda",
+        "eye": [
+          7.652915907751984,
+          0.975752081389761,
+          0.9941703978119909
+        ],
+        "yaw": -2.3250547886025252,
+        "el": 0.029249176075845606,
+        "dist": 4.983828161163122,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-23T07:44:02.882Z",
+        "updatedAt": "2026-10-23T07:44:02.883Z",
+        "photoAspect": 2.1115107913669067,
+        "viewport": {
+          "width": 2058,
+          "height": 975
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "sourceOriginal": "assets/media/16119c4ebc196998f3812db165649132c162dfa28659bb9e0d552b98aa8b4ccf.jpg",
+      "sourceActualSha256": "16119c4ebc196998f3812db165649132c162dfa28659bb9e0d552b98aa8b4ccf",
+      "sourceSize": [
+        587,
+        278
+      ],
+      "candidatePose": {
+        "eye": [
+          3.7001230385997923,
+          1.4046287031951652,
+          2.4574499726435866
+        ],
+        "yaw": -2.1686818976085576,
+        "el": -0.009199254165118862,
+        "fovDeg": 41.40772536221771,
+        "rollDeg": 2.521750497426599,
+        "dist": 4.983828161163122,
+        "geometryFrame": "V33"
+      },
+      "uiDegrees": {
+        "direction": -124.2563198393929,
+        "tilt": -0.5270784383294546,
+        "lens": 41.40772536221771,
+        "roll": 2.521750497426599
+      },
+      "standardProjection": false,
+      "status": "Unaccepted; live whole-frame review required, not good",
+      "cameraOnly": true,
+      "fitPoints": [
+        {
+          "label": "near main high forest roof tip",
+          "world": [
+            14.55,
+            4.46,
+            7.55
+          ],
+          "pixels": [
+            354.57578125,
+            30.302876480541457
+          ],
+          "weight": 1
+        },
+        {
+          "label": "far main low courtyard roof tip",
+          "world": [
+            22.3,
+            3.6,
+            7.55
+          ],
+          "pixels": [
+            422.5609375,
+            107.33840947546531
+          ],
+          "weight": 1
+        },
+        {
+          "label": "canopy outer front corner",
+          "world": [
+            11.6,
+            2.91,
+            11.49
+          ],
+          "pixels": [
+            208.53359375,
+            101.14805414551607
+          ],
+          "weight": 1
+        },
+        {
+          "label": "canopy inner front corner",
+          "world": [
+            15.2,
+            3.19,
+            11.49
+          ],
+          "pixels": [
+            264.84453125,
+            96.10406091370558
+          ],
+          "weight": 1
+        }
+      ],
+      "fitTankBoxPixelReference": [
+        459.64375,
+        126.59729272419628,
+        541.36328125,
+        190.1057529610829
+      ],
+      "baseBoxPixelReferenceHoldout": [
+        447.51171875,
+        183.22758037225043,
+        556.2421875,
+        216.70135363790186
+      ],
+      "clippingCaution": "Full blackbody/rim silhouette fitted; top lid and base are separate.",
+      "stages": {
+        "architecture": {
+          "pose": {
+            "eye": [
+              3.687674799608646,
+              0.6500000000000001,
+              3.4743118871317558
+            ],
+            "yaw": -2.124005443185753,
+            "el": -0.07345117918373734,
+            "fovDeg": 41.03388586649925,
+            "rollDeg": -3.6506307432474987,
+            "dist": 4.983828161163122,
+            "geometryFrame": "V33"
+          },
+          "rmsAspectNormalized": 0.023669804314640698,
+          "architecturePixels": [
+            {
+              "label": "near main high forest roof tip",
+              "world": [
+                14.55,
+                4.46,
+                7.55
+              ],
+              "pixels": [
+                354.57578125,
+                30.302876480541457
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                358.83816494319586,
+                39.984295160076144
+              ],
+              "errorPixels": 10.578174814043553
+            },
+            {
+              "label": "far main low courtyard roof tip",
+              "world": [
+                22.3,
+                3.6,
+                7.55
+              ],
+              "pixels": [
+                422.5609375,
+                107.33840947546531
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                420.3185335816378,
+                97.6236876640763
+              ],
+              "errorPixels": 9.970165254686792
+            },
+            {
+              "label": "canopy outer front corner",
+              "world": [
+                11.6,
+                2.91,
+                11.49
+              ],
+              "pixels": [
+                208.53359375,
+                101.14805414551607
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                201.31970883745979,
+                96.14736266832092
+              ],
+              "errorPixels": 8.777644945056016
+            },
+            {
+              "label": "canopy inner front corner",
+              "world": [
+                15.2,
+                3.19,
+                11.49
+              ],
+              "pixels": [
+                264.84453125,
+                96.10406091370558
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                270.78778041434384,
+                100.87077957932998
+              ],
+              "errorPixels": 7.618649320364203
+            }
+          ],
+          "tankBoxPixels": [
+            475.1824815113636,
+            95.13287379069924,
+            559.0159112386365,
+            164.70627063999703
+          ],
+          "baseBoxPixels": [
+            473.2546681502748,
+            159.89606666879945,
+            570.8331149220356,
+            174.4173028843398
+          ],
+          "holdout": [
+            {
+              "label": "near forest pier black plinth",
+              "world": [
+                15.0,
+                0.11,
+                7.99
+              ],
+              "pixels": [
+                355.2625,
+                195.1497461928934
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                361.63735527932636,
+                178.9386062064594
+              ]
+            },
+            {
+              "label": "far courtyard pier black plinth",
+              "world": [
+                21.85,
+                0.11,
+                7.99
+              ],
+              "pixels": [
+                415.46484375,
+                178.4128595600677
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                415.092657570625,
+                169.99062129978876
+              ]
+            }
+          ],
+          "activeBounds": [
+            1
+          ]
+        },
+        "joint": {
+          "pose": {
+            "eye": [
+              3.7001230385997923,
+              1.4046287031951652,
+              2.4574499726435866
+            ],
+            "yaw": -2.1686818976085576,
+            "el": -0.009199254165118862,
+            "fovDeg": 41.40772536221771,
+            "rollDeg": 2.521750497426599,
+            "dist": 4.983828161163122,
+            "geometryFrame": "V33"
+          },
+          "rmsAspectNormalized": 0.02708191117911039,
+          "architecturePixels": [
+            {
+              "label": "near main high forest roof tip",
+              "world": [
+                14.55,
+                4.46,
+                7.55
+              ],
+              "pixels": [
+                354.57578125,
+                30.302876480541457
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                356.3166006918106,
+                50.32569716783756
+              ],
+              "errorPixels": 20.098353181407642
+            },
+            {
+              "label": "far main low courtyard roof tip",
+              "world": [
+                22.3,
+                3.6,
+                7.55
+              ],
+              "pixels": [
+                422.5609375,
+                107.33840947546531
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                421.2765578210063,
+                103.75034608662996
+              ],
+              "errorPixels": 3.8110143062067694
+            },
+            {
+              "label": "canopy outer front corner",
+              "world": [
+                11.6,
+                2.91,
+                11.49
+              ],
+              "pixels": [
+                208.53359375,
+                101.14805414551607
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                200.05036958205892,
+                90.60676064534087
+              ],
+              "errorPixels": 13.530852188253904
+            },
+            {
+              "label": "canopy inner front corner",
+              "world": [
+                15.2,
+                3.19,
+                11.49
+              ],
+              "pixels": [
+                264.84453125,
+                96.10406091370558
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                270.36311229426315,
+                96.36411165704838
+              ],
+              "errorPixels": 5.524704800368413
+            }
+          ],
+          "tankBoxPixels": [
+            464.04991330962395,
+            121.77980135180023,
+            540.6095034120654,
+            187.8867137818297
+          ],
+          "baseBoxPixels": [
+            455.41410988166393,
+            179.32085464883374,
+            547.2146966281623,
+            198.7281384708386
+          ],
+          "holdout": [
+            {
+              "label": "near forest pier black plinth",
+              "world": [
+                15.0,
+                0.11,
+                7.99
+              ],
+              "pixels": [
+                355.2625,
+                195.1497461928934
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                344.46605506676883,
+                182.94002473762538
+              ]
+            },
+            {
+              "label": "far courtyard pier black plinth",
+              "world": [
+                21.85,
+                0.11,
+                7.99
+              ],
+              "pixels": [
+                415.46484375,
+                178.4128595600677
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                406.7394814835615,
+                173.70203446105373
+              ]
+            }
+          ],
+          "activeBounds": []
+        },
+        "joint_light": {
+          "pose": {
+            "eye": [
+              2.0000000000000004,
+              0.6500000000000001,
+              2.5405198538261935
+            ],
+            "yaw": -2.1081982097840126,
+            "el": -0.06320200414305024,
+            "fovDeg": 36.29420662702691,
+            "rollDeg": -1.0374528514847836,
+            "dist": 4.983828161163122,
+            "geometryFrame": "V33"
+          },
+          "rmsAspectNormalized": 0.023138565570214847,
+          "architecturePixels": [
+            {
+              "label": "near main high forest roof tip",
+              "world": [
+                14.55,
+                4.46,
+                7.55
+              ],
+              "pixels": [
+                354.57578125,
+                30.302876480541457
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                358.15289152409173,
+                45.250939808101045
+              ],
+              "errorPixels": 15.37011109776844
+            },
+            {
+              "label": "far main low courtyard roof tip",
+              "world": [
+                22.3,
+                3.6,
+                7.55
+              ],
+              "pixels": [
+                422.5609375,
+                107.33840947546531
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                420.9819969510667,
+                101.31075470122495
+              ],
+              "errorPixels": 6.231025223387273
+            },
+            {
+              "label": "canopy outer front corner",
+              "world": [
+                11.6,
+                2.91,
+                11.49
+              ],
+              "pixels": [
+                208.53359375,
+                101.14805414551607
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                201.79087856675943,
+                93.30554298614057
+              ],
+              "errorPixels": 10.342591035481977
+            },
+            {
+              "label": "canopy inner front corner",
+              "world": [
+                15.2,
+                3.19,
+                11.49
+              ],
+              "pixels": [
+                264.84453125,
+                96.10406091370558
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                268.17614380585775,
+                99.03919667950139
+              ],
+              "errorPixels": 4.440119839148805
+            }
+          ],
+          "tankBoxPixels": [
+            470.21998852373815,
+            107.84659327704335,
+            545.8818294627002,
+            173.0811820733881
+          ],
+          "baseBoxPixels": [
+            465.2785222519825,
+            171.37830037646748,
+            556.0909160737237,
+            182.92104148667113
+          ],
+          "holdout": [
+            {
+              "label": "near forest pier black plinth",
+              "world": [
+                15.0,
+                0.11,
+                7.99
+              ],
+              "pixels": [
+                355.2625,
+                195.1497461928934
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                354.50591384508976,
+                181.25556212826146
+              ]
+            },
+            {
+              "label": "far courtyard pier black plinth",
+              "world": [
+                21.85,
+                0.11,
+                7.99
+              ],
+              "pixels": [
+                415.46484375,
+                178.4128595600677
+              ],
+              "weight": 1,
+              "projectedPixels": [
+                411.7420436805627,
+                175.31221887309053
+              ]
+            }
+          ],
+          "activeBounds": [
+            0,
+            1
+          ]
+        }
+      },
+      "physicalEyeCheck": {
+        "outsideBMainShellBounds": true,
+        "distanceToBMainShellAabbMetres": 12.585987452263401,
+        "treeFoliageObstruction": "Native review required; no tree positions are moved."
+      }
+    }
+  },
+  "decision": {
+    "b": "Retain needs_work pending native whole-frame review. Joint current-tank trial has20px roof-tip error and~12px near-base holdout error on587\u00d7278, so do not promote numerically.",
+    "p_0518_0053": "Optional unaccepted native joint trial is available. Architecture-only pose fits fixedroof/floor cornerswithin~10px but puts tankrightedge~300px too farleft. Joint pose restores much of tank but leaves~101px near-roof and~65px tank-bottom mismatch.",
+    "p_0518_0057": "Retain needs_work. Joint actual-tank fit still misses near mainroof tip~105px and near-wall-base holdout~84px; architectural fit alone puts tanktop~200px too high. No geometry repair justified from these perspective conflicts."
+  },
+  "limits": [
+    "Manually read source pixels are approximate and some end-floor corners include a plinth/ground-level ambiguity.",
+    "CameraY is bounded0.65\u20132.8m (up to3.2m on53) relative to the existing model floor; raised porch and lower soil mean Y<1.5m is not automatically impossible. It is not a measured actual holding height.",
+    "End width, canopy projection, tank/base proportions and terrain are not surveyed by this fit. No shell, aperture, footprint, tank, roof or tree position is changed.",
+    "A low residual is not sufficient for a good rating. Source paint band, fixed corner/base and unused window positions remain necessary holdouts."
+  ],
+  "preservation": {
+    "originalSourceAssetsAndHashesVerified": true,
+    "exactOriginalCalibrationsRetained": true,
+    "appFilesChanged": [],
+    "newCameraDefaultsInstalled": false,
+    "modelGeometryChanged": false
+  },
+  "reproduction": [
+    "node tools/review_b_end_runtime_pass10.cjs",
+    "python3 tools/review_b_end_fit_pass10.py"
+  ]
+}

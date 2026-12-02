@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-17",
+  "pass": 13,
+  "scope": "Read-only flue-wall/source-layout review for oct26_kitchen_flues",
+  "applicationEdited": false,
+  "photoDefaultsEdited": false,
+  "sourceBytesChanged": false,
+  "source": {
+    "asset": "dist/assets/media/9dfc5f6b1024a4efc80566cf607f1d5084f7afb0dd34d093486be99edb6e0461.jpg",
+    "sha256": "9dfc5f6b1024a4efc80566cf607f1d5084f7afb0dd34d093486be99edb6e0461",
+    "size": [
+      1536,
+      2048
+    ],
+    "exifLocationOrientationContextAvailable": false
+  },
+  "sourcesCompared": [
+    "wa27_0020",
+    "wa27_0021",
+    "wa27_0022",
+    "wa27_0023",
+    "wa27_0024",
+    "wa27_0026",
+    "wa27_0027",
+    "oct26_kitchen",
+    "oct26_kitchen_cooking",
+    "oct26_kitchen_flues",
+    "p_0518_0040",
+    "p_0518_0042"
+  ],
+  "confirmedVisibleFeatures": [
+    "Two adjacent shiny cylindrical metal risers with circumferential joints.",
+    "A visible lower elbow enters exposed brick masonry.",
+    "A low dark rectangular service/access hatch lies to image-left.",
+    "The closeup shows an unpainted brick face and rough debris/ash-stained ground at its base.",
+    "The source is strongly rolled; apparent diagonal pipe direction is not a physical sloping-route measurement."
+  ],
+  "exteriorServiceFaceHypothesis": {
+    "status": "Compatible with the visible evidence, not independently located or confirmed.",
+    "support": [
+      "Masonry penetration and low access hatch could be on the service/firebox side of the cooking installation.",
+      "Ground/base appearance differs from the visibly smooth gray room floor in WA22."
+    ],
+    "limit": "A rough interior/service floor is also possible; these observations cannot establish outside versus inside by themselves.",
+    "matchingCaution": "If this is the opposite face of the pots/WA22 wall, absence of matching surface brick chips is expected. Existing failed same-face homographies neither confirm nor disprove that opposite-face relationship."
+  },
+  "comparisonResult": "No exterior or room photo in the compared set exposes a uniquely matching hatch, paired riser, corner, opening or brick feature that fixes this closeup to a global kitchen wall. The earlier strict flue matching found no accepted identity homography; this review adds a possible service-face interpretation, not new registration proof.",
+  "wa22AlternativeForParent": {
+    "status": "Architectural hypothesis requiring independent near-leaf/source-face confirmation.",
+    "hypothesis": "A front-double-entrance inward right leaf could put the camera at the frontage looking toward the back wall, with pots along the left side wall. The far solid door would then not necessarily be on the user-confirmed east window-only wall.",
+    "remainingConflict": "The modeled side-entry face/source WA23 and the uninterrupted WA22 left masonry must still be reconciled. Their inherited global face labels and approximate saved cameras are not independent source identity proof. An internal partition is not proven merely by excluding the east outer-wall hypothesis."
+  },
+  "notEstablished": [
+    "Specific global wall face or room coordinate.",
+    "Internal partition existence, length, opening or position.",
+    "Metric pipe diameter, spacing, rise or offset.",
+    "Hidden connection to each vessel, terminal, roof penetration or cap."
+  ],
+  "recommendation": "Keep oct26_kitchen_flues as needs_work. Do not author globally placed flues, an unseen route or an internal partition from this closeup. Establish a wider corner/opening or explicit plan/source link first.",
+  "existingEvidence": [
+    "tools/pass10_kitchen_identity_review.json",
+    "tools/pass10_kitchen_feature_matches.json",
+    "tools/pass11_kitchen_interior_review.json",
+    "dist/index.html V41 kitchen-photo evidence and unlocated-duct provenance"
+  ]
+}

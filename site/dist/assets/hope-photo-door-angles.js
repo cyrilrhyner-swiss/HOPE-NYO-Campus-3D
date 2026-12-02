@@ -1,18 +1,18 @@
-/* The May doorway photograph shows A1's leaf partly open. Its angle is a
-   photo-informed estimate; the normal 88-degree open state returns on exit. */
+/* Photo-informed leaf angles; the visitor's normal open angle returns on exit. */
 (function(root){'use strict';
  const bridge=root.hopeCameraFitBridge,doors=root.hopeDoorControls;
  if(!bridge?.subscribe||!doors?.getAngle||!doors?.setAngle)return;
- const key='A-front-2',evidence={nursery78:40};
- let selection=null,prior=null,installed=null;
+ const evidence={nursery78:{key:'A-front-2',angle:40},t01:{key:'t01-wide',angle:-15}};
+ let selection=null,prior=null;
  function sync(){
   const state=bridge.state(),next=state.open?state.photoKey:null;
   if(next===selection)return;
-  if(prior!==null){const restore=prior;prior=null;if(Math.abs(doors.getAngle(key)-installed)<1e-8)doors.setAngle(key,restore);installed=null;}
+  if(prior){const restore=prior;prior=null;if(Math.abs(doors.getAngle(restore.key)-restore.installed)<1e-8)doors.setAngle(restore.key,restore.angle);}
   selection=next;
   if(!Object.hasOwn(evidence,next))return;
-  prior=doors.getAngle(key);installed=evidence[next];doors.setAngle(key,installed);
+  const requested=evidence[next],angle=doors.getAngle(requested.key);if(!Number.isFinite(angle))return;
+  prior={key:requested.key,angle,installed:requested.angle};doors.setAngle(requested.key,requested.angle);
  }
  bridge.subscribe(sync);sync();
- root.hopePhotoDoorAngles={photos:Object.keys(evidence),angles:{...evidence},note:'A1 high-Z hinge is supported by the May interior and October Baby photographs. The May doorway leaf angle is estimated from its pane/free-stile and opposite reveal, and is restored when leaving the reference.'};
+ root.hopePhotoDoorAngles={photos:Object.keys(evidence),angles:Object.fromEntries(Object.entries(evidence).map(([photo,v])=>[photo,v.angle])),note:'A1 high-Z hinge is supported by the May interior and October Baby photographs; its May doorway leaf angle is estimated from pane/free-stile and opposite reveal. T01 has a photo-informed wider right-hand opening and a slightly inward green leaf, estimated at15 degrees. Neither angle is surveyed. The previous visitor angle is restored on leaving each reference, while a deliberate same-photo angle choice is retained.'};
 })(typeof window!=='undefined'?window:globalThis);

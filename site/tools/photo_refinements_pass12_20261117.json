@@ -1,0 +1,259 @@
+{
+  "p_0515_0049": {
+    "reviewed": true,
+    "originalRecord": {
+      "photoKey": "p_0515_0049",
+      "photoSha256": "8556783cd2c81b3581d902a55cdfb471a8679e6baa0826765e5801af46351593",
+      "photoTitle": "Block B veranda toward woodland · 0515-0049",
+      "eye": [
+        13.221374064598571,
+        1.5580695985215027,
+        24.443932059498042
+      ],
+      "yaw": 1.4798338929824197,
+      "el": 0.05037380990115377,
+      "dist": 0.45816184847367925,
+      "fovDeg": 70,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-25T18:58:36.358Z",
+      "updatedAt": "2026-10-25T18:58:36.359Z",
+      "photoAspect": 2.1658206429780034,
+      "viewport": {
+        "width": 374,
+        "height": 173
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "8556783cd2c81b3581d902a55cdfb471a8679e6baa0826765e5801af46351593",
+    "candidatePose": {
+      "geometryFrame": "V33",
+      "eye": [
+        -12.734120966266504,
+        1.954362659555257,
+        45.968132546274525
+      ],
+      "yaw": -0.2686219471136895,
+      "el": 0.007210033351484582,
+      "fovDeg": 35.78930204244313,
+      "rollDeg": 1.6074221111136648,
+      "dist": 0.45816184847367925
+    },
+    "notes": "Identified current kitchen boundary view, replacing the inherited Block B/woodland attribution. Forty-one unique source points in44 strict homography inliers match the distinctive banana and flower patches to the user-identified kitchen corner photo52. The translated exterior eye excludes the near wall and reasonably frames the slender post, top-cropped collector and planting. Plant density, collector/roof level, distant classroom exposure and held camera height remain approximate. Original photo and raw camera are preserved.",
+    "review": {
+      "date": "2026-11-17",
+      "quality": "good",
+      "priorQuality": "unverified",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "method": "Source-to-source identity plus native equal-size whole-frame check; useful approximate camera positioning, not a survey.",
+      "screenshot": "docs/qa/kitchen49-translated-pass12.jpg",
+      "basis": [
+        "Confirmed source52 kitchen attribution",
+        "44 strict source homography inliers /41 unique physical source points",
+        "Near post at about31%framewidth",
+        "Near brick wall correctly excluded from frame",
+        "Clear exterior eye about1m outside west wall/post extent"
+      ],
+      "limits": [
+        "Plant geometry/density and collector/roof crop differ.",
+        "Held eye height about1.95m remains estimated.",
+        "Distant Block B is more obscured by modeled planting."
+      ]
+    },
+    "fitEvidence": {
+      "report": "tools/pass12_woodland_identity_review.json",
+      "continuity": "tools/pass12_woodland_continuity.json",
+      "standardProjection": false,
+      "modelGeometryChanged": false
+    }
+  },
+  "p_0518_0053": {
+    "reviewed": true,
+    "originalRecord": {
+      "photoKey": "p_0518_0053",
+      "photoSha256": "e6173b8f9592eced316c91f1c6de19d06ac5017a0cfa8473b8e0af0353e1598f",
+      "photoTitle": "RT-01 at Block B end · 0518-0053",
+      "eye": [
+        31.005485803215695,
+        2.361055086871466,
+        -2.039607192859471
+      ],
+      "yaw": 2.5226713113064516,
+      "el": 0.11351593854719183,
+      "dist": 15.883274980448647,
+      "fovDeg": 30,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-25T19:10:28.431Z",
+      "updatedAt": "2026-10-25T19:10:28.432Z",
+      "photoAspect": 2.1658206429780034,
+      "viewport": {
+        "width": 374,
+        "height": 173
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "e6173b8f9592eced316c91f1c6de19d06ac5017a0cfa8473b8e0af0353e1598f",
+    "candidatePose": {
+      "eye": [
+        29.65059273176236,
+        1.4092665984066375,
+        -0.9132875553060856
+      ],
+      "yaw": 2.521522498974266,
+      "el": -0.10447224158247649,
+      "fovDeg": 33.74754360628468,
+      "rollDeg": -0.6148087565920294,
+      "dist": 15.883274980448647,
+      "geometryFrame": "V33"
+    },
+    "notes": "Reviewed close view of Block B courtyard end and left-cropped RT01. The eye is inside the actual diagonal street fence, not outside based on an arbitrary nonnegative-Z constraint. End corner, pipe/support and fixed window/door sequence now frame reasonably from a clear physical camera; tank crop matches the source side. Main roof apex/fascia remains about9%image-height low and end-wall/tank proportions are approximate. No tank, tree, fence or roof was moved. Original photo and raw camera are preserved.",
+    "review": {
+      "date": "2026-11-17",
+      "quality": "good",
+      "priorQuality": "needs_work",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "method": "Actual current geometry and diagonal-fence clearance, followed by independent native equal-size whole-frame review.",
+      "screenshot": "docs/qa/rt01-53-diagonal-fence-pass12.jpg",
+      "basis": [
+        "Correct Block B end/courtyard face",
+        "Camera about0.5m inside actual diagonal east fence",
+        "Near corner within about1–2%framewidth",
+        "Reasonable left-cropped tank, collector/support and blue aperture sequence"
+      ],
+      "limits": [
+        "Main roof/fascia remains about9%image-height lower than source.",
+        "Tank and end-wall proportions remain approximate.",
+        "No surveyed or pixel-exact registration claimed."
+      ]
+    },
+    "fitEvidence": {
+      "report": "tools/pass12_rt01_53_review.json",
+      "standardProjection": false,
+      "modelGeometryChanged": false
+    }
+  },
+  "t01": {
+    "reviewed": true,
+    "originalRecord": {
+      "photoKey": "t01",
+      "photoSha256": "fd67477f3f953d50983599bd8977b42df960480dac068f49ee017b40367717ed",
+      "photoTitle": "T-01 · main toilets and screened entrance",
+      "eye": [
+        37.60700582219813,
+        1.999581231400731,
+        37.00800265522629
+      ],
+      "yaw": 2.403163323308462,
+      "el": 0.05610045618863861,
+      "dist": 2.647726866228141,
+      "fovDeg": 70,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-23T07:51:39.647Z",
+      "updatedAt": "2026-10-23T07:51:39.648Z",
+      "photoAspect": 1.3333333333333333,
+      "viewport": {
+        "width": 1393,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "fd67477f3f953d50983599bd8977b42df960480dac068f49ee017b40367717ed",
+    "candidatePose": {
+      "geometryFrame": "V33",
+      "eye": [
+        44.52915759753793,
+        1.2391656512568157,
+        34.56925627140412
+      ],
+      "yaw": 2.395252103159335,
+      "el": -0.0841434494827571,
+      "fovDeg": 62.380905707666784,
+      "rollDeg": 2.613242471629307,
+      "dist": 9
+    },
+    "notes": "Toilet entrance reviewed after a bounded photo-informed accessible-front doorway correction. The left jamb and complete outer bay remain fixed; the right jamb moves0.44m, giving a revised nominal1.44m opening, with matching leaf, header, vent and right trim. A small inward leaf angle estimated at15degrees matches the source; the visitor angle and normal60degree open basis restore on exit. Leaf/header/vent, near corner, privacy screen and roof now frame reasonably from a clear exterior camera. Side-wall depth, screen/access gap, exact width and roof details remain approximate. Original meshes, photo and raw camera are preserved.",
+    "review": {
+      "date": "2026-11-17",
+      "quality": "good",
+      "priorQuality": "needs_work",
+      "cameraOnly": false,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "method": "Planar source-jamb evidence plus current-geometry signed leaf fit, native equal-size whole-frame check and independent review.",
+      "screenshot": "docs/qa/t01-wider-inward-pass12.jpg",
+      "basis": [
+        "Fixed source left jamb agrees with retained model",
+        "Source right jamb and two distant front views support wider opening",
+        "Green leaf, mint header and vent frame closely",
+        "Correct accessible cubicle, recessed entrance and privacy screen",
+        "Clear physical camera outside east wall"
+      ],
+      "limits": [
+        "Nominal1.44m width and inward15degree angle are photo-informed estimates, not measured.",
+        "End wall remains more prominent and corner proportions differ.",
+        "Privacy-screen/access-gap and roof/ground details remain approximate."
+      ]
+    },
+    "fitEvidence": {
+      "report": "tools/pass12_t01_review.json",
+      "jambRectification": "tools/pass12_t01_jamb_rectification.json",
+      "runtimeTest": "tools/test_t01_aperture_pass12.cjs",
+      "standardProjection": false,
+      "modelDetailRequired": true
+    }
+  }
+}

@@ -47,9 +47,28 @@
     posts.push({id:replacement.id,source:old.id,cornerX:targetX,z:postZ});
    }
   }
+  // Pass13: photo21's middle support lines up with the visible mint pier
+  // between shutter and doorway. This is a provisional photo-based set-out,
+  // not a confirmed dimension. Retain the authored source for reversal.
+  let middlePost=null;
+  const middle=api.meshes.find(o=>o.id==='R28-KITCHEN-VERANDA-POST--6.6'&&!o.hidden&&o.raw?.length);
+  if(middle){
+   const sourceX=-6.6,trialX=-7.68,dx=trialX-sourceX,raw=Array.from(middle.raw);
+   for(let i=0;i<raw.length;i+=6)raw[i]+=dx;
+   const replacement=api.pushRuntimeMesh('HOPE-PHOTO-KITCHEN-VERANDA-MIDDLE-PIER',middle.cat,color(middle),middle.alpha,raw,middle.roof,middle.photoOnly);
+   // Preserve material, category, alpha and visibility metadata; the new
+   // mesh owns its buffer/raw data while the source stays recoverable.
+   for(const key of ['v8Material','v14Building','v11Toilet','v22GardenToilet','v26Building','v33PlanVariant','hopeDoorOpenKey','hopeDoorClosedKey','v9Planting','v10UnverifiedPipe'])if(middle[key]!==undefined)replacement[key]=middle[key];
+   // The original post's default materialFor classification is paint(2).
+   // Pin it explicitly because the replacement ID does not contain "post".
+   replacement.v8Material=middle.v8Material??2;
+   replacement.col=[...middle.col];replacement.hopePhotoKitchenRepair=true;
+   made.push(replacement.id);middle.hidden=true;
+   middlePost={id:replacement.id,source:middle.id,sourceX,trialX,deltaX:dx,z:43.98,sources:['wa27_0021'],status:'Provisional photo-based set-out at the visible inter-opening pier; exact station unmeasured. Photo21 remains needs_work.'};
+  }
   initialized=true;
   if(api.entities?.kitchenForest)api.entities.kitchenForest.desc=api.entities.kitchenForest.desc.replace(/one blue barred window/gi,'two blue barred windows').replace(/one barred window/gi,'two barred windows');
-  root.hopePhotoKitchenRepair={sources:['wa27_0020','wa27_0021','wa27_0027','User correction: two windows on the garden/north side'],eastWallBounds:b,openings:openings.map(([a,c])=>({z0:a,z1:c,y0:sill,y1:head})),cornerPosts:posts,retired:retired.map(o=>o.id),created:made,status:'Two side windows and corner supports confirmed; aperture dimensions and exact set-out remain photo estimates.'};
+  root.hopePhotoKitchenRepair={sources:['wa27_0020','wa27_0021','wa27_0027','User correction: two windows on the garden/north side'],eastWallBounds:b,openings:openings.map(([a,c])=>({z0:a,z1:c,y0:sill,y1:head})),cornerPosts:posts,middlePost,retired:retired.map(o=>o.id),created:made,status:'Two side windows and corner supports confirmed; aperture dimensions and exact set-out remain photo estimates. The middle support station is a provisional photo21 pier alignment, not a confirmed dimension.'};
   api.refresh?.();return root.hopePhotoKitchenRepair;
  }
  root.HopePhotoKitchenRepair={init};if(root.hopePhotoCorrectionScene)init(root.hopePhotoCorrectionScene);

@@ -1,0 +1,267 @@
+{
+  "pass": true,
+  "report": {
+    "initialized": true,
+    "sources": [
+      "wa27_0031",
+      "oct26_garden",
+      "wa27_0028"
+    ],
+    "created": [
+      "HOPE-PHOTO-GARDEN-PATH-DISTANT-RETAINED",
+      "HOPE-PHOTO-GARDEN-PATH-NEAR-CURVE",
+      "HOPE-PHOTO-GARDEN-CURVED-GRASS-MARGIN",
+      "HOPE-PHOTO-LOW-GROUND-COVER-0-GARDEN-PATH-RETAINED",
+      "HOPE-PHOTO-LOW-GROUND-COVER-1-GARDEN-PATH-RETAINED",
+      "HOPE-PHOTO-LOW-GROUND-COVER-2-GARDEN-PATH-RETAINED"
+    ],
+    "retired": [
+      "site-P_PATH",
+      "V49-RT03-PHOTO-GRASS",
+      "HOPE-PHOTO-LOW-GROUND-COVER-0",
+      "HOPE-PHOTO-LOW-GROUND-COVER-1",
+      "HOPE-PHOTO-LOW-GROUND-COVER-2"
+    ],
+    "nearBounds": {
+      "x": [
+        46.8,
+        62.9
+      ],
+      "z": [
+        38.1,
+        45.8
+      ]
+    },
+    "rightMargin": [
+      [
+        48.4,
+        38.1
+      ],
+      [
+        48.4,
+        39.8
+      ],
+      [
+        49.36,
+        40.83
+      ],
+      [
+        49.38,
+        41
+      ],
+      [
+        49.46,
+        41.52
+      ],
+      [
+        49.67,
+        41.94
+      ],
+      [
+        49.91,
+        42.55
+      ],
+      [
+        49.95,
+        43.58
+      ],
+      [
+        50.2249807152857,
+        45.8
+      ]
+    ],
+    "leftSoilExtent": [
+      [
+        46.8,
+        38.1
+      ],
+      [
+        47.3,
+        39.8
+      ],
+      [
+        47.93,
+        40.79
+      ],
+      [
+        48.07,
+        41.2
+      ],
+      [
+        48.33,
+        41.93
+      ],
+      [
+        48.37,
+        42.56
+      ],
+      [
+        47.94,
+        43.63
+      ],
+      [
+        48.77501921824342,
+        45.8
+      ]
+    ],
+    "grassPolygon": [
+      [
+        48.4,
+        38.1
+      ],
+      [
+        62.9,
+        38.1
+      ],
+      [
+        62.9,
+        45.8
+      ],
+      [
+        50.2249807152857,
+        45.8
+      ],
+      [
+        49.95,
+        43.58
+      ],
+      [
+        49.91,
+        42.55
+      ],
+      [
+        49.67,
+        41.94
+      ],
+      [
+        49.46,
+        41.52
+      ],
+      [
+        49.38,
+        41
+      ],
+      [
+        49.36,
+        40.83
+      ],
+      [
+        48.4,
+        39.8
+      ]
+    ],
+    "soilPolygon": [
+      [
+        46.8,
+        38.1
+      ],
+      [
+        47.3,
+        39.8
+      ],
+      [
+        47.93,
+        40.79
+      ],
+      [
+        48.07,
+        41.2
+      ],
+      [
+        48.33,
+        41.93
+      ],
+      [
+        48.37,
+        42.56
+      ],
+      [
+        47.94,
+        43.63
+      ],
+      [
+        48.77501921824342,
+        45.8
+      ],
+      [
+        50.2249807152857,
+        45.8
+      ],
+      [
+        49.95,
+        43.58
+      ],
+      [
+        49.91,
+        42.55
+      ],
+      [
+        49.67,
+        41.94
+      ],
+      [
+        49.46,
+        41.52
+      ],
+      [
+        49.38,
+        41
+      ],
+      [
+        49.36,
+        40.83
+      ],
+      [
+        48.4,
+        39.8
+      ],
+      [
+        48.4,
+        38.1
+      ]
+    ],
+    "join": {
+      "z": 45.8,
+      "x": [
+        48.77501921824342,
+        50.2249807152857
+      ]
+    },
+    "coverChanges": [
+      {
+        "id": "HOPE-PHOTO-LOW-GROUND-COVER-0",
+        "removedTriangles": 6
+      },
+      {
+        "id": "HOPE-PHOTO-LOW-GROUND-COVER-1",
+        "removedTriangles": 4
+      },
+      {
+        "id": "HOPE-PHOTO-LOW-GROUND-COVER-2",
+        "removedTriangles": 2
+      }
+    ],
+    "preserved": {
+      "originalBuffers": true,
+      "distantPathTriangles": true,
+      "fence": true,
+      "T02": true,
+      "cameras": true,
+      "buildingFootprints": true
+    },
+    "limits": [
+      "Near source edge is backprojected onto the existing flat overlay plane; camera height, ground slope and exact margin dimensions are unmeasured.",
+      "The final2m blend rejoins the retained path instead of moving its distant alignment. The far leftward path/foliage mismatch remains to review.",
+      "No continuous left lawn is invented: the source has a side branch and tree island. The new soil extent merges into the existing campus earth."
+    ],
+    "status": "Bounded photo-informed near path/grass margin; retain camera quality decisions for whole-frame live review."
+  },
+  "originalBuffersPreserved": 5130,
+  "camerasPreserved": true,
+  "exactDistantTriangles": 10,
+  "join": {
+    "min": 48.775020599365234,
+    "max": 50.224979400634766,
+    "y": 0.004999999888241291
+  }
+}

@@ -1,0 +1,264 @@
+{
+  "date": "2026-11-17",
+  "pass": 11,
+  "scope": [
+    "wa27_0022",
+    "oct26_kitchen_flues"
+  ],
+  "status": "Still needs_work; no safe whole-frame candidate follows from current room and unlocated duct geometry.",
+  "appChanged": false,
+  "cameraDefaultsChanged": false,
+  "sourceBytesChanged": false,
+  "qualityCountChange": 0,
+  "runtimeEvidence": "tools/pass11_kitchen_interior_runtime.json",
+  "sources": {
+    "wa27_0022": {
+      "asset": "dist/assets/media/b6eb4da070adfd4f63f549028f4292990186c53ced83a446d08ac516552be633.jpg",
+      "sha256": "b6eb4da070adfd4f63f549028f4292990186c53ced83a446d08ac516552be633",
+      "bytes": 456861,
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "wa27_0022",
+        "photoSha256": "b6eb4da070adfd4f63f549028f4292990186c53ced83a446d08ac516552be633",
+        "photoTitle": "Current kitchen \u00b7 cooking room",
+        "eye": [
+          -11.539219406003749,
+          1.5220386513444923,
+          49.71252999573418
+        ],
+        "yaw": -1.5397888208732784,
+        "el": 0.03663236697543553,
+        "dist": 3.3321884512956372,
+        "fovDeg": 75,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-28T15:45:26.213Z",
+        "updatedAt": "2026-10-29T15:15:50.214Z",
+        "photoAspect": 0.75,
+        "viewport": {
+          "width": 784,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      }
+    },
+    "oct26_kitchen_flues": {
+      "asset": "dist/assets/media/9dfc5f6b1024a4efc80566cf607f1d5084f7afb0dd34d093486be99edb6e0461.jpg",
+      "sha256": "9dfc5f6b1024a4efc80566cf607f1d5084f7afb0dd34d093486be99edb6e0461",
+      "bytes": 769849,
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "oct26_kitchen_flues",
+        "photoSha256": "9dfc5f6b1024a4efc80566cf607f1d5084f7afb0dd34d093486be99edb6e0461",
+        "photoTitle": "Current kitchen \u00b7 metal exhaust ducts",
+        "eye": [
+          -1.9307509077214746,
+          1.332902413704281,
+          50.37562727731118
+        ],
+        "yaw": -2.9896194786766923,
+        "el": 0.1542462594830407,
+        "dist": 2.5118468062236436,
+        "fovDeg": 70,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-29T05:55:56.200Z",
+        "updatedAt": "2026-10-29T05:55:56.201Z",
+        "photoAspect": 0.75,
+        "viewport": {
+          "width": 784,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      }
+    },
+    "oct26_kitchen_cooking": {
+      "asset": "dist/assets/media/d93432bfd0fde27926f4c964b39056d3cd3cab42129ca0877cce250c4e4d7573.jpg",
+      "sha256": "d93432bfd0fde27926f4c964b39056d3cd3cab42129ca0877cce250c4e4d7573",
+      "bytes": 786852,
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "oct26_kitchen_cooking",
+        "photoSha256": "d93432bfd0fde27926f4c964b39056d3cd3cab42129ca0877cce250c4e4d7573",
+        "photoTitle": "Current kitchen \u00b7 two cooking vessels",
+        "eye": [
+          -7.925376493176568,
+          0.6288905818759168,
+          49.8674139457942
+        ],
+        "yaw": -2.387019829856607,
+        "el": 0.15887244861491376,
+        "dist": 0.6559956507648345,
+        "fovDeg": 70,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-29T05:54:52.623Z",
+        "updatedAt": "2026-10-29T15:15:50.215Z",
+        "photoAspect": 1.3333333333333333,
+        "viewport": {
+          "width": 1393,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      }
+    }
+  },
+  "flueBlocker": {
+    "actualDuctMeshes": [],
+    "authoredScope": "V41 code explicitly omits globally placed duct route/location; a camera cannot reproduce the photograph's main subject when it is not authored.",
+    "sourceStillSupports": [
+      "Two adjacent shiny cylindrical metal risers",
+      "Circumferential section joints",
+      "Visible lower elbow entering masonry",
+      "Dark low access hatch at image-left"
+    ],
+    "unestablished": [
+      "Which kitchen wall face bears them",
+      "Metric diameter, centre spacing, wall offset and rise",
+      "Unseen penetration, cap and connection to each vessel"
+    ],
+    "safeNextStep": "Establish the wall face using a wider source showing a corner/door or a documented plan link; then add only visible risers/elbow/access panel with approximate dimensions. Do not infer a hidden route from the closeup."
+  },
+  "wa22Blocker": {
+    "verifiedWallIdentity": {
+      "claim": "The left brick wall in WA22 is the same photographed wall face as the brick panel behind/above the October cooking vessels.",
+      "method": "Mutual SIFT/CLAHE source-to-source matching plus visual review of distinct brick and mortar chips.",
+      "strictMutualMatches": 14,
+      "strictHomographyInliers": 14,
+      "strictInlierRatio": 1.0,
+      "medianReprojectionPxAtAnalysisResolution": 1.1058080196380615,
+      "uniqueSourceInliers": 14,
+      "uniqueTargetInliers": 14,
+      "sourceInlierSpreadOfBrickMask": 0.0760574389483489,
+      "targetInlierSpreadOfBrickMask": 0.17021866751062162,
+      "relaxedInliers": 40,
+      "visualEvidence": "docs/qa/pass10-kitchen-brick-correspondences.jpg",
+      "globalOrientationCaution": "Literal shared wall texture identifies the photographed face, but does not independently establish its global modeled X/Z plane or verify the existing vessel placement."
+    },
+    "currentVesselBounds": [
+      {
+        "id": "R28-V41-KITCHEN-COOKING-VESSEL-1",
+        "bounds": [
+          -5.62999963760376,
+          0.15000000596046448,
+          52.529998779296875,
+          -4.46999979019165,
+          1.0199999809265137,
+          53.689998626708984
+        ]
+      },
+      {
+        "id": "R28-V41-KITCHEN-COOKING-VESSEL-2",
+        "bounds": [
+          -3.929999828338623,
+          0.15000000596046448,
+          52.529998779296875,
+          -2.7699999809265137,
+          1.0199999809265137,
+          53.689998626708984
+        ]
+      }
+    ],
+    "currentEastWall": {
+      "bounds": [
+        -1.5549999475479126,
+        0,
+        45.18000030517578,
+        -1.3849999904632568,
+        2.799999952316284,
+        54.08000183105469
+      ],
+      "openings": [
+        {
+          "z0": 48.6,
+          "z1": 49.85,
+          "y0": 1.02,
+          "y1": 1.94
+        },
+        {
+          "z0": 51.55,
+          "z1": 52.8,
+          "y0": 1.02,
+          "y1": 1.94
+        }
+      ],
+      "constraint": "User confirmed two side windows and no east-side door; retain this constraint."
+    },
+    "sourceComposition": [
+      "Near right leaf has an upper barred/glazed panel with brown inner trim and silver latch",
+      "Two vessels adjoin left brick wall, identified by unique source texture match",
+      "Far wall has a solid blue single leaf in mint trim, plus another obscured dark-blue surface at image-right",
+      "Raised floor strip and recessed channel run inward along the source right side"
+    ],
+    "spatialConflict": "If the matched vessel wall is the modeled north wall, a west-entry view makes the far wall the window-only east elevation. Its current paired windows cannot also be the photographed far solid leaf. The near leaf has not been uniquely assigned to front double entry, west side entry or an internal partition. Source brick identity does not by itself establish that global wall plane.",
+    "priorTransferredPoseIsNotRecommended": {
+      "file": "tools/pass10_kitchen_transfer_camera.json",
+      "why": "The brick-plane-only best fits inherit an approximate accepted close-up camera, put the eye within the room away from both outer thresholds, and leave the near leaf/far door independent holdouts unresolved. No new low-RMS rerun can validate absent wall/door geometry."
+    },
+    "safeNextStep": "Resolve the photographed entry and partition/room arrangement first; retain user-confirmed outer window wall and original camera. A doorway-only camera fit would conceal the structural conflict."
+  },
+  "additionalCrossTaskStudy": {
+    "photo": "p_0515_0052",
+    "requester": "b_corner_pass11",
+    "hypothesis": "Could the captioned Block B corner actually be current kitchen?",
+    "features": "tools/pass11_kitchen52_feature_matches.json",
+    "script": "tools/review_kitchen52_identity_pass11.py",
+    "sourceMask": "Only masonry/mint pier at image-left; vegetation excluded.",
+    "targets": 11,
+    "strictMaxMutualMatches": 4,
+    "strictMaxInliers": 0,
+    "relaxedMaxInliers": 5,
+    "acceptedMatches": 0,
+    "interpretation": "No unique masonry identity established. This does not disprove kitchen: small crop, opposite wall faces and source date differences limit feature recall. Pipe/canopy geometry must establish any positive identity independently."
+  },
+  "candidatePoses": [],
+  "decision": "No camera/default/model change recommended in this scope. Keep both photo statuses needs_work; preserve exact originals. B-corner cross-study findings sent to its owner."
+}

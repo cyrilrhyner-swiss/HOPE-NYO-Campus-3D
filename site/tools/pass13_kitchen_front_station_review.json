@@ -1,0 +1,327 @@
+{
+  "date": "2026-11-17",
+  "pass": 13,
+  "scope": "Kitchen21 middle support station bounded trial; no new camera fit",
+  "appEdits": true,
+  "applicationMutationByThisDiagnosticScript": false,
+  "source": {
+    "photoKey": "wa27_0021",
+    "sourceSize": [
+      1536,
+      2048
+    ],
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "wa27_0021",
+      "photoSha256": "ff79e8ce34519ad0b3c63e74b9874f3d674c17f36cd08a10075ceb0f7622ab05",
+      "photoTitle": "Current kitchen \u00b7 blue doors",
+      "eye": [
+        -14.009224318619225,
+        2.132643872621942,
+        41.23773250646852
+      ],
+      "yaw": -2.0302054078145204,
+      "el": 0.04837952388786371,
+      "dist": 8.946195761147592,
+      "fovDeg": 75,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T15:44:57.608Z",
+      "updatedAt": "2026-10-28T15:44:57.609Z",
+      "photoAspect": 0.75,
+      "viewport": {
+        "width": 784,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "sourceFile": "dist/assets/media/ff79e8ce34519ad0b3c63e74b9874f3d674c17f36cd08a10075ceb0f7622ab05.jpg",
+    "actualSha256": "ff79e8ce34519ad0b3c63e74b9874f3d674c17f36cd08a10075ceb0f7622ab05"
+  },
+  "cameraHeldFixed": {
+    "geometryFrame": "V33",
+    "eye": [
+      -11.46076209534249,
+      1.4878793726739634,
+      42.75626082365871
+    ],
+    "yaw": -1.7654949248208824,
+    "el": -0.10357098990643969,
+    "fovDeg": 80.47877074216728,
+    "rollDeg": -4.999999999999999,
+    "dist": 8.946195761147592
+  },
+  "sourceObservation": {
+    "fixedMasonry": "The red transverse triangle lands on the narrow mint strip between the shutter and paired-door region. Its visible strip above the horizontal band is independent of the movable blue leaf outlines.",
+    "pierCenterMarksPx": [
+      [
+        306,
+        810
+      ],
+      [
+        310,
+        882
+      ],
+      [
+        312,
+        947
+      ]
+    ],
+    "markUncertaintyPx": 5,
+    "basis": "Manual inspection of original1536x2048 and enlarged diagnostic crop; no source edits.",
+    "visibleBracketWallUpperApproxPx": [
+      316,
+      821
+    ],
+    "visibleBracketWallLowerApproxPx": [
+      309,
+      880
+    ],
+    "limits": "Lower pier continuation is hidden by the open blue leaf/children. Post head and small bracket sections are approximate. No surveyed station is known."
+  },
+  "fixedCameraWallInversion": {
+    "wallZ": 45.09,
+    "method": "Invert each image point to X/Y on the existing front wall plane with the current camera unchanged; this is not an independent camera calibration.",
+    "marks": [
+      {
+        "sourcePx": [
+          306,
+          810
+        ],
+        "worldOnExistingWallPlane": [
+          -7.6843015807994375,
+          2.819547749225979,
+          45.09
+        ],
+        "residualPx": [
+          -1.7053025658242404e-13,
+          -1.1368683772161603e-13
+        ]
+      },
+      {
+        "sourcePx": [
+          310,
+          882
+        ],
+        "worldOnExistingWallPlane": [
+          -7.681147615863193,
+          2.560470415657931,
+          45.09
+        ],
+        "residualPx": [
+          1.1368683772161603e-13,
+          0.0
+        ]
+      },
+      {
+        "sourcePx": [
+          312,
+          947
+        ],
+        "worldOnExistingWallPlane": [
+          -7.688340763819233,
+          2.3275507981893635,
+          45.09
+        ],
+        "residualPx": [
+          -1.7053025658242404e-13,
+          3.410605131648481e-13
+        ]
+      }
+    ],
+    "meanStationX": -7.684596653493955,
+    "upperBracketLanding": {
+      "sourcePx": [
+        316,
+        821
+      ],
+      "worldOnExistingWallPlane": [
+        -7.624020277702933,
+        2.795006207226425,
+        45.09
+      ],
+      "residualPx": [
+        -3.637978807091713e-12,
+        2.2282620193436742e-11
+      ]
+    },
+    "lowerBracketLanding": {
+      "sourcePx": [
+        309,
+        880
+      ],
+      "worldOnExistingWallPlane": [
+        -7.686788372987186,
+        2.566491327970622,
+        45.09
+      ],
+      "residualPx": [
+        1.7053025658242404e-13,
+        1.1368683772161603e-13
+      ]
+    },
+    "limitation": "Apparent millimetre agreement along one image line does not imply physical precision. Its absolute station depends on the still-provisional camera and facade set-out."
+  },
+  "fixedCameraPostComparison": [
+    {
+      "stationX": -6.6,
+      "world": [
+        -6.6,
+        2.63,
+        43.98
+      ],
+      "sourcePx": [
+        559,
+        839
+      ],
+      "projectedPx": [
+        693.6637370739429,
+        883.1099399323232
+      ],
+      "errorPx": [
+        134.6637370739429,
+        44.109939932323186
+      ],
+      "euclideanErrorPx": 141.70394801681846
+    },
+    {
+      "stationX": -7.68,
+      "world": [
+        -7.68,
+        2.63,
+        43.98
+      ],
+      "sourcePx": [
+        559,
+        839
+      ],
+      "projectedPx": [
+        609.1294356396638,
+        819.1717473934006
+      ],
+      "errorPx": [
+        50.129435639663825,
+        -19.82825260659945
+      ],
+      "euclideanErrorPx": 53.90844014606911
+    }
+  ],
+  "proposal": {
+    "id": "middle_support_at_visible_mint_pier",
+    "status": "Post-only trial installed after root authorization and accepted provisionally by root native review; no confirmed dimension or quality promotion",
+    "middlePost": {
+      "originalX": -6.6,
+      "trialX": -7.68,
+      "deltaX": -1.08,
+      "z": 43.98,
+      "height": 2.63,
+      "sourceId": "R28-KITCHEN-VERANDA-POST--6.6"
+    },
+    "visibleMintStripOptional": {
+      "status": "Deferred; not installed",
+      "centerX": -7.68,
+      "widthEstimate": 0.14,
+      "yRange": [
+        2.36,
+        2.8
+      ],
+      "zRange": [
+        45.045,
+        45.065
+      ],
+      "limit": "Thin paint/visible strip overlay on existing solid wall above the band only; no hidden lower or above-wall structural continuation."
+    },
+    "redBracket": "Do not install a copied flat corner bracket in this numeric station trial. The source upper wall attachment maps nearY2.8 while current flat canopy underside isY2.63. Exact triangle geometry is unresolved; adding it requires a separate defensible native interpretation.",
+    "preserve": [
+      "Body footprint and walls",
+      "All apertures and blue fixed frames",
+      "Canopy and main roof",
+      "Outer supports",
+      "All originals",
+      "User-requested3m-west banana move and every planting scale/center"
+    ],
+    "reviewRequired": "Root native whole-frame21 at unchanged camera, plus26/27 overall canopy/corner check. Reject if the moved support reads as a new distortion or conflicts with the intact canopy. No automatic status promotion."
+  },
+  "implementation": {
+    "module": "dist/assets/hope-photo-kitchen-repair.js",
+    "sourceDefinition": "dist/index.html:9789; tube at X-6.6,Y0..2.63,Z43.98,radius.034",
+    "retainedHiddenSource": "R28-KITCHEN-VERANDA-POST--6.6",
+    "replacement": "HOPE-PHOTO-KITCHEN-VERANDA-MIDDLE-PIER",
+    "change": "Clone raw and translate X by-1.08 only; preserve Y/Z/normals/radius and source rendering properties. Original source remains unchanged and hidden.",
+    "metadata": "Explicit material/building/render-flag whitelist only. Fresh raw/buffer; no copied spatial caches. Source effective material2 preserved explicitly.",
+    "notAdded": [
+      "Middle bracket",
+      "Mint strip",
+      "Camera change",
+      "Planting change"
+    ],
+    "reversal": "Remove the bounded middle-post block and middlePost record from the external repair module; the original source mesh is retained and will remain visible without that block.",
+    "isolationTest": "tools/test_kitchen_middle_support_pass13.cjs",
+    "isolationResult": "tools/pass13_kitchen_middle_support_check.json",
+    "isolationSummary": {
+      "pass": 13,
+      "passResult": true,
+      "baselineBlob": "07f728a4f770cd4064eba71c5ddaa314afc70d3b",
+      "meshCountBefore": 5067,
+      "meshCountAfter": 5068,
+      "replacementId": "HOPE-PHOTO-KITCHEN-VERANDA-MIDDLE-PIER",
+      "sourceId": "R28-KITCHEN-VERANDA-POST--6.6",
+      "unchangedOtherMeshCount": 5066,
+      "maxTranslationError": 7.629394538355427e-08,
+      "invariants": [
+        "Every unrelated mesh raw hash and metadata unchanged",
+        "Original middle source retained hidden with exact raw",
+        "Replacement changes X only; Y/Z/normals/radius retained",
+        "Source category/material/alpha/roof/photoOnly retained",
+        "No copied GPU handle or spatial cache",
+        "No new bracket or mint strip",
+        "All photo records/defaults and four kitchen cameras unchanged",
+        "Complete planting inventory and outer support/opening definitions unchanged"
+      ],
+      "nativeReview": "Required separately; kitchen21 remains needs_work."
+    }
+  },
+  "rootNativeReview": {
+    "source21": "Whole-frame before/after accepts the post-only correction as provisional: it moves the support toward the photographed inter-opening pier while the wider mismatch remains.",
+    "neighbors26and27": "Both retain useful approximate framing. Foliage hides the middle station, so these views neither verify nor contradict it.",
+    "decision": "Keep the bounded post-only correction; source21 remains needs_work and counts remain65/80.",
+    "evidence": "Root saved native before/after21 and both neighbor frames; root owns screenshot paths and final visual QA report."
+  },
+  "otherSources": {
+    "report": "tools/pass13_kitchen_front_other_sources.json",
+    "wa27_0026": "Distant and foliage obscures middle wall landing; no independent middle station.",
+    "wa27_0027": "Near prominent support belongs to outer corner arrangement. Dense small tree covers the middle beam landing; useful for overall canopy/corner checks only.",
+    "crossSourceConclusion": "The station trial is supported by21 source-visible fixed masonry and the unchanged provisional camera;26/27 do not independently verify it."
+  },
+  "blueLeaves": {
+    "currentState": "Both open at illustrative-88degree controller basis; exact source angle unmeasured.",
+    "decision": "Keep blue leaf outlines out of the pier station inversion. A source-specific angle mismatch remains possible but no second numeric angle proposal is justified here.",
+    "reason": "Hinge/free-edge and occlusion interpretation require native comparison. Changing movable leaves must not move fixed masonry/aperture anchors or be used to explain the middle-support station."
+  },
+  "qualityDecision": {
+    "wa27_0021": "needs_work",
+    "good": 65,
+    "needsWork": 10,
+    "unverified": 5,
+    "total": 80,
+    "goodPercent": 81.25,
+    "change": "No count change; bounded post-only geometry correction accepted provisionally"
+  },
+  "reproduce": "Use the primary-runtime Python to run tools/review_kitchen_front_station_pass13.py"
+}
