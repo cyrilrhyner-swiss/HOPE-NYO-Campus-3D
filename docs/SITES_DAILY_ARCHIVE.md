@@ -38,6 +38,8 @@ The Sites source repository holds 31 complete snapshots on `archive/sites-daily-
 
 ## Public GitHub exports
 
+All 31 public snapshots are available in the [GitHub archive history](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commits/archive/sites-daily-full/). Each daily commit is labelled with the date of the archived state.
+
 The reviewed GitHub exports use placeholders for original school photos and project PDFs.
 
 | Date | GitHub export |
