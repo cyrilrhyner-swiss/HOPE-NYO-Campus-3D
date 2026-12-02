@@ -59,10 +59,12 @@
       const columns = count / 2;
       const positions = [];
       for (let row = 0; row < 2; row++) for (let col = 0; col < columns; col++) positions.push([48 + 224 * (col + .5) / columns, 36 + row * 43]);
-      const signature = [count, dimmer, lampLumens, lit, ids.length].join('/');
+      const design=state.settings?.layout==='design',boards=!!state.settings?.boards,veranda=!!state.settings?.veranda;
+      const signature = [count, dimmer, lampLumens, lit, ids.length,design,boards,veranda].join('/');
       const dots = positions.map(([x,y]) => '<ellipse cx="' + x + '" cy="' + y + '" rx="25" ry="15" fill="#e4af45" opacity="' + (intensity * .15).toFixed(3) + '"/><rect x="' + (x-14) + '" y="' + (y-3) + '" width="28" height="6" rx="3" fill="' + (intensity ? '#e8be6c' : '#c8cabc') + '" stroke="#a88b58" stroke-width=".8"/><path d="M' + (x-6) + ' ' + (y+8) + 'v5m6-4v6m6-7v5" stroke="#be8a30" stroke-width="1.1" opacity="' + intensity.toFixed(3) + '"/>').join('');
-      const layout = svg('<rect x="29" y="13" width="262" height="103" rx="13" fill="#fffdf5" stroke="#dfd7bb"/><path d="M144 116h32M144 116v-8a32 32 0 0 1 32 8" fill="none" stroke="#c2bda7"/>' + dots, 'Schematic classroom lamp layout with ' + count + ' lamps. Brightness follows the current dimmer.');
-      paint(widget, signature, '<div class="envVisualEyebrow">CLASSROOM LIGHTING</div>' + layout + '<div class="envVisualNumbers"><strong>' + count + ' lamps <span>× ' + number(lampLumens) + ' lm</span></strong><span class="envVisualPill">' + Math.round(dimmer*100) + '% dimmer</span></div><div class="envVisualCaption">' + (mixed ? 'Selected rooms: mixed on / off.' : anyOn ? 'Selected rooms: lights on.' : 'Selected rooms: lights off.') + ' Layout illustrative · no lux calculation.</div>');
+      const auxiliary=design?'<rect x="278" y="48" width="5" height="35" rx="2" fill="'+(boards?'#e8be6c':'#b6bfb3')+'"/>'+[90,160,230].map(x=>'<circle cx="'+x+'" cy="125" r="3" fill="'+(veranda?'#e8be6c':'#b6bfb3')+'"/>').join(''):'';
+      const layout = svg('<rect x="29" y="13" width="262" height="103" rx="13" fill="#fffdf5" stroke="#dfd7bb"/><path d="M144 116h32M144 116v-8a32 32 0 0 1 32 8" fill="none" stroke="#c2bda7"/>' + dots+auxiliary, 'Schematic classroom lamp layout with ' + count + ' lamps. Brightness follows the current dimmer.');
+      paint(widget, signature, '<div class="envVisualEyebrow">'+(design?'NEW CLASSROOM · CURRENT DESIGN':'CLASSROOM COMPARISON')+'</div>' + layout + '<div class="envVisualNumbers"><strong>' + count + ' lamps <span>× ' + number(lampLumens) + ' lm</span></strong><span class="envVisualPill">' + Math.round(dimmer*100) + '% dimmer</span></div><div class="envVisualCaption">' + (mixed ? 'Selected rooms: mixed on / off.' : anyOn ? 'Selected rooms: lights on.' : 'Selected rooms: lights off.') + ' '+(design?'4 general lights per new room; existing rooms retain 2. Board and veranda circuits are separate. ':'')+'Layout/output illustrative · no lux calculation.</div>');
     }
     updateLight(); watch(lightPanel, () => widget, updateLight);
   }
@@ -77,6 +79,8 @@
       const state = root.HopeRainModel.getAnimationState();
       const progress = clamp(state.eventProgress, 0, 1);
       const tanks = scenarios.map(node => {
+        const result=root.HopeRainModel.storageResult?.(node.dataset.rainScenario,state.rainAmount,progress,state.variant);
+        if(result)return {id:node.dataset.rainScenario,capacity:result.capacity,filled:result.stored,overflow:result.excess};
         const capacity = Math.max(0, Number(node.dataset.capacity) || 0);
         const volume = Math.max(0, Number(node.dataset.potential) || 0) * progress;
         return {id:node.dataset.rainScenario, capacity, filled:Math.min(capacity,volume), overflow:Math.max(0,volume-capacity)};
@@ -85,9 +89,9 @@
       const columns = tanks.map(tank => {
         const ratio = tank.capacity > 0 ? tank.filled / tank.capacity : 0;
         const id = String(tank.id).replace('RT0','RT-0');
-        return '<div class="envTank"><div class="envTankName">' + id + '</div><div class="envTankBody" aria-hidden="true"><div class="envTankWater" style="height:' + (ratio*100).toFixed(2) + '%"></div><span>' + Math.round(ratio*100) + '%</span></div><strong>' + number(tank.filled) + ' <span>L</span></strong><small>' + (tank.overflow > .5 ? number(tank.overflow) + ' L overflow' : 'of ' + number(tank.capacity) + ' L gross') + '</small></div>';
+        return '<div class="envTank"><div class="envTankName">' + id + '</div><div class="envTankBody" aria-hidden="true"><div class="envTankWater" style="height:' + (ratio*100).toFixed(2) + '%"></div><span>' + Math.round(ratio*100) + '%</span></div><strong>' + number(tank.filled) + ' <span>L</span></strong><small>' + (tank.overflow > .5 ? number(tank.overflow) + ' L potential excess' : 'of ' + number(tank.capacity) + ' L assumed capacity') + '</small></div>';
       }).join('');
-      paint(widget, signature, '<div class="envVisualEyebrow">RAIN → ROOF → STORAGE</div><div class="envTankGrid">' + columns + '</div><div class="envVisualCaption">Modelled event · empty tanks at start · all assigned campus roofs. Connections unverified.</div>');
+      paint(widget, signature, '<div class="envVisualEyebrow">RAIN → ROOF → STORAGE</div><div class="envTankGrid">' + columns + '</div><div class="envVisualCaption">Potential storage from the selected starting levels and water use. Catchments and connections unverified.</div>');
     }
     updateRain(); watch(rainPanel, () => widget, updateRain);
   }

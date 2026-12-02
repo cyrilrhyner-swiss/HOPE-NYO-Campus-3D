@@ -2,15 +2,24 @@
 (function(root){'use strict';
  const MAX=10000,clone=x=>JSON.parse(JSON.stringify(x));
  const schemas={
-  evacuation:{scope:['all','proposal','A','B'],count:[1,100],exits:['both','rear','courtyard'],extras:'bool',speed:[1,16]},
-  living:{zone:['campus','courtyard','blockA','blockB'],pupils:[0,300],visitors:'bool',density:['normal','reduced'],activity:['gathering','break','lesson','lunch'],speed:[1,4]},
-  airflow:{room:[0,8],occupants:[0,100],activity:['class','sport','custom'],generation:[0,1],outdoor:[250,1500],initial:[250,10000],duration:[1,180],ventMode:['openings','manual'],ach:[0,100],weather:['calm','typical','breezy'],wind:['across','along'],direction:['forward','reverse'],speed:[1,120],particles:'bool',cutaway:'bool'},
+  evacuation:{scope:['all','existing','proposal','A','B'],count:[1,100],exits:['both','rear','courtyard'],extras:'bool',speed:[1,16]},
+  living:{scenario:['current','expanded','event','custom'],zone:['campus','courtyard','blockA','blockB'],pupils:[0,300],visitors:'bool',density:['normal','reduced'],activity:['gathering','break','lesson','lunch'],speed:[1,4]},
+  airflow:{room:[0,8],occupants:[0,100],activity:['class','sport','custom'],generation:[0,1],outdoor:[250,1500],initial:[250,10000],duration:[10,240],ventMode:['openings','manual'],ach:[0,100],weather:['calm','typical','breezy'],wind:['across','along'],direction:['forward','reverse'],speed:[1,120],particles:'bool',cutaway:'bool'},
   construction:{progress:[0,100],cutaway:'bool',speed:[.5,2]},
   support:{topic:['classrooms','furniture','services'],item:['desks','teacher','boards','shelves'],count:[0,3],cutaway:'bool',basis:['unit','classroom','selection'],service:['gutters','downpipe','electrical','lightning','handwash']},
   sun:{minutes:[0,1440],speed:[1,60],enabled:'bool',shadows:'bool'},
   rain:{amount:[0,50],split:[0,100],variant:['A','B']},
-  light:{mode:['normal','dim','dark'],lumens:[400,4000],dimmer:[0,1],count:[2,6]}
+  light:{target:['all','new','A','B','other'],layout:['design','custom'],boards:'bool',veranda:'bool',mode:['normal','dim','dark'],lumens:[400,4000],dimmer:[0,1],count:[2,6]}
  };
+ // Stable public room-door IDs only. Campus gate/access covers and arbitrary
+ // object keys are deliberately excluded from shared lighting comparisons.
+ const lightDoorSchema=Object.fromEntries([
+  ...['A','B'].flatMap(block=>['front','rear'].flatMap(side=>Array.from({length:3},(_,i)=>block+'-'+side+'-'+i))),
+  'teacher-A','teacher-B',...Array.from({length:6},(_,i)=>'proposal-'+i),
+  'kitchen-double-L','kitchen-double-R','kitchen-west','storage-front','storage-rear-0','storage-rear-1',
+  't01-D80','t01-D83','t01-D86','t01-wide','t01-rear',
+  ...['FRONT','REAR'].flatMap(side=>Array.from({length:4},(_,i)=>'t02-'+side+'-'+i)),'t02-end'
+ ].map(key=>[key,'bool']));
  function fields(input,schema){const out={};if(!input||typeof input!=='object'||Array.isArray(input))return out;for(const [k,rule]of Object.entries(schema)){const v=input[k];if(rule==='bool'){if(typeof v==='boolean')out[k]=v;}else if(typeof rule[0]==='number'){if(typeof v==='number'&&Number.isFinite(v)&&v>=rule[0]&&v<=rule[1])out[k]=Math.round(v*1e6)/1e6;}else if(rule.includes(v))out[k]=v;}return out;}
  function sanitize(input){
   if(!input||input.version!==1)throw Error('This view link is not supported.');
@@ -29,7 +38,15 @@
    const settings=fields(sim.settings,schemas[sim.type]),src=sim.settings||{};
    if(sim.type==='airflow')for(const [key,n]of [['windows',4],['doors',2]])if(Array.isArray(src[key])&&src[key].length===n&&src[key].every(x=>typeof x==='boolean'))settings[key]=[...src[key]];
    if(sim.type==='evacuation'&&src.roomCounts&&typeof src.roomCounts==='object'){settings.roomCounts={};for(const [key,n]of Object.entries(src.roomCounts).slice(0,12))if(/^[A-Za-z0-9 -]{1,30}$/.test(key)&&Number.isInteger(n)&&n>=1&&n<=100)settings.roomCounts[key]=n;}
+   if(sim.type==='rain'&&src.storage&&typeof src.storage==='object'){
+    settings.storage=fields(src.storage,{runoff:[0,1],hours:[.1,168],dailyUse:[0,150000]});
+    for(const [key,range] of [['initial',[0,100]],['capacities',[100,100000]]])settings.storage[key]=fields(src.storage[key],{RT01:range,RT02:range,RT03:range});
+    if(src.storage.dailyByTank&&typeof src.storage.dailyByTank==='object')settings.storage.dailyByTank=fields(src.storage.dailyByTank,{RT01:[0,50000],RT02:[0,50000],RT03:[0,50000]});
+    if(Array.isArray(src.storage.rainDays)&&src.storage.rainDays.length===7&&src.storage.rainDays.every(n=>typeof n==='number'&&Number.isFinite(n)&&n>=0&&n<=250))settings.storage.rainDays=src.storage.rainDays.map(n=>Math.round(n*1e6)/1e6);
+   }
+   if(sim.type==='light'&&src.count!==undefined&&![2,4,6].includes(src.count))delete settings.count;
    if(sim.type==='light'&&Array.isArray(src.roomLights)&&src.roomLights.length===15&&src.roomLights.every(v=>typeof v==='boolean'))settings.roomLights=[...src.roomLights];
+   if(sim.type==='light'&&src.doorStates&&typeof src.doorStates==='object'&&!Array.isArray(src.doorStates))settings.doorStates=fields(src.doorStates,lightDoorSchema);
    if(sim.type==='sun'&&typeof src.date==='string'&&/^20\d\d-\d\d-\d\d$/.test(src.date))settings.date=src.date;
    out.simulation={type:sim.type,settings};
   }
@@ -44,7 +61,7 @@
   for(const type of ['evacuation','living','airflow','construction','support']){const api=root[apis[type]],s=api?.get?.();if(!s?.open)continue;let settings=api.getSettings?.();if(!settings){const scene=type==='construction'?root.hopeConstructionTimeline:root.hopeSupportScene;settings={...(scene?.get?.()||{}),...(type==='construction'?{speed:s.speed}:{})};}return {type,settings};}
   if(el('hopeSunPanel')&&!el('hopeSunPanel').hidden)return {type:'sun',settings:root.hopeSunSimulation.get()};
   if(el('hopeRainPanel')&&!el('hopeRainPanel').hidden)return {type:'rain',settings:root.HopeRainUI.getSettings?.()||{}};
-  if(el('hopeLightPanel')&&!el('hopeLightPanel').hidden){const l=root.hopeVisualLight.get();return {type:'light',settings:{mode:l.mode,...l.settings,roomLights:l.roomLights.map(Boolean)}};}
+  if(el('hopeLightPanel')&&!el('hopeLightPanel').hidden){const l=root.hopeVisualLight.get();return {type:'light',settings:{mode:l.mode,...l.settings,roomLights:l.roomLights.map(Boolean),target:root.hopeLightQuickControls?.get?.().target||el('hopeLightTarget')?.value,doorStates:root.hopeDoorControls?.getState?.()}};}
  }
  function capture(){return sanitize({version:1,view:root.hopeViewBridge.capture(),simulation:simState()});}
  function change(id,value,event='change'){const node=el(id);if(!node)return;typeof value==='boolean'?node.checked=value:node.value=String(value);node.dispatchEvent(new root.Event(event,{bubbles:true}));}
@@ -53,12 +70,19 @@
   for(const name of Object.values(apis))root[name]?.close?.();
   root.hopeSimulationToolbar?.close?.();
   if(sim){const api=root[apis[sim.type]],s=sim.settings;
-   if(api?.applySettings){api.open();const accepted=api.applySettings({...api.getSettings(),...s});if(accepted===false)throw Error('This simulation setup could not be restored.');}
+   if(api?.applySettings){api.open();const merged={...api.getSettings(),...s};if(sim.type==='living'&&s.scenario===undefined)merged.scenario='custom';const accepted=api.applySettings(merged);if(accepted===false)throw Error('This simulation setup could not be restored.');}
    else if(sim.type==='construction'){api.open();api.pause();if(s.progress!==undefined)root.hopeConstructionTimeline.setProgress(s.progress);if(s.cutaway!==undefined)root.hopeConstructionTimeline.setCutaway(s.cutaway);if(s.speed!==undefined)change('hopeConstructionSpeed',s.speed);}
    else if(sim.type==='support'){api.open();if(s.topic)el('hopeSupportPanel').querySelector('[data-support-topic="'+s.topic+'"]')?.click();if(s.item)el('hopeSupportPanel').querySelector('[data-support-item="'+s.item+'"]')?.click();if(s.count!==undefined)change('hopeSupportCount',s.count,'input');if(s.cutaway!==undefined)change('hopeSupportCutaway',s.cutaway);}
    else if(sim.type==='sun'){api.open();api.pause();api.set(s);if(el('hopeSolarControls'))el('hopeSolarControls').open=true;el('hopeSolarTile')?.setAttribute('aria-expanded','true');}
    else if(sim.type==='rain'){el('hopeRainButton')?.click();root.HopeRainUI.applySettings?.(s);}
-   else if(sim.type==='light'){el('hopeLightButton')?.click();if(s.mode)root.hopeVisualLight.set(s.mode);root.hopeVisualLight.setSettings(s);if(s.roomLights)s.roomLights.forEach((on,i)=>root.hopeVisualLight.setPower(on,[i]));}
+   else if(sim.type==='light'){
+    el('hopeLightButton')?.click();if(s.mode)root.hopeVisualLight.set(s.mode);root.hopeVisualLight.setSettings({...s,layout:s.layout||'custom'});if(s.roomLights)s.roomLights.forEach((on,i)=>root.hopeVisualLight.setPower(on,[i]));
+    // Initial #hope links run before the deferred quick-control module. Use
+    // the original target handler until its convenience API is available.
+    if(s.target!==undefined){if(root.hopeLightQuickControls?.setTarget)root.hopeLightQuickControls.setTarget(s.target);else change('hopeLightTarget',s.target);}
+    if(s.doorStates)root.hopeDoorControls?.setStates?.(s.doorStates);
+    root.hopeLightQuickControls?.refresh?.();
+   }
   }
   root.hopeViewBridge.apply(value.view);return value;
  }

@@ -15,28 +15,57 @@
  };
  // Give the school model more room while a simulation is open; the toggle is reversible.
  const caption=doc.createElement('aside');caption.id='hopeSimSceneCaption';caption.hidden=true;
- caption.innerHTML='<div><span class="simSceneEyebrow">EXPLORE IN 3D</span><strong></strong><span class="simSceneHint"></span><span class="simSceneAirLegend" hidden><span><i style="color:#32aabe">➜</i> Incoming</span><span><i style="color:#e7a35e">➜</i> Outgoing</span></span></div><button type="button" aria-pressed="false">Show model tools</button>';
+ caption.innerHTML='<div><span class="simSceneEyebrow">EXPLORE IN 3D</span><strong></strong><span class="simSceneHint"></span><span class="simSceneAirLegend" hidden><span><i style="color:#32aabe">➜</i> Incoming</span><span><i style="color:#e7a35e">➜</i> Outgoing</span></span></div><nav class="simViewControls" aria-label="Move the 3D view" title="Drag to rotate; choose Pan to move. Two fingers move and zoom."><button type="button" data-sim-view-mode="orbit" aria-pressed="true" title="Drag to rotate the model">Orbit</button><button type="button" data-sim-view-mode="pan" aria-pressed="false" title="Drag to move the model across the screen">Pan</button><button type="button" data-sim-zoom="-1" aria-label="Zoom out">−</button><button type="button" data-sim-zoom="1" aria-label="Zoom in">+</button><select aria-label="Fit the 3D view" title="Fit a view or show the model tools"><option value="">Views</option><option value="campus">Campus</option><option value="classroom">Classroom</option><option value="assembly">Assembly</option><option value="tools">Show model tools</option></select><small>Drag to rotate · two fingers to move &amp; zoom</small></nav><button class="simModelToolsButton" type="button" aria-pressed="false" title="Show the full model tools">Tools</button>';
  doc.body.appendChild(caption);
- const tools=caption.querySelector('button');
- tools.addEventListener('click',()=>{const shown=doc.body.classList.toggle('simModelToolsVisible');tools.setAttribute('aria-pressed',String(shown));tools.textContent=shown?'Hide model tools':'Show model tools';});
+ const tools=caption.querySelector('.simModelToolsButton');
+ const viewControls=caption.querySelector('.simViewControls');
+ function syncTools(){const shown=doc.body.classList.contains('simModelToolsVisible');tools.setAttribute('aria-pressed',String(shown));tools.textContent=shown?'Hide tools':'Tools';tools.setAttribute('aria-label',shown?'Hide model tools':'Show model tools');viewControls.querySelector('[value="tools"]').textContent=shown?'Hide model tools':'Show model tools';}
+ function toggleTools(){doc.body.classList.toggle('simModelToolsVisible');syncTools();}
+ tools.addEventListener('click',toggleTools);
+ // Keep keyboard navigation inside camera controls, including the native Views menu.
+ // The core capture-phase keyup still clears any movement held before focus arrived.
+ for(const type of ['keydown','keyup'])caption.addEventListener(type,event=>event.stopPropagation());
+ function syncViewMode(){const mode=root.hopeSimulationView?.get?.().mode||'orbit';for(const b of viewControls.querySelectorAll('[data-sim-view-mode]'))b.setAttribute('aria-pressed',String(b.dataset.simViewMode===mode));viewControls.querySelector('small').textContent=mode==='pan'?'Drag to move · two fingers to move & zoom':'Drag to rotate · two fingers to move & zoom';}
+ root.addEventListener?.('hope-simulation-view-change',syncViewMode);
+ for(const b of viewControls.querySelectorAll('[data-sim-view-mode]'))b.addEventListener('click',()=>{root.hopeSimulationView?.setMode?.(b.dataset.simViewMode);syncViewMode();});
+ for(const b of viewControls.querySelectorAll('[data-sim-zoom]'))b.addEventListener('click',()=>root.hopeSimulationView?.zoom?.(Number(b.dataset.simZoom)));
+ viewControls.querySelector('select').addEventListener('change',event=>{if(event.target.value==='tools')toggleTools();else root.hopeSimulationView?.setPreset?.(event.target.value);event.target.value='';syncViewMode();});
  const panels=[['hopeSunPanel','Simulation studio','Choose an experience to begin.'],['hopeEvacPanel','Evacuation','Follow the pupils to the assembly square.'],['hopeAirPanel','Airflow & CO₂','Tap windows and doors to compare openings.'],['hopeConstructionPanel','Construction','Explore the building, one phase at a time.'],['hopeLivingPanel','Living school','See the courtyard come to life.'],['hopeRainPanel','Rainwater','Follow rainfall from the roof to the tanks.'],['hopeLightPanel','Lighting','Explore daylight and classroom lighting.'],['hopeSupportPanel','Support our school','Take a closer look at the proposed classrooms.']];
  let activeId='';
  // On phones a full-height controls panel covers the model. Keep playback visible
  // in a compact sheet and let the user expand the same controls when needed.
  function mobileToggle(panel,title){
   const nav=panel.querySelector('.simNavigation')||(panel.id==='hopeSunPanel'&&panel.querySelector('.simHubHero'));if(!nav)return;
+  const back=nav.querySelector('.simBack,.simSolarBack');if(back){back.dataset.compactLabel='← Sims';back.setAttribute('aria-label','All simulations');back.setAttribute('title','All simulations');}
   let button=nav.querySelector('.simMobileToggle');
   if(!button){button=doc.createElement('button');button.type='button';button.className='simMobileToggle';button.setAttribute('aria-controls',panel.id);nav.appendChild(button);
    button.addEventListener('click',()=>{panel.classList.toggle('simMobileCollapsed');panel.scrollTop=0;updateMobileToggle(panel,button,title);});}
+  let minimize=nav.querySelector('.simMobileMinimize');
+  if(!minimize){minimize=doc.createElement('button');minimize.type='button';minimize.className='simMobileMinimize';minimize.textContent='See model';minimize.setAttribute('aria-label','Minimize '+title+' controls to see the model');nav.appendChild(minimize);minimize.addEventListener('click',()=>{panel.classList.add('simMobileMinimized');doc.body.classList.add('simSheetMinimized');});}
+  let restore=panel.querySelector('.simMinimizedReturn');
+  if(!restore){restore=doc.createElement('button');restore.type='button';restore.className='simMinimizedReturn';restore.setAttribute('aria-controls',panel.id);panel.appendChild(restore);restore.addEventListener('click',()=>{panel.classList.remove('simMobileMinimized');doc.body.classList.remove('simSheetMinimized');});}
+  restore.textContent='Show controls · '+title;
   updateMobileToggle(panel,button,title);
  }
- function updateMobileToggle(panel,button,title){const open=!panel.classList.contains('simMobileCollapsed');button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',(open?'Hide':'Show')+' '+title+' controls');button.textContent=open?'Hide controls':'Show controls';}
- function syncScene(){const active=panels.find(([id])=>el(id)&&!el(id).hidden);doc.body.classList.toggle('simExperienceOpen',!!active);caption.hidden=!active;if(!active){doc.body.classList.remove('simModelToolsVisible');activeId='';return;}const panel=el(active[0]);if(active[0]!==activeId){doc.body.classList.remove('simModelToolsVisible');tools.setAttribute('aria-pressed','false');tools.textContent='Show model tools';activeId=active[0];if(activeId!=='hopeSunPanel')panel.classList.add('simMobileCollapsed');}if(activeId!=='hopeSunPanel')mobileToggle(panel,active[1]);caption.querySelector('strong').textContent=active[1];caption.querySelector('.simSceneHint').textContent=active[2];caption.querySelector('.simSceneAirLegend').hidden=active[0]!=='hopeAirPanel';}
+ function updateMobileToggle(panel,button,title){const open=!panel.classList.contains('simMobileCollapsed');button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',(open?'Hide':'Show')+' '+title+' controls');button.textContent=open?'Less':'Controls';}
+ function syncScene(){const active=panels.find(([id])=>el(id)&&!el(id).hidden),inspecting=!!active&&(active[0]!=='hopeSunPanel'||!!el('hopeSolarControls')?.open);doc.body.classList.toggle('simExperienceOpen',!!active);doc.body.classList.toggle('simInspectActive',inspecting);caption.hidden=!active;if(!active){doc.body.classList.remove('simModelToolsVisible','simSheetMinimized');syncTools();activeId='';return;}const panel=el(active[0]);if(active[0]!==activeId){doc.body.classList.remove('simModelToolsVisible','simSheetMinimized');for(const [id]of panels)el(id)?.classList.remove('simMobileMinimized');syncTools();activeId=active[0];if(activeId!=='hopeSunPanel')panel.classList.add('simMobileCollapsed');syncViewMode();}if(activeId!=='hopeSunPanel')mobileToggle(panel,active[1]);caption.querySelector('strong').textContent=active[0]==='hopeSunPanel'&&inspecting?'Sun & shadow':active[1];caption.querySelector('.simSceneHint').textContent=active[2];caption.querySelector('.simSceneAirLegend').hidden=active[0]!=='hopeAirPanel';}
  const panelObserver=new MutationObserver(syncScene);for(const [id]of panels)if(el(id))panelObserver.observe(el(id),{attributes:true,attributeFilter:['hidden']});syncScene();
  // The rain panel can rebuild its header after a selection.
  if(el('hopeRainPanel'))new MutationObserver(syncScene).observe(el('hopeRainPanel'),{childList:true});
  const solar=el('hopeSolarControls'),hub=el('hopeSunPanel');
- if(solar&&hub)solar.addEventListener('toggle',()=>{hub.classList.toggle('simSolarActive',solar.open);hub.classList.toggle('simMobileCollapsed',solar.open);mobileToggle(hub,'Sun & shadow');});
+ if(solar&&hub){
+  const quick=doc.createElement('div');quick.className='simMobileQuick simMobileSolar';quick.setAttribute('aria-label','Quick sun and shadow controls');
+  quick.innerHTML='<div class="simMobileReading"><strong>Sun &amp; shadow</strong><output aria-label="Time in Rwanda"></output></div><label class="simSolarTime">Time in Rwanda<input type="range" step="1" aria-label="Time in Rwanda"></label><div class="simSolarActions"><button type="button">Play day</button><span></span></div>';
+  hub.querySelector('.simHubHero')?.after(quick);
+  const sync=()=>{const state=root.hopeSunSimulation?.get?.();if(!state)return;const slider=quick.querySelector('input');slider.min=Math.ceil(state.sunrise);slider.max=Math.floor(state.sunset);slider.value=state.minutes;quick.querySelector('output').textContent=el('hopeSunTime')?.textContent||'';const play=quick.querySelector('button');play.textContent=state.playing?'Pause':'Play day';play.setAttribute('aria-pressed',String(!!state.playing));quick.querySelector('.simSolarActions span').textContent=state.enabled?'Ngarama · '+state.date:'Press Play or move time';};
+  quick.querySelector('button').addEventListener('click',()=>{el('hopeSunPlay')?.click();sync();});
+  quick.querySelector('input').addEventListener('input',event=>{const minutes=Number(event.target.value);root.hopeSunSimulation?.pause?.();root.hopeSunSimulation?.set?.({enabled:true,minutes});sync();});
+  root.hopeSunSimulation?.subscribe?.(sync);sync();
+  const solarBack=doc.createElement('button');solarBack.type='button';solarBack.className='simSolarBack';solarBack.textContent='← All simulations';solarBack.dataset.compactLabel='← Sims';solarBack.setAttribute('aria-label','All simulations');solarBack.setAttribute('title','All simulations');const solarNav=doc.createElement('div');solarNav.className='simNavigation simSolarNavigation';solarNav.appendChild(solarBack);hub.querySelector('.simHubHero')?.prepend(solarNav);
+  function solarMode(){hub.classList.toggle('simSolarActive',solar.open);hub.classList.toggle('simMobileCollapsed',solar.open);hub.scrollTop=0;const heading=hub.querySelector('h2');if(heading)heading.textContent=solar.open?'Sun & shadow':'Simulations';mobileToggle(hub,'Sun & shadow');sync();syncScene();}
+  solarBack.addEventListener('click',()=>{root.hopeSunSimulation?.pause?.();solar.open=false;solarMode();});
+  solar.addEventListener('toggle',solarMode);
+ }
  // A schematic room plan uses the very same four window / two door buttons.
  const air=el('hopeAirPanel');
  if(air){
@@ -50,11 +79,12 @@
   // Mobile shortcuts operate the real opening buttons, so the calculation and
   // visual scene continue from the current CO₂ value while playback is running.
   const quick=doc.createElement('div');quick.className='simMobileQuick simMobileAir';quick.setAttribute('aria-label','Quick airflow controls');
-  quick.innerHTML='<div class="simMobileReading"><strong></strong><span></span></div><div class="simMobileWindowRow"><button type="button" class="simWindowMinus" aria-label="Close one window">−</button><span role="status" aria-live="polite"></span><button type="button" class="simWindowPlus" aria-label="Open one window">+</button></div><div class="simMobileDoorRow"><button type="button" class="simDoorRear"></button><button type="button" class="simDoorCourtyard"></button></div>';
+  quick.innerHTML='<div class="simMobileReading"><strong></strong><span></span></div><div class="simMobileWindowRow"><button type="button" class="simWindowMinus" aria-label="Close one window">−</button><span role="status" aria-live="polite"></span><button type="button" class="simWindowPlus" aria-label="Open one window">+</button></div><div class="simMobileDoorRow"><button type="button" class="simDoorRear"></button><button type="button" class="simDoorCourtyard"></button></div><small class="simMobileAirBasis"></small>';
   air.querySelector('.simPlayback')?.after(quick);
   const windowOrder=[0,2,1,3];
   const syncQuick=()=>{
    quick.querySelector('strong').textContent=el('hopeAirPPM').textContent||'420 ppm';
+   quick.querySelector('.simMobileAirBasis').textContent=el('hopeAirSource')?.textContent||'Modelled CO₂ · illustrative ventilation assumptions';
    quick.querySelector('.simMobileReading span').textContent=el('hopeAirTime').textContent||'0.0 min';
    const windows=windowOrder.map(i=>el('hopeAirWindow'+i).getAttribute('aria-pressed')==='true');
    quick.querySelector('.simMobileWindowRow span').textContent=windows.filter(Boolean).length+' of 4 windows open';
@@ -65,8 +95,8 @@
   quick.querySelector('.simWindowPlus').addEventListener('click',()=>{const i=windowOrder.find(i=>el('hopeAirWindow'+i).getAttribute('aria-pressed')!=='true');if(i!==undefined)el('hopeAirWindow'+i).click();syncQuick();});
   quick.querySelector('.simWindowMinus').addEventListener('click',()=>{const i=[...windowOrder].reverse().find(i=>el('hopeAirWindow'+i).getAttribute('aria-pressed')==='true');if(i!==undefined)el('hopeAirWindow'+i).click();syncQuick();});
   for(const [n,selector]of [[0,'.simDoorRear'],[1,'.simDoorCourtyard']])quick.querySelector(selector).addEventListener('click',()=>{el('hopeAirDoor'+n).click();syncQuick();});
-  const observed=[el('hopeAirPPM'),el('hopeAirTime'),...windowOrder.map(i=>el('hopeAirWindow'+i)),el('hopeAirDoor0'),el('hopeAirDoor1')];
-  const quickObserver=new MutationObserver(syncQuick);for(const node of observed)quickObserver.observe(node,{attributes:true,attributeFilter:['aria-pressed'],childList:true,characterData:true,subtree:true});syncQuick();
+  const observed=[el('hopeAirPPM'),el('hopeAirTime'),el('hopeAirSource'),...windowOrder.map(i=>el('hopeAirWindow'+i)),el('hopeAirDoor0'),el('hopeAirDoor1')];
+  const quickObserver=new MutationObserver(syncQuick);for(const node of observed.filter(Boolean))quickObserver.observe(node,{attributes:true,attributeFilter:['aria-pressed'],childList:true,characterData:true,subtree:true});syncQuick();
  }
  const light=el('hopeLightPanel');
  if(light){
@@ -77,9 +107,11 @@
   quick.addEventListener('click',event=>{const button=event.target.closest('button');if(!button)return;const attribute=button.hasAttribute('data-quick-light')?'data-light':'data-power',value=button.getAttribute(attribute==='data-light'?'data-quick-light':'data-quick-power');light.querySelector('['+attribute+'="'+value+'"]').click();sync();});
   const observer=new MutationObserver(sync);for(const source of light.querySelectorAll('[data-light],[data-power]'))observer.observe(source,{attributes:true,attributeFilter:['aria-pressed']});sync();
  }
+ // Keep population labels and their real selectors visible beside playback.
+ for(const id of ['hopeEvacPreset','hopeLivingScenario']){const row=el(id)?.closest?.('label');row?.classList.add('simMobileQuick','simMobileScenario');}
  // The assembly indicator derives from the existing arrival count, not elapsed time.
  const arrivals=el('hopeEvacArrived');
- if(arrivals){const card=doc.createElement('div');card.className='simAssemblyProgress';card.innerHTML='<div><strong>Assembly progress</strong><output>0%</output></div><progress max="100" value="0" aria-label="People at the assembly point"></progress>';el('hopeEvacPanel').querySelector('.simEvacStats')?.after(card);const sync=()=>{const [done,total]=(arrivals.textContent.match(/\d+/g)||['0','0']).map(Number),percent=total?Math.floor(100*done/total):0;card.querySelector('output').textContent=percent+'%';card.querySelector('progress').value=percent;};new MutationObserver(sync).observe(arrivals,{childList:true,characterData:true,subtree:true});sync();}
+ if(arrivals){const card=doc.createElement('div');card.className='simAssemblyProgress';card.innerHTML='<div><strong>Assembly progress</strong><output>0%</output></div><progress max="100" value="0" aria-label="People at the assembly point"></progress><span class="simAssemblyDetail"></span>';el('hopeEvacPanel').querySelector('.simEvacStats')?.after(card);const sync=()=>{const [done,total]=(arrivals.textContent.match(/\d+/g)||['0','0']).map(Number),percent=total?Math.floor(100*done/total):0;card.querySelector('output').textContent=percent+'%';card.querySelector('progress').value=percent;card.querySelector('.simAssemblyDetail').textContent=done+' / '+total+' assembled · '+(el('hopeEvacElapsed')?.textContent||'0 s');};const observer=new MutationObserver(sync);for(const node of [arrivals,el('hopeEvacElapsed')].filter(Boolean))observer.observe(node,{childList:true,characterData:true,subtree:true});sync();}
  // Attendance cards read the actual rendered population.
  const living=el('hopeLivingPanel'),status=el('hopeLivingStatus');
  if(living&&status){const counts=doc.createElement('div');counts.className='simAttendance';counts.innerHTML='<div><strong>0</strong><span>Children</span></div><div><strong>0</strong><span>Teachers</span></div><div><strong>0</strong><span>Visitors</span></div>';living.querySelector('.simPlayback')?.after(counts);function sync(){const agents=root.hopeLivingSchool?.get?.().model?.agents||[],values=[agents.filter(a=>!a.teacher&&!a.visitor).length,agents.filter(a=>a.teacher).length,agents.filter(a=>a.visitor).length];counts.querySelectorAll('strong').forEach((node,i)=>{const value=String(values[i]);if(node.textContent!==value)node.textContent=value;});}new MutationObserver(sync).observe(status,{childList:true,characterData:true,subtree:true});sync();}
@@ -89,5 +121,21 @@
   const art=doc.createElement('div');art.className='simSupportArt';art.innerHTML=svg(drawings.classrooms);support.querySelector('.supportTopics')?.before(art);
   function sync(){const topic=support.querySelector('[data-support-topic][aria-pressed="true"]')?.dataset.supportTopic||'classrooms',item=support.querySelector('[data-support-item][aria-pressed="true"]')?.dataset.supportItem||'desks',key=topic==='furniture'?item:topic;if(art.dataset.art!==key){art.dataset.art=key;art.innerHTML=svg(drawings[key]||drawings.classrooms);}}
   support.addEventListener('click',sync);new MutationObserver(sync).observe(support,{attributes:true,attributeFilter:['hidden']});sync();
+  // Phone shortcuts trigger the original controls; no separate price calculation.
+  const quick=doc.createElement('div');quick.className='simMobileQuick simMobileSupport';quick.setAttribute('aria-label','Quick support explorer');
+  quick.innerHTML='<div class="simQuickTopics"><button type="button" data-quick-support="classrooms">Classrooms</button><button type="button" data-quick-support="furniture">Furniture</button><button type="button" data-quick-support="services">Water &amp; light</button></div><label class="simQuickSupportItem">Furniture<select aria-label="Furniture to explore"></select></label><label class="simQuickSupportService">Budget item<select aria-label="Water or lighting item"></select></label><div class="simQuickPrice"><span></span><strong></strong><small></small></div><a class="simQuickSupportLink" target="_blank" rel="noopener noreferrer">Support HOPE ↗</a>';
+  support.querySelector('.simHeader')?.after(quick);
+  const itemSelect=quick.querySelector('.simQuickSupportItem select'),serviceSelect=quick.querySelector('.simQuickSupportService select');
+  for(const source of support.querySelectorAll('[data-support-item]')){const option=doc.createElement('option');option.value=source.dataset.supportItem;option.textContent=source.textContent.trim();itemSelect.appendChild(option);}
+  for(const source of el('hopeSupportService')?.options||[]){const option=doc.createElement('option');option.value=source.value;option.textContent=source.textContent;serviceSelect.appendChild(option);}
+  const originalLink=support.querySelector('.supportLink');if(originalLink)quick.querySelector('a').href=originalLink.href;
+  const setText=(node,value)=>{if(node.textContent!==value)node.textContent=value;};
+  const syncQuick=()=>{const topic=support.querySelector('[data-support-topic][aria-pressed="true"]')?.dataset.supportTopic||'classrooms';for(const button of quick.querySelectorAll('[data-quick-support]'))button.setAttribute('aria-pressed',String(button.dataset.quickSupport===topic));quick.querySelector('.simQuickSupportItem').hidden=topic!=='furniture';quick.querySelector('.simQuickSupportService').hidden=topic!=='services';itemSelect.value=support.querySelector('[data-support-item][aria-pressed="true"]')?.dataset.supportItem||'desks';serviceSelect.value=el('hopeSupportService')?.value||'gutters';setText(quick.querySelector('.simQuickPrice span'),el('hopeSupportSelectionTitle')?.textContent||'Project reference');setText(quick.querySelector('.simQuickPrice strong'),el('hopeSupportPrice')?.textContent||'Price to confirm');setText(quick.querySelector('.simQuickPrice small'),(support.querySelector('.supportBudgetTag')?.textContent||'Reference estimate')+' · scope in Show controls');};
+  quick.addEventListener('click',event=>{const button=event.target.closest('[data-quick-support]');if(button)support.querySelector('[data-support-topic="'+button.dataset.quickSupport+'"]').click();syncQuick();});
+  itemSelect.addEventListener('change',()=>{support.querySelector('[data-support-item="'+itemSelect.value+'"]')?.click();syncQuick();});
+  serviceSelect.addEventListener('change',()=>{const source=el('hopeSupportService');if(source){source.value=serviceSelect.value;source.dispatchEvent(new Event('change',{bubbles:true}));}syncQuick();});
+  const observer=new MutationObserver(syncQuick);for(const node of [el('hopeSupportSelectionTitle'),el('hopeSupportPrice'),support.querySelector('.supportBudgetTag'),...support.querySelectorAll('[data-support-topic],[data-support-item]')].filter(Boolean))observer.observe(node,{attributes:true,attributeFilter:['aria-pressed'],childList:true,characterData:true,subtree:true});
+  support.addEventListener('change',syncQuick);syncQuick();
+
  }
 })(window);
