@@ -40,7 +40,7 @@
   ]},
   {id:'controls', label:'How to explore', beats:[
    {id:'controlsMove', guide:'move', title:'Move around the model', text:'In Walk mode, use WASD or the arrow keys to move and drag to look around. On a phone, use the on-screen sticks.', photo:'courtyardShade', duration:12000},
-   {id:'controlsPhotos', pose:'controlsOverview', guide:'photos', title:'Compare the model with photos', text:'Compare the courtyard photo with the 3D model, then browse other campus photos.', photo:'courtyardShade', duration:4300},
+   {id:'controlsPhotos', pose:'controlsOverview', guide:'photos', title:'Compare the model with photos', menuLabel:'Photo comparisons', text:'See each original site photo beside the same view in the 3D model.', photos:Object.freeze(['nursery','classroom','storage','gardenPath']), duration:15000},
    {id:'controlsSimulations', pose:'controlsOverview', guide:'simulations', title:'Explore more simulations', text:'Choose an activity to try it yourself.', photo:'primaryBlock', duration:12500}
   ]},
   {id:'support', label:'Support', beats:[

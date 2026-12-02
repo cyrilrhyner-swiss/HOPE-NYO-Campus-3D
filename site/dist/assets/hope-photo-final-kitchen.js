@@ -61,12 +61,40 @@
   // the retained roof pitch and the blue exterior eave remains visible.
   const roof=find('R28-STORAGE-ROOF');
   if(roof){
+   const roofBounds=bounds(roof.raw);
+   // The blue painted front edge in both May views has a narrow folded hem.
+   // Attach the trim outside the existing sheet without changing its pitch.
+   const [left,,front,right]=roofBounds;
+   let low=Infinity,high=-Infinity;
+   for(let i=0;i<roof.raw.length;i+=6){
+    if(Math.abs(roof.raw[i+2]-front)>1e-5)continue;
+    low=Math.min(low,roof.raw[i+1]);
+    high=Math.max(high,roof.raw[i+1]);
+   }
+   let eave=null;
+   if(high-low>.08 && right-left>1){
+    const fascia=[],hem=[],bottom=low+.01,top=high-.004,fold=high-.033;
+    const face=(raw,y0,z0,y1,z1,n)=>api.addQuad(raw,[left,y0,z0],[left,y1,z1],[right,y1,z1],[right,y0,z0],n);
+    face(fascia,bottom,front,bottom,front-.008,[0,-1,0]);
+    face(fascia,bottom,front-.008,fold,front-.008,[0,0,-1]);
+    face(hem,fold,front-.008,fold,front-.021,[0,-1,0]);
+    face(hem,fold,front-.021,top,front-.021,[0,0,-1]);
+    face(hem,top,front-.021,top,front,[0,1,0]);
+    const options={cat:roof.cat,material:9,roof:true,photoOnly:roof.photoOnly};
+    const downstand=emit('STORAGE-FRONT-EAVE-FASCIA',fascia,{...options,col:'#195a9e'});
+    const rim=emit('STORAGE-FRONT-EAVE-HEM',hem,{...options,col:'#259ed6'});
+    // The street gutter overlaps the fascia from this approach. Continue the
+    // photographed blue finish along its outer line without altering drainage.
+    const gutter=find('V54-FORMER-KITCHEN-STREET-GUTTER');
+    if(gutter)gutter.col=rim.col.slice();
+    eave={sources:['p_0518_0040','p_0518_0042'],fascia:downstand.id,hem:rim.id,gutter:gutter?.id};
+   }
    // The two May frontage views show daylight through one corrugated sheet
    // bounded by the blue eave and recessed front wall above the door.
    const door=find('V49-STORAGE-DOOR-LINTEL');
    let light=null;
    if(door && api.clipPolygon && api.replaceMesh){
-    const roofBounds=bounds(roof.raw), doorBounds=bounds(door.raw);
+    const doorBounds=bounds(door.raw);
     const width=.88, cx=(doorBounds[0]+doorBounds[3])/2+.43;
     const x0=cx-width/2, x1=cx+width/2, z0=roofBounds[2]+.058, z1=doorBounds[2]-.015;
     let underside;
@@ -113,7 +141,7 @@
    }
    if(raw.length){
     emit('STORAGE-CORRUGATED-SOFFIT',raw,{cat:roof.cat,col:'#a3aaa2',material:3,roof:true,photoOnly:roof.photoOnly});
-    repairs.storage={sources:['oct26_passage','oct26_storage_tank','oct26_storage_wide'],roof:roof.id,triangles:raw.length/18,porchDaylight:light};
+    repairs.storage={sources:['oct26_passage','oct26_storage_tank','oct26_storage_wide'],roof:roof.id,triangles:raw.length/18,porchDaylight:light,frontEave:eave};
    }
   }
 

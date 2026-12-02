@@ -380,7 +380,7 @@ main.v15-photo-frame.v15-compact #photoComparePanel>figure figcaption{font-size:
 <script id="hopeHostedAssets" type="application/json">{"src":"assets/manifest.json","assetCount":2}</script>
 <script src="assets/hope-boundary-geometry-v168.js?rev=kitchen-rear-fence-1"></script>
 <script src="assets/hope-west-planting-v169.js"></script>
-<script src="assets/hope-ground-v169.js"></script>
+<script src="assets/hope-ground-v169.js?rev=woodland-margin"></script>
 <link rel="stylesheet" href="assets/hope-site-boundary-v168.css">
 <style>
 #hopeSchoolTourFeatureLabels{position:absolute;inset:0;z-index:8;pointer-events:none}
@@ -12363,7 +12363,20 @@ function r28IChair(e,adult=false,col='#b75e49'){const q=r28IRegister(e,adult?'ad
   }
  }
 }
-function r28IDisk(e,kind,col,y0,y1){const q=r28IRegister(e,kind);if(!q)return;const raw=r28IBucket(q.room,kind,col),f=.13,r=e.radius,n=20;for(let i=0;i<n;i++){const a=i*Math.PI*2/n,b=(i+1)*Math.PI*2/n,p=[q.x+r*Math.cos(a),f+y1,q.z+r*Math.sin(a)],t=[q.x+r*Math.cos(b),f+y1,q.z+r*Math.sin(b)];addTri(raw,[q.x,f+y1,q.z],t,p,[0,1,0]);addQuad(raw,[p[0],f+y0,p[2]],[t[0],f+y0,t[2]],t,p,[Math.cos((a+b)/2),0,Math.sin((a+b)/2)]);}for(const dx of[-.27,.27])for(const dz of[-.27,.27])if(Math.hypot(dx,dz)<r)r28IBox(raw,q.x+dx-.025,f,q.z+dz-.025,q.x+dx+.025,f+y0,q.z+dz+.025);}
+function r28IDisk(e,kind,col,y0,y1,{topColor,legOffset=.27}={}){
+ const q=r28IRegister(e,kind);if(!q)return;
+ const raw=r28IBucket(q.room,kind,col),top=topColor?r28IBucket(q.room,kind+'-top',topColor,0):raw;
+ const f=.13,r=e.radius,n=20;
+ for(let i=0;i<n;i++){
+  const a=i*Math.PI*2/n,b=(i+1)*Math.PI*2/n;
+  const p=[q.x+r*Math.cos(a),f+y1,q.z+r*Math.sin(a)],t=[q.x+r*Math.cos(b),f+y1,q.z+r*Math.sin(b)];
+  addTri(top,[q.x,f+y1,q.z],t,p,[0,1,0]);
+  addQuad(raw,[p[0],f+y0,p[2]],[t[0],f+y0,t[2]],t,p,[Math.cos((a+b)/2),0,Math.sin((a+b)/2)]);
+ }
+ for(const dx of [-legOffset,legOffset])for(const dz of [-legOffset,legOffset]){
+  if(Math.hypot(dx,dz)<r)r28IBox(raw,q.x+dx-.025,f,q.z+dz-.025,q.x+dx+.025,f+y0,q.z+dz+.025);
+ }
+}
 // Retire outdated representative furniture while preserving architectural shells, wall finishes and photo views.
 for(const o of meshes){if(o.v31ClassroomNurseryFurniture||o.v17FurnitureEstimate&&o.v17FurnitureBuilding==='B'||o.v31TeacherFurniture||o.v18OfficeFurniture||/^V16-FURNITURE-A3-/.test(o.id)||o.v19ClassroomDetail&&o.v14Furniture){if(!o.hidden){o.hidden=true;r28IManifest.retiredMeshes.push(o.id);}o.v28InteriorRetired=true;}}
 // Reuse photo-confirmed wall boards; independent of furniture toggle and old v14 collision capture.
@@ -12463,7 +12476,9 @@ r28IManifest.nurseryPhotoLayout={sources:['oct26_a_baby','oct26_a_middle'],rooms
 // Boards added from photographed Baby/Middle views; Baby board is on the photographed low-z end wall. Exact dimensions remain estimated.
 for(const e of r28InteriorData.nursery_boards){if(e.type!=='LINE')continue;const [x0,z0]=e.start,[x1,z1]=e.end,room=r28IRoom((x0+x1)/2,(z0+z1)/2);if(!room)continue;const raw=r28IBucket(room,'blackboard','#283c30',0);r28IBox(raw,Math.min(x0,x1),1,Math.min(z0,z1)-.02,Math.max(x0,x1),2.25,Math.max(z0,z1)+.02);}
 // Photo-informed special items P1 cabinet, P2 chair, P3 round table and chairs.
-for(const e of r28F.R27_B_FURNITURE){if(e.handle==='F83'){const q=r28IRegister(e,'cupboard');if(q){const b=q.b,raw=r28IBucket(q.room,'cupboard','#98764f');r28IBox(raw,b[0],.13,b[1],b[2],1.85,b[3]);}}else if(e.handle==='F85')r28IDisk(e,'round-teacher-table','#aa8056',.70,.74);else if(e.type==='CIRCLE'){const b=r28IBounds(e),faux={...e,type:'LWPOLYLINE',points:[[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]]]};r28IChair(faux,true,'#947451');}}
+// The October Primary 3 doorway photo shows a pale top and red table frame.
+// F85 keeps its plan footprint. The inset support set-out is representative.
+for(const e of r28F.R27_B_FURNITURE){if(e.handle==='F83'){const q=r28IRegister(e,'cupboard');if(q){const b=q.b,raw=r28IBucket(q.room,'cupboard','#98764f');r28IBox(raw,b[0],.13,b[1],b[2],1.85,b[3]);}}else if(e.handle==='F85')r28IDisk(e,'round-teacher-table','#983f38',.70,.74,{topColor:'#d7cccb',legOffset:.16});else if(e.type==='CIRCLE'){const b=r28IBounds(e),faux={...e,type:'LWPOLYLINE',points:[[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]]]};r28IChair(faux,true,'#947451');}}
 // October 2026 Primary 2 photos (WA0015 and WA0019) show a tall timber
 // cupboard next to the blackboard. Position, width and depth remain estimated.
 {
@@ -17692,6 +17707,7 @@ const schoolTourPhotos={
  classroom:['wa27_0016','Primary 2','Timber desks, a blackboard and rows of windows in the existing Primary 2 classroom'],
  primaryThree:['oct26_b_p3','Primary 3','A doorway and the classroom windows in the existing Primary 3 room'],
  garden:['oct26_garden','Gardens','Vegetable beds, garden paths and the rainwater tank near the garden'],
+ gardenPath:['wa27_0031','Garden path','The fenced garden path leading to the garden toilets'],
  gardenToilet:['wa27_0030','Garden toilets','The brick privacy wall, blue roof and two service covers of the garden toilets',v28PhotoThumbnails.wa27_0030],
  storage:['oct26_storage_wide','Former kitchen / storage','The former kitchen and storage building beside Block A and the workshop rainwater tank'],
  toilets:['t01','Main toilets','T‑01 at the courtyard, with its screened entrances'],
@@ -17702,13 +17718,21 @@ const schoolTourPhotos={
  roof:['oct26_b_tank','Block B roof','The existing Block B roof edge and nearby rainwater tank'],
  courtyardShade:['treeCourt','Shaded courtyard','Trees shade the paths and open ground between the classrooms']
 };
+// Tour snapshots use the saved reference viewpoints of the current model.
+const schoolTourModelPhotos={
+ oct26_a_oblique:'assets/media/privacy-photo-omitted.svg',
+ wa27_0016:'assets/media/privacy-photo-omitted.svg',
+ oct26_storage_wide:'assets/media/privacy-photo-omitted.svg',
+ wa27_0031:'assets/media/privacy-photo-omitted.svg',
+};
 window.hopeSchoolTourPhoto=function(chapter,{original=false}={}){
  const record=schoolTourPhotos[chapter];
  if(!record)return null;
  const [key,label,caption,thumbnail]=record;
  const photo=REFERENCE_PHOTOS.find(photo=>photo.key===key);
  const src=original||hopePortableBank?hopePhotoSource(photo):thumbnail||v9DisplayPhoto(key,'low')?.src||hopePhotoCompareSource(photo);
- return src?{src,label,caption,alt:caption,reviewKey:key}:null;
+ const modelSrc=hopeAssetSource(schoolTourModelPhotos[key],'image/webp');
+ return src?{src,label,caption,alt:caption,reviewKey:key,modelSrc}:null;
 };
 window.hopePhotoCorrectionScene={meshes,pushRuntimeMesh,replaceMesh:v17PipeReplaceRaw,canopyAnchors:campusCanopyAnchors,canopyTreesReady:()=>treeProfiles.has('full'),getTreeMeshes:()=>activeTreeMeshes,canopyAttach(o,uv){if(gl){o.v9PhotoBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,o.v9PhotoBuffer);gl.bufferData(gl.ARRAY_BUFFER,uv,gl.STATIC_DRAW);}},addQuad,boxRaw,v17TubeRaw,clipPolygon:v18NurseryPartition,state,entities,refresh(){window.HopeCpuVisibility?.clear();walkBarrierCache=null;if(typeof shadowState!=='undefined')shadowState.key='';v8LastDrawKey='';v8Wake();}};
 // Share only the visible geometry/camera setup, never personal photo annotations.
@@ -18475,7 +18499,7 @@ window.hopeCampusNavigation={
 <script defer src="assets/hope-photo-tank-profiles.js?rev=rt02-lifting-lugs"></script>
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-photo-camera-fit.js" data-hope-group="photos"></script>
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-photo-fit-pilots.js?v=22" data-hope-group="photos"></script>
-<script type="application/x-hope-lazy" data-hope-src="assets/hope-photo-final-camera.js" data-hope-group="photos"></script>
+<script type="application/x-hope-lazy" data-hope-src="assets/hope-photo-final-camera.js?v=2" data-hope-group="photos"></script>
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-photo-camera-reviewed.js" data-hope-group="photos"></script>
 <script defer src="assets/hope-photo-teacher-furniture.js"></script>
 <script defer src="assets/hope-photo-middle-class.js"></script>
@@ -18484,17 +18508,17 @@ window.hopeCampusNavigation={
 <script defer src="assets/hope-photo-primary3-reveal.js?rev=campus-photo-193"></script>
 <script defer src="assets/hope-photo-teacher-b-reveal.js"></script>
 <script defer src="assets/hope-photo-final-block-a.js?rev=rear-plinth"></script>
-<script defer src="assets/hope-photo-final-block-b.js?rev=weathered-plinth"></script>
+<script defer src="assets/hope-photo-final-block-b.js?rev=office-plinth-join"></script>
 <script defer src="assets/hope-photo-final-interiors.js"></script>
 <script defer src="assets/hope-photo-nursery-displays.js"></script>
 <script defer src="assets/hope-photo-nursery-furniture.js?rev=photo-cupboards"></script>
-<script defer src="assets/hope-photo-final-kitchen.js?rev=drain-wear"></script>
+<script defer src="assets/hope-photo-final-kitchen.js?rev=storage-eave"></script>
 <script defer src="assets/hope-photo-kitchen-corner-details.js?rev=cooking-utensils"></script>
 <script defer src="assets/hope-photo-final-landscape.js?rev=middle-path-edges"></script>
-<script defer src="assets/hope-photo-garden-approach.js?rev=rt03-apron-edge"></script>
+<script defer src="assets/hope-photo-garden-approach.js?rev=rt03-toe-grass"></script>
 <script defer src="assets/hope-photo-final-toilets.js?rev=campus-photo-193"></script>
 <script defer src="assets/hope-photo-t02-exterior.js?rev=access-cover-wear"></script>
-<script defer src="assets/hope-photo-service-framing.js"></script>
+<script defer src="assets/hope-photo-service-framing.js?rev=kitchen-cables"></script>
 <script defer src="assets/hope-photo-t01-corner-details.js?rev=campus-photo-193"></script>
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-room-surface-swatches.js?rev=block-b-plinth" data-hope-quality="full"></script>
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-photo-room-materials.js?rev=block-b-plinth" data-hope-quality="full"></script>
@@ -18507,7 +18531,7 @@ window.hopeCampusNavigation={
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-photo-camera-fit-ui.js" data-hope-group="photos"></script>
 <link rel="stylesheet" href="assets/hope-photo-review-v121.css">
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-photo-review-v121.js" data-hope-group="photos"></script>
-<script type="application/x-hope-lazy" data-hope-src="assets/hope-photo-position-review.js?v=23" data-hope-group="photos"></script>
+<script type="application/x-hope-lazy" data-hope-src="assets/hope-photo-position-review.js?v=25" data-hope-group="photos"></script>
 <script defer src="assets/hope-geo-reference.js"></script>
 <script defer src="assets/hope-solar-math.js"></script>
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-sun-simulation-v140.js"></script>
@@ -18567,9 +18591,9 @@ body.hopePhoneSim #main #view{touch-action:none;overscroll-behavior:contain}
 <script defer src="assets/hope-intro-life.js"></script>
 <script defer src="assets/hope-construction-intro.js?rev=intro-replay"></script>
 <script defer src="assets/hope-simple-viewer-v134.js?rev=intro-replay"></script>
-<link rel="stylesheet" href="assets/hope-school-tour.css?rev=photo-return">
-<script defer src="assets/hope-school-tour.js?rev=facilities-photo-comparison"></script>
-<script defer src="assets/hope-school-tour-ui.js?rev=photo-return"></script>
+<link rel="stylesheet" href="assets/hope-school-tour.css?rev=direct-comparison">
+<script defer src="assets/hope-school-tour.js?rev=direct-comparison"></script>
+<script defer src="assets/hope-school-tour-ui.js?rev=direct-comparison"></script>
 <link rel="stylesheet" href="assets/hope-building-info-v136.css?rev=school-tour-support-1">
 <script defer src="assets/hope-building-info-v140.js?rev=school-tour-support-1"></script>
 <link rel="stylesheet" href="assets/hope-walk-map-v136.css">

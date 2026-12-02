@@ -1,4 +1,4 @@
-/* The October cooking-room roof and May garden-toilet vents. */
+/* The October cooking-room roof, visible cable drops and May garden-toilet vents. */
 (function (root) {
  'use strict';
  const scene = root.hopePhotoCorrectionScene;
@@ -74,7 +74,28 @@
   const frame = scene.pushRuntimeMesh('HOPE-PHOTO-KITCHEN-ROOF-STEEL',sheet.cat,'#78433b',1,raw,true,false);
   frame.v8Material = 9;
   for (const o of original) o.hidden = true;
-  return {source:'wa27_0022',mesh:frame.id,trussX,railZ,stationsEstimated:true,sectionsEstimated:true};
+  // WA0022 shows a curved loose cable at the nearer upper chord and a
+  // shorter-looking drop from the farther lower chord. The retained frame
+  // sets their attachment heights. The cable shapes are visual estimates.
+  const cableDrops = [];
+  if (scene.v17TubeRaw) {
+   const paths = [
+    {name:'NEAR', z:50.23, chord:-.089, offsets:[
+     [-.024,0,0],[-.038,-.071,.005],[-.05,-.154,.019],[-.054,-.294,.004],
+     [-.065,-.405,.002],[-.077,-.515,-.043],[-.09,-.617,-.112],[-.10,-.68,-.169]]},
+    {name:'FAR', z:49.78, chord:-.320, offsets:[
+     [0,0,0],[-.004,-.132,-.038],[-.016,-.293,-.07],[-.027,-.46,-.087],[-.041,-.604,-.118]]}
+   ];
+   for (const [i,{name,z,chord,offsets}] of paths.entries()) {
+    const x = trussX[i], y = bearing(z)+chord;
+    const points = offsets.map(([dx,dy,dz]) => [x+dx,y+dy,z+dz]);
+    const cable = scene.pushRuntimeMesh('HOPE-PHOTO-KITCHEN-ROOF-CABLE-'+name,
+     frame.cat,'#353733',1,orient(scene.v17TubeRaw(points,.004,6)),true,frame.photoOnly);
+    cable.v8Material = 9;
+    cableDrops.push({mesh:cable.id,points});
+   }
+  }
+  return {source:'wa27_0022',mesh:frame.id,trussX,railZ,cableDrops,stationsEstimated:true,sectionsEstimated:true};
  }
 
  function gardenVents() {

@@ -33,6 +33,14 @@
    face.push(...raw.slice(i,i+18));
   }
   if(cap.length===72&&end.length===36&&sides.length===108){
+   const apron=look('EX-B-V30-END-LOW-APRON-RETURN');
+   let apronTop=-Infinity,apronJoin=null;
+   if(apron)for(let i=1;i<apron.raw.length;i+=6)apronTop=Math.max(apronTop,apron.raw[i]);
+   if(bottom-apronTop>0&&bottom-apronTop<.02){
+    // May 0053 and 0057 show the office-end riser seated on the apron.
+    for(let i=1;i<end.length;i+=6)if(end[i]===bottom)end[i]=apronTop;
+    apronJoin={apron:apron.id,y:apronTop};
+   }
    const faces=[
     ['end',end,'blockBPlinthEnd',[xmax-xmin,top-bottom]],
     ['sides',sides,'blockBPlinthSide',[13.60,top-bottom]]
@@ -43,7 +51,7 @@
     return o.id;
    });
    scene.replaceMesh(foundation,cap);delete foundation.pickBounds;
-   plinth={meshes:ids,foundation:foundation.id,height:top-bottom,
+   plinth={meshes:ids,foundation:foundation.id,height:top-bottom,apronJoin,
     sources:['p_0520_0059','p_0520_0082','p_0520_0084','p_0520_0081','p_0518_0053','p_0518_0057']};
   }
  }

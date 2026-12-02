@@ -107,9 +107,78 @@
    addTri(entry,start,lowEnd,end,normal);
   }
   const entryMesh=pushRuntimeMesh('HOPE-GROUND-ENTRANCE-LIGHT-EARTH','terrain','#c5a27d',1,entry,false,false);entryMesh.v8Material=4;
+  const woodlandMargin=finishWoodlandMargin();
+  function finishWoodlandMargin(){
+   // The views from Block B and the gate show exposed earth and leaf litter
+   // reaching the tree line. Follow the existing model edge at the same grade.
+   const forest=meshes.find(mesh=>mesh.id==='site-P_FOREST'&&!mesh.hidden&&mesh.raw?.length);
+   if(!forest)return null;
+   const vertices=[];
+   for(let i=0;i<forest.raw.length;i+=18){
+    vertices.push([0,6,12].map(offset=>Array.from(forest.raw.slice(i+offset,i+offset+6))));
+   }
+   const firstZ=4, lastZ=36;
+   const stations=new Set([firstZ,lastZ]);
+   for(let z=5;z<lastZ;z+=1.1)stations.add(z);
+   for(const face of vertices)for(const p of face)if(p[2]>firstZ&&p[2]<lastZ)stations.add(p[2]);
+   const sections=[...stations].sort((a,b)=>a-b).map(z=>{
+    let edge=-Infinity;
+    for(const face of vertices)for(let i=0;i<3;i++){
+     const a=face[i],b=face[(i+1)%3];
+     if(z<Math.min(a[2],b[2])||z>Math.max(a[2],b[2]))continue;
+     const dx=b[0]-a[0],dz=b[2]-a[2];
+     edge=Math.max(edge,Math.abs(dz)<1e-8?Math.max(a[0],b[0]):a[0]+dx*(z-a[2])/dz);
+    }
+    const taper=Math.min(1,(z-firstZ)/1.5,(lastZ-z)/1.5);
+    const width=taper*(.76+.22*Math.sin(z*2.7)+.14*Math.sin(z*6.1));
+    return {z,edge,earth:edge-width*.52,litter:edge-width};
+   });
+   if(sections.some(p=>p.edge<6||p.edge>9))return null;
+
+   function clip(poly,side){
+    const kept=[];
+    for(let i=0;i<poly.length;i++){
+     const a=poly[i],b=poly[(i+1)%poly.length],sa=side(a),sb=side(b);
+     if(sa>=0)kept.push(a);
+     if((sa>=0)!==(sb>=0)){
+      const t=sa/(sa-sb);
+      kept.push(a.map((v,k)=>v+t*(b[k]-v)));
+     }
+    }
+    return kept;
+   }
+   const retained=[],litter=[],earth=[];
+   const minLitterX=Math.min(...sections.map(p=>p.litter));
+   for(const face of vertices){
+    if(face.every(p=>p[0]<minLitterX)){
+     emit(retained,face);
+     continue;
+    }
+    emit(retained,clip(face,p=>firstZ-p[2]));
+    emit(retained,clip(face,p=>p[2]-lastZ));
+    for(let i=1;i<sections.length;i++){
+     const a=sections[i-1],b=sections[i];
+     const span=clip(clip(face,p=>p[2]-a.z),p=>b.z-p[2]);
+     if(span.length<3)continue;
+     const line=key=>p=>p[0]-(a[key]+(b[key]-a[key])*(p[2]-a.z)/(b.z-a.z));
+     const soilSide=line('earth'),litterSide=line('litter');
+     emit(retained,clip(span,p=>-litterSide(p)));
+     emit(litter,clip(clip(span,litterSide),p=>-soilSide(p)));
+     emit(earth,clip(span,soilSide));
+    }
+   }
+   if(!retained.length||!litter.length||!earth.length)return null;
+   update(forest,retained);
+   const exposed=pushRuntimeMesh('HOPE-GROUND-WOODLAND-EXPOSED-EARTH','terrain','#ad936d',1,earth,false,false);
+   const leaves=pushRuntimeMesh('HOPE-GROUND-WOODLAND-LEAF-LITTER','terrain','#918361',1,litter,false,false);
+   exposed.v8Material=4;
+   leaves.v8Material=4;
+   const sourceArea=vertices.reduce((total,[a,b,c])=>total+Math.abs(cross([a[0],a[2]],[b[0],b[2]],[c[0],c[2]]))/2,0);
+   return {sources:['p_0515_0054','p_0515_0071','p_0515_0075'],meshIds:[exposed.id,leaves.id],level:forest.raw[1],sourceArea};
+  }
   const layout=scene.layout();
   const planting=root.HopeWestPlanting.install({...scene,points,inside,distanceToFence,layout});
-  const report={roadInner:roadInner.map(p=>[...p]),roadOuter:outer,roadWidth:width,roadId:road.id,retired,clipped,planting,greenBase:underlay.id,source:'Visual ground adjustment to the selected planning fence; no survey levels inferred.'};
+  const report={roadInner:roadInner.map(p=>[...p]),roadOuter:outer,roadWidth:width,roadId:road.id,retired,clipped,planting,woodlandMargin,greenBase:underlay.id,source:'Visual ground adjustment to the selected planning fence; no survey levels inferred.'};
   if(root.hopeStreetFrontage){const before=root.hopeStreetFrontage.getReport;root.hopeStreetFrontage.getReport=()=>({...before(),road:{id:road.id,modelWidth_m:width,followsPlanningFence:true,innerEdge:roadInner,surveyed:false},groundFit:report});}
   return {get:()=>JSON.parse(JSON.stringify(report)),inside,distanceToFence};
  }};

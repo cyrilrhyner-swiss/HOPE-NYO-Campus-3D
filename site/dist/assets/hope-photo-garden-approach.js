@@ -93,7 +93,47 @@
    return [x+r*Math.cos(a),centre[1],z+r*Math.sin(a)];
   }
   for(let i=0;i<segments;i++)triangle(raw,centre,edge(i+1),edge(i));
-  mesh('HOPE-PHOTO-RT03-BARE-SOIL','terrain','#8e7757',raw,4);
+  const bareSoil=mesh('HOPE-PHOTO-RT03-BARE-SOIL','terrain','#8e7757',raw,4);
+
+  // Narrow tufts grow at the garden-facing toe in both the May and October
+  // originals. Leave the stretches of exposed soil between them visible.
+  const plinth=root.hopePhotoTankPlinths?.rt03;
+  if(plinth){
+   const clumps=[
+    {bearing:158,spread:1.15,offset:.004,depth:.005,height:.116,leaves:6},
+    {bearing:165,spread:1.45,offset:.009,depth:.011,height:.144,leaves:8},
+    {bearing:198,spread:1.35,offset:.004,depth:.007,height:.126,leaves:7},
+    {bearing:210,spread:1.80,offset:.012,depth:.014,height:.150,leaves:8}
+   ];
+   const roots=[],grass=[[],[],[]];
+   for(const [j,clump] of clumps.entries()){
+    const cluster=[];
+    for(let i=0;i<clump.leaves;i++){
+     const phase=i*2.39996+j*.86;
+     const angle=(clump.bearing+clump.spread*Math.sin(phase))*Math.PI/180;
+     const radius=plinth.baseRadius+clump.offset+clump.depth*(.5+.5*Math.cos(phase*1.27));
+     const px=x+radius*Math.cos(angle),pz=z+radius*Math.sin(angle),y=centre[1];
+     const heading=angle+.72*Math.sin(phase*1.63),dx=Math.cos(heading),dz=Math.sin(heading);
+     const h=clump.height*(.52+.48*(.5+.5*Math.cos(phase*1.43)));
+     const reach=.035+.076*(.5+.5*Math.sin(phase*.73));
+     const w=.0045+.003*(.5+.5*Math.cos(phase*2.1));
+     const foot=[px,y,pz],tip=[px+reach*dx,y+h,pz+reach*dz];
+     const mid=[px+reach*.29*dx,y+h*.66,pz+reach*.29*dz];
+     const left=[mid[0]-w*dz,mid[1]-.006,mid[2]+w*dx];
+     const right=[mid[0]+w*dz,mid[1]-.006,mid[2]-w*dx];
+     const blades=grass[(i+j)%grass.length];
+     triangle(blades,foot,left,mid);
+     triangle(blades,mid,left,tip);
+     triangle(blades,foot,mid,right);
+     triangle(blades,mid,tip,right);
+     cluster.push(foot);
+    }
+    roots.push(cluster);
+   }
+   const palette=['#435733','#586d40','#6b7e47'];
+   const meshes=grass.map((blades,i)=>mesh('HOPE-PHOTO-RT03-TOE-GRASS-'+i,'trees',palette[i],blades,5).id);
+   report.toeGrass={soil:bareSoil.id,roots,meshes,sources:['p_0520_0049','p_0520_0070','wa27_0028','oct26_office_tank']};
+  }
 
   // The October close views also show a separate line of exposed soil along
   // the concrete. Use the authored apron edge, where the raised lawn overlay
