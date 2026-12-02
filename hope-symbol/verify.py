@@ -638,7 +638,7 @@ def verify_campus_rain(page):
             labels[i].click()
         page.wait_for_function("id => campusFocus === id",arg=tank)
         detail = page.locator("#rain-detail")
-        assert detail.is_visible()
+        detail.wait_for(state="visible")
         assert tank in detail.inner_text().replace("-","").replace("‑","")
         focused = frame_sample(page)
         assert sum(abs(a-b) for a,b in zip(overview,focused)) > 2000, tank
