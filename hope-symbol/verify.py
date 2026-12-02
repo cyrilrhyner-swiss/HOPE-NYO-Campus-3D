@@ -188,7 +188,7 @@ def verify_touch(browser, url, fallback):
     pinched = state(frame)
     assert pinched["zoom"] < start["zoom"] and pinched["pan"] != start["pan"]
     wait_for_motion(frame, start)
-    for kind, y in (("touchStart", 197), ("touchMove", 154), ("touchMove", 98),
+    for kind, y in (("touchStart", 154), ("touchMove", 122), ("touchMove", 77),
                     ("touchMove", 28), ("touchEnd", 0)):
         points = [] if kind == "touchEnd" else [{"x": 195, "y": y, "id": 5}]
         client.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": points})
@@ -206,6 +206,23 @@ def verify_touch(browser, url, fallback):
           "Canvas 2D" if fallback else "WebGL2", flush=True)
 
 
+def assert_mobile_controls(frame):
+    metrics = frame.evaluate("""() => {
+        const rect = id => document.getElementById(id).getBoundingClientRect();
+        const views = rect('views'), range = rect('timeline'), play = rect('playback');
+        return {
+            left: views.left, right: play.right, viewport: innerWidth,
+            rangeWidth: range.width, rangeHeight: range.height,
+            clearanceLeft: range.left - views.right, clearanceRight: play.left - range.right,
+            alignment: Math.abs(play.top - range.top), bottom: innerHeight - range.bottom,
+        };
+    }""")
+    assert metrics["left"] >= 0 and metrics["right"] <= metrics["viewport"], metrics
+    assert metrics["clearanceLeft"] >= 0 and metrics["clearanceRight"] >= 0, metrics
+    assert metrics["rangeWidth"] >= 60 and metrics["rangeHeight"] >= 44, metrics
+    assert metrics["alignment"] <= 1 and 0 <= metrics["bottom"] <= 8, metrics
+
+
 def verify_mobile_layout(browser, url):
     for width in (280, 324):
         for lang in ("de", "en", "fr", "es"):
@@ -216,6 +233,7 @@ def verify_mobile_layout(browser, url):
             ready(frame)
             assert frame.locator("html").get_attribute("lang") == lang
             assert not state(frame)["playing"]
+            assert_mobile_controls(frame)
             frame.locator("#viewMenuToggle").press("ArrowDown")
             assert frame.locator("#atlas").evaluate("(el) => el === document.activeElement")
             assert frame.locator("#viewMenu").evaluate(
@@ -227,15 +245,39 @@ def verify_mobile_layout(browser, url):
             assert not state(frame)["playing"]
             for selector in ("#windows", "#timeline", "#playback", "#viewMenuToggle"):
                 assert frame.locator(selector).is_visible(), (width, lang, selector)
-            assert frame.locator("#timeline").evaluate("""el => {
-                const range=el.getBoundingClientRect(), win=document.querySelector('#windows').getBoundingClientRect();
-                return range.left>=win.right || range.bottom<=win.top;
-            }"""), (width, lang, "timeline and windows overlap")
+            assert_mobile_controls(frame)
+            frame.locator("#windows").click()
+            assert_mobile_controls(frame)
+            assert frame.locator("#viewMenuToggle").get_attribute("aria-label")
+            choose(frame, "assembly")
+            assert frame.locator("#tierFocus").is_visible()
+            assert_mobile_controls(frame)
             frame.locator("#playback").click()
             now = state(frame)
             wait_for_motion(frame, now)
             page.close()
     print("PASS four languages at both mobile embed sizes", flush=True)
+
+
+def verify_portrait_zoom(browser, url):
+    page = browser.new_page(viewport={"width": 390, "height": 844},
+                            is_mobile=True, has_touch=True, reduced_motion="reduce")
+    page.goto(f"{url}/index.html?mode=explore")
+    ready(page)
+    opaque_pixels = page.evaluate("""async () => {
+      jumpChapter(7.75);
+      renderer.dist = renderer.targetDist = zoomLimit(Infinity);
+      wakeScene();
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const pixels = new Uint8Array(canvas.width * canvas.height * 4);
+      gl.readPixels(0, 0, canvas.width, canvas.height, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+      let opaque = 0;
+      for (let i=3; i<pixels.length; i+=4) if (pixels[i] === 255) opaque++;
+      return opaque;
+    }""")
+    assert opaque_pixels > 2000, opaque_pixels
+    page.close()
+    print("PASS portrait assembly at maximum zoom-out", flush=True)
 
 
 def verify_visibility(browser, url):
@@ -251,13 +293,13 @@ def verify_visibility(browser, url):
     time = state(page)["time"]
     page.wait_for_timeout(400)
     assert state(page)["time"] == time
-    page.evaluate("""() => {
+    first_frame = page.evaluate("""() => {
       window.testHidden=false;
       document.dispatchEvent(new Event('visibilitychange'));
+      return new Promise(resolve => requestAnimationFrame(() => resolve(groupMotionTime)));
     }""")
-    page.wait_for_timeout(175)
-    resumed = state(page)["time"]
-    assert 0 < resumed - time < .5, (time, resumed)
+    assert first_frame == time, (time, first_frame)
+    page.wait_for_function("before => groupMotionTime > before", arg=time)
     for mode in ("compact", "explore"):
         page.evaluate("""mode => {
           playSequence(mode);
@@ -286,6 +328,7 @@ def main():
             verify_touch(browser, url, fallback=False)
             verify_touch(browser, url, fallback=True)
             verify_mobile_layout(browser, url)
+            verify_portrait_zoom(browser, url)
             verify_visibility(browser, url)
         finally:
             browser.close()

@@ -142,16 +142,49 @@ html.standalone .stage:before{
 #viewMenu [aria-pressed=true] b::after{content:' ✓'}
 #viewMenu [aria-current=step]{box-shadow:inset 2px 0 0 #d6c290}
 @media(min-width:520px){#scene-caption{left:20px;top:17px}#scene-note{font-size:11px}}
+/* Fit the viewer controls to one bottom row. Localized window and layer
+   controls use their natural width; the scrubber gets the remaining space. */
+@media(max-width:480px){
+ #viewer-controls{
+  position:absolute;z-index:7;inset:auto 5px max(2px,env(safe-area-inset-bottom));
+  display:grid;grid-template-columns:auto minmax(0,1fr) 44px;align-items:center;
+  gap:2px;pointer-events:none
+ }
+ #viewer-controls>#views,#viewer-controls>#timeline,#viewer-controls>#playback{
+  position:relative;inset:auto;pointer-events:auto
+ }
+ #viewer-controls>#timeline{
+  justify-self:end;width:100%;max-width:135px;min-width:0;height:44px;padding:0 5px
+ }
+ #viewMenu{
+  bottom:46px;left:2px;max-height:calc(100dvh - 56px - env(safe-area-inset-bottom));
+  grid-template-columns:repeat(2,minmax(0,1fr));max-width:calc(100vw - 14px)
+ }
+}
 @media(max-width:340px){
- #scene-caption{left:9px;top:8px}
- #timeline{left:8px;right:8px;bottom:49px;width:calc(100% - 16px);max-width:none;height:26px}
- #viewMenu{bottom:74px;max-height:calc(100dvh - 94px);grid-template-columns:1fr 1fr;width:calc(100vw - 24px)}
- #viewMenu button,#viewMenu #rooms,#viewMenu #dusk,#viewMenu #tour{min-width:0;font-size:12px;padding:6px;white-space:normal}
+ #scene-caption{
+  left:9px;top:8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;
+  padding:4px 7px
+ }
+ #scene-note{margin:0;padding-inline-start:6px;border-inline-start:1px solid #698576;font-size:10px}
+ #viewMenu{width:calc(100vw - 14px)}
+ #viewMenu button,#viewMenu #rooms,#viewMenu #dusk,#viewMenu #tour{
+  min-width:0;font-size:12px;padding:6px;white-space:normal
+ }
+ #views:has(#windows:not([hidden]),#tierFocus:not([hidden])) #viewMenuToggle{width:44px}
+ #views:has(#windows:not([hidden]),#tierFocus:not([hidden])) #viewMenuToggle span{
+  width:31px;padding:0;justify-content:center
+ }
+ #views:has(#windows:not([hidden]),#tierFocus:not([hidden])) #viewMenuToggle :is(b,.chev){display:none}
+}
+@media(max-width:300px){
+ #viewer-controls{inset-inline:3px;gap:1px}
+ #views #windows span{padding-inline:4px}
 }
 </style></head><body><div class="stage" id="stage"><canvas id="webgl" tabindex="0" aria-label="Drehbares 3D-Logo mit Buch und Schule"></canvas><div id="fallback"></div>
-<div id="views"><button type="button" id="viewMenuToggle" aria-expanded="false" aria-controls="viewMenu"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2.5 7 9.5-5 9.5 5-9.5 5-9.5-5Zm1 5.5L12 17l8.5-4.5M4 17l8 4 8-4"/></svg><b></b><i class="chev" aria-hidden="true">⌄</i></span></button><button id="tierFocus" type="button" hidden><span><b></b></span></button><div id="viewMenu" role="group" aria-labelledby="viewMenuToggle" hidden><button type="button" id="atlas"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v15l-6 3-6-3-6 3z M9 3v15m6-13v16"/></svg><b></b></button><button type="button" id="assembly"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2.5 7 9.5-5 9.5 5-9.5 5-9.5-5Zm1 5.5L12 17l8.5-4.5M4 17l8 4 8-4"/></svg><b></b></button><button type="button" id="rooms"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 9 9-5 9 5-9 5-9-5Zm1 4 8 4 8-4M5 16v2l7 3.5 7-3.5v-2"/></svg><b></b></button><button type="button" id="dusk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19.5 14.8a7.9 7.9 0 0 1-10.3-10A8.2 8.2 0 1 0 19.5 14.8Z M16.7 4.2v4m-2-2h4"/></svg><b></b></button></div></div>
+<div id="viewer-controls"><div id="views"><button type="button" id="viewMenuToggle" aria-expanded="false" aria-controls="viewMenu"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2.5 7 9.5-5 9.5 5-9.5 5-9.5-5Zm1 5.5L12 17l8.5-4.5M4 17l8 4 8-4"/></svg><b></b><i class="chev" aria-hidden="true">⌄</i></span></button><button id="tierFocus" type="button" hidden><span><b></b></span></button><div id="viewMenu" role="group" aria-labelledby="viewMenuToggle" hidden><button type="button" id="atlas"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v15l-6 3-6-3-6 3z M9 3v15m6-13v16"/></svg><b></b></button><button type="button" id="assembly"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2.5 7 9.5-5 9.5 5-9.5 5-9.5-5Zm1 5.5L12 17l8.5-4.5M4 17l8 4 8-4"/></svg><b></b></button><button type="button" id="rooms"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 9 9-5 9 5-9 5-9-5Zm1 4 8 4 8-4M5 16v2l7 3.5 7-3.5v-2"/></svg><b></b></button><button type="button" id="dusk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19.5 14.8a7.9 7.9 0 0 1-10.3-10A8.2 8.2 0 1 0 19.5 14.8Z M16.7 4.2v4m-2-2h4"/></svg><b></b></button></div></div>
 <input id="timeline" type="range" min="0" max="42" step="0.05" value="0">
-<button id="playback" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pause-bars" d="M7 5h3.2v14H7zm6.8 0H17v14h-3.2z"/><path class="play-arrow" d="M7.6 4.6v14.8l11.6-7.4z"/></svg></button>
+<button id="playback" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pause-bars" d="M7 5h3.2v14H7zm6.8 0H17v14h-3.2z"/><path class="play-arrow" d="M7.6 4.6v14.8l11.6-7.4z"/></svg></button></div>
 <div class="model-label label-book"></div><div class="model-label label-roof"></div><div class="model-label label-columns"></div>
 <div class="hidden-ui"><button id="iso"></button><button id="front"></button><button id="topview"></button><button id="build"></button><button id="labels"></button></div>
 <div class="toolbar-wrap"><div class="toolbar" role="toolbar" aria-label="3D-Ansicht bedienen">
@@ -234,6 +267,7 @@ float visibility(float incidence) {
     texture(studioDepth,p+vec3( .86*radius, .41*radius,0.))+
     texture(studioDepth,p+vec3(-.46*radius, .83*radius,0.)));
 }in float shade;uniform vec4 lighting;uniform float surfaceKind;uniform vec2 sectionScan; uniform vec3 bayLight;in vec3 featureBary;out vec4 outColor;
+uniform vec2 drawingReveal;
 uniform vec3 simulationSun;uniform float blueHour;uniform float inspectTier;uniform vec2 assemblyMaterial;uniform vec3 studio;uniform vec4 pointerLamp;
 uniform vec3 base,eye;uniform float metallic,roughness,coat,lightMode,blueMode,time,opacity,glassFlag,rotation,levitation,fade;
 uniform vec4 facadeFrame;
@@ -284,14 +318,16 @@ void main(){
  float paneSky=smoothstep(-.24,.62,r.y);
  vec3 tint=mix(vec3(.25,.38,.35),vec3(.67,.80,.86),paneSky*.49+fresnel*.40);
  tint+=vec3(.93,.98,1.)*(strip*.14+spec*.13);
- float warm=surfaceKind>1.5 ? bayAt(objectPosition.x) : 0.;
+ // The original frosted rooflight receives light from its own classroom.
+ float warm=bayAt(objectPosition.x)*(surfaceKind>1.5 ? 1. : .68*blueHour*fade);
  tint=mix(tint,vec3(1.,.71,.29),.82*warm);
  // The sill reflects more amber near the bottom of a lit pane. The original
  // grille remains opaque in front of it, and the desks remain visible beyond.
  float litPane=blueHour*warm;
- tint=mix(tint,vec3(1.,.69,.29)+vec3(0.,.14,.14)*smoothstep(2.38,3.08,objectPosition.y),.91*litPane);
+ float paneHeight=smoothstep(2.38,3.08,objectPosition.y);
+ tint=mix(tint,mix(vec3(.89,.47,.18),vec3(1.,.85,.51),paneHeight),.82*litPane);
  if(cutting) tint=mix(tint,vec3(.19,.58,.66),sectionScan.x*.78);
- outColor=vec4(tint,min(.79, opacity*(.65+fresnel*.8)*fade+.20*warm+.27*litPane));return;}
+ outColor=vec4(tint,min(.79, opacity*(.65+fresnel*.8)*fade+.17*warm+.21*litPane));return;}
  vec3 local=objectPosition;float glow=0.;
  if(local.y>2.05&&local.y<3.8&&abs(local.x)<4.45&&local.z> -2.3&&local.z<1.45){for(int i=0;i<3;i++){vec3 lp=vec3(float(i-1)*2.91,3.17,-.435);float d=distance(local,lp);glow+=.50/(1.+1.8*d*d);}}
  float sunlight=visibility(key);
@@ -386,7 +422,7 @@ c += lamp * (finishedSurface>.5 ? vec3(.37,.49,.44) : vec3(.16,.17,.13));
  if(blueHour>.001 && surfaceKind>1.5){
    float room=smoothstep(1.98,2.18,local.y)*(1.-smoothstep(3.16,3.46,local.y))*
      (1.-smoothstep(1.39,1.49,local.z))*bayAt(local.x);
-   c+=blueHour*room*vec3(.54,.183,.031)*(.56+.44*cos(2.166*local.x));
+   c+=blueHour*room*vec3(.64,.237,.052)*(.52+.48*cos(2.166*local.x));
  }
  if(assemblyMaterial.y>.001&&assemblyMaterial.x>.5){
    float lum=dot(c,vec3(.26,.60,.14));
@@ -399,7 +435,29 @@ c += lamp * (finishedSurface>.5 ? vec3(.37,.49,.44) : vec3(.16,.17,.13));
    vec3 p=vec3(facadeFrame.x*fragPos.x-facadeFrame.y*fragPos.z,fragPos.y-facadeFrame.z,
                facadeFrame.y*fragPos.x+facadeFrame.x*fragPos.z-facadeFrame.w);
    float direct=facadeProjection(p,n.y)*blueHour;
-   c+=(1.-c)*vec3(.99,.79,.36)*direct;
+   // Warm indirect light spreads across the veranda and nearby paper below
+   // each lit bay. The sharper window/grille projection remains on top.
+   float bounce=0.;
+   if(p.z>1.38 && p.y<=2.085 && n.y>.12){
+     vec3 dx=vec3(p.x+2.90,p.x,p.x-2.90);
+     float reach=max(0.,p.z-1.55);
+     bounce=.23*dot(bayLight,1./(1.+2.6*dx*dx))*blueHour*n.y/(1.+1.65*reach*reach);
+   }
+   c+=(1.-c)*vec3(.98,.57,.20)*bounce;
+   c+=(1.-c)*vec3(.99,.72,.31)*direct;
+ }
+ // Ink only the architectural creases. Coplanar triangle diagonals stay invisible.
+ if(drawingReveal.x>.001 && surfaceKind>.5){
+   float x=local.x+.18*local.y+.08*local.z-drawingReveal.y;
+   float amount=drawingReveal.x*smoothstep(-.42,.24,x);
+   vec3 distances=featureBary/max(fwidth(featureBary),vec3(.00001));
+   float crease=1.-smoothstep(.20,1.38,min(distances.x,min(distances.y,distances.z)));
+   float value=dot(c,vec3(.24,.61,.15));
+   vec3 board=vec3(.055,.17,.19)+value*vec3(.10,.19,.18);
+   vec3 ink=mix(board,vec3(.80,.94,.83),.92*crease);
+   c=mix(c,ink,.93*amount);
+   float pencil=drawingReveal.x*(1.-smoothstep(.025,.15,abs(x)));
+   c=mix(c,vec3(.99,.79,.45),.82*pencil);
  }
  // The section exposes and redraws features in the original architectural mesh.
  if(cutting){
@@ -447,7 +505,7 @@ void main(){
    vec2 p=(coords-vec2(.51,.51))*vec2(1.36,1.);
    vec2 sunset=(coords-vec2(.60,.31))*vec2(1.65,3.0);
    float glow=exp(-dot(p,p)*4.3), horizon=exp(-dot(sunset,sunset)*5.5);
-   vec3 sky=vec3(.028,.047,.082)+glow*vec3(.031,.064,.113)+horizon*vec3(.070,.034,.005);
+   vec3 sky=vec3(.024,.045,.084)+glow*vec3(.039,.077,.139)+horizon*vec3(.085,.048,.015);
    color=vec4(sky,.94*blueHour); return;
  }
  vec2 q=coords/vec2(4.8,2.9); float d=dot(q,q);float a=exp(-d*1.32)*.32;
@@ -644,6 +702,15 @@ function envelope(time, start, peak, release, end) {
   return easeBetween(start, peak, time) * (1 - easeBetween(release, end, time));
 }
 
+// The architectural drawing resolves from west to east in model space. Camera
+// gestures never move its registration to the original windows and rooflights.
+function assemblyDrawing() {
+ const t=groupMotionTime;
+ const opacity=sequence==='compact' && !inside && !blueprint
+   ? envelope(t,2.38,3.25,5.02,5.42)*(1-roomMix) : 0;
+ return {opacity,front:-5.6+11.2*easeBetween(3.18,5.36,t)};
+}
+
 function introEffects(t) {
   return {
     air:0, rain:0, people:0,
@@ -654,28 +721,29 @@ function introEffects(t) {
 
 function introSignatureAt(t) {
   const {sun,energy} = introEffects(t);
-  const atlas = envelope(t,.10,1.18,2.04,3.46);
+  const atlas = envelope(t,.08,1.34,2.15,3.35);
   const assembly = envelope(t,2.17,3.67,4.17,6.02);
   const roof = envelope(t,2.32,3.84,4.24,5.66);
-  const night = envelope(t,8.86,10.65,11.52,13.78);
-  const lamp = delay => .87*envelope(t,8.25+delay,9.64+delay,11.76,13.62);
+  const night = envelope(t,7.65,10.48,11.83,13.88);
+  // Each room warms on its own beat. The final exposure returns to daylight.
+  const lamp = arrival => envelope(t,arrival,arrival+.56,11.96,13.42);
   const cameraArc = Math.sin(Math.PI * 2 * t / introSeconds);
   return {
     atlasLift:atlas, atlasInset:atlas, stack:.55*assembly, deskSpread:.22*assembly,
     wallSpread:.37*assembly, roofSpread:.49*roof, cameraBalance:.07*atlas + .10*sun,
-    leafTurn:easeBetween(.06,1.21,t), leafOpacity:.78*envelope(t,.04,.30,.89,1.51),
+    leafTurn:0, leafOpacity:0,
     turn:.10*atlas-.14*assembly+.10*sun+.065*energy-.27*night,
     bookTurn:.045*atlas, schoolTurn:0, bookLift:-.035*atlas,
-    schoolLift:.08*assembly, pageFan:.73*atlas, paperView:.27*atlas,
-    lanternView:.34*night, descent:0, night:.83*night,
+    schoolLift:.28*atlas+.08*assembly, pageFan:.66*atlas, paperView:.35*atlas,
+    lanternView:1.14*atlas+.79*night, descent:0, night:.925*night,
     roofHeight:.17*assembly, roofRecede:-.15*assembly, roofAlpha:1-.05*assembly, reveal:0,
     cool:.29*atlas, travel:easeBetween(0,3.1,t), roofTint:0, scan:0, scanX:5.6,
-    warm:lamp(0), lampWest:lamp(0), lampMiddle:lamp(.24), lampEast:lamp(.48),
+    warm:lamp(7.75), lampWest:lamp(7.75), lampMiddle:lamp(8.61), lampEast:lamp(9.46),
     enamel:.12+.18*atlas+.065*energy, gilding:.23*night,
     stripOffset:-.31+.16*cameraArc,
     pullBack:.024+.10*atlas+.27*assembly+.15*sun+.10*energy,
-    cameraYaw:.16*cameraArc+.14*atlas,
-    cameraRise:.09*atlas+.13*assembly+.10*energy,
+    cameraYaw:.14*cameraArc+.075*atlas+.09*night,
+    cameraRise:.30*atlas+.13*assembly+.10*energy-.024*night,
     energy
   };
 }
@@ -763,6 +831,12 @@ window.addEventListener('resize', () => {
  adaptiveDistance = next;
 });
 const zoomLimit=d=>limit(d,8.2,Math.max(30,adaptiveDistance*2));
+function viewerProjection(aspect){
+ // A tall viewport needs a more distant camera to fit the open book. Keep the
+ // exploded roof inside the frustum even at the outer pinch-zoom limit.
+ const far=Math.max(80,2*zoomLimit(Infinity)+16);
+ return mat4Perspective(Math.PI/5.6,aspect,.05,far);
+}
 function stopInertia(){for(const key in inertia)inertia[key]=0;coastUntil=0;}
 function motionSample(delta,now){
  const elapsed=now-sampleAt,dt=limit(elapsed/1000,.008,.08),blend=1-Math.exp(-dt*24);
@@ -1329,18 +1403,39 @@ function buildRwandaRelief(){
 
 // The plate folds about a hinge in the spine. X is east, Y is north and its
 // local Z axis is the thickness of the stacked sheets.
+const atlasPageMount = {name:'left pages 1',group:'book',tier:-1,offset:[0,0,0]};
+function pageAtlasFrame(lift) {
+ // The hinge is on the front edge of the left leaf. The sampled page profile
+ // rises from y=1.38 to 1.49 between x=-1.33 and -1.52 in the source model.
+ const page=partPose(atlasPageMount);
+ const cf=Math.cos(page.fold),sf=Math.sin(page.fold),cx=-1.52,cy=1.49;
+ const px=cf*cx-sf*(cy-.133)+page.offset[0];
+ const py=sf*cx+cf*(cy-.133)+.133+page.offset[1]+.025;
+ const pz=2.60+page.offset[2];
+ const yaw=page.angle, c=Math.cos(yaw), sn=Math.sin(yaw);
+ const pitch=.06+1.20*lift, ca=Math.cos(pitch),sa=Math.sin(pitch);
+ const slope=-.48+page.fold, cs=Math.cos(slope),ss=Math.sin(slope);
+ const size=.70, thickness=size*(.12+.88*easeBetween(.20,.95,lift));
+ // Local Y folds towards the viewer. Local Z is paper thickness and expands
+ // as the strata separate. The southern edge stays fixed through the turn.
+ return {matrix:new Float32Array([
+   c*cs*size,ss*size,-sn*cs*size,0,
+   (-c*ss*sa-sn*ca)*size,cs*sa*size,(sn*ss*sa-c*ca)*size,0,
+   (-c*ss*ca+sn*sa)*thickness,cs*ca*thickness,(sn*ss*ca+c*sa)*thickness,0,
+   c*px+sn*pz,py,-sn*px+c*pz,1
+ ]),gap:.050*lift,opacity:easeBetween(.055,.25,lift)};
+}
+
 function reliefFrame() {
  const lift=signature.atlasLift;
- const inset=signature.atlasInset;
- const angle=.09+1.29*lift-.53*inset;
- const scale=1-.37*inset;
+ if(signature.atlasInset>0)return pageAtlasFrame(lift);
+ const angle=.09+1.29*lift;
  const yaw=renderer.modelAngle+signature.turn+signature.bookTurn-.31*lift;
  const sy=Math.sin(yaw),cy=Math.cos(yaw),sa=Math.sin(angle),ca=Math.cos(angle);
- const pivotZ=.51+.40*signature.lanternView+3.58*inset;
- const pivotX=-1.38*inset;
+ const pivotZ=.51+.40*signature.lanternView;
  return {matrix:new Float32Array([
-   cy*scale,0,-sy*scale,0, -sy*ca*scale,sa*scale,-cy*ca*scale,0, sy*sa*scale,ca*scale,cy*sa*scale,0,
-   cy*pivotX+sy*pivotZ,.285+.79*lift+.19*inset+signature.bookLift,-sy*pivotX+cy*pivotZ,1
+   cy,0,-sy,0, -sy*ca,sa,-cy*ca,0, sy*sa,ca,cy*sa,0,
+   sy*pivotZ,.285+.79*lift+signature.bookLift,cy*pivotZ,1
  ]),gap:.042*Math.sin(Math.PI*lift)+.022*lift,opacity:easeBetween(.055,.34,lift)};
 }
 function makeReliefGPU(){
@@ -1387,7 +1482,7 @@ function makeReliefPixels(){
   const limit=(signature.atlasInset ? g.reliefVertices : g.layers.length)*3;
   for(let j=0;j<limit;j+=3){
    const x=pos[j],y=pos[j+1],z=pos[j+2]+g.layers[j/3]*gap;
-   const dx=m[0]*x+m[4]*y+m[8]*z+m[12]-eye[0],dy=m[5]*y+m[9]*z+m[13]-eye[1],dz=m[2]*x+m[6]*y+m[10]*z+m[14]-eye[2];
+   const dx=m[0]*x+m[4]*y+m[8]*z+m[12]-eye[0],dy=m[1]*x+m[5]*y+m[9]*z+m[13]-eye[1],dz=m[2]*x+m[6]*y+m[10]*z+m[14]-eye[2];
    const d=-(dx*viewZ[0]+dy*viewZ[1]+dz*viewZ[2]);points[j+2]=1/d;
    points[j]=w/2+focal*(dx*right[0]+dy*right[1]+dz*right[2])/d;
    points[j+1]=h/2-focal*(dx*up[0]+dy*up[1]+dz*up[2])/d;
@@ -1400,9 +1495,10 @@ function makeReliefPixels(){
    const y0=Math.max(0,Math.floor(Math.min(ay,by,cy))),y1=Math.min(h-1,Math.ceil(Math.max(ay,by,cy)));
    const ux=(by-cy)/den,uy=(cx-bx)/den,vx=(cy-ay)/den,vy=(ax-cx)/den;
    const nx=normal[k],ny=normal[k+1],nz=normal[k+2];
-   const wx=m[0]*nx+m[4]*ny+m[8]*nz,wy=m[5]*ny+m[9]*nz,wz=m[2]*nx+m[6]*ny+m[10]*nz;
+   const wx=m[0]*nx+m[4]*ny+m[8]*nz,wy=m[1]*nx+m[5]*ny+m[9]*nz,wz=m[2]*nx+m[6]*ny+m[10]*nz;
    const facing=den<0?1:-1;
-   const light=.59+.47*Math.max(0,facing*(-.65*wx+wy+1.25*wz)/1.727);
+   const length=Math.hypot(wx,wy,wz)||1;
+   const light=.59+.47*Math.max(0,facing*(-.65*wx+wy+1.25*wz)/(1.727*length));
    const red=Math.min(255,255*light*paint[k]),green=Math.min(255,255*light*paint[k+1]),blue=Math.min(255,255*light*paint[k+2]);
    for(let y=y0;y<=y1;y++){
     let a=ux*(x0+.5-cx)+uy*(y+.5-cy),b=vx*(x0+.5-cx)+vy*(y+.5-cy),i=y*w+x0;
@@ -2104,9 +2200,10 @@ function appendAtlasSignature(draw, state) {
     }
   }
   const jewel=signatureAtlasWorld([pinX,pinY,pinBase+.374],pinLayer,frame);
+  const arrival=signature.atlasInset ? envelope(clock,.78,1.36,1.72,2.47) : 0;
   const pulse=.78+.22*Math.sin(clock*2.8);
-  draw.dot(jewel,gold,strength*.16*pulse,5.2,'world');
-  draw.dot(jewel,[1,.98,.78],strength*.94,1.35,'world');
+  draw.dot(jewel,gold,strength*(.16*pulse+.22*arrival),5.2+3.8*arrival,'world');
+  draw.dot(jewel,[1,.98,.78],strength*.94,1.35+1.25*arrival,'world');
 }
 
 const signatureAssemblyMounts=[0,2,3].map(tier=>({
@@ -2445,7 +2542,7 @@ function start(){
  const leaf=drawingLeafGPU();
  const relief=makeReliefGPU();
  const shadows=studioShadows(uniforms,leaf,relief);
- const U=uniforms(solidProgram,['projection','view','offset','rotation','levitation','base','metallic','lightMode','blueMode','time','opacity','eye','glassFlag','roughness','coat','pageFold','fade','lighting','surfaceKind','sectionScan','bayLight','shadowMatrix','studioDepth','shadowTexel','hasShadow','studio','pointerLamp','assemblyMaterial','inspectTier','facadeFrame','blueHour','simulationSun']);
+ const U=uniforms(solidProgram,['projection','view','drawingReveal','offset','rotation','levitation','base','metallic','lightMode','blueMode','time','opacity','eye','glassFlag','roughness','coat','pageFold','fade','lighting','surfaceKind','sectionScan','bayLight','shadowMatrix','studioDepth','shadowTexel','hasShadow','studio','pointerLamp','assemblyMaterial','inspectTier','facadeFrame','blueHour','simulationSun']);
  const W=uniforms(wireProgram,['projection','view','offset','rotation','levitation','pageFold']);const F=uniforms(floorProgram,['projection','view','time','blueMode','lightMode','blueHour','skyPass']);const P=uniforms(particleProgram,['projection','view','time','blueMode','lightMode']);
  renderer.parts=parseGLB(MODEL_BLOCK);renderer.ready=true;if(!reduced){renderer.explode=0;renderer.modelAngle=-.17;renderer.targetAngle=-.17;renderer.dist=adaptiveDistance;renderer.targetDist=adaptiveDistance;}
  const floor=makePos([-8,-.50,-8,8,-.50,-8,8,-.50,8,-8,-.50,-8,8,-.50,8,-8,-.50,8]);
@@ -2453,16 +2550,45 @@ function start(){
  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
  gl.clearColor(0,0,0,0);let width=0,height=0,now=performance.now();
  const coarsePointer=matchMedia('(pointer: coarse)');
- function resize(){
-  const dpr=Math.min(devicePixelRatio||1,coarsePointer.matches?1.2:1.6);
+ const fixedResolution=viewerParams.get('quality')==='full';
+ let motionScale=1,slowFrames=0,fastFrames=0;
+
+ // Ignore the first frame after a wake. Require sustained slow motion before
+ // reducing the pixel count, and more headroom before raising it again.
+ function resize(frameInterval){
+  const moving=isSpin || showcase || renderer.dragging || coastUntil>0;
+  const lowerBound=canvas.clientWidth<=340 ? .86 : .72;
+  if(!fixedResolution && moving && frameInterval>0){
+   slowFrames=frameInterval>48 ? slowFrames+1 : 0;
+   fastFrames=frameInterval<23 ? fastFrames+1 : 0;
+   if(slowFrames>=8){
+    motionScale=Math.max(lowerBound,motionScale-.14);
+    slowFrames=0;
+   }else if(fastFrames>=90){
+    motionScale=Math.min(1,motionScale+.14);
+    fastFrames=0;
+   }
+  }else{
+   slowFrames=0;
+   fastFrames=0;
+  }
+  const nativeRatio=Math.min(devicePixelRatio||1,coarsePointer.matches?1.2:1.6);
+  const dpr=nativeRatio*(moving ? Math.max(motionScale,lowerBound) : 1);
   const w=Math.max(1,Math.round(canvas.clientWidth*dpr));
   const h=Math.max(1,Math.round(canvas.clientHeight*dpr));
   if(w===width&&h===height)return;
   width=canvas.width=w;height=canvas.height=h;
   gl.viewport(0,0,w,h);
-  renderer.projection=mat4Perspective(Math.PI/5.6,w/h,.05,80);
+  renderer.projection=viewerProjection(w/h);
  }
- let hasDrawn=false;function draw(t){const dt=Math.min(.06,(t-now)/1000||.016);now=t;resize();const R=renderer;advanceMotion(dt,t);updateShowcase(t);
+ let hasDrawn=false;function draw(t){
+  const dt=Math.min(.06,(t-now)/1000||.016);
+  const frameInterval=previousAutoTime===null ? 0 : t-now;
+  now=t;
+  const R=renderer;
+  advanceMotion(dt,t);
+  updateShowcase(t);
+  resize(frameInterval);
   const damping=1-Math.exp(-dt*7);R.modelAngle+=(R.targetAngle-R.modelAngle)*damping;R.explode+=(R.targetExplode-R.explode)*(1-Math.exp(-dt*4.9));R.yaw+=(R.targetYaw-R.yaw)*damping;R.elevation+=(R.targetElevation-R.elevation)*damping;R.dist+=(viewDistance()-R.dist)*damping;R.roofOpacity+=(R.targetRoofOpacity-R.roofOpacity)*damping;R.panX+=(R.targetPanX-R.panX)*damping;R.panY+=(R.targetPanY-R.panY)*damping;
   const camera = cameraView();
   const horizontal = Math.cos(camera.elevation) * camera.distance;
@@ -2484,6 +2610,8 @@ function start(){
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,shadows.texture);
   gl.uniform3fv(U.simulationSun,simulationSunDirection());gl.uniform1i(U.studioDepth,0); gl.uniform1f(U.shadowTexel,1/shadows.size);
   gl.uniform1i(U.hasShadow,shadows.active ? 1 : 0); gl.uniformMatrix4fv(U.shadowMatrix,false,shadows.matrix);
+  const drawing=assemblyDrawing();
+  gl.uniform2f(U.drawingReveal,drawing.opacity,drawing.front);
   gl.uniform2f(U.sectionScan,signature.scan,signature.scanX);
   gl.uniform4fv(U.facadeFrame,facadeLightFrame());
   gl.uniform1f(U.inspectTier,focusedTier);
@@ -2577,6 +2705,7 @@ const viewsCopy={
  es:['Vistas','Ngarama','Montaje','Aulas','Atardecer','Elegir','Pupitres','Muros','Techo','Resaltar una pieza']
 }[document.documentElement.lang];
 viewToggle.querySelector('b').textContent=viewsCopy[0];
+viewToggle.setAttribute('aria-label',viewsCopy[0]);
 const chapterIDs=['atlas','assembly','rooms','dusk'];
 chapterIDs.forEach((id,i)=>$(id).querySelector('b').textContent=viewsCopy[i+1]);
 const scienceCopy = {
@@ -2611,10 +2740,10 @@ tourButton.addEventListener('click',()=>playSequence('explore'));
 viewMenu.append(tourButton);
 
 const sequenceCopy = {
- de:{intro:'Kurzfilm',tour:'Rundgang · 42 s',school:'Schule in Ngarama',note:'Vereinfachte Darstellung',motion:'Licht folgt der Maus'},
- en:{intro:'Short film',tour:'Full tour · 42 s',school:'School in Ngarama',note:'Illustrative demonstration',motion:'Pointer lighting'},
- fr:{intro:'Film court',tour:'Visite complète · 42 s',school:'École de Ngarama',note:'Démonstration illustrative',motion:'Éclairage au pointeur'},
- es:{intro:'Corto',tour:'Recorrido completo · 42 s',school:'Escuela de Ngarama',note:'Demostración ilustrativa',motion:'Luz del puntero'}
+ de:{intro:'Kurzfilm',atlas:'Ngarama, Ruanda',tour:'Rundgang · 42 s',school:'Schule in Ngarama',note:'Vereinfachte Darstellung',motion:'Licht folgt der Maus'},
+ en:{intro:'Short film',atlas:'Ngarama, Rwanda',tour:'Full tour · 42 s',school:'School in Ngarama',note:'Illustrative demonstration',motion:'Pointer lighting'},
+ fr:{intro:'Film court',atlas:'Ngarama, Rwanda',tour:'Visite complète · 42 s',school:'École de Ngarama',note:'Démonstration illustrative',motion:'Éclairage au pointeur'},
+ es:{intro:'Corto',atlas:'Ngarama, Ruanda',tour:'Recorrido completo · 42 s',school:'Escuela de Ngarama',note:'Demostración ilustrativa',motion:'Luz del puntero'}
 }[document.documentElement.lang];
 function playSequence(nextSequence) {
  jumpChapter(0,nextSequence);
@@ -2732,7 +2861,7 @@ function syncSimulationControls() {
   const key=Object.keys(simulationChapters).find(name=>state[name]>.45)||'';
   const atlasVisible=signature.atlasLift>.31;
   const assembling=signature.stack>(sequence==='compact'?.21:.40);
-  const caption=key?scienceCopy[key]:inside?viewsCopy[3]:atlasVisible?viewsCopy[1]:assembling?viewsCopy[2]:signature.night>.38?viewsCopy[4]:sequenceCopy.school;
+  const caption=key?scienceCopy[key]:inside?viewsCopy[3]:atlasVisible?sequenceCopy.atlas:assembling?viewsCopy[2]:signature.night>.38?viewsCopy[4]:sequenceCopy.school;
   if(caption!==lastScienceLabel){
     sceneName.textContent=caption;
     lastScienceLabel=caption;
@@ -3129,6 +3258,28 @@ function sectionPixel(rgba,pixel,tri,u,v,q,d,du,dv,dq) {
  rgba[pixel+2]=b*mix+tint*(45.9+.20*lum)+line*244.8+guide*244.8;
 }
 
+ // Match the WebGL drafting material on both the solid walls and the lifted roof.
+ function drawingCoordinate(positions,index,front) {
+  const i=3*index;
+  return positions[i]+.18*positions[i+1]+.08*positions[i+2]-front;
+ }
+ function drawingPixel(rgba,p,tr,u,v,q,z,du,dv,dq,opacity) {
+  const [da,db,dc,edges]=tr.drawing;
+  const distance=z*(u*da+v*db+q*dc);
+  const edge=Math.min(edges&1?u/du:99,edges&2?v/dv:99,edges&4?q/dq:99);
+  const crease=.92*(1-smoothStep(.20,1.38,edge));
+  const amount=.93*opacity*smoothStep(-.42,.24,distance);
+  const pencil=.82*opacity*(1-smoothStep(.025,.15,Math.abs(distance)));
+  const value=.24*tr[11]+.61*tr[12]+.15*tr[13];
+  const red=14+.10*value,green=43+.19*value,blue=48+.18*value;
+  const paintedR=tr[11]+(red+(204-red)*crease-tr[11])*amount;
+  const paintedG=tr[12]+(green+(240-green)*crease-tr[12])*amount;
+  const paintedB=tr[13]+(blue+(212-blue)*crease-tr[13])*amount;
+  rgba[p]=paintedR+(252-paintedR)*pencil;
+  rgba[p+1]=paintedG+(201-paintedG)*pencil;
+  rgba[p+2]=paintedB+(115-paintedB)*pencil;
+ }
+
  function render(now){
   const dt=clamp((now-lastFrame)/1000||.016,.002,.055);lastFrame=now;advanceMotion(dt,now);updateShowcase(now);
   const damping=1-Math.exp(-dt*7);R.modelAngle+=(R.targetAngle-R.modelAngle)*damping;R.explode+=(R.targetExplode-R.explode)*(1-Math.exp(-dt*5));R.yaw+=(R.targetYaw-R.yaw)*damping;R.elevation+=(R.targetElevation-R.elevation)*damping;R.dist+=(viewDistance()-R.dist)*damping;R.roofOpacity+=(R.targetRoofOpacity-R.roofOpacity)*damping;R.panX+=(R.targetPanX-R.panX)*damping;R.panY+=(R.targetPanY-R.panY)*damping;
@@ -3146,7 +3297,7 @@ function sectionPixel(rgba,pixel,tri,u,v,q,d,du,dv,dq) {
   const camera=cameraView();const yaw=camera.yaw,el=camera.elevation,cy=Math.cos(yaw),sy=Math.sin(yaw),ce=Math.cos(el),se=Math.sin(el);
   const eye=[R.panX+sy*ce*camera.distance,camera.centerY+se*camera.distance,cy*ce*camera.distance],xvec=[cy,0,-sy],yvec=[-sy*se,ce,-cy*se],zvec=[sy*ce,se,cy*ce];
   // same column-major view / projection layout as WebGL for labels.
-  R.eye=eye;R.view=lookAt(eye,[R.panX,camera.centerY,0]);R.projection=mat4Perspective(Math.PI/5.6,w/h,.05,80);
+  R.eye=eye;R.view=lookAt(eye,[R.panX,camera.centerY,0]);R.projection=viewerProjection(w/h);
   const focal=(h*.5)/Math.tan(Math.PI/11.2),cn=Math.cos(R.modelAngle),sn=Math.sin(R.modelAngle),levitation=0;
   const ground=[0,-.5,0];const gdx=ground[0]-eye[0],gdy=ground[1]-eye[1],gdz=ground[2]-eye[2];
   const gz=-(gdx*zvec[0]+gdy*zvec[1]+gdz*zvec[2]),gx=w/2+focal*(gdx*xvec[0]+gdy*xvec[1]+gdz*xvec[2])/gz,gy=h/2-focal*(gdx*yvec[0]+gdy*yvec[1]+gdz*yvec[2])/gz;
@@ -3166,20 +3317,26 @@ function sectionPixel(rgba,pixel,tri,u,v,q,d,du,dv,dq) {
     const lipY=3.52+(py-3.52)*2.23/reach;
     const clear=py<1.975?smoothStep(2.015,2.08,lipY):1;
     const iy=3.52+(py-3.52)*t;
-    if(clear<=0 || Math.abs(iy-2.715)>.40)return 0;
+    const directVisible=clear>0 && Math.abs(iy-2.715)<=.40;
     const pen=.020+.024*clamp(1-t,0,1);
     const px=lightEye[0]+depth*(lightRight[0]*sx+lightUp[0]*sy-lightZ[0]);
-    let exposure=0;
+    let exposure=0, bounce=0;
     for(let i=0;i<3;i++){
-      const ix=.27*(1-t)+(px-(i-1)*2.90)*t;
+      const dxBay=px-(i-1)*2.90;
+      bounce+=lights[i]/(1+2.6*dxBay*dxBay);
+      if(!directVisible)continue;
+      const ix=.27*(1-t)+dxBay*t;
       const dx=Math.min(Math.abs(ix+.23),Math.abs(ix-.82));
       const edge=Math.max(dx-.415,Math.abs(iy-2.715)-.307);
       const grille=Math.min(dx,Math.abs(dx-.253));
       exposure+=lights[i]*(1-smoothStep(-pen,pen,edge))*(.20+.80*smoothStep(.010,.031+pen*.3,grille));
     }
-    return signature.night*Math.min(exposure,1)*clear*upwards/(1+.08*(reach-1)*(reach-1));
+    const falloff=Math.max(0,rz-1.55);
+    bounce*=.21/(1+1.65*falloff*falloff);
+    return signature.night*upwards*Math.min(1,bounce+Math.min(exposure,1)*clear/(1+.08*(reach-1)*(reach-1)));
   }
   const [sunX,sunY,sunZ]=simulationSunDirection();
+  const drawing=assemblyDrawing();
   const faces=[],transparentFaces=[];let triCount=0;let meshID=0;
   const exposure=light?.81:.75;
   function film(value){
@@ -3221,7 +3378,7 @@ function sectionPixel(rgba,pixel,tri,u,v,q,d,du,dv,dq) {
     let r,g,bb;
     const west=smoothStep(-1.54,-1.35,lx), east=smoothStep(1.35,1.54,lx);
     const bay=(signature.lampWest*(1-west)+signature.lampMiddle*west)*(1-east)+signature.lampEast*east;
-    const warmGlass=mesh.isWindow?bay:0;
+    const warmGlass=mesh.isWindow ? bay : (mesh.isRoof && glass ? .68*signature.night*bay : 0);
     const litPane=warmGlass*signature.night;
     if(blueprint){
      r=12;g=100;bb=130;
@@ -3232,8 +3389,10 @@ function sectionPixel(rgba,pixel,tri,u,v,q,d,du,dv,dq) {
      g=255*clamp((.73+shine)*(1-amount)+.71*amount,0,1);
      bb=255*clamp((.65+shine)*(1-amount)+.29*amount,0,1);
      if(litPane>.001){
-       const sky=smoothStep(2.38,3.08,ly),amount=.91*litPane;
-       r+=(255-r)*amount;g+=(255*(.69+.14*sky)-g)*amount;bb+=(255*(.29+.14*sky)-bb)*amount;
+       const height=smoothStep(2.38,3.08,ly),amount=.82*litPane;
+       r+=(255*(.89+.11*height)-r)*amount;
+       g+=(255*(.47+.38*height)-g)*amount;
+       bb+=(255*(.18+.33*height)-bb)*amount;
      }
      if(applySection) {
        const tint=signature.scan*.78;
@@ -3300,8 +3459,8 @@ function sectionPixel(rgba,pixel,tri,u,v,q,d,du,dv,dq) {
      }
      if(signature.night>.001 && !mesh.isBook && !mesh.isRoof){
        const room=signature.night*bay*smoothStep(1.98,2.18,ly)*(1-smoothStep(3.16,3.46,ly))*
-         (1-smoothStep(1.39,1.49,lz))*(.56+.44*Math.cos(2.166*lx));
-       red+=.54*room;green+=.183*room;blue+=.031*room;
+         (1-smoothStep(1.39,1.49,lz))*(.52+.48*Math.cos(2.166*lx));
+       red+=.64*room;green+=.237*room;blue+=.052*room;
      }
      if(signature.stack>.001 && mesh.tier){
       const lum=.26*red+.60*green+.14*blue;
@@ -3317,11 +3476,19 @@ function sectionPixel(rgba,pixel,tri,u,v,q,d,du,dv,dq) {
      if(mesh.tier===focusedTier){r+=(255-r)*.20;g+=(217-g)*.20;bb+=(137-bb)*.20;}
      else {const lum=(.22*r+.63*g+.15*bb)*.22;r+=(16.6+lum-r)*.79;g+=(33.15+lum-g)*.79;bb+=(40.8+lum-bb)*.79;}
     }
-    const paneAlpha=(glass?Math.min(.44,mesh.alpha+rim*.10)+.20*warmGlass+.27*litPane:mesh.alpha)*(mesh.isRoof?R.roofOpacity*signature.roofAlpha:1);
+    const paneAlpha=(glass?Math.min(.44,mesh.alpha+rim*.10)+.17*warmGlass+.21*litPane:mesh.alpha)*(mesh.isRoof?R.roofOpacity*signature.roofAlpha:1);
     const area=Math.abs((xx[b]-xx[a])*(yy[c]-yy[a])-(xx[c]-xx[a])*(yy[b]-yy[a]));if(area<.10)continue;
     const tr=[(zz[a]+zz[b]+zz[c])/3,xx[a],yy[a],xx[b],yy[b],xx[c],yy[c],`rgb(${r},${g},${bb})`,zz[a],zz[b],zz[c],r,g,bb,paneAlpha,meshID];
     if(signature.night>.001 && ny>.12 && (mesh.isBook || (!mesh.isRoof && Math.abs(ly-2.04)<.04))){
       tr.lightFacing=smoothStep(.12,.50,ny);
+    }
+    if(drawing.opacity>.001 && !mesh.isBook && !glass){
+      const da=drawingCoordinate(v,a,drawing.front);
+      const db=drawingCoordinate(v,b,drawing.front);
+      const dc=drawingCoordinate(v,c,drawing.front);
+      if(Math.max(da,db,dc)>-.42){
+        tr.drawing=[da/zz[a],db/zz[b],dc/zz[c],mesh.featureEdges[k/3]];
+      }
     }
     if(applySection) {
       const coordinate=mesh.sectionCoordinates, scan=signature.scanX;
@@ -3353,9 +3520,10 @@ function sectionPixel(rgba,pixel,tri,u,v,q,d,du,dv,dq) {
       if(tr.lightFacing) {
        const direct=projectWindow(x,y,z,tr.lightFacing);
        if(direct>0){
-        rgba[p]+=(255-rgba[p])*.99*direct;rgba[p+1]+=(255-rgba[p+1])*.79*direct;rgba[p+2]+=(255-rgba[p+2])*.36*direct;
+        rgba[p]+=(255-rgba[p])*.99*direct;rgba[p+1]+=(255-rgba[p+1])*.72*direct;rgba[p+2]+=(255-rgba[p+2])*.31*direct;
        }
       }
+      if(tr.drawing) drawingPixel(rgba,p,tr,u,v,q,z,du,dv,dq,drawing.opacity);
       if(tr.length>16) sectionPixel(rgba,p,tr,u,v,q,d,du,dv,dq);
      }
     }
@@ -3370,18 +3538,20 @@ function sectionPixel(rgba,pixel,tri,u,v,q,d,du,dv,dq) {
     const x0=Math.max(0,Math.floor(Math.min(ax,bx,cx))),x1=Math.min(w-1,Math.ceil(Math.max(ax,bx,cx))),y0=Math.max(0,Math.floor(Math.min(ay,by,cy))),y1=Math.min(h-1,Math.ceil(Math.max(ay,by,cy)));
     const iza=1/tr[8],izb=1/tr[9],izc=1/tr[10],ux=(by-cy)/den,uy=(cx-bx)/den,vx=(cy-ay)/den,vy=(ax-cx)/den;
     const du=Math.max(1e-6,Math.abs(ux)+Math.abs(uy)),dv=Math.max(1e-6,Math.abs(vx)+Math.abs(vy)),dq=Math.max(1e-6,Math.abs(ux+vx)+Math.abs(uy+vy));
-    const sectionColor=tr.length>16 ? [0,0,0] : null;
+    const hasSection=tr.length>16;
+    const faceColor=hasSection||tr.drawing ? [0,0,0] : null;
     for(let y=y0;y<=y1;y++){let u=ux*(x0+.5-cx)+uy*(y+.5-cy),v=vx*(x0+.5-cx)+vy*(y+.5-cy),idx=y*w+x0;
      for(let x=x0;x<=x1;x++,idx++,u+=ux,v+=vx){const q=1-u-v;if(u<-.00001||v<-.00001||q<-.00001)continue;const z=1/(u*iza+v*izb+q*izc);if(z>=depths[idx]-.00001)continue;
-      const d=sectionColor?z*(u*tr[16]+v*tr[17]+q*tr[18]):-10;
+      const d=hasSection?z*(u*tr[16]+v*tr[17]+q*tr[18]):-10;
       if(d>0) continue;
       if(lastPane[idx]===tr[15]&&Math.abs(lastPaneDepth[idx]-z)<.0001)continue;lastPane[idx]=tr[15];lastPaneDepth[idx]=z;
       const p=idx*4,sa=tr[14],da=rgba[p+3]/255,oa=sa+da*(1-sa);if(oa<.0001)continue;
       let r=tr[11],g=tr[12],b=tr[13];
-      if(sectionColor) {
-        sectionColor[0]=r;sectionColor[1]=g;sectionColor[2]=b;
-        sectionPixel(sectionColor,0,tr,u,v,q,d,du,dv,dq);
-        [r,g,b]=sectionColor;
+      if(faceColor) {
+        faceColor[0]=r;faceColor[1]=g;faceColor[2]=b;
+        if(tr.drawing) drawingPixel(faceColor,0,tr,u,v,q,z,du,dv,dq,drawing.opacity);
+        if(hasSection) sectionPixel(faceColor,0,tr,u,v,q,d,du,dv,dq);
+        [r,g,b]=faceColor;
       }
       rgba[p]=(r*sa+rgba[p]*da*(1-sa))/oa;rgba[p+1]=(g*sa+rgba[p+1]*da*(1-sa))/oa;rgba[p+2]=(b*sa+rgba[p+2]*da*(1-sa))/oa;rgba[p+3]=oa*255;
      }
@@ -3398,7 +3568,7 @@ function sectionPixel(rgba,pixel,tri,u,v,q,d,du,dv,dq) {
   if(standalone && !light && !blueprint && signature.night>.001){
    ctx.save();ctx.globalCompositeOperation='destination-over';ctx.globalAlpha=.94*signature.night;
    const sky=ctx.createRadialGradient(w*.53,h*.53,0,w*.50,h*.50,w*.66);
-   sky.addColorStop(0,'#202c37');sky.addColorStop(.30,'#101d30');sky.addColorStop(1,'#070c15');
+   sky.addColorStop(0,'#263448');sky.addColorStop(.30,'#172b41');sky.addColorStop(1,'#070c16');
    ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);ctx.restore();
   }
   if(labelsOn)projectHotspots();if(!hasPainted){$('loader').classList.add('hidden');hasPainted=true;}queueSceneFrame(render);
