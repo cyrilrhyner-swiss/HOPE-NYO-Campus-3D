@@ -13515,6 +13515,32 @@ v42RecoveryReady=true;v27SyncPhotoFlow();
  window.hopeV52ForestVisual={sourcePhotos:['p_0515_0025','p_0515_0029','p_0515_0047'],eastwardExpansion:1.5,unit:'m',status:'Approximate visual woodland and crop planting, not surveyed; existing buildings, fence, individual trees and paths are unchanged.'};
 })();
 
+// Existing Block B PV array: two rows of four, following November 2026 photos.
+// Module ratings, exact dimensions, roof position, and electrical layout remain unverified.
+{
+ const roof=meshes.find(m=>m.id==='EX-B-ROOF-SOFFIT'&&!m.hidden&&m.raw?.length);
+ if(roof){
+  const r=roof.raw;let x0=Infinity,x1=-Infinity,y0=Infinity,y1=Infinity;
+  for(let i=0;i<r.length;i+=6){x0=Math.min(x0,r[i]);x1=Math.max(x1,r[i]);}
+  for(let i=0;i<r.length;i+=6){if(Math.abs(r[i]-x0)<.015)y0=Math.min(y0,r[i+1]);if(Math.abs(r[i]-x1)<.015)y1=Math.min(y1,r[i+1]);}
+  const slope=(y1-y0)/(x1-x0), roofY=x=>y0+slope*(x-x0)+.12, y=x=>roofY(x)+.13, n=vNorm([-slope,1,0]);
+  const quad=(arr,xa,xb,za,zb,h=0)=>addQuad(arr,[xa,y(xa)+h,za],[xa,y(xa)+h,zb],[xb,y(xb)+h,zb],[xb,y(xb)+h,za],n);
+  const emit=(id,col,raw)=>{const m=pushRuntimeMesh(id,'existing',col,1,raw,true,false);m.v8Material=2;m.v14Building='B';return m;};
+  const rails=[],supports=[];
+  for(let row=0;row<2;row++)for(let col=0;col<4;col++){
+   const xa=16.10+row*2.36,xb=xa+2.24,za=20.00+col*1.19+(col>=2?.17:0),zb=za+1.12,id=`EX-B-SOLAR-PV-${row+1}-${col+1}`;
+   const frame=[],module=[],grid=[];quad(frame,xa,xb,za,zb);quad(module,xa+.025,xb-.025,za+.025,zb-.025,.006);
+   for(let k=1;k<6;k++){const z=za+.025+(zb-za-.05)*k/6;quad(grid,xa+.03,xb-.03,z-.004,z+.004,.010);}
+   for(let k=1;k<12;k++){const x=xa+.025+(xb-xa-.05)*k/12;quad(grid,x-.004,x+.004,za+.03,zb-.03,.011);}
+   emit(id+'-FRAME','#c8d2d5',frame);emit(id+'-MODULE','#12385f',module);emit(id+'-CELL-GRID','#7e9dae',grid);
+   for(const x of [xa+.38,xb-.38])for(const z of [za+.16,zb-.16])supports.push(...v17TubeRaw([[x,roofY(x),z],[x,y(x)-.01,z]],.023,6));
+  }
+  for(const x of [16.48,17.96,18.84,20.32])rails.push(...v17TubeRaw([[x,y(x)-.035,19.94],[x,y(x)-.035,24.92]],.026,6));
+  emit('EX-B-SOLAR-MOUNTING-RAILS','#b5c2c8',rails);emit('EX-B-SOLAR-RAISED-SUPPORTS','#aebdc4',supports);
+  window.hopeExistingPV=Object.freeze({building:'Block B',panels:8,wattsEach:null,capacityKwp:null,layout:'2 rows × 4 panels, photo-informed',status:'Eight modules visible in photos. Installed module rating, total capacity and roof position remain unverified. A January 2025 paid invoice lists four 540 W panels.'});
+ }
+}
+
 // V52: Block B teacher-room bulb and wall-side cabling from the October photos.
 // Exact cable routes and the identity of the small shelf devices are unverified.
 {
@@ -14332,10 +14358,10 @@ function hopeWindowPower(o){
  function setSupportInscription(name,company,on){
   // Paint directly onto the solid west end wall. The lettering is rasterised
   // into wall-aligned ink quads, so it remains attached as the camera moves.
-  const supporter=String(name||'').trim().slice(0,60),organisation=String(company||'').trim().slice(0,60);
+  const supporter=(String(name||'').trim()||'Your name').slice(0,60),organisation=(String(company||'').trim()||'Your company').slice(0,60);
   const lines=['Thank you for','your support!',...(supporter?[supporter]:[]),...(organisation?[organisation]:[])];
   const key=JSON.stringify([lines,on]);if(key===inscriptionKey)return;inscriptionKey=key;
-  if(!inscription){inscription=pushRuntimeMesh('CONSTRUCTION-HANDWRITTEN-THANK-YOU','details','#171b18',1,[],false,false);inscription.hopeConstructionInscription=true;}
+  if(!inscription){inscription=pushRuntimeMesh('CONSTRUCTION-HANDWRITTEN-THANK-YOU','proposed','#171b18',1,[],false,false);inscription.hopeConstructionInscription=true;inscription.v33PlanVariant='B';}
   const canvas=document.createElement('canvas');canvas.width=1120;canvas.height=448;
   const ctx=canvas.getContext('2d'),raw=[];
   if(ctx&&on){
@@ -14349,9 +14375,16 @@ function hopeWindowPower(o){
    // A small, uneven hand-drawn flourish beneath a named supporter.
    if(supporter){ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(387,lines.length===3?390:328);ctx.quadraticCurveTo(554,lines.length===3?405:346,730,lines.length===3?386:326);ctx.stroke();}
    const pixels=ctx.getImageData?.(0,0,1120,448)?.data;
-   if(pixels)for(let y=0;y<448;y+=4)for(let x=0;x<1120;x+=4)if(pixels[(y*1120+x)*4+3]>100){
-    const z=9.60-x/1120*7.50,yy=3.15-y/448*2.45;
-    addQuad(raw,[25.992,yy,z],[25.992,yy-.022,z],[25.992,yy-.022,z-.027],[25.992,yy,z-.027],[-1,0,0]);
+   // Merge consecutive ink pixels into one wall quad per horizontal run.
+   // This preserves the lettering while avoiding thousands of tiny meshes.
+   if(pixels)for(let y=0;y<448;y+=4){
+    let x=0;while(x<1120){
+     while(x<1120&&pixels[(y*1120+x)*4+3]<=100)x+=4;
+     if(x>=1120)break;const start=x;
+     while(x<1120&&pixels[(y*1120+x)*4+3]>100)x+=4;
+     const z0=9.60-start/1120*7.50,z1=9.60-x/1120*7.50,yy=3.15-y/448*2.45;
+     addQuad(raw,[25.992,yy,z0],[25.992,yy-.022,z0],[25.992,yy-.022,z1],[25.992,yy,z1],[-1,0,0]);
+    }
    }
   }
   inscription.raw=new Float32Array(raw);inscription.n=raw.length/6;delete inscription.v8Bounds;delete inscription.faces;
@@ -14376,7 +14409,7 @@ function hopeWindowPower(o){
  function isPhysicalRoofInstalled(o){return !enabled||!member(o)||progress>=100||progress>=reveal[group(o)];}
  function refreshPhysicalRain(){const key=!enabled||progress>=100?'complete':Object.keys(reveal).map(g=>progress>=reveal[g]?1:0).join('');if(key!==rainRoofKey){rainRoofKey=key;window.HopeRainModel?.refreshWeather?.();}}
  canRender=function(o){
-  if(o.hopeConstructionInscription)return enabled&&progress>=100&&beforeCanRender(o);
+  if(o.hopeConstructionInscription)return state.proposed&&(!enabled||progress>=100)&&beforeCanRender(o);
   if(o.hopeConstructionTemporary){const t=o.hopeConstructionTemporary;return enabled&&progress>=t.start&&progress<t.end&&beforeCanRender(o);}
   // The blue A/B catchment runs belong to the new roof, although the rain
   // renderer stores them under tanks. Filter presentation only; its event
@@ -14415,6 +14448,7 @@ function hopeWindowPower(o){
    stopMovement();v15SyncFields();updateNavReadout(true);return redraw();
   }finally{transitioning=false;notify();}
  }
+ setSupportInscription('','',true);
  window.hopeConstructionTimeline=Object.freeze({get,open,close,setSupportInscription,projectSupportAnchor:()=>screenPoint([25.8,2.65,5.8]),setProgress(value){value=Number(value);if(!Number.isFinite(value))return get();const was=progress;progress=Math.max(0,Math.min(100,value));if(enabled&&was<100&&progress===100&&cameraPreset==='aerial')return setCamera('graffiti');return enabled?redraw():notify();},setCutaway(value){cutaway=!!value;return enabled?redraw():notify();},setCamera,getCutHeight,isPhysicalRoofInstalled,getShadowKey:()=>enabled?progress.toFixed(3)+':'+cutaway:'',getMeshPhase:id=>{const o=meshes.find(m=>m.id===id);return o&&member(o)?group(o):null;},subscribe(fn){if(typeof fn!=='function')return()=>{};subscribers.add(fn);return()=>subscribers.delete(fn);}});
 })();
 
@@ -15036,9 +15070,9 @@ window.hopeCampusNavigation={
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-photo-review-v121.js"></script>
 <script defer src="assets/hope-geo-reference.js"></script>
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-solar-math.js"></script>
-<script type="application/x-hope-lazy" data-hope-src="assets/hope-sun-simulation-v126.js"></script>
+<script type="application/x-hope-lazy" data-hope-src="assets/hope-sun-simulation-v140.js"></script>
 <script defer src="assets/hope-simulation-sessions.js"></script>
-<script type="application/x-hope-lazy" data-hope-src="assets/hope-construction-timeline-v127.js"></script>
+<script type="application/x-hope-lazy" data-hope-src="assets/hope-construction-timeline-v142.js"></script>
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-evacuation-v129.js"></script>
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-living-school-v129.js"></script>
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-airflow-co2-v124.js"></script>
@@ -15075,7 +15109,7 @@ window.hopeCampusNavigation={
 <link rel="stylesheet" href="assets/hope-simple-viewer-v134.css?rev=137">
 <script defer src="assets/hope-simple-viewer-v134.js?rev=138"></script>
 <link rel="stylesheet" href="assets/hope-building-info-v136.css">
-<script defer src="assets/hope-building-info-v136.js"></script>
+<script defer src="assets/hope-building-info-v140.js"></script>
 <link rel="stylesheet" href="assets/hope-walk-map-v136.css">
 <script defer src="assets/hope-walk-map-v136.js"></script>
 </body></html>
