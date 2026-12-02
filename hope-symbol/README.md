@@ -1,14 +1,14 @@
-# HOPE 3D Symbol — V9.3
+# HOPE 3D Symbol — V9.4
 
-An interactive school-on-a-book logo for Help Organization Pro Education. The 14-second opening film brings Ngarama onto the book, assembles the school and follows the scene from sunlight to lit classrooms. Use **Simulations** for rainwater, ventilation, sunlight, solar energy and school life. **Explore** opens the 42-second tour and the individual architectural views.
+An interactive model of the planned three-classroom extension in Ngarama, Rwanda. The school assembles on an open book. The 20-second opening film passes through ventilation, daylight and rain. Select **Airflow** or **Rain** for a closer look, or open **Simulations** to choose another demonstration.
 
 ## Sun, rain and ventilation
 
 **Sun & rooflights** starts with an oblique view of all three rooms. **Roof cutaway** switches the opaque parts of the roof between a ghosted display and their ordinary appearance. Their physical positions still determine where the sun reaches the interior. In a classroom, **Look at rooflight** frames the overhead pane and the desks. **Desk view** restores the closer view. The three openings use the original glass geometry. The light patch moves across desks, floor and walls with the direction of the sun, with soft edges for the frosted glazing.
 
-**Rainwater tank** frames the ribbed tank on the east side. Water follows the main roof and veranda canopy to their respective eaves and drainpipes. A sight glass shows the water level rising. The tank is an illustrative accessory attached to the veranda. **Airflow** shows separate paths through the windows, doors and permanent high-level vents. Operate **Windows** and **Doors** independently to compare all four configurations.
+**Rain** opens the campus water view. RT-01 stands beside the entrance fence at the office end of existing Block B. RT-02 stands beside the former kitchen and storage building. RT-03 stands at the garden end of existing Block A. The tank positions follow the campus model. In the preferred drainage proposal, the extension’s veranda feeds RT-01 and its main roof feeds RT-02. Dashed lines show these proposed connections. Select a tank for its modelled fill level during the example 12 mm storm. The connection routes still require confirmation on site. **Airflow** shows the paths through windows, doors and permanent high-level vents. Operate **Windows** and **Doors** independently to compare all four configurations.
 
-The same simulation chooser is available inside the rooms and on the small phone header. Direct links use `?simulation=sun`, `air`, `rain`, `energy` or `people` as the simulation parameter. Starting sun or ventilation from inside a room keeps the visitor in that room. Rainwater opens on the tank outside. Playback continues as the visitor rotates, pans or zooms.
+The simulation chooser is available inside a classroom and in the phone interface. Direct links accept `?simulation=sun`, `?simulation=air`, `?simulation=rain`, `?simulation=energy` or `?simulation=people`. Starting sunlight or ventilation indoors keeps the visitor in that room. Rain and solar energy open their campus views. The simulation clock keeps running while the visitor rotates, pans or zooms.
 
 ## Step inside a classroom
 
@@ -20,6 +20,8 @@ On a phone, the opening view shows the whole school on its book. **Step inside**
 
 Open `index.html` directly in a modern browser. The standalone file works offline and starts with the short film. Narrow phone views start with the book and the tap-to-enter opening. German is the default language. Add `?lang=en`, `?lang=fr` or `?lang=es` for English, French or Spanish. Use `?lang=en&mode=explore` to open the full tour directly. In the viewer, **Short film** and **Full tour · 42 s** switch between the two sequences.
 
+Choose **More campus simulations** in the simulation menu for the full campus tools, including construction, evacuation and the classroom CO₂ model. This action opens the published campus in the same language and requires internet access.
+
 The **Ansichten** menu appears as **Explore** in English. It also contains the pointer-lighting toggle.
 
 | View | What happens |
@@ -29,16 +31,16 @@ The **Ansichten** menu appears as **Explore** in English. It also contains the p
 | Classrooms | The roof lifts for a quiet view of the interior. |
 | Airflow | Cyan traces follow the real window, door and upper vent openings. The window and door controls operate independently. The fixed vents remain open in every configuration. |
 | Sunlight | A moving sun projects light through one frosted rooflight per classroom. Its path and the patches inside are synchronized in WebGL2 and Canvas. |
-| Solar energy | Four illustrated blue panels collect light. Energy packets travel from the roof towards the three classrooms, whose lights rise as the packets arrive. |
-| Rainwater | Rain stops at the roof surfaces. Runoff follows the two roof slopes into gutters and downpipes at opposite eaves, filling a ribbed tank with a visible level gauge. |
+| Solar energy | The campus view shows the photo-informed array on existing Block B. The planned extension has three rooflights. |
+| Rainwater | The short film shows rain hitting the new roofs. The selectable campus view puts RT-01, RT-02 and RT-03 in context beside their buildings. |
 | School life | Twelve illustrated pupils walk through the three front classroom doors and gather on the veranda. |
 | Dusk | The classroom lights switch on and window grilles cast their patterns across the pages. |
 
 The complete tour keeps progressing while you rotate, pan, pinch or zoom the model, including its movement after you release a drag. Selecting a simulation holds the building at that scene while its effects keep animating during camera movement. Only deliberate Pause or timeline/inspection actions stop playback. Use **Full tour · 42 s** to return to the complete sequence.
 
-**Centre the view** restores the camera by the shortest rotation without changing the selected scene, simulation time, window state or playback. The same action is available through `R` and double-click. Airflow has moving twin filaments and tapered bright tails; sunlight crosses the rooflights and interior surfaces; rain creates roof-plane impact rings, runoff trails, downpipe packets and tank ripples. Pupils turn and greet each other after arriving. Jade and blue reflections move across the finished book and roof surfaces throughout the tour and while a selected simulation plays. A small caption names the current chapter, and the menu highlights it as the tour progresses.
+**Centre the view** restores the camera by the shortest rotation without changing playback. Use `R` or double-click for the same action. Airflow filaments follow changes to the openings. The sun moves across the rooflights and the interior surfaces. Rain droplets strike the roofs. Pupils turn and greet each other on the veranda. A caption names the current chapter, and the menu follows the tour.
 
-The solar chapter uses a six-second repeating sequence. Cyan charge sweeps cross four panel cell grids, then bright packets follow an exterior feed towards the classrooms. Each room warms as its packet arrives. A slightly darker setting makes the energy-to-light sequence visible while retaining the school’s architectural detail.
+The campus solar scene models the two rows of four modules visible on Block B in the campus reference. Their precise placement and electrical ratings require site confirmation. The windows and rooflights of the extension receive daylight directly from the moving sun.
 
 Drag the timeline to hold any moment of the current sequence. Its arrow keys move the playhead, and Home and End go to its ends. Drag the model to orbit, Shift-drag to pan, or use the wheel or a two-finger pinch to zoom. In the website embed, a horizontal swipe orbits the model and a vertical swipe scrolls the surrounding page. The standalone file captures touch orbit in both directions. Double-click or press `R` to centre the view without rewinding. Press Space to pause or resume.
 
@@ -63,16 +65,16 @@ Inside a classroom, **Explore Ngarama** opens the full campus in the selected la
 
 ## About the demonstrations
 
-The five chapters adapt the ventilation, sun, solar-energy, rainwater and pupil-movement ideas in the HOPE campus model. Their timing and visual paths are designed for this miniature logo. The source reviewed for these adaptations was the V308 GitHub export, commit `5df23f84`. [HOPE campus source](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D)
+The existing-block footprints, tank positions, solar array and new classroom rooflight geometry were checked against the 2 December 2026 campus viewer (V317) and its reviewed GitHub export. The preferred drainage proposal uses the campus model’s option A. RT-02’s location incorporates the founder’s correction by the former kitchen. [Campus source](../site/dist/index.html) · [Interactive campus](https://hope-nyo-campus-3d.cyrilrhyner.chatgpt.site/?lang=de&view=extension)
 
-The logo’s airflow curves illustrate movement through openings. It displays no calculated CO₂ readings. The sun follows an artistic arc in the logo’s coordinate system. The four solar panels, their placement, the electrical route and the classroom-light sequence are illustrative; they do not represent a final installation layout, wiring design or predicted energy output. The panels follow the existing roof surface and remain clear of the three rooflights. The small tank and its filling sequence illustrate roof drainage. The twelve pupils are an illustrative group and their movement has presentation timing. These scenes provide a visual introduction to the full campus simulations.
+The logo illustrates natural air movement, the sun path and water collection. Air speeds, flow rates, water levels and sun timing in the animation serve the presentation. The visualisation supplies no measured CO₂ or electrical output. School life shows an illustrative group of twelve pupils.
 
 The Rwanda outline uses Natural Earth’s public-domain 1:50 million country boundaries. The seven inset terraces above the base are an artistic interpretation. The marker uses GeoNames’ town coordinates for Ngarama, 1.544° S and 30.2425° E. [Natural Earth](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/) · [GeoNames](https://www.geonames.org/202987/ngarama.html)
 
 ## V9 changes from V8
 
-- The short film has its own choreography, camera offsets and 14-second playhead. The original 42-second tour has its own timing. Assembly, classroom inspection and the five individual simulations retain their measured model references and existing paths.
-- During the short film the Rwanda map unfolds from a hinge on the book’s left page. A pulse marks Ngarama before the map folds back into the paper. The assembly briefly becomes an architectural drawing of the original mesh. A narrow sweep travels from west to east, restoring the materials across the rooflights, walls and desks before the solar sequence. At dusk the three classrooms light up from west to east. Light reaches their frosted rooflights and spills through the window grilles onto the book. The camera choreography layers over user orbit, pan and zoom. Its clock is independent of camera input.
+- The short film has its own choreography and camera offsets. The full tour runs for 42 seconds. Assembly and classroom inspection use the original geometry.
+- The Rwanda map unfolds from the binding and marks Ngarama. An architectural drawing resolves into the materials of the original school, then the film shows air, sunlight and rainfall. At dusk, light reaches the frosted rooflights and spills through the window grilles onto the book. Camera motion and input are independent of playback.
 - WebGL2 rendering uses directional daylight, reflected skylight, softer shadow sampling, less opaque daytime glazing, subtle page grain and stronger contact under the spine. The Canvas fallback keeps its simpler lighting and shares the same choreography and simulation controls.
 - The depth pass reuses its shadow map when the assets and key light hold position. Canvas reuses per-mesh projection and raster buffers. High-density touch displays use a 1.2 device pixel ratio cap in WebGL2. During sustained slow frames, WebGL2 temporarily lowers its drawing resolution. A settled, paused view returns to full detail. Use the URL parameter `quality=full` to keep full detail throughout playback. The final embedded HTML remains a single offline file.
 - The menu and timeline are available in German, English, French and Spanish. Simulation captions identify the visuals as illustrations. Reduced-motion clients start paused and users can toggle pointer lighting independently.
@@ -91,7 +93,7 @@ python hope-symbol/verify.py
 
 Use `--chromium /path/to/chromium` to test with an existing Chromium executable. The script launches an ephemeral local server for the sandboxed mobile embed tests. It exercises real rendering and asserts mode selection, camera gestures during playback, Pause, recentring, independent window and door states, timeline seeking, reduced motion, offscreen suspension, the document visibility handler and the two loop seams.
 
-V9.3 checks compare rendered frames at different sun positions in all three rooms, track the tank sight glass through its fill cycle, and exercise every combination of window and door openings in both rendering engines.
+The regression checks cover moving daylight in each of the three rooms, the four combinations of door and window states, the opening film’s air and rain effects, tank placement, campus drainage and the location of the solar array.
 
 Each V9.2 classroom was tested through its window and chalkboard in both renderers. The phone checks cover a small embedded poster, expansion into a page-level dialog, a pinch during the classroom journey, and return to the book.
 

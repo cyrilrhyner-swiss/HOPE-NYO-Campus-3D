@@ -76,6 +76,21 @@ def wait_for_motion(view, before):
     return after
 
 
+def seek_compact_chapter(view, kind):
+    slider = view.locator("#timeline")
+    point = slider.evaluate("""(el, kind) => {
+        const active=[];
+        for(let t=0; t<introSeconds; t+=.05) if(introEffects(t)[kind]>=.65)active.push(t);
+        if(!active.length) return null;
+        const time=active[Math.floor(active.length/2)], rect=el.getBoundingClientRect();
+        const padding=parseFloat(getComputedStyle(el).paddingLeft)+5.5;
+        return {x:padding+(rect.width-2*padding)*time/Number(el.max),y:rect.height/2};
+    }""",kind)
+    assert point, f"No {kind} chapter in compact playback"
+    slider.click(position=point)
+    assert view.evaluate("k => simulationMode === null && simulationState()[k] > .6",kind)
+
+
 def verify_desktop(browser, url, fallback):
     page = browser.new_page(viewport={"width": 640, "height": 420})
     errors = []
@@ -87,7 +102,7 @@ def verify_desktop(browser, url, fallback):
     ready(page)
     assert page.evaluate("!!gl") != fallback
     assert page.evaluate("canvas.toDataURL().length") > 5000
-    assert page.locator("#timeline").get_attribute("max") == "14"
+    assert page.locator("#timeline").get_attribute("max") == str(page.evaluate("introSeconds"))
     page.mouse.move(208, 148)
     page.mouse.down()
     before = state(page)
@@ -101,11 +116,15 @@ def verify_desktop(browser, url, fallback):
       canvas.dispatchEvent(new PointerEvent('pointermove', point));
       const yaw = renderer.targetYaw;
       canvas.dispatchEvent(new PointerEvent('pointerup', point));
-      return {yaw, coastUntil};
+      // Sample the first normal integration step inside the 3.5 s coast window.
+      // On software GL, another browser process can delay the next RAF past it.
+      const coast=coastUntil;
+      advanceMotion(1/60,performance.now()+1000/60);
+      return {yaw, coast, nextYaw:renderer.targetYaw};
     }""")
     page.mouse.up()
-    inertia = wait_for_motion(page, after)
-    assert release["coastUntil"] and inertia["yaw"] != release["yaw"]
+    assert release["coast"] and release["nextYaw"] != release["yaw"], release
+    wait_for_motion(page, after)
     choose(page, "tour")
     assert page.locator("#timeline").get_attribute("max") == "42"
 
@@ -126,6 +145,34 @@ def verify_desktop(browser, url, fallback):
         zoomed = wait_for_motion(page, after)
         assert zoomed["zoom"] < after["zoom"]
         assert_running(after, zoomed)
+
+    # Replay both compact weather chapters from the real timeline while dragging.
+    choose(page, "intro-mode")
+    for kind in ("air", "rain"):
+        seek_compact_chapter(page,kind)
+        page.mouse.move(247, 171)
+        page.mouse.down()
+        before = state(page)
+        # Sample inside the browser during the held drag. On fast fallback
+        # frames the chapter can end before a subsequent automation round trip.
+        page.evaluate("""k => {
+            const start=groupMotionTime;
+            window.weatherDuringDrag=null;
+            function observe() {
+                if(isSpin && renderer.dragging && groupMotionTime>start){
+                    window.weatherDuringDrag={effect:simulationState()[k],time:groupMotionTime};
+                }else requestAnimationFrame(observe);
+            }
+            requestAnimationFrame(observe);
+        }""", kind)
+        page.locator("#playback").press("Enter")
+        page.mouse.move(266, 176, steps=2)
+        observed = page.wait_for_function("weatherDuringDrag", timeout=10000).json_value()
+        after = wait_for_motion(page, before)
+        page.mouse.up()
+        assert after["scene"] is None and after["yaw"] != before["yaw"]
+        assert after["sequence"] == "compact" and observed["effect"] > .1, (kind, observed)
+    choose(page, "sim-people")
 
     # Reverse the new camera move before arrival while the selected simulation runs.
     choose(page, "enter-room-0")
@@ -168,7 +215,7 @@ def verify_desktop(browser, url, fallback):
     page.locator("#timeline").press("Home")
     assert state(page)["time"] == 0
     choose(page, "intro-mode")
-    assert page.locator("#timeline").get_attribute("max") == "14"
+    assert page.locator("#timeline").get_attribute("max") == str(page.evaluate("introSeconds"))
     page.evaluate("""() => {
       holdAt(duration()-.15);
       document.querySelector('#playback').click();
@@ -434,6 +481,181 @@ def verify_rooflight(page):
     assert samples[0]["x"] - samples[1]["x"] > 10, samples
 
 
+def effect_pixels(view, effect):
+    """Compare composited pixels with and without a single effect at equal time."""
+    return view.evaluate("""effect => {
+        const thumb = document.createElement('canvas');
+        thumb.width=168; thumb.height=112;
+        const ctx=thumb.getContext('2d', {willReadFrequently:true});
+        function frame() {
+            queuedDraw(performance.now());
+            ctx.clearRect(0,0,168,112);
+            ctx.drawImage(canvas,0,0,168,112);
+            return ctx.getImageData(0,0,168,112).data;
+        }
+        const original=window[effect];
+        if(typeof original!=='function') throw Error(effect);
+        let base;
+        try {
+            window[effect]=()=>{};
+            base=frame();
+        } finally {window[effect]=original;}
+        const active=frame(); let count=0;
+        for(let i=0; i<active.length; i+=4){
+            const delta=Math.abs(active[i]-base[i])+Math.abs(active[i+1]-base[i+1])
+                +Math.abs(active[i+2]-base[i+2]);
+            if(delta>18)count++;
+        }
+        return count;
+    }""", effect)
+
+
+def verify_compact_weather(view):
+    # Seek the real compact playhead at the midpoint of each weather chapter.
+    assert view.evaluate("""() => sequence === 'compact' && simulationMode === null &&
+        !campusSceneVisible() && (!renderer.parts || renderer.parts.every(p=>
+            !/^Rainwater (ribbed tank|sight window|pad|roof gutters)$/i.test(p.name)))""")
+    for kind,effect in (("air","appendAirflow"),("rain","appendRain")):
+        seek_compact_chapter(view,kind)
+        changed = effect_pixels(view,effect)
+        assert changed >= 12, (kind, changed)
+
+
+def verify_simulations_link(page, view, touch=False):
+    # Intercept only the destination response. Chromium still has to open an
+    # actual new tab using the keyboard or touch in the sandboxed iframe.
+    origin = "https://hope-nyo-campus-3d.cyrilrhyner.chatgpt.site/"
+    ctx = page.context
+    lang = view.locator("html").get_attribute("lang")
+    pattern = origin+"**"
+    def accepted(route):
+        route.fulfill(status=200, content_type="text/html", body="Campus navigation test")
+    ctx.route(pattern, accepted)
+    try:
+        toggle = view.locator("#simulation-toggle")
+        link = view.locator("#simulation-campus-link")
+        if touch:
+            toggle.tap()
+        else:
+            toggle.press("ArrowDown")
+            view.locator("#select-rain").press("End")
+            assert link.evaluate("a=>a===document.activeElement")
+        with ctx.expect_page() as new_tab:
+            if touch:
+                link.tap()
+            else:
+                link.press("Enter")
+        tab = new_tab.value
+        tab.wait_for_url(origin+"**")
+        query = parse_qs(urlsplit(tab.url).query)
+        assert query.get("lang")==[lang] and query.get("view")==["extension"]
+        assert query.get("simulations")==["1"]
+        tab.close()
+    finally:
+        ctx.unroute(pattern, accepted)
+
+
+def verify_campus_pv(page):
+    # The campus mesh IDs and plan bounds are registered on existing Block B.
+    # No PV geometry belongs to the proposed three-classroom school's GLB.
+    assert page.evaluate("""() => readStudioParts(MODEL_BLOCK).every(part =>
+        !/solar|photovoltaic|(?:^|-)PV(?:-|$)/i.test(part.name))""")
+    assert page.evaluate("""() => {
+        for(let t=0; t<introSeconds; t+=.25) if(introEffects(t).energy > .001) return false;
+        for(let t=0; t<tourSeconds; t+=.25) if(simulationTour(t).energy > .001) return false;
+        const marks=[];
+        appendCampusSolar({line:(...p)=>marks.push(p),dot:(...p)=>marks.push(p)}, {energy:1,energyTime:1.3});
+        return marks.length===0;
+    }""")
+    choose_simulation(page, "energy")
+    frame_sample(page)
+    assert effect_pixels(page,"appendCampusSolar") >= 4
+    assert page.evaluate("""() => {
+        const lines=[], groups=[];
+        appendCampusSolar({line:(a,b,c,alpha,w,g)=>{lines.push([a,b]);groups.push(g);},
+                           dot:(p,c,a,r,g)=>groups.push(g)}, {...simulationState(),energyTime:1.3});
+        if (!groups.length || groups.some(g=>g!=='campus')) return false;
+        for(let row=0;row<2;row++) for(let col=0;col<4;col++){
+            const x=16.10+2.36*row, z=20+1.19*col+(col>=2?.17:0);
+            // Each visible sweep traverses a pane in the verified two-by-four array.
+            const near=campusPoint(x,4.3,z), far=campusPoint(x+2.24,4.3,z+1.12);
+            const mesh=campusParts().find(p=>p.name===`EX-B-SOLAR-PV-${row+1}-${col+1}-MODULE`);
+            if(!mesh || [0,2].some(i=>Math.abs(mesh.center[i]-(near[i]+far[i])/2)>.005))return false;
+            const inPane=p=>[0,2].every(i=>
+                p[i]>=Math.min(near[i],far[i])-.001 && p[i]<=Math.max(near[i],far[i])+.001);
+            if(!lines.some(pair=>pair.every(inPane)))return false;
+        }
+        return true;
+    }""")
+
+
+def verify_campus_rain(page):
+    assert page.evaluate("campusRainVisible()")
+    expected_tanks = {
+        "RT01": [18.141396, 4.77],   # Block B office and entrance
+        "RT02": [50.783709, 3.70],   # former kitchen and storage
+        "RT03": [55.733709, 39.90],  # Block A office at the garden end
+    }
+    tanks = page.evaluate("""() => Object.fromEntries(
+        campusWaterData.tanks.map(t=>[t.id,[t.x,t.z]]))""")
+    assert set(tanks) == set(expected_tanks), tanks
+    assert page.evaluate("""sites => {
+        const shells=campusParts().filter(part=>part.name.includes('FAST-MOULDED-TANK'));
+        if(shells.length!==Object.keys(sites).length)return false;
+        return Object.entries(sites).every(([id,[x,z]])=>{
+            const mesh=shells.find(p=>p.name===`HOPE-PHOTO-${id}-FAST-MOULDED-TANK`);
+            const center=campusPoint(x,0,z);
+            return mesh && [0,2].every(i=>Math.abs(mesh.center[i]-center[i])<.005);
+        });
+    }""",expected_tanks)
+    for tank, site in expected_tanks.items():
+        assert all(abs(v-e)<.002 for v,e in zip(tanks[tank],site)), (tank,tanks[tank])
+    routes = page.evaluate("""() => campusWaterData.routes.map(r=>({
+        id:r.id, tank:r.tank, kind:r.kind, end:r.points.at(-1)
+    }))""")
+    proposed = {r["id"]:r for r in routes if r["kind"]=="proposal"}
+    assert {k:v["tank"] for k,v in proposed.items()} == {
+        "A-main-candidate":"RT02", "A-veranda-candidate":"RT01",
+    }, proposed
+    for route in proposed.values():
+        end = route["end"]
+        x,z = expected_tanks[route["tank"]]
+        assert (end[0]-x)**2 + (end[2]-z)**2 < 1.21, route
+    sources = {r["id"]:r["tank"] for r in routes if r["kind"]=="existing"}
+    assert sources["EX-B-RAIN-GUTTERS"] == "RT01"
+    assert sources["V17-RT02-ANNEX-ROOF-COLLECTOR"] == "RT02"
+    assert sources["V50-RT03-ROOF-TO-TANK-COLLECTOR"] == "RT03"
+    labels = [page.locator(f"#rain-tank-{tank}") for tank in expected_tanks]
+    for label in labels:
+        label.wait_for(state="visible")
+    overview = frame_sample(page)
+    assert effect_pixels(page,"appendCampusRain") >= 25
+    for i,tank in enumerate(expected_tanks):
+        # Use keyboard on the office tank and a pointer on the other two.
+        if i==0:
+            labels[i].press("Enter")
+        else:
+            labels[i].click()
+        page.wait_for_function("id => campusFocus === id",arg=tank)
+        detail = page.locator("#rain-detail")
+        assert detail.is_visible()
+        assert tank in detail.inner_text().replace("-","").replace("‑","")
+        focused = frame_sample(page)
+        assert sum(abs(a-b) for a,b in zip(overview,focused)) > 2000, tank
+        readings = []
+        for clock in (.4, 8):
+            expected = page.evaluate("""([id,t])=>{
+                simulationTime=t;queuedDraw(performance.now());
+                return 100*campusTankFill(campusWaterData.tanks.find(s=>s.id===id),t);
+            }""",[tank,clock])
+            shown = detail.locator(".water-bar i").evaluate("i=>parseFloat(i.style.width)")
+            assert abs(shown-expected)<.02 and 0<=shown<=100, (tank,shown,expected)
+            readings.append(shown)
+        assert readings[1] > readings[0], (tank, readings)
+        page.locator("#rain-overview").click()
+        page.wait_for_function("!campusFocus")
+
+
 def verify_science(browser, url, fallback):
     page = browser.new_page(viewport={"width": 600, "height": 400}, reduced_motion="reduce")
     if fallback:
@@ -443,6 +665,16 @@ def verify_science(browser, url, fallback):
     page.goto(f"{url}/index.html?lang=en&quality=full")
     ready(page)
     assert page.evaluate("!!gl") != fallback
+    assert page.locator("#quick-air").is_visible() and page.locator("#quick-rain").is_visible()
+    verify_compact_weather(page)
+    page.locator("#quick-air").press("Enter")
+    page.wait_for_function("simulationMode === 'air'")
+    choose(page, "intro-mode")
+    page.locator("#quick-rain").click()
+    page.wait_for_function("campusRainVisible()")
+    choose(page, "intro-mode")
+    verify_simulations_link(page, page)
+    verify_campus_pv(page)
     choose_simulation(page, "sun")
     cutaway = page.locator("#sun-roof-view")
     assert cutaway.get_attribute("aria-pressed") == "true"
@@ -510,42 +742,7 @@ def verify_science(browser, url, fallback):
         assert flows[1, 1] > flows[state_pair] > flows[0, 0] > 0, flows
     choose_simulation(page, "rain")
     page.wait_for_function("simulationMode === 'rain' && !isClassroomActive()")
-    assert page.evaluate("""() => {
-        prepareWeatherPaths();
-        const streams = weatherStreams.map(stream => stream.path.points);
-        const lid = rainwaterHardware().find(part => part.name.includes('lid'));
-        const shell = rainwaterHardware().find(part => part.name.includes('ribbed tank'));
-        const top = Math.max(...lid.v.filter((_, i) => i%3 === 1));
-        const radius = Math.max(...shell.v.filter((_, i) => i%3 === 0)) - rainTank.x;
-        return streams.some(p => p.at(-1)[2] < p[0][2]) && streams.some(p => p.at(-1)[2] > p[0][2]) &&
-            streams.every(p => p.every((point,i) => !i || point[1] <= p[i-1][1]+.001)) &&
-            rainGutters.length === 2 && rainGutters.every(g => {
-                const end = g.feeder.at(-1);
-                return end[1] < g.outlet[1] && end[1] >= top - .02 && end[1] <= top + .06 &&
-                       Math.hypot(end[0]-rainTank.x, end[2]-rainTank.z) < radius;
-            });
-    }""")
-    # Hold camera, precipitation and simulation clock fixed. The changed pixels
-    # must belong to a small rising sight gauge, rather than moving raindrops.
-    page.evaluate("""() => {
-        simulationTime=6; window.realTankLevel=rainwaterLevel;
-        rainwaterLevel=() => window.realTankLevel(.45);
-        queuedDraw(performance.now());
-    }""")
-    try:
-        low = frame_sample(page, 160, 104)
-    finally:
-        page.evaluate("""() => {
-            rainwaterLevel=window.realTankLevel; delete window.realTankLevel;
-            queuedDraw(performance.now());
-        }""")
-    high = frame_sample(page, 160, 104)
-    assert page.evaluate("rainwaterLevel(6) > rainwaterLevel(.45)")
-    changed = [(p%160, p//160) for p in range(160*104)
-               if sum(abs(high[4*p+k] - low[4*p+k]) for k in (1,2)) > 20]
-    assert len(changed) >= 12, len(changed)
-    assert max(x for x,_ in changed) - min(x for x,_ in changed) < 35
-    assert max(y for _,y in changed) - min(y for _,y in changed) < 30
+    verify_campus_rain(page)
     assert not errors, errors
     page.close()
     print("PASS projected rooflight, classroom ventilation and roof drainage",
@@ -594,16 +791,31 @@ def verify_small_header(browser, url):
     assert choices.is_visible()
     for option in ("sun", "air", "rain", "energy", "people"):
         assert choices.locator(f"#select-{option}").is_visible()
-    frame.locator("#select-air").tap()
+    frame.locator("#simulation-toggle").tap()
+    frame.locator("#quick-air").tap()
     dialog.wait_for(state="visible")
     air = page.locator("#hope-logo-expanded").element_handle().content_frame()
     ready(air)
     air.wait_for_function("simulationMode === 'air'")
+    verify_simulations_link(page, air, touch=True)
     air.locator("#windows").tap()
     air.locator("#air-doors").tap()
     air.wait_for_function("simulationState().windows === 0 && simulationState().doors === 0")
     air.locator("#playback").tap()
     wait_for_motion(air, state(air))
+    page.keyboard.press("Escape")
+    dialog.wait_for(state="hidden")
+    frame.locator("#quick-rain").tap()
+    dialog.wait_for(state="visible")
+    rain = page.locator("#hope-logo-expanded").element_handle().content_frame()
+    ready(rain)
+    rain.wait_for_function("campusRainVisible()")
+    for tank in ("RT01", "RT02", "RT03"):
+        pin = rain.locator(f"#rain-tank-{tank}")
+        pin.wait_for(state="visible")
+        pin.tap()
+        rain.wait_for_function("tank=>campusFocus===tank",arg=tank)
+        rain.locator("#rain-overview").tap()
     ctx.close()
 
     # A restrictive third-party sandbox has no host listener. Its poster still
@@ -615,6 +827,7 @@ def verify_small_header(browser, url):
     frame.locator("#open-classroom-film").tap()
     frame.wait_for_function("isClassroomActive() && classroomJourney.progress > .1")
     frame.wait_for_function("classroomJourney.room === -1 && !isClassroomActive()", timeout=45000)
+    verify_compact_weather(frame)
     page.close()
     print("PASS full-book phone header, expanded reader, in-room pinch and sandbox fallback", flush=True)
 
