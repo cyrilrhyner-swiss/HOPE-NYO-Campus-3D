@@ -44,7 +44,12 @@ function fixture(query = '', saved = '', pageLabels = undefined) {
       const group = selector.match(/^script\[data-hope-group="(language(?:-es|-fr)?)"\]$/)?.[1];
       return group ? markers.find(marker => marker.getAttribute('data-hope-group') === group) : null;
     },
-    querySelectorAll: selector => selector.startsWith('script') ? markers : [link]
+    querySelectorAll: selector => {
+      if (selector.startsWith('script')) return markers;
+      if (selector === 'a[data-hope-language-link]') return [link];
+      if (selector === 'a[data-hope-donation-link]') return [donation];
+      return [];
+    }
   };
   const markers = ['de', 'fr', 'es'].map(lang => {
     const marker = new Element('script');
@@ -57,7 +62,10 @@ function fixture(query = '', saved = '', pageLabels = undefined) {
   const link = new Element('a');
   link.href = 'https://example.test/project.html?align=ref#photo';
   link.setAttribute('data-hope-language-link', '');
-  document.body.append(text, link);
+  const donation = new Element('a');
+  donation.href = 'https://www.hopeducation.org/en/#spenden';
+  donation.setAttribute('data-hope-donation-link', '');
+  document.body.append(text, link, donation);
   const window = {hopePageLabels: pageLabels, dispatchEvent() {}};
   const history = {replaceState: (_state, _title, url) => { location.href = url; }};
   const store = {getItem: () => saved, setItem: (_key, value) => { saved = value; }};
@@ -73,8 +81,18 @@ function fixture(query = '', saved = '', pageLabels = undefined) {
     vm.runInNewContext(fs.readFileSync(path.join(root, 'assets/hope-' + lang + '.js'), 'utf8'), context);
     script.onload();
   };
-  return {api, lastScript, succeed, text, document, link, location, group, saved: () => saved};
+  return {api, lastScript, succeed, text, document, link, donation, location, group, saved: () => saved};
 }
+
+test('official donation links follow all four languages and keep the donation anchor', async () => {
+  const f = fixture();
+  for (const [language, path] of [['de', '/'], ['fr', '/fr/'], ['es', '/es/'], ['en', '/en/']]) {
+    const choose = f.api.choose(language);
+    if (language !== 'en') f.succeed(language);
+    await choose;
+    assert.equal(f.donation.href, 'https://www.hopeducation.org' + path + '#spenden');
+  }
+});
 
 test('language links take precedence, use versioned or embedded catalogs and preserve camera state', async () => {
   const f = fixture('?align=abc&lang=es#camera', 'de');

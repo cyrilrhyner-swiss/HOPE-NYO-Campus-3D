@@ -9,7 +9,9 @@
  const constructionAt = existingHold + buildTitleHold;
  const constructionDuration = 8900;
  const builtAt = constructionAt + constructionDuration;
- const rainAt = builtAt + 1800;
+ const revealHold = 2800;
+ const nightAt = builtAt + revealHold;
+ const rainAt = nightAt + 1800;
  const sunAt = rainAt + 2300;
  const airflowAt = sunAt + 800;
  const airflowInsideAt = airflowAt + 1000;
@@ -18,7 +20,8 @@
  const finishAt = overviewAt + 900;
  const captions = {
   existing:{title:'NYO School today', detail:'Ngarama, Rwanda', start:0, duration:existingHold, scale:.08, grow:800, fade:400},
-  'build-title':{title:'Let’s build three more classrooms', detail:'HOPE extension · Proposed for 2027', start:existingHold, duration:buildTitleHold, scale:.86, grow:420, fade:340}
+  'build-title':{title:'Let’s build three more classrooms', detail:'HOPE extension · Proposed for 2027', start:existingHold, duration:buildTitleHold, scale:.86, grow:420, fade:340},
+  reveal:{title:'Three planned classrooms', detail:'138 planned places · 2027', start:builtAt, duration:revealHold, scale:.96, grow:220, fade:330}
  };
  const tracking = /^(?:utm_[a-z0-9_]+|fbclid|gclid|igsh)$/i;
  const viewChanges = [
@@ -42,7 +45,7 @@
  let started = false;
  let active = false;
  let skipButton;
- let caption, captionTitle, captionDetail;
+ let caption, captionTitle, captionDetail, proposalMarker;
  let firstCampusFrame = false;
  let startupFrames;
  let frame = null;
@@ -99,6 +102,7 @@
   }
   caption.setAttribute('data-phase', next);
   caption.hidden = !copy;
+  proposalMarker.hidden = true;
  }
 
  function paintCaption() {
@@ -109,7 +113,15 @@
   const time = elapsed - copy.start;
   const growth = Math.min(1, time / copy.grow);
   caption.style.scale = String(1 - (1 - copy.scale) * (1 - growth) ** 3);
-  caption.style.opacity = String(Math.min(1, time / (copy.grow * .6), (copy.duration - time) / copy.fade));
+  const opacity = String(Math.min(1, time / (copy.grow * .6), (copy.duration - time) / copy.fade));
+  caption.style.opacity = opacity;
+  if (phase !== 'reveal') return;
+  const point = root.hopeCampusNavigation.introProposalPoint?.();
+  proposalMarker.hidden = !point;
+  if (!point) return;
+  proposalMarker.style.left = point.x + 'px';
+  proposalMarker.style.top = point.y + 'px';
+  proposalMarker.style.opacity = opacity;
  }
 
  function end(complete, focus = false) {
@@ -131,6 +143,7 @@
   else root.hopeCampusNavigation.interruptIntroCamera?.({cancel:true});
   skipButton.remove();
   caption.remove();
+  proposalMarker.remove();
   root.HOPESimpleViewer?.sync?.();
   if (restoreFocus) doc.getElementById('hopeSchoolTourLaunch')?.focus({preventScroll:true});
   return true;
@@ -144,6 +157,7 @@
   if (time < existingHold) return 'existing';
   if (time < constructionAt) return 'build-title';
   if (time < builtAt) return 'construction';
+  if (time < nightAt) return 'reveal';
   if (time < rainAt) return 'night';
   if (time < sunAt) return 'rain';
   if (time < airflowAt) return 'sun';
@@ -171,7 +185,7 @@
     restore(life);
     returnCamera();
    }
-  } else if (built) {
+  } else if (built && next !== 'reveal') {
    activate(weather);
    if (next.startsWith('airflow')) {
     const ready = activate(airflow);
@@ -186,7 +200,7 @@
   const weather = root.HopeIntroWeather;
   const airflow = next.startsWith('airflow');
   if (next === 'construction') return scene().progress(100 * (elapsed - constructionAt) / constructionDuration);
-  if (next === 'night') weather?.sample(next, (elapsed - builtAt) / (rainAt - builtAt));
+  if (next === 'night') weather?.sample(next, (elapsed - nightAt) / (rainAt - nightAt));
   if (next === 'rain') weather?.sample(next, (elapsed - rainAt) / (sunAt - rainAt));
   if (next === 'sun' || airflow) weather?.sample('sun', (elapsed - sunAt) / (lifeAt - sunAt));
   if (airflow) root.HopeIntroAirflow?.sample((elapsed - airflowAt) / (lifeAt - airflowAt), delta);
@@ -237,7 +251,7 @@
     const delta = changed && !descending ? 0 : (elapsed - lastSample) / 1000;
     if (!sample(phase, delta)) { end(false); return; }
     lastSample = elapsed;
-    if (changed && (next === 'construction' || next === 'night')) root.HOPESimpleViewer?.sync?.();
+    if (changed && (next === 'construction' || next === 'reveal')) root.HOPESimpleViewer?.sync?.();
    }
   } catch (error) {
    root.console?.warn('Campus intro ended early.', error);
@@ -293,6 +307,11 @@
   caption.appendChild(captionTitle);
   caption.appendChild(captionDetail);
   main.appendChild(caption);
+  proposalMarker = doc.createElement('div');
+  proposalMarker.id = 'hopeIntroProposalMarker';
+  proposalMarker.hidden = true;
+  proposalMarker.setAttribute('aria-hidden', 'true');
+  main.appendChild(proposalMarker);
   root.HOPESimpleViewer?.sync?.();
   if (focusSkip) skipButton.focus({preventScroll:true});
   queue();

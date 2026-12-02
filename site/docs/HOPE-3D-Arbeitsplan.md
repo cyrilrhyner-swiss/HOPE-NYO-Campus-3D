@@ -4,6 +4,16 @@ Ziel ist ein möglichst originalgetreues Modell der bestehenden Schule in Ngaram
 
 ## Aktueller Stand
 
+**Version 317 · Runde 54.** Zwei bebilderte Messkarten zeigen am Haupttor und beim Vordach von Block A die vor Ort zu prüfenden Endpunkte. Die Karten sind direkt von den beiden Modellmarkierungen aus erreichbar.
+
+**Version 316 · Runde 53.** Die Infokarte der geplanten Klassenzimmer führt zu den Projektkosten und direkt zum Spendenabschnitt der offiziellen HOPE-Website. «Unser Ziel», die Kostenansicht und die Projektübersicht verwenden dasselbe Spendenziel in der gewählten Sprache.
+
+**Version 315 · Runde 52.** Sieben Markierungen öffnen ein passendes Originalfoto und den zugehörigen Blickwinkel. Der Fotozähler führt direkt zur Galerie dieses Orts. Der Haupteingang hat eine eigene Markierung am Tor.
+
+**Version 314 · Runde 51.** Auf schmalen Bildschirmen erscheint eine 2D-Vorschau mit zwei aus dem Modell gerenderten Bildern. «Schule heute» und «Geplanter Neubau» sind bereits beim Laden umschaltbar. Eine gewählte Ansicht öffnet sich anschliessend im interaktiven Modell.
+
+**Version 312 · Runde 50.** Die Eröffnung hält den Blick auf den Bauplatz, bis die drei geplanten Klassenzimmer sichtbar sind. Eine goldene Markierung und die Kapazität von 138 Plätzen kennzeichnen den Neubau. «Schule heute» und «Geplanter Neubau» bleiben beim Erkunden zugänglich und verwenden dieselbe Kameraposition.
+
 **Version 311 · Runde 49.** Vier Hauptbereiche erschliessen Rundgang, Auftrag von HOPE, Bauablauf und Technik. Der Bauablauf hat eine Phasenauswahl und ein datiertes Bautagebuch auf dem jeweiligen Gerät. Ein Mengenrechner ergänzt die vorhandenen BOQ-Referenzkosten. Der Schulführer beantwortet zwölf Themen in vier Sprachen. Neue Rechenblätter vergleichen Photovoltaik und Speicher, vereinfachte Raumtemperatur, gemessene Tageslichtwerte und Nachhall. Die vorhandenen CO₂-, Regen-, Sonnen- und Evakuationsmodelle sind direkt erreichbar. Szenarien lassen sich über einen Link teilen.
 
 **Fotoabgleich aus Runde 47.** Die Ansicht der Verandaecke von Block A ist mit 13 Bildpunkten kalibriert und an 13 weiteren kontrolliert. Der Betonsockel von RT02 zeigt die in zwei Oktoberaufnahmen sichtbare dunkle Verwitterung rechts vom Auslauf. [Verandaecke mit dem Original vergleichen](https://hope-nyo-campus-3d.cyrilrhyner.chatgpt.site/?align=oct26_a_corner&lang=de)
@@ -243,3 +253,33 @@ VR und AR laden erst beim Öffnen. Die räumliche Darstellung nutzt die sichtbar
 Geprüft sind die neuen Berechnungen an Grenzfällen und Energieerhaltung, Szenario-Validierung und Freigabelinks, Bauphasen und Tagebuch, Navigation, verzögertes Laden sowie endliche XR-Geometrie und unveränderte Quellnetze. Ein bereits im Ausgangsstand fehlschlagender Bildbereichstest am oberen P2-Schrank bleibt dokumentiert; die Änderung an der Vordachblende verursacht diesen Befund nicht. Die gemeinsame lokale Vorschau bedient ein anderes Projekt. Nach Veröffentlichung von Version 310 wurden die englische und deutsche Navigation, Bauphasenauswahl, das leere Bautagebuch, die Kostenberechnung, französische Suche und spanische VR/AR-Kompatibilitätsanzeige im Browser geprüft. Ein Freigabelink stellte die zuvor geänderten Solarannahmen wieder her. Bei 545 CSS-Pixeln Breite zeigten sich zwei Platzprobleme: die einzeilige Kopfleiste im niedrigen Fenster und geerbte feste Höhen in den neuen Dialogköpfen. Version 311 korrigiert diese CSS-Regeln. Der Stand bleibt bei **18 von 18 Modellpaketen und 65 von 78 bestätigten Fotoansichten**.
 
 Als Nächstes die neuen Oberflächen auf den Zielgeräten prüfen und die untere blaue Vordachkante am ersten grünen Verandapfosten von Block A vermessen: Höhe am Beet, Höhe an der Wand und waagrechter Überstand zur Fassade. Die Aufnahmen aus Runde 48 geben dafür noch keine eindeutige Korrektur vor.
+
+## Runde 50 · Eröffnung und direkter Vergleich · 02.12.2026
+
+Der Rundumblick zeigt zuerst die heutige Schule. Die Kamera fährt auf den freien Bauplatz zu und hält diese Ansicht während des Aufbaus und der kurzen Einblendung am fertigen Modell. Der Neubau erhält dabei eine goldene Markierung. Die Einblendung nennt drei geplante Klassenzimmer und 138 geplante Plätze für 2027. Nach dem Intro zeigen die beiden Schaltflächen in der Kopfleiste Bestand und Neubau beim Erkunden aus derselben Perspektive. Die neuen Texte sind auf Deutsch, Englisch, Französisch und Spanisch verfügbar.
+
+Die Kameratests prüfen sechs Bildschirmformate. Im Browser sind die Einblendung und beide Zustände des direkten Vergleichs geprüft. Eine Testmessung auf einem Mobilgerät steht aus. Als Nächstes die Ladezeit bis zur ersten Ansicht auf einem Mobilgerät messen. Die Kontrollmasse an der Vordachkante von Block A bleiben für den nächsten Vor-Ort-Abgleich offen. Stand 18 von 18 Modellpaketen und 65 von 78 bestätigten Fotoansichten.
+
+## Runde 51 · Mobilvorschau beim Laden · 02.12.2026
+
+Die mobile Startseite zeigt die heutige Schule und den geplanten Neubau aus derselben Perspektive. Die beiden WebP-Bilder sind je rund 35 kB gross. Die Vorschau enthält die geplante Kapazität, den Link zur Projektübersicht und eine Ladeanzeige. Wer eine Ansicht auswählt, gelangt direkt zu dieser Ansicht im 3D-Modell. Ohne Auswahl folgt das bisherige Intro. Geteilte Ansichten und direkte Fotolinks öffnen weiterhin ihr jeweiliges Ziel. Bei aktiviertem Datensparen wird das zweite Bild erst beim Umschalten geladen.
+
+In einem Browserfenster mit 390 CSS-Pixeln wurden beide Vergleichsbilder und der Übergang zum Modell geprüft. In einem einzelnen lokalen Vorschauaufruf war das erste Bild nach rund 0,2 Sekunden geladen, der erste interaktive Frame nach rund 5,4 Sekunden. Eine Messung auf einem physischen Mobilgerät steht aus. Modelltests prüfen die Übernahme der gewählten Ansicht, Übersetzungen, Direktlinks und den portablen Export. Stand 18 von 18 Modellpaketen und 65 von 78 bestätigten Fotoansichten. Als Nächstes die Fotogalerie über die passenden Gebäudemarker erreichbar machen.
+
+## Runde 52 · Originalfotos über die Gebäudemarkierungen · 02.12.2026
+
+Die Infokarten von Block A, Block B, der heutigen und der ehemaligen Küche, T01, T02 und dem Haupteingang enthalten «Originalfotos ansehen». Die Schaltfläche öffnet eine passende Aufnahme aus der bestehenden Galerie und richtet das Modell nach der zugehörigen Kamera aus. Mit dem Fotozähler lässt sich der gesamte Ordner des Orts öffnen. Das Haupttor ist in der Übersicht markiert. Die neuen Texte stehen auf Deutsch, Englisch, Französisch und Spanisch zur Verfügung.
+
+Die Modelltests öffnen alle sieben Aufnahmen und die dazugehörigen Ortsgalerien. Im Browser wurden Block A mit 21 Ansichten, der Haupteingang mit 9 Ansichten und der spanische Einstieg zu Block B mit 19 Ansichten geprüft. Der Kamerawinkel am Haupttor bleibt vorläufig. Für den nächsten Abgleich werden die Abstände der Torpfeiler zu Block B und die Kontrollmasse an der Vordachkante von Block A benötigt. Stand 18 von 18 Modellpaketen und 65 von 78 bestätigten Fotoansichten.
+
+## Runde 53 · Vom Neubau zur Spendenmöglichkeit · 02.12.2026
+
+Über die Markierung des Neubaus können Besucher die Einrichtung und die geplanten Arbeiten in der Kostenansicht ansehen oder direkt den Spendenabschnitt der HOPE-Website öffnen. Auch «Unser Ziel», die kompakte Kostenansicht auf dem Handy und die teilbare Projektübersicht verlinken direkt zu diesem Abschnitt. Die Spendenlinks folgen der Auswahl Deutsch, Englisch, Französisch oder Spanisch.
+
+Die vier Zielseiten und ihre Spendenabschnitte wurden auf der HOPE-Website geprüft. Im Browser wurden die Links in der Neubaukarte, im Menü, in den beiden Kostenansichten und auf der Projektübersicht geprüft. Die Tests decken den Sprachwechsel und die bisherigen Kostenberechnungen ab. Stand 18 von 18 Modellpaketen und 65 von 78 bestätigten Fotoansichten. Für die nächste Geometrieprüfung sind die Torabstände und die Kontrollmasse an der Vordachkante vor Ort zu erfassen.
+
+## Runde 54 · Messkarten für Haupttor und Vordach · 02.12.2026
+
+Die Aufnahme WA0043 zeigt die strassenseitigen Innenkanten beider Torpfeiler. Die markierte Dachspitze C dient zur Orientierung für dieselbe Gebäudeecke am Fuss von Block B. Vom Fuss jedes Pfeilers wird waagrecht zu diesem Gebäudepunkt D gemessen. Die lichte Breite der Toröffnung dient als drittes Kontrollmass.
+
+Die Oktoberaufnahme der Block-A-Verandaecke markiert die beiden Enden derselben unteren blauen Vordachblende. Die beiden Höhen erhalten dasselbe Referenzniveau an der fertigen Verandaplatte. Die dritte Messung ist der waagrechte Überstand rechtwinklig zur Fassadenfläche. Die Links aus dem Modell führen direkt zur jeweiligen Karte mit deutschen und englischen Messanweisungen. Die Geometrieprüfung wartet auf die sechs Vor-Ort-Masse. Stand 18 von 18 Modellpaketen und 65 von 78 bestätigten Fotoansichten.

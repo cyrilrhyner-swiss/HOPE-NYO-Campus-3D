@@ -11,8 +11,9 @@ const labels = [
   {key: 'garden', box: box(20, 170)},
   {key: 'kitchen', box: box(180, 170)}
 ];
-assert.deepEqual(clarity.chooseLabels(labels, [box(280, 85, 100, 80)], {selected: 'blockA', mobile: false}), ['blockA', 'blockB', 'garden', 'kitchen']);
+assert.deepEqual(clarity.chooseLabels(labels, [box(280, 85, 100, 80)], {selected: 'blockA', mobile: false}), ['blockA', 'blockB', 'kitchen', 'garden']);
 assert.deepEqual(clarity.chooseLabels(labels, [], {selected: 'blockA', mobile: true}), ['blockA', 'blockB', 'rt02']);
+assert.deepEqual(clarity.chooseLabels([...labels, {key: 'entrance', box: box(285, 165)}], [], {selected: 'blockA', mobile: true}), ['blockA', 'blockB', 'entrance']);
 assert.deepEqual(clarity.chooseLabels([{key:'proposal',box:box(20,40)}], [box(0,0,400,88)], {selected:'proposal',mobile:false}), []);
 
 // Selection tint touches only identified buildings; it cannot change the source colour.

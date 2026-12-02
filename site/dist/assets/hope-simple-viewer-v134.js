@@ -8,7 +8,7 @@
  paths.construction='M3 21h18M5 21V10l7-6 7 6v11M9 21v-7h6v7M12 1v3';
  const icon=key=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[key]+'"/></svg>';
  const qualityOptions='<option value="low">Fast</option><option value="high">Full quality</option><option value="auto">Automatic</option><option value="balanced">Balanced</option>';
- const header=doc.createElement('div');header.id='hopeSimpleHeader';header.innerHTML=`<div class="hope-header-inner"><div class="hope-simple-brand"><span class="hope-brand-mark">H</span><div><strong>NYO School</strong><span>Ngarama, Rwanda</span></div></div><nav class="hope-projects" aria-label="Choose a project"><button type="button" data-project="existing">Existing school</button><button type="button" data-project="hope">HOPE extension</button><button type="button" data-project="outdoor" title="TC LTD Rwanda outdoor extension idea">TC LTD Rwanda <span class="hope-project-note">(not part of HOPE)</span></button></nav><div class="hope-header-actions"><label class="hope-header-quality"><span>Quality</span><select id="hopeHeaderQuality" aria-label="Rendering quality">${qualityOptions}</select></label><button type="button" id="hopeSimpleReset" title="Reset view">${icon('reset')}<span>Reset</span></button><button type="button" id="hopeSimpleShare" aria-label="Share this view" title="Share this view">${icon('share')}</button></div></div><div class="hope-view-context"><p id="hopeSimpleContext" aria-live="polite"></p><button id="hopeCompareExtension" type="button" hidden></button></div>`;
+ const header=doc.createElement('div');header.id='hopeSimpleHeader';header.innerHTML=`<div class="hope-header-inner"><div class="hope-simple-brand"><span class="hope-brand-mark">H</span><div><strong>NYO School</strong><span>Ngarama, Rwanda</span></div></div><nav class="hope-projects" aria-label="Choose a project"><button type="button" data-project="existing">School today</button><button type="button" data-project="hope">Planned extension</button><button type="button" data-project="outdoor" title="TC LTD Rwanda outdoor extension idea">TC LTD Rwanda <span class="hope-project-note">(not part of HOPE)</span></button></nav><div class="hope-header-actions"><label class="hope-header-quality"><span>Quality</span><select id="hopeHeaderQuality" aria-label="Rendering quality">${qualityOptions}</select></label><button type="button" id="hopeSimpleReset" title="Reset view">${icon('reset')}<span>Reset</span></button><button type="button" id="hopeSimpleShare" aria-label="Share this view" title="Share this view">${icon('share')}</button></div></div><p id="hopeSimpleContext" aria-live="polite"></p>`;
  const toolbar=doc.createElement('nav');toolbar.id='hopeSimpleToolbar';toolbar.setAttribute('aria-label','Campus tools');toolbar.innerHTML=[['views','Explore'],['mission','Our mission'],['construction','Construction'],['simulations','Engineering'],['more','More']].map(([key,title])=>`<button type="button" data-panel="${key}" aria-controls="hopeSimplePanel" aria-expanded="false">${icon(key)}<span>${title}</span></button>`).join('');
  const sheet=doc.createElement('section');sheet.id='hopeSimplePanel';sheet.hidden=true;sheet.setAttribute('aria-labelledby','hopeSimplePanelTitle');sheet.innerHTML='<div class="hope-sheet-head"><h2 id="hopeSimplePanelTitle"></h2><button type="button" id="hopeSimplePanelClose" aria-label="Close menu">×</button></div><div id="hopeSimplePanelContent"></div>';
  const closeLegacy=doc.createElement('button');closeLegacy.id='hopeSimpleLegacyClose';closeLegacy.hidden=true;closeLegacy.type='button';closeLegacy.textContent='Done';closeLegacy.setAttribute('aria-label','Close advanced tools');
@@ -36,7 +36,7 @@
   observer.observe(header);
   observer.observe(quick);
  }
- const projects={existing:'Existing school · Current campus',hope:'HOPE · Three additional classrooms proposed for 2027',outdoor:'TC LTD Rwanda · Outdoor extension idea. HOPE will not finance these additions.'};
+ const projects={existing:'Existing school · Current campus',hope:'HOPE · 3 planned classrooms · 138 places',outdoor:'TC LTD Rwanda · Outdoor extension idea. HOPE will not finance these additions.'};
  const action=(name,title,sub='')=>`<button type="button" class="hope-action" data-action="${name}"><strong>${title}</strong>${sub?`<span>${sub}</span>`:''}</button>`;
  const stations=[['count','Count & balance'],['leaves','Leaves & shapes'],['soil','Soil explorers'],['worms','Worm farm'],['birds','Birds & wildlife'],['crops','Herbs & salad'],['table','Outdoor classroom']];
  function syncQuality(){
@@ -59,12 +59,6 @@
  function sync(){
   syncInspection();
   const s=api.get();
-  const compare=el('hopeCompareExtension');
-  compare.hidden=s.cameraKey!=='extension'||s.project==='outdoor'||s.navigation!=='orbit'||!!window.hopeConstructionIntro?.get().active;
-  if(!compare.hidden){
-   const label=s.project==='hope'?'Show school today':'Show planned classrooms';
-   if((window.hopeLanguage?.sourceText(compare) ?? compare.textContent)!==label)compare.textContent=label;
-  }
   header.dataset.project=s.project;syncQuality();
   header.querySelectorAll('[data-project]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.project===s.project));b.setAttribute('aria-current',b.dataset.project===s.project?'true':'false');});
   toolbar.querySelectorAll('[data-panel]').forEach(button=>{
@@ -101,10 +95,10 @@
  }
  function projectLink(label){
   const language=window.hopeLanguage?.get()||'en';
-  return `<a class="hope-primary-action" data-hope-language-link href="project.html?lang=${encodeURIComponent(language)}">${label}</a>`;
+  return `<a class="hope-source-link" data-hope-language-link href="project.html?lang=${encodeURIComponent(language)}">${label}</a>`;
  }
  function missionContent(){
-  return `<p class="hope-sheet-intro">Three classrooms, with 46 planned places each, would give 138 more children a place to learn.</p><div class="hope-action-grid">${action('view:extension','See the planned classrooms','Compare with the school today')}${action('support-expansion','What your donation supports','Furniture, classrooms and services')}</div>${projectLink('Share the project overview')}<p class="hope-sheet-intro">Cyril personally covers HOPE’s administrative costs. 100% of donations support project work.</p><a class="hope-primary-action" href="https://www.hopeducation.org/" target="_blank" rel="noopener noreferrer">Support HOPE</a>`;
+  return `<p class="hope-sheet-intro">Three classrooms, with 46 planned places each, would give 138 more children a place to learn.</p><div class="hope-action-grid">${action('view:extension','See the planned classrooms','Compare with the school today')}${action('support-expansion','What your donation supports','Furniture, classrooms and services')}</div><p class="hope-sheet-intro">Cyril personally covers HOPE’s administrative costs. 100% of donations support project work.</p><a class="hope-primary-action" data-hope-donation-link href="https://www.hopeducation.org/en/#spenden" target="_blank" rel="noopener noreferrer">Donate on HOPE’s website</a>${projectLink('Share the project overview')}`;
  }
  function constructionContent(){
   return `<p class="hope-sheet-intro">Explore the planned building sequence and the quantities behind it.</p><button type="button" class="hope-primary-action" data-action="sim:construction">Open the construction timeline</button><div class="hope-action-grid">${action('materials','Materials and costs','Explore quantities and their source')}${action('milestones','Construction diary','Dated notes saved on this device')}${action('view:extension','See the planned classrooms')}${action('documents','Plans and drawings')}</div><p class="hope-small">The animation shows a proposed sequence. Site progress comes from dated records.</p>`;
@@ -144,8 +138,15 @@
   const q=el('hopeSimpleQuality');if(q)q.value=window.hopeAdaptiveQuality?.get().mode||window.hopeRenderPreference||'low';
   sheet.scrollTop=0;sync();el('hopeSimplePanelClose').focus();
  }
- function project(choice){yieldTour();closePanel();closeAdvanced();api.project(choice);sync();}
- header.querySelectorAll('[data-project]').forEach(b=>b.addEventListener('click',()=>project(b.dataset.project)));
+ function project(choice,{compare=false}={}){
+  yieldTour();closePanel();closeAdvanced();
+  if(compare&&api.compareExtension(choice))window.HOPEBuildingInfo?.hide();
+  else api.project(choice);
+  sync();
+ }
+ header.querySelectorAll('[data-project]').forEach(button=>{
+  button.addEventListener('click',()=>project(button.dataset.project,{compare:true}));
+ });
  toolbar.addEventListener('click',e=>{const b=e.target.closest('[data-panel]');if(!b)return;const key=b.dataset.panel;
   if(key==='photos'){openPhotos();return;}
   yieldTour();openPanel(key,b);
@@ -228,12 +229,6 @@
  window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!window.hopeSchoolTour?.get().active&&['walk','fly'].includes(api.get().navigation)&&!e.target?.closest?.('input,select,textarea,dialog,[role="dialog"]')){e.preventDefault();e.stopImmediatePropagation();api.navigate('orbit');sync();}},true);
  el('hopeSimplePanelClose').onclick=()=>closePanel(true);closeLegacy.onclick=()=>{closeAdvanced();toolbar.querySelector('[data-panel="more"]').focus();};
  el('hopeSimpleReset').onclick=()=>{yieldTour();closePanel();closeAdvanced();if(api.get().project==='outdoor')window.hopeTDOutdoor.setView(window.innerWidth<=700?'forest':'3d');else{api.clearSelection();api.view('overview');}sync();};
- el('hopeCompareExtension').onclick=()=>{
-  if(api.compareExtension()){
-   window.HOPEBuildingInfo?.hide();
-   sync();
-  }
- };
  el('hopeSimpleShare').onclick=()=>{closePanel();el('hopeShareView')?.click();};
  el('view').addEventListener('pointerdown',()=>{if(panel)closePanel();},true);
  for(const node of [header,toolbar,sheet,closeLegacy,quick])for(const type of ['keydown','keyup'])node.addEventListener(type,e=>{e.stopPropagation();if(type==='keydown'&&e.key==='Escape'){closePanel(true);closeAdvanced();}});
@@ -249,7 +244,16 @@
  sync();window.dispatchEvent(new Event('resize'));
  const entry=new URLSearchParams(location.search);
  const extensionEntry=entry.get('view')==='extension'&&!location.hash&&!['outdoor','align','tour'].some(key=>entry.has(key));
- if(extensionEntry)project('hope');
+ const opening=window.hopeMobileOpeningState;
+ if(opening){
+  opening.onChoose=choice=>{
+   window.hopeConstructionIntro?.skip();
+   project(choice);
+   api.frameIntro({cut:true});
+  };
+ }
+ if(opening?.selection)opening.onChoose(opening.selection);
+ else if(extensionEntry)project('hope');
  else if(!window.hopeConstructionIntro?.start()&&!location.hash&&!entry.has('outdoor'))api.view('overview');
  if(!location.hash&&!['outdoor','align','tour'].some(key=>entry.has(key))){
   const requestedMode={explore:'views',mission:'mission',construction:'construction',engineering:'simulations'}[entry.get('mode')];

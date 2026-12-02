@@ -11,8 +11,10 @@ const schoolTitleMs = 2500;
 const buildTitleMs = 2300;
 const holdMs = schoolTitleMs + buildTitleMs;
 const buildMs = 8900;
-const postBuildMs = 13500;
+const revealMs = 2800;
+const postBuildMs = revealMs + 13500;
 const builtAt = holdMs + buildMs;
+const nightAt = builtAt + revealMs;
 
 function eventBus() {
   const handlers = new Map();
@@ -95,7 +97,7 @@ function fixture({url = 'https://school.test/', portable = false, reduced = fals
     sessionStorage,
     requestAnimationFrame:timer.requestAnimationFrame, cancelAnimationFrame:timer.cancelAnimationFrame,
     hopeRenderStats:{frames:5},
-    hopeCampusNavigation:{frameIntro:({cut})=>{ if(cut)log.push('camera'); return true; }},
+    hopeCampusNavigation:{introProposalPoint:()=>({x:270,y:220}), frameIntro:({cut})=>{ if(cut)log.push('camera'); return true; }},
     hopeConstructionIntroScene:{
       get:()=>({active:sceneActive}),
       start:()=>{ sceneActive=true; log.push('start'); if(!waitForDraw)root.hopeRenderStats.frames++; return true; },
@@ -205,11 +207,20 @@ f.doc.hidden = false;
 f.doc.emit('visibilitychange');
 f.timer.step(0);
 assert.equal(f.progress(), middle, 'resumed page retains the last foreground phase');
-f.timer.advance(buildMs/2+postBuildMs);
+f.timer.advance(buildMs/2+300);
+assert.deepEqual(captionText(openingCaption),['Three planned classrooms','138 planned places · 2027']);
+assert.equal(openingCaption.attributes['data-phase'],'reveal');
+assert(!openingCaption.hidden && !f.effects.length,'the finished extension is captioned in daylight');
+const marker=f.doc.getElementById('hopeIntroProposalMarker');
+assert(!marker.hidden && marker.style.left==='270px' && marker.style.top==='220px');
+f.timer.advance(revealMs-300);
+assert(openingCaption.hidden && marker.hidden,'the caption and marker clear before the night preview');
+f.timer.advance(postBuildMs-revealMs);
 assert.deepEqual(f.log, ['camera','start','finish']);
 assert(!f.api.get().active && !f.classes.size && !f.timer.pending);
 assert.equal(f.doc.getElementById('hopeConstructionIntroSkip'), null);
 assert.equal(f.doc.getElementById('hopeConstructionIntroCaption'), null);
+assert.equal(f.doc.getElementById('hopeIntroProposalMarker'), null);
 assert.equal(f.api.start(), false, 'ordinary use never restarts a completed landing');
 const previewSamples = f.effects.filter(event=>event.type==='sample');
 assert.deepEqual([...new Set(previewSamples.map(event=>event.phase))], ['night','rain','sun','airflow','life']);
@@ -314,11 +325,11 @@ exploring.timer.advance(postBuildMs);
 assert(!exploring.api.get().active);
 
 const highlights = [
-  {phase:'night',time:builtAt+900,active:['weather']},
-  {phase:'rain',time:builtAt+2800,active:['weather']},
-  {phase:'sun',time:builtAt+4500,active:['weather']},
-  {phase:'airflow',time:builtAt+6500,active:['weather','airflow']},
-  {phase:'life',time:builtAt+10500,active:['life']}
+  {phase:'night',time:nightAt+900,active:['weather']},
+  {phase:'rain',time:nightAt+2800,active:['weather']},
+  {phase:'sun',time:nightAt+4500,active:['weather']},
+  {phase:'airflow',time:nightAt+6500,active:['weather','airflow']},
+  {phase:'life',time:nightAt+10500,active:['life']}
 ];
 for (const {phase,time,active} of highlights) {
   const x = fixture();
@@ -336,7 +347,7 @@ for (const {phase,time,active} of highlights) {
 
 for (const exit of ['skip','hashchange','pagehide','reduced-motion']) {
   const x = fixture();
-  x.api.start(); x.timer.step(0); x.timer.advance(builtAt+6500);
+  x.api.start(); x.timer.step(0); x.timer.advance(nightAt+6500);
   assert.equal(x.activeEffects.size,2);
   if (exit==='skip') x.doc.getElementById('hopeConstructionIntroSkip').emit('click');
   else if (exit==='reduced-motion') x.motion.emit('change',{matches:true});
@@ -369,14 +380,16 @@ idleCamera.timer.step(1);
 assert.deepEqual(idleCamera.frames,['overview cut','extension glide'],'the second title moves to the planned site');
 idleCamera.timer.advance(buildTitleMs);
 assert.deepEqual(idleCamera.frames,['overview cut','extension glide'],'construction starts in the same view of the empty footprint');
-idleCamera.timer.advance(buildMs+1800+2300+800);
+idleCamera.timer.advance(buildMs+500);
+assert.deepEqual(idleCamera.frames,['overview cut','extension glide'],'the completed classrooms stay in the same view as the empty plot');
+idleCamera.timer.advance(revealMs-500+1800+2300+800);
 assert.equal(idleCamera.frames.at(-1),'airflow overhead');
 idleCamera.timer.advance(1000);
 assert.equal(idleCamera.frames.at(-1),'airflow desk','descend once the roof fade has finished');
-idleCamera.timer.advance(postBuildMs-5900);
+idleCamera.timer.advance(postBuildMs-revealMs-5900);
 assert.deepEqual(idleCamera.frames,['overview cut','extension glide','rainwater glide','airflow overhead','airflow desk','courtyard cut','overview glide']);
 const guidedThenMoved = cameraFixture();
-guidedThenMoved.timer.advance(builtAt+6500);
+guidedThenMoved.timer.advance(nightAt+6500);
 guidedThenMoved.doc.getElementById('view').emit('pointerdown');
 assert(guidedThenMoved.classes.has('hope-construction-intro-exploring'),'touching the scene makes navigation available');
 guidedThenMoved.timer.advance(7000);
@@ -391,12 +404,12 @@ rotated.doc.getElementById('view').emit('pointerdown');
 rotated.root.emit('resize');
 assert.equal(rotated.frames.at(-1),'release camera','rotation preserves a visitor-controlled view');
 const guidedSkip = cameraFixture();
-guidedSkip.timer.advance(builtAt+6500);
+guidedSkip.timer.advance(nightAt+6500);
 guidedSkip.api.skip();
 assert.equal(guidedSkip.frames.at(-1),'overview cut','skip safely leaves the interior without passing through its roof');
 
 const hiddenRain = fixture();
-hiddenRain.api.start(); hiddenRain.timer.step(0); hiddenRain.timer.advance(builtAt+2900);
+hiddenRain.api.start(); hiddenRain.timer.step(0); hiddenRain.timer.advance(nightAt+2900);
 const rainSampleCount = hiddenRain.effects.length;
 hiddenRain.doc.hidden=true; hiddenRain.doc.emit('visibilitychange'); hiddenRain.timer.advance(60000);
 hiddenRain.doc.hidden=false; hiddenRain.doc.emit('visibilitychange'); hiddenRain.timer.step(0);
@@ -506,12 +519,24 @@ ids.delete('hopePortableMediaBank');
 context.Event=class{constructor(type){this.type=type;}};
 context.requestAnimationFrame=timer.requestAnimationFrame;
 context.cancelAnimationFrame=timer.cancelAnimationFrame;
+if(openingChoice)context.hopeMobileOpeningState={selection:openingChoice,finish(){}};
 for(const file of scriptsToRun)vm.runInContext(fs.readFileSync(path.join(__dirname,'../dist',file),'utf8'),context);
 const scene=context.hopeConstructionIntroScene, intro=context.hopeConstructionIntro;
 const view=()=>JSON.stringify(model.view().cam);
 const copy=value=>JSON.parse(JSON.stringify(value));
 const authored=id=>model.meshes.find(m=>m.id===id);
 const roof=authored('V33-PLAN-B-R28-ROOF'), wall=authored('V33-PLAN-B-R28-WALL-0');
+if(openingChoice){
+ const nav=context.hopeCampusNavigation,opening=context.hopeMobileOpeningState;
+ assert.equal(nav.get().project,'hope');
+ assert(model.canRender(roof),'the loading preview selection opens its actual model');
+ assert(!intro.get().active,'a manual comparison starts at the selected view');
+ const before=view();
+ opening.onChoose('existing');
+ assert(!model.canRender(roof));
+ assert.equal(view(),before,'another preview choice preserves its comparison camera');
+ return;
+}
 const initialDoors=copy(context.hopeDoorControls.getState()), initialLight=copy(context.hopeVisualLight.get());
 const baseRain=copy(context.HopeRainModel.getAnimationState());
 const openings=[0,1,2].map(i=>context.hopeAirflowScene.roomOpenings(i));
@@ -522,8 +547,11 @@ const camera=view();
 assert.equal(context.HOPESimpleViewer.get().panel,null);
 assert(ids.get('hopeSimplePanel').hidden);
 assert.equal(context.hopeConstructionTimeline.get().open,false);
+function actionTarget(action) {
+ return {dataset:{action},closest(selector){return selector==='[data-action]'?this:null;}};
+}
 function choosePreset(action) {
- const target={dataset:{action},closest(){return this;}};
+ const target=actionTarget(action);
  for(const fn of ids.get('hopeSimplePanel').listeners.click||[])fn({target});
  assert(intro.get().active && scene.get().active,action+' selects a camera while construction continues');
  assert(model.view().dest,action+' selects its requested destination');
@@ -567,7 +595,7 @@ function assertMenusClosed() {
  assert.equal(context.hopeLivingSchoolScene.get().open,false,'the ordinary Living School session stays closed');
 }
 assertMenusClosed();
-timer.advance(900);
+timer.advance(revealMs+900);
 const night=context.hopeVisualLight.get();
 assert.equal(night.mode,'dark');
 assert(night.roomLights.slice(6,9).every(power=>power>0),'all three new classrooms illuminate');
@@ -610,7 +638,7 @@ const firstPeople=Array.from(people[0].raw);
 timer.advance(500);
 assert.notDeepEqual(Array.from(people[0].raw),firstPeople,'children move during the preview');
 assertMenusClosed();
-timer.advance(postBuildMs-10000);
+timer.advance(postBuildMs-revealMs-10000);
 assert(!intro.get().active);
 assertMenusClosed();
 assert(model.canRender(roof) && model.canRender(wall) && model.state.proposed,'return to the completed extension overview');
@@ -625,11 +653,13 @@ assert.equal(view(),movedDuringAirflow,'the tour preserves a visitor’s chosen 
 context.HOPESimpleViewer.openPanel('views');
 const replayButton=ids.get('hopeSimpleReplayIntro');
 assert(replayButton && !replayButton.hidden,'the Views menu offers Replay intro');
-for(const fn of ids.get('hopeSimplePanel').listeners.click||[])fn({target:{dataset:{action:'replay-intro'},closest(){return this;}}});
+for(const fn of ids.get('hopeSimplePanel').listeners.click||[])fn({target:actionTarget('replay-intro')});
 assert(intro.get().active && scene.get().active && !model.state.proposed);
 assert(ids.get('hopeSimplePanel').hidden && document.activeElement===ids.get('hopeConstructionIntroSkip'));
 intro.skip();
 assert(!intro.get().active && model.canRender(roof));
 console.log('PASS hosted landing, repeat opening and replay, foreground-only build, camera controls, preview sequence, route and portable bypass, reduced motion, real construction visibility and clean menus.');
 `;
-new Function('require','__dirname','clock','holdMs','buildMs','postBuildMs',harness+integration)(require,__dirname,clock,holdMs,buildMs,postBuildMs);
+const runIntegration = new Function('require','__dirname','clock','holdMs','buildMs','postBuildMs','revealMs','openingChoice',harness+integration);
+runIntegration(require,__dirname,clock,holdMs,buildMs,postBuildMs,revealMs);
+runIntegration(require,__dirname,clock,holdMs,buildMs,postBuildMs,revealMs,'hope');

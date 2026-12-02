@@ -15,7 +15,7 @@ class Node {
   focus() { this.focused = true; }
   set innerHTML(value) {
     this.children = [];
-    for (const [tag, cls] of [['button', 'hope-building-close'], ['p', 'hope-building-status'], ['h2', ''], ['p', 'hope-building-purpose'], ['dl', ''], ['div', 'hope-building-drawings']]) {
+    for (const [tag, cls] of [['button', 'hope-building-close'], ['p', 'hope-building-status'], ['h2', ''], ['p', 'hope-building-purpose'], ['button', 'hope-building-photos'], ['dl', ''], ['div', 'hope-building-drawings']]) {
       const n = new Node(tag); if (cls) n.classes.add(cls); this.appendChild(n);
     }
   }
@@ -27,6 +27,7 @@ Object.assign(doc, { body, activeElement: trigger, getElementById: id => id === 
 const observers = [];
 const context = { window: win, document: doc, MutationObserver: class { constructor(cb) { observers.push(cb); } observe() {} }, console };
 win.HOPEGuidedVisit = { get: () => ({ active: false }) };
+win.location = {protocol: 'https:'};
 vm.createContext(context);
 const run = file => vm.runInContext(fs.readFileSync(path.join(__dirname, '../dist/assets/', file), 'utf8'), context);
 run('hope-document-catalog-v134.js'); run('hope-building-info-v140.js');
@@ -36,19 +37,34 @@ for (const [id, expected] of [
   ['EX-Awall', 'blockA'], ['V56-A-END-INFILL-LOW', 'blockA'], ['EX-B-PULT-MAIN', 'blockB'],
   ['R28-KITCHEN-WALL-EAST', 'kitchenForest'], ['R28-STORAGE-WALL-LOW', 'kitchen'],
   ['EX-toilet-garden-V18-ACCESS-LID-1', 'gardenToilet'], ['R28-T01-WALL-D78', 'toilets'],
-  ['V33-PLAN-B-R37-SLOPED-WALL-0', 'proposal'], ['V33-PLAN-B-R28-FLOOR', 'proposal']
+  ['V33-PLAN-B-R37-SLOPED-WALL-0', 'proposal'], ['V33-PLAN-B-R28-FLOOR', 'proposal'],
+  ['V46-STREET-ENTRANCE-CONCRETE-PIERS', 'entrance']
 ]) assert.equal(api.keyForHit({ object: id }), expected, id + ' has the correct building');
 for (const id of ['ground-base', 'TD-PITCH-GOAL', 'FOREST-DENSITY-09', 'RT02-TANK', 'unknown']) assert.equal(api.keyForHit({ object: id, pos: [55, 1, 25] }), null, 'Nearby non-building objects are not attributed to a building');
 assert.equal(api.keyForHit(null), null);
 assert.equal(api.show('proposal'), true);
 assert.equal(card.hidden, false); assert.equal(oldInfo.hidden, true, 'Old verbose card is suppressed');
 const support = card.children.find(n => n.className === 'hope-building-support');
+const donate = card.children.find(n => n.className === 'hope-building-donate');
+const field = card.children.find(n => n.className === 'hope-building-field');
 assert.equal(support.hidden, false);
+assert.equal(donate.hidden, false);
+assert.equal(field.hidden, true);
+assert.equal(donate.href, 'https://www.hopeducation.org/en/#spenden');
+assert(Object.hasOwn(donate.attrs, 'data-hope-donation-link'));
 let enterSupport;
-win.hopeProgressiveLoading = {openExpansion(allow) { enterSupport = allow; }};
+let enterPhotos, selectedPhoto;
+win.hopeProgressiveLoading = {
+  openExpansion(allow) { enterSupport = allow; },
+  requestAction(label, action, scope) { assert.equal(scope, 'photos'); enterPhotos = action; }
+};
+win.hopePhotoReview = {selectPlacePhoto(key, opener) { selectedPhoto = {key, opener}; }};
+const photos = card.querySelector('.hope-building-photos');
+assert(photos.hidden, 'The unbuilt classrooms have no original-photo shortcut');
 support.emit('click'); assert(enterSupport()); assert(card.hidden);
 api.show('proposal'); support.emit('click'); api.show('blockB');
 assert.equal(support.hidden,true); assert.equal(enterSupport(),false,'Another building supersedes the pending support request');
+assert.equal(donate.hidden,true);
 api.show('proposal');
 const plan = api.getData('proposal');
 assert.equal(plan.facts.find(([label]) => label === 'Plan size')[1], '20.95 × 8.75 m');
@@ -61,6 +77,17 @@ assert.equal(links[1].href, protectedPage + '#page=15');
 assert(fs.statSync(path.join(__dirname, '../dist', protectedPage)).isFile());
 assert.equal(links[0].target, '_blank'); assert.equal(links[0].rel, 'noopener');
 assert.equal(api.show('blockA'), true);
+assert(!field.hidden);
+assert.equal(field.href, 'arbeitsfortschritt.html#messkarte-vordach-block-a');
+assert(!photos.hidden);
+photos.emit('click'); enterPhotos();
+assert.deepEqual(selectedPhoto, {key: 'oct26_a_overview', opener: trigger});
+photos.emit('click'); api.show('blockB'); enterPhotos();
+assert.equal(selectedPhoto.key, 'oct26_a_overview', 'A stale load never opens photos for a building the visitor has left');
+assert.equal(field.hidden, true);
+photos.emit('click'); enterPhotos();
+assert.equal(selectedPhoto.key, 'oct26_b_overview');
+assert.equal(api.show('blockA'), true);
 assert(!api.getData('blockA').facts.some(([label]) => /size|places|capacity/i.test(label)), 'No invented existing-block measurements or pupil capacity');
 assert.equal(card.querySelector('.hope-building-drawings').children[0].href, win.HOPEDocuments.sections.find(s => s.id === 'campus').href);
 const copy = api.getData('blockA'); copy.title = 'Changed'; assert.equal(api.getData('blockA').title, 'Block A · Nursery', 'Curated information cannot be changed through returned data');
@@ -72,9 +99,17 @@ assert(card.hidden && prevented && stopped, 'Escape closes only this card and do
 const pin = { dataset: { key: 'kitchenForest' } };
 doc.emit('click', { target: { closest: q => q === '.pin' ? pin : null } });
 assert.equal(api.get().key, 'kitchenForest', 'A real delegated building-label click opens its card');
+photos.emit('click'); enterPhotos();
+assert.deepEqual(selectedPhoto, {key: 'wa27_0021', opener: pin});
 doc.emit('change', { target: { id: 'hopeNavigationMode' } }); assert(card.hidden, 'Navigation changes clear the card');
 api.show('proposal'); doc.emit('click', { target: { closest: q => q.includes('#hopeSimpleHeader') ? {} : null } }); assert(card.hidden, 'Project and menu controls clear stale information');
 api.show('proposal'); body.classList.add('simExperienceOpen'); observers.forEach(fn => fn()); assert(card.hidden, 'Starting a simulation clears the card');
 assert.equal(api.show('proposal'), false, 'Simulation mode cannot reopen it'); body.classList.remove('simExperienceOpen');
 api.show('proposal'); win.emit('hope:tour-change', { detail: { active: true } }); assert(card.hidden, 'Guided visit clears the card');
+assert(api.show('entrance'));
+assert(!field.hidden);
+assert.equal(field.href, 'arbeitsfortschritt.html#messkarte-haupttor');
+win.location.protocol = 'file:';
+assert(api.show('entrance'));
+assert(field.hidden, 'A portable copy does not offer a link to a separate page');
 console.log('Building information: building matching, verified data, drawing links, click/close/focus and mode isolation pass.');

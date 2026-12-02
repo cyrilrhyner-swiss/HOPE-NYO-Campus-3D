@@ -14,32 +14,38 @@
     blockA: Object.freeze({
       title: 'Block A · Nursery', status: 'Existing school',
       purpose: 'Three nursery classrooms with round activity tables.',
-      facts: [['Classrooms', 'A1 · A2 · A3']], drawings: ['campus']
+      facts: [['Classrooms', 'A1 · A2 · A3']], drawings: ['campus'], photo: 'oct26_a_overview',
+      fieldCard: 'messkarte-vordach-block-a'
     }),
     blockB: Object.freeze({
       title: 'Block B · Primary', status: 'Existing school',
       purpose: 'Three primary classrooms with desks and benches.',
-      facts: [['Classrooms', 'B1 · B2 · B3'], ['Existing solar PV', '8 panels · visible in photos'], ['PV capacity', 'Installed panel rating unconfirmed'], ['2025 invoice', '4 × 540 W · 2.16 kWp listed'], ['PV model', 'Roof position and dimensions approximate']], drawings: ['campus']
+      facts: [['Classrooms', 'B1 · B2 · B3'], ['Existing solar PV', '8 panels · visible in photos'], ['PV capacity', 'Installed panel rating unconfirmed'], ['2025 invoice', '4 × 540 W · 2.16 kWp listed'], ['PV model', 'Roof position and dimensions approximate']], drawings: ['campus'], photo: 'oct26_b_overview'
     }),
     toilets: Object.freeze({
       title: 'T-01 · Main toilets', status: 'Existing facilities',
       purpose: 'Shared toilet facilities serving the school.',
-      facts: [['Location', 'Courtyard / garden boundary']], drawings: ['campus']
+      facts: [['Location', 'Courtyard / garden boundary']], drawings: ['campus'], photo: 't01'
     }),
     gardenToilet: Object.freeze({
       title: 'T-02 · Garden toilets', status: 'Existing facilities',
       purpose: 'Toilet facilities beside the garden.',
-      facts: [], drawings: ['campus']
+      facts: [], drawings: ['campus'], photo: 't02'
     }),
     kitchenForest: Object.freeze({
       title: 'Kitchen & food storage', status: 'Existing support building',
       purpose: 'The current kitchen and food store beside the woodland.',
-      facts: [['Reported size', '10.10 × 8.90 m']], drawings: ['campus']
+      facts: [['Reported size', '10.10 × 8.90 m']], drawings: ['campus'], photo: 'wa27_0021'
     }),
     kitchen: Object.freeze({
       title: 'Former kitchen / storage', status: 'Existing support building',
       purpose: 'The former kitchen building is currently unused.',
-      facts: [['Reported size', '6.86 × 5.14 m'], ['Rooms', '2']], drawings: ['campus']
+      facts: [['Reported size', '6.86 × 5.14 m'], ['Rooms', '2']], drawings: ['campus'], photo: 'oct26_storage_wide'
+    }),
+    entrance: Object.freeze({
+      title: 'Main entrance', status: 'Existing facilities',
+      purpose: 'The school gate on the roadside.',
+      facts: [], drawings: ['campus'], photo: 'p_0515_0039', fieldCard: 'messkarte-haupttor'
     })
   });
   const titles = { campus: 'Campus plan', floor: 'Floor plan', furniture: 'Furniture plan' };
@@ -47,18 +53,41 @@
   card.id = 'hopeBuildingInfo'; card.hidden = true;
   card.setAttribute('aria-labelledby', 'hopeBuildingInfoTitle');
   card.setAttribute('aria-live', 'polite');
-  card.innerHTML = '<button type="button" class="hope-building-close" aria-label="Close building information">×</button><p class="hope-building-status"></p><h2 id="hopeBuildingInfoTitle"></h2><p class="hope-building-purpose"></p><dl></dl><div class="hope-building-drawings"></div>';
+  card.innerHTML = '<button type="button" class="hope-building-close" aria-label="Close building information">×</button><p class="hope-building-status"></p><h2 id="hopeBuildingInfoTitle"></h2><p class="hope-building-purpose"></p><button type="button" class="hope-building-photos" aria-controls="photoComparePanel" hidden>See original photos</button><dl></dl><div class="hope-building-drawings"></div>';
   main.appendChild(card);
   const close = card.querySelector('button'), status = card.querySelector('.hope-building-status');
   const title = card.querySelector('h2'), purpose = card.querySelector('.hope-building-purpose');
+  const photos = card.querySelector('.hope-building-photos');
   const facts = card.querySelector('dl'), drawings = card.querySelector('.hope-building-drawings');
   const support = doc.createElement('button');
   support.type = 'button';
   support.className = 'hope-building-support';
-  support.textContent = 'Support this project';
+  support.textContent = 'What your donation supports';
   support.hidden = true;
   card.appendChild(support);
+  const donate = doc.createElement('a');
+  donate.className = 'hope-building-donate';
+  donate.setAttribute('data-hope-donation-link', '');
+  donate.href = 'https://www.hopeducation.org/en/#spenden';
+  donate.target = '_blank';
+  donate.rel = 'noopener noreferrer';
+  donate.textContent = 'Donate on HOPE’s website';
+  donate.hidden = true;
+  card.appendChild(donate);
+  const field = doc.createElement('a');
+  field.className = 'hope-building-field';
+  field.textContent = 'On-site measurement guide';
+  field.hidden = true;
+  card.appendChild(field);
   let selected = null, returnFocus = null;
+  photos.addEventListener('click', () => {
+    const key = selected, photo = data[key]?.photo, opener = returnFocus;
+    if (!photo) return;
+    window.hopeProgressiveLoading.requestAction('Opening photo comparison', () => {
+      if (selected !== key || blocked()) return;
+      window.hopePhotoReview?.selectPlacePhoto?.(photo, opener);
+    }, 'photos');
+  });
   support.addEventListener('click', () => {
     window.hopeProgressiveLoading.openExpansion(() => {
       if (selected !== 'proposal' || blocked()) return false;
@@ -100,6 +129,10 @@
     });
     drawings.hidden = !drawings.children.length;
     support.hidden = key !== 'proposal';
+    donate.hidden = support.hidden;
+    photos.hidden = !building.photo;
+    field.hidden = !building.fieldCard || !/^https?:$/.test(window.location?.protocol);
+    if (!field.hidden) field.href = 'arbeitsfortschritt.html#' + building.fieldCard;
     card.hidden = false; card.scrollTop = 0;
     const old = doc.getElementById('v50ObjectInfo'); if (old) old.hidden = true;
     return true;
@@ -108,6 +141,7 @@
   // inherit the nearest building's information merely because they are nearby.
   function keyForHit(hit) {
     const id = String(hit?.object || '').toLowerCase();
+    if (id === 'v46-street-entrance-concrete-piers' || id.startsWith('hope-boundary-entrance-gate-')) return 'entrance';
     if (/toilet.garden|(?:^|-)t02(?:-|$)|garden.toilet/.test(id)) return 'gardenToilet';
     if (/toilet.main|(?:^|-)t01(?:-|$)|main.toilet/.test(id)) return 'toilets';
     if (/r28.storage|v49.storage|small.house|v36.store/.test(id)) return 'kitchen';
@@ -124,7 +158,7 @@
   });
   doc.addEventListener('click', e => {
     const pin = e.target?.closest?.('.pin');
-    if (pin) { show(pin.dataset.key); return; }
+    if (pin) { if (show(pin.dataset.key)) returnFocus = pin; return; }
     if (e.target?.closest?.('#hopeSimpleHeader, #hopeSimpleToolbar, #hopeSimplePanel, #hopeSimpleLegacyClose')) hide();
   });
   doc.addEventListener('change', e => { if (e.target?.id === 'hopeNavigationMode') hide(); });

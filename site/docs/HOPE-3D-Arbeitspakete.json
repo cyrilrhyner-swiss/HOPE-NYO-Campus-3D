@@ -1,8 +1,56 @@
 {
-  "version": 311,
-  "round": 49,
-  "next": "Am ersten grünen Verandapfosten von Block A die Höhe der unteren blauen Vordachkante am Beet und an der Wand sowie den waagrechten Abstand zur Fassade messen.",
+  "version": 317,
+  "round": 54,
+  "next": "Die Abstände vom Haupteingang zu Block B und die Vordachkante von Block A mit Vor-Ort-Massen abgleichen.",
   "latestPhoto": {"key": "oct26_a_corner", "label": "Die Verandaecke von Block A mit der Oktoberaufnahme vergleichen"},
+  "prioritySurvey": [
+    {
+      "id": "messkarte-haupttor",
+      "title": "Haupttor · Diagonalen zu Block B",
+      "titleEn": "Main gate · distances to Block B",
+      "photo": {
+        "key": "p_0515_0043",
+        "src": "assets/gate-survey-wa0043.webp",
+        "width": 1345,
+        "height": 650,
+        "alt": "Strassenansicht mit A am Fuss des waldseitigen Pfeilers, B am Fuss des schulseitigen Pfeilers und C an der blauen Dachspitze."
+      },
+      "reference": "A und B liegen an der strassenseitigen Innenkante der beiden Pfeiler. C zeigt die Dachspitze über der richtigen Gebäudeecke. Der Messpunkt D liegt am Fuss derselben mintgrünen Ecke und ist hinter dem Banner verdeckt.",
+      "referenceEn": "A and B mark the inside corners on the road-facing side of the two gate piers. C identifies the roof tip above the correct building corner. Measurement point D is at the foot of that mint-green corner behind the banner.",
+      "checks": [
+        {"label": "A → D", "de": "Waagrecht vom waldseitigen Pfeiler zur Gebäudeecke D messen.", "en": "Measure horizontally from the woodland-side pier to building corner D."},
+        {"label": "B → D", "de": "Waagrecht vom schulseitigen Pfeiler zu derselben Ecke D messen.", "en": "Measure horizontally from the school-side pier to the same corner D."},
+        {"label": "A → B", "de": "Waagrechte lichte Torbreite zwischen den beiden markierten Innenkanten messen.", "en": "Measure the horizontal clear opening between the two marked inside corners."}
+      ],
+      "evidence": "Die Endpunkte auf einer neuen Aufnahme markieren, auf der auch der Fuss der Gebäudeecke D zu sehen ist.",
+      "evidenceEn": "Mark the endpoints on a new photo that also shows the foot of building corner D."
+    },
+    {
+      "id": "messkarte-vordach-block-a",
+      "title": "Block A · Vordach am Durchgang zum Lager",
+      "titleEn": "Block A · veranda roof beside the storeroom passage",
+      "photo": {
+        "key": "oct26_a_corner",
+        "src": "assets/media/privacy-photo-omitted.svg",
+        "width": 1200,
+        "height": 1600,
+        "alt": "Block A vom Hof mit blauem Vordach, Regenrohr, grünem Verandapfosten und Betonplatte.",
+        "marks": [
+          {"label": "A", "x": 33.17, "y": 10.38},
+          {"label": "B", "x": 78, "y": 19.75}
+        ]
+      },
+      "reference": "A liegt an der Oberkante der unteren blauen Blende am Beet. B liegt an derselben Blende beim Wandanschluss. Beide Höhen auf dasselbe Niveau der fertigen Verandaplatte beim ersten grünen Pfosten beziehen.",
+      "referenceEn": "A marks the top of the lower blue fascia at the planting-bed end. B marks the same fascia at the wall. Use the finished veranda slab next to the first green post as the common level for both heights.",
+      "checks": [
+        {"label": "Hₐ", "de": "Senkrechte Höhe von der Verandaplatte bis zur Oberkante der Blende bei A messen.", "en": "Measure vertically from the veranda slab level to the top of the fascia at A."},
+        {"label": "Hᵦ", "de": "Senkrechte Höhe vom selben Niveau der Verandaplatte bis zur Oberkante der Blende bei B messen.", "en": "Measure vertically from the same veranda slab level to the top of the fascia at B."},
+        {"label": "L", "de": "Waagrechten Überstand von der Fassadenfläche bis A rechtwinklig zur Fassade messen.", "en": "Measure from the face of the wall to A, horizontally and perpendicular to the wall."}
+      ],
+      "evidence": "Vom Durchgang aus beide Endpunkte A und B sowie die markierte Bezugshöhe fotografieren.",
+      "evidenceEn": "From the passage, photograph points A and B together with the marked reference level."
+    }
+  ],
   "survey": [
     {
       "title": "Block B · Stirnwand bei RT01",

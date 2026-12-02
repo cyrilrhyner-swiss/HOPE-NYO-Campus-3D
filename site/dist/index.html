@@ -384,10 +384,6 @@ main.v15-photo-frame.v15-compact #photoComparePanel>figure figcaption{font-size:
 .panel.right .v38-menu-hidden { display:none !important; }
 </style>
 <script id="hopeHostedAssets" type="application/json">{"src":"assets/manifest.json","assetCount":2}</script>
-<script src="assets/hope-boundary-geometry-v168.js?rev=roadside-review-42"></script>
-<script src="assets/hope-west-planting-v169.js"></script>
-<script src="assets/hope-ground-v169.js?rev=roadside-review-42"></script>
-<link rel="stylesheet" href="assets/hope-site-boundary-v168.css">
 <style>
 #hopeSchoolTourFeatureLabels{position:absolute;inset:0;z-index:8;pointer-events:none}
 .hope-tour-feature-label{
@@ -405,9 +401,122 @@ main.v15-photo-frame.v15-compact #photoComparePanel>figure figcaption{font-size:
  vertical-align:.13em;border-radius:50%;background:var(--hope-tour-feature-color);
 }
 </style>
-<link rel="stylesheet" href="assets/hope-language.css?rev=text-fit-1">
+<style>
+#hopeOpeningPreview {
+ position:fixed;inset:0;z-index:219;display:grid;align-content:safe center;justify-items:center;
+ gap:12px;padding:16px;box-sizing:border-box;overflow:auto;background:#f4f7f1;color:#194b40;
+ font:1rem/1.35 system-ui,sans-serif;text-align:center;
+}
+#hopeOpeningPreview[hidden] {display:none}
+#hopeOpeningPreview h1 {margin:0;font-size:clamp(1.4rem,5vw,1.85rem);line-height:1.15}
+#hopeOpeningPreview p {margin:0}
+#hopeOpeningPreview figure {
+ position:relative;width:min(100%,60dvh,540px);aspect-ratio:696/574;margin:0;
+ overflow:hidden;border:1px solid #b7cbbd;border-radius:14px;background:#ccdfe7;
+}
+#hopeOpeningPreview img {display:block;width:100%;height:100%}
+#hopeOpeningPreview figure[data-view="hope"]::after {
+ content:"";position:absolute;left:62%;top:52%;width:12px;height:12px;transform:translate(-50%,-50%);
+ border:2px solid #283c33;border-radius:50%;background:#ffda86;box-shadow:0 0 0 3px #ffda86a0;
+}
+#hopeOpeningPreview [role="group"] {
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,26rem);
+ gap:4px;padding:4px;box-sizing:border-box;border-radius:12px;background:#e3ebe2;
+}
+#hopeOpeningPreview button {
+ min-height:44px;padding:6px 8px;border:0;border-radius:8px;cursor:pointer;
+ font:600 .875rem/1.2 system-ui,sans-serif;color:#194b40;background:transparent;
+}
+#hopeOpeningPreview button[aria-pressed="true"] {color:#fff;background:#205f4d}
+#hopeOpeningPreview button[data-view="hope"][aria-pressed="true"] {color:#463713;background:#f5dda7}
+#hopeOpeningPreview a {display:grid;place-items:center;min-height:44px;color:inherit;text-underline-offset:3px}
+#hopeOpeningPreview :focus-visible {outline:3px solid #9b742c;outline-offset:2px}
+#hopeOpeningLoading {font-size:.875rem}
+body.hope-opening-preview #hopeStartupStatus {display:none}
+@media(max-height:450px) {
+ #hopeOpeningPreview {gap:6px;padding:8px}
+ #hopeOpeningPreview figure {width:min(100%,43dvh)}
+}
+</style>
 </head>
 <body class="hope-booting">
+<section id="hopeOpeningPreview" aria-labelledby="hopeOpeningTitle" hidden>
+ <h1 id="hopeOpeningTitle">NYO School</h1>
+ <p id="hopeOpeningLocation">Ngarama, Rwanda</p>
+ <figure data-view="existing"><img width="696" height="574" alt="" fetchpriority="high" decoding="async"></figure>
+ <div role="group" aria-label="Compare the campus views">
+  <button type="button" data-view="existing" aria-pressed="true">School today</button>
+  <button type="button" data-view="hope" aria-pressed="false">Planned extension</button>
+ </div>
+ <p id="hopeOpeningCapacity">3 planned classrooms · 138 places</p>
+ <p id="hopeOpeningLoading" role="status">Loading the 3D campus…</p>
+ <a href="project.html">Project overview</a>
+</section>
+<script>
+(function (root) {
+ const url=root.location;
+ if(!/^https?:$/.test(url.protocol)||url.hash||!root.matchMedia('(max-width: 700px)').matches)return;
+ const params=new URLSearchParams(url.search);
+ if(![...params.keys()].every(key=>/^(?:lang|utm_[a-z0-9_]+|fbclid|gclid|igsh)$/i.test(key)))return;
+ const doc=root.document,preview=doc.getElementById('hopeOpeningPreview');
+ const figure=preview.querySelector('figure'),image=figure.querySelector('img');
+ const group=preview.querySelector('[role="group"]'),buttons=[...group.querySelectorAll('button')];
+ const loading=doc.getElementById('hopeOpeningLoading'),project=preview.querySelector('a');
+ const copy={
+  en:['NYO School','Ngarama, Rwanda','Compare the campus views','School today','Planned extension','3 planned classrooms · 138 places','Loading the 3D campus…','Project overview','The interactive model is taking longer to load.','Model of the current school with the building plot beside the road.','Model showing the planned classroom block on the roadside plot.'],
+  de:['NYO-Schule','Ngarama, Ruanda','Schulansichten vergleichen','Schule heute','Geplanter Neubau','3 geplante Klassenzimmer · 138 Plätze','3D-Modell wird geladen …','Projektübersicht','Das interaktive Modell braucht etwas länger zum Laden.','Modell der heutigen Schule mit dem Bauplatz an der Strasse.','Modell mit dem geplanten Klassenzimmergebäude am Strassenrand.'],
+  fr:['École NYO','Ngarama, Rwanda','Comparer les vues de l’école','École aujourd’hui','Extension prévue','3 salles de classe prévues · 138 places','Chargement du modèle 3D…','Présentation du projet','Le modèle interactif prend plus de temps à charger.','Maquette de l’école actuelle avec le terrain à bâtir au bord de la route.','Maquette montrant le futur bâtiment des salles de classe au bord de la route.'],
+  es:['Escuela NYO','Ngarama, Ruanda','Comparar las vistas de la escuela','Escuela actual','Ampliación prevista','3 aulas previstas · 138 plazas','Cargando el modelo 3D…','Resumen del proyecto','El modelo interactivo tarda más de lo previsto en cargar.','Maqueta de la escuela actual con el terreno para la ampliación junto a la carretera.','Maqueta con el edificio de aulas previsto junto a la carretera.']
+ };
+ let savedLanguage;
+ try{savedLanguage=root.localStorage.getItem('hope3d.language');}catch(error){}
+ const lang=[params.get('lang'),savedLanguage].find(code=>Object.hasOwn(copy,code))||'en';
+ const labels=copy[lang];
+ const sources={existing:'assets/hope-preview-today.webp',hope:'assets/hope-preview-extension.webp'};
+ doc.getElementById('hopeOpeningTitle').textContent=labels[0];
+ doc.getElementById('hopeOpeningLocation').textContent=labels[1];
+ group.setAttribute('aria-label',labels[2]);
+ buttons.forEach((button,index)=>{button.textContent=labels[index+3];});
+ doc.getElementById('hopeOpeningCapacity').textContent=labels[5];
+ loading.textContent=labels[6];
+ project.textContent=labels[7];project.href='project.html?lang='+lang;
+ preview.lang=lang;
+ preview.setAttribute('translate','no');
+ let selection=null;
+ for(const button of buttons)button.addEventListener('click',()=>{
+  selection=button.dataset.view;
+  figure.dataset.view=selection;
+  image.src=sources[selection];
+  for(const option of buttons)option.setAttribute('aria-pressed',String(option===button));
+  image.alt=labels[selection==='hope'?10:9];
+  root.hopeMobileOpeningState.onChoose?.(selection);
+ });
+ image.addEventListener('load',()=>{
+  root.performance?.mark?.('hope-opening-preview');
+  if(!root.navigator.connection?.saveData&&selection!=='hope'){
+   const alternate=new Image();alternate.fetchPriority='low';alternate.src=sources.hope;
+  }
+ },{once:true});
+ image.alt=labels[9];
+ image.src=sources.existing;
+ const slowTimer=root.setTimeout(()=>{loading.textContent=labels[8];},15000);
+ doc.body.classList.add('hope-opening-preview');
+ preview.hidden=false;
+ root.hopeMobileOpeningState={
+  get selection(){return selection;},
+  finish(){
+   const focused=preview.contains(doc.activeElement);
+   root.clearTimeout(slowTimer);
+   preview.hidden=true;
+   doc.body.classList.remove('hope-opening-preview');
+   if(focused)doc.querySelector('#hopeSimpleHeader [data-project="'+(selection||'existing')+'"]')?.focus({preventScroll:true});
+   root.hopeMobileOpeningState=null;
+  }
+ };
+})(window);
+</script>
+<link rel="stylesheet" href="assets/hope-site-boundary-v168.css">
+<link rel="stylesheet" href="assets/hope-language.css?rev=text-fit-1">
 <div id="hopeStartupStatus" role="status" aria-live="polite"><span class="hope-load-spinner" aria-hidden="true"></span><div><strong>Opening the school</strong><span>Loading the 3D campus…</span></div></div>
 <div id="app">
 <header>
@@ -683,6 +792,9 @@ main.v15-photo-frame.v15-compact #photoComparePanel>figure figcaption{font-size:
 </div>
 
 <script>window.addEventListener('error',function(e){var n=document.getElementById('fallback'),l=document.getElementById('loading');if(l)l.classList.add('hidden');if(n){n.style.display='block';n.textContent='The model could not finish loading. Reload this HTML in a browser with graphics acceleration. '+(e.message||'Unexpected error');}});</script>
+<script src="assets/hope-boundary-geometry-v168.js?rev=roadside-review-42"></script>
+<script src="assets/hope-west-planting-v169.js"></script>
+<script src="assets/hope-ground-v169.js?rev=roadside-review-42"></script>
 <script src="assets/hope-progressive-loading-v136.js?rev=all-sections-49"></script>
 <script src="assets/hope-model-data.js?rev=packed-cad-1"></script>
 <script id="hopeCompareDisplayPhotos" type="application/json">{"format":"hope-compare-display-photos","schemaVersion":1,"maxDimension":2048,"webpQuality":82,"photos":{"campus":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2000,"height":656,"bytes":171692,"sha256":"8c979e735b5daddde37aa48314063a4008529cdbf2dac7a2752ac9a1675671b4"},"a":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":860,"height":282,"bytes":42744,"sha256":"d04b288847e44ce5004ea49dba36dea9c8b02c18ff98329f10467aaf3c5cad07"},"tank":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":586,"height":278,"bytes":30870,"sha256":"99ef14abac086d473c0b8d036726296cd9a2bd93730073bc231ecf5aac37ef0e"},"office":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":464,"height":347,"bytes":26452,"sha256":"718680355555402de01497c854b154d82d867e061ca0c35dc224ce098b4ccf2f"},"aRear":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":433790,"sha256":"6fdd52662f720d8538067f52a679477104ee564cbc62650a83339f25ee53eb96"},"bRear":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":620834,"sha256":"433f172acf1bfc93ff8800d76908a39c7cbee1dd89f3bae4f8d35c7ff3794f77"},"t01":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":584984,"sha256":"1c4ec6d087428cb8647cc24e720d1db5d2a5395148bedd5db43314bfa679f4ee"},"t02":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":426450,"sha256":"298e2eeedceb17870bee524b538814d7b347ccbd94cf3b20e83fe463a34788b1"},"treeCourt":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":784884,"sha256":"04a7770098bb1e265a452879e01f7483e7216330b2bc29fe3c4968e5828916c3"},"treeEntry":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":629612,"sha256":"c52d7f9eb5be80cc4b76ff6ebe80eba75049c42894b35b9996521e0d66a1ba4c"},"nursery74":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":946,"bytes":253830,"sha256":"9c9a0771821087a07581e6e0976c2abdda0684397f3e6571bff45d4a1d40f25a"},"nursery76":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":946,"bytes":229858,"sha256":"7b35dd0829bfc8123a4a87c030abf10f9dc5e9f309f64b085b44d499b805b064"},"nursery78":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":946,"bytes":252676,"sha256":"3cf7574eb3ed4b3011a2a8a2523072d4cc23df707fa2727377b939b0de5933d2"},"p_0515_0025":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":946,"bytes":699816,"sha256":"5d014afb84ea3b71bd2d381b86c3fd940b7b4de7d8fe5fda2e34aeaf73044aee"},"p_0515_0029":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":946,"bytes":772392,"sha256":"cc90ac1fe70cd6e27eedbb53d02eba85a6991607148fed4b48eb61473f9bd4bb"},"p_0515_0039":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":946,"bytes":510418,"sha256":"061f048072fd4a204aa1b40fbb72c6f61f48e8ad8340acb2e2c8d9bbc8a69ed5"},"p_0515_0043":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":946,"bytes":352830,"sha256":"00cd29c3621edf877ec183e825231e8538d85e36115d0841fbccb82421f4f325"},"p_0515_0046":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":946,"bytes":718704,"sha256":"4c90faad4eed1d78995d0d0faafc5494c08ce92329ba3b62318e773c2254a6c5"},"p_0515_0047":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":946,"bytes":731552,"sha256":"b75c38afa1c5749e8f04c63ed0bf22fc84fd8b3cec1d925f0f98d9d7675011db"},"p_0515_0049":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":946,"bytes":618358,"sha256":"94e6d61416b5629bc603b3bcb2e2560750d7b7bfde922f0b9aaf86938361e024"},"p_0515_0052":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":946,"bytes":408468,"sha256":"bdea21684291a7f316730a6559a9e9a5a87c963fdb585b8a34d4cca1f4a9ec62"},"p_0515_0054":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":946,"bytes":362172,"sha256":"09d5a02863ecb2c2481cb9a343659b95c0f37b0ce6a1c6d5eec35398504859c3"},"p_0515_0056":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":946,"bytes":329796,"sha256":"5784d057068b73718a2ac7450779302797bfd70edb43ee019126fa14c8b4d28d"},"p_0515_0058":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":946,"bytes":370636,"sha256":"0dc2c00495464f59c7a86e0cfa7b2059c36aa29452c93d14b3cc4ef1e61677a5"},"p_0515_0060":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":946,"bytes":337332,"sha256":"9e5d3e4a039c3a981d41925c9beabd4784a21186d3234c2b60ce1a88bf59125d"},"p_0515_0071":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":946,"bytes":515124,"sha256":"ddd09d9c0ee1bbe892c2aad1237dec72b3839e1bc643a36ffa11bc7c6da43f85"},"p_0515_0075":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":720490,"sha256":"6ae6c7a3b64c0462057771456dc7d0dae2e22653133537493b63b1cc77b71234"},"p_0518_0024":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":370292,"sha256":"36ba7ffb944e2c1ffcb4efa110bb8135485ba3b918c9fd037ee9af9dd2981541"},"p_0518_0040":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":946,"bytes":480434,"sha256":"2ffc282c67a46ca8553a7cb1f8925f5d573e65c532bdc96ccd1b073dbd9fa133"},"p_0518_0042":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":946,"bytes":483214,"sha256":"ae71a08ce4201a10787df69af07ed35f828336024d512c90289e21f9d37b5686"},"p_0518_0045":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":946,"bytes":512762,"sha256":"430559a3012cf30877b0067e6e55caef6f035737d9f54532c7d01eaaddb076d7"},"p_0518_0047":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":946,"bytes":500640,"sha256":"d0fcf7bb63c645f19be627991084b27fd68fc2d2124117aa147a2208be21388c"},"p_0518_0049":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":946,"bytes":499142,"sha256":"926f85079a2a76a0296bab7edf25a1170717cbf265f320614f5f9676a93eaf5e"},"p_0518_0051":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":946,"bytes":496828,"sha256":"24ccd92fea4c678f86913e5615643ca3da66f8df781e7a101b6e7d792b15fd8d"},"p_0518_0053":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":946,"bytes":303222,"sha256":"3680cf3dfeed70a8ee4e17b49b42c44ab40337836f4333ed5a048a6bdbecbf65"},"p_0518_0055":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":946,"bytes":527432,"sha256":"25e5c22cec91c06315ebd3bc56511c78a5c2bea1630d5fdae2c1daa76b176ddd"},"p_0518_0057":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":946,"bytes":329716,"sha256":"fe9313f4f31a497c6552777cb150c77577422815e135d05bfa1cca7c2e49d65e"},"p_0518_0059":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":946,"bytes":518294,"sha256":"44a7b80fc8530dfcfa08912b0c7ccfa5510530e9859639e6377986961f7c28f4"},"p_0518_0061":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":946,"bytes":400090,"sha256":"45f08a097c44c816a6e254a913218f34710cb10e2990c805e05d2348b369185c"},"p_0518_0063":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":946,"bytes":598950,"sha256":"585d2555f77683b4030be3686c2aa7ee47043c16488d5c94df7e98558e1f7600"},"p_0518_0066":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":946,"bytes":380066,"sha256":"4acc58748c7fb6fe1d52e0884b35dbd89b831520bb3d540c3bef29980a9f818c"},"p_0518_0067":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":946,"bytes":389344,"sha256":"e9a9bc5c3f9e724e86d2d8574b1568059fe7e04ef659f212862ea307f6bba7a2"},"p_0518_0069":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":946,"bytes":400958,"sha256":"dbf6f8a97d297c737e31d310957322dee0b1f10b71a0f6af5e2f7aa59fb1ecb3"},"p_0520_0022":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":710970,"sha256":"16ee238005d9d835e28c5be0a5b5c30acdb19737e6427d49d124f024c8cf60f1"},"p_0520_0024":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":505766,"sha256":"caae39ac545469a391ae2564677100ee12afb33310643a8ab43be880dad1eb6a"},"p_0520_0029":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":540016,"sha256":"fd127a3141babe59a7328c4d7fc560e702a2e86a1db08cd15336f4887f5240b6"},"p_0520_0030":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":526422,"sha256":"d61c97e45d8e2e57b381691874b721f559cdef02c5b2ad948ba665992b84e9df"},"p_0520_0039":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":399216,"sha256":"31dcef605ef5d922dd0efd59d78715cf58d601c4adfff1b84165da5c2802e10c"},"p_0520_0041":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":440262,"sha256":"c7a3783490732ba0d7ff6341d5a44ec4e89ab1578f761e9087ccf6724de91069"},"p_0520_0047":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":692760,"sha256":"fc9468734f2b3ea24ec9cc032ac598b2524bab7576798c0c1c027ddebc9c992b"},"p_0520_0049":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":719342,"sha256":"4381f30829992ea020639b3eb43d29718cf0e14c4e4b93048ce1ad51f4e070dd"},"p_0520_0051":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":681672,"sha256":"c8a701618edb48cf96af44ccb9d59ef7d86324fbec83cf784be1a7330b468128"},"p_0520_0053":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":580794,"sha256":"a930522e0ea4217e3be7bd44351bfe5d2ca6ab83a282fbc75066643bb417b299"},"p_0520_0055":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":367684,"sha256":"f3200a9841df979a852cfc1b80140cf1e448c2c88d5e0ced920d1295d94725ed"},"p_0520_0057":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":855864,"sha256":"cee5afb2f17ea7b6a349a58575e8fa3016d967e5dce88219285b74a6f187f571"},"p_0520_0059":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":350012,"sha256":"3adc62ffcac345278a6b419e4557f784ddec6ed7a23a8ebf368db113a868ebd7"},"p_0520_0061":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":542850,"sha256":"801d37a66aaf333e30c9718370030396e569f5375d20277ebfb65c82dfcc91f7"},"p_0520_0063":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":296812,"sha256":"ab06506fbda387909827a3263751c99b8cba8f355fc5885b5cb8ab08199a8360"},"p_0520_0068":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":581458,"sha256":"4c33d0b3d87c1687a086aeb2aad372445820f97434c8eabe2f00f795c4d92838"},"p_0520_0069":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":474192,"sha256":"ed8bbc008cc8486e86fd1c8f7f32868f1a36d34241394a65f9cbb44cb0e4455e"},"p_0520_0070":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":456308,"sha256":"d7408d69e015bbecfced4c0878d264b6c8f10ca5ba51649c102b101aecf7fb5e"},"p_0520_0081":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":322468,"sha256":"854b8c4b0787a3b7c6fa2b536387b4304d318a21a312b98c079a5b2ef15c90c5"},"p_0520_0082":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":449446,"sha256":"f13808f9bbc2c320192c17914f29d07876c8aea58a59e801586343fa0c16f470"},"p_0520_0084":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":405594,"sha256":"9202772b55b91ff1a0f44294b468853812f309c863604df440368341a6bdafb3"},"p_0520_0086":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":310114,"sha256":"95466764b55d8e13fe363673eef910e01aba93a241c20ca4e6f403c96a96475b"},"p_0520_0089":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":469292,"sha256":"0ec9c84fff4fa9c2a7ca5619b5880ab0f17015753118dc6c81d89136b5489954"},"p_0520_0090":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":421238,"sha256":"5ca78b3f822ed1072663c332559e395648fd04b5f7ab3781ce52a205e7dcb02b"},"p_0520_0097":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":587946,"sha256":"693bd0dda560a0b6e1a003c16a2d8fb941c0461f25fc57e408cdc95eb98cdfaf"},"p_0520_0099":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":561836,"sha256":"571f511bb3ffdffc5d96e3ec801cce6584a7a6a938d887ca3b598e41384dce13"},"p_0520_0102":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":710252,"sha256":"562470a99e73675a79bdd1bd70bafa1756c661ea34986e86c3713b85874309d0"},"p_0520_0112":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":765002,"sha256":"d075e2b41ab47113e42f5331fd90fb037e68abc73b4e37c259f3e36419dfd08d"},"p_0520_0114":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":740594,"sha256":"e2f0e4a2ce20c2f066bae911ceb7808a58d9a1a94116f03affe2858c3db1e69b"},"p_0520_0118":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":408242,"sha256":"7e088b97459aa88d8edb19a23c52674008394a99d776b3af89d05baf85fad6c4"},"video_20260601_01":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":1080,"height":1920,"bytes":179888,"sha256":"85d03ae8432ad8ed75218952f67a299cc90319c9ac50bc087b0abc6e9f1949c7"},"video_20260601_15":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":1080,"height":1920,"bytes":98796,"sha256":"f9f180b353f9bf11bb8c78ac3948da0fe2a04b32dea830f97b970c5913b54b3a"},"v20_history_nursery_2104":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":720,"height":480,"bytes":56702,"sha256":"633c8e8327fb8423275e80e9a6627feed69b3fa5e151a17b60051a0492f49026"},"v20_history_meal_2289":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":721,"height":540,"bytes":51632,"sha256":"77940921f42d0c171efc9c5254131a1a7b59029c271bded4babe77ed830ad464"},"v20_june_activity_01990":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":1080,"height":1920,"bytes":166958,"sha256":"a5b9a786e901155690d38f2183bd237e41b1dfa0afed9e0866ccc7eaace072bc"},"v20_june_activity_09265":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":1080,"height":1920,"bytes":150508,"sha256":"bdd00aa8b494630145686b887f06c746affd886e056982b41de33da3b05d04fa"},"v20_veranda_logo_00040":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":1920,"height":1080,"bytes":270524,"sha256":"6021afbf00cbf9ba831f029433cb1dd6c1db231daf34f04ffd463f169df62eff"},"primary20260219":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":274078,"sha256":"8d1bdb64f0cd70416a1b7005ce84822e774ace508d969ca51724502c523dd6b5"},"frontage20260219":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":333568,"sha256":"4b0c93c839e35846bcb5b34430e68edc95bbbbe1d158abc1305c252f1ba9d3c3"},"v20_garden_harvest":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1153,"bytes":910686,"sha256":"ea3afe92232e1f3d990cc0908eb4be90d3bd230fd5f0f877f7e566a840ba2cfe"},"wa27_0005":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":1536,"height":2048,"bytes":265116,"sha256":"52a1e0472e997815266446dc449e766c82b9f42f62cfbcfa12b787d84e14dce7"},"wa27_0006":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":281338,"sha256":"ab4165f18fe520ec977a1e1d135482aedee3db1f9f821f54efbd300bce179ff6"},"wa27_0007":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":249178,"sha256":"a1c8e761f8152c06abe36f4d542077e77a5a388165348323a24fd1aa916a0ec2"},"wa27_0009":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":1536,"height":2048,"bytes":176668,"sha256":"555248fd13ad914381c082a2bc8ae231dfe11d562c5bbade1f385effda6bdd00"},"wa27_0015":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":378612,"sha256":"df50111544a93e98325bbc02d59033ccbb606539c4b123189adbbcd2a7d2689a"},"wa27_0016":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":354918,"sha256":"bdaba09ee3244979c5220e7e9ec489527f90c7602363838902889a4b511c9c21"},"wa27_0017":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":1536,"height":2048,"bytes":234818,"sha256":"07c545f3c4001d664a2055a43aaaba3f0ceca8707adfc8deb8f1d962fbc918da"},"wa27_0020":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":2048,"height":1536,"bytes":951842,"sha256":"165774b7b0962605d9c2dc5ac092f396f25b57bf5eb017bca88e58a2a7000caf"},"wa27_0021":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":1536,"height":2048,"bytes":536622,"sha256":"1f3eaa1846919eabf9b71aff6c8f7b6c6c0c96823432853c5d2941b0eb7c9049"},"wa27_0022":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":1536,"height":2048,"bytes":330196,"sha256":"ea0c09d703f2f6d118f07bff54b634384a86ba5832d063334e8fa35ec86e2586"},"wa27_0023":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":1536,"height":2048,"bytes":575840,"sha256":"55342debfbc614e26b275c30519489cabc8082e43d989b66d2a82eb41c8787e3"},"wa27_0024":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":1536,"height":2048,"bytes":745586,"sha256":"641a297a95d8e6c5aec0bed4ef87880be2f5b01c83eda07faee55b0c6f0e9a3f"},"wa27_0025":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":1200,"height":1600,"bytes":255446,"sha256":"9197ccc50b7cf8b462d9299ce1469e36d47f035e342723b6958eeabf10cb5b1f"},"wa27_0026":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":1200,"height":1600,"bytes":367898,"sha256":"e8a59f8787843d3c6a6ae305a0568e48366becdc6496bfc569f40e344343fe2e"},"wa27_0027":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":1600,"height":1200,"bytes":501646,"sha256":"18128127ce4f0def59c7cf301065e64e639827cd730c112d7c0e654f26cbe2dc"},"wa27_0028":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":1200,"height":1600,"bytes":415210,"sha256":"8b833089e06f835ec6c39e8b46201684fba13af2bbb2b8eaf0ecc0ec4c1b773f"},"wa27_0029":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":1536,"height":2048,"bytes":395064,"sha256":"5b1307d7317217faae9c1ee28e9b3149cbf48789dcdfe4be0b0186c6f9ecd48e"},"wa27_0030":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":1536,"height":2048,"bytes":655116,"sha256":"fc159d8a37e983cef73a393604b1838876496833d9a36e298323055f019898f3"},"wa27_0031":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":1600,"height":1200,"bytes":476498,"sha256":"a54ec58164d6df0c1aef27c9452c24b48e159cddf03747a9102897064d9e320c"},"oct26_a_baby":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":1600,"height":1200,"bytes":143092,"sha256":"ecb5fa4a786a92d2b6f3637d2a93df0da776b98ebaf9585b33c1655fac5a6e6d"},"oct26_a_middle":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":1600,"height":1200,"bytes":165886,"sha256":"3ecbb64ae18c6478d6f4edd206234c9458bbb3e79d3298b988f74b4c458e995f"},"oct26_b_p1":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":1600,"height":1200,"bytes":215252,"sha256":"c27bca3b61fee1983f22d7fead5b3cd9de5817d81ed8a5e83e23cd5ce4a57a7e"},"oct26_b_p2":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":1600,"height":1200,"bytes":204564,"sha256":"25f77a7b8eecbd858a1a30615d985e08c7dd0541203a0324e39139529492cbcc"},"oct26_b_p3":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":1600,"height":1200,"bytes":209820,"sha256":"568acb73f5daab68e484d3983601c9f853f267b69ccc4a89afad770611a997b4"},"oct26_video_rt02_trees":{"originalSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":768,"height":432,"bytes":71278,"sha256":"2f742fc1a70b0be378aa833f843fa61db1579645981714086dc3c35df468838c"}},"statistics":{"considered":122,"optimized":110,"unchanged_smaller_source":12,"retired_blank":11,"special_reference":1,"source_bytes":77728225,"display_bytes":52087928},"registeredPhotos":{"a":{"originalSrc":"assets/media/privacy-photo-omitted.svg","detailSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":1720,"height":564,"bytes":144370,"sha256":"df9b09dab12f775ff569f813a4e6ccecbac31485bfbfd19ec9bc36b731bde55a"},"office":{"originalSrc":"assets/media/privacy-photo-omitted.svg","detailSrc":"assets/media/privacy-photo-omitted.svg","src":"assets/media/privacy-photo-omitted.svg","width":1856,"height":1388,"bytes":270372,"sha256":"5a68568dc8521190f530ffb6807eeebd64592acc393df58fd758054295ad0cc9"}}}</script>
@@ -5702,11 +5814,21 @@ function v8ContactFootprints(visible){
  for(const id of ids){const o=visible.find(m=>m.id===id);if(!o)continue;const b=v8Bounds(o);values.push(b.min[0],b.min[2],b.max[0],b.max[2]);}
  const count=values.length/4;while(values.length<32)values.push(0);gl.uniform4fv(uFootprints,new Float32Array(values));gl.uniform1f(uFootprintCount,count);
 }
+function hopeRecordCampusFrame(start){
+ const now=performance.now();
+ renderStats.frames++;
+ if(renderStats.firstFrameMs===undefined&&!document.body.classList.contains('hope-booting')){
+  renderStats.firstFrameMs=now;
+  performance.mark?.('hope-campus-first-frame');
+  window.hopeMobileOpeningState?.finish();
+ }
+ window.hopeAdaptiveQuality?.recordFrame(now-start,now);
+}
 function draw(){
  if(!v37SceneReady||canvas.clientWidth<2||canvas.clientHeight<2)return;
  if(renderStats.phoneSimulation&&document.body.dataset.hopePhoneSheet==='hub')return;
  const hopeDrawStarted=performance.now();
- if(!gl){const moving=nav.mode!=='orbit'&&(nav.keys.size>0||nav.joy.x!==0||nav.joy.y!==0||nav.vertical!==0||drag);if(performance.now()-lastCpu<(moving?48:90))return;lastCpu=performance.now();drawCpu();renderStats.frames++;window.hopeAdaptiveQuality?.recordFrame(performance.now()-hopeDrawStarted,performance.now());return;}
+ if(!gl){const moving=nav.mode!=='orbit'&&(nav.keys.size>0||nav.joy.x!==0||nav.joy.y!==0||nav.vertical!==0||drag);if(performance.now()-lastCpu<(moving?48:90))return;lastCpu=performance.now();drawCpu();hopeRecordCampusFrame(hopeDrawStarted);return;}
  const dpr=hopeQualityPixelRatio(false),w=Math.max(1,Math.floor(canvas.clientWidth*dpr)),h=Math.max(1,Math.floor(canvas.clientHeight*dpr));
  renderStats.bufferWidth=w;renderStats.bufferHeight=h;
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
@@ -5732,7 +5854,7 @@ function draw(){
  if(transparent.length){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);for(const o of transparent){glSetCut(o);color(o,alphaFor(o));geometry(o);}gl.depthMask(true);gl.disable(gl.BLEND);}
  // Site lines obey depth; only explicit CAD and coordination alerts remain overlays.
  for(const o of lines){if(!canRender(o)||(cameraFrustum&&!cameraFrustum.intersects(o)))continue;const overlay=o.cat==='cad'||o.cat==='conflict';if(overlay)gl.disable(gl.DEPTH_TEST);else gl.enable(gl.DEPTH_TEST);glSetCut(o);color(o,1);wire(o);}
- gl.enable(gl.DEPTH_TEST);positionLabels();drawCadOverlay();renderStats.frames++;window.hopeAdaptiveQuality?.recordFrame(performance.now()-hopeDrawStarted,performance.now());
+ gl.enable(gl.DEPTH_TEST);positionLabels();drawCadOverlay();hopeRecordCampusFrame(hopeDrawStarted);
 }
 
 const entities={
@@ -5750,7 +5872,8 @@ const entities={
  rt02:{name:'RT-02 · Rainwater tank',type:'UNRESOLVED CONFLICT',desc:'R10 places this existing tank partially within the proposed new building footprint. This is a coordination conflict, not an approved relocation. Verify exact tank location, levels, inlets, overflow and the entire proposed footprint.',meta:'C01A R10 · HP-SITE-FIT / HP-10',stage:'OPEN ISSUE',pos:[47.1,2.1,1.7]},
  rt03:{name:'RT-03 · Rainwater tank',type:'EXISTING WATER',desc:'Existing tank beside the Block A office at the garden end. Drawn location approximate; service connections and capacity remain unverified.',meta:'C01 R10',stage:'FIELD VERIFY',pos:[53.05,2.0,40.5]},
 };
-const shownLabels=[['proposal','2027 · NEW BLOCK'],['blockA','BLOCK A'],['blockB','BLOCK B'],['toilets','T-01 TOILETS'],['gardenToilet','T-02'],['kitchen','FORMER KITCHEN / STORAGE ROOM'],['kitchenForest','KITCHEN / FOOD STORE'],['garden','GARDEN'],['rt02','⚠ RT-02'],['rt01','RT-01'],['rt03','RT-03']];let active='campus';
+entities.entrance={name:'Main entrance',type:'Existing facilities',desc:'The school gate on the roadside.',meta:'',stage:'',pos:null};
+const shownLabels=[['proposal','2027 · NEW BLOCK'],['blockA','BLOCK A'],['blockB','BLOCK B'],['toilets','T-01 TOILETS'],['gardenToilet','T-02'],['kitchen','FORMER KITCHEN / STORAGE ROOM'],['kitchenForest','KITCHEN / FOOD STORE'],['garden','GARDEN'],['rt02','⚠ RT-02'],['rt01','RT-01'],['rt03','RT-03'],['entrance','Main entrance']];let active='campus';
 function select(key){if(!entities[key])return;active=key;let p=entities[key];document.getElementById('selType').textContent=key==='campus'?'':p.type;document.getElementById('selName').textContent=key==='campus'?'':p.name;document.getElementById('selDescription').textContent=key==='campus'?'':p.desc;document.getElementById('selMeta').textContent=key==='campus'?'':p.meta;document.getElementById('selStage').textContent=key==='campus'?'':p.stage;for(let el of document.querySelectorAll('.pin'))el.classList.toggle('selected',el.dataset.key===key);}
 function createLabels(){const root=document.getElementById('label-layer');for(let [key,txt] of shownLabels){let el=document.createElement('button');el.className='pin'+(['toilets','gardenToilet','kitchen','rt01','rt03'].includes(key)?' minor':'');el.dataset.key=key;el.type='button';el.innerHTML='<span class="p-dot"></span><span></span>';el.lastChild.textContent=txt;el.addEventListener('click',()=>{select(key);if(key==='rt02')goView('tank');else if(key==='proposal')goView('extension')});root.appendChild(el)}}
 // Horizontal heading compass: north stays readable at eye level, where a
@@ -5786,12 +5909,12 @@ function positionLabels(){
  });
  for(const el of all){
   const key=el.dataset.key;
-  let visible= !(key==='proposal'&&!state.proposed) && !(['blockA','blockB','toilets','gardenToilet','kitchen','kitchenForest'].includes(key)&&!state.existing) && !(key.startsWith('rt')&&!state.tanks) && !(key==='garden'&&!state.trees);
-  // Keep mobile readable: core buildings + the unresolved RT-02 issue; selected label can still appear.
-  if(mobile && !['proposal','blockA','blockB','rt02','rt03',active].includes(key))visible=false;
+  let visible= !(key==='proposal'&&!state.proposed) && !(['blockA','blockB','toilets','gardenToilet','kitchen','kitchenForest','entrance'].includes(key)&&!state.existing) && !(key.startsWith('rt')&&!state.tanks) && !(key==='garden'&&!state.trees);
+  // Keep mobile labels readable with the same overlap checks as on desktop.
+  if(mobile && !['proposal','blockA','blockB','rt02','rt03','kitchen','kitchenForest','entrance',active].includes(key))visible=false;
    if(nav.mode!=='orbit' && !['proposal','blockA','blockB','rt02','rt03',active].includes(key))visible=false;
-  if(!visible){if(el.style.display!=='none')el.style.display='none';continue}
   let pos=entities[key].pos;
+  if(!visible||!pos){if(el.style.display!=='none')el.style.display='none';continue}
   if(section.enabled && (!section.includeSite || sectionApplies({cat:key==='garden'?'landscape':key==='toilets'?'existing':key==='kitchen'?'existing':key==='proposal'?'proposed':key.startsWith('rt')?'tanks':'existing'}))){
     if(section.axis==='y'&&!section.reverse){pos=[pos[0],Math.min(pos[1],section.value-.14),pos[2]];}
     else if(cutValue(pos)>.05){if(el.style.display!=='none')el.style.display='none';continue;}
@@ -6237,7 +6360,19 @@ function openCompare(key='a'){
  document.getElementById('controlPanel').classList.remove('open');
  setComparePhoto(key,true);requestAnimationFrame(positionLabels);
 }
-function closeCompare(){referenceSky=null;if(v15Ready)v15RememberDraft();comparePanel.hidden=true;root.classList.remove('comparing');compareTool.classList.remove('active');if(priorCompareState){state.trees=priorCompareState.trees;state.proposed=priorCompareState.proposed;document.getElementById('lTrees').checked=state.trees;document.getElementById('lProposed').checked=state.proposed;priorCompareState=null;syncCompare()}if(v15Ready)v15AfterCompareClose();requestAnimationFrame(positionLabels)}
+let compareReturnFocus=null;
+function closeCompare(){
+ const opener=compareReturnFocus, restoreFocus=opener&&comparePanel.contains(document.activeElement);
+ compareReturnFocus=null;
+ referenceSky=null;if(v15Ready)v15RememberDraft();comparePanel.hidden=true;root.classList.remove('comparing');compareTool.classList.remove('active');if(priorCompareState){state.trees=priorCompareState.trees;state.proposed=priorCompareState.proposed;document.getElementById('lTrees').checked=state.trees;document.getElementById('lProposed').checked=state.proposed;priorCompareState=null;syncCompare()}if(v15Ready)v15AfterCompareClose();
+ requestAnimationFrame(()=>{
+  positionLabels();
+  if(restoreFocus){
+   const target=opener.getClientRects?.().length?opener:document.getElementById('hopeSchoolTourLaunch');
+   target?.focus?.({preventScroll:true});
+  }
+ });
+}
 compareTool.addEventListener('click',()=>comparePanel.hidden?openCompare(active==='blockB'?'b':active==='rt01'?'tank':'a'):closeCompare());
 document.getElementById('closeCompare').addEventListener('click',closeCompare);
 document.querySelectorAll('[data-photo]').forEach(b=>b.addEventListener('click',()=>setComparePhoto(b.dataset.photo,true)));
@@ -18378,6 +18513,8 @@ window.hopeProjectCornerBackup={
 // The owner-adjusted DXF perimeter and the original fence behind the kitchen.
 window.hopeBoundaryGeometry=window.HopeBoundaryGeometry.install({meshes,lines,pushRuntimeMesh,boxRaw,tube:v18BoundaryTube,addTri,update:v18NurseryUpdate,r28:window.hopeR28Existing,entities,projectPoint:screenPoint,blockBNearCorner:[15,8],kitchenRearFence:window.hopeWestBoundaryAdjustment.originalKitchenRearFence});
 {
+ const [x,z]=window.hopeBoundaryGeometry.get().entrance.center;
+ entities.entrance.pos=[x,2.1,z];
  const before=walkBlocked;
  walkBlocked=function(x,z){if(canRender(window.hopeBoundaryGeometry.referenceMesh)&&window.hopeBoundaryGeometry.blocked(x,z,nav.eye[1]-walkEyeHeight))return true;return before(x,z);};
  walkBarrierCache=null;shadowState.key='';
@@ -18525,10 +18662,18 @@ window.hopeCampusNavigation={
   v15SyncLayers();syncCompare();root.classList.add('panels-closed');select('campus');goView(choice==='existing'?'overview':'extension');redrawNow();v8Wake();return true;
  },
  // Compare the actual site and the proposed block without moving the camera.
- compareExtension(){
-  if(activeCameraKey!=='extension'||nav.mode!=='orbit'||window.hopeTDOutdoor?.get().enabled)return false;
-  window.hopePlanningOptions.setOption(state.proposed?'existing':'B');
+ compareExtension(choice){
+  if(!['existing','hope'].includes(choice)||this.get().navigation!=='orbit'||window.hopeTDOutdoor?.get().enabled)return false;
+  if(!comparePanel.hidden||section.enabled||cadTool.mode||!['','overview','extension'].includes(activeCameraKey))return false;
+  const simulationPanels=['Sun','Evac','Air','Construction','Living','Rain','Light','Support'];
+  if(simulationPanels.some(name=>document.getElementById('hope'+name+'Panel')?.hidden===false))return false;
+  if(state.proposed===(choice==='hope'))return true;
+  window.hopePlanningOptions.setOption(choice==='hope'?'B':'existing');
   select('campus');v15SyncLayers();redrawNow();v8Wake();return true;
+ },
+ introProposalPoint(){
+  const point=screenPoint(entities.proposal.pos);
+  return point&&point.x>12&&point.y>12&&point.x<screenW-12&&point.y<screenH-12?point:null;
  },
  view(key){if(!views[key])return false;window.hopeSchoolTour?.stop();stopV8Tour();goView(key);redrawNow();v8Wake();return true;},
  frameIntro({cut=true,building=false}={}){
@@ -19386,7 +19531,7 @@ window.hopePhotoPlacesBridge = (() => {
    }
    const opener = v28Gallery.hidden ? document.activeElement : v28GalleryReturnFocus;
    if (!v28Gallery.hidden) v28GalleryClose(false);
-   const options = mode === 'resume' ? (lastOptions.visibleKeys ? lastOptions : {place:placeByKey.get(currentPhoto)}) : places.has(mode) ? {place:mode} :
+   const options = mode === 'resume' ? ((lastOptions.visibleKeys || lastOptions.place) ? lastOptions : {place:placeByKey.get(currentPhoto)}) : places.has(mode) ? {place:mode} :
     mode === 'october' ? {month:'october'} : mode === 'earlier' ? {month:'may'} : mode === 'oct27' ? {source:'whatsapp'} : {};
    v28GalleryReturnFocus = opener;
    v28GalleryBodyOverflow = document.body.style.overflow || '';
@@ -19405,6 +19550,13 @@ window.hopePhotoPlacesBridge = (() => {
   installed = true;
   Object.assign(window.hopePhotoReview, {
    setFolder:v32SetPhotoFolder, openGallery:(mode='places') => v28GalleryOpen(mode), closeGallery:v28GalleryClose,
+   selectPlacePhoto(key, opener) {
+    const place=placeByKey.get(key);
+    if(!place||!bridge.select(key,place))return false;
+    lastOptions={place};
+    compareReturnFocus=opener || null;
+    return true;
+   },
    getGalleryState:() => {
     if (v32GalleryFolder !== 'places') return nativeGalleryState();
     const options = gallery.getState() || lastOptions;
@@ -19422,10 +19574,10 @@ window.hopePhotoPlacesBridge = (() => {
 })();
 
 })();</script>
-<script type="application/x-hope-lazy" data-hope-group="language" data-hope-src="assets/hope-de.js?rev=all-sections-49"></script>
-<script type="application/x-hope-lazy" data-hope-group="language-es" data-hope-src="assets/hope-es.js?rev=all-sections-49"></script>
-<script type="application/x-hope-lazy" data-hope-group="language-fr" data-hope-src="assets/hope-fr.js?rev=all-sections-49"></script>
-<script defer src="assets/hope-language.js?rev=text-fit-1"></script>
+<script type="application/x-hope-lazy" data-hope-group="language" data-hope-src="assets/hope-de.js?rev=field-guides-54"></script>
+<script type="application/x-hope-lazy" data-hope-group="language-es" data-hope-src="assets/hope-es.js?rev=field-guides-54"></script>
+<script type="application/x-hope-lazy" data-hope-group="language-fr" data-hope-src="assets/hope-fr.js?rev=field-guides-54"></script>
+<script defer src="assets/hope-language.js?rev=donation-links-53"></script>
 <script defer src="assets/hope-sun-shadow-fallback-v124.js?rev=construction-depth-1"></script>
 <script defer src="assets/hope-cpu-visibility-v126.js?rev=construction-region-1"></script>
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-sky-samples.js" data-hope-group="scenery"></script>
@@ -19506,7 +19658,7 @@ window.hopePhotoPlacesBridge = (() => {
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-living-school-v129.js?rev=owner-fence-40"></script>
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-airflow-co2-v198.js?rev=tour-simulation-handoffs"></script>
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-project-data-v121.js"></script>
-<script type="application/x-hope-lazy" data-hope-src="assets/hope-support-school-v121.js?rev=school-tour-support-1"></script>
+<script type="application/x-hope-lazy" data-hope-src="assets/hope-support-school-v121.js?rev=donation-links-53"></script>
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-material-explorer.js"></script>
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-building-performance-i18n.js"></script>
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-building-performance.js"></script>
@@ -19517,7 +19669,7 @@ window.hopePhotoPlacesBridge = (() => {
 <link data-hope-style-src="assets/hope-environment-visuals.css" data-hope-style-group="simulations">
 <link data-hope-style-src="assets/hope-simulation-experience-mobile-v126.css" data-hope-style-group="simulations">
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-environment-visuals-v121.js?rev=rain-scenario-1"></script>
-<script type="application/x-hope-lazy" data-hope-src="assets/hope-simulation-experience-mobile-v129.js?rev=support-scope-1-de-en"></script>
+<script type="application/x-hope-lazy" data-hope-src="assets/hope-simulation-experience-mobile-v129.js?rev=donation-links-53"></script>
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-airflow-readings.js"></script>
 <link data-hope-style-src="assets/hope-light-quick-controls-v124.css" data-hope-style-group="simulations">
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-light-quick-controls-v124.js"></script>
@@ -19542,8 +19694,8 @@ window.hopePhotoPlacesBridge = (() => {
 <link rel="stylesheet" href="assets/hope-guided-visit-v134.css">
 <script defer src="assets/hope-guided-visit-v134.js?rev=tc-ltd"></script>
 <link rel="stylesheet" href="assets/hope-visual-clarity-v134.css">
-<script defer src="assets/hope-visual-clarity-v134.js?rev=136-de-en"></script>
-<link rel="stylesheet" href="assets/hope-simple-viewer-v134.css?rev=compact-header-49">
+<script defer src="assets/hope-visual-clarity-v134.js?rev=building-photos-52"></script>
+<link rel="stylesheet" href="assets/hope-simple-viewer-v134.css?rev=classroom-reveal-50">
 <style>
 /* Keep the renderer, its hit targets and the projected campus labels in the
    same rectangle as the unobscured phone scene. Sheets live outside #main. */
@@ -19558,13 +19710,13 @@ body.hopePhoneSim #main #view{touch-action:none;overscroll-behavior:contain}
 <script defer src="assets/hope-intro-weather.js?rev=tour-simulation-handoffs"></script>
 <script defer src="assets/hope-intro-airflow.js"></script>
 <script defer src="assets/hope-intro-life.js"></script>
-<script defer src="assets/hope-construction-intro.js?rev=all-sections-49"></script>
-<script defer src="assets/hope-simple-viewer-v134.js?rev=all-sections-49"></script>
+<script defer src="assets/hope-construction-intro.js?rev=classroom-reveal-50"></script>
+<script defer src="assets/hope-simple-viewer-v134.js?rev=donation-links-53"></script>
 <link rel="stylesheet" href="assets/hope-school-tour.css?rev=all-sections-49">
 <script defer src="assets/hope-school-tour.js?rev=tour-simulation-handoffs"></script>
 <script defer src="assets/hope-school-tour-ui.js?rev=all-sections-49"></script>
-<link rel="stylesheet" href="assets/hope-building-info-v136.css?rev=school-tour-support-1">
-<script defer src="assets/hope-building-info-v140.js?rev=project-pdf-locales-1"></script>
+<link rel="stylesheet" href="assets/hope-building-info-v136.css?rev=field-guides-54">
+<script defer src="assets/hope-building-info-v140.js?rev=field-guides-54"></script>
 <link rel="stylesheet" href="assets/hope-walk-map-v136.css">
 <script defer src="assets/hope-walk-map-v136.js"></script>
 <script defer src="assets/hope-site-boundary-v168.js?rev=roadside-review-42"></script>

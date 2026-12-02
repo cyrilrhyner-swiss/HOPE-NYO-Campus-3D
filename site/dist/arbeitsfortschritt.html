@@ -16,14 +16,26 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,6vw,3.15rem);line-height:1.04;letter
 .survey-card a{display:inline-flex;align-items:center;min-height:44px;font-size:.94rem;font-weight:650}.survey-card dl{margin:.15rem 0 .9rem}.survey-card dt{margin-top:.6rem;font-weight:650}
 .survey-card dd{margin:.15rem 0 0;line-height:1.5}.survey-note{border-top:1px solid var(--edge);padding-top:.7rem;color:var(--muted);font-size:.91rem}
 .survey-card .model-dimensions{margin:.25rem 0 1rem}.model-dimensions dt{color:var(--ink)}.field-checks{border-top:1px solid var(--edge)}.field-checks summary{padding:.7rem 0;cursor:pointer;font-weight:650}.field-checks dl{margin-top:0}.field-checks[open] summary{color:var(--green)}
+.site-measurements{align-self:start;scroll-margin-top:1rem}
+.site-measurements figure{position:relative;margin:.65rem 0;overflow:hidden;border-radius:8px}
+.site-measurements figure.survey-portrait{max-width:18rem;margin-inline:auto}
+.site-measurements figure img{width:100%;height:auto;display:block;margin:0;object-fit:fill}
+.survey-point{position:absolute;left:var(--point-x);top:var(--point-y);width:12px;height:12px;translate:-50% -50%;border:2px solid #ffe490;border-radius:50%;background:#163425;box-shadow:0 0 0 1px #163425}
+.survey-point b{display:block;position:absolute;right:12px;bottom:8px;padding:.05rem .3rem;background:#163425;color:#fff;border:1px solid #ffe490;border-radius:4px;font-size:.8rem;line-height:1.35}
+.site-measurements .measure-list{display:grid;grid-template-columns:max-content 1fr;gap:.6rem .85rem;margin:1rem 0}
+.site-measurements .measure-list :is(dt,dd){margin:0}
+.site-measurements .measure-list dt{color:#175844}
+.site-measurements h4{margin:.15rem 0 .4rem}
+#phases{margin-top:2rem}
+@media print{.site-measurements{break-inside:avoid}.survey-point,.survey-point b{print-color-adjust:exact}}
 @media(max-width:600px){.metrics,.survey-grid{grid-template-columns:1fr}.phase li{flex-wrap:wrap;gap:.2rem .75rem}}
 </style>
 </head>
 <body>
 <main>
-<nav aria-label="HOPE 3D"><a href="./?lang=de">Zum 3D-Modell</a><a href="photo-abgleich.html?lang=de">Fotoabgleich ansehen</a></nav>
+<nav aria-label="HOPE 3D"><a href="./?lang=de">Zum 3D-Modell</a><a href="#messkarten">Messkarten vor Ort</a><a href="photo-abgleich.html?lang=de">Fotoabgleich ansehen</a></nav>
 <!-- Progress content start -->
-<header><h1>Arbeitsfortschritt</h1><p class="release">HOPE 3D · Runde 49 · Version 311</p></header>
+<header><h1>Arbeitsfortschritt</h1><p class="release">HOPE 3D · Runde 54 · Version 317</p></header>
 <div class="metrics">
 <section class="metric"><h2>Digitales Modell</h2><strong>100 %</strong>
 <progress value="18" max="18" aria-label="Abgeschlossene Modellpakete">18 von 18</progress>
@@ -36,7 +48,55 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,6vw,3.15rem);line-height:1.04;letter
 <small>10 vorläufige Kamerawinkel · 3 noch nicht eindeutig zugeordnet</small>
 <a href="photo-abgleich.html?lang=de#field-checks">Offene Ansichten vor Ort prüfen</a></section>
 </div>
-<p class="next"><strong>Aktuelle Runde</strong>Am ersten grünen Verandapfosten von Block A die Höhe der unteren blauen Vordachkante am Beet und an der Wand sowie den waagrechten Abstand zur Fassade messen. <a href="./?align=oct26_a_corner&amp;lang=de">Die Verandaecke von Block A mit der Oktoberaufnahme vergleichen</a></p>
+<p class="next"><strong>Aktuelle Runde</strong>Die Abstände vom Haupteingang zu Block B und die Vordachkante von Block A mit Vor-Ort-Massen abgleichen. <a href="./?align=oct26_a_corner&amp;lang=de">Die Verandaecke von Block A mit der Oktoberaufnahme vergleichen</a></p>
+<section aria-labelledby="messkarten">
+<h2 id="messkarten">Messkarten für den Schulbesuch</h2>
+<p class="survey-intro">Die markierten Punkte zeigen, wo die Messungen vor Ort anzusetzen sind.</p>
+<div class="survey-grid"><article class="survey-card site-measurements" id="messkarte-haupttor">
+<h3>Haupttor · Diagonalen zu Block B</h3>
+<figure>
+<img src="assets/gate-survey-wa0043.webp" width="1345" height="650" alt="Strassenansicht mit A am Fuss des waldseitigen Pfeilers, B am Fuss des schulseitigen Pfeilers und C an der blauen Dachspitze." loading="lazy" decoding="async">
+
+</figure>
+<p>A und B liegen an der strassenseitigen Innenkante der beiden Pfeiler. C zeigt die Dachspitze über der richtigen Gebäudeecke. Der Messpunkt D liegt am Fuss derselben mintgrünen Ecke und ist hinter dem Banner verdeckt.</p>
+<dl class="measure-list"><dt>A → D</dt><dd>Waagrecht vom waldseitigen Pfeiler zur Gebäudeecke D messen.</dd>
+<dt>B → D</dt><dd>Waagrecht vom schulseitigen Pfeiler zu derselben Ecke D messen.</dd>
+<dt>A → B</dt><dd>Waagrechte lichte Torbreite zwischen den beiden markierten Innenkanten messen.</dd></dl>
+<p class="survey-note">Die Endpunkte auf einer neuen Aufnahme markieren, auf der auch der Fuss der Gebäudeecke D zu sehen ist.</p>
+<a href="./?align=p_0515_0043&amp;lang=de">Original mit Modell vergleichen</a>
+<details class="field-checks" lang="en"><summary>English field instructions</summary>
+<h4>Main gate · distances to Block B</h4>
+<p>A and B mark the inside corners on the road-facing side of the two gate piers. C identifies the roof tip above the correct building corner. Measurement point D is at the foot of that mint-green corner behind the banner.</p>
+<dl class="measure-list"><dt>A → D</dt><dd>Measure horizontally from the woodland-side pier to building corner D.</dd>
+<dt>B → D</dt><dd>Measure horizontally from the school-side pier to the same corner D.</dd>
+<dt>A → B</dt><dd>Measure the horizontal clear opening between the two marked inside corners.</dd></dl>
+<p class="survey-note">Mark the endpoints on a new photo that also shows the foot of building corner D.</p>
+<a href="./?align=p_0515_0043&amp;lang=en">Compare the original photo with the model</a>
+</details>
+</article>
+<article class="survey-card site-measurements" id="messkarte-vordach-block-a">
+<h3>Block A · Vordach am Durchgang zum Lager</h3>
+<figure class="survey-portrait">
+<img src="assets/media/privacy-photo-omitted.svg" width="1200" height="1600" alt="Block A vom Hof mit blauem Vordach, Regenrohr, grünem Verandapfosten und Betonplatte." loading="lazy" decoding="async">
+<span class="survey-point" style="--point-x:33.17%;--point-y:10.38%" aria-hidden="true"><b>A</b></span><span class="survey-point" style="--point-x:78%;--point-y:19.75%" aria-hidden="true"><b>B</b></span>
+</figure>
+<p>A liegt an der Oberkante der unteren blauen Blende am Beet. B liegt an derselben Blende beim Wandanschluss. Beide Höhen auf dasselbe Niveau der fertigen Verandaplatte beim ersten grünen Pfosten beziehen.</p>
+<dl class="measure-list"><dt>Hₐ</dt><dd>Senkrechte Höhe von der Verandaplatte bis zur Oberkante der Blende bei A messen.</dd>
+<dt>Hᵦ</dt><dd>Senkrechte Höhe vom selben Niveau der Verandaplatte bis zur Oberkante der Blende bei B messen.</dd>
+<dt>L</dt><dd>Waagrechten Überstand von der Fassadenfläche bis A rechtwinklig zur Fassade messen.</dd></dl>
+<p class="survey-note">Vom Durchgang aus beide Endpunkte A und B sowie die markierte Bezugshöhe fotografieren.</p>
+<a href="./?align=oct26_a_corner&amp;lang=de">Original mit Modell vergleichen</a>
+<details class="field-checks" lang="en"><summary>English field instructions</summary>
+<h4>Block A · veranda roof beside the storeroom passage</h4>
+<p>A marks the top of the lower blue fascia at the planting-bed end. B marks the same fascia at the wall. Use the finished veranda slab next to the first green post as the common level for both heights.</p>
+<dl class="measure-list"><dt>Hₐ</dt><dd>Measure vertically from the veranda slab level to the top of the fascia at A.</dd>
+<dt>Hᵦ</dt><dd>Measure vertically from the same veranda slab level to the top of the fascia at B.</dd>
+<dt>L</dt><dd>Measure from the face of the wall to A, horizontally and perpendicular to the wall.</dd></dl>
+<p class="survey-note">From the passage, photograph points A and B together with the marked reference level.</p>
+<a href="./?align=oct26_a_corner&amp;lang=en">Compare the original photo with the model</a>
+</details>
+</article></div>
+</section>
 <section aria-labelledby="phases"><h2 id="phases">Etappen</h2>
 <details class="phase">
 <summary>Geometrie und Zugänge <span class="phase-count">8 von 8</span></summary>

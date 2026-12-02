@@ -14,9 +14,12 @@ assert(packages.length && plan.phases.every(phase => phase.packages.length));
 assert(packages.every(item => Object.hasOwn(labels, item.status)));
 assert.equal(new Set(packages.map(item => item.title)).size, packages.length);
 assert.equal(views.length, ledger.denominator);
-for (const {photo} of plan.survey) {
+for (const {photo} of [...plan.survey, ...plan.prioritySurvey]) {
   assert(views.some(view => view.key === photo.key), `Unknown active survey view: ${photo.key}`);
   assert(fs.existsSync(path.join(root, 'dist', photo.src)), `Missing survey photo: ${photo.src}`);
+  for (const {x, y} of photo.marks || []) {
+    assert(Number.isFinite(x) && Number.isFinite(y) && x >= 0 && x <= 100 && y >= 0 && y <= 100, 'Photo marks must be percentages');
+  }
 }
 
 const escape = value => String(value).replace(/[&<>"]/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[char]));
@@ -69,6 +72,34 @@ ${dimensions ? `<dl class="model-dimensions">${dimensions}</dl>` : ''}
 </article>`;
 }).join('\n');
 
+function measurementList(checks, language) {
+  return `<dl class="measure-list">${checks.map(check =>
+    `<dt>${escape(check.label)}</dt><dd>${escape(check[language])}</dd>`).join('\n')}</dl>`;
+}
+
+const prioritySurvey = plan.prioritySurvey.map(({id, title, titleEn, photo, reference, referenceEn, checks, evidence, evidenceEn}) => {
+  const comparison = './?align=' + encodeURIComponent(photo.key) + '&amp;lang=';
+  return `<article class="survey-card site-measurements" id="${escape(id)}">
+<h3>${escape(title)}</h3>
+<figure${photo.marks ? ' class="survey-portrait"' : ''}>
+<img src="${escape(photo.src)}" width="${photo.width}" height="${photo.height}" alt="${escape(photo.alt)}" loading="lazy" decoding="async">
+${(photo.marks || []).map(({label, x, y}) =>
+  `<span class="survey-point" style="--point-x:${x}%;--point-y:${y}%" aria-hidden="true"><b>${escape(label)}</b></span>`).join('')}
+</figure>
+<p>${escape(reference)}</p>
+${measurementList(checks, 'de')}
+<p class="survey-note">${escape(evidence)}</p>
+<a href="${comparison}de">Original mit Modell vergleichen</a>
+<details class="field-checks" lang="en"><summary>English field instructions</summary>
+<h4>${escape(titleEn)}</h4>
+<p>${escape(referenceEn)}</p>
+${measurementList(checks, 'en')}
+<p class="survey-note">${escape(evidenceEn)}</p>
+<a href="${comparison}en">Compare the original photo with the model</a>
+</details>
+</article>`;
+}).join('\n');
+
 const content = `<header><h1>Arbeitsfortschritt</h1><p class="release">HOPE 3D · Runde ${plan.round} · Version ${plan.version}</p></header>
 <div class="metrics">
 <section class="metric"><h2>Digitales Modell</h2><strong>${percent(done, packages.length)} %</strong>
@@ -83,6 +114,11 @@ ${meter('Bestätigte Fotoansichten', confirmed, views.length)}
 ${confirmed < views.length ? '<a href="photo-abgleich.html?lang=de#field-checks">Offene Ansichten vor Ort prüfen</a>' : ''}</section>
 </div>
 <p class="next"><strong>Aktuelle Runde</strong>${escape(plan.next)} <a href="./?align=${encodeURIComponent(latest.key)}&amp;lang=de">${escape(latest.label)}</a></p>
+<section aria-labelledby="messkarten">
+<h2 id="messkarten">Messkarten für den Schulbesuch</h2>
+<p class="survey-intro">Die markierten Punkte zeigen, wo die Messungen vor Ort anzusetzen sind.</p>
+<div class="survey-grid">${prioritySurvey}</div>
+</section>
 <section aria-labelledby="phases"><h2 id="phases">Etappen</h2>
 ${phases}
 </section>

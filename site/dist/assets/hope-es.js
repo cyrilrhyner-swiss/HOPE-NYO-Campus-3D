@@ -1,5 +1,14 @@
 /* Spanish display text for the campus, tours, photo references and simulations. */
 window.hopeSpanishLabels = Object.freeze({
+  "On-site measurement guide": "Guía de medición en el lugar",
+  "See original photos": "Ver fotos originales",
+  "Main entrance": "Entrada principal",
+  "The school gate on the roadside.": "El portón de la escuela junto a la carretera.",
+  "School today": "Escuela actual",
+  "Planned extension": "Ampliación prevista",
+  "HOPE · 3 planned classrooms · 138 places": "HOPE · 3 aulas previstas · 138 plazas",
+  "Three planned classrooms": "Tres aulas previstas",
+  "138 planned places · 2027": "138 plazas previstas · 2027",
   "Share with another app": "Compartir con otra aplicación",
   "Use Copy link to share this view.": "Usa «Copiar enlace» para compartir esta vista.",
   "Our mission": "Nuestra misión",
