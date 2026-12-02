@@ -1,10 +1,16 @@
-# HOPE 3D Symbol — V9
+# HOPE 3D Symbol — V9.2
 
 An interactive school-on-a-book logo for Help Organization Pro Education. The 14-second opening film brings Ngarama onto the book, assembles the school and follows the scene from sunlight to lit classrooms. The full 42-second tour and the individual views are available under **Explore**.
 
+## Step inside a classroom
+
+Tap a glowing window on the front of the school or select a classroom in **Explore**. The camera enters through that room’s door. The three rooms use the desks, boards, windows and rooflights in the original model. Wood finishes and the chalk drawing are presentation details. Tap the chalk drawing or **Back to book** to return. Playback keeps its current state during the trip and while you use the camera. Reduced motion uses an immediate change of viewpoint.
+
+On a phone, the opening view shows the whole school on its book. **Step inside** starts the reveal at a desk, travels back out through the west doorway, and returns to the book. Use `?reveal=classroom` to open that reveal directly or `?mode=explore` to start with the existing full tour.
+
 ## Open and explore
 
-Open `index.html` directly in a modern browser. The standalone file works offline and starts with the short film. German is the default language. Add `?lang=en`, `?lang=fr` or `?lang=es` for English, French or Spanish. Use `?lang=en&mode=explore` to open the full tour directly. In the viewer, **Short film** and **Full tour · 42 s** switch between the two sequences.
+Open `index.html` directly in a modern browser. The standalone file works offline and starts with the short film. Narrow phone views start with the book and the tap-to-enter opening. German is the default language. Add `?lang=en`, `?lang=fr` or `?lang=es` for English, French or Spanish. Use `?lang=en&mode=explore` to open the full tour directly. In the viewer, **Short film** and **Full tour · 42 s** switch between the two sequences.
 
 The **Ansichten** menu appears as **Explore** in English. It also contains the pointer-lighting toggle.
 
@@ -32,16 +38,20 @@ The menu supports keyboard navigation and Escape. With reduced motion enabled, t
 
 ## Embed on hopeducation.org
 
-Place `index.html` among the website’s static assets, for example at `/media/hope-symbol.html`, and use it in the logo iframe inside `#project-info`. The container determines the embed dimensions. Pass the website’s current language in the URL.
+Place `index.html` and `embed.js` among the website’s static assets. The example names them `/media/hope-symbol.html` and `/media/hope-logo-embed.js`. Pass the website’s current language in the iframe URL. The host script opens a large, dismissible viewer from a narrow header. Closing the viewer restores focus to the original book. A page that embeds only the HTML can still show the reveal in the available frame.
 
 ```html
 <iframe
-  src="/media/hope-symbol.html?lang=en&mode=compact"
+  data-hope-logo
+  src="/media/hope-symbol.html?lang=en&amp;mode=compact"
   title="HOPE – interactive school and book"
-  sandbox="allow-scripts"
+  sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
   style="display:block;width:100%;height:100%;border:0">
 </iframe>
+<script defer src="/media/hope-logo-embed.js"></script>
 ```
+
+Inside a classroom, **Explore Ngarama** opens the full campus in the selected language. The link uses the same `view=extension` entry point as the campus project overview. It shows the planned three-classroom block and its veranda within the existing school grounds. The full campus requires internet access. In an older embed that blocks new tabs, the viewer offers the same link for copying.
 
 ## About the demonstrations
 
@@ -72,5 +82,7 @@ python hope-symbol/verify.py
 ```
 
 Use `--chromium /path/to/chromium` to test with an existing Chromium executable. The script launches an ephemeral local server for the sandboxed mobile embed tests. It exercises real rendering and asserts mode selection, camera gestures during playback, Pause, recentring, window state, timeline seeking, reduced motion, offscreen suspension, the document visibility handler and the two loop seams.
+
+Each V9.2 classroom was tested through its window and chalkboard in both renderers. The phone checks cover a small embedded poster, expansion into a page-level dialog, a pinch during the classroom journey, and return to the book.
 
 V9 was verified in Chromium using WebGL2 via ANGLE/SwiftShader and with Canvas forced. Both paths were tested with real browser pointer and device-emulated touch input. The 280 × 220 and 324 × 220 sandboxed embeds were checked in all four languages. The zoom test checks that the school remains visible at the farthest camera distance in a 390 × 844 portrait viewport. Firefox was smoke-tested through Canvas, including live rain playback while dragging. Timing and frame-rate observations from this environment apply to its software graphics stack.

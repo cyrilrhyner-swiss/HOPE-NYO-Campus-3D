@@ -5,6 +5,7 @@ from pathlib import Path
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
+from urllib.parse import parse_qs, urlsplit
 
 from playwright.sync_api import sync_playwright
 
@@ -19,17 +20,23 @@ FORCE_CANVAS = """{
 
 class ViewerHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
-        if self.path.split("?", 1)[0] != "/embed":
+        requested = urlsplit(self.path)
+        if requested.path != "/embed":
             return super().do_GET()
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.end_headers()
-        lang = self.path.split("lang=", 1)[-1]
+        query = parse_qs(requested.query)
+        lang = query.get("lang", ["en"])[0]
         if lang not in ("de", "en", "fr", "es"):
             lang = "en"
+        mode = "&amp;mode=explore" if query.get("mode") == ["explore"] else ""
+        hosted = query.get("host") == ["1"]
+        script = '<script src="/embed.js" defer></script>' if hosted else ""
         self.wfile.write(f"""<!doctype html><meta name="viewport" content="width=device-width">
-<body style="margin:0;background:#16221b;height:260vh">
-<iframe title="HOPE" src="/index.html?lang={lang}" sandbox="allow-scripts"
+{script}<body style="margin:0;background:#16221b;height:260vh">
+<iframe title="HOPE" src="/index.html?lang={lang}{mode}" {'data-hope-logo' if hosted else ''}
+sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
 style="display:block;border:0;width:min(100%,324px);height:220px;margin:auto"></iframe>
 </body>""".encode())
 
@@ -120,6 +127,17 @@ def verify_desktop(browser, url, fallback):
         assert zoomed["zoom"] < after["zoom"]
         assert_running(after, zoomed)
 
+    # Reverse the new camera move before arrival while the selected simulation runs.
+    choose(page, "enter-room-0")
+    page.wait_for_function("classroomJourney.progress > .05 && classroomJourney.direction === 1")
+    entering = state(page)
+    page.mouse.wheel(0, 85)
+    zoomed = wait_for_motion(page, entering)
+    assert zoomed["zoom"] > entering["zoom"] and zoomed["scene"] == entering["scene"]
+    page.locator("#room-return").click()
+    page.wait_for_function("!isClassroomActive()", timeout=45000)
+    assert state(page)["playing"]
+
     choose(page, "sim-air")
     page.locator("#windows").click()
     assert state(page)["windows"] == 0
@@ -171,7 +189,7 @@ def verify_touch(browser, url, fallback):
     if fallback:
         context.add_init_script(FORCE_CANVAS)
     page = context.new_page()
-    page.goto(f"{url}/embed")
+    page.goto(f"{url}/embed?mode=explore")
     frame = page.wait_for_selector("iframe").content_frame()
     ready(frame)
     assert frame.evaluate("!!gl") != fallback
@@ -228,7 +246,7 @@ def verify_mobile_layout(browser, url):
         for lang in ("de", "en", "fr", "es"):
             page = browser.new_page(viewport={"width": width, "height": 220},
                                     is_mobile=True, has_touch=True, reduced_motion="reduce")
-            page.goto(f"{url}/embed?lang={lang}")
+            page.goto(f"{url}/embed?mode=explore&lang={lang}")
             frame = page.wait_for_selector("iframe").content_frame()
             ready(frame)
             assert frame.locator("html").get_attribute("lang") == lang
@@ -255,8 +273,169 @@ def verify_mobile_layout(browser, url):
             frame.locator("#playback").click()
             now = state(frame)
             wait_for_motion(frame, now)
+            if width == 324:
+                choose(frame, "enter-room-1")
+                back = frame.locator("#room-return")
+                assert back.inner_text() == {
+                    "de": "Zurück zum Buch", "en": "Back to book",
+                    "fr": "Retour au livre", "es": "Volver al libro",
+                }[lang]
+                link = frame.locator("#classroom-campus-link")
+                assert link.is_visible() and link.evaluate(
+                    "a => new URL(a.href).searchParams.get('lang')"
+                ) == lang
+                back.press("Enter")
             page.close()
     print("PASS four languages at both mobile embed sizes", flush=True)
+
+
+def tap_projected(page, selector):
+    hotspot = page.locator(selector)
+    hotspot.wait_for(state="visible")
+    bounds = hotspot.bounding_box()
+    assert bounds and bounds["width"] > 0 and bounds["height"] > 0, selector
+    page.mouse.click(bounds["x"] + bounds["width"] / 2,
+                     bounds["y"] + bounds["height"] / 2)
+
+
+def frame_sample(page):
+    # Read actual composited geometry. DOM overlays and camera metadata alone
+    # cannot detect a blank fallback or an incorrectly clipped classroom.
+    return page.evaluate("""() => {
+        const thumb = document.createElement('canvas');
+        thumb.width = 32; thumb.height = 24;
+        const ctx = thumb.getContext('2d');
+        ctx.drawImage(canvas, 0, 0, thumb.width, thumb.height);
+        return Array.from(ctx.getImageData(0, 0, thumb.width, thumb.height).data);
+    }""")
+
+
+def check_room_pixels(exterior, interior):
+    pixels = len(exterior) // 4
+    changed = visible = 0
+    for i in range(0, len(exterior), 4):
+        visible += interior[i + 3] > 120
+        changed += sum(abs(exterior[i + j] - interior[i + j]) for j in range(4)) > 65
+    assert visible > pixels * .30 and changed > pixels * .20, (changed, visible)
+
+
+def verify_classrooms(browser, url, fallback):
+    page = browser.new_page(viewport={"width": 640, "height": 420}, reduced_motion="reduce")
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    if fallback:
+        page.add_init_script(FORCE_CANVAS)
+    page.goto(f"{url}/index.html?lang=en")
+    ready(page)
+    assert page.evaluate("!!gl") != fallback
+    assert not state(page)["playing"]
+    for room in range(3):
+        page.locator("#room-portal-0").wait_for(state="visible")
+        outside = frame_sample(page)
+        tap_projected(page, f"#room-portal-{room}")
+        page.wait_for_function(
+            "room => classroomJourney.room === room && classroomJourney.progress === 1",
+            arg=room,
+        )
+        page.locator("#room-board-0").wait_for(state="visible")
+        check_room_pixels(outside, frame_sample(page))
+        assert not state(page)["playing"], "Reduced-motion entry started playback"
+        link = page.locator("#classroom-campus-link")
+        assert link.is_visible()
+        assert link.evaluate("""a => {
+            const u = new URL(a.href);
+            return u.protocol === 'https:' && u.hostname === 'hope-nyo-campus-3d.cyrilrhyner.chatgpt.site'
+                && u.searchParams.get('lang') === 'en' && u.searchParams.get('view') === 'extension';
+        }""")
+        tap_projected(page, "#room-board-0")
+        page.wait_for_function("classroomJourney.room === -1 && !isClassroomActive()")
+
+    choose(page, "sim-rain")
+    page.locator("#viewMenuToggle").press("Enter")
+    page.locator("#enter-room-1").press("Enter")
+    page.wait_for_function("classroomJourney.room === 1 && classroomJourney.progress === 1")
+    page.locator("#playback").click()
+    before = state(page)
+    optics = page.evaluate("Array.from(renderer.view)")
+    page.mouse.move(248, 183)
+    page.mouse.down()
+    page.mouse.move(294, 179, steps=5)
+    after = wait_for_motion(page, before)
+    assert after["yaw"] != before["yaw"]
+    page.mouse.up()
+    page.wait_for_function(
+        "view => renderer.view.some((n, i) => Math.abs(n - view[i]) > .0001)", arg=optics,
+    )
+    page.keyboard.down("Shift")
+    page.mouse.down()
+    page.mouse.move(320, 198, steps=5)
+    after_pan = wait_for_motion(page, after)
+    page.mouse.up()
+    page.keyboard.up("Shift")
+    assert after_pan["pan"] != after["pan"]
+    page.mouse.wheel(0, -110)
+    after_zoom = wait_for_motion(page, after_pan)
+    assert after_zoom["zoom"] < after_pan["zoom"]
+    assert after_zoom["scene"] == "rain" and page.evaluate("classroomJourney.room === 1")
+    page.locator("#room-return").press("Enter")
+    page.wait_for_function("!isClassroomActive()")
+    assert state(page)["scene"] == "rain" and state(page)["playing"]
+    assert not errors, errors
+    page.close()
+    print("PASS real classroom entry, board return, campus view and live gestures",
+          "Canvas 2D" if fallback else "WebGL2", flush=True)
+
+
+def verify_small_header(browser, url):
+    # The header fits a 324×220 slot; registered hosts open a larger reader.
+    ctx = browser.new_context(viewport={"width": 390, "height": 680}, device_scale_factor=1,
+                              is_mobile=True, has_touch=True, reduced_motion="reduce")
+    page = ctx.new_page()
+    page.goto(f"{url}/embed?host=1")
+    frame = page.locator("iframe[data-hope-logo]").element_handle().content_frame()
+    ready(frame)
+    poster = frame.locator("#open-classroom-film")
+    assert poster.is_visible()
+    assert frame.evaluate("!isClassroomActive() && document.documentElement.classList.contains('phone-logo-poster')")
+    assert sum(a > 120 for a in frame_sample(frame)[3::4]) > 70
+    poster.tap()
+    dialog = page.locator("dialog[data-hope-logo-dialog]")
+    dialog.wait_for(state="visible")
+    expanded = page.locator("#hope-logo-expanded").element_handle().content_frame()
+    ready(expanded)
+    expanded.wait_for_function("classroomJourney.room === 0 && classroomJourney.progress === 1")
+    assert expanded.evaluate("innerWidth > 324 && innerHeight > 220")
+    assert not state(expanded)["playing"]
+    check_room_pixels(frame_sample(frame), frame_sample(expanded))
+    expanded.locator("#playback").tap()
+    before = state(expanded)
+    canvas_bounds = expanded.locator("#webgl").bounding_box()
+    x = canvas_bounds["x"] + canvas_bounds["width"] / 2
+    y = canvas_bounds["y"] + canvas_bounds["height"] / 2
+    client = ctx.new_cdp_session(page)
+    for kind, dx in (("touchStart", 34), ("touchMove", 51), ("touchMove", 67), ("touchEnd", 0)):
+        points = [] if not dx else [
+            {"x": x-dx, "y": y, "id": 2}, {"x": x+dx+7, "y": y+3, "id": 3},
+        ]
+        client.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": points})
+    after = wait_for_motion(expanded, before)
+    assert after["zoom"] < before["zoom"] and expanded.evaluate("classroomJourney.room === 0")
+    page.keyboard.press("Escape")
+    dialog.wait_for(state="hidden")
+    assert poster.is_visible()
+    ctx.close()
+
+    # A restrictive third-party sandbox has no host listener. Its poster still
+    # starts the same journey inside its own frame, including the animated exit.
+    page = browser.new_page(viewport={"width": 390, "height": 680}, is_mobile=True, has_touch=True)
+    page.goto(f"{url}/embed")
+    frame = page.locator("iframe").element_handle().content_frame()
+    ready(frame)
+    frame.locator("#open-classroom-film").tap()
+    frame.wait_for_function("isClassroomActive() && classroomJourney.progress > .1")
+    frame.wait_for_function("classroomJourney.room === -1 && !isClassroomActive()", timeout=45000)
+    page.close()
+    print("PASS full-book phone header, expanded reader, in-room pinch and sandbox fallback", flush=True)
 
 
 def verify_portrait_zoom(browser, url):
@@ -325,9 +504,12 @@ def main():
         try:
             verify_desktop(browser, url, fallback=False)
             verify_desktop(browser, url, fallback=True)
+            verify_classrooms(browser, url, fallback=False)
+            verify_classrooms(browser, url, fallback=True)
             verify_touch(browser, url, fallback=False)
             verify_touch(browser, url, fallback=True)
             verify_mobile_layout(browser, url)
+            verify_small_header(browser, url)
             verify_portrait_zoom(browser, url)
             verify_visibility(browser, url)
         finally:

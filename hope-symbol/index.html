@@ -181,7 +181,53 @@ html.standalone .stage:before{
  #viewer-controls{inset-inline:3px;gap:1px}
  #views #windows span{padding-inline:4px}
 }
+#classroom-campus-copy{box-sizing:border-box;width:min(92vw,24em);padding:16px;background:#142922;color:#edf6ef;border:1px solid #89a496;border-radius:12px;font:14px/1.45 system-ui}
+#classroom-campus-copy::backdrop{background:#07150f99}
+#classroom-campus-copy input{box-sizing:border-box;width:100%;margin:10px 0;padding:8px;font:inherit}
+#classroom-campus-copy button{min-height:40px;padding:4px 12px;color:inherit;background:#284939;border:1px solid #92b49f;border-radius:6px}
+#open-classroom-film{display:none}
+.phone-logo-poster #open-classroom-film{
+ display:flex;position:absolute;inset:0;z-index:9;align-items:flex-end;justify-content:center;
+ padding:0 8px max(5px,env(safe-area-inset-bottom));width:100%;height:100%;border:0;
+ color:#f8f6e7;background:transparent;cursor:pointer;touch-action:pan-y;font:600 12px/1.2 system-ui
+}
+.phone-logo-poster #open-classroom-film span{
+ display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid #b7cbb465;
+ border-radius:22px;background:#13271fe8;box-shadow:0 2px 8px #09150f2b
+}
+.phone-logo-poster #open-classroom-film svg{width:13px;height:13px}
+.phone-logo-poster #open-classroom-film:focus-visible{outline:2px solid #76d9b5;outline-offset:-3px}
+.phone-logo-poster :is(#viewer-controls,#classroom-portals,#room-tools,#scene-caption,#exploreHint){visibility:hidden!important;pointer-events:none!important}
+@media(min-height:480px) and (max-aspect-ratio:4/5){
+ .phone-logo-poster #open-classroom-film{padding-bottom:max(24px,calc(50dvh - 45vw))}
+}
+
+.stage.visiting-room #exploreHint{display:none}
+#classroom-portals{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+#classroom-portals button{position:absolute;transform:translate(-50%,-50%);border:0;padding:0;background:transparent;
+ width:30px;height:30px;display:grid;place-items:center;color:#fff2c1;pointer-events:none;font:600 12px/1.2 system-ui,sans-serif}
+#classroom-portals .entry-mark{width:12px;height:12px;display:grid;place-items:center;border-radius:50%;
+ background:#263d30ed;border:1px solid #f3da94;box-shadow:0 0 0 3px #162d273b,0 0 7px #fadd8a8c}
+#classroom-portals .entry-mark svg{width:8px;height:8px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#classroom-portals button:is(:focus-visible,[data-hover]) .entry-mark{background:#ffe3a1;color:#19392b;box-shadow:0 0 0 3px #2b4d3bcc}
+#classroom-portals button:focus-visible{outline:2px solid #ffe2a0;outline-offset:0;border-radius:50%}
+#classroom-portals button[data-board]:is(:focus-visible,[data-hover]){outline:1px solid #e7ddac;border-radius:2px}
+#classroom-portals button:is(:focus-visible,[data-hover])::after{position:absolute;top:100%;left:50%;transform:translateX(-50%);
+ content:attr(aria-label);white-space:nowrap;border-radius:4px;background:#11291ff5;color:#f7f4e6;padding:5px 7px}
+#webgl.room-point{cursor:pointer}
+#room-tools{position:absolute;right:max(10px,env(safe-area-inset-right));bottom:calc(51px + env(safe-area-inset-bottom));z-index:5;
+ display:flex;align-items:center;gap:4px;max-width:calc(100% - 16px)}
+#room-tools :is(button,a){display:inline-flex;gap:5px;align-items:center;justify-content:center;min-height:36px;color:#edf5e9;
+ background:#182d23f0;border:1px solid #deedc95e;border-radius:18px;padding:4px 10px;text-decoration:none;
+ font:600 12px/1.15 system-ui,sans-serif;box-sizing:border-box;cursor:pointer}
+#room-tools #classroom-campus-link{color:#f4dfac}
+#room-tools :is(button,a):is(:hover,:focus-visible){border-color:#f4dfac;background:#294436;outline:1px solid #f4dfac}
+#room-tools svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65}
+#classroom-portals [hidden],#room-tools[hidden],.phone-logo-poster #classroom-portals,.phone-logo-poster #room-tools{display:none!important}
+@media(pointer:coarse){#room-tools :is(button,a){min-height:44px}}
+
 </style></head><body><div class="stage" id="stage"><canvas id="webgl" tabindex="0" aria-label="Drehbares 3D-Logo mit Buch und Schule"></canvas><div id="fallback"></div>
+<button id="open-classroom-film" type="button"><span><b></b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11m-4-4 4 4-4 4"/></svg></span></button>
 <div id="viewer-controls"><div id="views"><button type="button" id="viewMenuToggle" aria-expanded="false" aria-controls="viewMenu"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2.5 7 9.5-5 9.5 5-9.5 5-9.5-5Zm1 5.5L12 17l8.5-4.5M4 17l8 4 8-4"/></svg><b></b><i class="chev" aria-hidden="true">⌄</i></span></button><button id="tierFocus" type="button" hidden><span><b></b></span></button><div id="viewMenu" role="group" aria-labelledby="viewMenuToggle" hidden><button type="button" id="atlas"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v15l-6 3-6-3-6 3z M9 3v15m6-13v16"/></svg><b></b></button><button type="button" id="assembly"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2.5 7 9.5-5 9.5 5-9.5 5-9.5-5Zm1 5.5L12 17l8.5-4.5M4 17l8 4 8-4"/></svg><b></b></button><button type="button" id="rooms"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 9 9-5 9 5-9 5-9-5Zm1 4 8 4 8-4M5 16v2l7 3.5 7-3.5v-2"/></svg><b></b></button><button type="button" id="dusk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19.5 14.8a7.9 7.9 0 0 1-10.3-10A8.2 8.2 0 1 0 19.5 14.8Z M16.7 4.2v4m-2-2h4"/></svg><b></b></button></div></div>
 <input id="timeline" type="range" min="0" max="42" step="0.05" value="0">
 <button id="playback" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pause-bars" d="M7 5h3.2v14H7zm6.8 0H17v14h-3.2z"/><path class="play-arrow" d="M7.6 4.6v14.8l11.6-7.4z"/></svg></button></div>
@@ -268,6 +314,8 @@ float visibility(float incidence) {
     texture(studioDepth,p+vec3(-.46*radius, .83*radius,0.)));
 }in float shade;uniform vec4 lighting;uniform float surfaceKind;uniform vec2 sectionScan; uniform vec3 bayLight;in vec3 featureBary;out vec4 outColor;
 uniform vec2 drawingReveal;
+uniform vec3 lessonRoom; // room centre X, material blend, chalkboard flag
+uniform sampler2D chalkMask;
 uniform vec3 simulationSun;uniform float blueHour;uniform float inspectTier;uniform vec2 assemblyMaterial;uniform vec3 studio;uniform vec4 pointerLamp;
 uniform vec3 base,eye;uniform float metallic,roughness,coat,lightMode,blueMode,time,opacity,glassFlag,rotation,levitation,fade;
 uniform vec4 facadeFrame;
@@ -327,7 +375,15 @@ void main(){
  float paneHeight=smoothstep(2.38,3.08,objectPosition.y);
  tint=mix(tint,mix(vec3(.89,.47,.18),vec3(1.,.85,.51),paneHeight),.82*litPane);
  if(cutting) tint=mix(tint,vec3(.19,.58,.66),sectionScan.x*.78);
- outColor=vec4(tint,min(.79, opacity*(.65+fresnel*.8)*fade+.17*warm+.21*litPane));return;}
+ float paneOpacity=min(.79,opacity*(.65+fresnel*.8)*fade+.17*warm+.21*litPane);
+ if(lessonRoom.y>0. && surfaceKind>.5){
+   float roomPane=lessonRoom.y*(1.-smoothstep(1.32,1.49,abs(objectPosition.x-lessonRoom.x)));
+   float daylight=roomPane*(1.-.80*blueHour);
+   vec3 sky=mix(vec3(.51,.61,.53),vec3(.75,.84,.85),smoothstep(2.38,2.95,objectPosition.y));
+   tint=mix(tint,sky,.81*daylight);
+   paneOpacity=mix(paneOpacity,.92,daylight);
+ }
+ outColor=vec4(tint,paneOpacity);return;}
  vec3 local=objectPosition;float glow=0.;
  if(local.y>2.05&&local.y<3.8&&abs(local.x)<4.45&&local.z> -2.3&&local.z<1.45){for(int i=0;i<3;i++){vec3 lp=vec3(float(i-1)*2.91,3.17,-.435);float d=distance(local,lp);glow+=.50/(1.+1.8*d*d);}}
  float sunlight=visibility(key);
@@ -429,6 +485,30 @@ c += lamp * (finishedSurface>.5 ? vec3(.37,.49,.44) : vec3(.16,.17,.13));
    if(assemblyMaterial.x<1.5)c=mix(c,vec3(.55,.24,.055)*(.30+1.60*lum),.78*assemblyMaterial.y);
    else if(assemblyMaterial.x<2.5)c=mix(c,vec3(.26,.64,.73)*(.23+1.16*lum),.37*assemblyMaterial.y);
    else c=mix(c,vec3(.045,.40,.31)*(.33+1.80*lum),.66*assemblyMaterial.y);
+ }
+ // The book's white/green split gives way to classroom finishes as the camera enters.
+ if(lessonRoom.y>0. && (surfaceKind>1.5 || (surfaceKind>.5 && n.y<-.15)) && local.z<1.45 && local.z> -2.30){
+   float dx=local.x-lessonRoom.x;
+   float amount=lessonRoom.y*(1.-smoothstep(1.45,1.505,abs(dx)));
+   float sunPatch=frontWindow(dx-.24*(local.z+2.23),local.y+.24*(local.z+2.23),.055);
+   sunPatch*=smoothstep(-.3,.6,n.y)*(1.-blueHour);
+   float luminance=dot(c,vec3(.213,.715,.072));
+   float pigment=max(.13,dot(b,vec3(.213,.715,.072)));
+   float incident=clamp(luminance/pigment,.045,2.15);
+   if(lessonRoom.z>.5){
+     vec2 uv=vec2((local.z+.8403)/.8401,(2.9305-local.y)/.4621);
+     float chalk=texture(chalkMask,uv).r;
+     c=mix(c,mix(vec3(.021,.047,.033),vec3(.67,.77,.66),chalk)*(.67+.33*incident),amount);
+   }else if(assemblyMaterial.x>.5 && assemblyMaterial.x<1.5){
+     float grain=.5+.5*sin(local.z*104.+2.1*sin(15.*local.x+3.*local.z));
+     grain=mix(grain,.5,smoothstep(.5,2.,fwidth(local.z)*104.));
+     vec3 timber=mix(vec3(.30,.145,.061),vec3(.40,.221,.108),grain);
+     float top=smoothstep(2.24,2.35,local.y);
+     c=mix(c,mix(vec3(.16,.102,.062),timber,top)*incident,amount*.97);
+   }else if(base.g>.25){
+     c=mix(c,vec3(.73,.73,.64)*incident,amount*.91);
+   }
+   c+=vec3(.31,.173,.059)*sunPatch*amount;
  }
  c=film(c*(lightMode>.5?.81:.75));if(blueMode>.5)c=base*.10+vec3(.04,.20,.26);
  if(blueHour>.001 && blueMode<.5 && (surfaceKind<.5 || (surfaceKind>1.5 && abs(local.y-2.04)<.04))){
@@ -707,7 +787,7 @@ function envelope(time, start, peak, release, end) {
 function assemblyDrawing() {
  const t=groupMotionTime;
  const opacity=sequence==='compact' && !inside && !blueprint
-   ? envelope(t,2.38,3.25,5.02,5.42)*(1-roomMix) : 0;
+   ? envelope(t,2.38,3.25,5.02,5.42)*(1-roomMix)*(1-classroomPoseStrength()) : 0;
  return {opacity,front:-5.6+11.2*easeBetween(3.18,5.36,t)};
 }
 
@@ -821,6 +901,186 @@ let roomMix = 0, resumeAfterRooms = false;
 const openRoomPose = tourSignatureAt(openRoomTime);
 
 
+// Each sample is the original west-room camera, measured in GLB coordinates:
+// time, eye XYZ, look-at XYZ, and vertical field of view in degrees.
+const classroomTrack=[
+ [0,-3.86,2.57,.79,-1.57,2.53,-.66,58],
+ [.86,-3.89,2.58,.84,-1.58,2.53,-.66,58],
+ [1.38,-3.965,2.62,1.06,-1.68,2.54,-.64,60],
+ [1.88,-3.98,2.66,1.34,-2.62,2.57,-.72,63],
+ [2.23,-3.98,2.68,1.65,-3.25,2.57,-.75,65],
+ [2.66,-3.98,2.69,2.13,-3.49,2.56,-.63,66],
+ [3.14,-3.94,2.74,2.78,-3.28,2.55,-.44,64],
+ [3.80,-4.03,3.18,4.12,-2.66,2.51,-.29,58],
+ [4.75,-4.43,4.60,7.29,-1.48,2.12,-.15,46],
+ [5.75,-5.08,5.62,10.92,-.50,1.48,-.04,38],
+ [6.75,-5.58,6.03,13.12,-.05,.93,0,33],
+ [7.25,-5.62,6.045,13.26,0,.86,0,32.6]
+];
+const classroomSpan=2.89833;
+const classroomJourney={room:-1,progress:0,target:0,direction:0,pendingRoom:-1,
+ deskHold:0,bookHold:0,reveal:false,reference:null};
+function isClassroomActive(){return classroomJourney.room>=0;}
+function reportClassroomChange(){
+ const j=classroomJourney;
+ window.dispatchEvent(new CustomEvent('classroomchange',{detail:{
+   room:j.room,progress:j.progress,target:j.target,direction:j.direction
+ }}));
+}
+function setJourneyRoom(room){
+ const j=classroomJourney,r=renderer;
+ if(showcase){stopShowcase();isSpin=!reduced;setPressed('spin',isSpin);}
+ j.room=room;j.pendingRoom=-1;j.deskHold=0;j.bookHold=0;j.reveal=false;
+ stopInertia();
+ j.reference={yaw:r.yaw,elevation:r.elevation,panX:r.panX,panY:r.panY,zoom:r.dist/adaptiveDistance};
+ // Finish outstanding damping before recording the user's starting viewpoint.
+ r.targetYaw=r.yaw;r.targetElevation=r.elevation;r.targetPanX=r.panX;r.targetPanY=r.panY;r.targetDist=r.dist;
+ if(inside){inside=false;roomMix=0;isSpin=resumeAfterRooms&&!reduced;syncRooms();setPressed('inside',false);setPressed('spin',isSpin);}
+}
+function cancelClassroomJourney(){
+ const j=classroomJourney;
+ if(!isClassroomActive()&&!j.bookHold)return;
+ j.pendingRoom=-1;j.progress=0;j.target=0;j.direction=0;j.room=-1;j.deskHold=0;j.bookHold=0;j.reveal=false;
+ signature=signatureAt(groupMotionTime);
+ reportClassroomChange();
+}
+function enterClassroom(room=0){
+ if(!Number.isInteger(room)||room<0||room>2)return;
+ const j=classroomJourney;
+ if(isClassroomActive()&&j.room!==room&&!reduced){
+   j.pendingRoom=room;j.deskHold=0;j.reveal=false;j.target=0;j.direction=-1;
+ }else{
+   if(j.room!==room)setJourneyRoom(room);
+   j.pendingRoom=-1;j.deskHold=0;j.reveal=false;j.target=1;
+   if(reduced)j.progress=1;
+   j.direction=j.progress<1?1:0;
+ }
+ reportClassroomChange();wakeScene();
+}
+function leaveClassroom(){
+ if(!isClassroomActive())return;
+ const j=classroomJourney;
+ j.pendingRoom=-1;j.deskHold=0;j.target=0;j.direction=-1;
+ if(reduced||j.progress===0)cancelClassroomJourney();
+ else reportClassroomChange();
+ wakeScene();
+}
+function startClassroomReveal(room=0){
+ if(!Number.isInteger(room)||room<0||room>2)return;
+ // This explicit film starts at the desks and ends on the whole book, even
+ // if its previous viewer was zoomed into a corner of another chapter.
+ const r=renderer;
+ r.panX=r.targetPanX=r.panY=r.targetPanY=0;
+ r.yaw=r.targetYaw=-.58;r.elevation=r.targetElevation=.34;r.dist=r.targetDist=adaptiveDistance;
+ r.explode=r.targetExplode=0;r.roofOpacity=r.targetRoofOpacity=1;
+ exploded=false;setPressed('explode',false);
+ setJourneyRoom(room);
+ const j=classroomJourney;
+ j.progress=1;j.target=reduced?1:0;j.direction=reduced?0:-1;
+ j.reveal=!reduced;j.deskHold=reduced?0:.7;
+ reportClassroomChange();wakeScene();
+}
+function advanceClassroomJourney(seconds){
+ const j=classroomJourney;
+ if(j.bookHold>0)j.bookHold=Math.max(0,j.bookHold-seconds);
+ if(!isClassroomActive()||j.progress===j.target&&j.direction===0)return;
+ if(j.deskHold>0&&!reduced){
+   const used=Math.min(seconds,j.deskHold);j.deskHold-=used;seconds-=used;
+ }
+ j.progress=reduced ? j.target : limit(j.progress+j.direction*seconds/3.8,0,1);
+ if(j.progress!==j.target)return;
+ j.direction=0;
+ if(j.target===0){
+   const next=j.pendingRoom;
+   j.room=-1;j.pendingRoom=-1;j.bookHold=j.reveal&&!reduced?1.55:0;j.reveal=false;
+   if(next>=0){enterClassroom(next);return;}
+ }
+ reportClassroomChange();
+}
+function classroomPoseStrength(){
+ const j=classroomJourney;
+ if(j.reveal)return 1;
+ return Math.max(easeBetween(.04,.52,j.progress),easeBetween(0,.7,j.bookHold));
+}
+function settleClassroomStructure(pose,amount){
+ // The clock, weather, lighting and people can run as the moving tiers
+ // settle into an inhabitable building. Materials stay registered to it.
+ const free=1-amount;
+ for(const key of ['deskSpread','wallSpread','roofSpread','roofHeight','roofRecede','stack','scan','roofTint','leafOpacity','atlasLift','reveal'])
+   pose[key]*=free;
+ pose.roofAlpha=1+(pose.roofAlpha-1)*free;
+ pose.scanX+=amount*(5.6-pose.scanX);
+ const j=classroomJourney,book=j.reveal?1:easeBetween(0,.7,j.bookHold);
+ if(book>0){
+   for(const key of ['turn','bookTurn','schoolTurn','bookLift','schoolLift','pageFan','paperView','lanternView','descent','cameraBalance','cameraYaw','cameraRise'])
+     pose[key]*=1-book;
+   pose.pullBack+=(.024-pose.pullBack)*book;
+ }
+}
+function classroomLocalToWorld(point){
+ const pose=partPose(facadeMount),c=Math.cos(pose.angle),s=Math.sin(pose.angle);
+ const x=point[0]+pose.offset[0],z=point[2]+pose.offset[2];
+ return [c*x+s*z,point[1]+pose.offset[1],-s*x+c*z];
+}
+function trackComponent(i,column,u){
+ const a=classroomTrack[i],b=classroomTrack[i+1],dt=b[0]-a[0];
+ const start=classroomTrack[Math.max(i-1,0)],end=classroomTrack[Math.min(i+2,classroomTrack.length-1)];
+ const slope=(b[column]-a[column])/dt;
+ const left=i?(a[column]-start[column])/(a[0]-start[0]):slope;
+ const right=i+2<classroomTrack.length?(end[column]-b[column])/(end[0]-b[0]):slope;
+ const before=left*slope>0?2*left*slope/(left+slope):0;
+ const after=right*slope>0?2*right*slope/(right+slope):0;
+ return (1-u)*a[column]+u*b[column]+u*(1-u)*((1-u)*(dt*before-b[column]+a[column])+u*(b[column]-a[column]-dt*after));
+}
+function mixPoint(a,b,factor){return a.map((value,i)=>value+(b[i]-value)*factor);}
+function sphericalView(eye,aim){
+ const d=eye.map((v,i)=>v-aim[i]),radius=Math.hypot(...d);
+ return {yaw:Math.atan2(d[0],d[2]),elevation:Math.asin(limit(d[1]/Math.max(.0001,radius),-1,1)),radius};
+}
+function eyeAround(aim,yaw,elevation,distance){
+ const horizontal=Math.cos(elevation)*distance;
+ return [aim[0]+Math.sin(yaw)*horizontal,aim[1]+Math.sin(elevation)*distance,aim[2]+Math.cos(yaw)*horizontal];
+}
+function updateViewerCamera(aspect){
+ const r=renderer,j=classroomJourney,outer=cameraView();
+ let aim=[r.panX,outer.centerY,0],eye=eyeAround(aim,outer.yaw,outer.elevation,outer.distance),fov=Math.PI/5.6;
+ if(isClassroomActive()&&j.progress>0){
+   const time=(1-j.progress)*7.25;
+   let i=0;while(i+2<classroomTrack.length&&time>classroomTrack[i+1][0])i++;
+   const t=(time-classroomTrack[i][0])/(classroomTrack[i+1][0]-classroomTrack[i][0]);
+   const sample=Array.from({length:7},(_,k)=>trackComponent(i,k+1,t));
+   const shift=j.room*classroomSpan*easeBetween(.05,.49,j.progress);
+   const origin=j.reference;
+   const eyeMove=[limit(r.panX-origin.panX,-2,2)*.075,limit(r.panY-origin.panY,-2,2)*.08,0];
+   const localEye=[sample[0]+shift+eyeMove[0],sample[1]+eyeMove[1],sample[2]];
+   const localAim=[sample[3]+shift+eyeMove[0],sample[4]+eyeMove[1],sample[5]];
+   const pathEye=classroomLocalToWorld(localEye);
+   const pathAim=classroomLocalToWorld(localAim);
+   const look=sphericalView(pathAim,pathEye);
+   const gestureYaw=r.yaw-origin.yaw,gesturePitch=origin.elevation-r.elevation;
+   const directedAim=eyeAround(pathEye,look.yaw+gestureYaw,limit(look.elevation+gesturePitch,-1.22,1.22),look.radius);
+   const zoom=(r.dist/adaptiveDistance)/origin.zoom;
+   const pathFov=limit(sample[6]*zoom,27,89)*Math.PI/180;
+   const blend=easeBetween(0,.43,j.progress);
+   if(blend<1){
+     // Swing around the model when a visitor enters from the back or side.
+     // A straight interpolation from those viewpoints would cut through the roof.
+     const a=sphericalView(eye,aim),b=sphericalView(pathEye,directedAim);
+     const angle=Math.atan2(Math.sin(b.yaw-a.yaw),Math.cos(b.yaw-a.yaw));
+     aim=mixPoint(aim,directedAim,blend);
+     eye=eyeAround(aim,a.yaw+blend*angle,a.elevation+(b.elevation-a.elevation)*blend,a.radius+(b.radius-a.radius)*blend);
+   }else{aim=directedAim;eye=pathEye;}
+   fov+=(pathFov-fov)*blend;
+ }
+ r.eye=eye;r.view=lookAt(eye,aim);
+ if(r.projectionAspect!==aspect || r.projectionFov!==fov || r.projectionFit!==adaptiveDistance){
+   r.projection=viewerProjection(aspect,fov);
+   r.projectionAspect=aspect;r.projectionFov=fov;r.projectionFit=adaptiveDistance;
+ }
+ if(typeof projectClassroomPortals==='function')projectClassroomPortals();
+ return eye;
+}
+
 const inertia={yaw:0,elevation:0,panX:0,panY:0,zoom:0};
 let coastUntil=0,lastMotionAt=0,sampleAt=0;
 const limit=(n,min,max)=>Math.max(min,Math.min(max,n));
@@ -831,11 +1091,11 @@ window.addEventListener('resize', () => {
  adaptiveDistance = next;
 });
 const zoomLimit=d=>limit(d,8.2,Math.max(30,adaptiveDistance*2));
-function viewerProjection(aspect){
+function viewerProjection(aspect,fov=Math.PI/5.6){
  // A tall viewport needs a more distant camera to fit the open book. Keep the
  // exploded roof inside the frustum even at the outer pinch-zoom limit.
  const far=Math.max(80,2*zoomLimit(Infinity)+16);
- return mat4Perspective(Math.PI/5.6,aspect,.05,far);
+ return mat4Perspective(fov,aspect,.05,far);
 }
 function stopInertia(){for(const key in inertia)inertia[key]=0;coastUntil=0;}
 function motionSample(delta,now){
@@ -873,6 +1133,8 @@ function advanceMotion(dt,t){
  // Bound a stalled frame so returning from a busy tab cannot skip scenes.
  const elapsed = previousAutoTime === null ? 0 : limit((t-previousAutoTime)/1000,0,.25);
  previousAutoTime = t;
+ const hadJourney=isClassroomActive()||classroomJourney.bookHold>0;
+ advanceClassroomJourney(elapsed);
  if (isSpin) {
    if (simulationMode) simulationTime += elapsed;
    else groupMotionTime = (groupMotionTime + elapsed) % duration();
@@ -883,9 +1145,10 @@ function advanceMotion(dt,t){
  roomMix = reduced ? goal : roomMix + (goal-roomMix) * (1-Math.exp(-dt*5.6));
  if (Math.abs(roomMix-goal)<.001) roomMix=goal;
  if (roomMix===1) signature=openRoomPose;
- else if (roomMix>0 || oldMix!==roomMix || isSpin) {
+ else if (roomMix>0 || oldMix!==roomMix || isSpin || hadJourney) {
    const base=signatureAt(groupMotionTime);
    if (roomMix>0) for (const key of Object.keys(base)) base[key]+=(openRoomPose[key]-base[key])*roomMix;
+   if(hadJourney)settleClassroomStructure(base,classroomPoseStrength());
    signature=base;
  }
  syncTimeline();
@@ -969,6 +1232,7 @@ let frameId = 0;
 let sceneInView = !('IntersectionObserver' in window);
 let lastWake = 0;
 function sceneSettled() {
+ if(classroomJourney.direction||classroomJourney.bookHold>0)return false;
  if(Math.abs(windowOpening-targetWindowOpening)>.001)return false;
  if(Math.abs(pointerLight.targetStrength-pointerLight.strength)>.002 ||
     (pointerLight.targetStrength && Math.abs(pointerLight.targetX-pointerLight.x)+Math.abs(pointerLight.targetY-pointerLight.y)>.003)) return false;
@@ -1779,7 +2043,9 @@ void main() {
     const nextDirection = simulationSunDirection();
     const sunChanged = nextDirection.some((value, i) => Math.abs(value - direction[i]) > 1e-6);
     const pose=shadowPoseFields.map(key=>key==='leafTurn' && signature.leafOpacity<.003?0:signature[key]);
-    pose.push(renderer.modelAngle,renderer.explode,renderer.roofOpacity,windowOpening,simulationState().air,blueprint);
+    const doors=simulationState();
+    pose.push(renderer.modelAngle,renderer.explode,renderer.roofOpacity,windowOpening,doors.air,doors.people,
+      classroomJourney.room,easeBetween(.16,.50,classroomJourney.progress),blueprint);
     if (!active || (!sunChanged && pose.every((value,i)=>value===lastPose[i]))) return;
     if (sunChanged) { direction = nextDirection; updateSunMatrix(); }
     lastPose=pose;
@@ -1909,7 +2175,8 @@ function simulationPartPose(part, pose) {
   const door = Number(part.name.match(/DOOR-(\d)-/)[1]);
   const state = simulationState();
   const front = door % 2 === 0;
-  const opening = Math.max(state.air*state.windows, front ? state.people : 0);
+  const visit=door===2*classroomJourney.room ? easeBetween(.16,.50,classroomJourney.progress) : 0;
+  const opening = Math.max(visit,state.air*state.windows, front ? state.people : 0);
   if (opening < .0001) return pose;
   const hinges = [-4.2319813, -2.0687354, -1.3336519, .8295946, 1.5646781, 3.7279229];
   const hx=hinges[door], hz=front ? 1.4174796 : -2.2579379;
@@ -2534,6 +2801,36 @@ function appendAirflow(primitives,state) {
   }
 }
 
+// One chalk drawing supplies both the GPU texture and the software depth rasterizer.
+function classroomChalk(){
+ const width=256,height=128, sheet=document.createElement('canvas');
+ sheet.width=width;sheet.height=height;
+ const pen=sheet.getContext('2d');pen.scale(width/100,height/50);
+ pen.lineCap='round';pen.lineJoin='round';pen.strokeStyle='white';
+ function line(points,width){
+  pen.lineWidth=width;pen.beginPath();pen.moveTo(...points[0]);
+  for(let i=1;i<points.length;i++)pen.lineTo(...points[i]);
+  pen.stroke();
+ }
+ line([[12,29],[28,29.6],[39,31],[50,35],[61,31],[72,29.6],[88,29]],.98);
+ line([[12,31.4],[28,32],[39,33.5],[50,37.5],[61,33.5],[72,32],[88,31.4]],.74);
+ line([[12,33.5],[27,34],[38,35.8],[50,40],[62,35.8],[73,34],[88,33.5]],.70);
+ line([[18,18.7],[50,11.2],[82,18.7],[18,18.7]],1.08);
+ line([[21.5,27.9],[21.5,19]],1);
+ line([[78.5,27.9],[78.5,19]],1);
+ for(const x of [31,50,69]){
+  line([[x-4.4,21.2],[x+4.4,21.2],[x+4.4,26.2],[x-4.4,26.2],[x-4.4,21.2]],.84);
+  line([[x,21.3],[x,26.1]],.51);
+ }
+ const rgba=pen.getImageData(0,0,width,height).data,mask=new Uint8Array(width*height);
+ let seed=0x4a27;
+ for(let i=0;i<mask.length;i++){
+   seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+   mask[i]=rgba[4*i+3]*(.78+.22*(seed/4294967296));
+ }
+ return {width,height,mask};
+}
+
 function start(){
  const solidProgram=makeProgram(vertex,fragment),wireProgram=makeProgram(wireVS,wireFS),floorProgram=makeProgram(floorVS,floorFS),particleProgram=makeProgram(particleVS,particleFS);
  const uniforms=(p,names)=>Object.fromEntries(names.map(n=>[n,gl.getUniformLocation(p,n)]));
@@ -2542,9 +2839,18 @@ function start(){
  const leaf=drawingLeafGPU();
  const relief=makeReliefGPU();
  const shadows=studioShadows(uniforms,leaf,relief);
- const U=uniforms(solidProgram,['projection','view','drawingReveal','offset','rotation','levitation','base','metallic','lightMode','blueMode','time','opacity','eye','glassFlag','roughness','coat','pageFold','fade','lighting','surfaceKind','sectionScan','bayLight','shadowMatrix','studioDepth','shadowTexel','hasShadow','studio','pointerLamp','assemblyMaterial','inspectTier','facadeFrame','blueHour','simulationSun']);
+ const chalk=classroomChalk(),chalkTexture=gl.createTexture();
+ gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,chalkTexture);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,chalk.width,chalk.height,0,gl.RED,gl.UNSIGNED_BYTE,chalk.mask);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+ gl.generateMipmap(gl.TEXTURE_2D);gl.activeTexture(gl.TEXTURE0);
+ const U=uniforms(solidProgram,['chalkMask','lessonRoom','projection','view','drawingReveal','offset','rotation','levitation','base','metallic','lightMode','blueMode','time','opacity','eye','glassFlag','roughness','coat','pageFold','fade','lighting','surfaceKind','sectionScan','bayLight','shadowMatrix','studioDepth','shadowTexel','hasShadow','studio','pointerLamp','assemblyMaterial','inspectTier','facadeFrame','blueHour','simulationSun']);
  const W=uniforms(wireProgram,['projection','view','offset','rotation','levitation','pageFold']);const F=uniforms(floorProgram,['projection','view','time','blueMode','lightMode','blueHour','skyPass']);const P=uniforms(particleProgram,['projection','view','time','blueMode','lightMode']);
- renderer.parts=parseGLB(MODEL_BLOCK);renderer.ready=true;if(!reduced){renderer.explode=0;renderer.modelAngle=-.17;renderer.targetAngle=-.17;renderer.dist=adaptiveDistance;renderer.targetDist=adaptiveDistance;}
+ renderer.parts=parseGLB(MODEL_BLOCK);
+ for(const part of renderer.parts)part.isChalkboard=/-BOARD$/i.test(part.name);
+ renderer.ready=true;if(!reduced){renderer.explode=0;renderer.modelAngle=-.17;renderer.targetAngle=-.17;renderer.dist=adaptiveDistance;renderer.targetDist=adaptiveDistance;}
  const floor=makePos([-8,-.50,-8,8,-.50,-8,8,-.50,8,-8,-.50,-8,8,-.50,8,-8,-.50,8]);
  let pts=[];for(let i=0;i<36;i++){let a=i*2.39996,r=5.7+(i%9)*.24;pts.push(r*Math.cos(a),.3+(i*13%47)*.105,r*Math.sin(a));}const particles=makePos(pts);
  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
@@ -2556,7 +2862,7 @@ function start(){
  // Ignore the first frame after a wake. Require sustained slow motion before
  // reducing the pixel count, and more headroom before raising it again.
  function resize(frameInterval){
-  const moving=isSpin || showcase || renderer.dragging || coastUntil>0;
+  const moving=isSpin || showcase || renderer.dragging || coastUntil>0 || classroomJourney.direction!==0;
   const lowerBound=canvas.clientWidth<=340 ? .86 : .72;
   if(!fixedResolution && moving && frameInterval>0){
    slowFrames=frameInterval>48 ? slowFrames+1 : 0;
@@ -2579,7 +2885,7 @@ function start(){
   if(w===width&&h===height)return;
   width=canvas.width=w;height=canvas.height=h;
   gl.viewport(0,0,w,h);
-  renderer.projection=viewerProjection(w/h);
+
  }
  let hasDrawn=false;function draw(t){
   const dt=Math.min(.06,(t-now)/1000||.016);
@@ -2590,11 +2896,7 @@ function start(){
   updateShowcase(t);
   resize(frameInterval);
   const damping=1-Math.exp(-dt*7);R.modelAngle+=(R.targetAngle-R.modelAngle)*damping;R.explode+=(R.targetExplode-R.explode)*(1-Math.exp(-dt*4.9));R.yaw+=(R.targetYaw-R.yaw)*damping;R.elevation+=(R.targetElevation-R.elevation)*damping;R.dist+=(viewDistance()-R.dist)*damping;R.roofOpacity+=(R.targetRoofOpacity-R.roofOpacity)*damping;R.panX+=(R.targetPanX-R.panX)*damping;R.panY+=(R.targetPanY-R.panY)*damping;
-  const camera = cameraView();
-  const horizontal = Math.cos(camera.elevation) * camera.distance;
-  const eye = [R.panX + Math.sin(camera.yaw) * horizontal, camera.centerY + Math.sin(camera.elevation) * camera.distance, Math.cos(camera.yaw) * horizontal];
-  R.eye = eye;
-  R.view = lookAt(eye, [R.panX, camera.centerY, 0]);
+  const eye=updateViewerCamera(width/height);
   const levitation = 0;
   leaf.update();
   shadows.render(R.parts,width,height);
@@ -2612,6 +2914,9 @@ function start(){
   gl.uniform1i(U.hasShadow,shadows.active ? 1 : 0); gl.uniformMatrix4fv(U.shadowMatrix,false,shadows.matrix);
   const drawing=assemblyDrawing();
   gl.uniform2f(U.drawingReveal,drawing.opacity,drawing.front);
+  gl.uniform1i(U.chalkMask,2);
+  const roomX=(classroomJourney.room-1)*2.89833;
+  const roomDetail=easeBetween(.15,.60,classroomJourney.progress);
   gl.uniform2f(U.sectionScan,signature.scan,signature.scanX);
   gl.uniform4fv(U.facadeFrame,facadeLightFrame());
   gl.uniform1f(U.inspectTier,focusedTier);
@@ -2624,6 +2929,7 @@ function start(){
   function alpha(p){return p.alpha*(p.group==='roof'?roofOpacity:1)}
    function drawPart(p,a){const pose=partPose(p);
     gl.uniform2f(U.assemblyMaterial,p.tier,signature.stack);
+    gl.uniform3f(U.lessonRoom,roomX,roomDetail,p.isChalkboard?1:0);
     gl.uniform1f(U.surfaceKind, bookPartNames.has(p.name) ? 0 : p.group === 'roof' ? 1 : 2);
     syncPoseUniforms(U,pose);gl.uniform3fv(U.base,p.color);gl.uniform1f(U.metallic,p.metallic);gl.uniform1f(U.roughness,p.roughness);gl.uniform1f(U.coat,p.coat);gl.uniform1f(U.fade,p.group==='roof'?roofOpacity:1);gl.uniform1f(U.opacity,a);gl.uniform1f(U.glassFlag,p.alpha<.99?1:0);gl.bindVertexArray(p.solid.vao);gl.drawArrays(gl.TRIANGLES,0,p.solid.count)}
    for(const p of R.parts)if(alpha(p)>=.995)drawPart(p,1);
@@ -2680,7 +2986,7 @@ $('spin').onclick=()=>{stopInertia();
 $('explode').onclick=()=>{exploded=!exploded;renderer.targetExplode=exploded?1:0;setPressed('explode',exploded);toast(exploded?'Bauteile getrennt':'Bauteile zusammengefügt')};
 $('blueprint').onclick=()=>{blueprint=!blueprint;stage.classList.toggle('blueprint',blueprint);setPressed('blueprint',blueprint);toast(blueprint?'Technischer Blueprint-Modus':'3D-Materialien')};
 $('theme').onclick=()=>{light=!light;stage.classList.toggle('light',light);toast(light?'Helles Studio':'Dunkles Studio')};
-function reset(){simulationMode=null;simulationTime=0;targetWindowOpening=1;stopShowcase();stopInertia();lastMotionAt=0;groupMotionTime=0;signature=signatureAt(0);previousAutoTime=null;renderer.targetPanX=0;renderer.targetPanY=0;renderer.targetRoofOpacity=1;inside=false;roomMix=0;syncRooms();setPressed('inside',false);renderer.targetYaw=-.54;renderer.targetElevation=.38;renderer.targetDist=adaptiveDistance;renderer.targetAngle=-.17;renderer.lastInteraction=performance.now();renderer.targetExplode=0;exploded=false;setPressed('explode',false);toast('Ausgangsansicht')}
+function reset(){cancelClassroomJourney();simulationMode=null;simulationTime=0;targetWindowOpening=1;stopShowcase();stopInertia();lastMotionAt=0;groupMotionTime=0;signature=signatureAt(0);previousAutoTime=null;renderer.targetPanX=0;renderer.targetPanY=0;renderer.targetRoofOpacity=1;inside=false;roomMix=0;syncRooms();setPressed('inside',false);renderer.targetYaw=-.54;renderer.targetElevation=.38;renderer.targetDist=adaptiveDistance;renderer.targetAngle=-.17;renderer.lastInteraction=performance.now();renderer.targetExplode=0;exploded=false;setPressed('explode',false);toast('Ausgangsansicht')}
 let inside=false;
 const roomControl=$('rooms');
 const roomLabels={
@@ -2784,6 +3090,13 @@ const exploreCopy={
 // Camera recovery is independent of the selected scene and its playback clock.
 function resetCameraView(){
  stopInertia();lastMotionAt=0;
+ if(isClassroomActive()){
+   const r=renderer,base=classroomJourney.reference;
+   r.targetYaw=base.yaw;r.targetElevation=base.elevation;r.targetDist=base.zoom*adaptiveDistance;
+   r.targetPanX=base.panX;r.targetPanY=base.panY;
+   if(reduced){r.yaw=r.targetYaw;r.elevation=r.targetElevation;r.dist=r.targetDist;r.panX=r.targetPanX;r.panY=r.targetPanY;}
+   wakeScene();return;
+ }
  const r=renderer;
  r.targetPanX=0;r.targetPanY=0;
  const nearestYaw=Math.atan2(Math.sin(-.58-r.yaw),Math.cos(-.58-r.yaw));
@@ -2818,6 +3131,106 @@ function syncSceneAtmosphere(state){
  const colours={air:'93,214,212',sun:'237,195,107',energy:'240,204,117',rain:'100,175,224',people:'192,211,139',night:'125,158,221',atlas:'91,201,187',school:'110,187,139'};
  stage.style.setProperty('--scene-rgb',colours[key]);
 }
+
+function makeCampusLink(){
+ const lang=document.documentElement.lang;
+ const copy={
+  de:['Ngarama erkunden','Die drei geplanten Klassenzimmer im Campusmodell öffnen','Diesen Link kopieren und in einem neuen Tab öffnen.','Schliessen'],
+  en:['Explore Ngarama','Open the planned three classrooms in the campus model','Copy this link and open it in a new tab.','Close'],
+  fr:['Explorer Ngarama','Voir les trois salles de classe prévues sur le campus','Copiez ce lien et ouvrez-le dans un nouvel onglet.','Fermer'],
+  es:['Explorar Ngarama','Ver las tres aulas previstas en el modelo del campus','Copia este enlace y ábrelo en una pestaña nueva.','Cerrar']
+ }[lang];
+ const link=document.createElement('a');
+ link.id='classroom-campus-link';link.textContent=copy[0];link.title=copy[1];
+ link.target='_blank';link.rel='noopener noreferrer';
+ // Use the campus project overview's native entry point. The campus selects
+ // its current proposal and frames the three classrooms for the device.
+ link.href='https://hope-nyo-campus-3d.cyrilrhyner.chatgpt.site/?lang='+lang+'&view=extension';
+ // A restricted legacy iframe cannot open a new tab. Keep its visitor's
+ // exact, localized destination available for native copy or long press.
+ link.addEventListener('click',event=>{
+  if(window===window.top||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  const tab=window.open('about:blank','_blank');
+  if(tab){tab.opener=null;tab.location.replace(link.href);return;}
+  let prompt=document.getElementById('classroom-campus-copy');
+  if(!prompt){
+   prompt=document.createElement('dialog');prompt.id='classroom-campus-copy';
+   const label=document.createElement('label'),input=document.createElement('input'),close=document.createElement('button');
+   label.textContent=copy[2];input.readOnly=true;input.type='url';input.dir='ltr';
+   close.type='button';close.textContent=copy[3];close.addEventListener('click',()=>prompt.close());
+   label.append(input);prompt.append(label,close);document.body.append(prompt);
+  }
+  const input=prompt.querySelector('input');input.value=link.href;
+  prompt.showModal();input.focus();input.select();
+ });
+ return link;
+}
+
+const portalCopy={
+ de:{rooms:['Westliches Klassenzimmer','Mittleres Klassenzimmer','Östliches Klassenzimmer'],enter:'Klassenzimmer betreten',back:'Zurück zum Buch',board:'Tafel · Zurück zum Buch',hint:'Tippe auf die Tafel, um zum Buch zurückzukehren.'},
+ en:{rooms:['West classroom','Middle classroom','East classroom'],enter:'Enter classroom',back:'Back to book',board:'Chalkboard · Back to book',hint:'Select the chalkboard to return to the book.'},
+ fr:{rooms:['Salle ouest','Salle centrale','Salle est'],enter:'Entrer dans la salle',back:'Retour au livre',board:'Tableau · Retour au livre',hint:'Touchez le tableau pour revenir au livre.'},
+ es:{rooms:['Aula oeste','Aula central','Aula este'],enter:'Entrar al aula',back:'Volver al libro',board:'Pizarra · Volver al libro',hint:'Toca la pizarra para volver al libro.'}
+}[document.documentElement.lang];
+const portalLayer=document.createElement('div');
+portalLayer.id='classroom-portals';
+const roomTools=document.createElement('div');
+roomTools.id='room-tools';
+roomTools.hidden=true;
+const roomReturn=document.createElement('button');
+roomReturn.type='button';roomReturn.id='room-return';
+roomReturn.innerHTML='<svg aria-hidden="true" viewBox="0 0 20 20"><path d="m7 5-4 4 4 4M4 9h8a4 4 0 0 1 4 4v2"/></svg>';
+roomReturn.append(portalCopy.back);
+roomReturn.addEventListener('click',()=>leaveClassroom());
+roomTools.append(roomReturn,makeCampusLink());
+stage.append(portalLayer,roomTools);
+
+function requestClassroom(index,event){
+ const request=new CustomEvent('classroomrequest',{cancelable:true,detail:{room:index,originalEvent:event}});
+ if(!window.dispatchEvent(request))return;
+ enterClassroom(index);
+ if(event?.type==='click' && event.detail===0)
+  queueMicrotask(()=>{if(!roomTools.hidden)roomReturn.focus({preventScroll:true});});
+}
+function makeRoomButton(id,label){
+ const button=document.createElement('button');
+ button.type='button';button.id=id;button.setAttribute('aria-label',label);button.hidden=true;
+ portalLayer.append(button);
+ return button;
+}
+const roomArrows='<svg aria-hidden="true" viewBox="0 0 12 12"><path d="M2 6h7M6 3l3 3-3 3"/></svg>';
+const facadeButtons=portalCopy.rooms.map((label,room)=>{
+ const button=makeRoomButton('room-portal-'+room,label);
+ button.innerHTML='<span class="entry-mark">'+roomArrows+'</span>';
+ button.addEventListener('click',e=>requestClassroom(room,e));
+ // The menu also reaches a room when the model is viewed edge-on.
+ const item=document.createElement('button');
+ item.id='enter-room-'+room;item.type='button';item.textContent=label;
+ item.setAttribute('aria-label',portalCopy.enter+' · '+label);
+ item.addEventListener('click',e=>requestClassroom(room,e));
+ viewMenu.insertBefore(item,recenterButton);
+ return button;
+});
+const boardButtons=[0,1].map(i=>{
+ const button=makeRoomButton('room-board-'+i,portalCopy.board);
+ button.dataset.board='';button.addEventListener('click',()=>leaveClassroom());
+ return button;
+});
+let roomHits=[],portalHover=null,portalPress=null;
+let portalRoom=-1;
+function syncRoomTools(){
+ const room=classroomJourney.room;
+ const hadFocus=portalLayer.contains(document.activeElement)||roomTools.contains(document.activeElement);
+ roomTools.hidden=room<0;
+ stage.classList.toggle('visiting-room',room>=0);
+ if(room!==portalRoom){
+  portalRoom=room;
+  if(hadFocus)(room>=0?roomReturn:viewToggle).focus({preventScroll:true});
+ }
+}
+window.addEventListener('classroomchange',syncRoomTools);
+
 
 const allViewIDs = Array.from(viewMenu.querySelectorAll('button'),button=>button.id);
 const windowsButton = document.createElement('button');
@@ -2861,12 +3274,16 @@ function syncSimulationControls() {
   const key=Object.keys(simulationChapters).find(name=>state[name]>.45)||'';
   const atlasVisible=signature.atlasLift>.31;
   const assembling=signature.stack>(sequence==='compact'?.21:.40);
-  const caption=key?scienceCopy[key]:inside?viewsCopy[3]:atlasVisible?sequenceCopy.atlas:assembling?viewsCopy[2]:signature.night>.38?viewsCopy[4]:sequenceCopy.school;
+  const room=classroomJourney.room;
+  const caption=room>=0?portalCopy.rooms[room]:key?scienceCopy[key]:inside?viewsCopy[3]:atlasVisible?sequenceCopy.atlas:assembling?viewsCopy[2]:signature.night>.38?viewsCopy[4]:sequenceCopy.school;
   if(caption!==lastScienceLabel){
     sceneName.textContent=caption;
     lastScienceLabel=caption;
   }
-  sceneNote.hidden=!key;
+  const atDesk=room>=0 && classroomJourney.progress>.92 && classroomJourney.target===1;
+  const detail=key?(room>=0?scienceCopy[key]+' · ':'')+sequenceCopy.note:atDesk?portalCopy.hint:'';
+  sceneNote.hidden=!detail;
+  if(detail && sceneNote.textContent!==detail)sceneNote.textContent=detail;
   const airVisible=state.air>.9 && !inside;
   if(windowsButton.hidden===airVisible)windowsButton.hidden=!airVisible;
   const opening=targetWindowOpening>.5;
@@ -2970,6 +3387,7 @@ function holdTimeline() {
  holdAt(Number(timeline.value));
 }
 function holdAt(selected) {
+ cancelClassroomJourney();
  previousAutoTime=null;
  simulationMode=null;
  stopInertia();
@@ -3021,6 +3439,7 @@ function updatePointerLight(dt) {
 }
 
 $('inside').onclick=()=>{
+ cancelClassroomJourney();
  stopShowcase(); stopInertia(); inside=!inside;
  if(inside){
    resumeAfterRooms=isSpin; isSpin=false;
@@ -3185,6 +3604,110 @@ canvas.addEventListener('pointerup',e=>{
  inspectTouch=null;
 });
 
+// Project the actual window and board dimensions into the live camera. The
+// canvas receives every pointer gesture; only an unmoved tap activates a room.
+function projectClassroomPortals(){
+ const R=renderer, M=R.view, P=R.projection;
+ if(!R.ready || !M || !P)return;
+ const room=classroomJourney.room, outside=room<0, width=canvas.clientWidth,height=canvas.clientHeight;
+ const visible=new Set();
+ roomHits=[];
+ const pose=partPose(facadeMount), c=Math.cos(pose.angle),s=Math.sin(pose.angle);
+ const eye=[c*R.eye[0]-s*R.eye[2]-pose.offset[0],R.eye[1]-pose.offset[1],
+            s*R.eye[0]+c*R.eye[2]-pose.offset[2]];
+ function screen(x,y,z){
+  const X=c*(x+pose.offset[0])+s*(z+pose.offset[2]),Y=y+pose.offset[1],Z=-s*(x+pose.offset[0])+c*(z+pose.offset[2]);
+  const depth=-(M[2]*X+M[6]*Y+M[10]*Z+M[14]);
+  if(depth<.06)return null;
+  return [(.5+.5*P[0]*(M[0]*X+M[4]*Y+M[8]*Z+M[12])/depth)*width,
+          (.5-.5*P[5]*(M[1]*X+M[5]*Y+M[9]*Z+M[13])/depth)*height];
+ }
+ function hit(button,center,corners,isBoard){
+  if(!center || center[0]<8 || center[0]>width-8 || center[1]<8 || center[1]>height-8 || corners.some(p=>!p))return;
+  const xs=corners.map(p=>p[0]),ys=corners.map(p=>p[1]);
+  const w=Math.max(...xs)-Math.min(...xs), h=Math.max(...ys)-Math.min(...ys);
+  if(w<4 || h<4)return;
+  roomHits.push({button,center,corners,isBoard});
+  if(visible.has(button))return; // Either of the two window panes opens the same room.
+  visible.add(button);
+  button.style.left=center[0].toFixed(1)+'px';button.style.top=center[1].toFixed(1)+'px';
+  if(isBoard){
+   button.style.width=Math.min(w,80).toFixed(1)+'px';button.style.height=Math.min(h,46).toFixed(1)+'px';
+  }
+ }
+ const poster=document.documentElement.classList.contains('phone-logo-poster');
+ if(!poster && outside && signature.stack<.18 && renderer.explode<.18){
+  const front=eye[2]>1.38, z=front?1.42:-2.265;
+  // A high camera can see the veranda roof in front of the glazing.
+  function paneVisible(x){
+   const dz=eye[2]-z, dy=eye[1]-2.715;
+   if((front?dz:-dz)<.13*Math.hypot(eye[0]-x,dz))return false;
+   if(dy<=.6)return true;
+   const amount=((front?3.32:3.65)-2.715)/dy;
+   const atRoof=z+dz*amount, atX=x+(eye[0]-x)*amount;
+   return amount>=1 || Math.abs(atX)>4.53 || (front?atRoof>2.62:atRoof< -2.62);
+  }
+  facadeButtons.forEach((button,i)=>{
+   for(const dx of (front?[-.23,.82]:[-.82,.23])){
+    const x=(i-1)*2.906+dx;
+    if(!paneVisible(x))continue;
+    const corners=[[-.42,-.315],[.42,-.315],[.42,.315],[-.42,.315]].map(([a,b])=>screen(x+a,2.715+b,z));
+    hit(button,screen(x,2.715,z),corners,false);
+   }
+  });
+ }else if(!poster && room>=0 && classroomJourney.progress>.92 && classroomJourney.target===1){
+  const xs=[[-1.517,-4.279],[1.389,-1.373],[4.295,1.533]][room];
+  boardButtons.forEach((button,i)=>{
+   const x=xs[i],z=-.420;
+   if((i===0?x-eye[0]:eye[0]-x)<.015)return;
+   const corners=[[-.42,-.231],[.42,-.231],[.42,.231],[-.42,.231]].map(([a,b])=>screen(x,2.70+b,z+a));
+   hit(button,screen(x,2.70,z),corners,true);
+  });
+ }
+ for(const button of [...facadeButtons,...boardButtons])button.hidden=!visible.has(button);
+ if(portalHover && !visible.has(portalHover))setPortalHover(null);
+}
+function portalAt(event){
+ const bounds=canvas.getBoundingClientRect(), x=event.clientX-bounds.left, y=event.clientY-bounds.top;
+ let best=null, nearest=Infinity;
+ for(const {button,center,corners,isBoard} of roomHits){
+  const edge=corners.map((a,i)=>{
+   const b=corners[(i+1)%4];
+   return (b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0]);
+  });
+  const inside=edge.every(side=>side>=0)||edge.every(side=>side<=0);
+  const d=Math.hypot(x-center[0],y-center[1]);
+  const radius=event.pointerType==='touch'?20:13;
+  if((inside || (!isBoard && d<=radius)) && d<nearest){best=button;nearest=d;}
+ }
+ return best;
+}
+function setPortalHover(button){
+ if(portalHover===button)return;
+ portalHover?.removeAttribute('data-hover');
+ portalHover=button;
+ if(button)button.setAttribute('data-hover','');
+ canvas.classList.toggle('room-point',!!button);
+}
+canvas.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary || e.shiftKey || e.button!==0){portalPress=null;return;}
+ const button=portalAt(e);
+ portalPress=button?{button,id:e.pointerId,x:e.clientX,y:e.clientY}:null;
+});
+canvas.addEventListener('pointermove',e=>{
+ if(portalPress && Math.hypot(e.clientX-portalPress.x,e.clientY-portalPress.y)>6)portalPress=null;
+ if(e.pointerType==='mouse')setPortalHover(e.buttons?null:portalAt(e));
+});
+canvas.addEventListener('pointerleave',()=>setPortalHover(null));
+canvas.addEventListener('pointercancel',()=>{portalPress=null;setPortalHover(null);});
+canvas.addEventListener('pointerup',e=>{
+ const press=portalPress;portalPress=null;
+ if(!press || press.id!==e.pointerId || Math.hypot(e.clientX-press.x,e.clientY-press.y)>6 || press.button.hidden)return;
+ // A moving film may shift the hit surface a few pixels during the tap.
+ if(press.button.dataset.board!==undefined)leaveClassroom();
+ else requestClassroom(facadeButtons.indexOf(press.button),e);
+});
+
 function projectHotspots(){
  if(!labelsOn || !canvas.clientWidth)return;
  const R=renderer;if(!R.view || !R.projection)return;
@@ -3215,6 +3738,7 @@ function startSoftware(targetCanvas){
  for(const mesh of meshes){
   mesh.projected=Array.from({length:6},()=>new Float32Array(mesh.v.length/3));
   mesh.isBook=bookPartNames.has(mesh.name);
+  mesh.isChalkboard=/-BOARD$/i.test(mesh.name);
   mesh.isRoof=mesh.g==='roof';
   if(!mesh.isBook) {
     if(mesh.alpha>=.99) mesh.featureEdges=architecturalCreases(mesh.v,mesh.f);
@@ -3237,6 +3761,7 @@ function startSoftware(targetCanvas){
     (1-smoothStep(1.44,1.85,z))*(0.58+0.42*Math.cos(x*2.15));
   }
  }
+ const chalk=classroomChalk();
  const paintRegistration=makeRegistrationPixels();
  const paintLeaf=drawingLeafPixels();
  const paintRelief=makeReliefPixels();
@@ -3280,6 +3805,39 @@ function sectionPixel(rgba,pixel,tri,u,v,q,d,du,dv,dq) {
   rgba[p+2]=paintedB+(115-paintedB)*pencil;
  }
 
+ // A desk-level camera can straddle a wall or a long roof triangle. Cut the
+ // face at the near plane in camera space and preserve perspective varyings.
+ function pushVisibleFace(list,tr,w,h){
+  const near=.1;
+  const depths=[tr[8],tr[9],tr[10]];
+  if(depths.every(z=>z>=near)){list.push(tr);return;}
+  const vertices=depths.map((z,i)=>[
+    (tr[1+i*2]-w*.5)*Math.max(near,z),(tr[2+i*2]-h*.5)*Math.max(near,z),z,
+    Number(i===0),Number(i===1),Number(i===2)
+  ]);
+  const polygon=[];
+  for(let i=0;i<3;i++){
+    const a=vertices[i],b=vertices[(i+1)%3];
+    if(a[2]>=near)polygon.push(a);
+    if((a[2]>=near)!==(b[2]>=near))polygon.push(mixPoint(a,b,(near-a[2])/(b[2]-a[2])));
+  }
+  for(let i=1;i+1<polygon.length;i++){
+    const face=[polygon[0],polygon[i],polygon[i+1]],clipped=tr.slice();
+    for(const [k,v] of face.entries()){
+      clipped[1+k*2]=w*.5+v[0]/v[2];clipped[2+k*2]=h*.5+v[1]/v[2];clipped[8+k]=v[2];
+    }
+    clipped[0]=(clipped[8]+clipped[9]+clipped[10])/3;
+    clipped.lightFacing=tr.lightFacing;
+    clipped.classroomSun=tr.classroomSun;
+    const interpolate=attribute=>face.map(v=>depths.reduce((sum,z,j)=>
+      sum+(Number.isFinite(attribute[j])?attribute[j]*z:0)*v[3+j],0)/v[2]);
+    if(tr.chalk)clipped.chalk=[...interpolate(tr.chalk),...interpolate(tr.chalk.slice(3)),tr.chalk[6]];
+    if(tr.drawing)clipped.drawing=[...interpolate(tr.drawing),0];
+    if(tr.length>16)clipped.splice(16,4,...interpolate(tr.slice(16)),0);
+    list.push(clipped);
+  }
+ }
+
  function render(now){
   const dt=clamp((now-lastFrame)/1000||.016,.002,.055);lastFrame=now;advanceMotion(dt,now);updateShowcase(now);
   const damping=1-Math.exp(-dt*7);R.modelAngle+=(R.targetAngle-R.modelAngle)*damping;R.explode+=(R.targetExplode-R.explode)*(1-Math.exp(-dt*5));R.yaw+=(R.targetYaw-R.yaw)*damping;R.elevation+=(R.targetElevation-R.elevation)*damping;R.dist+=(viewDistance()-R.dist)*damping;R.roofOpacity+=(R.targetRoofOpacity-R.roofOpacity)*damping;R.panX+=(R.targetPanX-R.panX)*damping;R.panY+=(R.targetPanY-R.panY)*damping;
@@ -3294,11 +3852,9 @@ function sectionPixel(rgba,pixel,tri,u,v,q,d,du,dv,dq) {
    lastPaneDepth=new Float32Array(w*h);
   }
   ctx.clearRect(0,0,w,h);
-  const camera=cameraView();const yaw=camera.yaw,el=camera.elevation,cy=Math.cos(yaw),sy=Math.sin(yaw),ce=Math.cos(el),se=Math.sin(el);
-  const eye=[R.panX+sy*ce*camera.distance,camera.centerY+se*camera.distance,cy*ce*camera.distance],xvec=[cy,0,-sy],yvec=[-sy*se,ce,-cy*se],zvec=[sy*ce,se,cy*ce];
-  // same column-major view / projection layout as WebGL for labels.
-  R.eye=eye;R.view=lookAt(eye,[R.panX,camera.centerY,0]);R.projection=viewerProjection(w/h);
-  const focal=(h*.5)/Math.tan(Math.PI/11.2),cn=Math.cos(R.modelAngle),sn=Math.sin(R.modelAngle),levitation=0;
+  const eye=updateViewerCamera(w/h),view=R.view;
+  const xvec=[view[0],view[4],view[8]],yvec=[view[1],view[5],view[9]],zvec=[view[2],view[6],view[10]];
+  const se=zvec[1],focal=h*.5*R.projection[5],levitation=0;
   const ground=[0,-.5,0];const gdx=ground[0]-eye[0],gdy=ground[1]-eye[1],gdz=ground[2]-eye[2];
   const gz=-(gdx*zvec[0]+gdy*zvec[1]+gdz*zvec[2]),gx=w/2+focal*(gdx*xvec[0]+gdy*xvec[1]+gdz*xvec[2])/gz,gy=h/2-focal*(gdx*yvec[0]+gdy*yvec[1]+gdz*yvec[2])/gz;
   const facadeFrame=facadeLightFrame();
@@ -3337,6 +3893,8 @@ function sectionPixel(rgba,pixel,tri,u,v,q,d,du,dv,dq) {
   }
   const [sunX,sunY,sunZ]=simulationSunDirection();
   const drawing=assemblyDrawing();
+  const roomX=(classroomJourney.room-1)*2.89833;
+  const roomDetail=easeBetween(.15,.60,classroomJourney.progress);
   const faces=[],transparentFaces=[];let triCount=0;let meshID=0;
   const exposure=light?.81:.75;
   function film(value){
@@ -3358,7 +3916,8 @@ function sectionPixel(rgba,pixel,tri,u,v,q,d,du,dv,dq) {
     xx[i]=w/2+focal*vx/Math.max(.1,depth);yy[i]=h/2-focal*vy/Math.max(.1,depth);zz[i]=depth;wx[i]=px;wy[i]=py;wz[i]=pz;
    }
    const applySection = !blueprint && signature.scan>.0001 && !mesh.isBook;
-   for(let k=0;k<f.length;k+=3){let a=f[k],b=f[k+1],c=f[k+2];if(zz[a]<.1||zz[b]<.1||zz[c]<.1)continue;
+   for(let k=0;k<f.length;k+=3){let a=f[k],b=f[k+1],c=f[k+2];const behind=zz[a]<.1||zz[b]<.1||zz[c]<.1;
+    if(behind&&(!isClassroomActive()||Math.max(zz[a],zz[b],zz[c])<=.1))continue;
     let d1x=wx[b]-wx[a],d1y=wy[b]-wy[a],d1z=wz[b]-wz[a],d2x=wx[c]-wx[a],d2y=wy[c]-wy[a],d2z=wz[c]-wz[a];
     let nx=d1y*d2z-d1z*d2y,ny=d1z*d2x-d1x*d2z,nz=d1x*d2y-d1y*d2x,nlen=Math.hypot(nx,ny,nz)||1;nx/=nlen;ny/=nlen;nz/=nlen;
     let na=mesh.n;let ox=(na[3*a]+na[3*b]+na[3*c])/3,oy=(na[3*a+1]+na[3*b+1]+na[3*c+1])/3,oz=(na[3*a+2]+na[3*b+2]+na[3*c+2])/3;const sheetX=foldC*ox-foldS*oy;nx=cn*sheetX+sn*oz;ny=foldS*ox+foldC*oy;nz=-sn*sheetX+cn*oz;let nl=Math.hypot(nx,ny,nz)||1;nx/=nl;ny/=nl;nz/=nl;
@@ -3380,6 +3939,10 @@ function sectionPixel(rgba,pixel,tri,u,v,q,d,du,dv,dq) {
     const bay=(signature.lampWest*(1-west)+signature.lampMiddle*west)*(1-east)+signature.lampEast*east;
     const warmGlass=mesh.isWindow ? bay : (mesh.isRoof && glass ? .68*signature.night*bay : 0);
     const litPane=warmGlass*signature.night;
+    // The GLB has floor and roof triangles spanning several rooms. Grading the
+    // whole interior avoids a visible colour seam across a shared surface.
+    const localRoom=!mesh.isBook && (!mesh.isRoof || ny<-.15) && lz<1.45 && lz> -2.30 ? roomDetail : 0;
+    const daylightGlass=glass && !mesh.isBook ? localRoom*(1-.80*signature.night) : 0;
     if(blueprint){
      r=12;g=100;bb=130;
     }else if(glass){
@@ -3393,6 +3956,11 @@ function sectionPixel(rgba,pixel,tri,u,v,q,d,du,dv,dq) {
        r+=(255*(.89+.11*height)-r)*amount;
        g+=(255*(.47+.38*height)-g)*amount;
        bb+=(255*(.18+.33*height)-bb)*amount;
+     }
+     if(daylightGlass>0){
+       // The fallback shades each pane as one sheet; a triangle-centroid
+       // height gradient would draw a false diagonal across the glass.
+       r+=(171-r)*daylightGlass;g+=(196-g)*daylightGlass;bb+=(193-bb)*daylightGlass;
      }
      if(applySection) {
        const tint=signature.scan*.78;
@@ -3470,17 +4038,43 @@ function sectionPixel(rgba,pixel,tri,u,v,q,d,du,dv,dq) {
       else {tintR=.045;tintG=.40;tintB=.31;gain=.33+1.80*lum;weight=.66;}
       weight*=signature.stack;red+=(tintR*gain-red)*weight;green+=(tintG*gain-green)*weight;blue+=(tintB*gain-blue)*weight;
      }
+     if(localRoom>0){
+       const incident=(.50+.55*diff+.14*fill)*(.88+.12*ao)*(1-.61*signature.night)+.32*bay*signature.night;
+       if(mesh.isChalkboard){
+         red+=(.021*(.67+.33*incident)-red)*localRoom;
+         green+=(.047*(.67+.33*incident)-green)*localRoom;
+         blue+=(.033*(.67+.33*incident)-blue)*localRoom;
+       }else if(mesh.tier===1){
+         const top=smoothStep(2.24,2.35,ly),amount=localRoom*.97;
+         red+=((.16+.19*top)*incident-red)*amount;
+         green+=((.102+.081*top)*incident-green)*amount;
+         blue+=((.062+.023*top)*incident-blue)*amount;
+       }else if(color[1]>64){
+         red+=(.73*incident-red)*localRoom*.91;
+         green+=(.73*incident-green)*localRoom*.91;
+         blue+=(.64*incident-blue)*localRoom*.91;
+       }
+     }
      r=film(red);g=film(green);bb=film(blue);
     }
     if(focusedTier && !blueprint){
      if(mesh.tier===focusedTier){r+=(255-r)*.20;g+=(217-g)*.20;bb+=(137-bb)*.20;}
      else {const lum=(.22*r+.63*g+.15*bb)*.22;r+=(16.6+lum-r)*.79;g+=(33.15+lum-g)*.79;bb+=(40.8+lum-bb)*.79;}
     }
-    const paneAlpha=(glass?Math.min(.44,mesh.alpha+rim*.10)+.17*warmGlass+.21*litPane:mesh.alpha)*(mesh.isRoof?R.roofOpacity*signature.roofAlpha:1);
+    let paneAlpha=(glass?Math.min(.44,mesh.alpha+rim*.10)+.17*warmGlass+.21*litPane:mesh.alpha)*(mesh.isRoof?R.roofOpacity*signature.roofAlpha:1);
+    if(daylightGlass>0)paneAlpha+=(.92-paneAlpha)*daylightGlass;
     const area=Math.abs((xx[b]-xx[a])*(yy[c]-yy[a])-(xx[c]-xx[a])*(yy[b]-yy[a]));if(area<.10)continue;
     const tr=[(zz[a]+zz[b]+zz[c])/3,xx[a],yy[a],xx[b],yy[b],xx[c],yy[c],`rgb(${r},${g},${bb})`,zz[a],zz[b],zz[c],r,g,bb,paneAlpha,meshID];
     if(signature.night>.001 && ny>.12 && (mesh.isBook || (!mesh.isRoof && Math.abs(ly-2.04)<.04))){
       tr.lightFacing=smoothStep(.12,.50,ny);
+    }
+    if(localRoom>0 && ny>.12 && !glass)tr.classroomSun=localRoom*(1-signature.night)*smoothStep(.12,.60,ny);
+    if(mesh.isChalkboard && localRoom>0 && Math.abs(ox)>.9){
+      // Perspective interpolation keeps the drawing painted onto the existing board during orbit.
+      tr.chalk=[
+       (v[3*a+2]+.8403)/(.8401*zz[a]),(v[3*b+2]+.8403)/(.8401*zz[b]),(v[3*c+2]+.8403)/(.8401*zz[c]),
+       (2.9305-v[3*a+1])/(.4621*zz[a]),(2.9305-v[3*b+1])/(.4621*zz[b]),(2.9305-v[3*c+1])/(.4621*zz[c]),localRoom
+      ];
     }
     if(drawing.opacity>.001 && !mesh.isBook && !glass){
       const da=drawingCoordinate(v,a,drawing.front);
@@ -3496,7 +4090,9 @@ function sectionPixel(rgba,pixel,tri,u,v,q,d,du,dv,dq) {
       if(Math.min(da,db,dc)>0) continue;
       tr.push(da/zz[a],db/zz[b],dc/zz[c],mesh.featureEdges?mesh.featureEdges[k/3]:0);
     }
-    (paneAlpha<.995?transparentFaces:faces).push(tr);triCount++;
+    const targetFaces=paneAlpha<.995?transparentFaces:faces;
+    if(behind)pushVisibleFace(targetFaces,tr,w,h);else targetFaces.push(tr);
+    triCount++;
    }
   }
   if(!blueprint){
@@ -3521,6 +4117,29 @@ function sectionPixel(rgba,pixel,tri,u,v,q,d,du,dv,dq) {
        const direct=projectWindow(x,y,z,tr.lightFacing);
        if(direct>0){
         rgba[p]+=(255-rgba[p])*.99*direct;rgba[p+1]+=(255-rgba[p+1])*.72*direct;rgba[p+2]+=(255-rgba[p+2])*.31*direct;
+       }
+      }
+      if(tr.classroomSun){
+       const sx=(x+.5-w*.5)/focal,sy=(h*.5-y-.5)/focal;
+       const lz=lightEye[2]+z*(lightRight[2]*sx+lightUp[2]*sy-lightZ[2]);
+       const reach=lz+2.23;
+       const lx=lightEye[0]+z*(lightRight[0]*sx+lightUp[0]*sy-lightZ[0]);
+       const ly=lightEye[1]+z*(lightRight[1]*sx+lightUp[1]*sy-lightZ[1]);
+       const ix=lx-roomX-.24*reach,dx=Math.min(Math.abs(ix+.23),Math.abs(ix-.82));
+       const edge=Math.max(dx-.415,Math.abs(ly+.24*reach-2.715)-.307);
+       if(edge<.055){
+        const grille=Math.min(dx,Math.abs(dx-.253));
+        const through=(1-smoothStep(-.055,.055,edge))*(.20+.80*smoothStep(.010,.0475,grille))*tr.classroomSun;
+        rgba[p]+=(255-rgba[p])*.33*through;rgba[p+1]+=(255-rgba[p+1])*.23*through;rgba[p+2]+=(255-rgba[p+2])*.10*through;
+       }
+      }
+      if(tr.chalk){
+       const uv=tr.chalk;
+       const px=Math.floor(z*(u*uv[0]+v*uv[1]+q*uv[2])*chalk.width);
+       const py=Math.floor(z*(u*uv[3]+v*uv[4]+q*uv[5])*chalk.height);
+       if(px>=0 && px<chalk.width && py>=0 && py<chalk.height){
+        const ink=chalk.mask[px+py*chalk.width]/255*uv[6];
+        rgba[p]+=(202-rgba[p])*ink;rgba[p+1]+=(221-rgba[p+1])*ink;rgba[p+2]+=(202-rgba[p+2])*ink;
        }
       }
       if(tr.drawing) drawingPixel(rgba,p,tr,u,v,q,z,du,dv,dq,drawing.opacity);
@@ -3577,5 +4196,70 @@ function sectionPixel(rgba,pixel,tri,u,v,q,d,du,dv,dq) {
  toast('3D-Ansicht aktiv · Software-Modus');
 }
 
+function initializePhoneOpening(){
+ const requested=viewerParams.get('reveal')==='classroom';
+ const inFrame=window.parent!==window;
+ const phoneScreen=matchMedia('(pointer: coarse)').matches || innerHeight>=480;
+ const small=innerWidth<=480 && (inFrame?innerHeight<=330:phoneScreen);
+ if(!requested && (sequence!=='compact' || !small))return;
+
+ const root=document.documentElement;
+ const opener=$('open-classroom-film');
+ const copy={de:'Die Schule betreten',en:'Step inside',fr:'Entrer dans l’école',es:'Entrar en la escuela'};
+ opener.querySelector('b').textContent=copy[root.lang]||copy.en;
+ const parentOrigin=(()=>{try{return new URL(document.referrer).origin;}catch{return '';}})();
+ const tellHost=type=>window.parent.postMessage({type},parentOrigin && parentOrigin!=='null'?parentOrigin:'*');
+
+ if(requested){
+   root.classList.add('standalone');
+   startClassroomReveal(0);
+   if(inFrame)window.addEventListener('keydown',event=>{
+     if(event.key==='Escape'&&!event.defaultPrevented)tellHost('hope-logo:close');
+   });
+   return;
+ }
+
+ root.classList.add('phone-logo-poster');
+ holdAt(0);
+ canvas.tabIndex=-1;
+ let pending=null,hostAvailable=false;
+ window.addEventListener('classroomchange',()=>{
+   if(isClassroomActive() && root.classList.contains('phone-logo-poster')){
+     clearTimeout(pending);pending=null;
+     root.classList.remove('phone-logo-poster');
+     canvas.tabIndex=0;
+   }
+ });
+ function playHere(){
+   if(!root.classList.contains('phone-logo-poster'))return;
+   clearTimeout(pending);pending=null;
+   root.classList.remove('phone-logo-poster');
+   canvas.tabIndex=0;
+   isSpin=!reduced;previousAutoTime=null;syncPlayback();
+   startClassroomReveal(0);
+   canvas.focus({preventScroll:true});
+ }
+ if(inFrame){
+   window.addEventListener('message',event=>{
+     if(event.source!==window.parent || (parentOrigin&&parentOrigin!=='null'&&event.origin!==parentOrigin))return;
+     if(event.data?.type==='hope-logo:available')hostAvailable=true;
+     if(event.data?.type==='hope-logo:expanded'){clearTimeout(pending);pending=null;}
+     if(event.data?.type==='hope-logo:closed')opener.focus({preventScroll:true});
+   });
+   tellHost('hope-logo:hello');
+ }
+ opener.addEventListener('click',()=>{
+   if(!inFrame){playHere();return;}
+   if(pending!==null)return;
+   if(!hostAvailable && document.fullscreenEnabled && stage.requestFullscreen){
+     stage.requestFullscreen().then(playHere,playHere);
+     return;
+   }
+   pending=setTimeout(playHere,hostAvailable?900:300);
+   tellHost('hope-logo:expand');
+ });
+}
+
 if(!gl){startSoftware();}else{try{start();}catch(e){console.error(e);toast('Grafikwechsel auf Software-Modus');const sc=document.createElement('canvas');sc.id='software-canvas';sc.style.cssText='position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none';canvas.after(sc);startSoftware(sc);}}
+initializePhoneOpening();
 </script></body></html>
