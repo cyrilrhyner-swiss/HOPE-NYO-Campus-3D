@@ -1,0 +1,120 @@
+{
+  "version": 152,
+  "url": "https://hope-nyo-campus-3d.cyrilrhyner.chatgpt.site/",
+  "activeCount": 80,
+  "checks": [
+    {
+      "photoKey": "treeEntry",
+      "fields": [
+        {
+          "id": "v15Fov",
+          "value": "86.58"
+        },
+        {
+          "id": "v15Roll",
+          "value": "0.00"
+        },
+        {
+          "id": "v15Yaw",
+          "value": "-182.37"
+        },
+        {
+          "id": "v15Tilt",
+          "value": "-15.45"
+        },
+        {
+          "id": "v15Eye0",
+          "value": "36.911"
+        },
+        {
+          "id": "v15Eye1",
+          "value": "1.300"
+        },
+        {
+          "id": "v15Eye2",
+          "value": "-13.221"
+        }
+      ],
+      "review": "Suggested alignment; the previous record is preserved. Entrance courtyard camera reviewed against Block B end and long facade at left, Block A at right and the central tree stand. Both blocks and the open courtyard now frame reasonably. Foreground hedge/fence, ground and planting remain approximate.\n\nSuggested angle\nOriginal saved camera"
+    },
+    {
+      "photoKey": "nursery76",
+      "fields": [
+        {
+          "id": "v15Fov",
+          "value": "66.85"
+        },
+        {
+          "id": "v15Roll",
+          "value": "0.00"
+        },
+        {
+          "id": "v15Yaw",
+          "value": "-49.39"
+        },
+        {
+          "id": "v15Tilt",
+          "value": "-3.51"
+        },
+        {
+          "id": "v15Eye0",
+          "value": "52.868"
+        },
+        {
+          "id": "v15Eye1",
+          "value": "1.578"
+        },
+        {
+          "id": "v15Eye2",
+          "value": "23.437"
+        }
+      ],
+      "review": "Suggested alignment; the previous record is preserved. Reviewed in Block A A2 against its rear W-W-D wall, low-Z main board and partial opposite board. Camera remains near the supplied doorway corner; height is raised to a plausible standing level. Window and board set-out, room identity and furniture remain photo-informed estimates. The original A3 attribution came from two unvalidated camera positions and is not treated as survey evidence.\n\nSuggested angle\nOriginal saved camera"
+    },
+    {
+      "photoKey": "nursery74",
+      "fields": [
+        {
+          "id": "v15Fov",
+          "value": "65.27"
+        },
+        {
+          "id": "v15Roll",
+          "value": "0.00"
+        },
+        {
+          "id": "v15Yaw",
+          "value": "47.47"
+        },
+        {
+          "id": "v15Tilt",
+          "value": "-2.76"
+        },
+        {
+          "id": "v15Eye0",
+          "value": "58.084"
+        },
+        {
+          "id": "v15Eye1",
+          "value": "1.693"
+        },
+        {
+          "id": "v15Eye2",
+          "value": "24.298"
+        }
+      ],
+      "review": "Suggested alignment; the previous record is preserved. Reviewed opposite-corner nursery camera in the matched Block A room: low-Z board at left, courtyard windows and doorway at right. Original A3 camera attribution was inferred from unvalidated viewpoints. Room registration is now matched to the A2 Middle Class context and remains photo-informed. Exact window height, furnishings and door set-out remain approximate.\n\nSuggested angle\nOriginal saved camera"
+    }
+  ],
+  "acceptedGood": 49,
+  "total": 80,
+  "percent": 61.25,
+  "remaining": {
+    "needs_work": 25,
+    "unverified": 6
+  },
+  "additionalTrials": {
+    "nursery78": "Open doorway geometry still obstructs framing; provisional room view retained.",
+    "oct26_b_p3": "Open rear leaf and doorway frame do not match source; previous camera retained."
+  }
+}

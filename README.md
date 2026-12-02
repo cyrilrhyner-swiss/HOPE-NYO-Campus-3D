@@ -1,3 +1,34 @@
-# HOPE Campus 3D daily archive
+# HOPE – NYO Campus 3D
 
-Historical Sites snapshot for 2026-11-28 (V295). Serve the browser application with `python3 -m http.server 8000 --directory site/dist`. The complete source and original media are in the Sites Git archive. This public copy uses placeholders for original photos and project PDFs.
+Private source-control repository for the interactive campus model of Help Organization Pro Education (HOPE) and its partner school in Ngarama, Gatsibo District, Rwanda.
+
+**Live model:** https://hope-nyo-campus-3d.cyrilrhyner.chatgpt.site/
+
+## Project
+- Existing school: approximately 150 children.
+- Planned extension: three additional classrooms, currently designed for 138 pupil places (46 per classroom); the broader fundraising objective is up to 150 additional children.
+- HOPE covers administrative costs privately, so 100% of donations support project work.
+
+## Status
+The `site/` folder contains the reviewed GitHub export of **Site version 308**, published on 29 November 2026. Its source commit is `602e1ee1ba6a76a0cb4ab203e5d30dcc2f870083`. The export includes the interactive campus model, simulations and language files. The original photos and project PDFs are kept separately. See the [V308 import record](docs/IMPORT_V308.md) for the scope and checks.
+
+Run `python3 -m http.server 8000 --directory site/dist` from this repository and open `http://localhost:8000` in a browser.
+
+## Structure
+- `site/` — V308 HTML, CSS, JavaScript, model data, source tools, tests and export placeholders.
+- `docs/` — engineering notes, simulation assumptions and reviewed technical decisions.
+- `site/PRIVACY_EXPORT.json` — source provenance, exclusions and SHA-256 checksums.
+- `CHANGELOG.md` — recorded releases and validated improvements.
+
+Large photographs, BOQs and original drawing files can remain in the controlled HOPE Google Drive. Do not include identifiable child photos, personal data, private correspondence, or sensitive project documents without deliberate review.
+
+## Version workflow
+1. Capture the latest working site source and assets.
+2. Commit a dated, verified baseline.
+3. Develop each change on a separate branch or tracked commit.
+4. Test 3D navigation, photo-overlay alignment, accessibility, mobile layout and simulation behavior.
+5. Record what changed and what remains unverified.
+6. Keep the existing live ChatGPT Site unchanged until a replacement is independently tested.
+
+**Engineering safety:** Conceptual structural, wind, drainage and electrical simulations are not signed engineering calculations. Actual design and permit documents require review by appropriately licensed local professionals.
+

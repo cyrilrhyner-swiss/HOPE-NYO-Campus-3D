@@ -78,9 +78,38 @@
  // nursery sheets. Use the existing filtered profile without another texture.
  for(const o of scene.meshes)if(o.v36DaylightRoof)o.hopeClassroomSheet=6;
  const gardenEnd=finishGardenEnd();
- root.hopeClassroomEaves={members,porches,batches,gardenEnd,sources:['aRear','p_0520_0029','p_0520_0041','p_0518_0066','p_0520_0068','p_0520_0082','p_0520_0086']};
+ const officeSheets=profileOfficeRoof();
+ root.hopeClassroomEaves={members,porches,batches,gardenEnd,officeSheets,sources:['aRear','p_0520_0029','p_0520_0041','p_0518_0066','p_0520_0068','p_0520_0082','p_0520_0086']};
  scene.refresh();
 
+
+ // In the October view the crests are visible against the sky at the office.
+ // Add just the raised faces. The valleys are the existing pitched sheet.
+ function profileOfficeRoof(){
+  const roof=active('EX-A-PULT-MAIN'),office=active('EX-A-V11-TEACHERROOM-PORCH-FLOOR');
+  if(!roof||!office)return null;
+  const [x0,x1]=extent(roof,0),[yLow,yHigh]=extent(roof,1);
+  const start=extent(office,2)[0],end=extent(roof,2)[1],slope=(yLow-yHigh)/(x1-x0);
+  const pitch=.195,rise=.020,foot=.058,crown=.021,raw=[];
+  const point=(x,z,h)=>[x,yHigh+slope*(x-x0)+h,z];
+  for(let z=end-.008;z-foot>=start;z-=pitch){
+   const shoulder=(foot-crown)/2,stations=[z-foot,z-foot+shoulder,z-shoulder,z];
+   const heights=[0,rise,rise,0];
+   const high=stations.map((station,i)=>point(x0,station,heights[i]));
+   const low=stations.map((station,i)=>point(x1,station,heights[i]));
+   for(let i=0;i<3;i++){
+    const dz=stations[i+1]-stations[i],dy=heights[i+1]-heights[i];
+    const norm=Math.hypot(slope,1,dy/dz),normal=[-slope/norm,1/norm,-dy/dz/norm];
+    scene.addQuad(raw,high[i],high[i+1],low[i+1],low[i],normal);
+   }
+   scene.addQuad(raw,high[0],high[3],high[2],high[1],[-1,0,0]);
+   scene.addQuad(raw,low[0],low[1],low[2],low[3],[1,0,0]);
+  }
+  const color='#'+roof.col.map(value=>Math.round(value*255).toString(16).padStart(2,'0')).join('');
+  const mesh=scene.pushRuntimeMesh('EX-A-OFFICE-PROFILED-SHEET-TOP',roof.cat,color,roof.alpha,raw,roof.roof,roof.photoOnly);
+  mesh.v14Building='A';mesh.v8Material=roof.v8Material;
+  return {id:mesh.id,source:'oct26_office_tank',start,end,pitch,rise};
+ }
  function finishGardenEnd(){
   const soffit=active('EX-A-ROOF-SOFFIT'),side=active('EX-Awall');
   if(!soffit||!side||!scene.clipPolygon||!scene.replaceMesh)return null;

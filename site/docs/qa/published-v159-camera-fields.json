@@ -1,0 +1,201 @@
+[
+  {
+    "key": "p_0515_0039",
+    "fields": [
+      {
+        "id": "v15Fov",
+        "value": "75.00"
+      },
+      {
+        "id": "v15Roll",
+        "value": "0.00"
+      },
+      {
+        "id": "v15Yaw",
+        "value": "-179.47"
+      },
+      {
+        "id": "v15Tilt",
+        "value": "-5.52"
+      },
+      {
+        "id": "v15Eye0",
+        "value": "6.813"
+      },
+      {
+        "id": "v15Eye1",
+        "value": "2.077"
+      },
+      {
+        "id": "v15Eye2",
+        "value": "-8.039"
+      }
+    ]
+  },
+  {
+    "key": "p_0515_0043",
+    "fields": [
+      {
+        "id": "v15Fov",
+        "value": "46.00"
+      },
+      {
+        "id": "v15Roll",
+        "value": "0.00"
+      },
+      {
+        "id": "v15Yaw",
+        "value": "-174.18"
+      },
+      {
+        "id": "v15Tilt",
+        "value": "2.01"
+      },
+      {
+        "id": "v15Eye0",
+        "value": "12.081"
+      },
+      {
+        "id": "v15Eye1",
+        "value": "1.690"
+      },
+      {
+        "id": "v15Eye2",
+        "value": "-9.361"
+      }
+    ]
+  },
+  {
+    "key": "t01",
+    "fields": [
+      {
+        "id": "v15Fov",
+        "value": "70.00"
+      },
+      {
+        "id": "v15Roll",
+        "value": "0.00"
+      },
+      {
+        "id": "v15Yaw",
+        "value": "123.19"
+      },
+      {
+        "id": "v15Tilt",
+        "value": "-2.86"
+      },
+      {
+        "id": "v15Eye0",
+        "value": "46.354"
+      },
+      {
+        "id": "v15Eye1",
+        "value": "1.800"
+      },
+      {
+        "id": "v15Eye2",
+        "value": "34.465"
+      }
+    ]
+  },
+  {
+    "key": "oct26_garden",
+    "fields": [
+      {
+        "id": "v15Fov",
+        "value": "76.00"
+      },
+      {
+        "id": "v15Roll",
+        "value": "0.00"
+      },
+      {
+        "id": "v15Yaw",
+        "value": "195.50"
+      },
+      {
+        "id": "v15Tilt",
+        "value": "-3.80"
+      },
+      {
+        "id": "v15Eye0",
+        "value": "51.000"
+      },
+      {
+        "id": "v15Eye1",
+        "value": "1.600"
+      },
+      {
+        "id": "v15Eye2",
+        "value": "38.900"
+      }
+    ]
+  },
+  {
+    "key": "wa27_0028",
+    "fields": [
+      {
+        "id": "v15Fov",
+        "value": "75.00"
+      },
+      {
+        "id": "v15Roll",
+        "value": "0.00"
+      },
+      {
+        "id": "v15Yaw",
+        "value": "-111.16"
+      },
+      {
+        "id": "v15Tilt",
+        "value": "1.83"
+      },
+      {
+        "id": "v15Eye0",
+        "value": "47.592"
+      },
+      {
+        "id": "v15Eye1",
+        "value": "1.885"
+      },
+      {
+        "id": "v15Eye2",
+        "value": "38.643"
+      }
+    ]
+  },
+  {
+    "key": "wa27_0031",
+    "fields": [
+      {
+        "id": "v15Fov",
+        "value": "81.15"
+      },
+      {
+        "id": "v15Roll",
+        "value": "-1.06"
+      },
+      {
+        "id": "v15Yaw",
+        "value": "-182.89"
+      },
+      {
+        "id": "v15Tilt",
+        "value": "-5.01"
+      },
+      {
+        "id": "v15Eye0",
+        "value": "49.628"
+      },
+      {
+        "id": "v15Eye1",
+        "value": "1.050"
+      },
+      {
+        "id": "v15Eye2",
+        "value": "39.378"
+      }
+    ],
+    "matchesReviewedPoseToDisplayedPrecision": true
+  }
+]

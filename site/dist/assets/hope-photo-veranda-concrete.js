@@ -70,6 +70,45 @@
    wear.push(o.id);
   }
  }
- root.hopeVerandaConcrete = {surfaces, wear, sources: ['p_0520_0086', 'p_0518_0066', 'p_0518_0069', 'p_0520_0081', 'p_0520_0084']};
+ // The two October angles show a single mitred joint from the upper
+ // veranda corner to the lower landing corner, and dirt at the riser foot.
+ const landing = root.hopePhotoAVerandaLanding;
+ const tread = root.hopePhotoPassageGround?.surfaces.find(o => o.id === 'HOPE-PHOTO-A-VERANDA-END-TREAD');
+ const cornerDetails = [];
+ if (landing?.landing && tread && Math.abs(tread.top - landing.level) < .001) {
+  const [outer, end] = landing.landing;
+  const inner = tread.polygon[0];
+  const dx = inner[0] - outer[0], dz = inner[1] - outer[1];
+  const length = Math.hypot(dx, dz), top = landing.level;
+  // Inset both ends by the line width so the finish stays on the top plane.
+  const along = t => [
+   outer[0] + dx * t, top + .0015, outer[1] + dz * t
+  ];
+  const side = (p, sign) => [p[0] - sign * dz * .004 / length, p[1], p[2] + sign * dx * .004 / length];
+  const near = along(.008 / length), far = along(1 - .008 / length);
+  const seam = [];
+  scene.addQuad(seam, side(near, 1), side(far, 1), side(far, -1), side(near, -1), [0, 1, 0]);
+
+  // Short uneven streaks rise from the soil-facing edge. Anchor them to the
+  // same front plane, with a slight depth offset and gaps of bare concrete.
+  const marks = [], faceZ = outer[1] - .0015;
+  const streaks = [[.06,.07,.40],[.15,.11,.67],[.31,.06,.33],[.41,.10,.73],[.55,.05,.43],[.68,.09,.52],[.84,.06,.35]];
+  const riserPoint = (t, height) => [outer[0] + t * (end[0] - outer[0]), tread.bottom + height * (top - tread.bottom), faceZ];
+  for (const [start, width, height] of streaks) {
+   scene.addQuad(marks, riserPoint(start, .02), riserPoint(start + width * .25, height * .68),
+    riserPoint(start + width * .64, height), riserPoint(start + width, .02), [0, 0, -1]);
+  }
+  for (const [part, raw, color, alpha] of [
+   ['MITRE', seam, '#544d3e', .82], ['RISER-WEAR', marks, '#625943', .30]
+  ]) {
+   const o = scene.pushRuntimeMesh('EX-A-VERANDA-CORNER-' + part, 'details', color, alpha, raw, false, false);
+   o.v8Material = 21;
+   o.v14Building = 'A';
+   o.hopeConcreteWear = true;
+   cornerDetails.push(o.id);
+  }
+ }
+ root.hopeVerandaConcrete = {surfaces, wear, cornerDetails,
+  sources: ['p_0520_0086', 'p_0518_0066', 'p_0518_0069', 'p_0520_0081', 'p_0520_0084', 'oct26_a_corner', 'oct26_passage']};
  if (surfaces.length) scene.refresh?.();
 })(window);

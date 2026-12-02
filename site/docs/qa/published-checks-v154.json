@@ -1,0 +1,158 @@
+{
+  "version": 154,
+  "url": "https://hope-nyo-campus-3d.cyrilrhyner.chatgpt.site/",
+  "activeCount": 80,
+  "checks": [
+    {
+      "photoKey": "nursery78",
+      "fields": [
+        {
+          "id": "v15Fov",
+          "value": "57.54"
+        },
+        {
+          "id": "v15Roll",
+          "value": "0.00"
+        },
+        {
+          "id": "v15Yaw",
+          "value": "-50.24"
+        },
+        {
+          "id": "v15Tilt",
+          "value": "-3.38"
+        },
+        {
+          "id": "v15Eye0",
+          "value": "52.760"
+        },
+        {
+          "id": "v15Eye1",
+          "value": "1.550"
+        },
+        {
+          "id": "v15Eye2",
+          "value": "24.320"
+        }
+      ],
+      "review": "Suggested alignment; the previous record is preserved. Reviewed threshold view of the matched Block A A2 nursery room. The camera clears the actual open door leaf and masonry; blue doorway bars now lie at the photographed left side, with the rear windows, door and main board reasonably framed. Door bars and glazing are heavier than in the source, and furniture/roof details remain approximate.\n\nSuggested angle\nOriginal saved camera"
+    },
+    {
+      "photoKey": "oct26_storage_wide",
+      "fields": [
+        {
+          "id": "v15Fov",
+          "value": "91.64"
+        },
+        {
+          "id": "v15Roll",
+          "value": "-0.78"
+        },
+        {
+          "id": "v15Yaw",
+          "value": "-86.02"
+        },
+        {
+          "id": "v15Tilt",
+          "value": "1.42"
+        },
+        {
+          "id": "v15Eye0",
+          "value": "46.000"
+        },
+        {
+          "id": "v15Eye1",
+          "value": "2.050"
+        },
+        {
+          "id": "v15Eye2",
+          "value": "6.742"
+        }
+      ],
+      "review": "Suggested alignment; the previous record is preserved. Storage-wide camera reviewed using the visible curved tank silhouette, Block A facade/return, storage end and passage. Foreground tree obstruction is cleared; tank and building composition now correspond reasonably. Roof/eave shapes, window proportions and planting remain approximate.\n\nSuggested angle\nOriginal saved camera"
+    },
+    {
+      "photoKey": "wa27_0005",
+      "fields": [
+        {
+          "id": "v15Fov",
+          "value": "97.64"
+        },
+        {
+          "id": "v15Roll",
+          "value": "-0.35"
+        },
+        {
+          "id": "v15Yaw",
+          "value": "16.17"
+        },
+        {
+          "id": "v15Tilt",
+          "value": "5.84"
+        },
+        {
+          "id": "v15Eye0",
+          "value": "57.590"
+        },
+        {
+          "id": "v15Eye1",
+          "value": "1.900"
+        },
+        {
+          "id": "v15Eye2",
+          "value": "36.771"
+        }
+      ],
+      "review": "Suggested alignment; the previous record is preserved. Teacher A camera reviewed after correcting table/bench sides within the original combined furniture envelope. Doorway head, roof/wall corner, right window edge and clear aisle now frame reasonably, with the table left and bench immediately right. Bench/table widths and glazing/recess details remain approximate; original camera remains available.\n\nSuggested angle\nOriginal saved camera"
+    },
+    {
+      "photoKey": "oct26_b_p3",
+      "fields": [
+        {
+          "id": "v15Fov",
+          "value": "77.50"
+        },
+        {
+          "id": "v15Roll",
+          "value": "-3.91"
+        },
+        {
+          "id": "v15Yaw",
+          "value": "127.50"
+        },
+        {
+          "id": "v15Tilt",
+          "value": "-25.02"
+        },
+        {
+          "id": "v15Eye0",
+          "value": "21.950"
+        },
+        {
+          "id": "v15Eye1",
+          "value": "1.788"
+        },
+        {
+          "id": "v15Eye2",
+          "value": "28.820"
+        }
+      ],
+      "review": "Suggested alignment; the previous record is preserved. Primary 3 threshold camera reviewed after restoring the photographed green inner doorway reveal behind the exterior blue casing. The eye clears the open door leaf and main board is exposed, with the opposite windows and roof-heavy composition in reasonable corresponding regions. Jamb width, far door/furniture and simplified truss layout remain approximate. Original camera remains available.\n\nSuggested angle\nOriginal saved camera"
+    }
+  ],
+  "good": 53,
+  "total": 80,
+  "percent": 66.25,
+  "remaining": {
+    "needs_work": 21,
+    "unverified": 6
+  },
+  "detailChanges": [
+    "Teacher A table/bench sides within existing combined envelope",
+    "Primary 3 green inner reveal and exterior blue casing"
+  ],
+  "unacceptedTrialsRestored": [
+    "oct26_a_baby",
+    "t01"
+  ]
+}

@@ -8,10 +8,10 @@
   const ids=['V25-COURTYARD-IRREGULAR-LAWN-SURFACES','V49-RT03-PHOTO-GRASS','site-P_FOREST'];
   const sources=ids.map(id=>meshes.find(o=>o.id===id&&!o.hidden&&o.raw?.length)).filter(Boolean);
   if(!sources.length)return null;
-  // V21's bare-soil correction reused three lawn triangles with downward
-  // normals. Match the adjacent campus earth's upward lighting without moving
-  // a vertex or changing the photographed bare-ground footprint.
-  const soil=meshes.find(o=>o.id==='V21-COURTYARD-STAND-BARE-SOIL'&&!o.hidden&&o.raw?.length===54);
+  // The retained tree-stand soil inherits downward lawn normals. Boundary
+  // clipping can subdivide its triangles; shade the final footprint like
+  // the adjacent campus earth, preserving its clipped geometry.
+  const soil=meshes.find(o=>o.id==='V21-COURTYARD-STAND-BARE-SOIL'&&!o.hidden&&o.v21StandSoilCorrection&&o.raw?.length);
   let soilNormalsCorrected=false;
   if(soil&&Array.from({length:soil.raw.length/6},(_,i)=>soil.raw[i*6+4]).every(n=>n<-.999)){
    const raw=Array.from(soil.raw);for(let i=0;i<raw.length;i+=6){raw[i+3]=0;raw[i+4]=1;raw[i+5]=0;}

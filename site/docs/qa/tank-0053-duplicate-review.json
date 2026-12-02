@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-16",
+  "scope": "Duplicate review of the 81 active photo keys before this cleanup; source assets and calibration records must be preserved.",
+  "files": {
+    "tank": {
+      "path": "./hope-campus/dist/assets/media/2a6ddb199272dd51d67f520dea4593901629f72e66b1cf7bcec609b11c3babeb.jpg",
+      "relativePath": "dist/assets/media/2a6ddb199272dd51d67f520dea4593901629f72e66b1cf7bcec609b11c3babeb.jpg",
+      "sha256": "2a6ddb199272dd51d67f520dea4593901629f72e66b1cf7bcec609b11c3babeb",
+      "width": 586,
+      "height": 278,
+      "decodedPixelSha256": "e103a4ca4ba340f0f79eb5d888687d51b708c4b7a294f19bf6a4e7430d465b5a"
+    },
+    "p_0518_0053": {
+      "path": "./hope-campus/dist/assets/media/e6173b8f9592eced316c91f1c6de19d06ac5017a0cfa8473b8e0af0353e1598f.jpg",
+      "relativePath": "dist/assets/media/e6173b8f9592eced316c91f1c6de19d06ac5017a0cfa8473b8e0af0353e1598f.jpg",
+      "sha256": "e6173b8f9592eced316c91f1c6de19d06ac5017a0cfa8473b8e0af0353e1598f",
+      "width": 2560,
+      "height": 1182,
+      "decodedPixelSha256": "b1bd8f8c4b82455ee1e9b77f1dbb60fb3f1236bf57a7908d1647a5059f6ddba5"
+    }
+  },
+  "classification": {
+    "byteIdentical": false,
+    "decodedPixelIdentical": false,
+    "samePhotographicCapture": true,
+    "confidence": "very high",
+    "evidence": [
+      "Cloud shapes and positions match.",
+      "Children at far right match positions and poses.",
+      "Tank ribs, roof edges and the pipe shadow match throughout.",
+      "Legacy photograph differs by downsampling, JPEG encoding and a narrow light container border."
+    ]
+  },
+  "quantitative": {
+    "method": "Remove legacy light container border, mildly blur both RGB images to suppress JPEG/resampling noise, then fit independent X/Y scale and translation by least-squares RGB error and calculate Pearson correlation over all sampled RGB channel values.",
+    "legacyCropXYXYExclusive": [
+      2,
+      2,
+      585,
+      273
+    ],
+    "legacyGaussianSigmaPixels": 1.1,
+    "sourceComparisonDimensions": [
+      1280,
+      591
+    ],
+    "sourceGaussianSigmaPixels": 2.3,
+    "sampleGridStepPixels": 3,
+    "excludedInnerMarginPixels": 3,
+    "fittedTransformCroppedLegacyToHalfResolutionSource": {
+      "scaleX": 2.1845547224678077,
+      "scaleY": 2.183567887291888,
+      "translateX": 0.5218040490437144,
+      "translateY": 0.5334512655983199
+    },
+    "pearsonRGBCorrelation": 0.9995469798146089,
+    "rgbRMSEOn0To255Scale": 2.0954134209815285,
+    "multicropPerceptualHashDistance": 0,
+    "limitations": "Correlation uses mild blur and fitted scaling/translation; it supports the identical photographic capture with visual evidence, not byte identity or camera calibration accuracy."
+  },
+  "decision": {
+    "archiveActiveKey": "tank",
+    "retainActiveKey": "p_0518_0053",
+    "retainedPositioningStatus": "needs_work",
+    "preserveOriginalAssets": true,
+    "preserveCalibrationRecords": true,
+    "transferLegacyGoodLabel": false,
+    "reason": "Keep the higher-resolution source once in active review; its remaining photo-positioning problems are separate from duplicate identity."
+  }
+}

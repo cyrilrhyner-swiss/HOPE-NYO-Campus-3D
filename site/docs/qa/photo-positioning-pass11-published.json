@@ -1,0 +1,71 @@
+{
+  "version": 161,
+  "version_id": "private-reference-omitted~private-reference-omitted",
+  "deployment_id": "private-reference-omitted",
+  "status": "succeeded",
+  "deployedSourceCommit": "c0e5c59e3ae1165e086ff2a561402e0aca572f66",
+  "url": "https://hope-nyo-campus-3d.cyrilrhyner.chatgpt.site/",
+  "activePhotos": 80,
+  "counts": {
+    "good": 62,
+    "needs_work": 12,
+    "unverified": 6
+  },
+  "confirmedGoodPercent": 77.5,
+  "newGood": [
+    "p_0515_0052",
+    "p_0518_0057"
+  ],
+  "improvedStillNeedsWork": [
+    "wa27_0021"
+  ],
+  "cameraOnly": true,
+  "modelGeometryChanged": false,
+  "sourcePhotosAndRawCalibrationsPreserved": true,
+  "archivedPhotos": 41,
+  "extraArchivesInThisPass": 0,
+  "subjectCorrection": {
+    "key": "p_0515_0052",
+    "title": "Kitchen · corner and gutter · 0515-0052",
+    "entity": "kitchenForest",
+    "view": "v161KitchenCorner52",
+    "sourceAttribution": "Existing exact-source V57 user-marked kitchen collector and boundary-planting provenance; shared B presets and original raw B title retained."
+  },
+  "reviewProgressUI": {
+    "asset": "assets/hope-photo-position-review.js",
+    "generator": "tools/build_photo_position_review_pass11.cjs",
+    "publishedDefaultStatusSeparateFromSavedAndDraftCameras": true,
+    "archiveAndMeasurementsExcluded": true,
+    "nativeStatesChecked": [
+      "Position checked",
+      "Needs adjustment",
+      "Not yet verified"
+    ],
+    "compactDockOverflow": false
+  },
+  "legacyLensFix": "RT01 approximate fallback now respects reviewed preset lens and roll, matching existing tree-context safeguard.",
+  "verification": {
+    "localAndIndependentWholeFrameReview": true,
+    "publishedCameraChecks": "published-v161-camera-fields.json",
+    "finalScreenshot": "b57-published-v161.jpg",
+    "functionalTestsPassed": [
+      "tools/test_photo_identity_registration.cjs",
+      "tools/test_photo_position_review_pass11.cjs",
+      "tools/test_portable_export_v71.cjs"
+    ],
+    "portableExport": {
+      "scripts": 59,
+      "images": 256,
+      "savedViews": 85,
+      "exactBytesAndOrder": true,
+      "registeredHiresReferencePreserved": true
+    }
+  },
+  "remainingLimits": [
+    "B57 roof apex/fascia about8–10% image-height low; canopy/end-wall proportions remain approximate.",
+    "Kitchen52 eyeheight about1m, pier/roof/collector proportions and vegetation remain approximate.",
+    "Kitchen21 clears much foreground planting but door/window/post/canopy proportions still conflict.",
+    "Office/storage, unresolved interior door arrangement and flue wall/route remain needs_work; user tank/planting moves preserved.",
+    "Six woodland references lack distinctive shared landmarks; saved ticks do not establish good positioning."
+  ]
+}

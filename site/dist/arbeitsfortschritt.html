@@ -15,6 +15,7 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,6vw,3.15rem);line-height:1.04;letter
 .survey-card img{display:block;width:100%;height:clamp(10rem,24vw,13rem);margin:.65rem 0 .3rem;background:#edf3ee;border-radius:8px;object-fit:contain}
 .survey-card a{display:inline-flex;align-items:center;min-height:44px;font-size:.94rem;font-weight:650}.survey-card dl{margin:.15rem 0 .9rem}.survey-card dt{margin-top:.6rem;font-weight:650}
 .survey-card dd{margin:.15rem 0 0;line-height:1.5}.survey-note{border-top:1px solid var(--edge);padding-top:.7rem;color:var(--muted);font-size:.91rem}
+.survey-card .model-dimensions{margin:.25rem 0 1rem}.model-dimensions dt{color:var(--ink)}.field-checks{border-top:1px solid var(--edge)}.field-checks summary{padding:.7rem 0;cursor:pointer;font-weight:650}.field-checks dl{margin-top:0}.field-checks[open] summary{color:var(--green)}
 @media(max-width:600px){.metrics,.survey-grid{grid-template-columns:1fr}.phase li{flex-wrap:wrap;gap:.2rem .75rem}}
 </style>
 </head>
@@ -22,27 +23,29 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,6vw,3.15rem);line-height:1.04;letter
 <main>
 <nav aria-label="HOPE 3D"><a href="./?lang=de">Zum 3D-Modell</a><a href="photo-abgleich.html?lang=de">Fotoabgleich ansehen</a></nav>
 <!-- Progress content start -->
-<header><h1>Arbeitsfortschritt</h1><p class="release">HOPE 3D · Runde 34 · Version 295</p></header>
+<header><h1>Arbeitsfortschritt</h1><p class="release">HOPE 3D · Runde 47 · Version 308</p></header>
 <div class="metrics">
-<section class="metric"><h2>Modellarbeiten</h2><strong>89 %</strong>
-<progress value="16" max="18" aria-label="Abgeschlossene Arbeitspakete">16 von 18</progress>
-<small>16 von 18 Arbeitspaketen abgeschlossen · 2 warten auf Referenzen</small>
-<small>Jedes Paket zählt gleich. Massgeblich ist der geprüfte Abschluss.</small></section>
-<section class="metric"><h2>Fotoabgleich</h2><strong>79 %</strong>
-<progress value="62" max="78" aria-label="Bestätigte Fotoansichten">62 von 78</progress>
-<small>62 von 78 Fotoansichten bestätigt</small>
-<small>13 nachzujustieren · 3 noch nicht eindeutig zugeordnet</small></section>
+<section class="metric"><h2>Digitales Modell</h2><strong>100 %</strong>
+<progress value="18" max="18" aria-label="Abgeschlossene Modellpakete">18 von 18</progress>
+<small>18 von 18 Modellpaketen abgeschlossen</small>
+<small>Messkarten für 2 Gebäude mit Dachkanten und Tankabständen.</small>
+<a href="#messpunkte">Modellmasse und Messpunkte ansehen</a></section>
+<section class="metric"><h2>Fotoabgleich</h2><strong>83 %</strong>
+<progress value="65" max="78" aria-label="Bestätigte Fotoansichten">65 von 78</progress>
+<small>65 von 78 Fotoansichten bei der letzten Sichtprüfung bestätigt</small>
+<small>10 vorläufige Kamerawinkel · 3 noch nicht eindeutig zugeordnet</small>
+<a href="photo-abgleich.html?lang=de#field-checks">Offene Ansichten vor Ort prüfen</a></section>
 </div>
-<p class="next"><strong>Als Nächstes</strong>Die Dachkanten und Tankabstände bei Block B und Block A vor Ort erfassen. Beim Fotoabgleich als Nächstes die erhöhte Toransicht WA0058 mit den Originalaufnahmen von der Strasse und vom Schulhof abgleichen. <a href="#messpunkte">Messpunkte ansehen</a></p>
+<p class="next"><strong>Aktuelle Runde</strong>Als Nächstes Höhe und Überstand der unteren blauen Vordachkante von Block A im Hofbild und im Foto vom Durchgang zum Lager vergleichen. <a href="./?align=oct26_a_corner&amp;lang=de">Die Verandaecke von Block A mit der Oktoberaufnahme vergleichen</a></p>
 <section aria-labelledby="phases"><h2 id="phases">Etappen</h2>
 <details class="phase">
-<summary>Geometrie und Zugänge <span class="phase-count">6 von 8</span></summary>
-<progress value="6" max="8" aria-label="Geometrie und Zugänge">6 von 8</progress>
+<summary>Geometrie und Zugänge <span class="phase-count">8 von 8</span></summary>
+<progress value="8" max="8" aria-label="Geometrie und Zugänge">8 von 8</progress>
 <ul><li>Block B · Rampe und Stufen am Eingang<span class="state done">Abgeschlossen</span></li>
-<li>Block B · Dach, Stirnwand und RT01<span class="state waiting">Wartet auf Referenz</span></li>
+<li>Block B · Dach, Stirnwand und RT01<span class="state done">Modell geprüft · Masse siehe unten</span></li>
 <li>Block A · Bürozugang und Gartenweg<span class="state done">Abgeschlossen</span></li>
 <li>Block A · drei rückseitige Nursery-Zugänge<span class="state done">Abgeschlossen</span></li>
-<li>Block A · Dachkante und Lage von RT03<span class="state waiting">Wartet auf Referenz</span></li>
+<li>Block A · Dachkante und Lage von RT03<span class="state done">Modell geprüft · Masse siehe unten</span></li>
 <li>Bestehende Küche · Vordachbereich, Betonweg und Türen<span class="state done">Abgeschlossen</span></li>
 <li>Lager · Zugänge und Weg am RT02<span class="state done">Abgeschlossen</span></li>
 <li>Toiletten, Gartenwege, Gelände und Zaunverlauf<span class="state done">Abgeschlossen</span></li></ul>
@@ -71,24 +74,32 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,6vw,3.15rem);line-height:1.04;letter
 </details>
 </section>
 <section class="survey" aria-labelledby="messpunkte">
-<h2 id="messpunkte">Messpunkte vor Ort</h2>
-<p class="survey-intro">Für jedes Mass den Start- und Endpunkt im Foto einzeichnen. Pro Gebäude für beide Dachhöhen dieselbe Bezugshöhe markieren, zum Beispiel die Oberkante des Betonpodests. Höhen vom Boden aus mit einem Laser erfassen.</p>
+<h2 id="messpunkte">Dächer und Regenwassertanks im Modell</h2>
+<p class="survey-intro">Die Werte beschreiben die veröffentlichte Geometrie. Beim Nachmessen vor Ort die Endpunkte auf dem Foto markieren und für beide Dachhöhen denselben Höhenbezug wählen.</p>
 <div class="survey-grid"><article class="survey-card">
 <h3>Block B · Stirnwand bei RT01</h3>
 <img src="assets/media/privacy-photo-omitted.svg" width="1024" height="473" alt="Block B mit Eingangsstufen, blauem Hauptdach, Vordach und Tank RT01 rechts." loading="lazy" decoding="async">
 <a href="./?align=p_0518_0057&amp;lang=de" aria-label="Original mit Modell vergleichen · Block B · Stirnwand bei RT01">Original mit Modell vergleichen</a>
+<dl class="model-dimensions"><dt>Tank und Wand</dt><dd>1,73 m von der Stirnwand bis zur nahen Sockelkante. Bis zur äusseren Tankrippe sind es rund 2,11 m. RT01 steht im Modell 1,09 m näher am Gebäude als in Version 296.</dd>
+<dt>Zaun bei RT01</dt><dd>Im Modell beträgt der kleinste waagrechte Abstand vom Zaun zum Steinsockel rund 1,3 m und zum gerippten Tankmantel rund 1,7 m. Der Zaunverlauf und die Lage des Torpfeilers sind aus der markierten Draufsicht abgeleitet.</dd>
+<dt>Stirnwand und Dach</dt><dd>Die Stirnwand ist im Campusplan 6,85 m breit. Die Dachkanten liegen im Modell bei rund 4,46 m auf der Verandaseite und 3,60 m auf der Hofseite über Modellnull.</dd></dl>
+<details class="field-checks"><summary>Messpunkte vor Ort</summary>
 <dl><dt>Stirnwandbreite</dt><dd>Die waagrechte Breite zwischen den beiden Aussenecken der Stirnwand bei RT01 messen. Am Foto markieren, ob die Endpunkte auf dem Mauerwerk oder den Eckstützen liegen.</dd>
 <dt>Hauptdach und Vordach</dt><dd>Die Höhe der unteren blauen Hauptdachkante an der Hof- und Waldseite ab derselben Bezugshöhe erfassen. Beim tieferen Vordach auch den waagrechten Abstand von der Fassadenfläche zur Blechkante und den Längsversatz des Vordachendes zur Stirnwand messen.</dd>
-<dt>Lage von RT01</dt><dd>Waagrecht und rechtwinklig von der Stirnwand bei RT01 bis zum Tankmantel messen. Für die zweite Richtung entlang derselben Wand von der Ecke bei den Eingangsstufen bis auf Höhe der Tankmitte messen. Beide Anfangs- und Endpunkte am Foto markieren.</dd></dl>
-<p class="survey-note">Die Messnotiz vom 26. Oktober nennt 1,73 m inklusive Gehweg und separat 0,67 m Gehwegbreite. Für die 1,73 m fehlen die genaue Wandfläche und die Angabe, ob bis zum Tankmantel oder Sockel gemessen wurde.</p>
+<dt>Zaunabstand</dt><dd>Den kürzesten waagrechten Abstand vom Maschendraht zum äussersten Tankmantel messen. Beide Endpunkte in einem Foto markieren. Eine zweite Aufnahme vom Hof soll den Zaunverlauf zwischen Tank und Torpfeiler zeigen.</dd>
+<dt>Lage von RT01</dt><dd>Waagrecht und rechtwinklig von der Stirnwand bei RT01 bis zum Tankmantel messen. Für die zweite Richtung entlang derselben Wand von der Ecke bei den Eingangsstufen bis auf Höhe der Tankmitte messen. Beide Anfangs- und Endpunkte am Foto markieren.</dd></dl><p class="survey-note">Sol meldete am 26. Oktober 1,73 m zwischen Tank und Primary-1-Wand, einschliesslich des 0,67 m breiten Gehwegs. Die Endpunkte fehlen in der Notiz. Die Sockelkante als Endpunkt ergab im Vergleich mit WA0053, WA0057 und WA0067 die beste Übereinstimmung der geprüften Varianten.</p>
+</details>
 </article>
 <article class="survey-card">
 <h3>Block A · Büroseite bei RT03</h3>
 <img src="assets/media/privacy-photo-omitted.svg" width="1200" height="1600" alt="Büroseite von Block A mit grüner Eckstütze, sichtbarer Dachunterseite und Tank RT03 links." loading="lazy" decoding="async">
 <a href="./?align=oct26_office_tank&amp;lang=de" aria-label="Original mit Modell vergleichen · Block A · Büroseite bei RT03">Original mit Modell vergleichen</a>
+<dl class="model-dimensions"><dt>Tank und Gartenweg</dt><dd>Rund 1,30 m von der gartenseitigen Stirnwand zum Tankmantel. Die Tankmitte liegt entlang der Wand rund 3,20 m von der hofseitigen Büroecke entfernt. Die Lage wurde mit zwei Oktoberfotos geprüft.</dd>
+<dt>Bürodach</dt><dd>Geschätzter Überstand am Gartenende 0,45 m. Die hohe und die tiefe Dachkante liegen im Modell bei rund 4,46 m und 3,58 m über Modellnull.</dd></dl>
+<details class="field-checks"><summary>Messpunkte vor Ort</summary>
 <dl><dt>Dachkante beim Büro</dt><dd>Am Büroende die Höhe der unteren Dachkante auf beiden Seiten ab derselben Bezugshöhe erfassen. Den waagrechten Überstand von der Bürowand bis zur Blechkante auf der Gartenseite messen.</dd>
-<dt>Lage von RT03</dt><dd>Waagrecht und rechtwinklig von der gartenseitigen Bürowand bis zum Tankmantel messen. Für die zweite Richtung parallel zur Wand von der grünen Büroecke bis auf Höhe der Tankmitte messen. Die Bezugspunkte am Foto markieren.</dd></dl>
-<p class="survey-note">RT03 steht neben dem Lehrerbüro am Garten. Das gemeldete Mass von 2,80 m gehört zum Tank RT02 beim Lager.</p>
+<dt>Lage von RT03</dt><dd>Waagrecht und rechtwinklig von der gartenseitigen Bürowand bis zum Tankmantel messen. Für die zweite Richtung parallel zur Wand von der grünen Büroecke bis auf Höhe der Tankmitte messen. Die Bezugspunkte am Foto markieren.</dd></dl><p class="survey-note">RT03 steht neben dem Lehrerbüro am Garten. Das gemeldete Mass von 2,80 m gehört zum Tank RT02 beim Lager.</p>
+</details>
 </article></div>
 </section>
 <!-- Progress content end -->

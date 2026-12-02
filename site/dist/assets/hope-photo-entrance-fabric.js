@@ -9,23 +9,25 @@
  const {meshes,pushRuntimeMesh,addQuad,replaceMesh,v17TubeRaw}=scene;
  const original=id=>meshes.find(o=>o.id===id&&!o.hidden&&o.raw?.length);
  const pier=original(boundary.piers.source),foot=original('HOPE-BOUNDARY-FENCE-PIER-BASES');
- const runIndex=boundary.fenceRuns.findIndex(r=>r.start[0]===boundary.entrance.b[0]&&r.start[1]===boundary.entrance.b[1]);
- if(!pier||!foot||runIndex<0||runIndex+1>=boundary.fenceRuns.length)return;
- const runs=boundary.fenceRuns.slice(runIndex,runIndex+2);
- const length=r=>Math.hypot(r.end[0]-r.start[0],r.end[1]-r.start[1]);
- const firstLength=length(runs[0]),entrance=boundary.entrance,halfOpening=entrance.clearWidth/2;
+ const entrance=boundary.entrance,post=entrance.fenceConnections.classroomPost;
+ const pastPost=boundary.fenceRuns.find(r=>r.start[0]===post[0]&&r.start[1]===post[1]);
+ if(!pier||!foot||!pastPost)return;
+ const length=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
+ const halfOpening=entrance.clearWidth/2;
  const axis=entrance.b.map((value,i)=>(value-entrance.a[i])/entrance.clearWidth);
- const postStation=halfOpening+Math.hypot(...entrance.fenceConnections.classroomPost.map((value,i)=>value-entrance.b[i]));
+ const connection=entrance.fenceConnections.classroom;
+ const postStation=halfOpening+length(entrance.b,connection)+length(connection,post);
+ const bayLength=length(pastPost.start,pastPost.end);
+ const ux=(pastPost.end[0]-post[0])/bayLength,uz=(pastPost.end[1]-post[1])/bayLength;
  const normal=(a,b,c)=>{
   const u=b.map((v,i)=>v-a[i]),v=c.map((n,i)=>n-a[i]);
   const n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],size=Math.hypot(...n);
   return n.map(k=>k/size);
  };
- // Follow the owner's two slightly different frontage bearings at the bend.
+ // The sign and its ties follow the tank-facing bay beyond the first blue post.
  function fence(station,y,outward){
-  const along=station-boundary.entrance.clearWidth/2,index=along<=firstLength?0:1,run=runs[index],t=along-(index?firstLength:0);
-  const len=length(run),ux=(run.end[0]-run.start[0])/len,uz=(run.end[1]-run.start[1])/len;
-  return [run.start[0]+ux*t+uz*outward,y,run.start[1]+uz*t-ux*outward];
+  const along=station-postStation;
+  return [post[0]+ux*along+uz*outward,y,post[1]+uz*along-ux*outward];
  }
  function batch(id,raw,color,material){
   const o=pushRuntimeMesh(id,'landscape',color,1,raw,false,false);
@@ -54,14 +56,15 @@
  }
  for(let i=0;i<panels.length;i++)if(panels[i].length){
   const o=batch('HOPE-PHOTO-ENTRANCE-SCHOOL-SIGN-'+i,panels[i],palette[i],0);
+  o.hopeMayEntranceBanner=true;
   o.hopeEntrancePrint={key:'entryBanner',mode:5,rect};
  }
- batch('HOPE-PHOTO-ENTRANCE-SIGN-REVERSE',rear,'#d7d1bd',0);
+ batch('HOPE-PHOTO-ENTRANCE-SIGN-REVERSE',rear,'#d7d1bd',0).hopeMayEntranceBanner=true;
  for(const u of [0,1])for(const v of [0,1]){
   const a=fabric(u,v),b=fence(u?right+.05:postStation,a[1]+(v?-.025:.025),.007);
   ties.push(...v17TubeRaw([a,b],.007,5));
  }
- batch('HOPE-PHOTO-ENTRANCE-SIGN-TIES',ties,'#695c48',0);
+ batch('HOPE-PHOTO-ENTRANCE-SIGN-TIES',ties,'#695c48',0).hopeMayEntranceBanner=true;
  // Exchange the square oversailing sleeves for continuous stained concrete
  // faces. Keep the same centre lines, clear width, top level and exposed steel.
  const pierColors=[["#cfa869","#e0b97c","#e2bf85","#e7ca96","#e3cfaa","#e4d2b2","#deccae","#d3c4a8"],["#9a7e62","#b59062","#cba874","#d5b27e","#d5ba8f","#dcc69f","#d9c9a8","#dccfaf"]],stops=[-.25,.105,.215,.335,.51,.81,1.15,1.60,2.04];

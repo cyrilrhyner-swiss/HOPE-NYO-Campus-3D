@@ -1,0 +1,46 @@
+{
+  "photoKey": "oct26_a_oblique",
+  "date": "2026-11-16",
+  "browserChecked": true,
+  "cameraOnly": true,
+  "fixed": [
+    "eye.y=1.6",
+    "eye.z=34.5",
+    "fovDeg=80"
+  ],
+  "before": {
+    "fit": {
+      "rmsPx": 69.06484243055364,
+      "meanPx": 55.436122828209534,
+      "maxPx": 122.22935029128006
+    },
+    "holdout": {
+      "rmsPx": 52.11695692224416,
+      "meanPx": 41.61907031776689,
+      "maxPx": 93.32391277148558
+    },
+    "roof": {
+      "rmsPx": 131.4026543974847,
+      "meanPx": 131.08807565926963,
+      "maxPx": 140.1750995204911
+    }
+  },
+  "after": {
+    "fit": {
+      "rmsPx": 20.39626211522746,
+      "meanPx": 15.259665164838212,
+      "maxPx": 41.36340757042359
+    },
+    "holdout": {
+      "rmsPx": 16.472350750411806,
+      "meanPx": 14.870226110581752,
+      "maxPx": 28.411412679825737
+    },
+    "roof": {
+      "rmsPx": 69.22151649572069,
+      "meanPx": 55.03477189296945,
+      "maxPx": 97.02039120072948
+    }
+  },
+  "visualCheck": "Live side-by-side preview: Block A remains unobstructed; window band and whole facade align more closely. Local roof and foreground-building differences remain. Rejected trial behind a nearby wall was not installed."
+}

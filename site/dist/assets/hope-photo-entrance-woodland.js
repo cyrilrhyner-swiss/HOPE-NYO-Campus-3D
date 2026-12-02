@@ -5,17 +5,27 @@
 (function (root) {
  'use strict';
  const scene = root.hopePhotoCorrectionScene;
- const gate = root.hopeBoundaryGeometry?.get().entrance;
+ const boundary = root.hopeBoundaryGeometry?.get();
+ const gate = boundary?.entrance;
  if (!scene || !gate || root.hopePhotoEntranceWoodland) return;
  const along = gate.b.map((v,i) => (v - gate.a[i]) / gate.clearWidth);
  const ground = -.247;
  const inward = [-along[1],along[0]];
- const inside = p => (p[0]-gate.center[0])*inward[0]+(p[2]-gate.center[1])*inward[1];
- function point(station,inward,y) {
-  return [
-   gate.center[0] + along[0]*station - along[1]*inward, y,
-   gate.center[1] + along[1]*station + along[0]*inward
-  ];
+ // Keep the woodland just inside the bends of the western frontage.
+ const runs=boundary.fenceRuns.slice(0,boundary.fenceRuns.findIndex(run=>run.handle==='BOUNDARY-0a')+1);
+ function fenceZ(x){
+  const {start,end}=runs.find(run=>run.end[0]>=x)??runs.at(-1);
+  return start[1]+(end[1]-start[1])*(x-start[0])/(end[0]-start[0]);
+ }
+ const inside=p=>p[2]-fenceZ(p[0]);
+ const slope=Math.max(...runs.map(({start,end})=>Math.abs((end[1]-start[1])/(end[0]-start[0]))));
+ const clearance=p=>Math.max(.015,(inside(p)-.035)/(1+slope));
+ function seat(p){
+  return [p[0],p[1],Math.max(p[2],fenceZ(p[0])+.055)];
+ }
+ function point(station,depth,y){
+  const x=gate.center[0]+along[0]*station-along[1]*depth;
+  return [x,y,fenceZ(x)+depth/along[0]];
  }
  function random(i,k) {
   const x = Math.sin(i*39.57+k*94.13)*29423.415;
@@ -36,7 +46,8 @@
  // ends. Oversized solid crown volumes would close up the gaps between the
  // taller plants. Richer rendering continues each cluster into real leaf tips.
  function cluster(center,yaw,r,seed,kind){
-  r=Math.min(r,Math.max(.09,inside(center)-.02));
+  center=seat(center);
+  r=Math.min(r,clearance(center));
   const [x,y,z]=center,top=[],bottom=[],sides=4;
   const h=r*(kind==='droop'?1.61:1.26);
   const tip=[x+Math.cos(yaw)*r*.25,y+h*.74,z+Math.sin(yaw)*r*.25];
@@ -57,9 +68,9 @@
  function tuft(center,yaw,radius,seed,kind){
   const slot=kind==='droop'?(seed%5===0?1:5):kind==='spire'?(seed%3?1:0):[4,5,6,7][seed%4];
   const w=.34+radius*1.86,h=.44+radius*(kind==='droop'?2.19:1.75),slope=-.39+random(seed,90)*.68;
-  const side=[Math.cos(yaw),Math.sin(yaw)],ortho=[-side[1],side[0]];
-  const reach=.5*(Math.abs(inward[0]*side[0]+inward[1]*side[1])*w+Math.abs(inward[0]*ortho[0]+inward[1]*ortho[1])*Math.abs(Math.sin(slope))*h);
-  const scale=Math.min(1,Math.max(.08,inside(center)-.02)/Math.max(.001,reach));
+  center=seat(center);
+  const reach=.5*(w+Math.abs(Math.sin(slope))*h);
+  const scale=Math.min(1,clearance(center)/Math.max(.001,reach));
   sprays.push([center,yaw,w*scale,h*scale,slope,slot,random(seed,91)>.5]);
  }
  // Station is metres along the fence, measured from the entrance centre.
@@ -75,7 +86,7 @@
   [-20.46,1.83,4.43,1.40,'droop'],[-22.52,1.62,3.32,1.26,'bush'],
   [-24.26,1.84,3.74,1.12,'droop']
  ];
- function stem(from,to,r){wood.push(...scene.v17TubeRaw([from,to],r,4));}
+ function stem(from,to,r){wood.push(...scene.v17TubeRaw([seat(from),seat(to)],r,4));}
  for(const [j,[s,depth,h,width,kind]] of strata.entries()){
   const bend=(random(j,27)-.45)*.48;
   const axis=t=>point(s+bend*t,depth+.22*Math.sin(t*Math.PI*.8+j)*t,ground+h*t);

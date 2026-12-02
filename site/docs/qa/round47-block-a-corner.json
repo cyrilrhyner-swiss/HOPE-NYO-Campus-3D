@@ -1,0 +1,505 @@
+{
+  "photoKey": "oct26_a_corner",
+  "sourcePhoto": "dist/assets/media/74d97bb11d70440960f6b91522774b233e0aff4f3dac9e3b944882ce24f269f6.jpg",
+  "photoSha256": "74d97bb11d70440960f6b91522774b233e0aff4f3dac9e3b944882ce24f269f6",
+  "comparisonSize": [
+    600,
+    800
+  ],
+  "originalSize": [
+    1200,
+    1600
+  ],
+  "standard": false,
+  "aspect": 0.75,
+  "baselineVersion": 307,
+  "baseline": {
+    "eye": [
+      47.24906433300916,
+      1.1371820671162451,
+      4.674642692262708
+    ],
+    "yaw": -2.605020320972791,
+    "el": -0.040290441200849555,
+    "dist": 10.564090116995406,
+    "fovDeg": 75,
+    "rollDeg": 0
+  },
+  "candidatePose": {
+    "eye": [
+      49.08477229,
+      1.11925229,
+      6.67505215
+    ],
+    "yaw": -2.59589161,
+    "el": -0.02765811,
+    "dist": 10.564090116995406,
+    "fovDeg": 100.59814636,
+    "rollDeg": -1.25372791
+  },
+  "points": [
+    {
+      "label": "W5 upper-left",
+      "group": "Near window W5",
+      "world": [
+        52.508708,
+        2.4968438,
+        12.2981285
+      ],
+      "photo": [
+        0.495,
+        0.42875
+      ],
+      "weight": 1
+    },
+    {
+      "label": "W5 upper-right",
+      "group": "Near window W5",
+      "world": [
+        52.508708,
+        2.4968438,
+        9.9724001
+      ],
+      "photo": [
+        0.6275,
+        0.39875
+      ],
+      "weight": 1
+    },
+    {
+      "label": "W5 lower-left",
+      "group": "Near window W5",
+      "world": [
+        52.508708,
+        1.0914483,
+        12.2981285
+      ],
+      "photo": [
+        0.495,
+        0.516875
+      ],
+      "weight": 1
+    },
+    {
+      "label": "W5 lower-right",
+      "group": "Near window W5",
+      "world": [
+        52.508708,
+        1.0914483,
+        9.9724001
+      ],
+      "photo": [
+        0.629166667,
+        0.518125
+      ],
+      "weight": 1
+    },
+    {
+      "label": "W4 upper-left",
+      "group": "Near window W4",
+      "world": [
+        52.508708,
+        2.4723289,
+        15.7091303
+      ],
+      "photo": [
+        0.386666667,
+        0.46
+      ],
+      "weight": 1
+    },
+    {
+      "label": "W4 upper-right",
+      "group": "Near window W4",
+      "world": [
+        52.508708,
+        2.4723289,
+        13.5304193
+      ],
+      "photo": [
+        0.438333333,
+        0.44875
+      ],
+      "weight": 1
+    },
+    {
+      "label": "W4 lower-left",
+      "group": "Near window W4",
+      "world": [
+        52.508708,
+        1.077126,
+        15.7091303
+      ],
+      "photo": [
+        0.3875,
+        0.51625
+      ],
+      "weight": 1
+    },
+    {
+      "label": "W4 lower-right",
+      "group": "Near window W4",
+      "world": [
+        52.508708,
+        1.077126,
+        13.5304193
+      ],
+      "photo": [
+        0.44,
+        0.519375
+      ],
+      "weight": 1
+    },
+    {
+      "label": "Main roof near corner",
+      "group": "Main roof near tip",
+      "world": [
+        52.08371,
+        4.46,
+        8.55
+      ],
+      "photo": [
+        0.746666667,
+        0.04375
+      ],
+      "weight": 1
+    },
+    {
+      "label": "Outside corner of lower tread",
+      "group": "Lower tread corners",
+      "world": [
+        49.23371,
+        -0.065,
+        8.3
+      ],
+      "photo": [
+        0.316666667,
+        0.855
+      ],
+      "weight": 1
+    },
+    {
+      "label": "Tread at foot of upper corner",
+      "group": "Lower tread corners",
+      "world": [
+        50.07371,
+        -0.065,
+        8.85
+      ],
+      "photo": [
+        0.425,
+        0.745
+      ],
+      "weight": 1
+    },
+    {
+      "label": "Low canopy tip facing bed",
+      "group": "Low canopy outline",
+      "world": [
+        49.99871,
+        2.91,
+        8.55
+      ],
+      "photo": [
+        0.331666667,
+        0.10375
+      ],
+      "weight": 0.125
+    },
+    {
+      "label": "Low canopy tip at wall",
+      "group": "Low canopy outline",
+      "world": [
+        52.7337,
+        3.19,
+        8.55
+      ],
+      "photo": [
+        0.78,
+        0.1975
+      ],
+      "weight": 0.125
+    }
+  ],
+  "holdout": [
+    {
+      "label": "W3 upper-left",
+      "group": "Farther window W3",
+      "world": [
+        52.508708,
+        2.4177492,
+        19.7527828
+      ],
+      "photo": [
+        0.3225,
+        0.481875
+      ],
+      "weight": 1
+    },
+    {
+      "label": "W3 upper-right",
+      "group": "Farther window W3",
+      "world": [
+        52.508708,
+        2.4177492,
+        17.6997776
+      ],
+      "photo": [
+        0.346666667,
+        0.475
+      ],
+      "weight": 1
+    },
+    {
+      "label": "W3 lower-left",
+      "group": "Farther window W3",
+      "world": [
+        52.508708,
+        1.0375202,
+        19.7527828
+      ],
+      "photo": [
+        0.3225,
+        0.515625
+      ],
+      "weight": 1
+    },
+    {
+      "label": "W3 lower-right",
+      "group": "Farther window W3",
+      "world": [
+        52.508708,
+        1.0375202,
+        17.6997776
+      ],
+      "photo": [
+        0.346666667,
+        0.515
+      ],
+      "weight": 1
+    },
+    {
+      "label": "W2 upper-left",
+      "group": "Farther window W2",
+      "world": [
+        52.508708,
+        2.4097619,
+        23.4834747
+      ],
+      "photo": [
+        0.295833333,
+        0.48875
+      ],
+      "weight": 1
+    },
+    {
+      "label": "W2 upper-right",
+      "group": "Farther window W2",
+      "world": [
+        52.508708,
+        2.4097619,
+        21.3646202
+      ],
+      "photo": [
+        0.3125,
+        0.484375
+      ],
+      "weight": 1
+    },
+    {
+      "label": "W2 lower-left",
+      "group": "Farther window W2",
+      "world": [
+        52.508708,
+        0.9854908,
+        23.4834747
+      ],
+      "photo": [
+        0.295833333,
+        0.515
+      ],
+      "weight": 1
+    },
+    {
+      "label": "W2 lower-right",
+      "group": "Farther window W2",
+      "world": [
+        52.508708,
+        0.9854908,
+        21.3646202
+      ],
+      "photo": [
+        0.3125,
+        0.51375
+      ],
+      "weight": 1
+    },
+    {
+      "label": "Top of upper slab corner",
+      "group": "Upper slab corner",
+      "world": [
+        50.07371,
+        0.035,
+        8.85
+      ],
+      "photo": [
+        0.425,
+        0.69125
+      ],
+      "weight": 1
+    },
+    {
+      "label": "Foot of first veranda column",
+      "group": "Column foot",
+      "world": [
+        50.27871,
+        0.034,
+        9.4
+      ],
+      "photo": [
+        0.418333333,
+        0.68
+      ],
+      "weight": 1
+    },
+    {
+      "label": "Foot of second veranda column",
+      "group": "Column foot",
+      "world": [
+        50.27871,
+        0.034,
+        14.152
+      ],
+      "photo": [
+        0.27,
+        0.57625
+      ],
+      "weight": 1
+    },
+    {
+      "label": "Foot of third veranda column",
+      "group": "Column foot",
+      "world": [
+        50.27871,
+        0.034,
+        17.4784
+      ],
+      "photo": [
+        0.241666667,
+        0.55625
+      ],
+      "weight": 1
+    },
+    {
+      "label": "Mint corner at top of dark plinth",
+      "group": "Pier at top of dark plinth",
+      "world": [
+        52.534,
+        0.27,
+        8.987
+      ],
+      "photo": [
+        0.731666667,
+        0.61375
+      ],
+      "weight": 1
+    }
+  ],
+  "vanishingPoints": {
+    "acrossGable": [
+      848,
+      410
+    ],
+    "alongVeranda": [
+      111,
+      408
+    ],
+    "residualMultiplier": 1.5,
+    "readings": "Opposite gable paint/plinth edges and veranda tread/window/canopy edges. Pixel centres on the 600 by 800 original; vanishing points can fall outside it. The image-only centred, square-pixel lens estimate is 102.4 degrees."
+  },
+  "metrics": {
+    "fit": {
+      "count": 13,
+      "meanBeforeAfterPx": [
+        73.07,
+        23.76
+      ],
+      "rmsBeforeAfterPx": [
+        89.8,
+        33.45
+      ]
+    },
+    "independentChecks": {
+      "count": 13,
+      "meanBeforeAfterPx": [
+        28.47,
+        9.03
+      ],
+      "rmsBeforeAfterPx": [
+        35.97,
+        10.1
+      ]
+    },
+    "nearWindows": {
+      "count": 8,
+      "meanBeforeAfterPx": [
+        37.66,
+        8.56
+      ],
+      "rmsBeforeAfterPx": [
+        39.36,
+        9.22
+      ]
+    },
+    "roofTip": {
+      "count": 1,
+      "meanBeforeAfterPx": [
+        103.17,
+        30.11
+      ],
+      "rmsBeforeAfterPx": [
+        103.17,
+        30.11
+      ]
+    },
+    "tread": {
+      "count": 2,
+      "meanBeforeAfterPx": [
+        116.22,
+        34.77
+      ],
+      "rmsBeforeAfterPx": [
+        119.1,
+        37.89
+      ]
+    },
+    "columnFeet": {
+      "count": 3,
+      "meanBeforeAfterPx": [
+        39.78,
+        7.06
+      ],
+      "rmsBeforeAfterPx": [
+        44.98,
+        8.04
+      ]
+    },
+    "canopy": {
+      "count": 2,
+      "meanBeforeAfterPx": [
+        156.52,
+        70.33
+      ],
+      "rmsBeforeAfterPx": [
+        163.45,
+        71.04
+      ]
+    }
+  },
+  "notes": [
+    "World coordinates are sampled from the v307 scene. The courtyard W5 window is 0.35 m nearer the building end than in the earlier corner fit, along world Z. All other facade openings use their current glazing extents.",
+    "Window marks use the earlier manual original-frame readings. The tread at the upper corner is the lower end of the riser at y = -0.065 m, distinct from the slab above it at +0.035 m. The main roof and lower canopy points are separate objects. The two low-canopy fascia ends are loosely weighted because the overhang geometry is uncertain.",
+    "The validation landmarks were excluded from fitting. The first post foot and the pier at the dark plinth are individually identifiable in both oct26_passage and oct26_storage_wide. Those other photos establish identity; their differing cameras do not independently determine distance.",
+    "All errors are image-plane Euclidean distances in pixels on the 600 by 800 view. The fitted camera is an estimate. The low canopy end and tread are the largest remaining shape mismatches."
+  ]
+}

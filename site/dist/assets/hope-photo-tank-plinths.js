@@ -192,10 +192,10 @@
  const tank02=scene.entities.rt02.pos,seat02=topY(retained),sides=48;
  let radius02=0;
  for(let i=0;i<retained.length;i+=6)radius02=Math.max(radius02,Math.hypot(retained[i]-tank02[0],retained[i+2]-tank02[2]));
- // Downsampled colour bands from the existing photographed storeBase tile,
- // top to bottom. They also read in Fast with all image sampling turned off.
- const tones=['#938977','#8e8069','#837a5f','#7c755a','#786f59','#746b51','#716550','#685e49'];
- const sample=['110000164325','124344472355','112675372235','101566372133','100543572123'];
+ // Angular colour bands sampled from the registered October photographs by
+ // tools/build_rt02_plinth_finish.py. Each column belongs to one sector.
+ const tones=["#3c3715","#8d745e","#6b533e","#6e5d4e","#54472b","#7c5c44","#55422b","#7e644d"];
+ const sample=["733375733332237333334440004275733333333375733337","222755522222277226644444004255522222222755522222","717755571752275176666244004255517777717755571777","117155571172225176666244004255511177117155571177","711155571172525752266644004255511111117155571111"];
  const faces=tones.map(()=>[]),cap=[],arrises=[];
  function radial(i){
   const a=full*(i%sides)/sides;
@@ -212,7 +212,7 @@
  for(let i=0;i<sides;i++){
   const a=radial(i),b=radial(i+1),n=normal(full*(i+.5)/sides);
   for(let j=0;j<5;j++){
-   const raw=faces[Number(sample[4-j][i%12])];
+   const raw=faces[Number(sample[4-j][i])];
    scene.addQuad(raw,facePoint(i,j),facePoint(i,j+1),facePoint(i+1,j+1),facePoint(i+1,j),n);
   }
   const lip=k=>trig(k.a,seat02-.018-k.chip*.35,k.r-.026,tank02);
@@ -229,7 +229,7 @@
  });
  emit('HOPE-PHOTO-RT02-PLINTH-CAST-RIM','#9a907e',21,arrises);
  emit('HOPE-PHOTO-RT02-PLINTH-SLOPING-CAP','#aba08a',21,cap);
- const rt01=plinth('RT01',tank01,topY(base01.raw),1.50,1.53,.055,true);
+ const rt01=plinth('RT01',tank01,topY(base01.raw),root.HopeRainModel.getData().tanks.RT01.capRadius,1.53,.055,true);
  const rt03=plinth('RT03',tank03,topY(source03),1.18,1.24,.035,false);
  base01.hidden=true;
  shared.hidden=true;

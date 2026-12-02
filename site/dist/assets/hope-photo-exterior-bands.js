@@ -30,19 +30,45 @@
    for(const poly of parts)for(let j=1;j+1<poly.length;j++)for(const v of [poly[0],poly[j],poly[j+1]])raw.push(...v);
   }
   if(!(removedArea>.1&&raw.length))return {initialized:false,reason:'Upper stripe did not match expected source'};
+  // WA0053 and the reverse WA0057 put the end beam at about 12% of
+  // the height from the skirting to its upper edge. The same painted
+  // band turns along the courtyard wall above the classroom windows.
+  const beamBottom=2.50,beamTop=2.79;
+  for(let i=0;i<raw.length;i+=18){
+   const corners=[i,i+6,i+12];
+   if(!corners.every(j=>raw[j]>21.85&&raw[j+1]>=2.6399&&raw[j+1]<=beamTop+.0001))continue;
+   // Keep the cuts around the perforated vents at their original levels.
+   const ventSill=2.745;
+   for(const j of corners)if(raw[j+1]<ventSill){
+    raw[j+1]=ventSill-(ventSill-raw[j+1])*(ventSill-beamBottom)/(ventSill-2.64);
+   }
+  }
   const color=o=>'#'+o.col.map(n=>Math.round(n*255).toString(16).padStart(2,'0')).join('');
   const revised=api.pushRuntimeMesh('HOPE-PHOTO-B-EXTERIOR-SINGLE-BEAM',source.cat,color(source),source.alpha,raw,!!source.roof,!!source.photoOnly);
   revised.v8Material=source.v8Material;revised.v14Building='B';revised.hopePhotoExteriorBands=true;
   source.hidden=true;
-  // Match the entry-end beam to the beam level already used on the retained
-  // end frame. The former V40 strip was much lower than the photographed beam.
+  // WA0053 and WA0057 show one projecting pier around the courtyard corner.
+  // The end-wall paint ends at x=21.85 and the long-wall pier starts at
+  // z=8.055. Join their faces and follow the underside of the low eave.
+  const cornerRaw=(bottom,top,fall=0)=>{
+   const vertices=api.boxRaw(21.85,bottom,7.987,21.93,top,8.055);
+   if(fall)for(let i=0;i<vertices.length;i+=6){
+    if(Math.abs(vertices[i+1]-top)<.001)vertices[i+1]-=(vertices[i]-21.85)*fall;
+    if(vertices[i+4]>.99){vertices[i+3]=fall/Math.hypot(1,fall);vertices[i+4]=1/Math.hypot(1,fall);}
+   }
+   return vertices;
+  };
+  // The beam reaches the edge pier, whose end face begins at x=21.68.
+  const beam=api.boxRaw(15.26,beamBottom,7.975,21.68,beamTop,7.994);
   const fixedEnd=api.pushRuntimeMesh('HOPE-PHOTO-B-ENTRY-END-BEAM',end.cat,color(end),end.alpha,
-   api.boxRaw(15.26,2.61,7.975,21.59,2.79,7.994),!!end.roof,!!end.photoOnly);
+   [...beam,...cornerRaw(.27,3.53,.86/7.75)],!!end.roof,!!end.photoOnly);
   fixedEnd.v8Material=end.v8Material;fixedEnd.v14Building='B';fixedEnd.hopePhotoExteriorBands=true;
+  const foot=api.pushRuntimeMesh('HOPE-PHOTO-B-ENTRY-END-PIER-FOOT',end.cat,'#28312c',1,cornerRaw(.11,.27),false,false);
+  foot.v8Material=0;foot.v14Building='B';
   end.hidden=true;
-  const report={initialized:true,sources:['oct26_b_tank','oct26_b_overview','oct26_b_oblique'],
-   retired:[source.id,end.id],created:[revised.id,fixedEnd.id],removedUpperStripe:[3.12,3.201],retainedPierAxes:piers,
-   entryBeam:[2.61,2.79],removedArea,status:'One horizontal beam follows the photographs. Paint widths and beam height are model/photo estimates; wall, roof and aperture geometry are unchanged.'};
+  const report={initialized:true,sources:['oct26_b_tank','oct26_b_overview','oct26_b_oblique','p_0518_0053','p_0518_0057','p_0518_0067'],
+   retired:[source.id,end.id],created:[revised.id,fixedEnd.id,foot.id],removedUpperStripe:[3.12,3.201],retainedPierAxes:piers,
+   entryBeam:[beamBottom,beamTop],removedArea,status:'One horizontal beam follows the photographed corner. The wall framing uses the visible proportions in the May and October photos.'};
   initialized=true;root.hopePhotoExteriorBands=report;api.refresh?.();return report;
  }
  root.HopePhotoExteriorBands={init};if(root.hopePhotoCorrectionScene)init(root.hopePhotoCorrectionScene);

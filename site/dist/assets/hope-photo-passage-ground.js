@@ -35,7 +35,7 @@
   if(Math.abs(area-width*(wb.hi[0]-wb.lo[0]))>.004||old.hi[1]-old.lo[1]>.001)
    return {initialized:false,reason:'Passage plan area or level differs'};
   if(z1>wb.lo[2]+.002||z1<vb.lo[2]||Math.abs(width-2.10)>.004||Math.abs(level+.002)>.004||outer>=x0)return {initialized:false,reason:'Passage anchors differ from expected clear gap'};
-  const created=[],retired=[],surfaces=[];
+  const created=[],retired=[],surfaces=[],exposedEdges=[];
   const color=o=>'#'+o.col.map(n=>Math.round(Math.max(0,Math.min(1,n))*255).toString(16).padStart(2,'0')).join('');
   function emit(id,raw,col,material,cat='existing'){
    const o=api.pushRuntimeMesh(id,cat,col,1,raw,false,false);o.v8Material=material;o.hopePhotoPassageGround=true;
@@ -53,7 +53,7 @@
    const inner=polygon.map(([x,z])=>{const d=Math.hypot(x-cx,z-cz);return [x+(cx-x)*bevel/d,top,z+(cz-z)*bevel/d];}),edge=polygon.map(([x,z])=>[x,top-bevel,z]),base=polygon.map(([x,z])=>[x,bottom,z]);
    for(let i=0;i<polygon.length;i++){const j=(i+1)%polygon.length,mid=[(edge[i][0]+edge[j][0])/2-cx,0,(edge[i][2]+edge[j][2])/2-cz];
     face(raw,[[cx,top,cz],inner[i],inner[j]],[0,1,0]);face(raw,[inner[i],edge[i],edge[j],inner[j]],[0,1,0]);
-    face(raw,[edge[i],base[i],base[j],edge[j]],mid);face(raw,[[cx,bottom,cz],base[j],base[i]],[0,-1,0]);
+    face(exposedEdges,[edge[i],base[i],base[j],edge[j]],mid);face(raw,[[cx,bottom,cz],base[j],base[i]],[0,-1,0]);
    }
    emit(id,raw,color(veranda),21);surfaces.push({id,polygon:polygon.map(p=>p.slice()),top,bottom,bevel});return raw;
   }
@@ -78,6 +78,8 @@
   const apronStartZ=x=>apronNear+(z0-apronNear)*(x-outer)/(x0-outer),lx0=sb.lo[0]-.34,lx1=sb.lo[0]-.006;
   const landing=[[lx0,sb.lo[2]+.10],[lx1,sb.lo[2]+.10],[lx1,apronStartZ(lx1)-.012],[lx0,apronStartZ(lx0)-.012]];
   slab('HOPE-PHOTO-STORAGE-LOWER-SIDE-LANDING',landing,ground+.085,ground+.002,.006);
+  // The slab tops are lighter than the exposed faces against the dirt.
+  const slabEdges=emit('HOPE-PHOTO-PASSAGE-EXPOSED-CONCRETE-EDGES',exposedEdges,'#907b62',21);
   // The photo12 support is seated in a small rounded concrete pad. Its old
   // square foot and pole started above the actual campus soil plane. Retain
   // the exact support axis and pipe-bearing top; extend only the bottom ring.
@@ -85,11 +87,12 @@
   for(let i=0;i<postRaw.length;i+=6)if(Math.abs(postRaw[i+1]-pb.lo[1])<1e-5)postRaw[i+1]=postBottom;
   const pole=emit('HOPE-PHOTO-RT02-GROUND-SEATED-PIPE-SUPPORT',postRaw,color(post),post.v8Material??9,post.cat);pole.v17Rainwater=true;pole.v17Tank='RT02';
   const pad=[],sides=16,radius=.16,ring=[];
-  for(let i=0;i<sides;i++){const angle=i*Math.PI*2/sides,r=radius+.004*Math.sin(i*2.31);ring.push([px+r*Math.cos(angle),padTop-.004,pz+r*Math.sin(angle)]);}
-  for(let i=0;i<sides;i++){const j=(i+1)%sides,a=ring[i],b=ring[j],ia=[px+(a[0]-px)*.95,padTop,pz+(a[2]-pz)*.95],ib=[px+(b[0]-px)*.95,padTop,pz+(b[2]-pz)*.95],baseA=[a[0],padGround+.001,a[2]],baseB=[b[0],padGround+.001,b[2]];
+  for(let i=0;i<sides;i++){const angle=i*Math.PI*2/sides,r=radius+.013*Math.sin(i*1.9)+.006*Math.cos(i*2.31);
+   ring.push([px+r*Math.cos(angle),padTop-.014-.005*Math.cos(i*1.24),pz+r*Math.sin(angle)]);}
+  for(let i=0;i<sides;i++){const j=(i+1)%sides,a=ring[i],b=ring[j],ia=[px+(a[0]-px)*.80,padTop,pz+(a[2]-pz)*.80],ib=[px+(b[0]-px)*.80,padTop,pz+(b[2]-pz)*.80],baseA=[a[0],padGround+.001,a[2]],baseB=[b[0],padGround+.001,b[2]];
    face(pad,[[px,padTop,pz],ia,ib],[0,1,0]);face(pad,[ia,a,b,ib],[0,1,0]);face(pad,[a,baseA,baseB,b],[(a[0]+b[0])/2-px,0,(a[2]+b[2])/2-pz]);face(pad,[[px,padGround+.001,pz],baseB,baseA],[0,-1,0]);
   }
-  emit('HOPE-PHOTO-RT02-ROUNDED-SUPPORT-PAD',pad,'#9c9788',21,foot.cat);post.hidden=true;foot.hidden=true;retired.push(post.id,foot.id);
+  emit('HOPE-PHOTO-RT02-ROUNDED-SUPPORT-PAD',pad,'#8e806d',21,foot.cat);post.hidden=true;foot.hidden=true;retired.push(post.id,foot.id);
   const route=root.hopeV52RT02Collector;
   let supportTie=null;
   if(route&&api.v17TubeRaw){
@@ -109,7 +112,7 @@
    wire.v17Rainwater=true;wire.v17Tank='RT02';
    supportTie={id:wire.id,centre,wireRadius,wrapRadius,ends:[points[0],points.at(-1)],sources:['oct26_passage','oct26_storage_tank']};
   }
-  report={initialized:true,sources:['oct26_a_corner','oct26_passage','oct26_storage_tank','oct26_storage_wide'],created,retired,surfaces,
+  report={initialized:true,sources:['oct26_a_corner','oct26_passage','oct26_storage_tank','oct26_storage_wide'],created,retired,surfaces,edgeMesh:slabEdges.id,
    sourcePassage:{bounds:old,top:level,width},passage:{clearGap:[sb.hi[2],wb.lo[2]],retainedWidth:width,oldZ:[old.lo[2],old.hi[2]],newZ:[z0,z1],outerApronX:outer},
    supportPad:{axis:[px,pz],ground:padGround,top:padTop,radius,postBottom,retainedPostTop:pb.hi[1]},supportTie,
    unchanged:{verandaWidth:vb.hi[0]-vb.lo[0],verandaTop:vb.hi[1],storageFloorTop:sb.hi[1],terrainTop:ground},

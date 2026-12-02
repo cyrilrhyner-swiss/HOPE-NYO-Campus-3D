@@ -1,0 +1,107 @@
+{
+  "date": "2026-11-18",
+  "reviewCounts": {
+    "good": 66,
+    "needs_work": 11,
+    "unverified": 3
+  },
+  "photos": {
+    "p_0515_0025": {
+      "camera": {
+        "eye": [
+          -8,
+          1.60069202,
+          19.74540006
+        ],
+        "yaw": -0.71705271,
+        "el": -0.03505246,
+        "fovDeg": 62.82042265,
+        "rollDeg": 1.29084521,
+        "dist": 12.663699502390502,
+        "geometryFrame": "V33"
+      },
+      "landmarks": [
+        "Upper blue roof edge",
+        "Blue veranda canopy",
+        "Mint-green recessed entrance at the end of Block B"
+      ],
+      "status": "needs_work",
+      "limits": "Several distances fit the visible roof edges. The view at the woodland edge best matches the left-hand framing without heavy overlap from model tree trunks. The foreground crop screen and tree spacing remain approximate."
+    },
+    "p_0515_0029": {
+      "camera": {
+        "eye": [
+          -4,
+          1.52355422,
+          26.19298587
+        ],
+        "yaw": -2.12727405,
+        "el": -0.08845831,
+        "fovDeg": 62,
+        "rollDeg": 0.91239055,
+        "dist": 13.945658970144553,
+        "geometryFrame": "V33"
+      },
+      "landmarks": [
+        "Two blue roof levels",
+        "Mint band above the repeated classroom bays",
+        "Brick wall and veranda path"
+      ],
+      "alternativeStations": [
+        {
+          "eye": [
+            -4.44126011,
+            1.5147799,
+            14.7799851
+          ],
+          "weightedPixelResidual": 6.65
+        },
+        {
+          "eye": [
+            -4.01387277,
+            1.52651069,
+            21.90244209
+          ],
+          "weightedPixelResidual": 6.36
+        },
+        {
+          "eye": [
+            -4,
+            1.52355422,
+            26.19298587
+          ],
+          "weightedPixelResidual": 6.36
+        },
+        {
+          "eye": [
+            -4,
+            1.52355329,
+            29.69305537
+          ],
+          "weightedPixelResidual": 6.36
+        },
+        {
+          "eye": [
+            -4,
+            1.52355442,
+            31.69294769
+          ],
+          "weightedPixelResidual": 6.36
+        },
+        {
+          "eye": [
+            -4,
+            1.52688295,
+            34
+          ],
+          "weightedPixelResidual": 6.35
+        }
+      ],
+      "status": "unverified",
+      "limits": "The repeated openings give nearly equal fits from stations more than ten metres apart. The selected view matches the framing and camera height, with the exact classroom bay still uncertain."
+    },
+    "wa27_0021": {
+      "limits": "The kitchen source photo shows a visible gap between two blue roof edges. Near-door model views merge or obscure those edges. The canopy and main-roof relationship needs a second reference before another camera change."
+    }
+  }
+}

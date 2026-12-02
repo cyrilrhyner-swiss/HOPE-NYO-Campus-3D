@@ -95,7 +95,16 @@ function campusActivity(m,name){
  const sorted=m.agents.slice().sort((a,b)=>Number(indoorKeep.has(b.id))-Number(indoorKeep.has(a.id))||Number(b.teacher)-Number(a.teacher)||a.id-b.id);
  for(const a of sorted){
   a.gardenVisit=gardenVisits.has(a.id);let desired,preferred=-1;const group=a.group%9,room=g.indoor[group%Math.max(1,g.indoor.length)];
-  if(indoorKeep.has(a.id)){desired={x:a.x,z:a.z};preferred=insideRoom(g,a);a.stationary=true;}
+  if(indoorKeep.has(a.id)){
+   desired={x:a.x,z:a.z};preferred=insideRoom(g,a);a.stationary=true;
+   if(name==='break'||name==='lunch'){
+    // Keep the occupied spot inside the room even when the revised fence
+    // changes which outdoor destinations the routing grid can reach.
+    reserve(desired);
+    Object.assign(a,{destination:desired,path:[],index:0,arrived:true,waiting:false,unreachable:false,blockedFor:0,settledAt:m.time});
+    continue;
+   }
+  }
   else {a.stationary=false;
    if(a.gardenVisit){const c=g.garden.visit,k=gardenPupils.indexOf(a);desired={x:c.x+(a.teacher?0:(k%2-.5)*1.4),z:c.z+(a.teacher?-1.5:Math.floor(k/2)*1.4)};}
    else if(name==='lesson'&&room&&!a.visitor){preferred=group%g.indoor.length;desired={x:(room[0]+room[2])/2+(a.teacher?0:((a.id%3)-1)*.85),z:(room[1]+room[3])/2+(a.teacher?-1.8:((Math.floor(a.id/9)%4)-1.5)*.85)};}

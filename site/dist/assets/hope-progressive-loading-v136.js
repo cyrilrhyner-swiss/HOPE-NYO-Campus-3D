@@ -22,7 +22,7 @@
  const domReady=new Promise(resolve=>{finishDom=resolve;});
  const loaded=new Set(),pending=new Map(),hints=new Map(),jobs=new Set();
  let wantsDetail=false;
- const triggers='[data-panel="photos"],[data-panel="simulations"],#hopeSimpleShare,#hopeShareView,[data-action="advanced:inspect"],[data-action="advanced:export"],#v8Photos,#compareTool,#learnPhotos,#openSources,#hopeRainButton,#hopeLightButton,#hopeSunButton,#hopeProjectBackupDownload,#hopeProjectBackupChoose';
+ const triggers='[data-panel="photos"],[data-panel="simulations"],#hopeSimpleShare,#hopeShareView,[data-action="advanced:inspect"],[data-action="advanced:export"],#v8Photos,#compareTool,#learnPhotos,#v28AllPhotos,#v29ArchivePhotos,#openSources,#hopeRainButton,#hopeLightButton,#hopeSunButton,#hopeProjectBackupDownload,#hopeProjectBackupChoose';
  function show(label,failed=false){
   if(!box){box=doc.createElement('section');box.id='hopeFeatureStatus';box.setAttribute('role','status');box.setAttribute('aria-live','polite');box.innerHTML='<strong id="hopeFeatureMessage"></strong><progress id="hopeFeatureProgress" aria-label="Loading optional tools"></progress><button type="button" id="hopeFeatureDismiss">Cancel</button><button type="button" id="hopeFeatureRetry" hidden>Try again</button>';doc.body.appendChild(box);
    el('hopeFeatureDismiss').onclick=()=>{intent++;lastAction=null;box.hidden=true;};
@@ -139,7 +139,7 @@
   return domReady.then(()=>wantsDetail&&run('quality'));
  };
  function scopeFor(node){
-  if(node.dataset?.panel==='photos'||['v8Photos','compareTool','learnPhotos'].includes(node.id))return 'photos';
+  if(node.dataset?.panel==='photos'||['v8Photos','compareTool','learnPhotos','v28AllPhotos','v29ArchivePhotos'].includes(node.id))return 'photos';
   if(node.dataset?.panel==='simulations'||['hopeRainButton','hopeLightButton','hopeSunButton'].includes(node.id))return 'simulations';
   return 'tools';
  }
@@ -149,8 +149,9 @@
  }
  function requestedPhoto(){
   if(!root.location.search||String(root.location.hash||'').startsWith('#hope='))return;
-  const key=new URLSearchParams(root.location.search).get('align');
+  const requested=new URLSearchParams(root.location.search).get('align');
   const review=root.hopePhotoReview;
+  const key=review?.resolveKey?.(requested)||requested;
   if(!key||!review?.getKeys?.().includes(key))return;
   requestAction('Opening photo comparison',()=>{
    if(!review.select(key))return;
@@ -196,7 +197,9 @@
    root.requestAnimationFrame(()=>root.requestAnimationFrame(prepareScenery));
   }else prepareScenery();
   const params=new URLSearchParams(root.location.search||'');
-  if(params.get('lesson')==='airflow' && !root.location.hash && !params.has('align')){
+  if(params.get('photos')==='1' && !root.location.hash && !params.has('align')){
+   requestAction('Preparing Photos',()=>root.hopePhotoReview.openGallery(),'photos');
+  }else if(params.get('lesson')==='airflow' && !root.location.hash && !params.has('align')){
    requestAction('Opening classroom lesson',()=>{
     if(root.location.hash)return;
     const air=root.hopeAirflowCO2;

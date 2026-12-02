@@ -353,7 +353,9 @@
   const cornerBay=find('R28-V36-KITCHEN-FRONT-WALL--4.92');
   if(upperFront && cornerBay && canopy){
    const cap=bounds(upperFront.raw), bay=bounds(cornerBay.raw), veranda=bounds(canopy.raw);
-   const sill=veranda[4]+.015, head=cap[4]-.065;
+   // WA0020 shows seven short courses just over the canopy. The higher
+   // wall between the vent and the main roof is solid brick.
+   const sill=veranda[4]+.015, head=Math.min(cap[4]-.065,bay[4]+.335);
    const right=bay[3]-.68, left=right-.72;
    if(bay[0]<left && cap[0]<bay[0] && Math.abs(cap[3]-bay[3])<.005 &&
       Math.abs(cap[1]-bay[4])<.005 && sill<bay[4] && head-sill>.25 && head<cap[4]){
@@ -416,7 +418,12 @@
   const storeFloor=find('R28-STORAGE-FLOOR');
   if(oldRamp && oldStep && storeFloor){
    const r=bounds(oldRamp.raw), s=bounds(oldStep.raw), f=bounds(storeFloor.raw);
-   const grade=-.17, toe=s[2]-.78, landing=r[5]-.32;
+   // In both May frontage views the ramp reaches the earth beyond the
+   // lower tread, and that tread stands proud of the upper porch on the right.
+   // Plan offsets are estimates from the photo-registered views.
+   const grade=-.17, toe=f[2]-2.25, landing=r[5]-.32;
+   const lowerNosing=f[2]-1.02, upperNosing=f[2]-.62;
+   const lowerRight=s[3]+.46, upperRight=s[3]+.04;
    if(r[0]>s[0] && r[3]<s[3] && r[4]>f[4] && landing>f[2] && s[2]<f[2] && toe<s[2]){
     // Use the existing door axis, doorstep and porch levels. The lower
     // riser sits halfway between the modeled soil and the existing porch.
@@ -434,17 +441,15 @@
     face([lo,base,end],[hi,base,end],[hi,top,end],[lo,top,end],[0,0,1]);
     face([lo,base,toe],[hi,base,toe],[hi,base,end],[lo,base,end],[0,-1,0]);
     const ramp=emit('STORAGE-ENTRY-RAMP',raw,{cat:oldRamp.cat,col:color(oldRamp),material:oldRamp.v8Material??2});
-    const tread=emit('STORAGE-RIGHT-ENTRY-STEP',solidBox(hi,base,s[2],s[3],mid,f[2]),
+    const tread=emit('STORAGE-RIGHT-ENTRY-STEP',solidBox(hi,base,lowerNosing,lowerRight,mid,upperNosing),
      {cat:oldStep.cat,col:color(oldStep),material:oldStep.v8Material??2});
-    // Close the exposed edge of the existing front porch down to grade on
-    // each side of the wedge. The slab above remains exactly at its level.
-    const edge=[];
-    for(const [a,b] of [[f[0],lo],[hi,f[3]]]) edge.push(...solidBox(a,base,f[2],b,f[1],f[2]+.08));
-    const apronEdge=emit('STORAGE-FRONT-PORCH-EDGE',edge,{cat:storeFloor.cat,col:color(storeFloor),material:storeFloor.v8Material??2});
+    const porch=[];
+    for(const [a,b] of [[f[0],lo],[hi,upperRight]]) porch.push(...solidBox(a,base,upperNosing,b,f[4],f[2]));
+    const apronEdge=emit('STORAGE-FRONT-PORCH-EDGE',porch,{cat:storeFloor.cat,col:color(storeFloor),material:storeFloor.v8Material??2});
     oldRamp.hidden=true;
     oldStep.hidden=true;
     repairs.storeApproach={sources:['p_0518_0040','p_0518_0042','p_0518_0045'],
-     meshes:[ramp.id,tread.id,apronEdge.id],grade,toe,landing,doorZ:end,rampWidth:hi-lo,threshold:top,stepLevel:mid};
+     meshes:[ramp.id,tread.id,apronEdge.id],grade,toe,landing,doorZ:end,rampWidth:hi-lo,threshold:top,stepLevel:mid,lowerNosing,upperNosing,lowerRight,upperRight};
    }
   }
 

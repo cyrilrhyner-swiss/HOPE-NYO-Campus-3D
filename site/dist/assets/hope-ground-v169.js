@@ -1,10 +1,10 @@
-/* Ground follows the owner-adjusted planning fence. Planting and levels are
+/* Ground follows the physical fence. Planting and levels are
  * illustrative visual model work, not measured landscape design. */
 (function(root){
  'use strict';
  root.HopeGroundFit={install(scene){
   const {meshes,pushRuntimeMesh,addTri,update,parseColor,boundary}=scene;
-  const definition=boundary.get(),points=definition.points,retired=[],clipped=[];
+  const definition=boundary.get(),points=definition.footprint,retired=[],clipped=[];
   const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
   const polygon=points.map(p=>[...p]);
   if(polygon.reduce((s,p,i)=>s+p[0]*polygon[(i+1)%points.length][1]-polygon[(i+1)%points.length][0]*p[1],0)<0)polygon.reverse();
@@ -58,55 +58,68 @@
     m.v8Material=28;m.col=parseColor(m.id==='site-P_FOREST'?'#6f925e':'#88aa6d');
    }
   }
-  const roadInner=points.slice(0,3),width=9;
-  const normals=roadInner.slice(0,2).map((a,i)=>{const b=roadInner[i+1],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);return[dz/l,-dx/l];});
-  function offset(w){return roadInner.map((p,i)=>{
-   if(i===0||i===2){const n=normals[i===0?0:1];return[p[0]+n[0]*w,p[1]+n[1]*w];}
-   const n=[normals[0][0]+normals[1][0],normals[0][1]+normals[1][1]],l=Math.hypot(...n);n[0]/=l;n[1]/=l;
-   const factor=w/(n[0]*normals[0][0]+n[1]*normals[0][1]);return[p[0]+n[0]*factor,p[1]+n[1]*factor];
-  });}
-  const outer=offset(width),vergeOuter=offset(width+.5);
-  const surface=(raw,a,b,c,y)=>{const sign=cross(a,b,c);if(Math.abs(sign)<1e-9)return;const p=v=>[v[0],y,v[1]];addTri(raw,p(a),p(sign>0?c:b),p(sign>0?b:c),[0,1,0]);};
-  function strip(inner,outer,y){const raw=[];for(let i=0;i<inner.length-1;i++){surface(raw,inner[i],outer[i],outer[i+1],y);surface(raw,inner[i],outer[i+1],inner[i+1],y);}return raw;}
-  const road=meshes.find(m=>m.id==='site-P_ROAD');if(!road)throw Error('Road mesh missing');
-  update(road,strip(roadInner,outer,-.10));road.col=parseColor('#70553f');road.v8Material=32;road.hopeGroundFitted=true;
-  const verge=pushRuntimeMesh('HOPE-GROUND-ROAD-OUTER-VERGE','terrain','#79985e',1,strip(outer,vergeOuter,-.101),false,false);verge.v8Material=28;
-  // May 0039 and 0043 show a continuous earth threshold at the piers. Tie
-  // the road edge to the first edge of the existing campus soil at each end.
-  const gate=definition.entrance,a=gate.a,b=gate.b;
-  const ux=(b[0]-a[0])/gate.clearWidth,uz=(b[1]-a[1])/gate.clearWidth;
-  const campus=meshes.find(m=>m.id==='site-P_CAMPUS');
-  function campusEdge(x){
-   let nearest=null;
-   for(let i=0;i<campus.raw.length;i+=18)for(let j=0;j<3;j++){
-    const k=i+j*6,l=i+((j+1)%3)*6,dx=campus.raw[l]-campus.raw[k];
-    if(Math.abs(dx)<1e-7)continue;
-    const t=(x-campus.raw[k])/dx;
-    if(t<0||t>1)continue;
-    const z=campus.raw[k+2]+t*(campus.raw[l+2]-campus.raw[k+2]);
-    if(!nearest||z<nearest[2])nearest=[x,campus.raw[k+1]+t*(campus.raw[l+1]-campus.raw[k+1]),z];
+  // The road meets the physical fence on the entrance side. The last point
+  // is the corner where the fence turns away from the road.
+  const sideFence=definition.fenceRuns.findIndex(run=>run.handle==='BOUNDARY-2');
+  const roadInner=points.slice(0,sideFence+1),width=9,roadY=-.10;
+  // The earth margin opens out towards the woodland and the RT02 corner.
+  // Keep it narrow beside the entrance and the photo-matched tank frontage.
+  const entranceX=definition.entrance.center[0];
+  const shoulderWidths=roadInner.map(([x])=>.55+.52*Math.min(1,Math.abs(x-entranceX)/45));
+  const normals=roadInner.slice(0,-1).map((a,i)=>{
+   const b=roadInner[i+1],dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz);
+   return [dz/length,-dx/length];
+  });
+  function offset(widthAt){
+   return roadInner.map((p,i)=>{
+    const a=normals[Math.max(0,i-1)],b=normals[Math.min(i,normals.length-1)];
+    const miter=[a[0]+b[0],a[1]+b[1]];
+    const factor=widthAt(i)/(miter[0]*a[0]+miter[1]*a[1]);
+    return [p[0]+miter[0]*factor,p[1]+miter[1]*factor];
+   });
+  }
+  const outer=offset(()=>width),carriageway=offset(i=>shoulderWidths[i]);
+  function strip(inner,outer,y){
+   const raw=[],lift=([x,z])=>[x,y,z];
+   for(let i=1;i<inner.length;i++){
+    const a=lift(inner[i-1]),b=lift(outer[i-1]),c=lift(outer[i]),d=lift(inner[i]);
+    addTri(raw,a,c,b,[0,1,0]);addTri(raw,a,d,c,[0,1,0]);
    }
-   return nearest;
+   return raw;
   }
-  const entry=[],shoulder=.50;
-  const left=[a[0]-ux*shoulder,-.10,a[1]-uz*shoulder];
-  const right=[b[0]+ux*shoulder,-.10,b[1]+uz*shoulder];
-  const leftSoil=campusEdge(left[0]),rightSoil=campusEdge(right[0]);
-  function grade(p,q,r){
-   const v=q.map((n,i)=>n-p[i]),w=r.map((n,i)=>n-p[i]);
-   const normal=[v[1]*w[2]-v[2]*w[1],v[2]*w[0]-v[0]*w[2],v[0]*w[1]-v[1]*w[0]];
-   const length=Math.hypot(...normal);
-   addTri(entry,p,q,r,normal.map(n=>n/length));
+  const road=meshes.find(m=>m.id==='site-P_ROAD');if(!road)throw Error('Road mesh missing');
+  update(road,strip(carriageway,outer,roadY));
+  road.col=parseColor('#74583e');road.v8Material=32;road.hopeGroundFitted=true;
+  const shoulderRaw=strip(roadInner,carriageway,roadY);
+  // Close the small vertical earth edge where road grade meets the site soil.
+  for(let i=1;i<roadInner.length;i++){
+   const edgePoint=([x,z],y)=>[x,y,z];
+   const a=edgePoint(roadInner[i-1],roadY),b=edgePoint(roadInner[i],roadY);
+   const c=edgePoint(roadInner[i],underlay.raw[1]),d=edgePoint(roadInner[i-1],underlay.raw[1]);
+   const [nx,nz]=normals[i-1],inward=[-nx,0,-nz];
+   addTri(shoulderRaw,a,b,c,inward);
+   addTri(shoulderRaw,a,c,d,inward);
   }
-  grade(left,rightSoil,right);
-  grade(left,leftSoil,rightSoil);
-  // Close the two short shoulders where the parcel underlay is lower.
-  for(const [start,end,normal] of [[left,leftSoil,[-1,0,0]],[rightSoil,right,[1,0,0]]]){
-   const lowStart=[start[0],-.245,start[2]],lowEnd=[end[0],-.245,end[2]];
-   addTri(entry,start,lowStart,lowEnd,normal);
-   addTri(entry,start,lowEnd,end,normal);
-  }
-  const entryMesh=pushRuntimeMesh('HOPE-GROUND-ENTRANCE-LIGHT-EARTH','terrain','#c5a27d',1,entry,false,false);entryMesh.v8Material=4;
+  const shoulder=pushRuntimeMesh('HOPE-GROUND-ROAD-SHOULDER','terrain','#967858',1,shoulderRaw,false,false);
+  shoulder.v8Material=4;
+
+  // A short dirt transition goes through the gate at the height of the
+  // unpaved road and blends into the existing court a metre inside.
+  const {a,b,clearWidth}=definition.entrance;
+  const along=[(b[0]-a[0])/clearWidth,(b[1]-a[1])/clearWidth];
+  const inward=[-along[1],along[0]];
+  const left=[a[0]-along[0]*.14,a[1]-along[1]*.14];
+  const right=[b[0]+along[0]*.14,b[1]+along[1]*.14];
+  const courtY=meshes.find(m=>m.id==='site-P_CAMPUS').raw[1];
+  const inner=([x,z])=>[x+inward[0],courtY+.001,z+inward[1]];
+  const outerLeft=[left[0],roadY,left[1]],outerRight=[right[0],roadY,right[1]];
+  const innerLeft=inner(left),innerRight=inner(right),entry=[];
+  const slope=roadY-courtY-.001,normalLength=Math.hypot(1,slope);
+  const normal=[slope*inward[0]/normalLength,1/normalLength,slope*inward[1]/normalLength];
+  addTri(entry,outerLeft,innerLeft,innerRight,normal);
+  addTri(entry,outerLeft,innerRight,outerRight,normal);
+  const entryMesh=pushRuntimeMesh('HOPE-GROUND-ENTRANCE-LIGHT-EARTH','terrain','#a48868',1,entry,false,false);
+  entryMesh.v8Material=4;
   const woodlandMargin=finishWoodlandMargin();
   function finishWoodlandMargin(){
    // The views from Block B and the gate show exposed earth and leaf litter
@@ -117,7 +130,7 @@
    for(let i=0;i<forest.raw.length;i+=18){
     vertices.push([0,6,12].map(offset=>Array.from(forest.raw.slice(i+offset,i+offset+6))));
    }
-   const firstZ=4, lastZ=36;
+   const firstZ=4.8, lastZ=36;
    const stations=new Set([firstZ,lastZ]);
    for(let z=5;z<lastZ;z+=1.1)stations.add(z);
    for(const face of vertices)for(const p of face)if(p[2]>firstZ&&p[2]<lastZ)stations.add(p[2]);
@@ -178,8 +191,8 @@
   }
   const layout=scene.layout();
   const planting=root.HopeWestPlanting.install({...scene,points,inside,distanceToFence,layout});
-  const report={roadInner:roadInner.map(p=>[...p]),roadOuter:outer,roadWidth:width,roadId:road.id,retired,clipped,planting,woodlandMargin,greenBase:underlay.id,source:'Visual ground adjustment to the selected planning fence; no survey levels inferred.'};
-  if(root.hopeStreetFrontage){const before=root.hopeStreetFrontage.getReport;root.hopeStreetFrontage.getReport=()=>({...before(),road:{id:road.id,modelWidth_m:width,followsPlanningFence:true,innerEdge:roadInner,surveyed:false},groundFit:report});}
+  const report={roadInner:roadInner.map(p=>[...p]),roadOuter:outer,roadWidth:width,roadId:road.id,shoulderWidths,shoulderId:shoulder.id,retired,clipped,planting,woodlandMargin,greenBase:underlay.id,source:'Road and terrain fitted to the annotated physical fence. Levels are model estimates.'};
+  if(root.hopeStreetFrontage){const before=root.hopeStreetFrontage.getReport;root.hopeStreetFrontage.getReport=()=>({...before(),road:{id:road.id,modelWidth_m:width,followsPhysicalFence:true,innerEdge:roadInner,surveyed:false},groundFit:report});}
   return {get:()=>JSON.parse(JSON.stringify(report)),inside,distanceToFence};
  }};
 })(typeof window!=='undefined'?window:globalThis);

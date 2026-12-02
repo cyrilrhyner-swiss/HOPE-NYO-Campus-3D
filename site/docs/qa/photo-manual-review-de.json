@@ -1,0 +1,105 @@
+{
+  "oct26_office_tank": {
+    "title": "Büro von Block A und RT03",
+    "reference": "Oktober · Gartenansicht",
+    "start": "Richte die Spitze der oberen blauen Dachkante und den Fuss des mintgrünen Eckpfeilers am dunklen Sockel aus. Nimm die rechte Kante des blauen Bürofensters dazu.",
+    "check": "Fenster, Bürotür und Wandleuchte stimmen im angepassten Blickwinkel besser überein. Für die Dachkante und RT03 helfen Abstände zum Eckpfeiler."
+  },
+  "wa27_0021": {
+    "title": "Kücheneingang mit blauen Türen",
+    "reference": "WA0021",
+    "start": "Richte das obere und untere Eck der rechten Türzarge aus. Nimm danach den Fuss der hinteren grünen Vordachstütze dazu.",
+    "check": "Vergleiche die rote Dreiecksstrebe am mittleren grünen Pfosten mit dem Foto. Prüfe danach den Abstand zwischen den beiden blauen Dachkanten."
+  },
+  "wa27_0022": {
+    "title": "Kücheninnenraum am Ablauf",
+    "reference": "WA0022",
+    "start": "Der vorgeschlagene Winkel folgt den beiden Rinnenkanten und der hinteren Bodenfuge. Prüfe zusätzlich den Anschluss der linken Backsteinwand an die Rückwand.",
+    "check": "Für die genaue Lage der beiden blauen Türen braucht es einen zweiten Blickwinkel im Innenraum oder einen vermassten Grundriss."
+  },
+  "wa27_0025": {
+    "title": "Block A aus dem Garten",
+    "reference": "WA0025 · Oktober",
+    "start": "Richte beide Dachspitzen der Backstein-Stirnwand und die Enden ihres dunklen Sockels aus. Prüfe die Oberkante des blauen Bürofensters an der Ecke.",
+    "check": "Eine zweite Aufnahme vom selben Standort mit einer Ecke des WC-Gebäudes T01 würde helfen, den Standpunkt einzugrenzen."
+  },
+  "b": {
+    "title": "Block B mit Treppe und RT01",
+    "reference": "Mai · WA0067",
+    "start": "Richte Kopf und Fuss des hohen mintgrünen Eckpfeilers aus. Nimm danach die drei sichtbaren Stufenkanten dazu.",
+    "check": "Prüfe die gegenüberliegende blaue Dachkante und den ganzen Steinsockel von RT01. Der vordere Baum soll die Gebäudeecke frei lassen."
+  },
+  "p_0515_0025": {
+    "title": "Block B durch die Bepflanzung",
+    "reference": "WA0025 · 15. Mai",
+    "start": "Beginne beim mintgrünen Pfeiler etwa ein Drittel vom linken Bildrand. Gleiche danach die beiden blauen Dachkanten links davon ab.",
+    "check": "Prüfe den Abstand zwischen der kürzeren Vordachkante und dem Pfeiler. Nutze die Pflanzen nur zur Orientierung."
+  },
+  "p_0515_0029": {
+    "title": "Blaue Dachkanten im Wald",
+    "reference": "WA0029 · 15. Mai",
+    "start": "Identifiziere zuerst das richtige Klassenzimmer an einer zweiten Aufnahme. Gleiche dann die hohe Dachkante und die tiefere blaue Vordachkante rechts ab.",
+    "check": "Mehrere Fensterachsen sehen gleich aus. Ein markiertes Fenster oder ein Übersichtsbild von derselben Stelle würde die Position klären."
+  },
+  "p_0515_0039": {
+    "title": "Haupteingang am offenen Tor",
+    "reference": "WA0039 · 15. Mai",
+    "start": "Beide Betonpfeiler und die beiden weiter entfernten blauen Dachkanten stimmen jetzt besser überein.",
+    "check": "Die vordere Dachspitze sollte rechts ausserhalb des Bildes liegen. Für den weiteren Abgleich helfen Abstände von den Torpfeilern zur mintgrünen Gebäudeecke und zum blühenden Baum."
+  },
+  "p_0515_0043": {
+    "title": "Eingang mit Blick auf Block B",
+    "reference": "WA0043 · 15. Mai",
+    "start": "Vergleiche beide Betonpfeiler von Kopf bis Fuss. Prüfe dann den Fuss des Holzmasts und die obere linke Ecke des Banners über dem Zaun.",
+    "check": "Die nahe mintgrüne Ecke von Block B liegt im Modell zu weit links. WA0071 zeigt dieselbe Ecke vom Schulhof aus. Je ein Abstand von beiden Pfeilerfüssen zu dieser Ecke würde ihre Lage eingrenzen."
+  },
+  "p_0515_0046": {
+    "title": "Waldrand mit verdeckter Dachkante",
+    "reference": "WA0046 · 15. Mai",
+    "start": "Suche den dunklen Stumpf mit zwei Stammenden rechts der Bildmitte, den glatten Stamm links und die sonnige Bodenlücke darunter.",
+    "check": "Rechts zwischen den Stämmen ist ein schmaler schwarzer, gerippter Streifen sichtbar. Ein breiteres Foto, das den vermuteten Tank gemeinsam mit der Dachkante oder dem Zaun zeigt, würde den Standort besser eingrenzen."
+  },
+  "p_0515_0047": {
+    "title": "Waldzaun mit blauen Pfosten",
+    "reference": "WA0047 · 15. Mai",
+    "start": "Richte die Kappen und Füsse der drei vorderen blauen Pfosten aus. Die rötliche Markierung kommt an mindestens zwei Pfosten vor.",
+    "check": "Prüfe zusätzlich die zwei blauen Dachstreifen links. Ein Foto, das die Zaunreihe bis zu einer erkennbaren Ecke oder einem Gebäude zeigt, würde die genaue Stelle klären."
+  },
+  "p_0515_0075": {
+    "title": "Waldkante mit Blick auf ein Dach",
+    "reference": "WA0075 · 15. Mai",
+    "start": "Suche den knorrigen Stumpf, die niedrige dunkle Wurzel rechts davon und den Fuss des mehrstämmigen Baums. Alle drei sind auch auf WA0071 zu sehen.",
+    "check": "Prüfe den schmalen blauen Dachstreifen ganz rechts. Die Positionen der Wurzeln sind im Modell ungefähr."
+  },
+  "oct26_video_rt02_trees": {
+    "title": "RT02 beim Lager mit Baumreihe",
+    "reference": "Oktober · Standbild aus dem Video",
+    "start": "Nimm den Fuss von TR07 als Bezugspunkt. Der breite Stamm steht bei rund 62 % der Bildbreite von links.",
+    "check": "Vergleiche RT02 und die Lagerecke auch in den anderen Hofansichten. Dieser Kamerawinkel bleibt vorläufig."
+  },
+  "oct26_kitchen_flues": {
+    "title": "Nahaufnahme der Küchenabluftrohre",
+    "needsReference": true,
+    "reference": "Oktober · Metallrohre",
+    "start": "Suche eine Übersicht derselben Wand mit beiden Rohren, der tiefen quadratischen Klappe und einer Tür, einem Fenster oder einer Gebäudeecke.",
+    "check": "Ordne damit zuerst Wand und Blickrichtung zu. Die Rohre selbst fehlen noch im Modell."
+  },
+  "p_0518_0040": {
+    "title": "Vorderseite der früheren Küche und des Lagers",
+    "reference": "WA0040 · 18. Mai",
+    "start": "WA0040 und WA0042 wurden fast vom gleichen Standort aus aufgenommen. Vergleiche die blaue Tür und das rechte Fenster mit dieser zweiten Ansicht.",
+    "check": "Die untere Dachkante und der seitliche Sockel stimmen besser überein. Für Pfeiler, Rampe und Stufe hilft ein gemessener Abstand von der vorderen Gebäudeecke zum seitlichen Pfeiler."
+  },
+  "p_0515_0058": {
+    "title": "Erhöhter Blick auf Tor und Block B",
+    "reference": "WA0058 · 15. Mai",
+    "start": "Die offene Einfahrt ist zwischen den Pfeilern sichtbar. Nimm den linken Pfeilerfuss und die obere linke Ecke des Banners als Anhaltspunkte. Laub verdeckt den zweiten Pfeilerfuss.",
+    "check": "Folge der langen blauen Dachkante von Block B. Im Foto läuft sie nach links in die Tiefe, in dieser Modellansicht nach rechts. Der Abstand von jedem Torpfeiler zur selben Gebäudeecke würde helfen, die Abweichung zu klären."
+  },
+  "wa27_0015": {
+    "title": "Klassenzimmer mit Blick zum Wald",
+    "reference": "WA0015 · Oktober",
+    "start": "Durch die linken Fenster sieht man Bäume. Richte zuerst diese Waldseite und die Ecke der Wandtafel rechts aus.",
+    "check": "Prüfe den Holzschrank rechts neben der Tafel. Die genaue Klassenraumnummer lässt sich am besten mit einem Foto vom Eingang oder einer Raumangabe bestätigen."
+  }
+}

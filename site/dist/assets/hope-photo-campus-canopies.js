@@ -62,7 +62,7 @@
  // Backproject the isolated trees to a fixed plane beyond their photographed
  // fence. The fine grid preserves the photo projection under perspective.
  function addBoundary(r){
-  const raw=[],uv=[],planes=[],N=14;
+  const raw=[],uv=[],planes=[],N=14,store=r.photo==='oct26_storage_tank';
   function face(a,b,c,d,uvs){const A=b.map((v,j)=>v-a[j]),B=d.map((v,j)=>v-a[j]);
    const aa=dot(A,A),bb=dot(B,B),ab=dot(A,B),det=aa*bb-ab*ab;
    if(Math.abs(det)<1e-10)return;
@@ -78,13 +78,13 @@
    const depth=(r.offset-dot(r.eye,r.n))/dot(ray,r.n);return r.eye.map((v,j)=>v+ray[j]*depth);
   }
   function sample(x,y){return[(r.tile[0]+x*r.tile[2])/1024,(r.tile[1]+y*r.tile[3])/1024];}
-  for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+  if(!store)for(let j=0;j<N;j++)for(let i=0;i<N;i++){
    const grid=[[i/N,j/N],[(i+1)/N,j/N],[(i+1)/N,(j+1)/N],[i/N,(j+1)/N]];
    face(...grid.map(v=>at(...v)),grid.map(v=>sample(...v)));
   }
   // The short hedge is apparent in both tank views. Overlapping leaf clusters
   // run along the observed fence segment with their own depth and parallax.
-  const store=r.photo==='oct26_storage_tank',n=store?18:32;
+  const n=32;
   const wood=[];
   const hash=(a,b)=>{const v=Math.sin(a*127.17+b*73.61)*43758.545;return v-Math.floor(v);};
   function spray(p,yaw,w,h,angle,slot,flip=false){
@@ -114,31 +114,27 @@
     }
    }
   }
-  if(store){
-   conifer(55.36,-4.28,9.45,1.63,71,[1.12,.16]);
-   conifer(47.43,-4.38,9.9,2.48,76,[.84,-.20]);
-  }else{
+  if(!store){
    // Sparse upper sprays connect the portion of the boundary crown whose
    // outermost twigs run beyond the edge of the portrait.
    conifer(60.68,45.59,7.92,1.47,28,[.12,-.78]);
   }
-  for(let j=0;j<n;j++){
-   const t=j/(n-1),z=store?-3.39+.38*Math.sin(j*2.37):38.7+16.0*t;
-   const x=store?43.9+9.9*t:60.17+.36*Math.sin(j*1.61),height=(store?1.34:1.35)*(.79+.21*Math.sin(j*2.11+.72));
-   const view=store?0:Math.PI/2,a=view+Math.sin(j*2.18)*.26,w=(store?1.66:1.57)*(.87+.15*Math.sin(j*1.94));
+  if(!store)for(let j=0;j<n;j++){
+   const t=j/(n-1),z=38.7+16.0*t;
+   const x=60.17+.36*Math.sin(j*1.61),height=1.35*(.79+.21*Math.sin(j*2.11+.72));
+   const a=Math.PI/2+Math.sin(j*2.18)*.26,w=1.57*(.87+.15*Math.sin(j*1.94));
    const dx=Math.cos(a)*w*.5,dz=Math.sin(a)*w*.5,top=height+.14,bottom=-1.75;
-   const sy=store?4:260,l=772/1024,rr=(772+248)/1024,up=sy/1024,down=(sy+248)/1024;
+   const sy=260,l=772/1024,rr=(772+248)/1024,up=sy/1024,down=(sy+248)/1024;
    face([x-dx,top,z-dz],[x+dx,top,z+dz],[x+dx,bottom,z+dz],[x-dx,bottom,z-dz],j%2?[[rr,up],[l,up],[l,down],[rr,down]]:[[l,up],[rr,up],[rr,down],[l,down]]);
   }
   // Short areas at the ends of the observed hedge are open and irregular;
   // overlap small leaf groups down to grade between its two uneven faces.
-  for(let j=0;j<n*2;j++){
-   const t=(j+.35)/(n*2),x=store?43.95+9.8*t:60.1+.48*(hash(j,43)-.5),z=store?-3.46+.48*(hash(j,46)-.5):38.8+15.8*t;
-   spray([x,.35+.18*hash(j,35),z],(store?0:Math.PI/2)+(hash(j,48)-.5)*.81,1.05+.60*hash(j,19),1.1+.78*hash(j,81),.21*(hash(j,5)-.5),4+(j%2),j%3===0);
+  if(!store)for(let j=0;j<n*2;j++){
+   const t=(j+.35)/(n*2),x=60.1+.48*(hash(j,43)-.5),z=38.8+15.8*t;
+   spray([x,.35+.18*hash(j,35),z],Math.PI/2+(hash(j,48)-.5)*.81,1.05+.60*hash(j,19),1.1+.78*hash(j,81),.21*(hash(j,5)-.5),4+(j%2),j%3===0);
   }
   if(store){
-   // Both storage views show a dense hedge at the far end of the service
-   // passage, separate from the conifer and lower shrubs past the tank.
+   // The service-passage hedge is on the campus side of the fence.
    for(let j=0;j<11;j++){
     const z=6.8+j*.38,x=59.95+(hash(j,17)-.5)*.30;
     const w=.56+.29*hash(j,25),top=.86+.26*hash(j,59),bottom=-1.2;
@@ -151,8 +147,10 @@
   const dir=[r.viewPoint[0]-r.eye[0],r.viewPoint[2]-r.eye[2]],len=Math.hypot(...dir);
   Object.assign(o,{hopeCanopy:planes,hopeBoundaryCrown:{anchor:r.viewPoint,dir:dir.map(v=>v/len)},v13Tree:true,v14Tree:true,v13TreeRole:'foliage',v8Material:5});
   scene.canopyAttach(o,new Float32Array(uv));records.push(o);
-  const trunk=scene.pushRuntimeMesh('HOPE-OFFSITE-TRUNKS-'+r.photo,'trees','#645f4c',1,wood,false,false);
-  Object.assign(trunk,{hopeBoundaryCrown:o.hopeBoundaryCrown,v13Tree:true,v14Tree:true,v13TreeRole:'wood',v8Material:6});
+  if(wood.length){
+   const trunk=scene.pushRuntimeMesh('HOPE-OFFSITE-TRUNKS-'+r.photo,'trees','#645f4c',1,wood,false,false);
+   Object.assign(trunk,{hopeBoundaryCrown:o.hopeBoundaryCrown,v13Tree:true,v14Tree:true,v13TreeRole:'wood',v8Material:6});
+  }
  }
  function visibleBoundary(o,eye,cut){
   if(cut||eye[1]>8)return false;
@@ -163,15 +161,13 @@
  function sync(){
   // The detailed procedural trees may finish after the texture module loads.
   if(scene.canopyTreesReady&&!scene.canopyTreesReady())return;
-  const rear=root.hopePhotoFinalBlockA?.rearContext;
-  if(rear&&!installedTrees.has(rear.id)){add(rear,rear.sprays);installedTrees.add(rear.id);}
   const fringe=root.hopePhotoEntranceWoodland?.crown;
   if(fringe&&!installedTrees.has(fringe.id)){add(fringe,fringe.sprays);installedTrees.add(fringe.id);}
   for(const rec of scene.canopyAnchors.values())if(!installedTrees.has(rec.id)){
    add(rec,rec.sprays);installedTrees.add(rec.id);
   }
  }
- root.HopeCampusCanopies={texture,cpuSurface,visibleBoundary,sync,get mips(){return levels;},get ready(){return levels.length>0;},get entranceFringeReady(){return levels.length>0&&installedTrees.has('ENTRANCE-WOODLAND-FRINGE');},get rearContextReady(){return installedTrees.has('OFFSITE-A-REAR');},get count(){return records.length;}};
+ root.HopeCampusCanopies={texture,cpuSurface,visibleBoundary,sync,get mips(){return levels;},get ready(){return levels.length>0;},get entranceFringeReady(){return levels.length>0&&installedTrees.has('ENTRANCE-WOODLAND-FRINGE');},get count(){return records.length;}};
  sync();
  for(const screen of [{"photo":"oct26_storage_tank","eye":[48.8039035141,2.1223404559,7.0085607922],"rays":[[1.0212358,0.9193802,-0.7402111],[0.1438297,0.9984826,-1.9897797],[-0.182051,-0.3858715,-1.848592],[0.6953551,-0.464974,-0.5990233]],"n":[0,0,-1],"offset":3.5,"tile":[2,514,508,508],"viewPoint":[49.15,2.0,-2.3]},{"photo":"oct26_office_tank","eye":[50.277713,1.9493420000000001,37.696379],"rays":[[0.6707902,1.4058899,1.0235733],[0.7621073,1.4112569,0.1075365],[1.08861,-0.4645208,0.1290946],[0.9972929,-0.4698878,1.0451314]],"n":[1,0,0],"offset":60.2,"tile":[514,514,508,508],"viewPoint":[60.2,2.0,45.0]}])addBoundary(screen);
  image.onload=install;image.src=source;

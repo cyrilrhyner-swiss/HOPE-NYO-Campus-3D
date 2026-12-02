@@ -1,0 +1,191 @@
+{
+  "date": "2026-11-18",
+  "reviewCounts": {
+    "good": 66,
+    "needs_work": 10,
+    "unverified": 4
+  },
+  "photos": {
+    "p_0515_0075": {
+      "sourceComparison": "p_0515_0071",
+      "apparentCorrespondences": [
+        "Small knotted stump",
+        "Straight trunk beside the gap",
+        "Large shared root and forked trunks",
+        "Distant blue roof and slanting branch"
+      ],
+      "camera": {
+        "eye": [
+          13.2,
+          1.5,
+          7.4
+        ],
+        "yaw": 2.105,
+        "el": 0.052,
+        "fovDeg": 55,
+        "rollDeg": 2.5,
+        "dist": 6.772367513541249,
+        "geometryFrame": "V33"
+      },
+      "status": "needs_work",
+      "limits": "The reference camera is approximate. The ground-plane transfer yielded candidate viewpoints around the Block B forecourt. Native equal-frame review selected a clear standing-height view. Model vegetation and the ground edge remain different."
+    },
+    "p_0515_0047": {
+      "originalPreviousEye": [
+        -6.7140863361513325,
+        2.2609874854432443,
+        3.8335223142256964
+      ],
+      "camera": {
+        "eye": [
+          -11.21103679,
+          1.54897691,
+          5.7070347
+        ],
+        "yaw": -1.69994222,
+        "el": -0.1272601,
+        "fovDeg": 57.72307435,
+        "rollDeg": 5.06723587,
+        "dist": 12.613237373915338,
+        "geometryFrame": "V33"
+      },
+      "checks": [
+        {
+          "station": 5,
+          "eye": [
+            -11.21103679,
+            1.54897691,
+            5.7070347
+          ],
+          "projectedPostEnds": [
+            [
+              [
+                1138.4930950365474,
+                590.779384835564
+              ],
+              [
+                1124.1405982734377,
+                335.32200994228157
+              ]
+            ],
+            [
+              [
+                962.9831025341525,
+                490.18905661026645
+              ],
+              [
+                960.9078559138787,
+                336.6970003274716
+              ]
+            ],
+            [
+              [
+                887.6505622797279,
+                447.0135949616392
+              ],
+              [
+                888.2495760673016,
+                337.3090370717506
+              ]
+            ]
+          ]
+        },
+        {
+          "station": 6,
+          "eye": [
+            -8.38087352,
+            1.54897701,
+            5.33710287
+          ],
+          "projectedPostEnds": [
+            [
+              [
+                1138.4930648471666,
+                590.7791744592006
+              ],
+              [
+                1124.1405999641179,
+                335.32200985112513
+              ]
+            ],
+            [
+              [
+                962.9831336814389,
+                490.1890490732635
+              ],
+              [
+                960.9078862911753,
+                336.69700082292127
+              ]
+            ],
+            [
+              [
+                887.6505367069162,
+                447.0136268906856
+              ],
+              [
+                888.2495479635257,
+                337.3090384284861
+              ]
+            ]
+          ]
+        },
+        {
+          "station": 7,
+          "eye": [
+            -5.55070371,
+            1.54897718,
+            4.96716021
+          ],
+          "projectedPostEnds": [
+            [
+              [
+                1138.493106349571,
+                590.779258945719
+              ],
+              [
+                1124.1405792156083,
+                335.3220163885403
+              ]
+            ],
+            [
+              [
+                962.9831341535622,
+                490.18904881157994
+              ],
+              [
+                960.9078626108644,
+                336.69701124960113
+              ]
+            ],
+            [
+              [
+                887.6505600888414,
+                447.0136134770391
+              ],
+              [
+                888.2495562154575,
+                337.3090503063852
+              ]
+            ]
+          ]
+        }
+      ],
+      "status": "unverified",
+      "limits": "The repeated spacing fits several adjacent sets equally well. Native equal-frame review favored station 5 because there is less foreground obstruction. The identity of the three exact model posts remains uncertain."
+    }
+  },
+  "otherWoodlandChecks": {
+    "positiveControl": "Photos 0515-0049 and 0515-0052 show verified continuity.",
+    "result": "No stable feature geometry connected the other tested woodland pairs at the required scale.",
+    "tentativeMatchCounts": {
+      "p_0515_0071/p_0515_0075": 4,
+      "p_0515_0054/p_0515_0075": 4,
+      "p_0515_0060/p_0515_0075": 3,
+      "p_0515_0029/p_0515_0046": 0,
+      "p_0515_0025/p_0515_0029": 0,
+      "p_0515_0047/p_0515_0046": 0,
+      "p_0515_0049/p_0515_0052": 109
+    }
+  }
+}

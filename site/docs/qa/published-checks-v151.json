@@ -1,0 +1,17 @@
+{
+  "url": "https://hope-nyo-campus-3d.cyrilrhyner.chatgpt.site/",
+  "version": 151,
+  "courtyardDefault": {
+    "photoKey": "p_0518_0063",
+    "fovDeg": 65,
+    "yawDeg": -113.41,
+    "tiltDeg": -4.42
+  },
+  "finalView": {
+    "photoKey": "p_0518_0061",
+    "title": "Block A · garden-end wall and adjacent tank",
+    "fov": "38.75"
+  },
+  "activeCount": 80,
+  "archivedButton": "Archived photos (41)"
+}

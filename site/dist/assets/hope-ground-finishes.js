@@ -13,6 +13,7 @@
   verge: {"source":"wa27_0028","period":0.47,"resolution":64,"image":[[1064,1458],[1095,1458],[1064,1582],[1022,1583]],"palette":[134,120,104,104,91,76,93,79,66,86,74,62,85,71,61,82,70,59,80,69,60,79,69,56,80,66,55,77,65,54,75,64,53,74,61,51,72,58,47,67,55,43,63,49,37,53,38,26],"indices":"d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3c="},
   toiletEarth: {"source":"p_0520_0118","period":0.59,"resolution":64,"image":[[583,1612],[944,1605],[1038,1730],[548,1745]],"palette":[162,123,88,157,116,82,156,113,79,151,113,79,153,110,76,151,108,74,149,108,74,144,108,76,148,106,71,146,103,69,143,103,69,137,103,71,141,99,64,134,98,66,131,93,61,121,84,52],"indices":"d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3c="},
  };
+ samples.rt02Earth = {"source":"oct26_storage_tank","period":0.88,"resolution":64,"image":[[700,940],[884,940],[1152,1178],[683,1178]],"palette":[223,187,161,203,163,136,199,156,128,191,155,129,192,149,122,188,144,116,183,145,118,178,143,117,179,139,111,177,134,106,171,133,107,165,131,106,165,124,97,155,120,95,146,109,84,117,81,58],"indices":"d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3c="};
  const width = 256;
  const finishes = {
   court: {material:50, color:[181,141,106], meshes:[
@@ -27,6 +28,7 @@
   toiletEarth: {material:52, color:[149,111,77], meshes:['V22-T02-GROUND-BARE-EARTH-ENTRY-AND-FOOTPATH']},
   verge: {material:52, color:[101,85,69], meshes:[
    'HOPE-PHOTO-RT03-APRON-SOIL-MARGIN','HOPE-PHOTO-RT03-BARE-SOIL']},
+  rt02Earth: {material:50, color:[166,132,109], meshes:[]},
   litter: {material:53, color:[117,114,76], meshes:['site-P_FOREST']},
   worn: {material:54, color:[107,119,71], meshes:['V25-COURTYARD-IRREGULAR-LAWN-SURFACES']},
   beds: {material:55, color:[100,93,64], meshes:[
@@ -216,6 +218,129 @@
   });
   return {arrival,lawn};
  }
+ function finishRt02Court(scene,earth,gravel) {
+  const campus=scene?.meshes.find(o=>o.id==='site-P_CAMPUS'&&!o.hidden&&o.raw?.length);
+  const tank=scene?.entities?.rt02?.pos,base=root.hopePhotoTankPlinths?.rt02Base;
+  const pad=root.hopePhotoPassageGround?.supportPad;
+  if(!campus||!scene.addQuad||!scene.pushRuntimeMesh||!tank||!base||!pad)return;
+  const [tankX,,tankZ]=tank;
+  const origin=[44,0],right=54,back=9,span=16,resolution=512;
+  // Cover the bare court around the tank and slab with one near-flat sample
+  // layer. The retained court, slab and other walking levels stay in use.
+  if(campus.raw.some((value,i)=>i%6===1&&Math.abs(value-campus.raw[1])>.001))return;
+  const height=campus.raw[1]+.0025,raw=[];
+  scene.addQuad(raw,[origin[0],height,back],[right,height,back],[right,height,origin[1]],[origin[0],height,origin[1]],[0,1,0]);
+  const mesh=scene.pushRuntimeMesh('HOPE-PHOTO-RT02-COURT-EARTH','terrain','#b58d6a',1,raw,false,false);
+  // Use a 16 m map with the same metric phase as the rest of the court at
+  // the edges. Small weathered patches stop short of the passage surface.
+  const edge=(x,z)=>smooth(Math.min(x-origin[0],right-x,z-origin[1],back-z)/1.25);
+  function contact(x,z) {
+   const jitter=.06*Math.sin(x*12.3+z*10.7)+.034*Math.sin(x*22.1-z*14.6);
+   const toe=Math.hypot(x-tankX,z-tankZ)-base.radius;
+   const foot=Math.hypot(x-pad.axis[0],z-pad.axis[1])-pad.radius;
+   return Math.max(1-smooth((toe+.02+jitter)/.46),.68*(1-smooth((foot+jitter)/.35)));
+  }
+  mesh.hopeGroundFinish=localFinish(earth,span,resolution,()=>localMix(gravel,earth,origin,span,resolution,
+   (x,z)=>edge(x,z)*(.70+.18*Math.sin(x*1.6+z*1.2)),
+   (x,z)=>1-edge(x,z)*.16*contact(x,z)));
+ }
+ // The October wide and corner photographs show lawn continuing from the
+ // first CAD planting strip to the veranda tread, with bare court at its toe.
+ function finishVerandaBed(scene,turf,earth) {
+  const tread=root.hopePhotoAVerandaLanding;
+  const grass=scene?.meshes.find(o=>o.id==='site-P_GRASS'&&!o.hidden);
+  const court=scene?.meshes.find(o=>o.id==='site-P_CAMPUS'&&!o.hidden);
+  if(!tread?.landing||!grass?.raw?.length||!court?.raw?.length)return;
+  const [start,,,end]=tread.landing;
+  const vertices=grass.raw,level=vertices[1],toe=court.raw[1]+.005;
+  let nearX=0,nearZ=Infinity,innerX=-Infinity,innerZ=Infinity;
+  for(let i=0;i<vertices.length;i+=6){
+   const x=vertices[i],z=vertices[i+2];
+   if(z<nearZ){nearZ=z;nearX=x;}
+   if(x>innerX||(x===innerX&&z<innerZ)){innerX=x;innerZ=z;}
+  }
+  if(!(start[1]<nearZ&&nearZ<=innerZ&&innerZ<end[1]&&nearX<innerX&&innerX<start[0]))return;
+  const slope=(end[0]-start[0])/(end[1]-start[1]);
+  const treadAt=z=>start[0]+slope*(z-start[1]);
+  const width=innerX-nearX,ringX=nearX+1.03,ringZ=nearZ+.13,rx=.60,rz=.62;
+  const front=x=>start[1]+.105+.09*Math.exp(-3*(x-nearX))+.040*Math.sin(7.6*(x-nearX))+.022*Math.sin(15.3*(x-nearX));
+  const top=(x,z)=>level+(tread.level-.035-level)*smooth((x-innerX-.15)/(treadAt(z)-innerX-.15));
+  const raw=[];
+  function ribbon(left,right){
+   for(let i=1;i<left.length;i++){
+    const a=left[i-1],b=left[i],c=right[i],d=right[i-1];
+    const normal=[(b[1]-a[1])*(d[2]-a[2])-(b[2]-a[2])*(d[1]-a[1]),
+     (b[2]-a[2])*(d[0]-a[0])-(b[0]-a[0])*(d[2]-a[2]),
+     (b[0]-a[0])*(d[1]-a[1])-(b[1]-a[1])*(d[0]-a[0])];
+    const length=Math.hypot(...normal);
+    if(length<1e-8)continue;
+    scene.addQuad(raw,a,b,c,d,normal.map(n=>n/length));
+   }
+  }
+  // The back row shares the exact slant of the CAD strip's front edge.
+  const columns=[0,.16,.31,.50,.67,.84,1].map(t=>nearX+width*t).concat(innerX+.15,start[0]);
+  const foot=[],rim=[],crown=[],join=[];
+  for(const x of columns){
+   const backZ=nearZ+(innerZ-nearZ)*Math.min(1,(x-nearX)/width);
+   const bias=Math.max(0,(x-innerX)/(start[0]-innerX));
+   const pt=(z,h)=>{const px=x+bias*(treadAt(z)-start[0]);return [px,h??top(px,z),z];};
+   const z=front(x);
+   foot.push(pt(z-.17-.04*Math.cos(5*x),toe));
+   rim.push(pt(z,top(x,z)-.022));
+   crown.push(pt(z+.12));
+   join.push(pt(backZ));
+  }
+  ribbon(rim,foot);ribbon(crown,rim);ribbon(join,crown);
+  // Round the side down to the existing earth, ending at the first CAD corner.
+  const outer=[foot[0],rim[0],crown[0],join[0]].map(p=>p.slice());
+  const verge=outer.map(([x,,z],i)=>[x-[.08,.15,.18,.008][i],toe,z]);
+  ribbon(verge,outer);
+  // Continue the narrow gap beside the older grass up to the end of the tread.
+  const p=(x,z)=>[x,top(x,z),z];
+  const rows=[innerZ,(innerZ+end[1])*.5,end[1]];
+  const west=rows.map(z=>p(innerX,z)),ridge=rows.map(z=>p(innerX+.15,z)),east=rows.map(z=>p(treadAt(z),z));
+  ribbon(west,ridge);ribbon(ridge,east);
+  const rearToe=[[innerX,toe,end[1]+.18],[innerX+.15,toe,end[1]+.16],[end[0],toe,end[1]+.08]];
+  ribbon(rearToe,[west[2],ridge[2],east[2]]);
+
+  const margin=scene.pushRuntimeMesh('HOPE-PHOTO-A-VERANDA-BED-MARGIN','terrain','#74834b',1,raw,false,false);
+  // Eleven original turf periods wrap exactly. The next repetition of the
+  // pocket lands in the gap between CAD beds, leaving both later beds grass.
+  const side=11*turf.repeat,origin=[side*3,0],resolution=512;
+  const finish=localFinish(turf,side,resolution,()=>{
+   const lip=x=>front(Math.max(nearX,Math.min(start[0],x)));
+   const detailed=(x,z)=>x>nearX-.3&&x<start[0]+.12&&z>start[1]-.35&&z<ringZ+rz+.25;
+   return localMix(turf,earth,origin,side,resolution,(x,z,grain)=>{
+    if(!detailed(x,z))return 1;
+    const rough=.022*Math.sin(13*x-7*z)+.018*Math.cos(17*z+8*x)+.0016*grain;
+    const radius=Math.hypot((x-ringX)/rx,(z-ringZ)/rz);
+    const pocket=smooth((radius-.86+rough)/.24);
+    const frontCover=smooth((z-lip(x)+.07+rough)/.22);
+    const sideCover=z<nearZ?smooth((x-nearX+.10+rough)/.17):1;
+    return pocket*frontCover*sideCover;
+   },(x,z)=>{
+    if(!detailed(x,z))return 1;
+    const nearPocket=1-smooth((Math.hypot((x-ringX)/rx,(z-ringZ)/rz)-.82)/.30);
+    const frontWear=1-smooth(Math.abs(z-lip(x)+.06)/.21);
+    return 1-.30*nearPocket-.19*frontWear;
+   });
+  });
+  grass.hopeGroundFinish=margin.hopeGroundFinish=finish;
+  // CPU Fast and the untextured modes need an actual patch of earth.
+  // This small fan stays inside the feathered region of the full finish.
+  const patch=[],rimPoints=[];
+  for(let i=0;i<18;i++){
+   const a=-i*Math.PI/9;
+   const r=.86+.034*Math.sin(3*a+.7)+.022*Math.cos(7*a);
+   rimPoints.push([ringX+rx*r*Math.cos(a),level+.008,ringZ+rz*r*Math.sin(a)]);
+  }
+  for(let i=0;i<rimPoints.length;i++)
+   patch.push(ringX,level+.010,ringZ,0,1,0,...rimPoints[i],0,1,0,...rimPoints[(i+1)%rimPoints.length],0,1,0);
+  const solid=scene.pushRuntimeMesh('HOPE-PHOTO-A-BED-BARE-SOIL','terrain','#775e4e',1,patch,false,false);
+  solid.hopeBareBedProxy=true;
+  solid.v8Material=earth.material;
+  addBedStones(scene,ringX,ringZ,rx,rz,level);
+ }
  function localMix(top,bottom,origin,side,resolution,coverage,shade) {
   const lower=pixels(bottom),upper=pixels(top),combined=new Uint8Array(resolution*resolution*3);
   const paletteRatio=f=>f.color.map((v,j)=>v/f.mean[j]);
@@ -243,6 +368,57 @@
  }
 
  const contexts=new WeakMap();
+ // The wide October view shows loose, angular stones along part of the bare
+ // patch. Scale the visible arc to the local bed, using the tread as anchor.
+ function addBedStones(scene, centerX, centerZ, radiusX, radiusZ, level) {
+  const colors = ['#bb9878', '#a47959', '#ceb18c'];
+  const batches = colors.map(() => []);
+  // Angular position, half-length along the rim and material of each stone.
+  const stones = [
+   [-153,.045,1], [-141,.069,0], [-128,.053,2], [-117,.076,1],
+   [-99,.074,0], [-84,.093,2], [-67,.068,0], [-52,.078,2],
+   [-38,.051,1], [-26,.060,0], [-13,.071,0], [1,.067,1],
+   [16,.083,1], [33,.061,0], [46,.075,2], [60,.046,0], [77,.063,1]
+  ];
+  function face(raw, a, b, c) {
+   const ux=b[0]-a[0], uy=b[1]-a[1], uz=b[2]-a[2];
+   const vx=c[0]-a[0], vy=c[1]-a[1], vz=c[2]-a[2];
+   const normal=[uy*vz-uz*vy, uz*vx-ux*vz, ux*vy-uy*vx];
+   const length=Math.hypot(...normal);
+   const n=normal.map(value=>value/length);
+   raw.push(...a,...n,...b,...n,...c,...n);
+  }
+  stones.forEach(([degrees, size, color], i) => {
+   const angle=degrees*Math.PI/180;
+   const offset=.022*Math.sin(i*4.1);
+   const x=centerX+(radiusX+offset)*Math.cos(angle);
+   const z=centerZ+(radiusZ+offset)*Math.sin(angle);
+   const yaw=angle+Math.PI/2+.37*Math.sin(5.6*i);
+   const breadth=size*(.55+.24*(.5+.5*Math.cos(i*2.13)));
+   const height=size*(.65+.22*Math.sin(i*2.9));
+   const local=(lx,y,lz)=>[x+lx*Math.cos(yaw)-lz*Math.sin(yaw),y,z+lx*Math.sin(yaw)+lz*Math.cos(yaw)];
+   const base=[], shoulder=[];
+   const sides=5+i%2;
+   for(let j=0;j<sides;j++) {
+    const direction=-2*Math.PI*j/sides;
+    const rough=.93+.12*Math.sin(i*2.3+j*3.7);
+    const lx=size*rough*Math.cos(direction), lz=breadth*rough*Math.sin(direction);
+    base.push(local(lx*.88,level-.017,lz*.88));
+    shoulder.push(local(lx,level+height*(.26+.12*Math.cos(i+j*2)),lz));
+   }
+   const peak=local(size*.18,level+height,-breadth*.20);
+   for(let j=0;j<sides;j++){
+    const k=(j+1)%sides;
+    face(batches[color],base[j],base[k],shoulder[k]);
+    face(batches[color],base[j],shoulder[k],shoulder[j]);
+    face(batches[color],shoulder[j],shoulder[k],peak);
+   }
+  });
+  batches.forEach((raw,i) => {
+   scene.pushRuntimeMesh('HOPE-PHOTO-A-BED-LOOSE-STONES-'+i,'details',colors[i],1,raw,false,false);
+  });
+ }
+
  function texture(gl,finish) {
   let cache=contexts.get(gl);
   if (!cache) {cache=new Map();contexts.set(gl,cache);}
@@ -313,5 +489,7 @@
    o.hopeGroundFinish=makeGardenTurf(finish,finishes.verge,root.hopePhotoGardenApproach,root.hopePhotoGardenPath);
   else o.hopeGroundFinish=finish;
  }
+ finishRt02Court(scene,finishes.court,finishes.rt02Earth);
+ finishVerandaBed(scene,finishes.turf,finishes.rt02Earth);
  scene?.refresh?.();
 })(typeof window==='undefined'?globalThis:window);
