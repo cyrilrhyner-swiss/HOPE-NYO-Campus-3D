@@ -3,7 +3,7 @@
  'use strict';
  const scene=root.hopePhotoCorrectionScene;
  if(!scene || root.hopePhotoFinalBlockB) return;
- const sources=['bRear','p_0518_0053'];
+ const sources=['bRear','p_0518_0053','p_0518_0047','p_0518_0063','oct26_a_overview'];
  const look=id=>scene.meshes.find(o=>o.id===id&&!o.hidden&&o.raw?.length);
  const lawn=look('V25-COURTYARD-IRREGULAR-LAWN-SURFACES');
  if(!lawn) return;
@@ -54,6 +54,34 @@
   o.v9Planting=true;
  });
 
- root.hopePhotoFinalBlockB={sources,ranges,created};
+ // The May 47 and 63 ground-plane projections agree on grass in front of
+ // the B-side islands. May 63 shows the worn diagonal crossing its tip.
+ // The October reverse view also shows turf beyond that crossing. The
+ // contour is approximate because the ground slope and seasonal wear vary.
+ // Sections contain [z, left x, right x] on the current lawn elevation.
+ const courtGrass=[
+  [[10.55,27.81,28.12],[10.82,27.60,28.46],[11.18,27.47,28.83],
+   [11.35,27.63,29.13],[11.67,27.33,29.20],[12.12,27.19,29.48],
+   [12.74,27.36,30.09],[13.12,27.29,30.63],[13.59,27.46,30.49],
+   [14.07,27.63,31.05],[14.48,27.55,31.13],[14.87,27.75,31.10],
+   [15.24,27.72,30.81],[15.69,27.84,30.72],[16.04,27.97,30.14],
+   [16.45,27.93,30.02],[16.94,28.08,29.51],[17.36,28.17,29.22],
+   [17.61,28.26,29.06],[17.97,28.35,28.71],[18.11,28.46,28.62]],
+  [[17.62,31.79,32.00],[17.89,31.20,32.26],[18.23,31.00,32.47],
+   [18.54,30.72,32.34],[18.93,30.39,32.73],[19.30,30.16,32.80],
+   [19.54,29.81,33.01],[19.83,29.53,33.12],[20.03,29.44,32.74],
+   [20.15,29.61,32.37],[20.24,30.06,31.87]]
+ ];
+ // Extend the current surface so both renderers can use its existing worn
+ // grass finish and blend the entire outline into one world-space wear mask.
+ const turf=Array.from(lawn.raw);
+ for(const sections of courtGrass){
+  for(let i=1;i<sections.length;i++){
+   const [za,la,ra]=sections[i-1],[zb,lb,rb]=sections[i];
+   scene.addQuad(turf,[la,edgeY,za],[lb,edgeY,zb],[rb,edgeY,zb],[ra,edgeY,za],[0,1,0]);
+  }
+ }
+ scene.replaceMesh(lawn,turf);
+ root.hopePhotoFinalBlockB={sources,ranges,created,courtGrass};
  scene.refresh();
 })(window);

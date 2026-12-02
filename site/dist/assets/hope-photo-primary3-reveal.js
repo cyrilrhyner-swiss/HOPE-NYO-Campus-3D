@@ -28,7 +28,10 @@
   }
   for(let i=0;i<sources.length;i++){
    const old=sources[i],b=sourceBounds[i],kind=parts[i].replace('FRAME-','');
-   const inner=portion(old,b,x0,split,'HOPE-PHOTO-B3-REAR-DOOR-MINT-REVEAL-'+kind,reveal.col,reveal.v8Material??2);
+   // This deep threshold is seen in exterior daylight in oct26_b_p3.
+   // The lintel and both jambs share the pale painted plaster of that reveal.
+   const inner=portion(old,b,x0,split,'HOPE-PHOTO-B3-REAR-DOOR-MINT-REVEAL-'+kind,[.775,.917,.736],reveal.v8Material??2);
+   inner.hopePrimary3Plaster=true;
    const outer=portion(old,b,split,x1,'HOPE-PHOTO-B3-REAR-DOOR-BLUE-CASING-'+kind,old.col,old.v8Material??9);
    old.hidden=true;retired.push(old.id);records.push({source:old.id,bounds:b,inner:inner.id,outer:outer.id});
   }

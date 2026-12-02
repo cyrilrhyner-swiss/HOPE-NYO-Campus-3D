@@ -37,14 +37,14 @@
    const n=[-Math.sin(angle)*Math.cos(slope),-Math.sin(slope),Math.cos(angle)*Math.cos(slope)];
    const origin=center.map((v,j)=>v-side[j]*width*.5+vertical[j]*height*.5);
    const corners=[[0,0],[1,0],[1,1],[0,1]].map(([u,v])=>origin.map((n,j)=>n+u*side[j]*width-v*vertical[j]*height));
-   const set=slot%3*256+3,top=Math.floor(slot/3)*256+3;
+   const set=(slot>=6?3:slot%3)*256+3,top=(slot>=6?slot-6:Math.floor(slot/3))*256+3;
    const l=(set+(mirror?250:0))/1024,up=top/1024,du=(mirror?-250:250)/1024,dv=250/1024;
    const uAxis=side.map(v=>v*du/width),vAxis=vertical.map(v=>-v*dv/height);
    planes.push({axes:[uAxis,vAxis],origin:[l-dot(origin,uAxis),up-dot(origin,vAxis)]});
    for(const k of [0,1,2,0,2,3]){raw.push(...corners[k],...n);uv.push(l+(k===1||k===2?du:0),up+(k>=2?dv:0),1);}
   }
   const o=scene.pushRuntimeMesh('HOPE-CANOPY-'+s.id,'trees','#ffffff',1,raw,false,false);
-  Object.assign(o,{hopeCanopy:planes,v13Tree:true,v14Tree:true,v13TreeRole:'foliage',v8Material:5,v51TreeNear:s.near,v50TreeConflictCandidate:s.conflict,v13TreeInventoryIds:[s.id]});
+  Object.assign(o,{hopeCanopy:planes,hopeRearPhotoCanopy:!!s.offsite,v13Tree:true,v14Tree:true,v13TreeRole:'foliage',v8Material:5,v51TreeNear:s.near,v50TreeConflictCandidate:s.conflict,v13TreeInventoryIds:s.offsite?[]:[s.id]});
   scene.canopyAttach(o,new Float32Array(uv));records.push(o);
  }
  // Reciprocal-depth interpolation reprojects the source planes even when a
@@ -163,11 +163,15 @@
  function sync(){
   // The detailed procedural trees may finish after the texture module loads.
   if(scene.canopyTreesReady&&!scene.canopyTreesReady())return;
+  const rear=root.hopePhotoFinalBlockA?.rearContext;
+  if(rear&&!installedTrees.has(rear.id)){add(rear,rear.sprays);installedTrees.add(rear.id);}
+  const fringe=root.hopePhotoEntranceWoodland?.crown;
+  if(fringe&&!installedTrees.has(fringe.id)){add(fringe,fringe.sprays);installedTrees.add(fringe.id);}
   for(const rec of scene.canopyAnchors.values())if(!installedTrees.has(rec.id)){
    add(rec,rec.sprays);installedTrees.add(rec.id);
   }
  }
- root.HopeCampusCanopies={texture,cpuSurface,visibleBoundary,sync,get mips(){return levels;},get ready(){return levels.length>0;},get count(){return records.length;}};
+ root.HopeCampusCanopies={texture,cpuSurface,visibleBoundary,sync,get mips(){return levels;},get ready(){return levels.length>0;},get entranceFringeReady(){return levels.length>0&&installedTrees.has('ENTRANCE-WOODLAND-FRINGE');},get rearContextReady(){return installedTrees.has('OFFSITE-A-REAR');},get count(){return records.length;}};
  sync();
  for(const screen of [{"photo":"oct26_storage_tank","eye":[48.8039035141,2.1223404559,7.0085607922],"rays":[[1.0212358,0.9193802,-0.7402111],[0.1438297,0.9984826,-1.9897797],[-0.182051,-0.3858715,-1.848592],[0.6953551,-0.464974,-0.5990233]],"n":[0,0,-1],"offset":3.5,"tile":[2,514,508,508],"viewPoint":[49.15,2.0,-2.3]},{"photo":"oct26_office_tank","eye":[50.277713,1.9493420000000001,37.696379],"rays":[[0.6707902,1.4058899,1.0235733],[0.7621073,1.4112569,0.1075365],[1.08861,-0.4645208,0.1290946],[0.9972929,-0.4698878,1.0451314]],"n":[1,0,0],"offset":60.2,"tile":[514,514,508,508],"viewPoint":[60.2,2.0,45.0]}])addBoundary(screen);
  image.onload=install;image.src=source;

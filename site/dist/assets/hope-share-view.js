@@ -49,6 +49,14 @@
    if(sim.type==='light'&&src.doorStates&&typeof src.doorStates==='object'&&!Array.isArray(src.doorStates))settings.doorStates=fields(src.doorStates,lightDoorSchema);
    if(sim.type==='sun'&&typeof src.date==='string'&&/^20\d\d-\d\d-\d\d$/.test(src.date))settings.date=src.date;
    out.simulation={type:sim.type,settings};
+   if(sim.type==='airflow' && sim.lesson!==undefined){
+    // The airflow module owns the schema for the lesson. Only its numeric
+    // schedule and simulator settings belong in a shared view.
+    if(!root.HopeCO2Math?.normalizeLesson)throw Error('The airflow lesson could not be loaded.');
+    const lesson=root.HopeCO2Math.normalizeLesson(sim.lesson);
+    if(!lesson)throw Error('This classroom lesson has invalid settings.');
+    out.simulation.lesson=lesson;
+   }
   }
   return out;
  }
@@ -58,7 +66,8 @@
  if(!root.document||!root.hopeViewBridge)return;
  const doc=root.document,el=id=>doc.getElementById(id),apis={evacuation:'hopeEvacuation',living:'hopeLivingSchool',airflow:'hopeAirflowCO2',construction:'hopeConstructionControls',support:'hopeSupportSchool',sun:'hopeSunSimulation'};
  function simState(){
-  for(const type of ['evacuation','living','airflow','construction','support']){const api=root[apis[type]],s=api?.get?.();if(!s?.open)continue;let settings=api.getSettings?.();if(!settings){const scene=type==='construction'?root.hopeConstructionTimeline:root.hopeSupportScene;settings={...(scene?.get?.()||{}),...(type==='construction'?{speed:s.speed}:{})};}return {type,settings};}
+  for(const type of ['evacuation','living','airflow','construction','support']){const api=root[apis[type]],s=api?.get?.();if(!s?.open)continue;let settings=api.getSettings?.();if(!settings){const scene=type==='construction'?root.hopeConstructionTimeline:root.hopeSupportScene;settings={...(scene?.get?.()||{}),...(type==='construction'?{speed:s.speed}:{})};}const lesson=type==='airflow' && api.getLesson?.();
+   return lesson?{type,settings,lesson}:{type,settings};}
   if(el('hopeSunPanel')&&!el('hopeSunPanel').hidden)return {type:'sun',settings:root.hopeSunSimulation.get()};
   if(el('hopeRainPanel')&&!el('hopeRainPanel').hidden)return {type:'rain',settings:root.HopeRainUI.getSettings?.()||{}};
   if(el('hopeLightPanel')&&!el('hopeLightPanel').hidden){const l=root.hopeVisualLight.get();return {type:'light',settings:{mode:l.mode,...l.settings,roomLights:l.roomLights.map(Boolean),target:root.hopeLightQuickControls?.get?.().target||el('hopeLightTarget')?.value,doorStates:root.hopeDoorControls?.getState?.()}};}
@@ -70,7 +79,11 @@
   for(const name of Object.values(apis))root[name]?.close?.();
   root.hopeSimulationToolbar?.close?.();
   if(sim){const api=root[apis[sim.type]],s=sim.settings;
-   if(api?.applySettings){api.open();const merged={...api.getSettings(),...s};if(sim.type==='living'&&s.scenario===undefined)merged.scenario='custom';const accepted=api.applySettings(merged);if(accepted===false)throw Error('This simulation setup could not be restored.');}
+   if(sim.type==='airflow' && sim.lesson){
+    api.open();
+    if(!api.applyLesson(sim.lesson))throw Error('This classroom lesson could not be restored.');
+   }
+   else if(api?.applySettings){api.open();const merged={...api.getSettings(),...s};if(sim.type==='living'&&s.scenario===undefined)merged.scenario='custom';const accepted=api.applySettings(merged);if(accepted===false)throw Error('This simulation setup could not be restored.');}
    else if(sim.type==='construction'){api.open();api.pause();if(s.progress!==undefined)root.hopeConstructionTimeline.setProgress(s.progress);if(s.cutaway!==undefined)root.hopeConstructionTimeline.setCutaway(s.cutaway);if(s.speed!==undefined)change('hopeConstructionSpeed',s.speed);}
    else if(sim.type==='support'){api.open();if(s.topic)el('hopeSupportPanel').querySelector('[data-support-topic="'+s.topic+'"]')?.click();if(s.item)el('hopeSupportPanel').querySelector('[data-support-item="'+s.item+'"]')?.click();if(s.count!==undefined)change('hopeSupportCount',s.count,'input');if(s.cutaway!==undefined)change('hopeSupportCutaway',s.cutaway);}
    else if(sim.type==='sun'){api.open();api.pause();api.set(s);if(el('hopeSolarControls'))el('hopeSolarControls').open=true;el('hopeSolarTile')?.setAttribute('aria-expanded','true');}

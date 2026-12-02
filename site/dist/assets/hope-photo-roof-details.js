@@ -1,8 +1,46 @@
 /* The October classroom photographs show the purlins bearing directly below
    the sheets and on the truss chords. Retain the existing set-out, sections,
-   bottom chords and roof; close only the schematic gaps between these parts. */
+   bottom chords and roof. P1 and P2 show the diagonals rising towards the
+   deeper end of each frame. The P3 photograph is from the other doorway. */
 (function(root){'use strict';
  let report=null;
+ // The classroom undersides show flat pans with an asymmetric, pronounced
+ // rib. The cross-section is the median of 381 profiles on the unobstructed
+ // P2 photograph projected to the existing roof plane. Pitch is approximate.
+ const observedRib=[62, 70, 76, 89, 110, 126, 134, 138, 139, 140, 141, 141, 141, 140, 140, 140, 140, 139, 140, 139, 139, 139, 139, 140, 139, 139, 139, 138, 138, 138, 138, 138, 138, 138, 138, 138, 138, 138, 138, 138, 137, 137, 137, 137, 136, 136, 136, 137, 137, 137, 135, 132, 128, 124, 119, 118, 117, 116, 113, 110, 105, 92, 82, 75];
+ // The nursery uses a much finer sheet, independently sampled from the clear
+ // upper pans in the Middle Class photo (575 intervals, median 0.083 m).
+ const nurseryRib=[121, 121, 122, 122, 123, 123, 123, 124, 124, 125, 125, 126, 127, 127, 127, 128, 128, 129, 129, 130, 130, 131, 132, 132, 132, 133, 133, 134, 134, 134, 134, 134, 134, 134, 134, 134, 134, 134, 133, 133, 132, 132, 132, 131, 131, 130, 130, 130, 129, 129, 128, 128, 127, 126, 125, 124, 123, 122, 121, 120, 119, 118, 118, 117];
+
+ const sheetProfiles=new Map([[5,{rib:observedRib,pitch:.193}],[6,{rib:nurseryRib,pitch:.083}]]);
+ for(const sheet of sheetProfiles.values()){
+  sheet.samples=Float32Array.from(sheet.rib,value=>value/128);
+  sheet.mean=sheet.samples.reduce((sum,value)=>sum+value,0)/sheet.samples.length;
+  sheet.textures=new WeakMap();
+ }
+ function sheetTexture(gl,kind){
+  const sheet=sheetProfiles.get(kind);
+  if(sheet.textures.has(gl))return sheet.textures.get(gl);
+  const texture=gl.createTexture();if(!texture)return null;
+  const rgba=new Uint8Array(sheet.rib.length*4);
+  sheet.rib.forEach((value,i)=>{rgba[i*4]=value;rgba[i*4+3]=255;});
+  gl.bindTexture(gl.TEXTURE_2D,texture);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,sheet.rib.length,1,0,gl.RGBA,gl.UNSIGNED_BYTE,rgba);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.generateMipmap(gl.TEXTURE_2D);sheet.textures.set(gl,texture);return texture;
+ }
+ function sheetSurface(face,options,width,height){
+  if(!options?.inverseVP||options.materialTextures===false||Math.abs(face[9])<.65)return null;
+  const sheet=sheetProfiles.get(face[7].hopeClassroomSheet);
+  const inv=options.inverseVP,near=options.near||.12,far=options.far||360;
+  const a=(far+near)/(far-near),b=-2*far*near/(far-near);
+  const u=[2*inv[2]/width,-2*inv[6]/height,-inv[2]+inv[6]+a*inv[10]+inv[14],b*inv[10]];
+  return {u,v:[0,0,0,0],periodU:sheet.pitch,periodV:1,tw:sheet.samples.length,th:1,data:sheet.samples,ridges:true,cycles:1,ridgeMean:sheet.mean};
+ }
+ root.HopeClassroomRoofSheets={texture:sheetTexture,cpuSurface:sheetSurface};
  function init(api){
   if(report)return report;
   if(!api?.meshes||!api.pushRuntimeMesh||!api.addQuad)return null;
@@ -26,6 +64,8 @@
   }
   const profiles={A:profile('A'),B:profile('B')},prepared=[];
   if(!profiles.A||!profiles.B)return null;
+  find('EX-B-ROOF-SOFFIT').hopeClassroomSheet=5;
+  find('EX-A-ROOF-SOFFIT').hopeClassroomSheet=6;
   for(const [block,id]of targets){
    const o=find(id);if(!o||o.raw.length%6336)return null;
    const parts=[];for(let i=0;i<o.raw.length;i+=144)parts.push(member(o.raw,i));
@@ -55,7 +95,15 @@
      for(const p of [upper.a,upper.b])p[1]=top(p[0],p[2]);
      // Each web's lower node remains on the source bottom chord; only its
      // upper node follows the lifted top chord. Normals are rebuilt below.
-     for(let i=start+2;i<start+19;i++)next[i].b[1]=top(next[i].b[0],next[i].b[2]);
+     for(let i=start+2;i<start+19;i++){
+      const web=next[i];
+      if(block==='B'&&first<2*44&&i>=start+11){
+       // P1/P2 braces join the far lower node to the adjacent upper node
+       // nearer the high wall. The photographed P3 web already reads correctly.
+       const x=web.a[0];web.a[0]=web.b[0];web.b[0]=x;
+      }
+      web.b[1]=top(web.b[0],web.b[2]);
+     }
      trusses.push({bottom:next[start],upper,sourceUpper:old[start+1]});
      for(const m of next.slice(38,44))contacts.push({block,source:o.id,x:m.a[0],z:upper.a[2],purlinHalf,upperHalf:verticalHalf,roof:roof.at(m.a[0],upper.a[2])});
     }
@@ -67,7 +115,7 @@
    for(const key of ['v8Material','v14Building','v14Room','v16NurseryRoofDetail','v37Evidence'])if(o[key]!==undefined)mesh[key]=o[key];
    mesh.hopePhotoRoofDetail=true;made.push(id);o.hidden=true;retired.push(o.id);
   }
-  report={initialized:true,made,retired,rooms,contacts,roofClearance,bearingOverlap,sources:['oct26_a_baby','oct26_a_middle','oct26_b_p1','oct26_b_p2','oct26_b_p3','nursery76','nursery78'],status:'Joined existing classroom steel to the actual roof underside. Roof geometry, rooflights, member sizes/set-out, bottom chords, teacher-room/veranda framing, drainage and saved cameras are retained. Steel sections and original set-out remain photo estimates.'};
+  report={initialized:true,made,retired,rooms,contacts,roofClearance,bearingOverlap,sources:['oct26_a_baby','oct26_a_middle','oct26_b_p1','oct26_b_p2','oct26_b_p3','nursery76','nursery78'],status:'Joined existing classroom steel to the actual roof underside. Roof geometry, rooflights, member sizes/set-out, bottom chords, teacher-room/veranda framing, drainage and saved cameras are retained. P1 and P2 diagonal braces rise towards the high side in the matching photographs. Steel sections and set-out are photo estimates.'};
   root.hopePhotoRoofDetails=report;api.refresh?.();return report;
  }
  root.HopePhotoRoofDetails={init};if(root.hopePhotoCorrectionScene)init(root.hopePhotoCorrectionScene);

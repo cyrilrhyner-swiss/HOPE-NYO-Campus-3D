@@ -56,28 +56,60 @@
   }
   if(ids.length===3)tri(...ids.map(i=>polygon[i]));
   mesh('HOPE-BOUNDARY-GROUND',ground,'#d8c7b3',4,'terrain');
-  const pitch=.24;
   for(const run of fenceRuns){
    const a=run.start,b=run.end,len=distance(a,b),ux=(b[0]-a[0])/len,uz=(b[1]-a[1])/len;
    const p=(s,y)=>[a[0]+ux*s,y,a[1]+uz*s],posts=[],wire=[],tension=[];
    const n=Math.max(1,Math.ceil(len/3));
+   const frontage=/^BOUNDARY-(?:0[ab]|1)$/.test(run.handle);
+   // The woodland-side blue posts in May 0039 and 0043 rise above the mesh.
+   // Their shoes stay on the accepted road alignment. Only the two near the
+   // entrance visibly lean relative to the adjacent concrete pier.
+   const woodland=run.handle==='BOUNDARY-0a';
+   const leanAt=j=>woodland&&j===n-1?.092:woodland&&j===n-2?.063:0;
+   const bayStart=j=>run.handle==='BOUNDARY-0b'&&j===1&&n>1?1.94:len*j/n;
+   function wovenPoint(start,end,j,s,y){
+    const t=(s-start)/(end-start),lean=leanAt(j)*(1-t)+leanAt(j+1)*t;
+    return p(s+lean*(y+.245)/2.275,y);
+   }
    for(let j=0;j<=n;j++){
     const q=p(len*j/n,0);
     // The two concrete piers replace steel posts at the clear opening.
     if(distance([q[0],q[2]],entrance.a)<.06||distance([q[0],q[2]],entrance.b)<.06)continue;
-    posts.push(...boxRaw(q[0]-.026,-.245,q[2]-.026,q[0]+.026,1.92,q[2]+.026));
+    const lean=leanAt(j);
+    const top=lean?2.03:1.92;
+    const steel=boxRaw(q[0]-.026,-.245,q[2]-.026,q[0]+.026,top,q[2]+.026);
+    if(lean)for(let k=0;k<steel.length;k+=6){
+     const offset=lean*(steel[k+1]+.245)/(top+.245);
+     steel[k]+=ux*offset;steel[k+2]+=uz*offset;
+    }
+    posts.push(...steel);
    }
    if(run.end===entrance.a){
     const [x,z]=woodlandEndPost;
     posts.push(...boxRaw(x-.024,-.25,z-.024,x+.024,2.04,z+.024));
    }
-   for(const slope of [-1,1])for(let origin=-1.72;origin<=len+1.72;origin+=pitch){
-    let lo=Math.max(0,slope>0?-origin:origin-len),hi=Math.min(1.72,slope>0?len-origin:origin);
-    if(hi-lo>.012)tube(wire,p(origin+slope*lo,.08+lo),p(origin+slope*hi,.08+hi),.0023,4);
+   const panels=frontage?n:1, height=frontage?1.68:1.72;
+   for(let j=0;j<panels;j++){
+    const start=frontage?bayStart(j):0,end=frontage?bayStart(j+1):len,span=end-start;
+    const point=(s,y)=>wovenPoint(start,end,j,s,y);
+    // Read against the visible post height. About ten complete diamonds fit
+    // vertically in the clear cloth in 0039. Fit complete links to each bay.
+    const width=frontage?span/Math.max(1,Math.round(span/.165)):.24;
+    const rise=frontage?height/10:width,slope=width/rise;
+    const close=woodland&&j>=n-2||run.handle==='BOUNDARY-0b'||run.handle==='BOUNDARY-1'&&j<3;
+    const strands=close?[]:wire;
+    for(const sign of [-1,1])for(let i=-Math.ceil(height/rise);i<=Math.ceil(span/width)+Math.ceil(height/rise);i++){
+     const x=i*width,lower=Math.max(0,sign>0?-x/slope:(x-span)/slope),upper=Math.min(height,sign>0?(span-x)/slope:x/slope);
+     if(upper-lower>.012)tube(strands,point(start+x+sign*slope*lower,.08+lower),point(start+x+sign*slope*upper,.08+upper),frontage?.0018:.0023,4);
+    }
+    if(close){
+     const cloth=mesh('HOPE-BOUNDARY-FENCE-'+run.handle+'-BAY-'+j,strands,'#9da19d');
+     cloth.hopeFenceBay={start:p(start,0),end:p(end,0),leans:[leanAt(j),leanAt(j+1)],width,rise,rows:10};
+    }
+    for(const y of frontage?[.11,.91,.08+height]:[.11,.94,1.78])tube(tension,point(start,y),point(end,y),.003,4);
    }
-   for(const y of [.11,.94,1.78])tube(tension,p(0,y),p(len,y),.003,4);
    mesh('HOPE-BOUNDARY-FENCE-'+run.handle+'-POSTS',posts,'#266e9d');
-   mesh('HOPE-BOUNDARY-FENCE-'+run.handle+'-MESH',wire,'#aeb3a7');
+   if(wire.length)mesh('HOPE-BOUNDARY-FENCE-'+run.handle+'-MESH',wire,frontage?'#9da19d':'#aeb3a7');
    mesh('HOPE-BOUNDARY-FENCE-'+run.handle+'-TENSION',tension,'#9da398');
   }
   const pierSource='V46-STREET-ENTRANCE-CONCRETE-PIERS',pier=meshes.find(m=>m.id===pierSource&&!m.hidden);
@@ -115,7 +147,7 @@
    addTri(pole,foot,nextTip,nextFoot,normal);
    addTri(pole,[px,poleTop,pz],nextTip,tip,[0,1,0]);
   }
-  mesh('HOPE-BOUNDARY-ENTRANCE-TIMBER-POLE',pole,'#92734f',6);
+  mesh('HOPE-BOUNDARY-ENTRANCE-TIMBER-POLE',pole,'#b59160',6);
   // Relocate all open/closed gate assemblies with the reused concrete piers.
   // Door controls retain their existing state and toggle the same mesh objects.
   const oldLeft=[10.975,.7293],oldRight=[14.975,.457754],oldCenter=[12.975,(.7293+.457754)/2];

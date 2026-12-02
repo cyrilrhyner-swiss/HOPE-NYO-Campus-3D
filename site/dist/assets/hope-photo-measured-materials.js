@@ -3,7 +3,15 @@
    finishes. Registered artwork uses its existing wall coordinates. */
 (function(root){
  'use strict';
- const catalog={"fieldstone":[512,128,""],"storeBase":[512,128,""],"officeBase":[256,128,""],"primaryPorch":[256,256,""],"primaryClay":[512,256,""],"storeClay":[256,256,""],"passageSlab":[256,256,""],"V9-A-ORIGINAL-PHOTO-CHILDREN-1-L":[32,64,""],"V9-A-ORIGINAL-PHOTO-CHILDREN-1-R":[32,64,""],"V9-A-ORIGINAL-PHOTO-CHILDREN-2":[32,64,""],"V9-A-ORIGINAL-PHOTO-NUMERALS-1-L":[64,32,""],"V9-A-ORIGINAL-PHOTO-NUMERALS-1-R":[64,32,""],"V9-A-ORIGINAL-PHOTO-NUMERALS-2-L":[64,32,""],"V9-A-ORIGINAL-PHOTO-NUMERALS-2-R":[64,32,""],"V9-A-ORIGINAL-PHOTO-NUMERALS-3":[64,32,""],"EX-A-V25-NURSERY-CHALKBOARD-PHOTO-0":[512,128,""],"EX-A-V25-NURSERY-CHALKBOARD-PHOTO-1":[256,32,""],"EX-A-V25-NURSERY-CHALKBOARD-PHOTO-2":[128,32,""],"EX-A-V25-NURSERY-DAYS-SHEET-PHOTO":[128,128,""],"EX-A-V25-NURSERY-DIAGRAM-SHEET-PHOTO":[64,128,""],"EX-A-V25-NURSERY-ABOVE-LEFT-SHEET-PHOTO":[32,64,""],"EX-A-V25-NURSERY-ABOVE-RIGHT-SHEET-PHOTO":[32,64,""],"EX-toilet-garden-V26-PHOTO-BLANK-END-LOW-BRICK":[1024,256,""],"EX-toilet-garden-V26-PHOTO-BLANK-END-UPPER-BRICK":[512,128,""],"EX-toilet-garden-V26-PHOTO-FRONT-SCREEN-BRICK":[1024,512,""],"EX-A-V48-BABY-PHOTO-MURAL":[128,128,""]};
+ const catalog={"t01EndClay":[256,128,""],"boardP1":[512,128,""],"boardP3":[512,128,""],"middleCounting":[64,128,""],"middleFigure":[32,64,""],"middleBoardLeft":[32,32,""],"middleBoardCentre":[32,32,""],"middleBoardRight":[32,32,""],"entryBanner":[256,128,""],"entryPierWoodland":[64,256,""],"entryPierClassroom":[64,256,""],"fieldstone":[512,128,""],"storeBase":[512,128,""],"officeBase":[256,128,""],"primaryPorch":[256,256,""],"primaryClay":[512,256,""],"storeClay":[256,256,""],"passageSlab":[256,256,""],"V9-A-ORIGINAL-PHOTO-CHILDREN-1-L":[32,64,""],"V9-A-ORIGINAL-PHOTO-CHILDREN-1-R":[32,64,""],"V9-A-ORIGINAL-PHOTO-CHILDREN-2":[32,64,""],"V9-A-ORIGINAL-PHOTO-NUMERALS-1-L":[64,32,""],"V9-A-ORIGINAL-PHOTO-NUMERALS-1-R":[64,32,""],"V9-A-ORIGINAL-PHOTO-NUMERALS-2-L":[64,32,""],"V9-A-ORIGINAL-PHOTO-NUMERALS-2-R":[64,32,""],"V9-A-ORIGINAL-PHOTO-NUMERALS-3":[64,32,""],"EX-A-V25-NURSERY-CHALKBOARD-PHOTO-0":[512,128,""],"EX-A-V25-NURSERY-CHALKBOARD-PHOTO-1":[256,32,""],"EX-A-V25-NURSERY-CHALKBOARD-PHOTO-2":[128,32,""],"EX-A-V25-NURSERY-DAYS-SHEET-PHOTO":[128,128,""],"EX-A-V25-NURSERY-DIAGRAM-SHEET-PHOTO":[64,128,""],"EX-A-V25-NURSERY-ABOVE-LEFT-SHEET-PHOTO":[32,64,""],"EX-A-V25-NURSERY-ABOVE-RIGHT-SHEET-PHOTO":[32,64,""],"EX-toilet-garden-V26-PHOTO-BLANK-END-LOW-BRICK":[1024,256,""],"EX-toilet-garden-V26-PHOTO-BLANK-END-UPPER-BRICK":[512,128,""],"EX-toilet-garden-V26-PHOTO-FRONT-SCREEN-BRICK":[1024,512,""],"EX-A-V48-BABY-PHOTO-MURAL":[128,128,""]};
+ // October Middle Class. Small unobstructed samples from the two floor covers.
+ catalog.nurseryPadWeave=[32,16,""];
+ catalog.nurseryPadPlain=[32,16,""];
+ // Isolated grain above the fence wire in May 0039; normalized for lateral sunlight.
+ catalog.entrancePole=[32,128,''];
+ // Low pier surfaces from May 0066 (nursery) and 0053 (primary). The first texel row is ground level.
+ catalog.nurseryMintRender=[32,256,''];
+ catalog.primaryMintRender=[32,256,''];
  const scene=root.hopePhotoCorrectionScene;
  if(!scene)return;
  const tiles=new Map(),contexts=new WeakMap();
@@ -75,9 +83,25 @@
  const bases=scene.entities;
  const tankGeo=root.hopePhotoTankPlinths;
  for(const o of scene.meshes){
-  if(o.hidden)continue;
-  if(o.v9Decal&&catalog[o.id]){
+  if(o.hidden&&!o.hopeNurseryFloorPad)continue;
+  const print=o.hopeEntrancePrint||o.hopeTeachingPrint;
+  if(print){
+   const {key,mode,rect}=print;attach(o,key,mode,rect);
+  }else if(o.hopeNurseryFloorPad){
+   const {tile,repeat}=o.hopeNurseryFloorPad;attach(o,tile,2,[1/repeat[0],1/repeat[1],0,0]);
+  }else if(o.v9Decal&&catalog[o.id]){
    attach(o,o.id,4,null);o.hopeMeasuredSurface.planes=decalPlanes(o);
+  }else if(/^(?:V16-A-(?:END-WALL-MINT-CROSS-FRAMES|UPPER-MINT-PIER-CONTINUATIONS)|EX-A-V(?:21-REAR-MINT-STRUCTURAL-BANDS|9-RETAINED-REAR-END-PAINT))$/.test(o.id)){
+   attach(o,'nurseryMintRender',1,[1/.16,1/3.5,0,0]);
+  }else if(/^V16-B-(?:END-WALL-MINT-CROSS-FRAMES|UPPER-MINT-PIER-CONTINUATIONS)$/.test(o.id)){
+   attach(o,'primaryMintRender',1,[1/.15,1/3.5,0,0]);
+  }else if(o.id==='HOPE-BOUNDARY-ENTRANCE-TIMBER-POLE'){
+   const pole=root.hopeBoundaryGeometry?.get().entrance.landmarks.timberPole;
+   if(pole)attach(o,'entrancePole',3,[...pole.center,1/.73,2.05]);
+  }else if(o.id==='R28-T01-WALL-D75'||o.id==='HOPE-PHOTO-T01-BLANK-END-HEAD'){
+   // Six courses from the blank end in WA0097. One world-space mapping
+   // carries the same running bond across the original wall and its head.
+   attach(o,'t01EndClay',1,[1/1.36,1/.48,0,0]);
   }else if(o.id==='EX-B-V11-TEACHERROOM-DIVIDER-MINT-RETURN'){
    attach(o,'primaryPorch',5,[15,1/3.631,.13,1/4.17]);
   }else if(o.id==='EX-Bwall'||/^V56-B-END-INFILL/.test(o.id)){
@@ -90,7 +114,7 @@
    const p=tankGeo.rt01;attach(o,'fieldstone',3,[...p.centre,1/(p.top-.055-p.lower),p.top-.055]);
   }else if(/^HOPE-PHOTO-RT01-PLINTH-FACE-/.test(o.id)){
    o.hopeFieldstoneBacking=tileFor('fieldstone');
-  }else if(o.id==='HOPE-PHOTO-RT02-BASE-RETAINED'&&bases.rt02){
+  }else if((o.hopeRt02PlinthFace||o.id==='HOPE-PHOTO-RT02-BASE-RETAINED')&&bases.rt02){
    const p=bases.rt02.pos;attach(o,'storeBase',3,[p[0],p[2],1/(tankGeo.rt02Base.seat-tankGeo.rt02Base.bottom),tankGeo.rt02Base.seat]);
   }else if(/^HOPE-PHOTO-RT03-PLINTH-FACE-/.test(o.id)&&tankGeo){
    const p=tankGeo.rt03;attach(o,'officeBase',3,[...p.centre,1/(p.top-.035-p.lower),p.top-.035]);
@@ -102,8 +126,8 @@
   if((mode===1||mode===3)&&horizontal||mode===2&&!horizontal)return null;
   let u,v;
   if(mode===4){[u,v]=surface.planes[face[18]>=18?1:0];}
-  else if(mode===5){
-   u=[rect[1],0,0,-rect[0]*rect[1]];v=[0,-rect[3],0,1+rect[2]*rect[3]];
+  else if(mode===5||mode===6){
+   u=mode===6?[0,0,rect[1],-rect[0]*rect[1]]:[rect[1],0,0,-rect[0]*rect[1]];v=[0,-rect[3],0,1+rect[2]*rect[3]];
   }else if(mode===3){
    const dx=face[11]-rect[0],dz=face[13]-rect[1],r2=dx*dx+dz*dz,turn=4/(2*Math.PI),ux=-dz*turn/r2,uz=dx*turn/r2;
    u=[ux,0,uz,turn*Math.atan2(dz,dx)+2-ux*face[11]-uz*face[13]];
@@ -119,7 +143,7 @@
   const tangent=Math.max(.12,Math.abs(face[8]*dx+face[9]*dy+face[10]*dz)/Math.max(.01,Math.hypot(dx,dy,dz)));
   const texels=Math.max(Math.hypot(u[0],u[1])*tile.width,Math.hypot(v[0],v[1])*tile.height)*Math.min(face[15],face[16],face[17])/Math.sqrt(tangent);
   const level=Math.max(0,Math.min(tile.levels.length-1,Math.floor(Math.log2(Math.max(1,texels)))));
-  return {u,v,tw:Math.max(1,tile.width>>level),th:Math.max(1,tile.height>>level),periodU:1,periodV:1,grid:true,mirror:mode!==4&&mode!==5,registered:true,clampEdges:mode===4||mode===5,gain:surface.gain,data:tile.levels[level]};
+  return {u,v,tw:Math.max(1,tile.width>>level),th:Math.max(1,tile.height>>level),periodU:1,periodV:1,grid:true,mirror:mode<4,registered:true,clampEdges:mode>=4,gain:surface.gain,data:tile.levels[level]};
  }
  root.HopeMeasuredMaterials={cpu,texture};
  for(const tile of tiles.values())load(tile);

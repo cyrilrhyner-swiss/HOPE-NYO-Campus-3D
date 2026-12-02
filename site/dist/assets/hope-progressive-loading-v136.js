@@ -126,7 +126,16 @@
    else root.hopeLoadQualityAssets(mode).catch(()=>{});
   }
   const startup=el('hopeStartupStatus');if(startup)startup.hidden=true;doc.body.classList?.remove('hope-booting');
-  el('main')?.setAttribute('aria-busy','false');sharedView();requestedPhoto();
+  el('main')?.setAttribute('aria-busy','false');
+  const params=new URLSearchParams(root.location.search||'');
+  if(params.get('lesson')==='airflow' && !root.location.hash && !params.has('align')){
+   requestAction('Opening classroom lesson',()=>{
+    if(root.location.hash)return;
+    const air=root.hopeAirflowCO2;
+    air.open();
+    air.startLesson({play:false});
+   });
+  }else{sharedView();requestedPhoto();}
  }
  el('main')?.setAttribute('aria-busy','true');
  if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',finishStartup,{once:true});else finishStartup();

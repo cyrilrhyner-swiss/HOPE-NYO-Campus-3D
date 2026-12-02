@@ -29,17 +29,21 @@
  const z=(pipe.min[2]+pipe.max[2])*.5;
  const roofDepth=eave.max[2]-eave.min[2];
  if (roofDepth<=0 || z<wall.min[2] || z>wall.max[2]) return;
- const eaveHeight=eave.min[1]+(eave.max[1]-eave.min[1])*(z-eave.min[2])/roofDepth;
+ const cornerZ=eave.max[2]-.025, eaveHeight=eave.max[1];
  const outsideWall=wall.max[0], stemX=outsideWall+.081, inletX=eave.max[0]+.02;
  const radius=.055, outletHeight=.16, outletX=stemX+.21;
  if (inletX-stemX<.10) return;
 
- // The upper offset meets the edge of the sheet. The exposed stem sits
- // clear of the masonry and the short outlet turns away from the plinth.
+ // WA0097 shows the inlet at the back corner, a pipe running along the
+ // short fascia and a second elbow returning to the wall-mounted stem.
  const route=[
-  [inletX,eaveHeight+.04,z], [inletX,eaveHeight-.036,z],
-  [inletX-.036,eaveHeight-.074,z], [stemX+.050,eaveHeight-.111,z],
-  [stemX+.014,eaveHeight-.145,z], [stemX,eaveHeight-.193,z],
+  [inletX,eaveHeight+.040,cornerZ], [inletX,eaveHeight-.020,cornerZ],
+  [inletX,eaveHeight-.052,cornerZ-.012], [inletX,eaveHeight-.078,cornerZ-.042],
+  [inletX,eaveHeight-.088,cornerZ-.070], [inletX,eaveHeight-.105,z+.066],
+  [inletX-.012,eaveHeight-.108,z+.035], [inletX-.037,eaveHeight-.110,z+.010],
+  [inletX-.064,eaveHeight-.114,z], [stemX+.055,eaveHeight-.124,z],
+  [stemX+.023,eaveHeight-.139,z], [stemX+.006,eaveHeight-.166,z],
+  [stemX,eaveHeight-.194,z],
   [stemX,outletHeight+.065,z], [stemX+.016,outletHeight+.022,z],
   [stemX+.055,outletHeight,z], [outletX,outletHeight,z]
  ];

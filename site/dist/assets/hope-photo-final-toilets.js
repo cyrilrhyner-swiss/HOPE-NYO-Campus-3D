@@ -68,6 +68,97 @@
  vertical(plinth01, 'z', right.min[2] - step, right.min[0], right.max[0], .004, .22, -1);
  add('T01-DARK-PLINTH-RETURN', '#30382f', 21, plinth01);
 
+ // WA0098 looks across an open porch to the recessed children's wall.
+ // The old single plane placed a floating strip of brick over the screen.
+ // Each upper wall now follows its own footprint up to the sloped soffit.
+ const ceiling = part('R28-T01-V46-ROOF-UNDERSIDE');
+ const endPlane = part('V56-T01-END-INFILL-RIGHT');
+ const frontPlane = part('V56-T01-FRONT-TOP-INFILL');
+ const returnWall = part('R28-T01-WALL-D7A');
+ const roofJunctions = [];
+ if (ceiling && endPlane && frontPlane && returnWall) {
+  const roof = bounds(ceiling);
+  const bay = bounds(returnWall);
+  const pitch = (roof.max[1] - roof.min[1]) / (roof.max[2] - roof.min[2]);
+  const soffit = z => roof.min[1] + (z - roof.min[2]) * pitch - .012;
+  function masonryHead(name, x0, x1, z0, z1) {
+   const raw = scene.boxRaw(x0, outer.max[1], z0, x1, outer.max[1] + 1, z1);
+   for (let i = 0; i < raw.length; i += 6) {
+    if (raw[i + 1] > outer.max[1] + .5) raw[i + 1] = soffit(raw[i + 2]);
+    if (raw[i + 4] > .99) {
+     raw[i + 4] = 1 / Math.hypot(1, pitch);
+     raw[i + 5] = -pitch * raw[i + 4];
+    }
+   }
+   const head = add('T01-' + name, '#b89470', 17, raw, end.cat);
+   head.col = Array.from(end.col);
+   roofJunctions.push(head.id);
+  }
+  masonryHead('BLANK-END-HEAD', outer.min[0], outer.max[0], outer.min[2], outer.max[2]);
+  masonryHead('ACCESSIBLE-FRONT-HEAD', bay.min[0], outer.min[0], wide.min[2], wide.max[2]);
+  masonryHead('PORCH-SIDE-HEAD', bay.min[0], bay.max[0], wide.max[2], row.min[2]);
+  masonryHead('RECESSED-FRONT-HEAD', inner.max[0], bay.max[0], row.min[2], row.max[2]);
+  endPlane.hidden = true;
+  frontPlane.hidden = true;
+ }
+
+ // The separate cubicle has two recessed cast masonry units with five
+ // through-holes each. WA0098 shows brick either side of this small pair.
+ const ventPiers = scene.meshes.filter(o => !o.hidden && /^R28-T01-PHOTO-WIDE-VENT-PIER-/.test(o.id));
+ const ventCrosses = scene.meshes.filter(o => !o.hidden && /^R28-T01-V43-WIDE-VENT-X-/.test(o.id));
+ let ventSpan = null;
+ if (ventPiers.length === 3 && ventCrosses.length === 4) {
+  const height = bounds(ventPiers[0]);
+  const y0 = height.min[1], y1 = height.max[1];
+  const z0 = wide.min[2], z1 = wide.max[2];
+  const mid = (wide.min[0] + wide.max[0]) / 2;
+  const pairedWidth = (wide.max[0] - wide.min[0]) * .57;
+  const lo = mid - pairedWidth / 2, hi = mid + pairedWidth / 2;
+  const flanks = scene.boxRaw(wide.min[0], y0, z0, lo, y1, z1)
+   .concat(scene.boxRaw(hi, y0, z0, wide.max[0], y1, z1));
+  const infill = add('T01-VENT-BRICK-RETURNS', '#b89470', 17, flanks, end.cat);
+  infill.col = Array.from(end.col);
+  const blocks = [];
+  function face(p, q, r, s) {
+   const a = q.map((v, i) => v - p[i]), b = r.map((v, i) => v - p[i]);
+   const n = [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+   const length = Math.hypot(...n);
+   scene.addQuad(blocks, p, q, r, s, n.map(v => v / length));
+  }
+  function block(left, right) {
+   const frame = .022, front = z0 + .012, back = z1 - .010;
+   const top = y1, bottom = y0;
+   for (const sides of [[left,bottom,right,bottom+frame],[left,top-frame,right,top],
+    [left,bottom+frame,left+frame,top-frame],[right-frame,bottom+frame,right,top-frame]]) {
+    blocks.push(...scene.boxRaw(sides[0],sides[1],front,sides[2],sides[3],back));
+   }
+   const cx = (left+right)/2, cy = (top+bottom)/2;
+   const rx = (right-left)/2-frame, ry = (top-bottom)/2-frame;
+   const outline = [];
+   // Four curved webs form a central diamond and four open corners.
+   for (let quarter=0; quarter<4; quarter++) {
+    const angle=quarter*Math.PI/2, cosine=Math.cos(angle), sine=Math.sin(angle);
+    for (let i=0; i<5; i++) {
+     const t=i/5, s=1-t, x=s*s+.28*s*t, y=t*t+.28*s*t;
+     outline.push([cosine*x-sine*y,sine*x+cosine*y]);
+    }
+   }
+   const vertex = (p, scale, z) => [cx + rx*p[0]*scale, cy + ry*p[1]*scale, z];
+   for (let i=0; i<outline.length; i++) {
+    const a=outline[i], b=outline[(i+1)%outline.length], inner=.57;
+    const af=vertex(a,1,front), bf=vertex(b,1,front), ai=vertex(a,inner,front), bi=vertex(b,inner,front);
+    const ab=vertex(a,1,back), bb=vertex(b,1,back), aj=vertex(a,inner,back), bj=vertex(b,inner,back);
+    face(af,ai,bi,bf); face(ab,bb,bj,aj);
+    face(af,bf,bb,ab); face(ai,aj,bj,bi);
+   }
+  }
+  block(lo, mid-.003); block(mid+.003, hi);
+  add('T01-CAST-VENT-BLOCKS', '#987052', 0, blocks, end.cat);
+  add('T01-VENT-MORTAR-JOINT', '#907c66', 0, scene.boxRaw(mid-.003,y0,z0+.016,mid+.003,y1,z1-.012), end.cat);
+  for (const mesh of [...ventPiers,...ventCrosses]) mesh.hidden = true;
+  ventSpan = [lo, hi];
+ }
+
  // Small mesh lettering remains visible in both renderers and offline.
  // Block glyphs reproduce the legible May inscriptions at a modelled scale.
  const letters = {
@@ -153,7 +244,7 @@
  approach.v22GardenToilet = true;
  ramp.hidden = true;
  root.hopePhotoFinalToilets = {
-  t01: {sources: ['t01', 'p_0520_0097'], finish: 'Paint on the front lintels, inner return and existing right plinth.'},
+  t01: {sources: ['t01', 'p_0520_0097'], roofJunctions, ventSpan, finish: 'Paint on the front lintels, inner return and existing right plinth.'},
   t02: {sources: ['t02', 'p_0520_0099', 'p_0520_0102', 'p_0520_0112', 'p_0520_0114', 'p_0520_0118', 'wa27_0029', 'wa27_0030'],
    approachLength: length,
    previousApproachLength: rampMax[0] - rampMin[0],

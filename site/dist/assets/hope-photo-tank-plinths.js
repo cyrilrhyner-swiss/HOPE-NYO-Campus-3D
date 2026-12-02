@@ -92,10 +92,8 @@
   emit('HOPE-PHOTO-'+tank+'-PLINTH-CAP',fieldstone?'#a6967d':'#a0937a',21,cap);
   return {centre:[centre[0],centre[2]],top,topRadius,baseRadius,lower};
  }
- // The RT02 base ended at Y=0 while the modeled soil in the storage court
- // is at -0.17 m. In both storage views the plinth sides meet the ground.
- // The entire rim and seat remain at their existing elevations.
- for (let i=1;i<retained.length;i+=6) if (Math.abs(retained[i])<.00001) retained[i]=lower;
+ // The storage court soil is at -0.17 m. Seat the RT02 replacement
+ // slightly below it, like the other two photographed bases.
 
  const outlets=[];
  const shell=find('tanks-body');
@@ -156,8 +154,49 @@
    if(original) original.hidden=true;
   }
  }
- const saved=emit('HOPE-PHOTO-RT02-BASE-RETAINED','#777670',shared.v8Material,retained);
- saved.col=Array.from(shared.col);
+ // The two October storage views show a weathered concrete drum with a
+ // rounded, locally chipped edge. Keep the original outer extent, floor
+ // penetration and shell seat. The uncovered rim slopes towards the soil.
+ const tank02=scene.entities.rt02.pos,seat02=topY(retained),sides=48;
+ let radius02=0;
+ for(let i=0;i<retained.length;i+=6)radius02=Math.max(radius02,Math.hypot(retained[i]-tank02[0],retained[i+2]-tank02[2]));
+ // Downsampled colour bands from the existing photographed storeBase tile,
+ // top to bottom. They also read in Fast with all image sampling turned off.
+ const tones=['#938977','#8e8069','#837a5f','#7c755a','#786f59','#746b51','#716550','#685e49'];
+ const sample=['110000164325','124344472355','112675372235','101566372133','100543572123'];
+ const faces=tones.map(()=>[]),cap=[],arrises=[];
+ function radial(i){
+  const a=full*(i%sides)/sides;
+  const worn=Math.max(0,Math.sin(a*7+.8)*Math.cos(a*5-.3));
+  return {a,r:radius02-.009-.013*worn-.005*Math.sin(3*a+1),chip:.008+.013*worn};
+ }
+ function facePoint(i,j){
+  const {a,r,chip}=radial(i),t=j/5;
+  const edge=seat02-.026-chip;
+  const uneven=Math.sin(Math.PI*t);
+  const y=lower+(edge-lower)*t+.014*uneven*Math.sin(3*a+j*1.4);
+  return trig(a+.008*uneven*Math.sin(5*a+j),y,r-.012*t+.004*uneven*Math.cos(a*7+j),tank02);
+ }
+ for(let i=0;i<sides;i++){
+  const a=radial(i),b=radial(i+1),n=normal(full*(i+.5)/sides);
+  for(let j=0;j<5;j++){
+   const raw=faces[Number(sample[4-j][i%12])];
+   scene.addQuad(raw,facePoint(i,j),facePoint(i,j+1),facePoint(i+1,j+1),facePoint(i+1,j),n);
+  }
+  const lip=k=>trig(k.a,seat02-.018-k.chip*.35,k.r-.026,tank02);
+  const top=k=>trig(k.a,seat02-.012,k.r-.054,tank02);
+  const inner=k=>trig(k.a,seat02,1.073,tank02);
+  scene.addQuad(arrises,facePoint(i,5),lip(a),lip(b),facePoint(i+1,5),[n[0]*.85,.527,n[2]*.85]);
+  scene.addQuad(arrises,lip(a),top(a),top(b),lip(b),[n[0]*.39,.921,n[2]*.39]);
+  scene.addQuad(cap,top(a),inner(a),inner(b),top(b),[n[0]*.05,.999,n[2]*.05]);
+  put(cap,[tank02[0],seat02,tank02[2]],inner(b),inner(a),[0,1,0]);
+ }
+ faces.forEach((raw,i)=>{
+  const id=i===0?'HOPE-PHOTO-RT02-BASE-RETAINED':'HOPE-PHOTO-RT02-PLINTH-FACE-'+i;
+  emit(id,tones[i],28,raw).hopeRt02PlinthFace=true;
+ });
+ emit('HOPE-PHOTO-RT02-PLINTH-CAST-RIM','#9a907e',21,arrises);
+ emit('HOPE-PHOTO-RT02-PLINTH-SLOPING-CAP','#aba08a',21,cap);
  const rt01=plinth('RT01',tank01,topY(base01.raw),1.50,1.53,.055,true);
  const rt03=plinth('RT03',tank03,topY(source03),1.18,1.24,.035,false);
  base01.hidden=true;
@@ -165,7 +204,7 @@
  root.hopePhotoTankPlinths={
   rt01:{...rt01,sources:['oct26_b_tank','p_0518_0053','p_0518_0057']},
   rt03:{...rt03,sources:['oct26_garden','wa27_0028','p_0518_0066','p_0518_0069']},
-  outlets,rt02Base:{bottom:lower,seat:topY(retained)},parts
+  outlets,rt02Base:{bottom:lower,seat:seat02,radius:radius02,sources:['oct26_storage_tank','oct26_storage_wide']},parts
  };
  scene.refresh();
 })(window);

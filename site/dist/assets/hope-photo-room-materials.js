@@ -112,7 +112,9 @@
   if(/^EX-[AB]floor$/.test(id)){m=44;if(id==='EX-Afloor')col=[.655,.616,.554];}
   else if(/^(?:R28-V47-KITCHEN-FLOOR(?:-|$)|R28-(?:STORAGE|KITCHEN|T01)-FLOOR$|EX-toilet-V26-T0[12]-common-FLOOR$)/.test(id))m=44;
   else if(/^(?:R28-V41-KITCHEN-PLINTH-(?:TOP|LOBE|CONNECTOR)|HOPE-PHOTO-KITCHEN-COOKING-PLINTH-BRIDGE|HOPE-PHOTO-FINAL-STORAGE-ENTRY-(?:RAMP|STEP|THRESHOLD)|HOPE-PHOTO-RT0[13]-PLINTH-(?:CAP|FACE)|V9-OTHER-TANK-BASES-SOURCE)/.test(id))m=44;
+  else if(o.hopeCupboardTimber){m=45;o.hopeTimberLegTop=3;}
   else if(/^R28-EXISTING-(?:P[123]-(?:pupil-(?:desk|bench|shelves|joinery)|teacher-desk|round-teacher-table)|nursery_(?:baby|middle|top)-nursery-round-table|teacher_[AB]-(?:teacher-table|bench))$/.test(id))m=45;
+  else if(o.hopePrimary3Plaster)m=46;
   else if(/^(?:V36-[AB]-ROOM-PAINT|V56-[AB]-END-INTERIOR-(?:HIGH|LOW)|EX-(?:A-UPPER|B-V65-UPPER)-PARTITION-INFILL|EX-[AB]-CLASSROOM-UPPER-INTERIOR-(?:FRONT|REAR)|V16-INTERIOR-A3-MINT)$/.test(id))m=46;
   else if(id==='tanks-body'||id==='PHOTO-RIBBED-TANK-SHELLS'){m=47;col=[.094,.101,.11];}
   else if(id==='tanks-rim'||id==='PHOTO-TANK-LIDS')col=[.105,.111,.117];

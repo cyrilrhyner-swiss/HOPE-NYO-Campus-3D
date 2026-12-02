@@ -150,10 +150,132 @@
  }
  walk.photoOnly=false;
  for(const step of steps) step.photoOnly=false;
+ // Across the fence, all four indoor originals show lower shrub cover in the windows
+ // and isolated higher tips against the sky. The rear facade and RT03 photograph
+ // also show the stand from outside. Its envelope is evidence, each root is illustrative.
+ const rearContext=buildRearPlanting();
+ function buildRearPlanting(){
+  const boundary=root.hopeBoundaryGeometry?.get().points;
+  if(!boundary||boundary.length<5)return null;
+  const outsideX=z=>{
+   const [a,b]=z<boundary[3][1]?[boundary[2],boundary[3]]:[boundary[3],boundary[4]];
+   return a[0]+(b[0]-a[0])*(z-a[1])/(b[1]-a[1]);
+  };
+  // Measured against the photographed window head/sill for apparent height.
+  // Stations and setbacks describe background vegetation outside the parcel.
+  const specimens=[[.7,4.1,3.3,1.9],[4.0,8.5,4.9,3.3],[7.1,3.1,3.0,2.3],
+   [10.5,9.0,4.9,3.6],[14.1,5.2,3.8,3.0],[18.7,8.8,5.4,3.6],
+   [22.7,4.0,3.7,3.1],[25.5,10.6,5.3,3.4],[29.1,5.8,4.3,2.9],
+   [32.7,9.8,5.5,3.5],[37.3,6.1,4.4,2.7]];
+  // Low-detail silhouettes follow samples of the same photographed leaf sprays
+  // used at full quality. No photograph or texture is requested at startup.
+  const templates=[{"p":[[3,31],[6,28],[11,43],[12,22],[16,51],[18,48],[22,60],[24,21],[26,49],[27,41],[32,21],[32,56],[33,55],[43,19],[44,58],[46,55],[47,49],[49,32],[54,25],[55,51],[58,38]],"f":[[19,16,20,3],[5,2,9,2],[15,16,19,1],[17,16,9,3],[18,17,13,3],[16,17,20,3],[17,18,20,4],[7,10,9,4],[10,7,13,4],[10,17,9,3],[17,10,13,2],[2,3,9,1],[3,7,9,2],[7,3,13,4],[5,4,2,2],[2,4,0,2],[8,5,9,1],[8,11,6,1],[4,8,6,0],[8,4,5,0],[15,12,16,1],[16,12,9,1],[11,12,14,0],[12,15,14,0],[12,8,9,1],[8,12,11,2],[1,2,0,0],[1,3,2,1]]},{"p":[[4,40],[11,29],[13,50],[16,20],[19,16],[23,57],[24,13],[26,49],[27,41],[32,13],[33,55],[34,58],[35,8],[46,12],[46,55],[47,49],[49,32],[57,20],[57,34],[63,51]],"f":[[3,1,0,1],[1,3,8,1],[1,2,0,2],[2,1,8,3],[16,15,8,1],[15,10,8,0],[10,15,14,0],[14,15,19,1],[9,16,8,1],[3,9,8,1],[9,6,12,4],[4,9,3,4],[9,4,6,3],[17,18,16,2],[15,18,19,0],[18,15,16,1],[10,7,8,0],[7,10,5,2],[7,2,8,2],[2,7,5,3],[10,11,5,3],[11,10,14,0],[13,17,16,2],[9,13,16,3],[13,9,12,4]]}];
+  const leaves=Array.from({length:5},()=>[]),wood=[],sprays=[];
+  const random=(seed,k)=>{const n=Math.sin(seed*126.7+k*337.1)*43758.55;return n-Math.floor(n);};
+  function branch(a,b,r){wood.push(...scene.v17TubeRaw([a,b],r,5));}
+  function spray(p,yaw,w,h,slot,tilt,flip){
+   sprays.push([p,yaw,w,h,tilt,slot,flip]);
+   const side=[Math.cos(yaw),0,Math.sin(yaw)],forward=side.map((v,k)=>k===0?-side[2]:k===1?0:side[0]);
+   const shape=templates[slot-4];
+   const points=shape.p.map(([px,py])=>{
+    const u=(px/63-.5)*(flip?-1:1),v=.5-py/63;
+    const depth=((1-Math.min(1,4*u*u+4*v*v))*.21+v*Math.sin(tilt))*h;
+    return [p[0]+u*w*side[0]+depth*forward[0],p[1]+v*h*Math.cos(tilt),p[2]+u*w*side[2]+depth*forward[2]];
+   });
+   for(const [a,b,c,color] of shape.f){
+    const va=points[a],vb=points[b],vc=points[c],ab=vb.map((q,j)=>q-va[j]),ac=vc.map((q,j)=>q-va[j]);
+    const n=[ab[1]*ac[2]-ab[2]*ac[1],ab[2]*ac[0]-ab[0]*ac[2],ab[0]*ac[1]-ab[1]*ac[0]];
+    const len=Math.hypot(...n);if(!len)continue;
+    const normal=n.map(v=>v/len);
+    leaves[color].push(...va,...normal,...vb,...normal,...vc,...normal);
+   }
+  }
+  for(const [i,[z,setback,crownHeight,radius]] of specimens.entries()){
+   const height=crownHeight+.5+.38*random(i,76);
+   const x=outsideX(z)+setback,base=-.28,lean=(random(i,0)-.5)*.45;
+   const stem=t=>[x+lean*t,base+height*t,z+t*.19];
+   branch(stem(0),stem(.78),height*.016);
+   for(let j=0;j<10;j++){
+    const t=.30+j*.067,angle=(i*.85+j*2.40)+(random(i,j+1)-.5)*.72;
+    const reach=radius*(.46+.47*Math.sin((t-.10)*Math.PI))*(.79+.35*random(i,j+19));
+    const joint=stem(t*.75),tip=[x+reach*Math.cos(angle),base+height*t,z+reach*Math.sin(angle)];
+    branch(joint,tip,height*(.008-.004*t));
+    spray(tip,angle+Math.PI*.42,radius*(.92+.42*random(i,j+31)),height*(.31+.15*random(i,j+43)),4+(j+i)%2,(random(i,j+55)-.5)*.65,j%3===0);
+   }
+  }
+  const mesh=(id,raw,color,mat)=>{
+   const o=scene.pushRuntimeMesh('HOPE-A-REAR-CONTEXT-'+id,'trees',color,1,raw,false,false);
+   o.v8Material=mat;o.hopeRearPlanting=true;return o;
+  };
+  mesh('BRANCHES',wood,'#73694f',6);
+  ['#7d944b','#98b156','#b2c072','#c5d586','#dce7a9'].forEach((color,i)=>mesh('FOLIAGE-'+i,leaves[i],color,5).hopeRearFoliageProxy=true);
+  // A narrow off-site ground return meets the existing ground datum under the fence.
+  // It stops at the ends of the evidenced planting and leaves the road clear.
+  const ground=[],stations=[-1.5,2,9,17,24,boundary[3][1],33,40,43];
+  const edges=stations.map((z,i)=>{const x=outsideX(z);return [[x-.04,-.258,z],[x+[.3,8,13,15,14,15,14,11,.32][i],-.31,z]];});
+  for(let i=1;i<edges.length;i++)scene.addQuad(ground,edges[i-1][0],edges[i][0],edges[i][1],edges[i-1][1],[0,1,0]);
+  mesh('GROUND',ground,'#849457',28);
+  return {id:'OFFSITE-A-REAR',offsite:true,sprays,near:false,conflict:false};
+ }
+ // May 0041 and 0066/0069 show one mint beam above the rear openings
+ // returning around a continuous corner pier at either end. Keep the
+ // perforations already cut in the lower beam and the actual end faces.
+ function rearFrame(){
+  const retained=find('EX-A-V9-RETAINED-REAR-END-PAINT');
+  const beam=find('EX-A-V21-REAR-MINT-STRUCTURAL-BANDS');
+  const upper=find('V16-A-UPPER-MINT-PIER-CONTINUATIONS');
+  const end=find('V16-A-END-WALL-MINT-CROSS-FRAMES');
+  if(!retained||!beam||!upper||!end)return null;
+  const x=wallBox.hi[0],near=wallBox.lo[2],far=wallBox.hi[2],endFaces=bounds(end);
+  const seams=[endFaces.lo[2],endFaces.hi[2]],piers=[[17.095,17.275],[25.275,25.455]];
+  const profile=root.hopePhotoTeacherRepair?.roofProfiles.A;
+  const roofAt=x=>profile.y0+(profile.y1-profile.y0)*(x-profile.x0)/(profile.x1-profile.x0);
+  let removed=0,moved=0;
+  for(const mesh of [retained,beam,upper,end]){
+   const raw=[],r=mesh.raw;
+   for(let i=0;i<r.length;i+=18){
+    const t=Array.from(r.subarray(i,i+18));
+    const xs=[t[0],t[6],t[12]],ys=[t[1],t[7],t[13]],zs=[t[2],t[8],t[14]];
+    const backFace=Math.min(...xs)>x+.013;
+    const z0=Math.min(...zs),z1=Math.max(...zs),y0=Math.min(...ys),y1=Math.max(...ys);
+    if(backFace&&(mesh===beam||mesh===retained)&&y0>=3.11999&&y1<=3.20001){
+     // Keep the short vertical column heads in the tiled classroom mesh.
+     // The source rear beam is a thinner sleeve than its painted piers.
+     const stripe=mesh===beam?!piers.some(([a,b])=>z0>=a-.0001&&z1<=b+.0001):
+      Math.min(...xs)>x+.044&&Math.max(...xs)<x+.063;
+     if(stripe){removed++;continue;}
+    }
+    if(backFace){
+     const horizontal=y0>=2.63999&&y1<=2.79001;
+     const corner=!horizontal&&(mesh===upper||mesh===retained);
+     const shift=corner&&z1<near+.20?seams[0]-(near+.005):
+      corner&&z0>far-.30?seams[1]-(far-.105):0;
+     for(let j=0;j<18;j+=6){
+      // Press the old floating paint shells onto the masonry. Keeping a
+      // small depth preserves the order of the vertical and horizontal coats.
+      t[j]=x+.011+(t[j]-x-.08)*.045;
+      if(mesh===upper&&profile&&t[j+1]>3.30)t[j+1]=roofAt(t[j])-.002;
+      t[j+2]+=shift;
+     }
+     moved++;
+    }else if(mesh===end){
+     for(let j=0;j<18;j+=6){
+      if(Math.abs(t[j]-x)<.0001)t[j]=x+.011;
+      if(profile&&t[j+1]>3.30)t[j+1]=roofAt(t[j])-.002;
+     }
+    }
+    raw.push(...t);
+   }
+   scene.replaceMesh(mesh,raw);delete mesh.pickBounds;
+  }
+  return {removedTriangles:removed,registeredTriangles:moved,endFaces:seams};
+ }
+ const rearPaint=rearFrame();
  root.hopePhotoFinalBlockA={
-  sources:['aRear','p_0518_0061','p_0518_0066','p_0518_0069','oct26_a_oblique','oct26_a_overview','office','p_0520_0049','p_0520_0053','p_0520_0070'],
-  created,doorGaps,accessGaps,walk:walk.id,plants,apron,
+  sources:['aRear','oct26_a_baby','oct26_a_middle','nursery76','wa27_0028','p_0518_0061','p_0518_0066','p_0518_0069','oct26_a_oblique','oct26_a_overview','office','p_0520_0049','p_0520_0053','p_0520_0070'],
+  created,doorGaps,accessGaps,walk:walk.id,plants,apron,rearContext,rearPaint,
   remaining:'Roof and tank offsets, rear yard extent and levels remain photo estimates.'
  };
+ root.HopeCampusCanopies?.sync();
  scene.refresh?.();
 })(typeof window!=='undefined'?window:globalThis);
