@@ -46,7 +46,9 @@
   const panel = doc.createElement('section'); panel.id = 'hopeConstructionPanel'; panel.hidden = true; panel.setAttribute('aria-label', 'Construction Timeline');
   panel.innerHTML = `<div class="constructionHeader"><h2>Construction Timeline</h2><button type="button" class="constructionClose" id="hopeConstructionClose" aria-label="Close construction timeline">×</button></div>
   <p class="constructionSmall">Animation only · planned target dates<br>21 Dec 2026 – 15 Feb 2027 · actual dates to be recorded</p>
-  <div class="constructionPhase"><strong id="hopeConstructionPhase"></strong><p id="hopeConstructionDescription"></p></div>
+  <div id="hopeConstructionConcept" class="constructionConcept" translate="no"></div>
+  <label class="constructionPhaseJump"><span id="hopeConstructionPhaseJumpLabel" translate="no"></span><select id="hopeConstructionPhaseJump" aria-labelledby="hopeConstructionPhaseJumpLabel"></select></label>
+  <div class="constructionPhase"><strong id="hopeConstructionPhase"></strong><p id="hopeConstructionDescription"></p></div><button type="button" id="hopeConstructionStageCosts" class="constructionStageCosts" translate="no" hidden></button>
   <div class="constructionJourney"><div id="hopeConstructionStageTrack" class="constructionStageTrack" role="img" aria-label="Construction phase progression"></div><details class="constructionRoadmap"><summary>Choose a construction phase <span id="hopeConstructionStageCount"></span></summary><div id="hopeConstructionStages" class="constructionStageGrid" aria-label="Construction phases"></div></details></div>
   <label class="constructionLine" for="hopeConstructionProgress"><span>Animation sequence</span><output id="hopeConstructionPercent">0 %</output></label><input id="hopeConstructionProgress" type="range" min="0" max="100" step="0.5" value="0" aria-label="Construction sequence progress">
   <div class="constructionRow"><button type="button" id="hopeConstructionPrevious">← Phase</button><button type="button" id="hopeConstructionNext">Phase →</button></div>
@@ -54,7 +56,8 @@
   <label class="constructionCheck"><input type="checkbox" id="hopeConstructionPauseAtPhase">Pause at each phase</label>
   <div class="constructionRow"><button type="button" data-construction-end="0">Before</button><button type="button" data-construction-end="100">Finished model</button></div>
   <p id="hopeConstructionRecordSummary" aria-live="polite"></p>
-  <details class="constructionEvidence"><summary>Record actual construction milestones</summary><p>Playback does not record work on site. Add dated evidence for each completed phase. Records stay on this device and are excluded from shared views.</p>
+  <details id="hopeConstructionDiary" class="constructionDiary" translate="no"><summary id="hopeConstructionDiaryTitle"></summary><p id="hopeConstructionDiaryInfo"></p><p id="hopeConstructionDiaryCount" role="status"></p><ol id="hopeConstructionDiaryEntries"></ol><button type="button" id="hopeConstructionDiaryAdd"></button></details>
+  <details class="constructionEvidence" id="hopeConstructionEvidence"><summary>Record actual construction milestones</summary><p>Playback does not record work on site. Add dated evidence for each completed phase. Records stay on this device and are excluded from shared views.</p>
   <label>Phase<select id="hopeConstructionRecordPhase"></select></label><button type="button" id="hopeConstructionRecordShown">Use phase shown in model</button>
   <label>Status<select id="hopeConstructionRecordState"><option value="unconfirmed">Not recorded</option><option value="started">In progress</option><option value="complete">Completed · evidence recorded</option></select></label>
   <label>Observation / completion date<input type="date" id="hopeConstructionRecordDate"></label>
@@ -65,6 +68,76 @@
   <div class="constructionCameras" aria-label="Construction camera views"><button type="button" data-construction-camera="aerial">Aerial</button><button type="button" data-construction-camera="front">Front</button><button type="button" data-construction-camera="side">Side</button><button type="button" data-construction-camera="graffiti">Wall art</button><button type="button" data-construction-camera="interior">Inside</button></div><p id="hopeConstructionMessage" role="status" hidden></p>`;
   doc.body.appendChild(panel);
   const stageControls = [], stageSegments = [];let recordMessage='';
+  const visitorLabels = {
+  "en": {
+    "phase": "Jump to a phase",
+    "concept": "Conceptual building sequence",
+    "diary": "Construction diary",
+    "diaryInfo": "Dated observations saved on this device. Download the record to share it with the team.",
+    "empty": "Add a milestone below to begin the construction diary.",
+    "entry": "Record an observation",
+    "saved": "{count} saved observations",
+    "unconfirmed": "Observation recorded",
+    "started": "In progress",
+    "complete": "Completed with evidence",
+    "undated": "Date to add",
+    "edit": "Review this observation",
+    "furniture": "Explore furniture quantities",
+    "services": "Explore water and electrical costs"
+  },
+  "de": {
+    "phase": "Bauphase wählen",
+    "concept": "Konzeptioneller Bauablauf",
+    "diary": "Bautagebuch",
+    "diaryInfo": "Datierte Beobachtungen auf diesem Gerät. Lade die Aufzeichnung herunter, um sie mit dem Team zu teilen.",
+    "empty": "Erfasse unten einen Meilenstein, um das Bautagebuch zu beginnen.",
+    "entry": "Beobachtung erfassen",
+    "saved": "{count} gespeicherte Beobachtungen",
+    "unconfirmed": "Beobachtung erfasst",
+    "started": "In Arbeit",
+    "complete": "Mit Beleg abgeschlossen",
+    "undated": "Datum ergänzen",
+    "edit": "Beobachtung ansehen",
+    "furniture": "Möbelmengen ansehen",
+    "services": "Wasser- und Elektrokosten ansehen"
+  },
+  "fr": {
+    "phase": "Choisir une phase",
+    "concept": "Séquence de construction prévue",
+    "diary": "Journal de construction",
+    "diaryInfo": "Observations datées enregistrées sur cet appareil. Téléchargez le fichier pour le partager avec l’équipe.",
+    "empty": "Ajoutez un jalon ci-dessous pour commencer le journal.",
+    "entry": "Consigner une observation",
+    "saved": "{count} observations enregistrées",
+    "unconfirmed": "Observation enregistrée",
+    "started": "En cours",
+    "complete": "Terminé avec justificatif",
+    "undated": "Date à ajouter",
+    "edit": "Voir cette observation",
+    "furniture": "Voir les quantités de mobilier",
+    "services": "Voir les coûts d’eau et d’électricité"
+  },
+  "es": {
+    "phase": "Elegir una fase",
+    "concept": "Secuencia conceptual de construcción",
+    "diary": "Diario de construcción",
+    "diaryInfo": "Observaciones fechadas guardadas en este dispositivo. Descarga el registro para compartirlo con el equipo.",
+    "empty": "Añade un hito a continuación para empezar el diario.",
+    "entry": "Registrar una observación",
+    "saved": "{count} observaciones guardadas",
+    "unconfirmed": "Observación registrada",
+    "started": "En curso",
+    "complete": "Finalizado con evidencia",
+    "undated": "Fecha pendiente",
+    "edit": "Ver esta observación",
+    "furniture": "Ver cantidades de mobiliario",
+    "services": "Ver costes de agua y electricidad"
+  }
+};
+  const visitorLanguage = () => Object.hasOwn(visitorLabels, root.hopeLanguage?.get()) ? root.hopeLanguage.get() : 'en';
+  const label = key => visitorLabels[visitorLanguage()][key];
+  let diaryKey = '';
+
   for(const phase of phaseRecords){const option=doc.createElement('option');option.value=phase.id;option.textContent=phase.name;el('hopeConstructionRecordPhase').appendChild(option);}
   if(phaseRecords.length)el('hopeConstructionRecordPhase').value=phaseRecords[0].id;
   function recordNotice(value){if(value!==undefined)recordMessage=value;el('hopeConstructionRecordNotice').textContent=[recordMessage,milestoneStore.status().error].filter(Boolean).join(' ');}
@@ -74,6 +147,7 @@
   for (const [index, phase] of (engine.get()?.phases || []).entries()) {
     const segment = doc.createElement('span'); segment.setAttribute('aria-hidden', 'true');
     el('hopeConstructionStageTrack').appendChild(segment); stageSegments.push(segment);
+    const option = doc.createElement('option'); option.value = String(index); option.textContent = phase.name; el('hopeConstructionPhaseJump').appendChild(option);
     const button = doc.createElement('button'); button.type = 'button'; button.className = 'constructionStage';
     button.setAttribute('data-construction-phase', String(index));
     button.setAttribute('aria-label', 'Phase ' + (index + 1) + ': ' + phase.name);
@@ -90,6 +164,54 @@
     engine.setSupportInscription?.(el('hopeConstructionSupportName')?.value,el('hopeConstructionSupportCompany')?.value,!s?.open || (!!enabled && s.progress>=100));
   }
 
+  function diaryRecords() {
+    return phaseRecords.map((phase, index) => ({...milestoneStore.get(phase.id), id:phase.id, name:phase.name, index}))
+      .filter(record => record.status !== 'unconfirmed' || record.date || record.evidence)
+      .sort((a, b) => b.date.localeCompare(a.date) || a.index - b.index);
+  }
+  function editRecord(id) {
+    el('hopeConstructionRecordPhase').value = id;
+    renderRecord(true);
+    const evidence = el('hopeConstructionEvidence');
+    evidence.open = true;
+    evidence.scrollIntoView?.({block:'nearest'});
+    el('hopeConstructionRecordState').focus?.({preventScroll:true});
+  }
+  function renderDiary() {
+    const records = diaryRecords(), next = JSON.stringify([visitorLanguage(), records]);
+    if (next === diaryKey) return;
+    diaryKey = next;
+    el('hopeConstructionDiaryTitle').textContent = label('diary');
+    el('hopeConstructionDiaryInfo').textContent = label('diaryInfo');
+    el('hopeConstructionDiaryCount').textContent = records.length ? label('saved').replace('{count}', records.length) : label('empty');
+    el('hopeConstructionDiaryAdd').textContent = label('entry');
+    const list = el('hopeConstructionDiaryEntries');
+    list.innerHTML = '';
+    for (const record of records) {
+      const item = doc.createElement('li');
+      const heading = doc.createElement('strong');
+      heading.textContent = root.hopeLanguage?.translate(record.name) || record.name;
+      const status = doc.createElement('p');
+      status.className = 'constructionDiaryStatus';
+      status.textContent = (record.date || label('undated')) + ' · ' + label(record.status);
+      const evidence = doc.createElement('p');
+      evidence.textContent = record.evidence;
+      const button = doc.createElement('button');
+      button.type = 'button'; button.textContent = label('edit');
+      button.addEventListener('click', () => editRecord(record.id));
+      item.appendChild(heading); item.appendChild(status); item.appendChild(evidence); item.appendChild(button); list.appendChild(item);
+    }
+  }
+  function openDiary() {
+    open(); pause();
+    renderDiary();
+    const diary = el('hopeConstructionDiary');
+    diary.open = true;
+    diary.scrollIntoView?.({block:'nearest'});
+    el('hopeConstructionDiaryTitle').focus?.({preventScroll:true});
+    return get();
+  }
+
   function message(text = '') { const node = el('hopeConstructionMessage'); node.textContent = text; node.hidden = !text; }
   function stopFrames() { if (raf) root.cancelAnimationFrame(raf); raf = 0; lastAdvance = null; playing = false; }
   function sync(provided) {
@@ -102,6 +224,14 @@
     el('hopeConstructionDescription').textContent = s.phaseDescription || '';
     el('hopeConstructionDescription').hidden = !s.phaseDescription;
     const currentPhase = Number(s.phaseIndex) || 0;
+    el('hopeConstructionPhaseJump').value = String(currentPhase);
+    el('hopeConstructionConcept').textContent = label('concept');
+    el('hopeConstructionPhaseJumpLabel').textContent = label('phase');
+    const stageCosts = el('hopeConstructionStageCosts');
+    const costTopic = currentPhase === 8 ? 'services' : currentPhase === 10 ? 'furniture' : '';
+    stageCosts.hidden = !costTopic;
+    stageCosts.textContent = costTopic ? label(costTopic) : '';
+    stageCosts.dataset.costTopic = costTopic;
     el('hopeConstructionStageTrack').setAttribute('aria-label', 'Phase ' + (currentPhase + 1) + ' of ' + stageControls.length + ': ' + (s.phaseName || 'Construction'));
     for (let i = 0; i < stageControls.length; i++) {
       const status = i < currentPhase ? 'complete' : i === currentPhase ? 'current' : 'upcoming';
@@ -115,7 +245,7 @@
     el('hopeConstructionPauseAtPhase').checked = pauseAtPhase;
     panel.querySelectorAll('[data-construction-end]').forEach(b => b.setAttribute('aria-pressed', String(Math.abs(Number(b.dataset.constructionEnd) - Number(s.progress)) < .01)));
     panel.querySelectorAll('[data-construction-camera]').forEach(b => b.setAttribute('aria-pressed', String(s.camera === b.dataset.constructionCamera)));
-    positionSupportLabel();renderRecord();
+    positionSupportLabel();renderRecord();renderDiary();
   }
   function perform(method, ...args) {
     if (destroyed || typeof engine[method] !== 'function') return;
@@ -160,12 +290,27 @@
     perform('setProgress', point === undefined ? direction > 0 ? 100 : 0 : point);
   }
   function get() { return Object.freeze({ ...(engine.get() || {}), playing, speed, pauseAtPhase }); }
+  listen(el('hopeConstructionPhaseJump'), 'change', event => {
+    const phase = engine.get().phases[Number(event.target.value)];
+    if (phase) {pause(); perform('setProgress', Number(phase.start));}
+  });
+  listen(el('hopeConstructionDiaryAdd'), 'click', () => {
+    const phase = phaseRecords[Number(engine.get().phaseIndex) || 0];
+    if (phase) editRecord(phase.id);
+  });
+  listen(el('hopeConstructionStageCosts'), 'click', () => {
+    const topic = el('hopeConstructionStageCosts').dataset.costTopic;
+    if (!topic || !root.hopeSupportSchool) return;
+    close(); root.hopeSupportSchool.openExpansion();
+    root.hopeSupportSchool.applySettings({topic, count:3, basis:'selection', item:'desks'});
+  });
+  const unsubscribeLanguage = root.hopeLanguage?.subscribe(() => {diaryKey = ''; sync();});
   listen(el('hopeConstructionRecordPhase'),'change',()=>renderRecord(true));
   listen(el('hopeConstructionRecordShown'),'click',()=>{const i=Number(engine.get()?.phaseIndex)||0;if(phaseRecords[i])el('hopeConstructionRecordPhase').value=phaseRecords[i].id;renderRecord(true);});
-  listen(el('hopeConstructionRecordSave'),'click',()=>{try{milestoneStore.update(el('hopeConstructionRecordPhase').value,{status:el('hopeConstructionRecordState').value,date:el('hopeConstructionRecordDate').value,evidence:el('hopeConstructionRecordEvidence').value});renderRecord(true);recordNotice('Milestone saved'+(milestoneStore.status().persistent?' on this device.':' for this session.'));}catch(e){recordNotice(e.message);}});
+  listen(el('hopeConstructionRecordSave'),'click',()=>{try{milestoneStore.update(el('hopeConstructionRecordPhase').value,{status:el('hopeConstructionRecordState').value,date:el('hopeConstructionRecordDate').value,evidence:el('hopeConstructionRecordEvidence').value});renderRecord(true);renderDiary();recordNotice('Milestone saved'+(milestoneStore.status().persistent?' on this device.':' for this session.'));}catch(e){recordNotice(e.message);}});
   listen(el('hopeConstructionRecordDownload'),'click',()=>{let url;try{url=root.URL.createObjectURL(new Blob([JSON.stringify(milestoneStore.exportObject(),null,2)],{type:'application/json'}));const a=doc.createElement('a');a.href=url;a.download='HOPE_NYO_Construction_Record_'+new Date().toISOString().slice(0,10)+'.json';doc.body.appendChild(a);a.click();a.remove();root.setTimeout(()=>root.URL.revokeObjectURL(url),1000);recordNotice('Construction record download prepared.');}catch(e){if(url)root.URL.revokeObjectURL(url);recordNotice('Could not prepare the download. Try again.');}});
   listen(el('hopeConstructionRecordImport'),'click',()=>el('hopeConstructionRecordFile').click());
-  listen(el('hopeConstructionRecordFile'),'change',async()=>{const file=el('hopeConstructionRecordFile').files?.[0];if(!file)return;try{if(file.size>1000000)throw Error('Choose a construction JSON file smaller than 1 MB.');const count=milestoneStore.importJson(await file.text());renderRecord(true);recordNotice(count+' milestone records imported. Matching phases were updated.');}catch(e){recordNotice(e.message);}finally{el('hopeConstructionRecordFile').value='';}});
+  listen(el('hopeConstructionRecordFile'),'change',async()=>{const file=el('hopeConstructionRecordFile').files?.[0];if(!file)return;try{if(file.size>1000000)throw Error('Choose a construction JSON file smaller than 1 MB.');const count=milestoneStore.importJson(await file.text());renderRecord(true);renderDiary();recordNotice(count+' milestone records imported. Matching phases were updated.');}catch(e){recordNotice(e.message);}finally{el('hopeConstructionRecordFile').value='';}});
   listen(el('hopeConstructionStart'), 'click', open);
   listen(el('hopeConstructionClose'), 'click', () => close(true));
   listen(el('hopeConstructionProgress'), 'input', e => { const value = Number(e.target.value); pause(); perform('setProgress', value); });
@@ -197,8 +342,8 @@
   for (const id of ['compareTool', 'v8Photos']) listen(el(id), 'click', leaveForPhoto, true);
   for (const button of doc.querySelectorAll('[data-workspace]')) if (button.dataset.workspace === 'compare') listen(button, 'click', leaveForPhoto, true);
   const unsubscribe = engine.subscribe?.(sync);
-  root.hopeConstructionControls = Object.freeze({ get, open, close, play, pause, stepPhase, positionSupportLabel, milestones:{get:milestoneStore.get,summary:milestoneStore.summary,exportObject:milestoneStore.exportObject,validateObject:milestoneStore.validateObject,replaceObject(value){const result=milestoneStore.replaceObject(value);renderRecord(true);return result;},status:milestoneStore.status},
-    destroy() { if (destroyed) return; close(); unsubscribe?.(); unregisterSession?.(); listeners.forEach(args => args[0].removeEventListener(args[1], args[2], args[3])); destroyed = true; entry.remove(); panel.remove(); style.remove(); }
+  root.hopeConstructionControls = Object.freeze({ get, open, openDiary, close, play, pause, stepPhase, positionSupportLabel, diaryRecords, milestones:{get:milestoneStore.get,summary:milestoneStore.summary,exportObject:milestoneStore.exportObject,validateObject:milestoneStore.validateObject,replaceObject(value){const result=milestoneStore.replaceObject(value);renderRecord(true);renderDiary();return result;},status:milestoneStore.status},
+    destroy() { if (destroyed) return; close(); unsubscribe?.(); unsubscribeLanguage?.(); unregisterSession?.(); listeners.forEach(args => args[0].removeEventListener(args[1], args[2], args[3])); destroyed = true; entry.remove(); panel.remove(); style.remove(); }
   });
   const unregisterSession=root.hopeSimulationSessions?.register('construction',{isOpen:()=>engine.get().open,close:()=>close(false)});
   renderRecord(true);sync();

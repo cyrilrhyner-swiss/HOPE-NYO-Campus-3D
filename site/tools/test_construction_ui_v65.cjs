@@ -52,6 +52,16 @@ ui.open();ui.play();failCamera=true;emit(panel,'click',{target:camera});assert.e
 const key=emit(panel,'keydown',{key:'w'});assert(key.stopped,'panel keys do not reach scene navigation');
 const released=emit(panel,'keyup',{key:'w'});assert(!released.stopped,'releasing a held movement key still reaches scene cleanup');
 ui.open();ui.play();const escape=emit(root,'keydown',{key:'Escape'});assert(escape.defaultPrevented);assert(!ui.get().open);assert.equal(frames.size,0);
+ui.open();ui.play();
+const phaseJump=ids.get('hopeConstructionPhaseJump');phaseJump.value='3';emit(phaseJump,'change');
+assert.equal(ui.get().progress,32,'named phase selector jumps to the real engine boundary');assert.equal(ui.get().playing,false);
+ui.openDiary();assert.equal(ids.get('hopeConstructionDiary').open,true);assert.equal(ui.get().open,true);
+assert.equal(ui.diaryRecords().length,1,'diary shows explicit observations only');
+ids.get('hopeConstructionDiaryAdd').click();assert.equal(ids.get('hopeConstructionRecordPhase').value,'phase-3-phase-3');
+recordState.value='started';recordDate.value='2026-12-01';recordEvidence.value='<img src=x onerror=alert(1)> Site photo 4';ids.get('hopeConstructionRecordSave').click();
+assert.equal(ui.diaryRecords().length,2);assert.equal(ui.diaryRecords()[0].date,'2026-12-01','newest observations sort first');
+assert.equal(ui.diaryRecords()[0].evidence,'<img src=x onerror=alert(1)> Site photo 4','evidence stays text');
+assert.equal(ui.milestones.summary().completed,1,'a diary observation does not imply completion');
 for(let i=0;i<3;i++){ui.open();ui.play();ui.close();assert.equal(frames.size,0)}
 ui.open();ui.play();ui.destroy();assert.equal(frames.size,0);assert.equal(observers.size,0);assert(ids.get('hopeConstructionPanel').removed);assert.equal((ids.get('hopeRainButton').listeners.click||[]).length,0,'listeners cleaned up');
 console.log('PASS: construction controls, phase navigation, throttled playback, slider sync, completion, handoffs, visibility, error state and cleanup. DOM mock; no renderer/layout claim.');

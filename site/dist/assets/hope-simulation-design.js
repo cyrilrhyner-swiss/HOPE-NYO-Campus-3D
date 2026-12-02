@@ -79,6 +79,7 @@
     grid.appendChild(button);
     if (panelId) decorate(el(panelId), topic, api);
   }
+  root.hopeBuildingPerformance?.mountHub?.();
   hub.querySelectorAll('.constructionEntry,.sunMenuLinks').forEach(node => node.remove());
   const note = doc.createElement('p'); note.className = 'simHubNote'; note.textContent = 'Choose an experience. Adjust the controls. See it in 3D.'; hub.appendChild(note);
   // Rain rebuilds its contents after a selection; retain its delegated event handlers.

@@ -57,7 +57,7 @@ body.hope-school-touring[data-hope-tour-guide] #hopeSimpleToolbar button {
  gap: 4px;
  opacity: .62;
 }
-body.hope-school-touring[data-hope-tour-guide="photos"] #hopeSimpleToolbar [data-panel="photos"] {
+body.hope-school-touring[data-hope-tour-guide="photos"] #hopeSimpleToolbar [data-panel="views"] {
  background: #205f4d;
  color: #fff;
  opacity: 1;

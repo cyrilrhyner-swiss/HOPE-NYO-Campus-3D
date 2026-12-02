@@ -64,6 +64,31 @@
    mesh('HOPE-PHOTO-A-VERANDA-'+(['SHEET','SOFFIT','FASCIA','GUTTER'][ids.indexOf(id)]),skin?.raw??raw,skin?'#aaada5':color(old),true,old.cat,old.v8Material,old);
    retire(old);
   }
+  // The close October corner shows folded dark edges and one diagonal lap
+  // in the blue end trim. The passage view confirms both continuous folds.
+  // Place the finish on the existing fascia plane. These are surface marks,
+  // with widths and joint position estimated from the photographs.
+  const fascia=find('HOPE-PHOTO-A-VERANDA-FASCIA'),crease=[],edge=[];
+  const fasciaFinish={sources:['oct26_a_corner','oct26_passage'],joint:[.405,.465],faces:[]};
+  for(let i=0;i<fascia.raw.length;i+=36){
+   const corners=[0,6,12,30].map(j=>Array.from(fascia.raw.slice(i+j,i+j+3)));
+   const normal=i===0?[0,0,-1]:Array.from(fascia.raw.slice(i+3,i+6));
+   const point=(u,v,offset=.0015)=>corners[0].map((_,k)=>
+    (1-v)*((1-u)*corners[0][k]+u*corners[1][k])+v*((1-u)*corners[3][k]+u*corners[2][k])+normal[k]*offset);
+   for(const [bottom,top]of [[.02,.10],[.84,.99]])
+    api.addQuad(crease,point(0,bottom),point(1,bottom),point(1,top),point(0,top),normal);
+   api.addQuad(edge,point(0,.985,.002),point(1,.985,.002),point(1,1,.002),point(0,1,.002),normal);
+   if(i===0){
+    const width=.005/Math.hypot(...corners[1].map((v,k)=>v-corners[0][k]));
+    const [top,bottom]=fasciaFinish.joint;
+    api.addQuad(crease,point(bottom-width/2,.10),point(bottom+width/2,.10),
+     point(top+width/2,.84),point(top-width/2,.84),normal);
+   }
+  }
+  for(const [part,raw,col]of [['FOLDS',crease,'#1f435d'],['EDGE',edge,'#7897ab']]){
+   const o=mesh('HOPE-PHOTO-A-VERANDA-PAINTED-'+part,raw,col,true);
+   o.hopeCanopyFinish=true;fasciaFinish.faces.push(o.id);
+  }
   const at=x=>profile.y0+(profile.y1-profile.y0)*(x-profile.x0)/(profile.x1-profile.x0);
   const wall=inner-.20,z0=roofBounds[2]+.02,z1=roofBounds[5]-.02,steel=[];
   for(const x of [outer+.10,(outer+wall)/2,wall-.10]){
@@ -107,7 +132,7 @@
   for(let j=0;j<14;j++)for(let k=0;k<3;k++)mainStart[k]+=originalMain.raw[j*36+k]/14;
   const routes=[['V17-RT02-MAIN-ROOF-COLLECTOR',[mainStart,[mainStart[0],3.20,8.58],junction],.063,.08],['V46-RT02-COLLECTOR-CONNECTION',[junction,[...route.support],[...route.bridge]],.063,.01],['V52-RT02-VERANDA-GUTTER-ELBOW',drop,.067,.035]];
   for(const [id,points,r,bend] of routes){const old=source[id],next=mesh('HOPE-PHOTO-A-VERANDA-'+id,api.v17TubeRaw(rounded(points,bend),r,14),color(old),!!old.roof,old.cat,old.v8Material,old);next.v17Rainwater=true;next.v17Tank='RT02';retire(old);drainage.push({source:id,id:next.id,points,radius:r});}
-  initialized=true;root.hopePhotoAVerandaRepair={made,retired,frames,rails,drainage,canopy:{oldOuter,outer,inner,postX,overhang:.28,scale,soffit:profile,slabTop},junction,support:[...route.support],bridge:[...route.bridge],sources:['p_0520_0055','oct26_a_overview','oct26_a_oblique','oct26_a_corner','oct26_passage','oct26_office_tank'],status:'Seven visible posts carry the canopy. Intermediate spacing, steel sections, sheet profile and the 0.28 m overhang are visual estimates.'};
+  initialized=true;root.hopePhotoAVerandaRepair={made,retired,frames,rails,drainage,fasciaFinish,canopy:{oldOuter,outer,inner,postX,overhang:.28,scale,soffit:profile,slabTop},junction,support:[...route.support],bridge:[...route.bridge],sources:['p_0520_0055','oct26_a_overview','oct26_a_oblique','oct26_a_corner','oct26_passage','oct26_office_tank'],status:'Seven visible posts carry the canopy. Intermediate spacing, steel sections, sheet profile and the 0.28 m overhang are visual estimates.'};
   api.refresh?.();return root.hopePhotoAVerandaRepair;
  }
  root.HopePhotoAVerandaRepair={init};if(root.hopePhotoCorrectionScene)init(root.hopePhotoCorrectionScene);

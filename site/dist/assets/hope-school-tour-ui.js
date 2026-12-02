@@ -7,7 +7,7 @@
  const playIcon = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6z"/></svg>';
  const guides = {
   move:{label:'Move', actions:[['orbit', 'Orbit'], ['walk', 'Walk'], ['fly', 'Fly']]},
-  photos:{label:'Campus tools · Photos'},
+  photos:{label:'Explore · Original school photos'},
   simulations:{label:'More simulations'}
  };
  const simulationCards = [

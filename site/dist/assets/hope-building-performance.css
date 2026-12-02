@@ -1,0 +1,88 @@
+#hopeBuildingPerformance {
+  color:#173f33;background:#f9fcfa;border:1px solid #afc9b9;border-radius:20px;
+  width:min(1040px,calc(100vw - 36px));max-height:90dvh;padding:0;
+  box-shadow:0 20px 80px #0d302b55;overscroll-behavior:contain;
+  font:16px/1.5 system-ui,sans-serif;box-sizing:border-box;
+}
+#hopeBuildingPerformance::backdrop {background:#0c211e9c;backdrop-filter:blur(3px)}
+#hopeBuildingPerformance :is(button,input,select,summary) {font:inherit;box-sizing:border-box}
+#hopeBuildingPerformance :is(button,input,select) {min-height:44px;border:1px solid #9bb9a9;border-radius:8px;color:#173f33;background:#fff;padding:8px 12px}
+#hopeBuildingPerformance button {cursor:pointer;font-size:.875rem;font-weight:600}
+#hopeBuildingPerformance button:hover {background:#e8f1eb}
+#hopeBuildingPerformance :is(button,input,select,summary,a):focus-visible {outline:3px solid #b88c37;outline-offset:3px}
+#hopeBuildingPerformance h2 {font-size:1.4rem;line-height:1.2;margin:0}
+#hopeBuildingPerformance h3 {font-size:1rem;margin:0 0 12px}
+#hopeBuildingPerformance p {margin:8px 0 16px;font-size:.9rem;color:#426254}
+#hopeBuildingPerformance .perfHeader {height:auto;min-height:0;box-sizing:border-box;color:#173f33;position:sticky;top:0;z-index:3;display:flex;gap:20px;align-items:flex-start;justify-content:space-between;background:#f9fcfa;border-bottom:1px solid #d2e1d8;padding:22px 24px}
+#hopeBuildingPerformance .perfHeader p {margin:8px 0 0;max-width:640px}
+#hopeBuildingPerformance .perfHeader button {flex-shrink:0}
+#hopeBuildingPerformance .perfHeaderActions {display:flex;gap:8px;flex-wrap:nowrap;flex:0 0 auto;justify-content:flex-end}
+#hopeBuildingPerformance button:disabled {opacity:.65;cursor:wait}
+#hopeBuildingPerformance .perfChooser {display:flex;gap:20px;padding:18px 24px 0;flex-wrap:wrap}
+#hopeBuildingPerformance .perfChooser label {display:flex;flex-direction:column;gap:5px;font-size:.875rem;flex:1 1 240px}
+#hopeBuildingPerformance .perfChooser select {width:100%}
+#hopeBuildingPerformance .perfGeometry {margin:12px 24px 0;font-size:.875rem}
+#hopeBuildingPerformance .perfLayout {display:grid;grid-template-columns:310px minmax(0,1fr);gap:28px;padding:24px}
+#hopeBuildingPerformance .perfInputs {min-width:0}
+#hopeBuildingPerformance .perfField {display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.875rem;margin-bottom:12px}
+#hopeBuildingPerformance .perfField span {flex:1;line-height:1.4}
+#hopeBuildingPerformance .perfField small {display:block;font-size:.8rem;color:#526e61;margin-top:2px}
+#hopeBuildingPerformance .perfField :is(input,select) {width:100px;flex:0 0 100px;font-size:.9rem;text-align:right;padding:8px}
+#hopeBuildingPerformance .perfInputs>button {width:100%;margin-top:10px}
+#hopeBuildingPerformance .perfResults {min-width:0}
+#hopeBuildingPerformance .perfMetrics {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 18px}
+#hopeBuildingPerformance .perfMetric {padding:14px 16px;background:#eaf3ee;border-radius:12px;min-width:0}
+#hopeBuildingPerformance .perfMetric span {display:block;font-size:.8rem;line-height:1.35;margin-bottom:7px;color:#456253}
+#hopeBuildingPerformance .perfMetric strong {font-size:1.45rem;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#hopeBuildingPerformance .perfMetric small {font-size:.875rem;font-weight:500}
+#hopeBuildingPerformance .perfSecondary .perfMetric {background:#f0f3f0}
+#hopeBuildingPerformance .perfSecondary .perfMetric strong {font-size:1.1rem}
+#hopeBuildingPerformance .perfChart {display:block;width:100%;height:200px;margin:0 0 18px;background:#fff;border-radius:10px}
+#hopeBuildingPerformance .perfLegend {display:flex;gap:8px 20px;flex-wrap:wrap;font-size:.8rem;margin:12px 0 6px}
+#hopeBuildingPerformance .perfLegend span {display:flex;align-items:center;gap:6px}
+#hopeBuildingPerformance .perfLegend i {display:inline-block;width:18px;height:3px}
+#hopeBuildingPerformance .perfTable {overflow:auto;margin:14px 0 20px}
+#hopeBuildingPerformance table {width:100%;border-collapse:collapse;font-size:.8rem;font-variant-numeric:tabular-nums}
+#hopeBuildingPerformance :is(th,td) {padding:9px 7px;text-align:right;vertical-align:top;border-bottom:1px solid #d2e1d8}
+#hopeBuildingPerformance th:first-child {text-align:left}
+#hopeBuildingPerformance .perfMethod {border-top:1px solid #d2e1d8;padding:18px 24px 0}
+#hopeBuildingPerformance .perfMethod summary {cursor:pointer;font-size:.9rem;font-weight:600}
+#hopeBuildingPerformance .perfMethod p {max-width:90ch;margin-top:14px}
+#hopeBuildingPerformance a {color:#176f5d}
+#hopeBuildingPerformance .perfStorage {margin:12px 24px 20px;font-size:.8rem}
+#hopeBuildingPerformance .perfLoading {margin:24px}
+#hopeBuildingPerformance .perfActions {display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+#hopeBuildingPerformance .perfError {color:#9c3d24;padding:16px;background:#fff0e9;border-radius:10px}
+#hopeBuildingPerformance .perfDaylightGrid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 18px}
+#hopeBuildingPerformance .perfReading {display:flex;flex-direction:column;gap:6px;background:rgba(227,175,69,var(--reading-strength));border:1px solid #d5d5b9;border-radius:10px;padding:10px;font-size:.8rem;min-width:0}
+#hopeBuildingPerformance .perfReading input {width:100%;min-width:0;padding:6px;font-size:1rem}
+#hopeBuildingPerformance .perfReading small {font-size:.75rem}
+#hopeBuildingPerformance .perfRoomFront {padding:6px 12px;background:#255846;color:#fff;border-radius:4px;text-align:center;font-size:.8rem}
+#hopeBuildingPerformance .perfExample {border-left:3px solid #a46f1b;padding-left:10px;color:#795513}
+#hopePerformanceTile .simTileTitle {font-size:1rem}
+@media(max-width:760px) {
+  #hopeBuildingPerformance {width:calc(100vw - 16px);max-height:94dvh;border-radius:14px}
+  #hopeBuildingPerformance .perfHeader {padding:16px;gap:12px}
+  #hopeBuildingPerformance h2 {font-size:1.2rem}
+  #hopeBuildingPerformance .perfHeader p {display:none}
+  #hopeBuildingPerformance .perfChooser {gap:10px;padding:14px 16px 0}
+  #hopeBuildingPerformance .perfChooser label {flex-basis:100%}
+  #hopeBuildingPerformance .perfGeometry {margin:12px 16px 0}
+  #hopeBuildingPerformance .perfLayout {grid-template-columns:1fr;gap:22px;padding:18px 16px}
+  #hopeBuildingPerformance .perfInputs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
+  #hopeBuildingPerformance .perfInputs>:is(h3,p,button,.perfActions) {grid-column:1/-1;margin:0}
+  #hopeBuildingPerformance .perfField {align-items:stretch;flex-direction:column;gap:5px;margin:0}
+  #hopeBuildingPerformance .perfField :is(input,select) {width:100%;flex:0 0 auto;text-align:left}
+  #hopeBuildingPerformance .perfMethod {padding:16px 16px 0}
+  #hopeBuildingPerformance .perfStorage {margin:12px 16px 18px}
+  #hopeBuildingPerformance .perfMetric {padding:12px}
+  #hopeBuildingPerformance .perfMetric strong {font-size:1.3rem}
+}
+@media(prefers-reduced-motion:reduce) {#hopeBuildingPerformance {scroll-behavior:auto}}
+
+#hopeBuildingPerformance :is(.perfHeader>div,.perfHeader h2,.perfField span,.perfMetric span,.perfChooser label) {min-width:0;overflow-wrap:anywhere}
+@media(max-width:600px) {
+  #hopeBuildingPerformance .perfHeader {flex-direction:column;gap:12px}
+  #hopeBuildingPerformance .perfHeaderActions {width:100%;justify-content:flex-start;flex-wrap:nowrap}
+  #hopeBuildingPerformance .perfHeaderActions button:first-child {flex:1 1 auto}
+}

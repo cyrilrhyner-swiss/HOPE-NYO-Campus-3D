@@ -28,26 +28,33 @@
   }
   return tile;
  }
+ function prepareCpuLevels(tile){
+  if(tile.levels)return true;
+  if(!tile.image||tile.cpuReadbackFailed)return false;
+  try{
+   const canvas=root.document.createElement('canvas');canvas.width=tile.width;canvas.height=tile.height;
+   const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(tile.image,0,0);
+   const pixels=ctx.getImageData(0,0,tile.width,tile.height).data,levels=[pixels];
+   let w=tile.width,h=tile.height;
+   while(w>1||h>1){
+    const nw=Math.max(1,w>>1),nh=Math.max(1,h>>1),src=levels.at(-1),out=new Uint8Array(nw*nh*4);
+    for(let y=0;y<nh;y++)for(let x=0;x<nw;x++){
+     const a=(Math.min(h-1,2*y)*w+Math.min(w-1,2*x))*4,b=a+(w>1?4:0),c=a+(h>1?w*4:0),d=c+(w>1?4:0);
+     for(let k=0;k<3;k++)out[4*(y*nw+x)+k]=(src[a+k]+src[b+k]+src[c+k]+src[d+k]+2)>>2;
+    }
+    levels.push(out);w=nw;h=nh;
+   }
+   tile.levels=levels;return true;
+  }catch(error){tile.cpuReadbackFailed=true;return false;}
+ }
  function load(tile){
   if(typeof root.Image!=='function')return;
   const image=new root.Image();
   image.onload=()=>{
-   try{
-    const canvas=root.document.createElement('canvas');canvas.width=tile.width;canvas.height=tile.height;
-    const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);
-    const pixels=ctx.getImageData(0,0,tile.width,tile.height).data,levels=[pixels];
-    let w=tile.width,h=tile.height;
-    while(w>1||h>1){
-     const nw=Math.max(1,w>>1),nh=Math.max(1,h>>1),src=levels.at(-1),out=new Uint8Array(nw*nh*4);
-     for(let y=0;y<nh;y++)for(let x=0;x<nw;x++){
-      const a=(Math.min(h-1,2*y)*w+Math.min(w-1,2*x))*4,b=a+(w>1?4:0),c=a+(h>1?w*4:0),d=c+(w>1?4:0);
-      for(let k=0;k<3;k++)out[4*(y*nw+x)+k]=(src[a+k]+src[b+k]+src[c+k]+src[d+k]+2)>>2;
-     }
-     levels.push(out);w=nw;h=nh;
-    }
-    tile.levels=levels;
-   }catch(e){/* The GPU path can use the decoded image without a readback. */}
-   tile.image=image;scene.refresh();
+   tile.image=image;
+   // WebGL uploads the decoded image directly. Build software pixel levels
+   // only for a surface that the CPU renderer actually needs to sample.
+   image.onload=null;scene.refresh();
   };
   image.src='assets/media/privacy-material.svg';
  }
@@ -130,9 +137,10 @@
   }
  }
  function cpu(face,options,w,h){
-  const o=face[7],surface=o.hopeMeasuredSurface;if(!surface||!options.materialTextures||!surface.tile.levels)return null;
+  const o=face[7],surface=o.hopeMeasuredSurface;if(!surface||!options.materialTextures)return null;
   const {mode,rect,tile}=surface,horizontal=Math.abs(face[9])>.65;
   if((mode===1||mode===3||mode===7)&&horizontal||mode===2&&!horizontal)return null;
+  if(!prepareCpuLevels(tile))return null;
   let u,v;
   if(mode===4){[u,v]=surface.planes[face[18]>=18?1:0];}
   else if(mode===5||mode===6){

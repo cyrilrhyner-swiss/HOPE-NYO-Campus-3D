@@ -34,7 +34,12 @@
   if(typeof v.overlay==='boolean')out.view.overlay=v.overlay;
   if(Number.isFinite(v.opacity))out.view.opacity=Math.max(0,Math.min(100,v.opacity));
   const sim=input.simulation;
-  if(sim&&Object.hasOwn(schemas,sim.type)){
+  if(sim?.type==='performance'){
+   const settings=root.hopeBuildingPerformance?.validateState?.(sim.settings);
+   if(!settings)throw Error('This building study has invalid settings.');
+   out.simulation={type:'performance',settings};
+  }
+  else if(sim&&Object.hasOwn(schemas,sim.type)){
    const settings=fields(sim.settings,schemas[sim.type]),src=sim.settings||{};
    if(sim.type==='airflow')for(const [key,n]of [['windows',4],['doors',2]])if(Array.isArray(src[key])&&src[key].length===n&&src[key].every(x=>typeof x==='boolean'))settings[key]=[...src[key]];
    if(sim.type==='evacuation'&&src.roomCounts&&typeof src.roomCounts==='object'){settings.roomCounts={};for(const [key,n]of Object.entries(src.roomCounts).slice(0,12))if(/^[A-Za-z0-9 -]{1,30}$/.test(key)&&Number.isInteger(n)&&n>=1&&n<=100)settings.roomCounts[key]=n;}
@@ -66,6 +71,8 @@
  if(!root.document||!root.hopeViewBridge)return;
  const doc=root.document,el=id=>doc.getElementById(id),apis={evacuation:'hopeEvacuation',living:'hopeLivingSchool',airflow:'hopeAirflowCO2',construction:'hopeConstructionControls',support:'hopeSupportSchool',sun:'hopeSunSimulation'};
  function simState(){
+  const study=root.hopeBuildingPerformance?.get?.();
+  if(study?.open)return {type:'performance',settings:study.state};
   for(const type of ['evacuation','living','airflow','construction','support']){const api=root[apis[type]],s=api?.get?.();if(!s?.open)continue;let settings=api.getSettings?.();if(!settings){const scene=type==='construction'?root.hopeConstructionTimeline:root.hopeSupportScene;settings={...(scene?.get?.()||{}),...(type==='construction'?{speed:s.speed}:{})};}const lesson=type==='airflow' && api.getLesson?.();
    return lesson?{type,settings,lesson}:{type,settings};}
   if(el('hopeSunPanel')&&!el('hopeSunPanel').hidden)return {type:'sun',settings:root.hopeSunSimulation.get()};
@@ -77,9 +84,14 @@
  function apply(input){
   const value=sanitize(input),sim=value.simulation;
   for(const name of Object.values(apis))root[name]?.close?.();
+  root.hopeBuildingPerformance?.close?.();
   root.hopeSimulationToolbar?.close?.();
   if(sim){const api=root[apis[sim.type]],s=sim.settings;
-   if(sim.type==='airflow' && sim.lesson){
+   if(sim.type==='performance'){
+    if(!root.hopeBuildingPerformance.applyState(s))throw Error('This building study could not be restored.');
+    root.hopeBuildingPerformance.open(s.topic);
+   }
+   else if(sim.type==='airflow' && sim.lesson){
     api.open();
     if(!api.applyLesson(sim.lesson))throw Error('This classroom lesson could not be restored.');
    }
@@ -101,14 +113,26 @@
  }
  const button=doc.createElement('button');button.id='hopeShareView';button.className='icon-btn';button.type='button';button.textContent='↗ Share view';button.title='Copy this camera and simulation setup';button.setAttribute('aria-label','Share this view');doc.querySelector('.header-right')?.prepend(button);
  const box=doc.createElement('section');box.id='hopeSharePanel';box.hidden=true;box.setAttribute('aria-label','Share this view');box.innerHTML='<div><strong>Share this view</strong><button type="button" data-share-close aria-label="Close share view">×</button></div><p>The link opens this camera and simulation setup, paused. Photo notes and supporter names stay on your device.</p><label>View link<input readonly aria-label="View link"></label><p role="status"></p><button type="button" data-copy>Copy link</button>';doc.body.appendChild(box);
- const style=doc.createElement('style');style.textContent='#hopeSharePanel{position:fixed;right:14px;top:70px;width:min(340px,calc(100vw - 28px));box-sizing:border-box;z-index:180;padding:18px;background:#fbfdf8;color:#204a3d;border:1px solid #a8c5b3;border-radius:16px;box-shadow:0 12px 40px #17372b40;font:13px/1.5 system-ui}#hopeSharePanel[hidden]{display:none}#hopeSharePanel>div{display:flex;justify-content:space-between;align-items:center}#hopeSharePanel button{min-height:40px;border:1px solid #a8c5b3;border-radius:8px;background:#edf4ec;color:#204a3d;padding:8px 12px}#hopeSharePanel input{display:block;width:100%;box-sizing:border-box;padding:10px;margin:6px 0;border:1px solid #a8c5b3;border-radius:8px}#hopeSharePanel [data-copy]{width:100%;background:#205e49;color:white}#hopeSharePanel [role=status]{font-size:12px}@media(max-width:700px){#hopeShareView{font-size:0;min-width:36px}#hopeShareView::after{content:"↗";font-size:17px}}';doc.head.appendChild(style);
+ const style=doc.createElement('style');style.textContent='#hopeSharePanel{position:fixed;right:14px;top:70px;width:min(340px,calc(100vw - 28px));box-sizing:border-box;z-index:180;padding:18px;background:#fbfdf8;color:#204a3d;border:1px solid #a8c5b3;border-radius:16px;box-shadow:0 12px 40px #17372b40;font:16px/1.5 system-ui}#hopeSharePanel[hidden]{display:none}#hopeSharePanel>div{display:flex;justify-content:space-between;align-items:center}#hopeSharePanel button{min-height:44px;border:1px solid #a8c5b3;border-radius:8px;background:#edf4ec;color:#204a3d;padding:8px 12px}#hopeSharePanel input{display:block;width:100%;box-sizing:border-box;padding:10px;margin:6px 0;border:1px solid #a8c5b3;border-radius:8px}#hopeSharePanel [data-copy]{width:100%;background:#205e49;color:white}#hopeSharePanel [role=status]{font-size:14px}@media(max-width:700px){#hopeShareView{font-size:0;min-width:36px}#hopeShareView::after{content:"↗";font-size:17px}}';doc.head.appendChild(style);
  const input=box.querySelector('input'),status=box.querySelector('[role=status]');
- function link(){if(!/^https?:$/.test(root.location.protocol))throw Error('Open the hosted campus to create a shareable link.');const language=root.hopeLanguage?.get();const query=['de','en','fr','es'].includes(language)?'?lang='+language:'';return root.location.origin+root.location.pathname+query+'#hope='+encode(capture());}
- button.addEventListener('click',()=>{box.hidden=!box.hidden;if(box.hidden)return;try{input.value=link();status.textContent='Anyone with access to the campus can open this view.';}catch(e){input.value='';status.textContent=e.message;}input.focus();input.select();});
+ function link(payload=capture()){if(!/^https?:$/.test(root.location.protocol))throw Error('Open the hosted campus to create a shareable link.');const language=root.hopeLanguage?.get();const query=['de','en','fr','es'].includes(language)?'?lang='+language:'';return root.location.origin+root.location.pathname+query+'#hope='+encode(payload);}
+ function open(payload){box.hidden=false;try{input.value=link(payload);status.textContent='Anyone with access to the campus can open this view.';}catch(e){input.value='';status.textContent=e.message;}input.focus();input.select();}
+ button.addEventListener('click',()=>{if(!box.hidden){box.hidden=true;return;}open();});
  root.hopeLanguage?.subscribe?.(()=>{if(!box.hidden&&input.value&&root.hopeLanguage.linkForLanguage)input.value=root.hopeLanguage.linkForLanguage(input.value);});
- box.querySelector('div button').addEventListener('click',()=>{box.hidden=true;button.focus();});
+ box.querySelector('div button').addEventListener('click',()=>{box.hidden=true;(el('hopeSimpleShare')||button).focus();});
  box.querySelector('[data-copy]').addEventListener('click',async()=>{if(!input.value)return;try{await root.navigator.clipboard.writeText(input.value);status.textContent='View link copied.';}catch(e){input.focus();input.select();status.textContent='Copy the selected link with Ctrl+C or your device’s Copy command.';}});
- for(const kind of ['keydown','keyup'])box.addEventListener(kind,e=>{e.stopPropagation();if(e.key==='Escape'){box.hidden=true;button.focus();}});
+ if(typeof root.navigator?.share==='function'){
+  const nativeShare=doc.createElement('button');
+  nativeShare.type='button';nativeShare.textContent='Share with another app';
+  nativeShare.style.width='100%';nativeShare.style.marginTop='8px';
+  box.appendChild(nativeShare);
+  nativeShare.addEventListener('click',async()=>{
+   if(!input.value)return;
+   try{await root.navigator.share({title:'HOPE · NYO School',url:input.value});}
+   catch(error){if(error.name!=='AbortError')status.textContent='Use Copy link to share this view.';}
+  });
+ }
+ for(const kind of ['keydown','keyup'])box.addEventListener(kind,e=>{e.stopPropagation();if(e.key==='Escape'){box.hidden=true;(el('hopeSimpleShare')||button).focus();}});
  function fromHash(){if(!String(root.location.hash||'').startsWith('#hope='))return;try{apply(decode(root.location.hash));}catch(e){box.hidden=false;status.textContent=e.message;}}
- root.addEventListener('hashchange',fromHash);root.hopeShareView={capture,apply,link};fromHash();
+ root.addEventListener('hashchange',fromHash);root.hopeShareView={capture,apply,link,open};fromHash();
 })(typeof window!=='undefined'?window:globalThis);
