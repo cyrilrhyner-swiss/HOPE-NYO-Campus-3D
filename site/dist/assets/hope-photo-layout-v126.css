@@ -1,0 +1,31 @@
+#hopePhotoEqualViews{display:block;width:100%;border:1px solid #96b4a4;border-radius:8px;background:#eaf2e8;color:#225741;font:600 12px/1.3 system-ui;min-height:40px;padding:8px 10px;margin:6px 0 10px;cursor:pointer}
+#hopePhotoEqualViews[aria-pressed=true]{background:#1d624b;color:white;border-color:#1d624b}
+#hopePhotoStackViews{display:block;width:100%;min-height:44px;margin:0 0 10px;padding:8px 10px;border:1px solid #96b4a4;border-radius:8px;background:#f5f8f1;color:#225741;font:600 12px/1.3 system-ui;cursor:pointer}
+#hopePhotoStackViews[hidden]{display:none!important}
+#hopePhotoStackViews[aria-pressed=true]{border-color:#1d624b;background:#e4efe6}
+main.hope-photo-paired #photoComparePanel:not([hidden]){display:block!important;left:var(--hope-photo-controls-x)!important;top:var(--hope-photo-controls-y)!important;right:auto!important;bottom:auto!important;width:var(--hope-photo-controls-w)!important;height:var(--hope-photo-controls-h)!important;max-height:var(--hope-photo-controls-h)!important;box-sizing:border-box;padding:11px!important;overflow:auto;scrollbar-gutter:stable}
+main.hope-photo-paired #v27ReviewDock{display:block!important}
+main.hope-photo-paired :is(.scene-tools,.workspace-tabs,.mobile-navigation,.nav-actions,#v50ViewTools){display:none!important}
+main.hope-photo-paired #hopePhotoReferenceFrame{display:block!important;position:absolute!important;left:var(--hope-photo-reference-x)!important;top:var(--hope-photo-reference-y)!important;width:var(--hope-photo-reference-w)!important;height:var(--hope-photo-reference-h)!important;padding:0!important;margin:0!important;z-index:22;border-radius:9px;background:#dce5dc;outline:1px solid #61847d66;overflow:visible}
+main.hope-photo-paired #hopePhotoReferenceFrame::before{content:'Original photo';position:absolute;left:0;top:-26px;color:#2d5945;font:600 12px/1.3 system-ui;padding:4px 0}
+main.hope-photo-paired #hopePhotoReferenceFrame::after{display:none!important}
+main.hope-photo-paired #hopePhotoReferenceFrame #compareImage{display:block;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;min-height:0!important;object-fit:contain;border-radius:9px;cursor:zoom-in}
+main.hope-photo-paired #hopePhotoReferenceFrame figcaption{position:absolute;left:0;top:calc(100% + 5px);width:100%;margin:0;color:#506e5b;font:11px/1.3 system-ui;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-height:30px}
+main.hope-photo-paired #hopePhotoReferenceFrame figcaption small{display:none}
+#hopePhotoModelLabel{position:absolute;z-index:23;left:var(--hope-photo-model-x);top:calc(var(--hope-photo-model-y) - 26px);color:#2d5945;font:600 12px/1.3 system-ui;padding:4px 0;pointer-events:none}
+#hopePhotoModelLabel[hidden]{display:none}
+main.hope-photo-paired .compare-heading{align-items:flex-start;gap:4px}
+main.hope-photo-paired #v28AllPhotos{font-size:11px!important;padding-left:0!important}
+main.hope-photo-paired .v27-photo-nav{grid-template-columns:42px minmax(0,1fr) 42px;gap:3px}
+main.hope-photo-paired .v27-photo-nav button{font-size:10px!important;padding:6px 2px!important}
+main.hope-photo-paired .v27-photo-nav select{width:100%;min-width:0;font-size:12px!important}
+main.hope-photo-paired .hopePhotoSection,main.hope-photo-paired #photoComparePanel>details{margin:7px 0;padding:0;border:1px solid #c8d7c7;border-radius:8px;background:#f5f8f1}
+main.hope-photo-paired .hopePhotoSection>summary,main.hope-photo-paired #photoComparePanel>details>summary{padding:10px 8px;min-height:20px;font:600 12px/1.4 system-ui;color:#2c5940;cursor:pointer}
+main.hope-photo-paired .hopePhotoSection[open]{padding:0 8px 8px}
+main.hope-photo-paired .hopePhotoSection[open]>summary{padding-left:0}
+main.hope-photo-paired .hopePhotoSection :is(button,input,select){max-width:100%;box-sizing:border-box}
+main.hope-photo-paired #v27AngleGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+main.hope-photo-paired #v27ReviewDock .v27-review-actions{display:grid;grid-template-columns:1fr}
+main.hope-photo-paired #photoComparePanel :is(button,summary,select):focus-visible{outline:3px solid #a87736;outline-offset:2px}
+@media(max-width:700px){main.hope-photo-paired #photoComparePanel{padding:8px 10px!important}main.hope-photo-paired #v27PhotoSelect{font-size:16px!important}main.hope-photo-paired #photoComparePanel>details,main.hope-photo-paired .hopePhotoSection{margin:5px 0}main.hope-photo-paired .hopePhotoSection>summary,main.hope-photo-paired #photoComparePanel>details>summary{min-height:24px}main.hope-photo-paired #hopePhotoReferenceFrame figcaption{font-size:10px}}
+@media(max-width:700px){main.hope-photo-paired #photoComparePanel :is(button,select){min-height:44px}main.hope-photo-paired .v27-photo-nav{grid-template-columns:48px minmax(0,1fr) 48px}main.hope-photo-paired #hopePhotoEqualViews,main.hope-photo-paired #hopePhotoStackViews{display:inline-block;vertical-align:top;width:calc(50% - 4px);min-height:52px;margin:6px 0 10px}main.hope-photo-paired #hopePhotoStackViews{margin-left:8px}}

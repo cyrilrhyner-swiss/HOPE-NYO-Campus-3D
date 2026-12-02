@@ -32,6 +32,21 @@
  viewControls.querySelector('select').addEventListener('change',event=>{if(event.target.value==='tools')toggleTools();else root.hopeSimulationView?.setPreset?.(event.target.value);event.target.value='';syncViewMode();});
  const panels=[['hopeSunPanel','Simulation studio','Choose an experience to begin.'],['hopeEvacPanel','Evacuation','Follow the pupils to the assembly square.'],['hopeAirPanel','Airflow & CO₂','Tap windows and doors to compare openings.'],['hopeConstructionPanel','Construction','Explore the building, one phase at a time.'],['hopeLivingPanel','Living school','See the courtyard come to life.'],['hopeRainPanel','Rainwater','Follow rainfall from the roof to the tanks.'],['hopeLightPanel','Lighting','Explore daylight and classroom lighting.'],['hopeSupportPanel','Support our school','Take a closer look at the proposed classrooms.']];
  let activeId='';
+ // Minimize the controls without losing the quickest way to pause the model.
+ // Each compact button forwards one click to the original simulation control.
+ const playbackIds={hopeEvacPanel:'hopeEvacPlay',hopeAirPanel:'hopeAirPlay',hopeConstructionPanel:'hopeConstructionPlay',hopeLivingPanel:'hopeLivingPlay',hopeSunPanel:'hopeSunPlay'};
+ const playbackSource=panel=>playbackIds[panel.id]?el(playbackIds[panel.id]):panel.id==='hopeRainPanel'?panel.querySelector('[data-act="pause"]'):null;
+ function syncMinimizedPlayback(panel,title){
+  const button=panel.querySelector('.simMinimizedPlayback');if(!button)return;
+  const source=playbackSource(panel),available=!!source&&(panel.id!=='hopeSunPanel'||!!el('hopeSolarControls')?.open);
+  button.hidden=!available;if(!available)return;
+  const sourceLabel=source.textContent.trim(),paused=/pause/i.test(sourceLabel),label=/preparing/i.test(sourceLabel)?'Preparing…':paused?'Pause':/replay/i.test(sourceLabel)?'Replay':/resume/i.test(sourceLabel)||panel.id==='hopeRainPanel'?'Resume':'Play';
+  if(button.textContent!==label)button.textContent=label;
+  if(button.disabled!==!!source.disabled)button.disabled=!!source.disabled;
+  if(button.getAttribute('aria-label')!==label+' '+title)button.setAttribute('aria-label',label+' '+title);
+  if(button.getAttribute('aria-pressed')!==String(paused))button.setAttribute('aria-pressed',String(paused));
+ }
+
  // On phones a full-height controls panel covers the model. Keep playback visible
  // in a compact sheet and let the user expand the same controls when needed.
  function mobileToggle(panel,title){
@@ -45,10 +60,16 @@
   let restore=panel.querySelector('.simMinimizedReturn');
   if(!restore){restore=doc.createElement('button');restore.type='button';restore.className='simMinimizedReturn';restore.setAttribute('aria-controls',panel.id);panel.appendChild(restore);restore.addEventListener('click',()=>{panel.classList.remove('simMobileMinimized');doc.body.classList.remove('simSheetMinimized');});}
   restore.textContent='Show controls · '+title;
+  let playback=panel.querySelector('.simMinimizedPlayback');
+  if(!playback){playback=doc.createElement('button');playback.type='button';playback.className='simMinimizedPlayback';panel.appendChild(playback);playback.addEventListener('click',()=>{const source=playbackSource(panel);if(source&&!source.disabled)source.click();syncMinimizedPlayback(panel,title);});}
+  const source=playbackSource(panel);if(source&&!observedPlayback.has(source)){observedPlayback.add(source);playbackObserver.observe(source,{attributes:true,attributeFilter:['disabled','aria-pressed'],childList:true,characterData:true,subtree:true});}
+  syncMinimizedPlayback(panel,title);
   updateMobileToggle(panel,button,title);
  }
  function updateMobileToggle(panel,button,title){const open=!panel.classList.contains('simMobileCollapsed');button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',(open?'Hide':'Show')+' '+title+' controls');button.textContent=open?'Less':'Controls';}
  function syncScene(){const active=panels.find(([id])=>el(id)&&!el(id).hidden),inspecting=!!active&&(active[0]!=='hopeSunPanel'||!!el('hopeSolarControls')?.open);doc.body.classList.toggle('simExperienceOpen',!!active);doc.body.classList.toggle('simInspectActive',inspecting);caption.hidden=!active;if(!active){doc.body.classList.remove('simModelToolsVisible','simSheetMinimized');syncTools();activeId='';return;}const panel=el(active[0]);if(active[0]!==activeId){doc.body.classList.remove('simModelToolsVisible','simSheetMinimized');for(const [id]of panels)el(id)?.classList.remove('simMobileMinimized');syncTools();activeId=active[0];if(activeId!=='hopeSunPanel')panel.classList.add('simMobileCollapsed');syncViewMode();}if(activeId!=='hopeSunPanel')mobileToggle(panel,active[1]);caption.querySelector('strong').textContent=active[0]==='hopeSunPanel'&&inspecting?'Sun & shadow':active[1];caption.querySelector('.simSceneHint').textContent=active[2];caption.querySelector('.simSceneAirLegend').hidden=active[0]!=='hopeAirPanel';}
+ const observedPlayback=new WeakSet();
+ const playbackObserver=new MutationObserver(()=>{for(const [id,title]of panels){const panel=el(id);if(panel)syncMinimizedPlayback(panel,title);}});
  const panelObserver=new MutationObserver(syncScene);for(const [id]of panels)if(el(id))panelObserver.observe(el(id),{attributes:true,attributeFilter:['hidden']});syncScene();
  // The rain panel can rebuild its header after a selection.
  if(el('hopeRainPanel'))new MutationObserver(syncScene).observe(el('hopeRainPanel'),{childList:true});

@@ -1,5 +1,8 @@
 #hopePhotoEqualViews{display:block;width:100%;border:1px solid #96b4a4;border-radius:8px;background:#eaf2e8;color:#225741;font:600 12px/1.3 system-ui;min-height:40px;padding:8px 10px;margin:6px 0 10px;cursor:pointer}
 #hopePhotoEqualViews[aria-pressed=true]{background:#1d624b;color:white;border-color:#1d624b}
+#hopePhotoStackViews{display:block;width:100%;min-height:44px;margin:0 0 10px;padding:8px 10px;border:1px solid #96b4a4;border-radius:8px;background:#f5f8f1;color:#225741;font:600 12px/1.3 system-ui;cursor:pointer}
+#hopePhotoStackViews[hidden]{display:none!important}
+#hopePhotoStackViews[aria-pressed=true]{border-color:#1d624b;background:#e4efe6}
 main.hope-photo-paired #photoComparePanel:not([hidden]){display:block!important;left:var(--hope-photo-controls-x)!important;top:var(--hope-photo-controls-y)!important;right:auto!important;bottom:auto!important;width:var(--hope-photo-controls-w)!important;height:var(--hope-photo-controls-h)!important;max-height:var(--hope-photo-controls-h)!important;box-sizing:border-box;padding:11px!important;overflow:auto;scrollbar-gutter:stable}
 main.hope-photo-paired #v27ReviewDock{display:block!important}
 main.hope-photo-paired :is(.scene-tools,.workspace-tabs,.mobile-navigation,.nav-actions,#v50ViewTools){display:none!important}
@@ -25,3 +28,4 @@ main.hope-photo-paired #v27AngleGrid{grid-template-columns:repeat(3,minmax(0,1fr
 main.hope-photo-paired #v27ReviewDock .v27-review-actions{display:grid;grid-template-columns:1fr}
 main.hope-photo-paired #photoComparePanel :is(button,summary,select):focus-visible{outline:3px solid #a87736;outline-offset:2px}
 @media(max-width:700px){main.hope-photo-paired #photoComparePanel{padding:8px 10px!important}main.hope-photo-paired #v27PhotoSelect{font-size:16px!important}main.hope-photo-paired #photoComparePanel>details,main.hope-photo-paired .hopePhotoSection{margin:5px 0}main.hope-photo-paired .hopePhotoSection>summary,main.hope-photo-paired #photoComparePanel>details>summary{min-height:24px}main.hope-photo-paired #hopePhotoReferenceFrame figcaption{font-size:10px}}
+@media(max-width:700px){main.hope-photo-paired #photoComparePanel :is(button,select){min-height:44px}main.hope-photo-paired .v27-photo-nav{grid-template-columns:48px minmax(0,1fr) 48px}main.hope-photo-paired #hopePhotoEqualViews,main.hope-photo-paired #hopePhotoStackViews{display:inline-block;vertical-align:top;width:calc(50% - 4px);min-height:52px;margin:6px 0 10px}main.hope-photo-paired #hopePhotoStackViews{margin-left:8px}}

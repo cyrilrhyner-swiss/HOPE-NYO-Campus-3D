@@ -24,7 +24,7 @@
   let local=null;try{local=root.localStorage;}catch(e){}
   const milestoneStore=createMilestoneStore({phases:phaseRecords,storage:local});
   const listeners = [];
-  let playing = false, speed = 1, raf = 0, lastAdvance = null, destroyed = false, latest = null;
+  let playing = false, speed = 1, raf = 0, lastAdvance = null, destroyed = false, latest = null, pauseAtPhase = false, phaseHoldUntil = 0;
   const listen = (node, type, handler, options) => { if (node) { node.addEventListener(type, handler, options); listeners.push([node, type, handler, options]); } };
   const el = id => doc.getElementById(id);
   const style = doc.createElement('style');
@@ -51,6 +51,7 @@
   <label class="constructionLine" for="hopeConstructionProgress"><span>Animation sequence</span><output id="hopeConstructionPercent">0 %</output></label><input id="hopeConstructionProgress" type="range" min="0" max="100" step="0.5" value="0" aria-label="Construction sequence progress">
   <div class="constructionRow"><button type="button" id="hopeConstructionPrevious">← Phase</button><button type="button" id="hopeConstructionNext">Phase →</button></div>
   <div class="constructionRow"><button type="button" id="hopeConstructionPlay" aria-pressed="false">Play</button><select id="hopeConstructionSpeed" aria-label="Construction playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+  <label class="constructionCheck"><input type="checkbox" id="hopeConstructionPauseAtPhase">Pause at each phase</label>
   <div class="constructionRow"><button type="button" data-construction-end="0">Before</button><button type="button" data-construction-end="100">Finished model</button></div>
   <p id="hopeConstructionRecordSummary" aria-live="polite"></p>
   <details class="constructionEvidence"><summary>Record actual construction milestones</summary><p>Playback does not record work on site. Add dated evidence for each completed phase. Records stay on this device and are excluded from shared views.</p>
@@ -110,7 +111,8 @@
     }
     el('hopeConstructionCutaway').checked = !!s.cutaway;
     el('hopeConstructionPrevious').disabled = Number(s.progress) <= 0; el('hopeConstructionNext').disabled = Number(s.progress) >= 100;
-    el('hopeConstructionPlay').textContent = playing ? 'Pause' : 'Play'; el('hopeConstructionPlay').setAttribute('aria-pressed', String(playing)); el('hopeConstructionSpeed').value = String(speed);
+    el('hopeConstructionPlay').textContent = playing ? 'Pause' : Number(s.progress) >= 100 ? 'Replay' : Number(s.progress) > 0 ? 'Resume' : 'Play'; el('hopeConstructionPlay').setAttribute('aria-pressed', String(playing)); el('hopeConstructionSpeed').value = String(speed);
+    el('hopeConstructionPauseAtPhase').checked = pauseAtPhase;
     panel.querySelectorAll('[data-construction-end]').forEach(b => b.setAttribute('aria-pressed', String(Math.abs(Number(b.dataset.constructionEnd) - Number(s.progress)) < .01)));
     panel.querySelectorAll('[data-construction-camera]').forEach(b => b.setAttribute('aria-pressed', String(s.camera === b.dataset.constructionCamera)));
     positionSupportLabel();renderRecord();
@@ -133,10 +135,15 @@
     if (destroyed || !playing || !engine.get().open || doc.hidden) { pause(); return; }
     raf = root.requestAnimationFrame(frame);
     if (lastAdvance === null) { lastAdvance = now; return; }
+    if (now < phaseHoldUntil) { lastAdvance = now; return; }
     if (now - lastAdvance < 250) return;
     const dt = Math.min(.75, (now - lastAdvance) / 1000); lastAdvance = now;
-    const value = Math.min(100, engine.get().progress + dt * 5 * speed);
-    if (value >= 100) stopFrames();
+    const state = engine.get(), nextPhase = (state.phases || []).map(p => Number(p.start)).find(v => Number.isFinite(v) && v > Number(state.progress) + .0001);
+    // Always show the next phase, even when a slow frame spans several phases.
+    const boundary = nextPhase === undefined ? 100 : nextPhase;
+    const value = Math.min(100, boundary, Number(state.progress) + dt * 5 * speed);
+    if (value >= 100 || (pauseAtPhase && value >= boundary)) stopFrames();
+    else if (value >= boundary) phaseHoldUntil = now + 650;
     perform('setProgress', value);
   }
   function play(value) {
@@ -145,14 +152,14 @@
     if (!engine.get().open) open();
     if (!engine.get().open) return get();
     if (engine.get().progress >= 100) perform('setProgress', 0);
-    stopFrames(); playing = true; sync(); raf = root.requestAnimationFrame(frame); return get();
+    stopFrames(); phaseHoldUntil = 0; playing = true; sync(); raf = root.requestAnimationFrame(frame); return get();
   }
   function stepPhase(direction) {
     pause(); const s = engine.get(), points = (s.phases || []).map(p => Number(p.start)).filter(Number.isFinite);
     const point = direction > 0 ? points.find(v => v > s.progress + .01) : points.slice().reverse().find(v => v < s.progress - .01);
     perform('setProgress', point === undefined ? direction > 0 ? 100 : 0 : point);
   }
-  function get() { return Object.freeze({ ...(engine.get() || {}), playing, speed }); }
+  function get() { return Object.freeze({ ...(engine.get() || {}), playing, speed, pauseAtPhase }); }
   listen(el('hopeConstructionRecordPhase'),'change',()=>renderRecord(true));
   listen(el('hopeConstructionRecordShown'),'click',()=>{const i=Number(engine.get()?.phaseIndex)||0;if(phaseRecords[i])el('hopeConstructionRecordPhase').value=phaseRecords[i].id;renderRecord(true);});
   listen(el('hopeConstructionRecordSave'),'click',()=>{try{milestoneStore.update(el('hopeConstructionRecordPhase').value,{status:el('hopeConstructionRecordState').value,date:el('hopeConstructionRecordDate').value,evidence:el('hopeConstructionRecordEvidence').value});renderRecord(true);recordNotice('Milestone saved'+(milestoneStore.status().persistent?' on this device.':' for this session.'));}catch(e){recordNotice(e.message);}});
@@ -164,6 +171,7 @@
   listen(el('hopeConstructionProgress'), 'input', e => { const value = Number(e.target.value); pause(); perform('setProgress', value); });
   listen(el('hopeConstructionPrevious'), 'click', () => stepPhase(-1)); listen(el('hopeConstructionNext'), 'click', () => stepPhase(1));
   listen(el('hopeConstructionPlay'), 'click', () => playing ? pause() : play());
+  listen(el('hopeConstructionPauseAtPhase'), 'change', e => { pauseAtPhase = !!e.target.checked; sync(); });
   listen(el('hopeConstructionSpeed'), 'change', e => { const value = Number(e.target.value); if ([.5, 1, 2].includes(value)) speed = value; sync(); });
   listen(el('hopeConstructionCutaway'), 'change', e => perform('setCutaway', e.target.checked));
   for (const id of ['hopeConstructionSupportEnabled','hopeConstructionSupportName','hopeConstructionSupportCompany']) listen(el(id), 'input', positionSupportLabel);

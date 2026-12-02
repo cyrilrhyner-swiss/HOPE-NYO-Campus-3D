@@ -31,6 +31,11 @@
     raf = 0; lastAdvance = 0; state.playing = false;
   }
   function pause() { if (destroyed) return snapshot; stopAnimation(); publish(); return snapshot; }
+  // Lighting owns its Day/Evening/Night presets. Stop solar shading without losing its selected date, time or north.
+  function suspend() {
+    if (destroyed || (!state.enabled && !state.playing)) return snapshot;
+    stopAnimation(); state.enabled = false; publish(); return snapshot;
+  }
   function set(patch = {}) {
     if (destroyed) return snapshot;
     const candidate = { ...state };
@@ -140,7 +145,7 @@
     });
     reviewObserver.observe(main, { attributes: true, attributeFilter: ['class', 'data-panel'] });
   }
-  root.hopeSunSimulation = Object.freeze({ get: () => snapshot, set, play, pause, subscribe, reset,
+  root.hopeSunSimulation = Object.freeze({ get: () => snapshot, set, play, pause, suspend, subscribe, reset,
     open() { panel.hidden = false; button.setAttribute('aria-expanded', 'true'); root.hopeSimulationToolbar?.close?.(); sync(); panel.querySelector('.sunClose')?.focus?.(); },
     close: closePanel,
     destroy() { stopAnimation(); state.enabled = false; referenceUnsubscribe?.(); publish(); destroyed = true; reviewObserver?.disconnect(); listeners.forEach(args => args[0].removeEventListener(args[1], args[2], args[3])); subscribers.clear(); panel.remove(); button.remove(); style.remove(); }

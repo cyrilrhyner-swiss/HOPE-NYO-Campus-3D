@@ -3942,9 +3942,10 @@ function drawCpu(){
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
  cameraMatrix();hopeCpuEye=navEyeFromOrbit();const ctx=ctx2d;ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,screenW,screenH);v25DrawCpuSky(ctx);
  const visible=meshes.filter(canRender);hopeCpuSunShadows(visible);
+ const cpuFrustum=window.HopeCpuVisibility?.frame(vp,screenW,screenH);
  const faces=[],hasDepthRenderer=!!window.HopeCpuDepth,a1Depth=!hasDepthRenderer&&hopeCpuA1DepthPlane(hopeCpuEye),roofDepth=!hasDepthRenderer&&hopeCpuClassroomRoofProfile(hopeCpuEye),roofCoord=roofDepth?v=>roofDepth.y0+(v[0]-roofDepth.x0)*roofDepth.slope-v[1]:null;
- for(const o of meshes){
-  if(!canRender(o)||(!hasDepthRenderer&&hopeCpuCullClassroomRoof(o,hopeCpuEye)))continue;
+ for(const o of visible){
+  if((cpuFrustum&&!cpuFrustum.intersects(o))||(!hasDepthRenderer&&hopeCpuCullClassroomRoof(o,hopeCpuEye)))continue;
   const a=o.raw,constructionY=hopeConstructionClipHeight(o),cullA1Outer=hopeCpuA1ExteriorMesh(o,hopeCpuEye);
   for(let k=0;k<a.length;k+=18){
    if(!hasDepthRenderer&&cullA1Outer&&hopeCpuA1ExteriorTriangle(a,k))continue;
@@ -13780,6 +13781,8 @@ var v37SceneReady=true;
  // A simulation exit resets presentation, not lamp specifications or door positions.
  // If rain is already active, only update the state it will restore afterwards.
  function leave(){
+  wasVisible=false; // The synchronous close already handled its deferred visibility notification.
+  window.hopeSunSimulation?.suspend?.();
   if(keepOnLeave)return false;
   if(rainSnapshot){rainSnapshot.mode='normal';rainSnapshot.rooms=rainSnapshot.rooms.map(()=>0);rainSnapshot.settings={...rainSnapshot.settings,boards:false,veranda:false};return true;}
   hopeRoomPowers.fill(0);setSettings({boards:false,veranda:false});setMode('normal');return true;
@@ -13828,9 +13831,9 @@ var v37SceneReady=true;
   if(on&&settings().dimmer===0)setSettings({dimmer:1});
   setPower(on,[room]);return true;
  }};
- toggle.addEventListener('click',()=>{if(!panel.hidden){close();return;}panel.hidden=false;toggle.setAttribute('aria-expanded','true');const rainPanel=document.getElementById('hopeRainPanel');if(rainPanel)rainPanel.hidden=true;sync();});
+ toggle.addEventListener('click',()=>{if(!panel.hidden){close();return;}window.hopeSunSimulation?.suspend?.();panel.hidden=false;toggle.setAttribute('aria-expanded','true');const rainPanel=document.getElementById('hopeRainPanel');if(rainPanel)rainPanel.hidden=true;sync();});
  window.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.hidden){close();toggle.focus?.();}});
- panel.addEventListener('click',event=>{const b=event.target.closest('button');if(!b)return;if(b.classList.contains('lightClose')){close();return;}if(b.dataset.light)setMode(b.dataset.light);if(b.dataset.power!==undefined){setPower(b.dataset.power==='1');if(target==='all'||target==='new')setSettings({boards:b.dataset.power==='1',veranda:b.dataset.power==='1'});}if(b.dataset.lightPreset){setSettings({layout:'design',count:4});target='new';panel.querySelector('#hopeLightTarget').value='new';sync();redrawNow();}if(b.dataset.circuit){const key=b.dataset.circuit;if(key==='general')setPower(![6,7,8].every(i=>hopeRoomPowers[i]>0),[6,7,8]);else setSettings({[key]:!settings()[key]});}if(b.dataset.count)setSettings({layout:'custom',count:+b.dataset.count});if(b.dataset.room!==undefined){const i=+b.dataset.room;setPower(!hopeRoomPowers[i],[i]);}});
+ panel.addEventListener('click',event=>{const b=event.target.closest('button');if(!b)return;if(b.classList.contains('lightClose')){close();return;}if(b.dataset.light){window.hopeSunSimulation?.suspend?.();setMode(b.dataset.light);}if(b.dataset.power!==undefined){setPower(b.dataset.power==='1');if(target==='all'||target==='new')setSettings({boards:b.dataset.power==='1',veranda:b.dataset.power==='1'});}if(b.dataset.lightPreset){setSettings({layout:'design',count:4});target='new';panel.querySelector('#hopeLightTarget').value='new';sync();redrawNow();}if(b.dataset.circuit){const key=b.dataset.circuit;if(key==='general')setPower(![6,7,8].every(i=>hopeRoomPowers[i]>0),[6,7,8]);else setSettings({[key]:!settings()[key]});}if(b.dataset.count)setSettings({layout:'custom',count:+b.dataset.count});if(b.dataset.room!==undefined){const i=+b.dataset.room;setPower(!hopeRoomPowers[i],[i]);}});
  panel.querySelector('#hopeLightTarget').addEventListener('change',event=>{target=event.target.value;sync();});
  panel.querySelector('#hopeDimmer').addEventListener('input',event=>setSettings({dimmer:Number(event.target.value)/100}));
  panel.querySelector('#hopeLumens').addEventListener('input',event=>setSettings({lumens:Number(event.target.value)}));
@@ -14693,7 +14696,7 @@ const hopeSimulationPeople=(()=>{
  }
  function camera(key){if(!enabled)return get();const r=data().rooms[Number(key)],preset=r?{yaw:-2.6,el:.95,dist:16,t:[(r[0]+r[2])/2,1.2,(r[1]+r[3])/2]}:{yaw:-2.31,el:.78,dist:35,t:[36.475,1.4,8]};stopMovement();setNavigationMode('orbit');cam=copy(preset);dest=null;savedOrbit=null;return redraw();}
  function open(){if(enabled)return get();prior=capture();enabled=true;stopV8Tour();stopMovement();if(!comparePanel.hidden)closeCompare();stage();root.dataset.panel='explore';root.classList.remove('comparing','v15-photo-frame','v15-editing','v15-compact');paint();return camera('overview');}
- window.hopeSupportScene={get,open,close,data,camera,projectPriceLabels(){if(!enabled)return [];const d=data(),r=d.rooms[0],anchor=topic==='classrooms'?[(d.rooms[1][0]+d.rooms[1][2])/2,2.4,(d.rooms[1][1]+d.rooms[1][3])/2]:[r[0]+2.5,1.4,r[1]+3.5];return [{...screenPoint(anchor),topic,item,count}];},setCount(value){const n=Number(value);if(Number.isFinite(n))count=Math.max(0,Math.min(3,Math.round(n)));return enabled?paint():get();},setCutaway(value){cutaway=!!value;return enabled?redraw():get();},setTopic(value){if(!['classrooms','furniture','services'].includes(value))return get();topic=value;cutaway=value!=='services';if(enabled){paint();return camera(value==='furniture'?'0':'overview')}return get();},setItem(value){if(!['desks','teacher','boards','shelves'].includes(value))return get();item=value;return enabled?paint():get();}};
+ window.hopeSupportScene={get,open,close,data,camera,projectPriceLabels(){if(!enabled||!count)return [];return data().rooms.slice(0,count).map((r,room)=>{const anchor=topic==='classrooms'?[(r[0]+r[2])/2,2.4,(r[1]+r[3])/2]:[r[0]+2.5,1.4,r[1]+3.5];return {...screenPoint(anchor),topic,item,count,room};});},setCount(value){const n=Number(value);if(Number.isFinite(n))count=Math.max(0,Math.min(3,Math.round(n)));return enabled?paint():get();},setCutaway(value){cutaway=!!value;return enabled?redraw():get();},setTopic(value){if(!['classrooms','furniture','services'].includes(value))return get();topic=value;cutaway=value!=='services';if(enabled){paint();return camera(value==='furniture'?'0':'overview')}return get();},setItem(value){if(!['desks','teacher','boards','shelves'].includes(value))return get();item=value;return enabled?paint():get();}};
 })();
 
 // Clear the courtyard doorway recesses through the late interior partition/paint
@@ -14856,7 +14859,7 @@ window.hopeProjectCornerBackup={
  window.hopeCameraFitBridge={state:stateNow,preview:previewPose,restore,keep,registerReviewed,subscribe(fn){listeners.add(fn);return()=>listeners.delete(fn);},backup(){recovery={...v15Store.exportObject(),photoFitRecovery:{createdAt:new Date().toISOString(),drafts:[...v15Drafts.entries()].map(([key,pose])=>({key,pose:clone(pose)})),corners:v25CornerExport(),current:clone(preview?.pose||v15Capture())}};v15Download(JSON.stringify(recovery,null,2),'HOPE_Photo_Recovery_'+Date.now()+'.json','application/json');return true;},getRecovery:()=>clone(recovery)};
 })();
 
-window.hopePhotoCorrectionScene={meshes,pushRuntimeMesh,addQuad,boxRaw,v17TubeRaw,clipPolygon:v18NurseryPartition,state,entities,refresh(){walkBarrierCache=null;if(typeof shadowState!=='undefined')shadowState.key='';v8LastDrawKey='';v8Wake();}};
+window.hopePhotoCorrectionScene={meshes,pushRuntimeMesh,addQuad,boxRaw,v17TubeRaw,clipPolygon:v18NurseryPartition,state,entities,refresh(){window.HopeCpuVisibility?.clear();walkBarrierCache=null;if(typeof shadowState!=='undefined')shadowState.key='';v8LastDrawKey='';v8Wake();}};
 // Share only the visible geometry/camera setup, never personal photo annotations.
 window.hopeViewBridge={
  capture(){return {eye:v15Eye(),yaw:cam.yaw,el:cam.el,dist:cam.dist,fovDeg:v15LensFov,rollDeg:v15LensRoll,layers:{...state},section:{...section},plan:v33PlanningChoice,photo:comparePanel.hidden?undefined:currentPhoto,overlay:document.getElementById('v15OverlayEnabled').checked,opacity:Number(document.getElementById('v15OverlayOpacity').value)};},
@@ -14871,8 +14874,83 @@ window.hopeViewBridge={
   v15Draw();return true;
  }
 };
+// Optional separate outdoor proposal: camera and display changes are restored on exit.
+(function installTDOutdoorController(){
+ const copy=v=>JSON.parse(JSON.stringify(v));
+ let enabled=false,prior=null,mode='3d',downloadUrl=null;const listeners=new Set();
+ function redraw(){window.HopeCpuVisibility?.clear();walkBarrierCache=null;shadowState.key='';v8LastDrawKey='';redrawNow();v8Wake();for(const f of listeners)f(get());}
+ function get(){return {enabled,mode,clean:root.classList.contains('td-clean'),title:'TD Ldt Rwanda - separate proposed extension',financing:'HOPE will not finance these additions.'};}
+ function stop(){stopV8Tour();autoRotate=false;nav.keys.clear();nav.velocity=[0,0,0];nav.vertical=0;resetStick();resetLookStick();resetWalkJump();drag=null;}
+ function pose(next){
+  const g=window.TD_OUTDOOR_GEOMETRY,station=g.stations?.find(s=>'station:'+s.id===next);
+  mode=station?next:['plan','pitch','forest'].includes(next)?next:'3d';stop();setNavigationMode('orbit');
+  const narrow=window.innerWidth<=700||(window.innerWidth<=1000&&window.innerHeight<=500),portrait=window.innerHeight>=window.innerWidth;
+  const ratio=narrow?(portrait?(station?1.12:mode==='forest'?1:mode==='pitch'?1.6:1.85):(station?1:mode==='forest'?1.1:1)):window.innerWidth<1050?1.14:1;
+  const preset=station?{yaw:2.6,el:.68,dist:12,t:station.position,...station.camera}:g.camera[mode==='3d'?'overview':mode];
+  cam={yaw:preset.yaw,el:preset.el,dist:preset.dist*ratio,t:[...preset.t]};
+  dest=null;savedOrbit=null;v15LensFov=46;v15LensRoll=0;v21StandardPresetActive=false;setActiveView('');updateNavReadout(true);redraw();return get();
+ }
+ function open(next='3d'){
+  if(!enabled){
+   window.hopeSimulationSessions?.activate('td-outdoor');
+   window.hopeCameraFitBridge?.restore();
+   prior={cam:copy(cam),dest:copy(dest),savedOrbit:copy(savedOrbit),activeKey:activeCameraKey,view:copy(window.hopeViewBridge.capture()),nav:nav.mode,eye:[...nav.eye],only:v8Only,rootClass:root.className,workspace:root.dataset.panel,standard:v21StandardPresetActive,autoRotate};
+   if(!comparePanel.hidden)closeCompare();stop();enabled=true;
+   window.hopePlanningOptions?.setOption('B');state.existing=true;state.proposed=true;state.roof=true;state.roofNew=true;state.trees=true;v8Only=false;section.enabled=false;
+   root.classList.remove('comparing','v15-photo-frame','v15-compact');root.dataset.panel='explore';
+   window.TD_OUTDOOR_GEOMETRY.setVisible(true);window.hopeTDVegetation?.setVisible(true);v15SyncLayers();syncCompare();
+  }
+  return pose(next);
+ }
+ function clean(value){if(value&&!enabled)open(mode);root.classList.toggle('td-clean',!!value);document.body.classList.toggle('td-clean-body',!!value);window.dispatchEvent(new Event('resize'));redraw();return get();}
+ function close(){
+  if(!enabled)return get();enabled=false;window.hopeTDVegetation?.setVisible(false);window.TD_OUTDOOR_GEOMETRY.setVisible(false);clean(false);
+  const p=prior;prior=null;if(p){window.hopeViewBridge.apply(p.view);v8Only=p.only;v21StandardPresetActive=p.standard;root.className=p.rootClass;root.dataset.panel=p.workspace;setNavigationMode(p.nav,false);if(p.nav!=='orbit')nav.eye=[...p.eye];cam=copy(p.cam);dest=copy(p.dest);savedOrbit=copy(p.savedOrbit);setActiveView(p.activeKey);autoRotate=p.autoRotate;updateNavReadout(true);}
+  redraw();return get();
+ }
+ function exportNotice(message,url,filename){
+  for(const hostId of ['tdOutdoorPanel','tdOutdoorToolbar','tdMobileDownload']){
+   const host=document.getElementById(hostId);if(!host)continue;
+   let notice=document.getElementById(hostId+'Download');
+   if(!notice){notice=document.createElement('div');notice.id=hostId+'Download';notice.setAttribute('role','status');notice.style.cssText='font:600 11px/1.45 Arial,sans-serif;padding:8px;color:#245844;max-width:220px';host.appendChild(notice);}
+   notice.replaceChildren(document.createTextNode(message));
+   if(url){const link=document.createElement('a');link.href=url;link.download=filename;link.textContent='Download PNG';link.style.cssText='display:block;color:#175847;text-decoration:underline;padding:5px 0;font-weight:700';notice.appendChild(link);}
+  }
+ }
+ function save(){
+  if(!enabled)open(mode);
+  try{
+   exportNotice('Preparing labelled PNG...');if(!gl)drawCpu();else draw();
+   if(!canvas.width||!canvas.height)throw Error('The model image is not ready. Please try again.');
+   const w=Math.max(900,canvas.width),h=Math.round(w*canvas.height/canvas.width),footer=174;
+   const out=document.createElement('canvas');out.width=w;out.height=h+footer;const c=out.getContext('2d');if(!c)throw Error('PNG export is unavailable in this browser.');
+   c.fillStyle='#e8eee7';c.fillRect(0,0,w,h);c.drawImage(canvas,0,0,w,h);
+   c.fillStyle='#153e35';c.fillRect(0,h,w,footer);c.fillStyle='#f5dfb5';c.font='bold 22px Arial';c.fillText('TD Ldt Rwanda - separate proposed extension',24,h+36);
+   c.fillStyle='#ffffff';c.font='bold 17px Arial';c.fillText('HOPE will not finance these additions.',24,h+68);
+   c.font='15px Arial';c.fillStyle='#d1e2d6';c.fillText('20 x 12 m garden pitch | Forest garden, birdhouses and outdoor classroom',24,h+98);
+   c.fillText('Football stays in the garden. Small forest growing pockets; selective tree removal proposed.',24,h+125);
+   c.fillText('Concept by TD Ldt Rwanda. Final locations and clearances to be checked on site.',24,h+150);
+   const filename='TD_Ldt_Rwanda_separate_extension_'+mode.replace(':','_')+'.png';
+   out.toBlob(blob=>{
+    try{
+     if(!blob)throw Error('PNG creation failed. Please try again.');
+     const previous=downloadUrl;downloadUrl=URL.createObjectURL(blob);
+     exportNotice('PNG ready. If it did not download, use this link:',downloadUrl,filename);
+     const link=document.createElement('a');link.download=filename;link.href=downloadUrl;link.style.display='none';document.body.appendChild(link);link.click();
+     // Retain the visible links; a second click also works when automatic downloads are blocked.
+     setTimeout(()=>{link.remove();if(previous)URL.revokeObjectURL(previous);},30000);
+    }catch(error){exportNotice('Could not create PNG: '+error.message);}
+   },'image/png');
+  }catch(error){exportNotice('Could not create PNG: '+error.message);}
+  return get();
+ }
+
+ window.hopeTDOutdoor=Object.freeze({get,open,close,clean,save,setView:pose,subscribe(fn){listeners.add(fn);return()=>listeners.delete(fn);}});
+})();
+
 })();</script>
 <script defer src="assets/hope-sun-shadow-fallback-v124.js"></script>
+<script defer src="assets/hope-cpu-visibility-v126.js"></script>
 <script defer src="assets/hope-cpu-depth-v124.js"></script>
 <script defer src="assets/hope-photo-building-details.js"></script>
 <script defer src="assets/hope-photo-exterior-bands.js"></script>
@@ -14898,11 +14976,11 @@ window.hopeViewBridge={
 <script defer src="assets/hope-photo-review-v121.js"></script>
 <script defer src="assets/hope-geo-reference.js"></script>
 <script defer src="assets/hope-solar-math.js"></script>
-<script defer src="assets/hope-sun-simulation.js"></script>
+<script defer src="assets/hope-sun-simulation-v126.js"></script>
 <script defer src="assets/hope-simulation-sessions.js"></script>
-<script defer src="assets/hope-construction-timeline-v121.js"></script>
-<script defer src="assets/hope-evacuation-v124.js"></script>
-<script defer src="assets/hope-living-school-v124.js"></script>
+<script defer src="assets/hope-construction-timeline-v127.js"></script>
+<script defer src="assets/hope-evacuation-v129.js"></script>
+<script defer src="assets/hope-living-school-v129.js"></script>
 <script defer src="assets/hope-airflow-co2-v124.js"></script>
 <script defer src="assets/hope-project-data-v121.js"></script>
 <script defer src="assets/hope-support-school-v121.js"></script>
@@ -14910,18 +14988,22 @@ window.hopeViewBridge={
 <script defer src="assets/hope-simulation-design.js"></script>
 <link rel="stylesheet" href="assets/hope-construction-stages.css">
 <link rel="stylesheet" href="assets/hope-environment-visuals.css">
-<link rel="stylesheet" href="assets/hope-simulation-experience-mobile-v122.css">
+<link rel="stylesheet" href="assets/hope-simulation-experience-mobile-v126.css">
 <script defer src="assets/hope-environment-visuals-v121.js"></script>
-<script defer src="assets/hope-simulation-experience-mobile-v122.js"></script>
+<script defer src="assets/hope-simulation-experience-mobile-v129.js"></script>
 <link rel="stylesheet" href="assets/hope-light-quick-controls-v124.css">
 <script defer src="assets/hope-light-quick-controls-v124.js"></script>
-<link rel="stylesheet" href="assets/hope-model-price-labels.css">
-<script defer src="assets/hope-model-price-labels.js"></script>
+<link rel="stylesheet" href="assets/hope-model-price-labels-v127.css">
+<script defer src="assets/hope-model-price-labels-v127.js"></script>
 <link rel="stylesheet" href="assets/hope-adaptive-quality.css">
 <script defer src="assets/hope-adaptive-quality.js"></script>
 <script defer src="assets/hope-share-view-v124.js"></script>
 <link rel="stylesheet" href="assets/hope-project-backup.css">
 <script defer src="assets/hope-project-backup.js"></script>
-<link rel="stylesheet" href="assets/hope-photo-layout-v124.css">
-<script defer src="assets/hope-photo-layout-v124.js"></script>
+<link rel="stylesheet" href="assets/hope-photo-layout-v126.css">
+<script defer src="assets/hope-photo-layout-v126.js"></script>
+<link rel="stylesheet" href="assets/hope-td-outdoor.css?rev=phone-focus-1">
+<script defer src="assets/hope-td-outdoor-vegetation.js?rev=phone-focus-1"></script>
+<script defer src="assets/hope-td-outdoor-geometry.js?rev=phone-focus-1"></script>
+<script defer src="assets/hope-td-outdoor.js?rev=phone-focus-1"></script>
 </body></html>
