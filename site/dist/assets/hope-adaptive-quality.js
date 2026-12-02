@@ -40,7 +40,11 @@ if(left&&!el('hopeQualityMode')){
  // Everyday views and navigation remain visible; specialist views stay a click away.
  const advanced=doc.createElement('details');advanced.id='hopeExploreAdvanced';advanced.className='hope-explore-advanced';const summary=doc.createElement('summary');summary.textContent='More views & display options';advanced.appendChild(summary);const specialist=doc.createElement('div');specialist.className='hope-detail-views';const basic=new Set(['overview','extension','courtyard','plan','photoRegistered']);for(const button of Array.from(left.querySelectorAll('.views [data-camera]')))if(!basic.has(button.dataset.camera))specialist.appendChild(button);if(specialist.childElementCount)advanced.appendChild(specialist);const review=left.querySelector('.v11-review');if(review)advanced.appendChild(review);const tree=el('treeShowAll')?.closest('[role="group"]');if(tree&&left.contains(tree)){const heading=tree.previousElementSibling;if(heading?.classList.contains('small-title'))advanced.appendChild(heading);advanced.appendChild(tree);}const before=el('navBar');if(before&&before.parentElement===left)left.insertBefore(advanced,before);else left.appendChild(advanced);
 }
-let preference=root.hopeRenderPreference||'low';try{const stored=root.localStorage?.getItem(storageKey);if(modes.includes(stored))preference=stored;}catch(e){}
+// Prefer the Fast preset on constrained connections unless the visitor explicitly saved another choice.
+const connection=root.navigator?.connection||root.navigator?.mozConnection||root.navigator?.webkitConnection;
+const lowDataConnection=!!(connection&&(connection.saveData||['slow-2g','2g','3g'].includes(connection.effectiveType)));
+let preference=lowDataConnection?'low':root.hopeRenderPreference||'low';
+try{const stored=root.localStorage?.getItem(storageKey);if(modes.includes(stored))preference=stored;}catch(e){}
 controller.select(preference,root.performance?.now?.()||0);apply();
 doc.addEventListener('visibilitychange',()=>controller.setVisible(!doc.hidden));controller.setVisible(!doc.hidden);
 root.hopeAdaptiveQuality={choose,get:controller.get,recordFrame(ms,now){if(!applying)controller.sample(ms,now);}};
