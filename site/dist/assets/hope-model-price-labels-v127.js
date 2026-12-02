@@ -18,6 +18,7 @@ function rect(id){const element=doc.getElementById(id);if(!element||element.hidd
 function showInclusions(){
  const panel=doc.getElementById('hopeSupportPanel'),details=doc.getElementById('hopeSupportInclusions');if(!panel||panel.hidden||!details)return;
  // Forward the existing control actions so their labels and mobile state stay in sync.
+ if(doc.body.classList.contains('hopePhoneSim'))doc.getElementById('hopePhoneDock')?.querySelector('[data-sheet="expanded"]')?.click();
  if(panel.classList.contains('simMobileMinimized'))panel.querySelector('.simMinimizedReturn')?.click();
  if(panel.classList.contains('simMobileCollapsed'))panel.querySelector('.simMobileToggle')?.click();
  details.open=true;details.querySelector('summary')?.focus?.({preventScroll:true});
@@ -26,10 +27,13 @@ function showInclusions(){
 function update(){
  const points=root.hopeSupportScene?.projectPriceLabels?.()||[],panel=doc.getElementById('hopeSupportPanel');
  if(!points.length||!panel||panel.hidden){node.hidden=true;return;}
- const area=freeArea({w:root.innerWidth,h:root.innerHeight},rect('main'),rect('hopeSupportPanel'),rect('hopeSimSceneCaption'));
+ const phone=doc.body.classList.contains('hopePhoneSim');
+ if(phone&&doc.body.dataset.hopePhoneSheet!=='model'){node.hidden=true;return;}
+ const model=rect('main'),canvas=phone?rect('view'):null;
+ const area=freeArea({w:root.innerWidth,h:root.innerHeight},canvas||model,rect('hopeSupportPanel'),rect('hopeSimSceneCaption'));
  if(!area){node.hidden=true;return;}
  // Choose an actual highlighted room visible from this camera, not a fixed CL01 anchor.
- const center={x:(area.left+area.right)/2,y:(area.top+area.bottom)/2},candidates=points.filter(p=>p.z>=.1&&Number.isFinite(p.x)&&Number.isFinite(p.y));
+ const center={x:(area.left+area.right)/2,y:(area.top+area.bottom)/2},candidates=points.filter(p=>p.z>=.1&&Number.isFinite(p.x)&&Number.isFinite(p.y)).map(p=>canvas?{...p,x:p.x+canvas.left,y:p.y+canvas.top}:p);
  const p=candidates.sort((a,b)=>Math.hypot(a.x-center.x,a.y-center.y)-Math.hypot(b.x-center.x,b.y-center.y))[0];
  if(!p){node.hidden=true;return;}
  const item=root.hopeSupportSchool?.selection?.(),value=item?[item.price,item.label,item.quantityText]:['Price to confirm','Project scope',''];
@@ -45,5 +49,5 @@ function update(){
  node.style.left=x+'px';node.style.top=y+'px';
 }
 const supportPanel=doc.getElementById('hopeSupportPanel');if(supportPanel){new MutationObserver(update).observe(supportPanel,{attributes:true,attributeFilter:['hidden','class'],subtree:true,childList:true});if(root.ResizeObserver)new root.ResizeObserver(update).observe(supportPanel);}
-root.addEventListener('resize',update);root.hopeModelPriceLabels={update,showInclusions};
+root.addEventListener('resize',update);root.addEventListener('hope-phone-viewport',update);root.hopeModelPriceLabels={update,showInclusions};
 })(typeof window!=='undefined'?window:globalThis);

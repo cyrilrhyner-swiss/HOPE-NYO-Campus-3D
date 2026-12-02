@@ -1,0 +1,143 @@
+/* Shared phone workspace. Layout is enabled only while an actual simulation panel is open. */
+.hopePhoneChrome {display:none}
+body.hopePhoneSim {
+  --hope-phone-top:60px;
+  --hope-phone-dock:69px;
+  --hope-phone-keyboard:0px;
+  --hope-phone-side:clamp(265px,40vw,350px);
+  --hope-phone-paper:#fafaf5;
+  --hope-phone-forest:#174e3e;
+  --hope-phone-divider:#d7dfd4;
+  overscroll-behavior:none;
+}
+body.hopePhoneSim :is(#hopeSimpleHeader,#hopeQuickControls,#hopeSimpleToolbar,#hopeSimSceneCaption,#hopeSimpleLegacyClose) {display:none!important}
+body.hopePhoneSim .hopePhoneChrome {
+  box-sizing:border-box; color:var(--hope-phone-forest); font:500 14px/1.35 system-ui,sans-serif;
+  -webkit-tap-highlight-color:transparent;
+}
+body.hopePhoneSim .hopePhoneChrome * {box-sizing:border-box}
+body.hopePhoneSim .hopePhoneChrome[hidden], body.hopePhoneSim .hopePhoneChrome [hidden] {display:none!important}
+body.hopePhoneSim .hopePhoneChrome button {
+  display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px;
+  margin:0; padding:6px; border:0; border-radius:10px; background:transparent; color:inherit;
+  font:inherit; letter-spacing:0; box-shadow:none; touch-action:manipulation; cursor:pointer;
+}
+body.hopePhoneSim .hopePhoneChrome button:active {background:#dfe9dc}
+body.hopePhoneSim .hopePhoneChrome :is(button,select):focus-visible {outline:3px solid #9b722b;outline-offset:-3px}
+body.hopePhoneSim .hopePhoneChrome svg {width:21px;height:21px;flex:none}
+body.hopePhoneSim #hopePhoneHeader {
+  display:flex; align-items:center; gap:3px; position:fixed; z-index:305; inset:0 0 auto; height:auto; min-height:0; box-shadow:none;
+  padding:calc(7px + env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) 7px max(10px,env(safe-area-inset-left,0px));
+  border:0; border-bottom:1px solid var(--hope-phone-divider); background:var(--hope-phone-paper);
+}
+body.hopePhoneSim #hopePhoneHeader .hopePhoneTitle {flex:1; min-width:0; padding:0 3px}
+body.hopePhoneSim #hopePhoneHeader .hopePhoneTitle>span {display:block; color:#567060;font-size:10px;font-weight:650;line-height:1.3;letter-spacing:.04em}
+body.hopePhoneSim #hopePhoneHeader h2 {margin:1px 0 0;color:#163e31;font:700 clamp(16px,4.7vw,21px)/1.16 system-ui;letter-spacing:-.035em;overflow-wrap:anywhere}
+body.hopePhoneSim #hopePhoneHeader h2:focus {outline:0}
+body.hopePhoneSim #hopePhoneHeader button {flex:none;width:44px;height:44px}
+body.hopePhoneSim #hopePhoneHeader [data-nav="camera"] {background:#edf2e9}
+body.hopePhoneSim #hopePhoneHeader [data-nav="camera"][aria-expanded="true"] {background:#d8e8d6}
+body.hopePhoneSim #hopePhoneCamera {
+  display:block; position:fixed; z-index:315; right:max(8px,env(safe-area-inset-right,0px)); top:calc(var(--hope-phone-top) + 5px);
+  width:min(282px,calc(100% - 16px)); max-height:calc(100dvh - var(--hope-phone-top) - var(--hope-phone-keyboard) - 8px);
+  overflow:auto; overscroll-behavior:contain; padding:14px; border:1px solid var(--hope-phone-divider);
+  border-radius:14px; box-shadow:0 12px 36px #163e312a; background:var(--hope-phone-paper);
+}
+body.hopePhoneSim #hopePhoneCamera h3 {margin:0 0 8px; font:700 16px/1.3 system-ui; color:inherit}
+body.hopePhoneSim .hopePhoneCameraRow {display:grid;grid-template-columns:1fr 1fr;gap:6px}
+body.hopePhoneSim #hopePhoneCamera :is(button,select) {background:white;border:1px solid #cedbce;color:#244b3a;font-weight:650}
+body.hopePhoneSim #hopePhoneCamera button[aria-pressed="true"] {background:#e0eddd;border-color:#8caa90}
+body.hopePhoneSim #hopePhoneCamera p {color:#50675a;font-size:12px; margin:7px 0 11px}
+body.hopePhoneSim #hopePhoneCamera label {display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px}
+body.hopePhoneSim #hopePhoneCamera select {min-height:44px; min-width:0; padding:4px 7px; border-radius:8px;font-size:16px}
+body.hopePhoneSim #hopePhoneCamera [data-share] {width:100%;margin-top:12px;background:#235e47;border-color:#235e47;color:#fff}
+body.hopePhoneSim #hopeSharePanel {
+  z-index:320!important; top:calc(var(--hope-phone-top) + 5px)!important; left:auto!important; right:max(8px,env(safe-area-inset-right,0px))!important;
+  width:min(350px,calc(100% - 16px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)))!important;
+  max-height:calc(100dvh - var(--hope-phone-top) - var(--hope-phone-keyboard) - 12px); overflow:auto; overscroll-behavior:contain;
+}
+body.hopePhoneSim #hopeSharePanel :is(button,input) {min-height:44px}
+body.hopePhoneSim #hopeSharePanel input {font-size:16px}
+body.hopePhoneSim #hopeFeatureStatus {z-index:325!important}
+body.hopePhoneSim #hopePhoneDock {
+  display:flex; position:fixed; z-index:302; inset:auto 0 var(--hope-phone-keyboard);
+  align-items:stretch; gap:3px; padding:6px max(8px,env(safe-area-inset-right,0px)) max(6px,env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));
+  border:0; border-top:1px solid var(--hope-phone-divider); background:var(--hope-phone-paper);
+}
+body.hopePhoneSim #hopePhoneDock button {
+  flex:1; flex-direction:column; gap:2px; min-width:0; min-height:49px; padding:4px 2px;
+  color:#55695f; font-size:11px; font-weight:630; line-height:1.17; white-space:normal; text-align:center;
+}
+body.hopePhoneSim #hopePhoneDock svg {width:20px;height:20px}
+body.hopePhoneSim #hopePhoneDock [aria-pressed="true"] {color:#194e38;background:#e4eddc}
+body.hopePhoneSim #hopePhoneDock [data-nav="play"] {margin-left:4px;background:#215d46;color:white}
+body.hopePhoneSim #hopePhoneDock [data-nav="play"]:active {background:#184631}
+body.hopePhoneSim #hopePhoneDock [data-nav="play"]:disabled {background:#dce4da;color:#597060;cursor:default}
+
+body.hopePhoneSim[data-hope-phone-sheet] :is(#hopeSunPanel,#hopeEvacPanel,#hopeAirPanel,#hopeConstructionPanel,#hopeLivingPanel,#hopeSupportPanel,#hopeRainPanel,#hopeLightPanel).hopeSimPanel[data-hope-phone-active] {
+  position:fixed!important; z-index:301!important; display:block; box-sizing:border-box;
+  inset:auto 0 calc(var(--hope-phone-dock) + var(--hope-phone-keyboard))!important;
+  width:auto!important; min-width:0!important; max-width:none!important; height:auto!important; min-height:0!important;
+  max-height:min(37dvh,248px,calc(100dvh - var(--hope-phone-top) - var(--hope-phone-dock) - var(--hope-phone-keyboard) - 6px))!important;
+  margin:0!important; padding:11px max(14px,env(safe-area-inset-right,0px)) 10px max(14px,env(safe-area-inset-left,0px))!important;
+  border:0!important; border-top:1px solid #cbd6c9!important; border-radius:15px 15px 0 0!important;
+  background:var(--hope-phone-paper)!important; box-shadow:0 -3px 15px #183d3312!important;
+  overflow-x:hidden!important; overflow-y:auto!important; overscroll-behavior:contain; scroll-padding:10px;
+  scrollbar-width:thin; text-align:left; transform:none!important; -webkit-overflow-scrolling:touch;
+}
+body.hopePhoneSim[data-hope-phone-sheet="expanded"] :is(#hopeSunPanel,#hopeEvacPanel,#hopeAirPanel,#hopeConstructionPanel,#hopeLivingPanel,#hopeSupportPanel,#hopeRainPanel,#hopeLightPanel).hopeSimPanel[data-hope-phone-active] {
+  height:min(65dvh,calc(100dvh - var(--hope-phone-top) - var(--hope-phone-dock) - var(--hope-phone-keyboard) - 12px))!important;
+  max-height:none!important;
+}
+body.hopePhoneSim[data-hope-phone-sheet="model"] :is(#hopeSunPanel,#hopeEvacPanel,#hopeAirPanel,#hopeConstructionPanel,#hopeLivingPanel,#hopeSupportPanel,#hopeRainPanel,#hopeLightPanel).hopeSimPanel[data-hope-phone-active] {display:none!important}
+body.hopePhoneSim[data-hope-phone-sheet] :is(#hopeSunPanel,#hopeEvacPanel,#hopeAirPanel,#hopeConstructionPanel,#hopeLivingPanel,#hopeSupportPanel,#hopeRainPanel,#hopeLightPanel).hopeSimPanel[data-hope-phone-active] > :is(.simHeader,.simHubHero,.simHubNote,.simMinimizedPlayback,.simMinimizedReturn) {display:none!important}
+body.hopePhoneSim[data-hope-phone-sheet="quick"] :is(#hopeSunPanel,#hopeEvacPanel,#hopeAirPanel,#hopeConstructionPanel,#hopeLivingPanel,#hopeSupportPanel,#hopeRainPanel,#hopeLightPanel).hopeSimPanel[data-hope-phone-active] > :not(.hopePhoneQuickControls) {display:none!important}
+body.hopePhoneSim[data-hope-phone-sheet="quick"] [data-hope-phone-active] > .hopePhoneQuickControls {display:block}
+body.hopePhoneSim[data-hope-phone-sheet="expanded"] [data-hope-phone-active] > .hopePhoneQuickControls:not([data-hope-phone-keep]) {display:none!important}
+body.hopePhoneSim[data-hope-phone-sheet="expanded"] [data-hope-phone-active] :is(button,select,a,summary) {touch-action:manipulation}
+body.hopePhoneSim[data-hope-phone-sheet="expanded"] :is(#hopeSunPanel,#hopeEvacPanel,#hopeAirPanel,#hopeConstructionPanel,#hopeLivingPanel,#hopeSupportPanel,#hopeRainPanel,#hopeLightPanel)[data-hope-phone-active] :is(button,select,summary,input[type="number"],input[type="date"],input[type="range"],.supportLink) {min-height:44px!important}
+body.hopePhoneSim[data-hope-phone-sheet="expanded"] [data-hope-phone-active] :is(input[type="number"],input[type="text"],input[type="date"],select) {font-size:16px!important; min-width:0}
+body.hopePhoneSim[data-hope-phone-sheet="expanded"] [data-hope-phone-active] :is(.simPlayback,.sunRow) {max-width:100%;flex-wrap:wrap}
+body.hopePhoneSim[data-hope-phone-sheet="expanded"] [data-hope-phone-active] button {overflow-wrap:break-word;white-space:normal}
+body.hopePhoneSim[data-hope-phone-sheet="expanded"] [data-hope-phone-active] label:has(input[type="checkbox"]) {display:flex;align-items:center;min-height:44px}
+body.hopePhoneSim[data-hope-phone-sheet="expanded"] [data-hope-phone-active] :is(#hopeAirPlay,#hopeEvacPlay,#hopeConstructionPlay,#hopeLivingPlay,#hopeSunPlay,[data-act="pause"]) {display:none!important}
+body.hopePhoneSim[data-hope-phone-sheet="expanded"] [data-hope-phone-active] :is(.simMobileScenario,#hopeAirLessonCard,#hopeRainBar,#hopeRainProgress,[data-rain-total],[data-rain-week-summary]) {display:block}
+body.hopePhoneSim[data-hope-phone-sheet="expanded"] #hopeSunPanel[data-hope-phone-active] > :not(#hopeSolarControls) {display:none!important}
+body.hopePhoneSim[data-hope-phone-sheet="expanded"] #hopeSunPanel[data-hope-phone-active] #hopeSolarControls {margin:0;display:block}
+body.hopePhoneSim[data-hope-phone-sheet="expanded"] #hopeSunPanel[data-hope-phone-active] #hopeSolarControls>summary {display:none}
+body.hopePhoneSim[data-hope-phone-sheet="hub"] #hopeSunPanel.hopeSimPanel[data-hope-phone-active] {
+  top:var(--hope-phone-top)!important; bottom:var(--hope-phone-keyboard)!important; max-height:none!important; border:0!important; border-radius:0!important;
+  padding:18px max(16px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))!important;
+  background:#f0f3eb!important;box-shadow:none!important;
+}
+body.hopePhoneSim[data-hope-phone-sheet="hub"] #hopeSunPanel.hopeSimPanel[data-hope-phone-active] > :not(.simTileGrid) {display:none!important}
+body.hopePhoneSim[data-hope-phone-sheet="hub"] #hopeSunPanel.hopeSimPanel .simTileGrid {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-width:680px;margin:0 auto}
+body.hopePhoneSim[data-hope-phone-sheet="hub"] #hopeSunPanel.hopeSimPanel .simTile {
+  min-width:0; min-height:112px; padding:12px; border:1px solid #d6e1d4; border-radius:13px; background:#fff; color:#1d4739;
+}
+body.hopePhoneSim[data-hope-phone-sheet="hub"] #hopeSunPanel .simTileIcon {width:32px;height:32px;margin-bottom:8px;border-radius:9px}
+body.hopePhoneSim[data-hope-phone-sheet="hub"] #hopeSunPanel .simTileIcon svg {width:21px;height:21px}
+body.hopePhoneSim[data-hope-phone-sheet="hub"] #hopeSunPanel .simTileTitle {font-size:15px;line-height:1.25;letter-spacing:-.035em}
+body.hopePhoneSim[data-hope-phone-sheet="hub"] #hopeSunPanel .simTileDescription {font-size:12px;line-height:1.3;color:#59715f}
+body.hopePhoneSim[data-hope-phone-sheet="hub"] #hopeSunPanel .simTileArrow {right:11px;top:10px}
+@media (orientation:landscape) and (min-width:560px) and (max-height:520px) {
+  body.hopePhoneSim #hopePhoneHeader {padding-top:max(3px,env(safe-area-inset-top,0px));padding-bottom:3px}
+  body.hopePhoneSim #hopePhoneHeader h2 {font-size:17px}
+  body.hopePhoneSim[data-hope-phone-sheet]:not([data-hope-phone-sheet="hub"]):not([data-hope-phone-sheet="model"]) :is(#hopeSunPanel,#hopeEvacPanel,#hopeAirPanel,#hopeConstructionPanel,#hopeLivingPanel,#hopeSupportPanel,#hopeRainPanel,#hopeLightPanel).hopeSimPanel[data-hope-phone-active] {
+    top:var(--hope-phone-top)!important; left:auto!important; width:var(--hope-phone-side)!important; height:auto!important; max-height:none!important;
+    padding:12px max(10px,env(safe-area-inset-right,0px)) 15px 12px!important; border:0!important; border-left:1px solid var(--hope-phone-divider)!important; border-radius:0!important;
+  }
+  body.hopePhoneSim:not([data-hope-phone-sheet="model"]) #hopePhoneDock {left:auto;width:var(--hope-phone-side);border-left:1px solid var(--hope-phone-divider)}
+  body.hopePhoneSim[data-hope-phone-sheet="model"] #hopePhoneDock {padding-top:3px; padding-bottom:max(3px,env(safe-area-inset-bottom,0px))}
+  body.hopePhoneSim #hopePhoneDock button {min-height:44px}
+  body.hopePhoneSim[data-hope-phone-sheet="hub"] #hopeSunPanel.hopeSimPanel .simTileGrid {grid-template-columns:repeat(4,minmax(0,1fr));max-width:900px}
+}
+@media (max-width:350px) {
+  body.hopePhoneSim #hopePhoneHeader {gap:0;padding-left:max(4px,env(safe-area-inset-left,0px));padding-right:max(4px,env(safe-area-inset-right,0px))}
+  body.hopePhoneSim[data-hope-phone-sheet="hub"] #hopeSunPanel.hopeSimPanel .simTile {padding:10px;min-height:104px}
+}
+
+/* iOS zooms the whole workspace when a smaller native form field receives focus. */
+@supports (-webkit-touch-callout:none) {
+  body.hopePhoneSim[data-hope-phone-sheet="quick"] [data-hope-phone-active] :is(select,input[type="date"],input[type="text"],input[type="number"]) {font-size:16px!important}
+}

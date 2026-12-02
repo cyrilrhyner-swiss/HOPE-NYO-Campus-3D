@@ -133,9 +133,75 @@ function surface(f,options,w,h,materials){
  return {u,v,periodU,periodV,tw,th,data:tile.levels[level],grid,strength:m===15?.009:metal?.035:1};
 }
 
+// Soften only the corners of single-sampled diagonal steps. The color and
+// depth arrays are separate: transparent surfaces and fine lines still test
+// against the original, unfiltered opaque geometry.
+function softenDiagonalSteps(image,depth,w,h,pixels){
+ if(!pixels||w<5||h<5)return;
+ const data=image.data,stride=w*4,abs=Math.abs;
+ const luminance=i=>data[i]+2*data[i+1]+data[i+2];
+ const alike=(a,b)=>abs(data[a]-data[b])<=28&&abs(data[a+1]-data[b+1])<=28&&abs(data[a+2]-data[b+2])<=28;
+ // Keep two rows pending while neighboring pixels still need their original colors.
+ // Keep sparse corrections, instead of duplicating and filtering the image.
+ const corrections=Array.from({length:3},()=>({indices:new Int32Array(w),colors:new Uint32Array(w),count:0}));
+ const rgba=new Uint8ClampedArray(4),packed=new Uint32Array(rgba.buffer);
+ rgba[3]=255;
+ function apply(row){
+  for(let i=0;i<row.count;i++)pixels[row.indices[i]]=row.colors[i];
+  row.count=0;
+ }
+ for(let y=2;y<h-2;y++){
+  const slot=y%3,row=corrections[slot];
+  for(let index=y*w+2,end=(y+1)*w-2;index<end;index++){
+   // Pixels in the same 5-bit-wide channel bins cannot clear the contrast threshold.
+   if(!((pixels[index-1]^pixels[index+1])&0xe0e0e0)||!((pixels[index-w]^pixels[index+w])&0xe0e0e0))continue;
+   if(!depth[index]&&!depth[index-1]&&!depth[index+1])continue;
+   const c=index*4,l=c-4,r=c+4,n=c-stride,s=c+stride;
+   const left=luminance(l),right=luminance(r);
+   if(abs(left-right)<180)continue;
+   const north=luminance(n),south=luminance(s);
+   if(abs(north-south)<180)continue;
+   const center=luminance(c);
+   const dx=abs(left-center)<abs(right-center)?-4:4;
+   const dy=abs(north-center)<abs(south-center)?-stride:stride;
+   const edge=c-dx,other=c-dy;
+   if(data[c+3]!==255||data[edge+3]!==255||data[other+3]!==255)continue;
+   if(!alike(c,c+dx)||!alike(c,c+dy)||!alike(edge,other))continue;
+   // A two-pixel diagonal stripe has no solid interior behind the corner.
+   // A square corner has neither adjacent continuation along its diagonal.
+   if(!alike(c,c+dx+dy)||!alike(edge,c-dx-dy))continue;
+   if(!alike(edge,c-2*dx-dy)&&!alike(edge,c-dx-2*dy))continue;
+   if(!alike(c,c+2*dx+dy)&&!alike(c,c+dx+2*dy))continue;
+   const continuations=Number(alike(c,c-dx+dy))+Number(alike(c,c+dx-dy));
+   if(!continuations)continue;
+   const fraction=continuations===2?.20:.14;
+   for(let ch=0;ch<3;ch++)
+    rgba[ch]=data[c+ch]+((data[edge+ch]+data[other+ch])*.5-data[c+ch])*fraction;
+   row.indices[row.count]=index;row.colors[row.count++]=packed[0];
+  }
+  apply(corrections[(slot+1)%3]);
+ }
+ for(const row of corrections)apply(row);
+}
+const depthByContext=new WeakMap();
+function frameDepth(ctx,size,reuse){
+ if(!reuse)return new Float32Array(size);
+ let depth=depthByContext.get(ctx);
+ if(depth?.length===size)depth.fill(0);
+ else{depth=new Float32Array(size);depthByContext.set(ctx,depth);}
+ return depth;
+}
 function render(ctx,w,h,sw,sh,faces,alpha,color,options){
- const image=ctx.getImageData(0,0,w,h),data=image.data,depth=new Float32Array(w*h),sx=w/sw,sy=h/sh,opaque=[],trans=[],opacity=new Map(),materials=new Map(),pixels=data.byteOffset%4===0?new Uint32Array(data.buffer,data.byteOffset,w*h):null,rgba=new Uint8ClampedArray(4),packed=new Uint32Array(rgba.buffer);rgba[3]=255;
- for(const f of faces){let a=opacity.get(f[7]);if(a===undefined){a=alpha(f[7],true);opacity.set(f[7],a);}if(!(a>0)||!Number.isFinite(f[15]+f[16]+f[17]))continue;(a>=.999?opaque:trans).push([f,a]);}
+ const image=ctx.getImageData(0,0,w,h),data=image.data,depth=frameDepth(ctx,w*h,options?.reuseDepth),sx=w/sw,sy=h/sh,trans=[],opacity=new Map(),materials=new Map(),pixels=data.byteOffset%4===0?new Uint32Array(data.buffer,data.byteOffset,w*h):null,rgba=new Uint8ClampedArray(4),packed=new Uint32Array(rgba.buffer);rgba[3]=255;
+ const buckets=Array.from({length:64},()=>[]);
+ for(const f of faces){
+  let a=opacity.get(f[7]);if(a===undefined){a=alpha(f[7],true);opacity.set(f[7],a);}
+  if(!(a>0)||!Number.isFinite(f[15]+f[16]+f[17]))continue;
+  const entry=[f,a];
+  if(a<.999){trans.push(entry);continue;}
+  const near=Math.min(f[15],f[16],f[17]);
+  buckets[Math.max(0,Math.min(63,Math.floor(near*2)))].push(entry);
+ }
  const pattern=/[\d.]+/g,fast=prepareFastClay(options,w,h);
  // One row per contrast level, shared by all soffit triangles of the same
  // colour in this frame. Packed colours avoid four float conversions per pixel.
@@ -314,21 +380,59 @@ function render(ctx,w,h,sw,sh,faces,alpha,color,options){
  }
  // Near-first buckets make hidden fragments cheap while per-pixel depth
  // still determines the result for intersecting opaque triangles.
- const buckets=Array.from({length:64},()=>[]);for(const e of opaque){const f=e[0],near=Math.min(f[15],f[16],f[17]);buckets[Math.max(0,Math.min(63,Math.floor(near*2)))].push(e);}
- for(const bucket of buckets)for(const e of bucket)triangle(e,true);
- trans.sort((a,b)=>b[0][0]-a[0][0]);for(const f of trans)triangle(f,false);
+ // Sort within each bucket to preserve the painter's established tie order
+ // for coplanar geometry. A single pass is enough to partition all the faces.
+ const farFirst=(a,b)=>b[0][0]-a[0][0];
+ for(const bucket of buckets){
+  if(bucket.length>1)bucket.sort(farFirst);
+  for(const e of bucket)triangle(e,true);
+ }
+ if(options?.fast)softenDiagonalSteps(image,depth,w,h,pixels);
+ trans.sort(farFirst);for(const f of trans)triangle(f,false);
  if(!options?.deferImage)ctx.putImageData(image,0,0);
  return {depth,image,w,h,sx,sy};
 }
-// Mesh lines are depth-tested against the same opaque surface buffer.
+// Integrate the line's width across adjacent pixels. Thin fence wires, CAD
+// edges and door frames can cross a pixel gradually during camera movement.
 function line(state,image,p,q,color,width){
- if(!p||!q||p.z<.16||q.z<.16)return;const {depth,w,h,sx,sy}=state,dat=image.data;
- const x0=p.x*sx,y0=p.y*sy,x1=q.x*sx,y1=q.y*sy,dx=x1-x0,dy=y1-y0;if(!Number.isFinite(dx+dy))return;
- // Clip projected lines to the viewport before stepping; interpolate inverse
- // depth in screen space so very distant endpoints do not hide a visible span.
- let lo=0,hi=1;for(const [a,b] of [[-dx,x0],[dx,w-1-x0],[-dy,y0],[dy,h-1-y0]]){if(Math.abs(a)<1e-12){if(b<0)return;continue;}const t=b/a;if(a<0)lo=Math.max(lo,t);else hi=Math.min(hi,t);if(lo>hi)return;}
- const steps=Math.ceil(Math.max(Math.abs(dx*(hi-lo)),Math.abs(dy*(hi-lo)))),r=Math.max(0,Math.floor(width*Math.max(sx,sy)/2)),c=color.map(Math.round),z0=1/p.z,z1=1/q.z;
- for(let i=0;i<=steps;i++){const t=lo+(hi-lo)*(steps?i/steps:0),x=Math.round(x0+dx*t),y=Math.round(y0+dy*t),z=z0+(z1-z0)*t;for(let oy=-r;oy<=r;oy++)for(let ox=-r;ox<=r;ox++){const xx=x+ox,yy=y+oy;if(xx<0||yy<0||xx>=w||yy>=h)continue;const d=yy*w+xx;if(z<depth[d]-1e-5)continue;const j=d*4;dat[j]=c[0];dat[j+1]=c[1];dat[j+2]=c[2];dat[j+3]=255;}}
+ if(!p||!q||p.z<.16||q.z<.16||!(width>0))return;
+ const {depth,w,h,sx,sy}=state,dat=image.data;
+ const x0=p.x*sx,y0=p.y*sy,x1=q.x*sx,y1=q.y*sy,dx=x1-x0,dy=y1-y0;
+ if(!Number.isFinite(dx+dy))return;
+ const horizontal=Math.abs(dx)>=Math.abs(dy);
+ const along0=horizontal?x0:y0,along1=horizontal?x1:y1,across0=horizontal?y0:x0,across1=horizontal?y1:x1;
+ const from=Math.min(along0,along1),to=Math.max(along0,along1);
+ const first=Math.max(0,Math.floor(from)),last=Math.min((horizontal?w:h)-1,Math.ceil(to));
+ if(first>last)return;
+ const dAlong=along1-along0,dAcross=across1-across0;
+ const slope=dAlong?dAcross/dAlong:0,half=width*Math.max(sx,sy)*Math.sqrt(1+slope*slope)/2;
+ const acrossLimit=(horizontal?h:w)-1;
+ if(Math.max(across0,across1)+half<-.5||Math.min(across0,across1)-half>acrossLimit+.5)return;
+ const near=1/p.z,depthStep=1/q.z-near;
+ const red=Math.round(color[0]),green=Math.round(color[1]),blue=Math.round(color[2]);
+ for(let along=first;along<=last;along++){
+  const cap=Math.min(along+.5,to+.5)-Math.max(along-.5,from-.5);
+  const t=dAlong?Math.max(0,Math.min(1,(along-along0)/dAlong)):0;
+  const across=across0+t*dAcross,z=near+t*depthStep,low=across-half,high=across+half;
+  const start=Math.max(0,Math.floor(low+.5)),end=Math.min(acrossLimit,Math.ceil(high-.5));
+  for(let row=start;row<=end;row++){
+   const index=horizontal?row*w+along:along*w+row;
+   if(z<depth[index]-1e-5)continue;
+   const cover=cap*(Math.min(high,row+.5)-Math.max(low,row-.5));
+   if(cover<=0)continue;
+   const j=index*4;
+   if(cover>=1){dat[j]=red;dat[j+1]=green;dat[j+2]=blue;dat[j+3]=255;continue;}
+   if(dat[j+3]===255){
+    dat[j]+=(red-dat[j])*cover;dat[j+1]+=(green-dat[j+1])*cover;dat[j+2]+=(blue-dat[j+2])*cover;
+    continue;
+   }
+   const oldAlpha=dat[j+3]/255*(1-cover),alpha=cover+oldAlpha;
+   dat[j]=(red*cover+dat[j]*oldAlpha)/alpha;
+   dat[j+1]=(green*cover+dat[j+1]*oldAlpha)/alpha;
+   dat[j+2]=(blue*cover+dat[j+2]*oldAlpha)/alpha;
+   dat[j+3]=255*alpha;
+  }
+ }
 }
 root.HopeCpuDepth={render,line};
 registerFastClay(root.hopePhotoCorrectionScene);

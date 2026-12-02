@@ -3,6 +3,13 @@
 (function(root){'use strict';
  const doc=root.document;if(!doc||root.hopeProgressiveLoading)return;
  const el=id=>doc.getElementById(id);
+ // Let the active phone overlay handle Escape before the individual simulation hotkeys.
+ root.addEventListener('keydown',event=>{
+  if(event.key!=='Escape'||!doc.body?.classList.contains('hopePhoneSim'))return;
+  if(!root.dispatchEvent(new Event('hope:phone-escape',{cancelable:true}))){
+   event.preventDefault();event.stopImmediatePropagation();
+  }
+ },true);
  let ready=false,intent=0,lastAction=null,box=null,showing=0,finishDom;
  const domReady=new Promise(resolve=>{finishDom=resolve;});
  const loaded=new Set(),pending=new Map(),hints=new Map(),jobs=new Set();
@@ -24,6 +31,7 @@
   const quality=node=>node.getAttribute('data-hope-quality')==='full';
   if(scope==='quality')return nodes.filter(quality);
   const optional=nodes.filter(node=>!quality(node));
+  if(scope==='simulations')return optional.filter(node=>!['photos','extras'].includes(node.getAttribute('data-hope-group')));
   if(scope==='photos'){
    const photos=optional.filter(node=>node.getAttribute('data-hope-group')==='photos');
    if(photos.length)return photos;
@@ -93,10 +101,14 @@
   if(!wantsDetail)return Promise.resolve();
   return domReady.then(()=>wantsDetail&&run('quality'));
  };
- function photoIntent(node){return node.dataset?.panel==='photos'||['v8Photos','compareTool','learnPhotos'].includes(node.id);}
+ function scopeFor(node){
+  if(node.dataset?.panel==='photos'||['v8Photos','compareTool','learnPhotos'].includes(node.id))return 'photos';
+  if(node.dataset?.panel==='simulations'||['hopeRainButton','hopeLightButton','hopeSunButton'].includes(node.id))return 'simulations';
+  return 'tools';
+ }
  function request(node){
   const panel=node.dataset?.panel,label=panel==='photos'?'Preparing Photos':panel==='simulations'?'Preparing Simulations':node.id==='hopeSimpleShare'||node.id==='hopeShareView'?'Preparing Share view':'Preparing tools';
-  requestAction(label,()=>{if(node.isConnected)node.click();},photoIntent(node)?'photos':'tools');
+  requestAction(label,()=>{if(node.isConnected)node.click();},scopeFor(node));
  }
  function requestedPhoto(){
   if(!root.location.search||String(root.location.hash||'').startsWith('#hope='))return;
@@ -113,7 +125,7 @@
   },'photos');
  }
  doc.addEventListener('click',event=>{
-  if(ready)return;const node=event.target?.closest?.(triggers);if(!node||done(entries(photoIntent(node)?'photos':'tools')))return;
+  if(ready)return;const node=event.target?.closest?.(triggers);if(!node||done(entries(scopeFor(node))))return;
   event.preventDefault();event.stopImmediatePropagation();request(node);
  },true);
  function sharedView(){if(!ready&&String(root.location.hash||'').startsWith('#hope='))ensure('Opening shared view').catch(()=>{});}
@@ -134,7 +146,9 @@
     const air=root.hopeAirflowCO2;
     air.open();
     air.startLesson({play:false});
-   });
+   },'simulations');
+  }else if(params.get('simulations')==='1' && !root.location.hash && !params.has('align')){
+   requestAction('Opening simulations',()=>{if(!root.location.hash)root.hopeSunSimulation.open();},'simulations');
   }else{sharedView();requestedPhoto();}
  }
  el('main')?.setAttribute('aria-busy','true');

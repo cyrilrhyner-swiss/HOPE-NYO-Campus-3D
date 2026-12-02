@@ -23,13 +23,26 @@
    const frame=(id,za,zb,ya,yb,col='#2672a0')=>mesh(tag+'-'+id,api.boxRaw(x-.11,ya,za,x+.11,yb,zb),col,id.startsWith('MINT')?2:9);
    frame('MINT-LEFT',a-.075,a,sill-.075,head+.075,'#96c8a8');frame('MINT-RIGHT',c,c+.075,sill-.075,head+.075,'#96c8a8');
    frame('MINT-SILL',a-.075,c+.075,sill-.075,sill,'#96c8a8');frame('MINT-HEAD',a-.075,c+.075,head,head+.075,'#96c8a8');
-   frame('BLUE-LEFT',a,a+.04,sill,head);frame('BLUE-RIGHT',c-.04,c,sill,head);frame('BLUE-SILL',a,c,sill,sill+.04);frame('BLUE-HEAD',a,c,head-.04,head);
-   for(let j=1;j<8;j++){const z=a+(c-a)*j/8;frame('BAR-'+j,z-.012,z+.012,sill+.04,head-.04);}
+   const rim=frame('BLUE-LEFT',a,a+.04,sill,head);
+   const fixed=[rim,frame('BLUE-RIGHT',c-.04,c,sill,head),
+    frame('BLUE-SILL',a,c,sill,sill+.04),frame('BLUE-HEAD',a,c,head-.04,head)];
+   for(let j=1;j<8;j++){const z=a+(c-a)*j/8;fixed.push(frame('BAR-'+j,z-.012,z+.012,sill+.04,head-.04));}
    const glass=mesh('HOPE-PHOTO-KITCHEN-EAST-WINDOW-'+(i+1)+'-GLASS',api.boxRaw(x-.004,sill+.04,a+.04,x+.004,head-.04,c-.04),'#2d4856',8,.22);
    glass.v12WindowGlazing=true;glass.v12WindowAssembly=tag;
+   // An inward casement clears the seven stationary bars. Its handing is illustrative.
+   root.hopeWindowSashes?.register({id:glass.id,axis:'x',side:1,
+    aperture:{plane:x,lo:a+.04,hi:c-.04,bottom:sill+.04,top:head-.04}},
+    {leafCount:1,swing:-1,hingePlane:x-.14,frame:rim,fixed});
   }
   wall('LAST',cursor,z1,y0,y1);
   for(const o of retired)o.hidden=true;
+  const shutter=api.meshes.find(o=>o.id==='R28-KITCHEN-WINDOW-SHUTTER'&&!o.hidden);
+  if(shutter){
+   const [lo,bottom,minZ,hi,top,maxZ]=bounds([shutter]);
+   root.hopeWindowSashes?.register({id:shutter.id,axis:'z',side:-1,
+    aperture:{plane:(minZ+maxZ)/2,lo,hi,bottom,top}},
+    {leafCount:1,swing:-1,hingePlane:minZ,opaque:true});
+  }
   // The end posts sit on the projected building corners, beneath the veranda
   // eaves. Keep the photographed intermediate post and all original roof steel.
   const front=api.meshes.find(o=>o.id==='R28-KITCHEN-BAND-FRONT'&&!o.hidden),posts=[];

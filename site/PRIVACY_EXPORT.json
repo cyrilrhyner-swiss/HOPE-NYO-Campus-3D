@@ -1,8 +1,8 @@
 {
   "format": "hope-nyo-public-archive",
-  "date": "2026-11-20",
-  "source_version": 198,
-  "source_commit": "a29777672e5134f3e7b8fc42d921f8ed281a0507",
+  "date": "2026-11-21",
+  "source_version": 201,
+  "source_commit": "2f9bcef73e70f5cf26e7404835cf94c4471fcab7",
   "restoration_source": "Sites Git archive archive/sites-daily-full",
   "scope": "Historical web application with reviewed helper source. Original photos, PDFs, internal notes, and hosting configuration are kept in the Sites Git archive."
 }
