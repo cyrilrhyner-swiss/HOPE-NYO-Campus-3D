@@ -6,17 +6,21 @@
  'use strict';
  const brick={width:512,height:256,period:[2.52,.98],average:[191,170,139],strength:.94,mirror:true,src:'assets/media/privacy-material.svg'};
  const concrete={width:256,height:128,period:[1.52,.76],average:[175,166,152],strength:.90,mirror:true,src:'assets/media/privacy-material.svg'};
+ // Rectified from the office porch in WA0086 and the primary slab in WA0084.
+ const verandaConcrete={
+  nursery:{...concrete,width:128,height:64,src:'assets/media/privacy-material.svg'},
+  primary:{...concrete,width:128,height:64,src:'assets/media/privacy-material.svg'}
+ };
  const sheet={width:256,height:1,period:[.608,1],average:[128,128,128],mirror:false};
  const tiles=new Map([[1,brick],[2,concrete],[3,sheet],[4,sheet]]);
  const contexts=new WeakMap();
  const classId=/^(?:EX-[AB]|V\d+-[AB](?:-|[123])|HOPE-PHOTO-(?:EX-)?[AB](?:-|[123]))/;
- const brickPart=/^(?:EX-[AB]wall|EX-A-V21-REAR-CLASSROOM-WALL|EX-A-V9-OFFICE-CORRECTED-UPPER-WALL|EX-B-HIGH-WALL-TRAPEZOIDS|V56-[AB]-END-INFILL-(?:HIGH|LOW))$/;
  const top=/^(?:EX-[AB]-PULT-MAIN|EX-Bveranda_roof|HOPE-PHOTO-A-VERANDA-SHEET|EX-A-V18-NURSERY-TRANSLUCENT-SHEET-TOP)$/;
  const underside=/^(?:EX-[AB]-ROOF-SOFFIT|EX-B-V9-CORRUGATED-VERANDA-SOFFIT|EX-A-V18-NURSERY-TRANSLUCENT-SHEET-UNDERSIDE)$/;
  const apron=/(?:veranda_(?:floor|nosing)|TEACHERROOM-PORCH-FLOOR|APRON|CONCRETE-WALK|COURTYARD-WALKWAY|WALK-RETURN|LANDING|OFFICE-ENTRY-(?:RAMP|THREE-RISERS)|^EX-[AB]foundation$)/i;
- const report={brick:0,concrete:0,roof:0,soffit:0,mint:0,blue:0,decoded:[]};
+ const report={brick:0,concrete:0,roof:0,soffit:0,decoded:[]};
  const classify=(o)=>{
-  if(brickPart.test(o.id))return 1;
+  if(o.hopeExteriorFinish)return o.hopeExteriorFinish;
   if(classId.test(o.id)&&[12,21].includes(o.v8Material)&&apron.test(o.id))return 2;
   if(top.test(o.id))return 3;
   if(underside.test(o.id))return 4;
@@ -24,24 +28,17 @@
  };
  function apply(scene){
   for(const o of scene.meshes){
-   if(!classId.test(o.id)||o.hopeExteriorApplied||o.v9Decal||o.kind==='line')continue;
+   if((!o.hopeVerandaConcrete&&!classId.test(o.id))||o.hopeExteriorApplied||o.v9Decal||o.kind==='line')continue;
    o.hopeExteriorApplied=true;
    const kind=classify(o);
    if(kind){
     o.hopeExteriorFinish=kind;
     report[['','brick','concrete','roof','soffit'][kind]]++;
-    if(kind===1)o.col=brick.average.map(v=>v/255);
     if(kind===4){
      o.col=[.667,.676,.646];
      // The underside is the exposed face of the actual sheet. It follows the roof layer like the Block A canopy.
      if(o.id==='EX-B-V9-CORRUGATED-VERANDA-SOFFIT')o.photoOnly=false;
     }
-   }else if((o.v8Material===14||o.id.endsWith('-ENTRY-END-BEAM'))&&/PIER|BEAM|BAND|END-WALL-MINT|RETAINED-REAR-END-PAINT/.test(o.id)&&o.col[1]>o.col[0]){
-    // Common sunlit mint piers on the near and far ends; preserve each part's undertone.
-    o.col=o.col.map((v,i)=>Math.min(1,v*[1.005,1.034,1.04][i]));report.mint++;
-   }else if(o.v8Material===9&&o.col[2]>o.col[0]*2.5&&o.col[2]>o.col[1]*1.32&&/(?:BLUE-FRAME|FIXED-FRAME|BLUE-LEAF|HINGE-STILE|LATCH-STILE|SECURITY-BAR|TOP-RAIL|MID-RAIL|LOWER-PANEL|GRILLE|BLUE-CASING|RAISED-BORDERS|PRESSED-CENTRES)/.test(o.id)){
-    // In the May veranda views the blue casing/leaf is deeper than the blue eaves.
-    o.col=o.col.map((v,i)=>v*[.94,.88,.95][i]);report.blue++;
    }
   }
   scene.refresh?.();
@@ -85,8 +82,8 @@
   };
   image.src=tile.src;
  }
- function texture(gl,kind){
-  const tile=tiles.get(kind);if(!tile||!tile.image&&!tile.pixels)return null;
+ function texture(gl,kind,veranda){
+  const tile=verandaConcrete[veranda]||tiles.get(kind);if(!tile||!tile.image&&!tile.pixels)return null;
   let textures=contexts.get(gl);if(!textures){textures=new Map();contexts.set(gl,textures);}
   if(textures.has(tile))return textures.get(tile);
   const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);
@@ -101,7 +98,7 @@
  function cpuSurface(f,options,width,height){
   const kind=f[7].hopeExteriorFinish,isBrick=kind===1,isConcrete=kind===2,isSheet=kind===3||kind===4,horizontal=Math.abs(f[9])>.65;
   if(options.materialTextures===false||!kind||isBrick&&horizontal||isSheet&&!horizontal)return null;
-  const tile=kind===4?undersideCpu:tiles.get(kind);if(!tile?.levels)return null;
+  const tile=kind===4?undersideCpu:verandaConcrete[f[7].hopeVerandaConcrete]||tiles.get(kind);if(!tile?.levels)return null;
   const wallAxis=Math.abs(f[8])>Math.abs(f[10])?2:0,axis=isSheet?2:isConcrete&&horizontal?0:wallAxis;
   const near=options.near||.12,far=options.far||360,A=(far+near)/(far-near),B=-2*far*near/(far-near),inv=options.inverseVP;
   const world=j=>[2*inv[j]/width,-2*inv[4+j]/height,-inv[j]+inv[4+j]+A*inv[8+j]+inv[12+j],B*inv[8+j]];
@@ -120,4 +117,5 @@
  root.HopeClassroomExteriorFinishes={apply,texture,cpuSurface,report};
  if(root.hopePhotoCorrectionScene)apply(root.hopePhotoCorrectionScene);
  loadPhoto(brick,'brick');loadPhoto(concrete,'concrete');
+ for(const [name,tile] of Object.entries(verandaConcrete))loadPhoto(tile,name+'Concrete');
 })(typeof window==='undefined'?globalThis:window);

@@ -42,7 +42,7 @@
   lampStage = -1;
  }
 
- function showRain(t) {
+ function showRain(t, variant) {
   const model = root.HopeRainModel;
   if (!model) return;
   if (!rainfall) {
@@ -50,6 +50,7 @@
     lightMode: root.hopeVisualLight?.get?.().mode};
    root.hopeRainWeatherActive = true;
    root.hopeVisualLight?.set('dim');
+   if (variant) model.setVariant(variant);
    model.setFrozen(false);
    model.setVisible(true);
    model.setRainAmount(16);
@@ -108,7 +109,7 @@
   }
  }
 
- function sample(phase, t) {
+ function sample(phase, t, {rainVariant} = {}) {
   if (!running || !['night', 'rain', 'sun'].includes(phase) || !Number.isFinite(t)) return false;
   const progress = Math.max(0, Math.min(1, t));
   if (phase !== currentPhase) {
@@ -116,7 +117,7 @@
    currentPhase = phase;
   }
   if (phase === 'night') showNight(progress);
-  if (phase === 'rain') showRain(progress);
+  if (phase === 'rain') showRain(progress, rainVariant);
   if (phase === 'sun') showSun(progress);
   return true;
  }

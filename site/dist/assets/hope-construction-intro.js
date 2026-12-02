@@ -83,9 +83,9 @@
   catch (error) { root.console?.warn('Campus intro could not restore an effect.', error); }
  }
 
- function returnCamera() {
-  if (cameraShot !== 'overview' && !visitorCamera) {
-   root.hopeCampusNavigation.frameIntro({cut:cameraShot === 'airflow-inside'});
+ function returnCamera(refit = false) {
+  if (!visitorCamera && (refit || cameraShot !== 'overview')) {
+   root.hopeCampusNavigation.frameIntro({cut:cameraShot === 'airflow-inside' || cameraShot === 'overview'});
   }
   cameraShot = 'overview';
  }
@@ -124,9 +124,10 @@
    if (complete) scene().finish();
    else scene().abort();
   }
-  if (complete) returnCamera();
+  const introHeight = canvas?.clientHeight;
+  doc.body.classList.remove('hope-construction-intro', 'hope-construction-intro-exploring');
+  if (complete) returnCamera(introHeight !== canvas?.clientHeight);
   else root.hopeCampusNavigation.interruptIntroCamera?.({cancel:true});
-  doc.body.classList.remove('hope-construction-intro');
   skipButton.remove();
   caption.remove();
   root.HOPESimpleViewer?.sync?.();
@@ -245,13 +246,22 @@
 
  function play(focusSkip = false) {
   const main = doc.getElementById('main');
-  if (!main || !scene() || !root.hopeCampusNavigation?.frameIntro({cut:true})) return false;
+  const navigation = root.hopeCampusNavigation;
+  if (!main || !scene() || !navigation) return false;
   if (reducedMotion.matches) {
-   started = true;
-   return true;
+   started = navigation.frameIntro({cut:true});
+   return started;
+  }
+  doc.body.classList.add('hope-construction-intro');
+  if (!navigation.frameIntro({cut:true})) {
+   doc.body.classList.remove('hope-construction-intro');
+   return false;
   }
   startupFrames = root.hopeRenderStats?.frames;
-  if (!scene().start()) return false;
+  if (!scene().start()) {
+   doc.body.classList.remove('hope-construction-intro');
+   return false;
+  }
   firstCampusFrame = false;
   elapsed = 0;
   lastSample = -Infinity;
@@ -280,7 +290,6 @@
   caption.appendChild(captionTitle);
   caption.appendChild(captionDetail);
   main.appendChild(caption);
-  doc.body.classList.add('hope-construction-intro');
   root.HOPESimpleViewer?.sync?.();
   if (focusSkip) skipButton.focus({preventScroll:true});
   queue();
@@ -300,6 +309,7 @@
  function cameraTaken() {
   if (!active || visitorCamera) return;
   visitorCamera = true;
+  doc.body.classList.add('hope-construction-intro-exploring');
   root.hopeCampusNavigation.interruptIntroCamera?.({cancel:true});
  }
  doc.addEventListener('click', event => {
@@ -321,6 +331,9 @@
  }, true);
  root.addEventListener('hashchange', () => end(false));
  root.addEventListener('pagehide', () => end(false));
+ root.addEventListener('resize', () => {
+  if (active && !visitorCamera && captions[phase]) root.hopeCampusNavigation.frameIntro({cut:true});
+ });
  doc.addEventListener('visibilitychange', () => {
   if (doc.hidden) stopFrame();
   else if (active) {

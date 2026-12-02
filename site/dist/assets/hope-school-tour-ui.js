@@ -84,15 +84,15 @@
        <p id="hopeSchoolTourText"></p>
        <p id="hopeSchoolTourWelcomeHint" hidden>Drag the model to look around.</p>
       </div>
+      <a id="hopeSchoolTourPlanDetail" data-hope-project-pdf="25" aria-labelledby="hopeSchoolTourPlanLabel" aria-describedby="hopeSchoolTourPlanNote" target="_blank" rel="noopener" hidden>
+       <img id="hopeSchoolTourPlanImage" alt="" width="353" height="315" decoding="async">
+       <span><span id="hopeSchoolTourPlanLabel"></span><span id="hopeSchoolTourPlanNote"></span></span>
+      </a>
       <div id="hopeSchoolTourGallery" role="group" aria-labelledby="hopeSchoolTourPhotoLabel" hidden>
        <p id="hopeSchoolTourPhotoLabel"></p>
        <div id="hopeSchoolTourPhotos"></div>
       </div>
      </div>
-     <a id="hopeSchoolTourPlanDetail" aria-labelledby="hopeSchoolTourPlanLabel" aria-describedby="hopeSchoolTourPlanNote" target="_blank" rel="noopener" hidden>
-      <img id="hopeSchoolTourPlanImage" alt="" width="353" height="315" decoding="async">
-      <span><span id="hopeSchoolTourPlanLabel"></span><span id="hopeSchoolTourPlanNote"></span></span>
-     </a>
      <div id="hopeSchoolTourCompare" role="group" aria-label="Compare the campus" hidden>
       <button type="button" data-tour-state="before" aria-pressed="true">Existing campus</button>
       <button type="button" data-tour-state="after" aria-pressed="false">With the extension</button>
@@ -163,6 +163,8 @@
   const caption = byId('Caption');
   const meter = byId('Meter');
   const reducedMotion = root.matchMedia('(prefers-reduced-motion: reduce)');
+  const widePhotoStage = root.matchMedia('(min-width: 1500px) and (min-height: 740px)');
+  const pendingPairImages = new WeakMap();
   let previousBeat;
   let wasActive = false;
   let returnFocus;
@@ -174,7 +176,11 @@
   let meterTimer = null;
   let guidePreview = null;
 
-  const directStops = new Set(['designDetails','controlsPhotos','controlsSimulations']);
+  const directStops = new Set(['designDetails','simRain','simSun','controlsPhotos','controlsSimulations']);
+  const simulationCloseSelector = [
+   '#hopeAirClose', '#hopeRainPanel .rain-close', '#hopeSunPanel .sunClose', '#hopeLivingClose',
+   '#hopeEvacClose', '#hopeConstructionClose', '#hopeLightPanel .lightClose', '#hopePhoneHeader [data-nav="close"]'
+  ].join(', ');
   const detailButtons = new Map();
   function stopButton(key, label, isDetail = false) {
    const button = doc.createElement('button');
@@ -326,7 +332,15 @@
    const pairs = [...photoPairs.children];
    if (!pairs.length) return;
    currentPair = (index + pairs.length) % pairs.length;
-   pairs.forEach((pair, i) => {pair.dataset.current = String(i === currentPair);});
+   const wide = widePhotoStage.matches;
+   photoStage.dataset.layout = wide ? 'grid' : 'single';
+   pairs.forEach((pair, i) => {
+    const current = i === currentPair;
+    pair.dataset.current = String(current);
+    if (!wide && !current) return;
+    for (const [image, src] of pendingPairImages.get(pair) || []) image.src = src;
+    pendingPairImages.delete(pair);
+   });
    byId('PhotoPage').textContent = (currentPair + 1) + ' / ' + pairs.length;
   }
 
@@ -353,19 +367,20 @@
     heading.append(title, open);
     const frames = doc.createElement('div');
     frames.className = 'hope-tour-photo-frames';
-    for (const [src, label, alt] of [[photo.src, 'Original photo', photo.alt], [photo.modelSrc, '3D model', photo.label + ' in the 3D model']]) {
+    const pending = [];
+    for (const [src, label, alt] of [[photo.comparisonSrc || photo.src, 'Original photo', photo.alt], [photo.modelSrc, '3D model', photo.label + ' in the 3D model']]) {
      const figure = doc.createElement('figure');
      const image = doc.createElement('img');
      image.decoding = 'async';
-     if (photoPairs.children.length) image.loading = 'lazy';
      image.alt = alt;
-     image.src = src;
+     pending.push([image, src]);
      const caption = doc.createElement('figcaption');
      caption.textContent = label;
      figure.append(image, caption);
      frames.append(figure);
     }
     pair.append(heading, frames);
+    pendingPairImages.set(pair, pending);
     photoPairs.append(pair);
    }
    selectPhotoPair(Math.max(0, [...photoPairs.children].findIndex(pair => pair.dataset.tourPhoto === restoredKey)));
@@ -434,7 +449,11 @@
      const view = tour.get();
      const sameGuide = guide === 'demo' ? view.beat?.simulation === action : view.beat?.guide === guide;
      if (!view.active || view.playing || !sameGuide || !guidePanel.contains(button)) return false;
-     return tour.enterSimulation(action, close, tip);
+     const sunlight = action === 'sun' && root.HopeIntroWeather?.getSunState?.();
+     if (!tour.enterSimulation(action, close, tip)) return false;
+     return sunlight ? {sunlight} : true;
+    }, () => {
+     if (tour.get().simulation === action) tour.returnToTour();
     });
     return;
    }
@@ -510,12 +529,14 @@
    byId('Place').hidden = !welcome;
    byId('WelcomeHint').hidden = !welcome;
    const wasInSimulation = !simulationDock.hidden;
+   const returnedFrom = wasInSimulation && simulationDock.dataset.simulation;
    const wasInPhotoReview = !photoDock.hidden;
    simulationDock.hidden = !state.simulation;
    photoDock.hidden = !state.photoReview;
    if (wasInPhotoReview && !state.photoReview) showPhotoChoices([]);
    launch.hidden = !!(state.simulation || state.photoReview);
    if (state.simulation) {
+    simulationDock.dataset.simulation = state.simulation;
     const morePreviews = !state.simulationFromGallery && state.beatIndex + 1 < state.beatTotal;
     byId('SimulationNext').textContent = morePreviews ? 'Next simulation' : 'Continue tour';
     byId('SimulationTip').textContent = state.simulationTip || state.beat.challenge || '';
@@ -532,7 +553,7 @@
     }
     previewGuide();
     if (state.photoReview && !wasInPhotoReview) returnFromPhoto.focus({preventScroll:true});
-    if (!state.simulation && !state.photoReview && (wasActive || wasInSimulation) && (doc.activeElement === doc.body || doc.activeElement === sceneNext || doc.activeElement === stage || panel.contains(doc.activeElement) || simulationDock.contains(doc.activeElement))) {
+    if (!state.simulation && !state.photoReview && (wasActive || wasInSimulation) && (doc.activeElement === doc.body || doc.activeElement === sceneNext || doc.activeElement === stage || panel.contains(doc.activeElement) || photoStage.contains(doc.activeElement) || simulationDock.contains(doc.activeElement))) {
      const target = returnFocus !== doc.body && returnFocus?.getClientRects().length ? returnFocus : launch;
      target.focus({preventScroll:true});
     }
@@ -557,7 +578,9 @@
     byId('Text').textContent = chapter.text;
     planDetail.hidden = !chapter.planDetail || root.location.protocol === 'file:';
     if (!planDetail.hidden) {
-     planDetail.href = chapter.planDetail.url;
+     const ramp = root.HOPEDocuments?.sections.find(section => section.id === 'ramp');
+     planDetail.href = ramp?.href ?? chapter.planDetail.url;
+     if (ramp) planDetail.hreflang = root.HOPEDocuments.language;
      planImage.src = chapter.planDetail.preview;
      byId('PlanLabel').textContent = chapter.planDetail.label;
      byId('PlanNote').textContent = chapter.planDetail.note;
@@ -583,7 +606,7 @@
    syncSceneNext(state);
    byId('Play').textContent = state.playing ? 'Pause' : state.finished ? 'Replay' : 'Resume';
    byId('Play').setAttribute('aria-label', state.playing ? 'Pause tour' : state.finished ? 'Replay tour' : 'Resume tour');
-   byId('Play').hidden = reducedMotion.matches;
+   byId('Play').hidden = reducedMotion.matches || (welcome && !state.playing);
    if (chapter.guide === 'move') {
     for (const button of guidePanel.children) {
      button.setAttribute('aria-pressed', String(button.dataset.tourGuideAction === state.moveMode));
@@ -608,6 +631,9 @@
      content.scrollTop = origin?.scroll ?? 0;
      (target || panel).focus({preventScroll:true});
      photoReviewOrigin = null;
+    } else if (wasInSimulation && !enteringWalk) {
+     const action = [...guidePanel.children].find(button => button.dataset.tourGuideAction === returnedFrom);
+     (action || byId('Next')).focus({preventScroll:true});
     } else if (!enteringWalk) panel.focus({preventScroll:true});
    }
    if (enteringWalk) focusStage();
@@ -616,12 +642,14 @@
 
   function moveStop(direction) {
    showStops(false);
+   const state = tour.get();
    if (direction < 0) tour.previous();
-   else if (tour.get().finished) tour.stop();
+   else if (state.finished) tour.stop();
+   else if (state.beat?.id === 'campus') tour.begin();
    else tour.next();
   }
 
-  launch.addEventListener('click', () => tour.start());
+  launch.addEventListener('click', () => tour.start({autoplay:false}));
   byId('Close').addEventListener('click', () => tour.stop());
   byId('Explore').addEventListener('click', () => tour.stop({restore:false}));
   byId('SimulationReturn').addEventListener('click', () => tour.returnToTour());
@@ -653,6 +681,19 @@
   guidePanel.addEventListener('focusin', () => tour.pause());
   gallery.addEventListener('focusin', () => tour.pause());
   photoStage.addEventListener('focusin', () => tour.pause());
+  photoStage.addEventListener('wheel', event => {
+   if (event.deltaY && photoStage.scrollHeight > photoStage.clientHeight) tour.pause();
+  }, {passive:true});
+  widePhotoStage.addEventListener?.('change', () => {
+   if (photoStage.hidden) return;
+   const focused = doc.activeElement;
+   const pairs = [...photoPairs.children];
+   const focusedPair = pairs.findIndex(pair => pair.contains(focused));
+   selectPhotoPair(focusedPair < 0 ? currentPair : focusedPair);
+   if (widePhotoStage.matches && (focused === byId('PhotoPrevious') || focused === byId('PhotoNext'))) {
+    pairs[currentPair]?.querySelector('button')?.focus({preventScroll:true});
+   }
+  });
   for (const [id, direction] of [['PhotoPrevious', -1], ['PhotoNext', 1]]) {
    byId(id).addEventListener('click', () => {
     tour.pause();
@@ -720,15 +761,23 @@
    });
   });
 
+  root.addEventListener('click', event => {
+   if (!tour.get().simulation || !event.target?.closest?.(simulationCloseSelector)) return;
+   event.preventDefault();
+   event.stopImmediatePropagation();
+   tour.returnToTour();
+  }, true);
   root.addEventListener('keydown', event => {
-   const {active, photoReview} = tour.get();
-   if ((!active && !photoReview) || event.key !== 'Escape') return;
-   if (photoReview && [...doc.querySelectorAll('[aria-modal="true"]:not([hidden])')].some(dialog => dialog.getClientRects().length)) return;
+   const {active, photoReview, simulation} = tour.get();
+   if ((!active && !photoReview && !simulation) || event.key !== 'Escape') return;
+   if ((photoReview || simulation) && [...doc.querySelectorAll('[aria-modal="true"]:not([hidden])')].some(dialog => dialog.getClientRects().length)) return;
+   // The phone workspace gives its camera and share sheets first use of Escape.
+   if (simulation && doc.body.classList.contains('hopePhoneSim')) return;
    const loader = doc.getElementById('hopeFeatureStatus');
    if (loader && !loader.hidden) doc.getElementById('hopeFeatureDismiss')?.click();
    event.preventDefault();
    event.stopImmediatePropagation();
-   if (photoReview) {
+   if (photoReview || simulation) {
     tour.returnToTour();
    } else if (!stopsPanel.hidden) {
     showStops(false);
@@ -742,7 +791,7 @@
    if (!stopsPanel.hidden || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
    event.preventDefault();
    if (event.key === 'ArrowLeft') tour.previous();
-   else if (!tour.get().finished) tour.next();
+   else if (!tour.get().finished) moveStop(1);
   });
   panel.addEventListener('keyup', event => event.stopPropagation());
 

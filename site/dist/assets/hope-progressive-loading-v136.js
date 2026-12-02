@@ -3,12 +3,20 @@
 (function(root){'use strict';
  const doc=root.document;if(!doc||root.hopeProgressiveLoading)return;
  const el=id=>doc.getElementById(id);
- // Let the active phone overlay handle Escape before the individual simulation hotkeys.
+ // Route Escape before individual simulator hotkeys. The phone workspace
+ // handles an open camera menu or share dialog before closing its simulation.
  root.addEventListener('keydown',event=>{
-  if(event.key!=='Escape'||!doc.body?.classList.contains('hopePhoneSim'))return;
-  if(!root.dispatchEvent(new Event('hope:phone-escape',{cancelable:true}))){
-   event.preventDefault();event.stopImmediatePropagation();
+  if(event.key!=='Escape')return;
+  if(doc.body?.classList?.contains('hopePhoneSim')){
+   if(!root.dispatchEvent(new Event('hope:phone-escape',{cancelable:true}))){
+    event.preventDefault();event.stopImmediatePropagation();
+   }
+   return;
   }
+  const tour=root.hopeSchoolTour;
+  if(!tour?.get().simulation||[...doc.querySelectorAll('[aria-modal="true"]:not([hidden])')].some(dialog=>dialog.getClientRects().length))return;
+  event.preventDefault();event.stopImmediatePropagation();
+  tour.returnToTour();
  },true);
  let ready=false,intent=0,lastAction=null,box=null,showing=0,finishDom;
  const domReady=new Promise(resolve=>{finishDom=resolve;});
@@ -60,6 +68,32 @@
   }).finally(()=>{pending.delete(id);hints.get(id)?.remove();hints.delete(id);});
   pending.set(id,promise);return promise;
  }
+ const pendingStyles=new WeakMap();
+ function styleLinks(scope){
+  if(scope!=='tools'&&scope!=='simulations')return [];
+  return [...doc.querySelectorAll('link[data-hope-style-src]')]
+   .filter(link=>scope==='tools'||link.dataset.hopeStyleGroup===scope);
+ }
+ function activateStyles(scope){
+  return styleLinks(scope).flatMap(link=>{
+   if(link.sheet)return [];
+   const existing=pendingStyles.get(link);
+   if(existing)return [existing];
+   const ready=new Promise((resolve,reject)=>{
+    link.onload=()=>{pendingStyles.delete(link);resolve();};
+    link.onerror=()=>{
+     pendingStyles.delete(link);
+     link.removeAttribute('href');
+     link.removeAttribute('rel');
+     reject(Error('Could not load these details. Try again.'));
+    };
+   });
+   pendingStyles.set(link,ready);
+   link.rel='stylesheet';
+   link.href=link.dataset.hopeStyleSrc;
+   return [ready];
+  });
+ }
  const done=nodes=>nodes.every(node=>loaded.has(logical(node)));
  async function run(scope,onProgress){
   const nodes=entries(scope);
@@ -79,12 +113,13 @@
  // Independent user intents share individual downloads and executions. Photo
  // comparison does not start simulation, backup, lighting or sharing tools.
  function ensure(label='Preparing tools',scope='tools'){
-  const nodes=entries(scope);if(done(nodes))return Promise.resolve();
+  const nodes=entries(scope),styles=activateStyles(scope);
+  if(done(nodes)&&!styles.length)return Promise.resolve();
   const serial=++showing;
   show(label+'…');const progress=el('hopeFeatureProgress');progress.max=Math.max(1,nodes.length);
   const update=list=>{if(serial===showing)progress.value=list.filter(node=>loaded.has(logical(node))).length;};
   update(nodes);
-  return run(scope,update).then(()=>{
+  return Promise.all([run(scope,update),...styles]).then(()=>{
    if(!ready&&done(entries('tools'))){ready=true;root.dispatchEvent(new Event('hope:optional-tools-ready'));}
    if(serial===showing)box.hidden=true;
   },error=>{if(serial===showing)show(error.message,true);throw error;});
@@ -127,7 +162,10 @@
   },'photos');
  }
  doc.addEventListener('click',event=>{
-  if(ready)return;const node=event.target?.closest?.(triggers);if(!node||done(entries(scopeFor(node))))return;
+  if(ready)return;
+  const node=event.target?.closest?.(triggers);if(!node)return;
+  const scope=scopeFor(node);
+  if(done(entries(scope))&&styleLinks(scope).every(link=>link.sheet))return;
   event.preventDefault();event.stopImmediatePropagation();request(node);
  },true);
  function sharedView(){if(!ready&&String(root.location.hash||'').startsWith('#hope='))ensure('Opening shared view').catch(()=>{});}
@@ -153,6 +191,7 @@
  function finishStartup(){
   const startup=el('hopeStartupStatus');if(startup)startup.hidden=true;doc.body.classList?.remove('hope-booting');
   el('main')?.setAttribute('aria-busy','false');
+  root.hopeCampusNavigation?.refresh?.();
   if(typeof root.requestAnimationFrame==='function'){
    root.requestAnimationFrame(()=>root.requestAnimationFrame(prepareScenery));
   }else prepareScenery();
@@ -192,23 +231,50 @@
    }
   },'photos');
  }
- function openSimulation(kind,beforeOpen){
+ function openSimulation(kind,beforeOpen,onFailure){
+  let cleanup;
   const actions={
    rain:['Rainwater',()=>{
-    const panel=el('hopeRainPanel');
-    if(panel?.hidden)el('hopeRainButton')?.click();
-    panel?.querySelector('.rain-close')?.focus({preventScroll:true});
-   },()=>root.hopeSimulationToolbar?.close?.()],
+    const restoreRain=root.HopeRainUI.openTourExample();
+    if(typeof restoreRain!=='function')return false;
+    cleanup=restoreRain;
+   },()=>{cleanup?.();root.hopeSimulationToolbar?.close?.();}],
    airflow:['the airflow lesson',()=>{
     root.hopeAirflowCO2.open();
-    root.hopeAirflowCO2.startLesson?.({play:false});
+    return root.hopeAirflowCO2.startLesson?.({play:false,room:2,view:'desk'});
    },()=>root.hopeAirflowCO2.close()],
-   sun:['Sunlight',()=>{
-    root.hopeSunSimulation.open();
-    const controls=el('hopeSolarControls');
+   sun:['Sunlight',context=>{
+    const sun=root.hopeSunSimulation;
+    const prior=sun.get();
+    const controls=el('hopeSolarControls'),panel=el('hopeSunPanel');
+    const controlsWereOpen=controls?.open;
+    const sliderRow=el('hopeSunTimeSlider')?.parentElement;
+    const originalNext=sliderRow?.nextElementSibling;
+    const summary=controls?.querySelector('summary');
+    const moveSlider=summary&&sliderRow?.parentElement===controls;
+    let frame;
+    cleanup=()=>{
+     if(frame)root.cancelAnimationFrame(frame);
+     sun.close();
+     if(moveSlider)controls.insertBefore(sliderRow,originalNext);
+     if(controls)controls.open=controlsWereOpen;
+     sun.set({enabled:false,date:prior.date,minutes:prior.minutes});
+    };
+    sun.open();
     if(controls)controls.open=true;
-    root.hopeSunSimulation.set({enabled:true});
-   },()=>{root.hopeSunSimulation.close();root.hopeSunSimulation.suspend();}],
+    if(moveSlider)summary.after(sliderRow);
+    if(panel)panel.scrollTop=0;
+    const {date,minutes}=context?.sunlight||{};
+    sun.set({enabled:true,date,minutes});
+    if(root.requestAnimationFrame)frame=root.requestAnimationFrame(()=>{
+     frame=root.requestAnimationFrame(()=>{
+      frame=0;
+      if(panel&&!panel.hidden)root.hopeSimulationView?.focusTarget('new',{
+       panelId:'hopeSunPanel',sunVeranda:true,animate:true,transitionRate:2.2
+      });
+     });
+    });
+   },()=>cleanup?.()],
    living:['Living School',()=>root.hopeLivingSchool.open(),()=>root.hopeLivingSchool.close()],
    evacuation:['Classroom evacuation',()=>root.hopeEvacuation.open(),()=>root.hopeEvacuation.close()],
    construction:['the construction timeline',()=>root.hopeConstructionControls.open(),()=>root.hopeConstructionControls.close()],
@@ -221,7 +287,14 @@
   if(!Object.hasOwn(actions,kind))return;
   const [label,open,close]=actions[kind];
   requestAction('Opening '+label,()=>{
-   if(beforeOpen?.(close)!==false)open();
+   const context=beforeOpen?.(close);
+   if(context===false)return;
+   try{
+    if(open(context)===false)onFailure?.();
+   }catch(error){
+    onFailure?.();
+    throw error;
+   }
   },'simulations');
  }
  root.hopeProgressiveLoading=Object.freeze({ensure,openExpansion,openTourPhoto,openSimulation,get:()=>({ready,loading:jobs.size>0,loaded:loaded.size,total:entries('tools').length+entries('quality').length+entries('scenery').length})});

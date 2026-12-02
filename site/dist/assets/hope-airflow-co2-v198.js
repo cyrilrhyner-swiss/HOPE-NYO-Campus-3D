@@ -254,13 +254,22 @@ function beginLesson(settings,events,minute) {
  error(); draw();
  if (time >= lessonDuration*60) el('hopeAirPlay').textContent = 'Replay';
 }
-function startLesson({play=true}={}) {
- if (!opened) open();
- if (!params) return false;
+function startLesson({play=true,room,view}={}) {
  try {
+  if (view !== undefined && view !== 'desk' && view !== 'classroom') return false;
+  if (room !== undefined && (!Number.isInteger(room) || !scene.data().rooms[room])) return false;
+  if (!opened) open();
+  if (!opened || !params) return false;
   const settings = {...getSettings(),...closedOpenings(),ventMode:'openings',duration:lessonDuration,ach:.5};
+  if (room !== undefined && room !== settings.room) {
+   settings.room = room;
+   el('hopeAirRoom').value = String(room);
+   scene.selectRoom(room);
+   loadCalibrationFields();
+  }
   el('hopeAirVentMode').value = 'openings';
   beginLesson(settings,[],0);
+  if (view) setLessonView(view);
   if (play) playTimeline();
   return true;
  } catch (e) {error(e.message);return false;}

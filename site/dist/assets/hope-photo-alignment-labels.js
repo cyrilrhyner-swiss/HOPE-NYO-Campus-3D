@@ -1,6 +1,9 @@
 /* Additional labels used by this photo page. The campus catalogue supplies shared labels. */
 window.hopePageLabels = {
   "de": {
+    "Use the foot of TR07, the wide trunk about 62% of the way across the image from the left.": "Nimm den Fuss von TR07 als Bezugspunkt. Der breite Stamm steht bei rund 62 % der Bildbreite von links.",
+    "Use the other courtyard views to compare RT02 and the storage corner. This angle is provisional.": "Vergleiche RT02 und die Lagerecke auch in den anderen Hofansichten. Dieser Kamerawinkel bleibt vorläufig.",
+    "A second photo from the same spot that includes a corner of toilet block T01 would help locate the camera.": "Eine zweite Aufnahme vom selben Standort mit einer Ecke des WC-Gebäudes T01 würde helfen, den Standpunkt einzugrenzen.",
     "Photo alignment · HOPE": "Fotoabgleich · HOPE",
     "Photos awaiting alignment": "Fotos zum Ausrichten",
     "Back to the 3D campus": "Zurück zum 3D-Modell",
@@ -42,6 +45,9 @@ window.hopePageLabels = {
     "Woodland fence with blue posts": "Waldzaun mit blauen Pfosten"
   },
   "fr": {
+    "Use the foot of TR07, the wide trunk about 62% of the way across the image from the left.": "Prenez comme repère le pied de TR07, le gros tronc situé à environ 62 % de la largeur de l’image depuis le bord gauche.",
+    "Use the other courtyard views to compare RT02 and the storage corner. This angle is provisional.": "Comparez RT02 et l’angle de la réserve dans les autres vues de la cour. Cet angle est provisoire.",
+    "A second photo from the same spot that includes a corner of toilet block T01 would help locate the camera.": "Une deuxième photo prise du même endroit et montrant un angle du bâtiment des toilettes T01 aiderait à situer la caméra.",
     "Photo alignment · HOPE": "Alignement des photos · HOPE",
     "Photos awaiting alignment": "Photos à aligner",
     "Back to the 3D campus": "Revenir au campus en 3D",
@@ -83,6 +89,9 @@ window.hopePageLabels = {
     "Woodland fence with blue posts": "Clôture aux poteaux bleus en bordure du bois"
   },
   "es": {
+    "Use the foot of TR07, the wide trunk about 62% of the way across the image from the left.": "Usa como referencia la base de TR07, el tronco ancho situado aproximadamente al 62 % del ancho de la imagen desde la izquierda.",
+    "Use the other courtyard views to compare RT02 and the storage corner. This angle is provisional.": "Compara RT02 y la esquina de la bodega en las otras vistas del patio. Este ángulo es provisional.",
+    "A second photo from the same spot that includes a corner of toilet block T01 would help locate the camera.": "Una segunda foto desde el mismo lugar que incluya una esquina del edificio de baños T01 ayudaría a ubicar la cámara.",
     "Photo alignment · HOPE": "Alineación de fotos · HOPE",
     "Photos awaiting alignment": "Fotos pendientes de alinear",
     "Back to the 3D campus": "Volver al campus en 3D",

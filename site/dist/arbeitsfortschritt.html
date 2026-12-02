@@ -9,25 +9,31 @@
 *{box-sizing:border-box}body{margin:0}main{margin:auto;max-width:62rem;padding:clamp(1rem,4vw,2.75rem) clamp(1rem,4vw,2.75rem) 3.5rem}a{color:#175844;text-underline-offset:.18em}a:focus-visible,summary:focus-visible{outline:3px solid #267259;outline-offset:4px}nav{display:flex;gap:.4rem 1.35rem;flex-wrap:wrap;margin-bottom:1.25rem}nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:650;font-size:.95rem}
 h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,6vw,3.15rem);line-height:1.04;letter-spacing:-.045em}h2{font-size:1.45rem;letter-spacing:-.02em}h3{font-size:1.05rem}p{line-height:1.5}.release{color:var(--muted);margin:.55rem 0 1.25rem}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.metric,.phase{background:var(--paper);border:1px solid var(--edge);border-radius:14px}.metric{padding:1.15rem}.metric strong{display:block;font-size:clamp(2rem,5vw,3rem);letter-spacing:-.05em;line-height:1.1;margin:.4rem 0}.metric small{display:block;color:var(--muted);font-size:.94rem;margin-top:.45rem}progress{display:block;width:100%;height:.72rem;border:0;border-radius:999px;overflow:hidden;appearance:none;background:var(--track);color:var(--green);accent-color:var(--green)}progress::-webkit-progress-bar{background:var(--track)}progress::-webkit-progress-value{background:var(--green);border-radius:999px}progress::-moz-progress-bar{background:var(--green);border-radius:999px}
 .next{margin:1.2rem 0 1.8rem;padding:.82rem 1rem;border-left:3px solid var(--green);background:#e8f0e9}.next strong{display:block;margin-bottom:.14rem}.phase{margin-top:.7rem;padding:.9rem 1rem}.phase summary{cursor:pointer;font-weight:650;display:list-item;min-height:28px}.phase-count{margin-left:.35rem;color:var(--muted);font-size:.92rem;font-weight:600;white-space:nowrap}.phase progress{margin-top:.48rem;height:.48rem}.phase ul{list-style:none;margin:.65rem 0 0;padding:0}.phase li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.45rem 0;border-top:1px solid var(--edge);line-height:1.4}.state{flex:none;color:var(--muted);font-weight:650;font-size:.86rem}.state.done,.state.active{color:#1d6049}.state.waiting{color:#684917}
-@media(max-width:600px){.metrics{grid-template-columns:1fr}.phase li{flex-wrap:wrap;gap:.2rem .75rem}}
+.next a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+.survey{margin-top:2rem}.survey h2{scroll-margin-top:1rem}.survey-intro{max-width:68ch;margin:.4rem 0 1rem;color:var(--muted)}
+.survey-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.survey-card{padding:1rem;background:var(--paper);border:1px solid var(--edge);border-radius:14px}
+.survey-card img{display:block;width:100%;height:clamp(10rem,24vw,13rem);margin:.65rem 0 .3rem;background:#edf3ee;border-radius:8px;object-fit:contain}
+.survey-card a{display:inline-flex;align-items:center;min-height:44px;font-size:.94rem;font-weight:650}.survey-card dl{margin:.15rem 0 .9rem}.survey-card dt{margin-top:.6rem;font-weight:650}
+.survey-card dd{margin:.15rem 0 0;line-height:1.5}.survey-note{border-top:1px solid var(--edge);padding-top:.7rem;color:var(--muted);font-size:.91rem}
+@media(max-width:600px){.metrics,.survey-grid{grid-template-columns:1fr}.phase li{flex-wrap:wrap;gap:.2rem .75rem}}
 </style>
 </head>
 <body>
 <main>
 <nav aria-label="HOPE 3D"><a href="./?lang=de">Zum 3D-Modell</a><a href="photo-abgleich.html?lang=de">Fotoabgleich ansehen</a></nav>
 <!-- Progress content start -->
-<header><h1>Arbeitsfortschritt</h1><p class="release">HOPE 3D · Runde 18 · Version 275</p></header>
+<header><h1>Arbeitsfortschritt</h1><p class="release">HOPE 3D · Runde 34 · Version 295</p></header>
 <div class="metrics">
-<section class="metric"><h2>Modellarbeiten</h2><strong>44 %</strong>
-<progress value="8" max="18" aria-label="Abgeschlossene Arbeitspakete">8 von 18</progress>
-<small>8 von 18 Arbeitspaketen abgeschlossen · 2 warten auf Referenzen</small>
+<section class="metric"><h2>Modellarbeiten</h2><strong>89 %</strong>
+<progress value="16" max="18" aria-label="Abgeschlossene Arbeitspakete">16 von 18</progress>
+<small>16 von 18 Arbeitspaketen abgeschlossen · 2 warten auf Referenzen</small>
 <small>Jedes Paket zählt gleich. Massgeblich ist der geprüfte Abschluss.</small></section>
 <section class="metric"><h2>Fotoabgleich</h2><strong>79 %</strong>
 <progress value="62" max="78" aria-label="Bestätigte Fotoansichten">62 von 78</progress>
 <small>62 von 78 Fotoansichten bestätigt</small>
 <small>13 nachzujustieren · 3 noch nicht eindeutig zugeordnet</small></section>
 </div>
-<p class="next"><strong>Als Nächstes</strong>Block B prüfen. In Primary 1–3 die Tisch- und Bankreihen mit den Originalfotos vergleichen und die Wege zu den Türen im Gehmodus testen.</p>
+<p class="next"><strong>Als Nächstes</strong>Die Dachkanten und Tankabstände bei Block B und Block A vor Ort erfassen. Beim Fotoabgleich als Nächstes die erhöhte Toransicht WA0058 mit den Originalaufnahmen von der Strasse und vom Schulhof abgleichen. <a href="#messpunkte">Messpunkte ansehen</a></p>
 <section aria-labelledby="phases"><h2 id="phases">Etappen</h2>
 <details class="phase">
 <summary>Geometrie und Zugänge <span class="phase-count">6 von 8</span></summary>
@@ -41,28 +47,49 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,6vw,3.15rem);line-height:1.04;letter
 <li>Lager · Zugänge und Weg am RT02<span class="state done">Abgeschlossen</span></li>
 <li>Toiletten, Gartenwege, Gelände und Zaunverlauf<span class="state done">Abgeschlossen</span></li></ul>
 </details>
-<details class="phase" open>
-<summary>Feste Details und Innenräume <span class="phase-count">2 von 3</span></summary>
-<progress value="2" max="3" aria-label="Feste Details und Innenräume">2 von 3</progress>
+<details class="phase">
+<summary>Feste Details und Innenräume <span class="phase-count">3 von 3</span></summary>
+<progress value="3" max="3" aria-label="Feste Details und Innenräume">3 von 3</progress>
 <ul><li>Stützen, Dachunterseiten und Bauwerksanschlüsse<span class="state done">Abgeschlossen</span></li>
 <li>Dachrinnen, Leitungen und Entwässerungsdetails<span class="state done">Abgeschlossen</span></li>
-<li>Innenräume, Möblierung und Bewegungsflächen<span class="state active">1 von 3 geprüft</span></li></ul>
+<li>Innenräume, Möblierung und Bewegungsflächen<span class="state done">Abgeschlossen</span></li></ul>
 </details>
 <details class="phase">
-<summary>Materialien und Gelände <span class="phase-count">0 von 3</span></summary>
-<progress value="0" max="3" aria-label="Materialien und Gelände">0 von 3</progress>
-<ul><li>Mauerwerk, Anstriche, Blech und Fenster<span class="state planned">Geplant</span></li>
-<li>Betonflächen und Abnutzung<span class="state planned">Geplant</span></li>
-<li>Boden, Vegetation und Übergänge<span class="state planned">Geplant</span></li></ul>
+<summary>Materialien und Gelände <span class="phase-count">3 von 3</span></summary>
+<progress value="3" max="3" aria-label="Materialien und Gelände">3 von 3</progress>
+<ul><li>Mauerwerk, Anstriche, Blech und Fenster<span class="state done">Abgeschlossen</span></li>
+<li>Betonflächen und Abnutzung<span class="state done">Abgeschlossen</span></li>
+<li>Boden, Vegetation und Übergänge<span class="state done">Abgeschlossen</span></li></ul>
 </details>
 <details class="phase">
-<summary>Rundgang und Bedienung <span class="phase-count">0 von 4</span></summary>
-<progress value="0" max="4" aria-label="Rundgang und Bedienung">0 von 4</progress>
-<ul><li>Intro, Kamerafahrten und Tourstationen<span class="state planned">Geplant</span></li>
-<li>Direkte Fotovergleiche auf grossen und kleinen Bildschirmen<span class="state planned">Geplant</span></li>
-<li>Übergänge zwischen Tour und Simulationen<span class="state planned">Geplant</span></li>
-<li>Bedienung, Qualitätsstufen und Ladezeit<span class="state planned">Geplant</span></li></ul>
+<summary>Rundgang und Bedienung <span class="phase-count">4 von 4</span></summary>
+<progress value="4" max="4" aria-label="Rundgang und Bedienung">4 von 4</progress>
+<ul><li>Intro, Kamerafahrten und Tourstationen<span class="state done">Abgeschlossen</span></li>
+<li>Direkte Fotovergleiche auf grossen und kleinen Bildschirmen<span class="state done">Abgeschlossen</span></li>
+<li>Übergänge zwischen Tour und Simulationen<span class="state done">Abgeschlossen</span></li>
+<li>Bedienung, Qualitätsstufen und Ladezeit<span class="state done">Abgeschlossen</span></li></ul>
 </details>
+</section>
+<section class="survey" aria-labelledby="messpunkte">
+<h2 id="messpunkte">Messpunkte vor Ort</h2>
+<p class="survey-intro">Für jedes Mass den Start- und Endpunkt im Foto einzeichnen. Pro Gebäude für beide Dachhöhen dieselbe Bezugshöhe markieren, zum Beispiel die Oberkante des Betonpodests. Höhen vom Boden aus mit einem Laser erfassen.</p>
+<div class="survey-grid"><article class="survey-card">
+<h3>Block B · Stirnwand bei RT01</h3>
+<img src="assets/media/privacy-photo-omitted.svg" width="1024" height="473" alt="Block B mit Eingangsstufen, blauem Hauptdach, Vordach und Tank RT01 rechts." loading="lazy" decoding="async">
+<a href="./?align=p_0518_0057&amp;lang=de" aria-label="Original mit Modell vergleichen · Block B · Stirnwand bei RT01">Original mit Modell vergleichen</a>
+<dl><dt>Stirnwandbreite</dt><dd>Die waagrechte Breite zwischen den beiden Aussenecken der Stirnwand bei RT01 messen. Am Foto markieren, ob die Endpunkte auf dem Mauerwerk oder den Eckstützen liegen.</dd>
+<dt>Hauptdach und Vordach</dt><dd>Die Höhe der unteren blauen Hauptdachkante an der Hof- und Waldseite ab derselben Bezugshöhe erfassen. Beim tieferen Vordach auch den waagrechten Abstand von der Fassadenfläche zur Blechkante und den Längsversatz des Vordachendes zur Stirnwand messen.</dd>
+<dt>Lage von RT01</dt><dd>Waagrecht und rechtwinklig von der Stirnwand bei RT01 bis zum Tankmantel messen. Für die zweite Richtung entlang derselben Wand von der Ecke bei den Eingangsstufen bis auf Höhe der Tankmitte messen. Beide Anfangs- und Endpunkte am Foto markieren.</dd></dl>
+<p class="survey-note">Die Messnotiz vom 26. Oktober nennt 1,73 m inklusive Gehweg und separat 0,67 m Gehwegbreite. Für die 1,73 m fehlen die genaue Wandfläche und die Angabe, ob bis zum Tankmantel oder Sockel gemessen wurde.</p>
+</article>
+<article class="survey-card">
+<h3>Block A · Büroseite bei RT03</h3>
+<img src="assets/media/privacy-photo-omitted.svg" width="1200" height="1600" alt="Büroseite von Block A mit grüner Eckstütze, sichtbarer Dachunterseite und Tank RT03 links." loading="lazy" decoding="async">
+<a href="./?align=oct26_office_tank&amp;lang=de" aria-label="Original mit Modell vergleichen · Block A · Büroseite bei RT03">Original mit Modell vergleichen</a>
+<dl><dt>Dachkante beim Büro</dt><dd>Am Büroende die Höhe der unteren Dachkante auf beiden Seiten ab derselben Bezugshöhe erfassen. Den waagrechten Überstand von der Bürowand bis zur Blechkante auf der Gartenseite messen.</dd>
+<dt>Lage von RT03</dt><dd>Waagrecht und rechtwinklig von der gartenseitigen Bürowand bis zum Tankmantel messen. Für die zweite Richtung parallel zur Wand von der grünen Büroecke bis auf Höhe der Tankmitte messen. Die Bezugspunkte am Foto markieren.</dd></dl>
+<p class="survey-note">RT03 steht neben dem Lehrerbüro am Garten. Das gemeldete Mass von 2,80 m gehört zum Tank RT02 beim Lager.</p>
+</article></div>
 </section>
 <!-- Progress content end -->
 </main>

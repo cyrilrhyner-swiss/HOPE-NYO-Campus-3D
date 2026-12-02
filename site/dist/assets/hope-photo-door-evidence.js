@@ -11,12 +11,14 @@
  const casementPhotos=new Set(['p_0518_0061','p_0518_0066','p_0518_0069']);
  // Each reference controls only leaves whose state can be resolved in that image.
  const evidence={
+  // WA0025 appears to show the same open office entrance as the close view.
+  wa27_0025:{'teacher-A':true},
   a:{'A-front-0':true,'A-front-1':true},oct26_a_overview:{'A-front-0':true,'A-front-2':true},
   aRear:{'A-rear-0':false,'A-rear-1':false},
   p_0518_0061:{'A-rear-2':false},p_0518_0066:{'A-rear-1':false,'A-rear-2':false},
   p_0518_0069:{'A-rear-0':false,'A-rear-1':false,'A-rear-2':false},
   b:woodlandVeranda,p_0518_0057:woodlandVeranda,bRear:courtyardFacade,p_0518_0053:courtyardFacade,
-  t01:{'t01-wide':true},p_0515_0039:{entranceGate:true},p_0515_0043:{entranceGate:true},p_0515_0058:{entranceGate:true},p_0515_0071:{entranceGate:true},office:{'teacher-A':true},wa27_0005:{'teacher-A':true},wa27_0006:{'teacher-B':true},wa27_0009:{'teacher-B':true},wa27_0017:{'B-front-1':true},wa27_0021:{'kitchen-double-L':true,'kitchen-double-R':true},wa27_0023:{'kitchen-west':true},nursery74:{'A-front-2':true},nursery76:{'A-front-2':true},nursery78:{'A-front-2':true},oct26_a_baby:{'A-front-2':true},oct26_b_p3:{'B-rear-2':true}};
+  t01:{'t01-wide':true},p_0515_0039:{entranceGate:true},p_0515_0043:{entranceGate:true},p_0515_0058:{entranceGate:true},p_0515_0071:{entranceGate:true},office:{'teacher-A':true},wa27_0005:{'teacher-A':true},wa27_0006:{'teacher-B':true},wa27_0009:{'teacher-B':true},wa27_0015:{'B-front-1':true},wa27_0017:{'B-front-1':true},wa27_0021:{'kitchen-double-L':true,'kitchen-double-R':true},wa27_0023:{'kitchen-west':true},nursery74:{'A-front-2':true},nursery76:{'A-front-2':true},nursery78:{'A-front-2':true},oct26_a_baby:{'A-front-2':true},oct26_b_p3:{'B-rear-2':true}};
  let selection=null,prior=null,windowPrior=null;
  function sync(){
   const current=bridge.state(),next=current.open?current.photoKey:null;

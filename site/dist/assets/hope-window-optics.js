@@ -57,10 +57,13 @@
   if(!glass){
    // The baked v12 blue was markedly grey against the original rear door
    // (overcast) and the same facade in sun. Keep relative frame/bar shades.
-   o.col=[o.col[0]*.56,Math.min(.85,o.col[1]*1.15),Math.min(.97,o.col[2]*1.34)];
+   if(!o.hopeClassroomEnamel)o.col=[o.col[0]*.56,Math.min(.85,o.col[1]*1.15),Math.min(.97,o.col[2]*1.34)];
    easeFrame(o);
   }
-  o.hopeWindowOptics={...nearest(o),glass};
+  // WA0066 and WA0053 have strong grazing angles. Keep the near-normal
+  // Fresnel term and soften the sky reflection as the facade recedes.
+  const classroomPane=Boolean(o.hopeClassroomGlass);
+  o.hopeWindowOptics={...nearest(o),glass,reflectedGain:classroomPane?.58:1,grazingGain:classroomPane?.62:.958};
   // Some early upper door panes were authored as fully opaque boxes. Put
   // them in the existing transparent draw pass, including their closed variant.
   if(glass&&(o.alpha??1)>.99)o.alpha=.22;
@@ -118,8 +121,8 @@
    const iu=Math.floor(u),iv=Math.floor(v),fu=u-iu,fv=v-iv;
    const i=((ty+iv)*1024+tx+iu)*4,j=i+(iu<127?4:0),k=i+(iv<63?4096:0),l=k+(iu<127?4:0);
    const grazing=Math.pow(1-Math.min(1,Math.abs(dot)),5);
-   const fresnel=pane.glass?.042+.958*grazing:.021+.19*grazing;
-   const envGain=daylight*(1+.75*Math.max(0,1-depth*12));
+   const fresnel=pane.glass?.042+(pane.grazingGain??.958)*grazing:.021+.19*grazing;
+   const envGain=daylight*(1+.75*Math.max(0,1-depth*12))*(pane.reflectedGain??1);
    for(let c=0;c<3;c++){
     let env=(px[i+c]*(1-fu)+px[j+c]*fu)*(1-fv)+(px[k+c]*(1-fu)+px[l+c]*fu)*fv;
     if(skyIndex>=0){

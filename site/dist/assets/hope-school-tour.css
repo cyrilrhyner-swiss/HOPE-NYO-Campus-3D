@@ -430,16 +430,16 @@ body.hope-tour-photo-gallery:has(#hopeSchoolTourPhotoStage:not([hidden])) :is(#h
 @media (hover: hover) {
  .hope-tour-photo-pager button:not(:disabled):hover {background: #d9ebe1;}
 }
-@media (min-width: 1500px) and (min-height: 800px) {
- #hopeSchoolTourPhotoStage {
-  --hope-tour-frame-max: min(calc((100dvh - 190px) / 2), 390px);
-  grid-template-rows: auto;
-  padding: 20px;
- }
- .hope-tour-photo-pairs {grid-template-columns: repeat(2, minmax(0, 1fr));}
- .hope-tour-photo-pair {display: grid;}
- .hope-tour-photo-pager {display: none;}
+#hopeSchoolTourPhotoStage[data-layout="grid"] {
+ --hope-tour-frame-max: min(calc((100dvh - 220px) / 2), 390px);
+ grid-template-rows: auto;
+ padding: 20px;
 }
+#hopeSchoolTourPhotoStage[data-layout="grid"] .hope-tour-photo-pairs {
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#hopeSchoolTourPhotoStage[data-layout="grid"] .hope-tour-photo-pair {display: grid;}
+#hopeSchoolTourPhotoStage[data-layout="grid"] .hope-tour-photo-pager {display: none;}
 #hopeSchoolTourPhoto {
  overflow: hidden;
  margin: 0 0 5px;
@@ -630,6 +630,12 @@ body.hope-tour-photo-gallery:has(#hopeSchoolTourPhotoStage:not([hidden])) :is(#h
  stroke-width: 1.8;
  vertical-align: middle;
 }
+/* The light controls should be the first thing beside a guided solar view. */
+body:has(#hopeSchoolTourSimulationDock[data-simulation="sun"]:not([hidden]))
+ #hopeSunPanel:has(#hopeSolarControls[open]) > :is(.simTileGrid, .simHubNote) {display: none;}
+@media (min-width: 1001px) and (min-height: 540px) {
+ body:not(.hopePhoneSim) #hopeSchoolTourSimulationDock {top: 196px;}
+}
 body.hopePhoneSim #hopeSchoolTourSimulationDock {top: calc(var(--hope-phone-top) + 5px);}
 #hopeSchoolTourPhotoDock {
  position: absolute;
@@ -730,7 +736,7 @@ body.hope-school-touring[data-hope-tour-guide="photos"] #hopeSchoolTourSceneNext
 }
 @media (max-width: 700px) and (orientation: portrait) {
  body.hope-school-touring {--hope-tour-deck: clamp(244px, 39dvh, 295px);}
- body.hope-school-touring.hope-tour-facilities {--hope-tour-deck: clamp(294px, 47dvh, 390px);}
+ body.hope-school-touring.hope-tour-facilities {--hope-tour-deck: clamp(304px, 51dvh, 430px);}
  body.hope-school-touring.hope-tour-photo-gallery {--hope-tour-deck: clamp(205px, 36dvh, 305px);}
  #hopeSchoolTourPhotoStage {
   --hope-tour-frame-max: max(72px, calc(100dvh - var(--hope-tour-deck) - 145px));
@@ -739,7 +745,7 @@ body.hope-school-touring[data-hope-tour-guide="photos"] #hopeSchoolTourSceneNext
  .hope-tour-photo-pair {padding: 7px;}
  .hope-tour-photo-frames figcaption {padding-inline: 5px;}
  body.hope-school-touring.hope-tour-simulation-gallery {--hope-tour-deck: clamp(318px, 47dvh, 398px);}
- body.hope-school-touring.hope-tour-design-details {--hope-tour-deck: clamp(305px, 44dvh, 382px);}
+ body.hope-school-touring.hope-tour-design-details {--hope-tour-deck: clamp(305px, 46dvh, 392px);}
  #hopeSchoolTourLaunch {top: 9px; right: 8px; padding-inline: 11px;}
  body.hope-school-touring.hope-simple #app #main {
   inset: 0 0 var(--hope-tour-deck) 0 !important;
@@ -771,7 +777,36 @@ body.hope-school-touring[data-hope-tour-guide="photos"] #hopeSchoolTourSceneNext
  }
  #hopeSchoolTourStory[data-gallery="single"] #hopeSchoolTourGallery {margin-top: 1px;}
  .hope-tour-simulation-gallery #hopeSchoolTourPanel #hopeSchoolTourPhotos button {grid-template-columns: 1fr;}
- #hopeSchoolTourPlanImage {width: 69px;}
+ body.hope-tour-design-details #hopeSchoolTourStory[data-gallery="single"] {
+  grid-template-columns: minmax(0, 1fr) clamp(86px, 26vw, 135px);
+  grid-template-areas: "overview overview" "drawing photo";
+ }
+ .hope-tour-design-details #hopeSchoolTourDescription {grid-area: overview;}
+ .hope-tour-design-details #hopeSchoolTourPlanDetail {
+  grid-area: drawing;
+  width: 100%;
+  gap: 7px;
+  margin: 1px 0 0;
+  padding: 5px 7px 5px 5px;
+ }
+ .hope-tour-design-details #hopeSchoolTourGallery {grid-area: photo;}
+ .hope-tour-design-details #hopeSchoolTourPhotoLabel,
+ .hope-tour-facilities #hopeSchoolTourPhotoLabel {
+  margin-bottom: 3px;
+  font-size: 11px;
+  line-height: 1.18;
+ }
+ .hope-tour-design-details #hopeSchoolTourStory #hopeSchoolTourPhotos img,
+ .hope-tour-facilities #hopeSchoolTourStory #hopeSchoolTourPhotos img {
+  height: clamp(36px, 10vw, 60px);
+  aspect-ratio: auto;
+ }
+ .hope-tour-design-details #hopeSchoolTourPhotos span,
+ .hope-tour-facilities #hopeSchoolTourPhotos span {
+  font-size: 12px;
+  line-height: 1.15;
+ }
+ #hopeSchoolTourPlanImage {flex: none; width: 48px;}
  #hopeSchoolTourStory[data-gallery="group"] #hopeSchoolTourGallery {margin-top: 8px;}
  #hopeSchoolTourStory[data-gallery="group"] #hopeSchoolTourPhotos img {aspect-ratio: 16 / 9;}
  #hopeSchoolTourPhotos span {padding: 4px 5px;}

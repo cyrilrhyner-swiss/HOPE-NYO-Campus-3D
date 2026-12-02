@@ -109,7 +109,7 @@
    attach(o,'t01EndClay',1,[1/1.36,1/.48,0,0]);
   }else if(o.id==='EX-B-V11-TEACHERROOM-DIVIDER-MINT-RETURN'){
    attach(o,'primaryPorch',5,[15,1/3.631,.13,1/4.17]);
-  }else if(o.id==='EX-Bwall'||/^V56-B-END-INFILL/.test(o.id)){
+  }else if(o.id==='EX-Bwall'||o.id==='EX-B-HIGH-WALL-TRAPEZOIDS'||/^V56-B-END-INFILL/.test(o.id)){
    attach(o,'primaryClay',1,[1/3.12,1/1.75,0,0]);
   }else if(/^R28-STORAGE-WALL-(?:L|R|HIGH)$/.test(o.id)){
    attach(o,'storeClay',1,[1/1.47,1/1.78,0,0]);

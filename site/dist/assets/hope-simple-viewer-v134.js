@@ -98,7 +98,7 @@
   openPanel(key,b);
  });
  sheet.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;const a=b.dataset.action;
-  if(a==='tour'||a==='extended-tour'){closePanel();closeAdvanced();if(a==='tour')window.hopeSchoolTour?.start();else window.HOPEGuidedVisit?.start();return;}
+  if(a==='tour'||a==='extended-tour'){closePanel();closeAdvanced();if(a==='tour')window.hopeSchoolTour?.start({autoplay:false});else window.HOPEGuidedVisit?.start();return;}
   yieldTour();
   if(a.startsWith('td:')){closePanel();window.hopeTDOutdoor.setView(a.slice(3));}
   else if(a.startsWith('view:')){

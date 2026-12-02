@@ -92,8 +92,10 @@
    const r=Math.min(1.55,1.24+.28*wallSide*wallSide+irregularEdge);
    return [x+r*Math.cos(a),centre[1],z+r*Math.sin(a)];
   }
-  for(let i=0;i<segments;i++)triangle(raw,centre,edge(i+1),edge(i));
+  const perimeter=Array.from({length:segments},(_,i)=>edge(i));
+  for(let i=0;i<segments;i++)triangle(raw,centre,perimeter[(i+1)%segments],perimeter[i]);
   const bareSoil=mesh('HOPE-PHOTO-RT03-BARE-SOIL','terrain','#8e7757',raw,4);
+  report.tankSoil={centre:[x,z],radii:perimeter.map(([px,,pz])=>Math.hypot(px-x,pz-z))};
 
   // Narrow tufts grow at the garden-facing toe in both the May and October
   // originals. Leave the stretches of exposed soil between them visible.

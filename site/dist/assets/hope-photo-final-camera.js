@@ -5,6 +5,31 @@
  const pilots = root.hopePhotoFitPilots;
  if (!pilots) return;
  const updates = {
+  wa27_0015: {
+   photoSha256: '626496bea955bb03dc3466b55c22d4f42387d79d592884dc3f4a3dde54d37f0d',
+   pose: {
+    eye: [21.20696163, 1.78, 20.82211118], yaw: 2.41429996, el: -0.02371783,
+    dist: 8.490010543031888, fovDeg: 89.06659128, rollDeg: -1.21775827, geometryFrame: 'V33'
+   },
+   provisional: true,
+   notes: 'The suggested view faces the woodland windows and frames the exit and blackboard more closely. It uses Primary 2 as a representative room. The exact classroom and roof framing remain uncertain.',
+   originalRecord: {
+    geometryFrame: 'V33',
+    photoKey: 'wa27_0015',
+    photoSha256: '626496bea955bb03dc3466b55c22d4f42387d79d592884dc3f4a3dde54d37f0d',
+    photoTitle: 'Primary classroom · desks and blackboard',
+    eye: [15.31090948358112, 1.5782897000733458, 28.00986029834276],
+    yaw: -0.7328591468660015, el: 0.0712053149204147, dist: 8.490010543031888,
+    fovDeg: 75, rollDeg: 0, notes: '',
+    createdAt: '2026-10-28T15:42:42.362Z', updatedAt: '2026-10-28T15:42:42.363Z',
+    photoAspect: 4/3, viewport: {width: 1393, height: 1045},
+    viewState: {
+     roof: true, roofA: true, roofB: true, roofNew: true, trees: true, photo: true,
+     furniture: true, tanks: true,
+     section: {enabled: false, axis: 'y', value: 2.4, reverse: false, includeSite: false}
+    }
+   }
+  },
   office: {
    photoSha256: 'c75cadc1d9a4678424ff90ac60720b8014062283c892313b92c4d4293d0ff24b',
    pose: {

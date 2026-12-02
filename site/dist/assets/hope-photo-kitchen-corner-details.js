@@ -95,6 +95,10 @@
    scene.boxRaw(x0+.11,y1,z0+.24,x1-.11,.925,z1));
   platform.r28KitchenFurniture=connector.r28KitchenFurniture;
   metal.r28KitchenFurniture=housing.r28KitchenFurniture;
+  for(const surface of [platform,metal,...vessels,...[1,2].map(i=>active('R28-V41-KITCHEN-PLINTH-LOBE-'+i)).filter(Boolean)]){
+   const {min,max}=bounds(surface);
+   surface.hopeWalkFootprint={bounds:[...min,...max],round:surface!==platform&&surface!==metal};
+  }
   connector.hidden=true;
   housing.hidden=true;
   report.cooking={source:'oct26_kitchen_cooking',vessels:vessels.map(vessel=>vessel.id),

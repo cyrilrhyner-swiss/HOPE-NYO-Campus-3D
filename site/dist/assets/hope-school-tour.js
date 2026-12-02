@@ -19,7 +19,7 @@
    {id:'primary3', title:'Primary 3 · Block B', text:'Primary 3 is the highest grade at the school today. The proposed extension would make room for Primary 4 to 6.', photo:'primaryThree', duration:6300}
   ]},
   {id:'facilities', label:'Gardens & school facilities', beats:[
-   {id:'facilities', title:'Gardens & school facilities', text:'The garden paths connect the vegetable beds and garden toilets. The former kitchen and storage room sit beside Block A. The school kitchen serves daily meals.', photos:Object.freeze(['garden','gardenToilet','storage','toilets','kitchen']), duration:16500}
+   {id:'facilities', title:'Gardens & school facilities', text:'The path leads to the garden toilets. Find the main toilets at the courtyard and the former kitchen and store beside Block A.', photos:Object.freeze(['garden','gardenToilet','storage','toilets','kitchen']), duration:16500}
   ]},
   {id:'extension', label:'Solar, rainwater & expansion', beats:[
    {id:'infrastructure', title:'Solar power and rainwater', text:'Block B’s solar panels help power the school. Gutters and downpipes carry roof runoff to three rainwater tanks around the campus.', photos:Object.freeze(['tank','tankGarden']), cut:true, duration:6600},
@@ -30,17 +30,17 @@
    {id:'designLearning', title:'Take a seat in Primary 5', text:'Each room has 23 double desks, up to 46 seats, and space between the rows. The blackboard and teacher’s desk are at the front.', photo:'classroom', reference:true, duration:6500},
    {id:'designOpenings', title:'Two doors, four windows', text:'Gold outlines the doors. Blue outlines the windows on both sides, which can let daylight and fresh air reach across the room.', photo:'primaryThree', reference:true, duration:6800},
    {id:'designServices', title:'Look up at the roof', text:'One rooflight per room brings daylight deeper inside. The extended roof provides shelter along the veranda and the gutter catches rain from the roof.', photo:'roof', reference:true, duration:6600},
-   {id:'designDetails', title:'How the extension is built', menuLabel:'Construction details', text:'See the steel trusses, translucent roof sheets and four pendants per classroom. Each classroom has a planned extinguisher by its veranda door. The ramp drawing shows a possible connection from the path to the veranda.', photo:'classroom', reference:true, planDetail:Object.freeze({url:'documents/source-omitted.html#page=25',label:'Illustrative ramp detail · A‑401',note:'Location and levels to be confirmed.',preview:'assets/media/privacy-photo-omitted.svg'}), duration:13500}
+   {id:'designDetails', title:'How the extension is built', menuLabel:'Construction details', text:'Steel trusses, translucent roof sheets and four pendant lights per room. The model shows proposed extinguisher positions by the veranda doors.', photo:'classroom', reference:true, planDetail:Object.freeze({url:'documents/source-omitted.html#page=25',label:'Illustrative ramp detail · A‑401',note:'Location and levels to be confirmed.',preview:'assets/media/privacy-photo-omitted.svg'}), duration:13500}
   ]},
   {id:'simulations', label:'See the simulations in action', beats:[
    {id:'simAirflow', pose:'newClassrooms', demo:'airflow', simulation:'airflow', action:'Open the airflow lesson', challenge:'Open a window on each side of the classroom and compare the CO₂ curves.', title:'See fresh air move', text:'Watch the flow change from one classroom to the next. Open the lesson to try cross-ventilation yourself.', photo:'classroom', reference:true, duration:9500},
-   {id:'simRain', demo:'rain', simulation:'rain', action:'Try the rainwater controls', challenge:'Increase the rainfall and see how much water the tanks can store.', title:'Follow rain from roof to tank', text:'Follow runoff from the proposed roof to the tank. Open Rainwater to explore how the system responds to a heavier storm.', photo:'tank', reference:true, duration:9000},
-   {id:'simSun', pose:'designServices', demo:'sun', simulation:'sun', action:'Adjust the time of day', challenge:'Move from morning to afternoon and compare the shade along the veranda.', title:'Watch the shadows move', text:'The sun moves from morning to afternoon. Look for the changing shade along the covered veranda.', photo:'veranda', reference:true, duration:8500},
+   {id:'simRain', menuLabel:'Rainwater', demo:'rain', simulation:'rain', action:'Try the rainwater controls', challenge:'Increase the rainfall and see how much water the tanks can store.', title:'Follow rain from roof to tank', text:'Follow runoff from the proposed roof to the tank. Open Rainwater to explore how the system responds to a heavier storm.', photo:'roof', reference:true, duration:9000},
+   {id:'simSun', menuLabel:'Sun & shadow', pose:'designServices', demo:'sun', simulation:'sun', action:'Adjust the time of day', challenge:'Move from morning to afternoon and compare the shade along the veranda.', title:'Watch the shadows move', text:'The sun moves from morning to afternoon. Look for the changing shade along the covered veranda.', photo:'veranda', reference:true, duration:8500},
    {id:'simLife', demo:'living', simulation:'living', action:'Open Living School', challenge:'Switch from Lessons to Break and follow where pupils go.', title:'See the courtyard come to life', text:'Watch pupils cross the courtyard in groups. Try a different activity to see how they use the campus.', photo:'courtyardShade', duration:8300}
   ]},
   {id:'controls', label:'How to explore', beats:[
    {id:'controlsMove', guide:'move', title:'Move around the model', text:'In Walk mode, use WASD or the arrow keys to move and drag to look around. On a phone, use the on-screen sticks.', photo:'courtyardShade', duration:12000},
-   {id:'controlsPhotos', pose:'controlsOverview', guide:'photos', title:'Compare the model with photos', menuLabel:'Photo comparisons', text:'See each original site photo beside the same view in the 3D model.', photos:Object.freeze(['nursery','classroom','storage','gardenPath']), duration:15000},
+   {id:'controlsPhotos', pose:'controlsOverview', guide:'photos', title:'Compare the model with photos', menuLabel:'Photo comparisons', text:'Compare original site photos with model views from matching viewpoints.', photos:Object.freeze(['nursery','classroom','storage','gardenPath']), duration:24000},
    {id:'controlsSimulations', pose:'controlsOverview', guide:'simulations', title:'Explore more simulations', text:'Choose an activity to try it yourself.', photo:'primaryBlock', duration:12500}
   ]},
   {id:'support', label:'Support', beats:[
@@ -125,20 +125,22 @@
   demoFrame = 0;
   const elapsed = currentBeat().duration - timeLeft();
   if (lastDemoDraw === null || elapsed - lastDemoDraw >= 80 || !playing) {
-   const progress = playing && !reduced() ? .86 * elapsed / currentBeat().duration : .57;
+   const progress = playing && !reduced() ? .86 * elapsed / currentBeat().duration : demo.progress ?? .57;
+   demo.progress = progress;
    const delta = lastDemoDraw === null ? 0 : (elapsed - lastDemoDraw) / 1000;
    if (demo.kind === 'airflow') demo.effect.sample(progress, delta);
    else if (demo.kind === 'living') demo.effect.sample(progress);
+   else if (demo.kind === 'rain') demo.effect.sample('rain', progress, {rainVariant:'A'});
    else demo.effect.sample(demo.kind, progress);
    lastDemoDraw = elapsed;
   }
   if (playing && !reduced()) demoFrame = root.requestAnimationFrame(drawDemo);
  }
- function beginDemo(kind) {
+ function beginDemo(kind, progress) {
   if (!kind) return;
   const effect = kind === 'airflow' ? root.HopeIntroAirflow : kind === 'living' ? root.HopeIntroLife : root.HopeIntroWeather;
   if (!effect?.begin()) return;
-  demo = {kind, effect};
+  demo = {kind, effect, progress};
   drawDemo();
  }
  function finishBuild(settleScene = true) {
@@ -259,6 +261,11 @@
   if (!active) return start({index:value});
   return visit(...next, false);
  }
+ function begin() {
+  if (!active || currentBeat().id !== 'campus') return get();
+  playing = !reduced();
+  return step(1);
+ }
  function step(direction) {
   if (!active) return get();
   const nextBeat = beatIndex + direction;
@@ -302,12 +309,15 @@
   const beat = currentBeat();
   const fromGallery = beat.guide === 'simulations' && gallerySimulations.has(kind);
   if (!active || !kind || (!fromGallery && beat.simulation !== kind) || typeof close !== 'function') return false;
+  remaining = timeLeft();
+  const demoProgress = demo?.progress;
   cancelTimer();
   clearDemo();
+  const snapshot = scene().capture({rememberTransition:true});
   scene().leave();
   active = false;
   playing = false;
-  handoff = {kind, close, tip:fromGallery ? tip : beat.challenge, fromGallery};
+  handoff = {kind, close, snapshot, demoProgress, tip:fromGallery ? tip : beat.challenge, fromGallery};
   doc.body.classList.remove('hope-school-touring');
   notify();
   return true;
@@ -335,28 +345,26 @@
  }
  function returnToTour(advance = false) {
   if (!handoff) return get();
-  if (handoff.kind === 'photos') {
-   const {close, snapshot} = handoff;
+  const {kind, close, snapshot, demoProgress} = handoff;
+  if (kind === 'photos') {
    handoff = null;
    close();
-   active = true;
-   doc.body.classList.add('hope-school-touring');
-   const beat = currentBeat();
-   scene().restore(snapshot);
-   if (buildMode === 'auto' && lastBuildDraw >= 0) scene().reveal(lastBuildDraw / buildDuration);
-   if (beat.demo) beginDemo(beat.demo);
-   else scene().restoreFocus?.(beat.id);
-   lastWidth = canvas?.clientWidth;
-   lastHeight = canvas?.clientHeight;
-   return notify();
-  }
-  closeSimulation();
-  scene().begin();
+  } else closeSimulation();
   active = true;
   doc.body.classList.add('hope-school-touring');
-  if (!advance) return visit(index, beatIndex, true);
-  const next = beatIndex + 1;
-  return chapters[index].beats[next] ? visit(index, next, true) : visit(index + 1, 0, true);
+  if (advance && kind !== 'photos') {
+   scene().begin();
+   const next = beatIndex + 1;
+   return chapters[index].beats[next] ? visit(index, next, true) : visit(index + 1, 0, true);
+  }
+  const beat = currentBeat();
+  scene().restore(snapshot);
+  if (buildMode === 'auto' && lastBuildDraw >= 0) scene().reveal(lastBuildDraw / buildDuration);
+  if (beat.demo) beginDemo(beat.demo, demoProgress);
+  else scene().restoreFocus?.(beat.id);
+  lastWidth = canvas?.clientWidth;
+  lastHeight = canvas?.clientHeight;
+  return notify();
  }
  function stop(options = {}) {
   if (!active && !handoff) return get();
@@ -453,7 +461,7 @@
  }
  root.addEventListener('resize', refitViewport);
  if (root.ResizeObserver && canvas) new root.ResizeObserver(refitViewport).observe(canvas);
- const api = {chapters, start, stop, go, pause, play, setComparison, setMoveMode, enterSimulation, enterPhotos, returnToTour, get,
+ const api = {chapters, start, begin, stop, go, pause, play, setComparison, setMoveMode, enterSimulation, enterPhotos, returnToTour, get,
   next:() => step(1),
   previous:() => step(-1),
   subscribe(fn) {

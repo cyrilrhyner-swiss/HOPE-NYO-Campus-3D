@@ -81,6 +81,35 @@
      api.boxRaw(x0,y0-.002,frontZ-.014,x1,y0+.022,frontZ+.012),
      {cat:canopy.cat,col:'#236c91',material:9,roof:true});
     repairs.canopy={sources:['wa27_0020','wa27_0021','p_0515_0052'],outerAxis:z,wallAxis:wallZ,middlePost:middle,rafters,mesh:frame.id,brace,hem:hem.id};
+    const soffit=find('HOPE-PHOTO-KITCHEN-VERANDA-UNDERSIDE');
+    if(soffit&&api.addQuad&&api.replaceMesh){
+     const [,y,near,,,far]=bounds(soffit.raw),raw=[],depth=.009;
+     const count=Math.round((x1-x0)/.27),pitch=(x1-x0)/count;
+     // WA0021 shows shallow folds running from the wall to the blue eave.
+     // Shape the visible underside inside the existing roof footprint.
+     const profile=[[0,0],[.10,depth],[.23,depth],[.33,0],[1,0]];
+     for(let i=0;i<count;i++)for(let j=1;j<profile.length;j++){
+      const [a,da]=profile[j-1],[b,db]=profile[j];
+      const lo=x0+(i+a)*pitch,hi=x0+(i+b)*pitch;
+      const slope=(da-db)/(hi-lo),length=Math.hypot(slope,1);
+      api.addQuad(raw,[lo,y-da,near],[hi,y-db,near],[hi,y-db,far],[lo,y-da,far],
+       [slope/length,-1/length,0]);
+     }
+     api.replaceMesh(soffit,raw);
+     soffit.v8Material=9;
+     repairs.canopy.profile={mesh:soffit.id,pitch,depth};
+    }
+    if(brace&&api.addQuad){
+     const band=find('R28-KITCHEN-BAND-FRONT'),bay=find(brace.wall);
+     if(band&&bay){
+      const [,,faceZ,,bayTop]=bounds(bay.raw),bottom=bounds(band.raw)[4]-.001;
+      const face=faceZ-.002,half=.09,paint=[];
+      api.addQuad(paint,[middle-half,bottom,face],[middle-half,bayTop,face],
+       [middle+half,bayTop,face],[middle+half,bottom,face],[0,0,-1]);
+      const strip=emit('KITCHEN-CANOPY-WALL-PAINT',paint,{col:color(band),material:2});
+      repairs.canopy.brace.paint=strip.id;
+     }
+    }
    }
   }
 
@@ -355,6 +384,28 @@
     upperFront.hidden=true;
     repairs.frontHighVent={sources:['wa27_0020'],mesh:wall.id,opening:[left,sill,right,head],
      depth:bay[5]-bay[2],courses,gaps};
+    const side=find('R28-HOPE-PHOTO-KITCHEN-EAST-WALL-BAY-0');
+    const band=find('R28-KITCHEN-BAND-FRONT');
+    if(side&&band&&frontPlinth&&api.addQuad){
+     // The mint corner in WA0020 turns onto the garden-facing wall, with
+     // a dark foot. Follow the two active wall faces and clear the vents.
+     const sideFace=bounds(side.raw),faceX=sideFace[3]+.002,faceZ=bay[2]-.002;
+     const left=bay[3]-.19,far=sideFace[2]+.20,top=Math.min(sideFace[4],bay[4]);
+     const plinthTop=.17;
+     function wrap(y0,y1,raw){
+      api.addQuad(raw,[left,y0,faceZ],[left,y1,faceZ],[faceX,y1,faceZ],[faceX,y0,faceZ],[0,0,-1]);
+      api.addQuad(raw,[faceX,y0,faceZ],[faceX,y1,faceZ],[faceX,y1,far],[faceX,y0,far],[1,0,0]);
+     }
+     const paint=[],foot=[];
+     wrap(plinthTop,top,paint);
+     wrap(Math.max(0,sideFace[1]),plinthTop,foot);
+     // Above the canopy only the narrow front strip is clearly visible.
+     api.addQuad(paint,[left,top,faceZ],[left,cap[4],faceZ],
+      [bay[3],cap[4],faceZ],[bay[3],top,faceZ],[0,0,-1]);
+     const pier=emit('KITCHEN-GARDEN-CORNER-PAINT',paint,{col:color(band),material:2});
+     const base=emit('KITCHEN-GARDEN-CORNER-FOOT',foot,{col:color(frontPlinth),material:2});
+     repairs.gardenCorner={source:'wa27_0020',meshes:[pier.id,base.id],vent:wall.id};
+    }
    }
   }
 
@@ -516,11 +567,13 @@
   }
 
   // The far table in WA0022 has a dark timber top, apron, individual posts
-  // and a low rail. Retain the existing footprint and the original mesh IDs.
+  // and a low rail. Keep its dimensions and shift it slightly toward the
+  // drain so the photographed gap to the cooking platform stays usable.
   const worktop=find('R28-V47-KITCHEN-FAR-WORKBENCH');
   const tableEnds=[50.81,52.46].map(z=>find('R28-V47-KITCHEN-FAR-WORKBENCH-LEG-'+z));
   if(worktop&&tableEnds.every(Boolean)&&api.replaceMesh){
-   const [x0,,z0,x1,,z1]=bounds(worktop.raw),height=.79,under=height-.038;
+   const [x0,,oldZ0,x1,,oldZ1]=bounds(worktop.raw),height=.79,under=height-.038;
+   const z0=oldZ0-.17,z1=oldZ1-.17;
    const leg=.048,setback=.028,apron=[],box=(raw,...args)=>raw.push(...api.boxRaw(...args));
    api.replaceMesh(worktop,api.boxRaw(x0,under,z0,x1,height,z1));
    worktop.col=[.32,.235,.17];
@@ -534,7 +587,27 @@
    for(const x of xs)box(apron,x+.01,under-.074,zs[0]+leg,x+leg-.01,under,zs[1]);
    box(apron,xs[1]+.01,.17,zs[0]+leg,xs[1]+leg-.01,.206,zs[1]);
    const frame=furniture(emit('KITCHEN-FAR-TABLE-RAILS',apron,{cat:worktop.cat,col:'#503c2e',material:worktop.v8Material??2}));
-   repairs.worktable={source:'wa27_0022',top:worktop.id,frame:frame.id,height,leg,footprint:[x0,z0,x1,z1]};
+   const floor=.015;
+   worktop.hopeWalkFootprint={bounds:[x0,floor,z0,x1,height,z1]};
+
+   // WA0022 shows a shorter table against the adjacent wall. The end nearest
+   // the pots is partly hidden, so its size and clearance are estimates.
+   const end=[-2.69,53.71,-1.73,53.98], [left,front,right,back]=end;
+   const endHeight=.755,endUnder=endHeight-.036;
+   const endTop=furniture(emit('KITCHEN-SIDE-WORKTABLE-TOP',api.boxRaw(left,endUnder,front,right,endHeight,back),
+    {cat:worktop.cat,col:'#8a6242',material:6}));
+   endTop.hopeWalkFootprint={bounds:[left,floor,front,right,endHeight,back]};
+   const endFrame=[];
+   for(const x of [left+.023,right-.023-leg])for(const z of [front+.023,back-.023-leg]){
+    box(endFrame,x,floor,z,x+leg,endUnder,z+leg);
+   }
+   for(const z of [front+.031,back-.031-leg]){
+    box(endFrame,left+.067,endUnder-.071,z,right-.067,endUnder,z+.03);
+   }
+   box(endFrame,left+.067,.153,back-.041,right-.067,.187,back-.023);
+   const endSupport=furniture(emit('KITCHEN-SIDE-WORKTABLE-FRAME',endFrame,{cat:worktop.cat,col:'#78583e',material:6}));
+   repairs.worktable={source:'wa27_0022',top:worktop.id,frame:frame.id,height,leg,footprint:[x0,z0,x1,z1],
+    side:{top:endTop.id,frame:endSupport.id,footprint:end}};
   }
   // WA0022 shows cool, worn concrete on both sides of the channel and
   // darker damp sediment at the bottom. Keep the photographed surface

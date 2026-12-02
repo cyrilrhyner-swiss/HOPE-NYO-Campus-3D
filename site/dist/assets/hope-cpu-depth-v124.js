@@ -54,6 +54,28 @@ function fastClayLevels(swatch){
  }
  swatch.levels=levels;return levels;
 }
+const fastClayTextures=new WeakMap();
+function fastClayTexture(gl,swatch){
+ let cache=fastClayTextures.get(gl);
+ if(!cache){cache=new Map();fastClayTextures.set(gl,cache);}
+ if(cache.has(swatch))return cache.get(swatch);
+ const texture=gl.createTexture();
+ if(!texture)return null;
+ const levels=fastClayLevels(swatch),ratios=levels[0],pixels=new Uint8ClampedArray(64*32*4);
+ for(let i=0;i<64*32;i++){
+  for(let k=0;k<3;k++)pixels[4*i+k]=128*ratios[3*i+k];
+  pixels[4*i+3]=255;
+ }
+ gl.bindTexture(gl.TEXTURE_2D,texture);
+ gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,64,32,0,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
+ for(const axis of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,axis,gl.MIRRORED_REPEAT);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+ gl.generateMipmap(gl.TEXTURE_2D);
+ cache.set(swatch,texture);
+ return texture;
+}
 const fastClayProfiles=[];
 function registerFastClay(scene){
  if(!scene?.meshes)return;
@@ -451,6 +473,7 @@ function line(state,image,p,q,color,width){
  }
 }
 root.HopeCpuDepth={render,line};
+root.HopeFastMasonry={texture:fastClayTexture};
 registerFastClay(root.hopePhotoCorrectionScene);
 // The parser loads this module after the core scene; redraw once so an idle
 // viewer does not retain the first legacy-painter frame.
