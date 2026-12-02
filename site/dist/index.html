@@ -264,6 +264,7 @@ main.v15-photo-frame #v25ModelCornerPins,main.v15-photo-frame #v25MatchGridLayer
 #v27ReviewDock .v27-primary{background:#1b654b;color:#fff;border-color:#1b654b;font-weight:700}
 #v27ReviewDock button:hover{filter:brightness(.97)}
 #v27ReviewHelp{font-size:10px;line-height:1.35;color:#55705d;margin:5px 0 0}
+#v27AnglePresets{margin-top:8px}#v27AnglePresets .v27-angle-label{display:block;font-size:11px;color:#52695e;margin-bottom:5px}#v27AngleGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}#v27AngleGrid button{border:1px solid #c3d5c9;border-radius:7px;background:#fff;color:#174c3d;min-height:32px;padding:4px 1px;font:600 11px system-ui;cursor:pointer}#v27AngleGrid button[aria-pressed=true]{background:#17614b;color:#fff}#v27AngleGrid button:focus-visible{outline:3px solid #d2aa61;outline-offset:2px}
 #v27ReviewStatus{font-size:10px;line-height:1.4;color:#644a21;background:#fff0d7;border:1px solid #ddc69e;padding:7px;border-radius:7px;margin:6px 0 0;overflow-wrap:anywhere}
 #v27ReviewStatus[hidden]{display:none!important}
 #photoComparePanel>figure{margin:7px 0}
@@ -522,6 +523,7 @@ main.v15-photo-frame.v15-compact #photoComparePanel>figure figcaption{font-size:
   <button id="v27DownloadAngles" type="button">Download angles ↓</button>
  </div>
  <p id="v27ReviewHelp">Drag / pinch 3D to match the photo. Save &amp; Next.</p>
+ <div id="v27AnglePresets" role="group" aria-label="Vertical camera angle presets"><span class="v27-angle-label">Vertical field of view · keys 1–9, 0</span><div id="v27AngleGrid"><button type="button" data-photo-fov="0" aria-label="20 degrees, shortcut 1" aria-pressed="false">20°</button><button type="button" data-photo-fov="1" aria-label="30 degrees, shortcut 2" aria-pressed="false">30°</button><button type="button" data-photo-fov="2" aria-label="40 degrees, shortcut 3" aria-pressed="false">40°</button><button type="button" data-photo-fov="3" aria-label="50 degrees, shortcut 4" aria-pressed="false">50°</button><button type="button" data-photo-fov="4" aria-label="60 degrees, shortcut 5" aria-pressed="false">60°</button><button type="button" data-photo-fov="5" aria-label="70 degrees, shortcut 6" aria-pressed="false">70°</button><button type="button" data-photo-fov="6" aria-label="75 degrees, shortcut 7" aria-pressed="false">75°</button><button type="button" data-photo-fov="7" aria-label="90 degrees, shortcut 8" aria-pressed="false">90°</button><button type="button" data-photo-fov="8" aria-label="105 degrees, shortcut 9" aria-pressed="false">105°</button><button type="button" data-photo-fov="9" aria-label="120 degrees, shortcut 0" aria-pressed="false">120°</button></div></div>
  <p id="v27ReviewStatus" role="status" aria-live="polite" hidden></p>
 </div>
 
@@ -673,20 +675,29 @@ function candidate(route,target,via){
  const lidX=target==='RT01'?18.75:50.15,lidZ=tanks[target].position[1];
  const h=Math.hypot(lidX-prev[0],lidZ-prev[2]);const lidApproach=[lidX,prev[1]-.01*h,lidZ];
  const points=[...gutterPoints,...continuation,lidApproach,[lidX,tanks[target].renderedTop,lidZ]];
- return {id:route.id+'-candidate',name:route.name+' · conceptual connection',kind:'candidate',points,area:0,catchmentArea:route.area,tank:null,intendedTank:target,modelledConnection:true,connected:false,status:'unverified',collision:'UNKNOWN – conceptual crossing and supports may obstruct paths, doors, fences or existing pipes; clearance not confirmed',metrics:metrics(points),note:'Blue pipe is a modelled proposal ending at the drawn tank lid (+1.73 m), not a measured or approved connection. Roof, tank and inlet heights use different unconfirmed model assumptions. Elbows, filter loss, support foundations, passage clearance and coordination with existing inlets remain to be checked. The grey posts and rail are indicative supports, not an engineered design.'};
+ return {id:route.id+'-candidate',name:route.name+' · conceptual connection',kind:'candidate',points,area:0,catchmentArea:route.area,tank:null,intendedTank:target,modelledConnection:true,connected:false,status:'unverified',collision:'UNKNOWN – conceptual crossing and supports may obstruct paths, doors, fences or existing pipes; clearance not confirmed',metrics:metrics(points),note:'Blue pipe is a modelled proposal ending at the drawn tank lid (+1.73 m), not a measured or approved connection. Roof, tank and inlet heights use different unconfirmed model assumptions. Elbows, filter loss, support foundations, passage clearance and coordination with existing inlets remain to be checked. Pipe support details are not modelled.'};
 }
 a.push(candidate(a[0],'RT02',[[48.8,roofs.rearZ],[48.8,3.7],[49.683709,3.7]]));
 a.push(candidate(a[1],'RT01',[[25.7,3.677106],[19.241396,3.677106]]));
 b.push(candidate(b[0],'RT01',[[19.241396,roofs.rearZ],[19.241396,3.677106]]));
 b.push(candidate(b[1],'RT02',[[48.8,roofs.rearZ],[48.8,3.7],[49.683709,3.7]]));
 for(const arr of [a,b])arr.push(...['RT01','RT02','RT03'].map(overflow));
-const model={variants:{A:{name:'A · preferred concept',routes:a},B:{name:'B · split roof concept',routes:b}},tanks,issues:[
+// User-assigned existing catchments; lengths/heights remain a schematic routing study.
+const existingCatchments=[
+ {id:'existing-A-main-RT03',name:'Block A main roof · 60% → RT-03',area:182.4*.6,intendedTank:'RT03',points:[[59.1,3.1,20.4],[59.1,3.0,38.5],[55.73,2.9,40.5],[55.73,1.73,40.5]]},
+ {id:'existing-A-main-RT01',name:'Block A main roof · 40% → RT-01',area:182.4*.4,intendedTank:'RT01',points:[[59.1,3.1,20.4],[59.1,2.99,8],[24,2.62,8],[18.14,2.51,3.68],[18.14,1.73,3.68]]},
+ {id:'existing-A-veranda',name:'Block A veranda → RT-02',area:28.5*2.46,intendedTank:'RT02',points:[[52.3,2.9,37.5],[52.3,2.56,5],[50.78,2.54,3.7],[50.78,1.73,3.7]]},
+ {id:'existing-B-main',name:'Block B roof → RT-01',area:6.85*28.5,intendedTank:'RT01',points:[[14.8,3.1,36.5],[14.8,2.78,8],[18.14,2.73,3.68],[18.14,1.73,3.68]]},
+ {id:'existing-former-kitchen',name:'Former kitchen / storage → RT-02',area:6.86*5.14,intendedTank:'RT02',points:[[59.39,2.84,1.28],[52.18,2.82,1.28],[50.78,2.78,3.7],[50.78,1.73,3.7]]}
+].map(r=>({...r,kind:'existing',connected:false,modelledConnection:true,status:'user assigned · unverified',note:'Catchment allocation supplied by user. Roof plan areas and pipe routing are approximate; inlets, slopes and clearances require field verification.'}));
+for(const routes of [a,b])routes.push(...existingCatchments.map(r=>({...r})));
+const model={blockAMainShare:60,variants:{A:{name:'A · preferred concept',routes:a},B:{name:'B · split roof concept',routes:b}},tanks,issues:[
  'The rendered tank tops are around +1.73 m; the supplied +2.25 m / +2.55 m are from a different unverified model. Do not combine elevations as a survey.',
  'Reported 2.20 m diameter belongs to an unidentified tank; all heights and other diameters are model assumptions.',
  'Blue pipes are conceptual connections to the displayed tank lids. The 0.25% open-gutter slope and dimensions are illustrative, not a hydraulic design. No measured gravity route, collision-free crossing, verified inlet, filter or safe soakaway is established.',
  'Existing roof collectors remain in place. Joining points, available inlet capacity, overflow and maintenance access need field inspection.',
  'Former kitchen / storage: user confirmed the roof falls from garden toward street, with outlet at the tank-side corner. Roof pitch and levels remain unmeasured.',
- 'Main roof 227 m² and veranda 43 m² are assumed effective catchments; 43 m² is not the approximately 56.6 m² plan area of the entire rendered veranda.',
+ 'New block: main roof 227 m² and veranda 43 m² are assumed effective catchments; 43 m² is not the approximately 56.6 m² plan area of the entire rendered veranda.',
  'The illustrated gutter has a separate, provisional 0.25% fall and a 200 mm wide open profile; collector sections retain the preliminary 1% target. Gutter capture, sizing, actual storm intensity, mounting and hydraulic capacity require engineering and site verification.',
  'The veranda roof is illustrated at approximately 4.45 degrees; the suitability of the chosen metal roof profile, overlaps and pitch must be checked with the actual manufacturer and local designer.'
 ]};
@@ -787,6 +798,7 @@ function schematicSupports(r,k){
  }
 }
 function build(){for(const k of ['A','B'])for(const r of model.variants[k].routes){
+ if(r.kind==='existing'){add(r.id,r.points,.045,'#4b91af',{variant:k,route:r.id,kind:'existingCatchment'});flowMesh(r,k);continue;}
  if(r.id.includes('overflow'))continue;
  if(r.kind==='candidate'){
   // The existing blue gutter already represents points 0→1; continue without doubling it.
@@ -794,7 +806,7 @@ function build(){for(const k of ['A','B'])for(const r of model.variants[k].route
   for(let i=2;i<r.points.length-1;i++){
    const p=r.points[i];add(r.id+'-ELBOW-'+i,[[p[0],p[1]-.018,p[2]],[p[0],p[1]+.018,p[2]]],.048,'#218bc5',{variant:k,route:r.id,kind:'elbow'});
   }
-  schematicSupports(r,k);flowMesh(r,k);continue;
+  flowMesh(r,k);continue;
  }
  addOpenGutter(r,k);supports(r);roofFlowMesh(r,k);
  for(const t of [.25,.5,.75])arrow(r,t);
@@ -897,7 +909,7 @@ function tickWeather(now){
  }
  updateRainMesh(weatherMesh,raw);updateRainMesh(splashMesh,splash);
 }
-window.HopeRainModel={init,getData:()=>model,report:()=>model,setVariant(k){if(k!=='A'&&k!=='B')throw Error('Invalid rainwater variant');variant=k;sync();},setVisible(v){visible=!!v;sync();},setAnimating(v){animate=!!v;sync();},setRainAmount(mm){rainAmount=Math.max(0,Number(mm)||0);if(api&&rainAmount>0)buildWeather();},setProgress(p){eventProgress=Math.max(0,Math.min(1,Number(p)||0));},getAnimationState:()=>({visible,animate,variant,rainAmount,eventProgress,simulationTimeMs,worldDrops:weatherDrops.length,roofSamples:roofBins.size,physicalRoofs:sampledRoofs.length}),refreshWeather:()=>{if(!api)return false;const changed=buildWeather(true);if(rainAmount>0)tickWeather(simulationTimeMs);return changed;},tick};
+window.HopeRainModel={init,setExistingSplit(value){const n=Math.max(0,Math.min(100,Number(value)||0));model.blockAMainShare=n;for(const v of Object.values(model.variants))for(const r of v.routes){if(r.id==='existing-A-main-RT03'){r.area=182.4*n/100;r.name='Block A main roof · '+n+'% → RT-03';}if(r.id==='existing-A-main-RT01'){r.area=182.4*(100-n)/100;r.name='Block A main roof · '+(100-n)+'% → RT-01';}}},getData:()=>model,report:()=>model,setVariant(k){if(k!=='A'&&k!=='B')throw Error('Invalid rainwater variant');variant=k;sync();},setVisible(v){visible=!!v;sync();},setAnimating(v){animate=!!v;sync();},setRainAmount(mm){rainAmount=Math.max(0,Number(mm)||0);if(api&&rainAmount>0)buildWeather();},setProgress(p){eventProgress=Math.max(0,Math.min(1,Number(p)||0));},getAnimationState:()=>({visible,animate,variant,rainAmount,eventProgress,simulationTimeMs,worldDrops:weatherDrops.length,roofSamples:roofBins.size,physicalRoofs:sampledRoofs.length}),refreshWeather:()=>{if(!api)return false;const changed=buildWeather(true);if(rainAmount>0)tickWeather(simulationTimeMs);return changed;},tick};
 })();
 
 </script>
@@ -943,19 +955,20 @@ function init(api){
   const issues=(d.issues||[]).map(s=>`<li>${esc(typeof s==='string'?s:JSON.stringify(s))}</li>`).join('');
   const active=rain>0&&progress<1;
   panel.innerHTML=`<button type="button" class="rain-close" data-act="close" aria-label="Close panel">×</button><h2>Simulate rain</h2><p class="rain-note">Cloudy · automatic lights</p>
-  <div class="rain-row">${[10,20,50].map(mm=>`<button data-rain="${mm}" aria-pressed="${rain===mm}">${mm} mm</button>`).join('')}</div>
+  <label class="rain-note">Block A main roof → RT-03: ${d.blockAMainShare??60}% · remainder → RT-01 (assumed)<input type="range" data-rain-split min="0" max="100" step="5" value="${d.blockAMainShare??60}" style="width:100%"></label><div class="rain-row">${[10,20,50].map(mm=>`<button data-rain="${mm}" aria-pressed="${rain===mm}">${mm} mm</button>`).join('')}</div>
   <progress id="hopeRainBar" max="1" value="${progress}" style="width:100%;height:10px;accent-color:#218bc5"></progress>
   <p id="hopeRainProgress" class="rain-note" aria-live="off">${rain?(paused?'Paused · ':progress>=1?'Complete · ':'')+Math.round(progress*100)+'% of event':'Choose a rainfall amount to start'}</p>
   <div class="rain-row"><button data-act="pause" ${active?'':'disabled'}>${paused?'Resume':'Pause'}</button><button data-act="replay" ${rain?'':'disabled'}>Replay</button><button data-rain="0" ${rain?'':'disabled'}>Stop</button></div>
   <p class="rain-note">18 s preview · illustrative flow.</p>
   <div class="rain-row"><button data-act="visible" aria-pressed="${visible}">${visible?'Pipes on':'Pipes off'}</button><button data-act="variantA" aria-pressed="${variant==='A'}">A · Main roof → RT-02</button><button data-act="variantB" aria-pressed="${variant==='B'}">B · Split roof</button></div>
-  <details><summary>Tank filling and overflow</summary><table><thead><tr><th>Tank</th><th>Assigned area / volume</th><th>Scenario</th></tr></thead><tbody>${tankRows}</tbody></table><p class="rain-note">Empty tanks · runoff 0.8 · new-block inflow only · connections unverified.</p></details>
+  <details><summary>Tank filling and overflow</summary><table><thead><tr><th>Tank</th><th>Assigned area / volume</th><th>Scenario</th></tr></thead><tbody>${tankRows}</tbody></table><p class="rain-note">Empty tanks · runoff 0.8 · all assigned campus roof inflows · connections unverified.</p></details>
   <details><summary>Pipes and elevation profile</summary><p class="rain-warn">Levels and connections unverified.</p><p class="rain-note">A: Main roof → RT-02; Veranda → RT-01. B: main roof split; veranda destination undecided.</p>
   ${rs.map(x=>`<button type="button" class="rain-route" data-route="${esc(x.id)}" aria-pressed="${x.id===selected}">${summary(x)}</button>`).join('')}
   ${r?`${profile(r)}<table><tbody><tr><th>Start / end</th><td>+${num(p[0]?.[1])} / +${num(p.at(-1)?.[1])} m</td></tr><tr><th>3D / horizontal</th><td>${num(m.length3d)} / ${num(m.horizontal)} m</td></tr><tr><th>Height difference</th><td>${num(m.drop)} m</td></tr>${segments(r)}<tr><th>Collision / gravity</th><td>${esc(r.collision===true?'Conflict detected':typeof r.collision==='string'?r.collision:'Not fully checked')} · complete connection not verified</td></tr></tbody></table><p class="rain-note">${esc(r.note||'Levels and unobstructed pipe routes must be checked on site.')}</p>`:''}
   <p class="rain-note">Concept slopes: gutter 0.25% · collector 1%.</p></details>
   <details><summary>Assumptions and option comparison</summary><table><thead><tr><th>Option</th><th>Model length</th><th>Waypoints</th></tr></thead><tbody>${comparison}</tbody></table><p class="rain-note">Illustrative flow and timing · costs unverified.</p><ul class="rain-note">${issues}</ul></details>`;
  }
+ panel.addEventListener('change',e=>{if(e.target.hasAttribute('data-rain-split')){window.HopeRainModel.setExistingSplit(e.target.value);render();}});
  panel.addEventListener('click',e=>{const el=e.target.closest('button');if(!el)return;if(el.dataset.act==='close'){panel.hidden=true;return;}if(el.dataset.act==='visible'){updateVisible(!visible);render();return;}if(el.dataset.act==='variantA'||el.dataset.act==='variantB'){variant=el.dataset.act.endsWith('A')?'A':'B';selected=null;api.setVariant(variant);render();return;}if(el.dataset.route){selected=el.dataset.route;api.selectRoute?.(selected);render();panel.querySelectorAll('details')[1].open=true;return;}if(el.dataset.act==='pause'){api.setPaused?.(!api.getPaused?.());render();return;}if(el.dataset.act==='replay'){api.setRain?.(rain);render();return;}if(el.dataset.rain!==undefined){rain=Number(el.dataset.rain);if(rain&&!visible)updateVisible(true);api.setRain?.(rain);render();}});
  button.addEventListener('click',()=>{if(panel.hidden){const light=document.getElementById('hopeLightPanel');if(light)light.hidden=true;document.getElementById('hopeLightButton')?.setAttribute('aria-expanded','false');panel.hidden=false;if(!visible)updateVisible(true);render();}else panel.hidden=true;});
  window.HopeRainUI.updateProgress=p=>{
@@ -990,26 +1003,53 @@ function hopeHostedAssets(){
  if(!node)return [];
  try{return JSON.parse(node.textContent).assets||[];}catch(error){return [];}
 }
+// Only authored app scripts are bundled; preview tooling is never exported.
+async function hopeBundlePortableScripts(html){
+ const sources=Array.from(document.querySelectorAll('script[src]')).map(node=>node.getAttribute('src')).filter(src=>typeof src==='string'&&(/^(?:\.\/)?assets\/hope-[a-z0-9-]+\.js$/i.test(src)||/^data:(?:text|application)\/javascript(?:;charset=[^;,]+)?;base64,/i.test(src)));
+ if(!sources.length)throw Error('Offline simulation scripts are unavailable. Reload the model and retry.');
+ const bundled=new Map();
+ for(const src of sources){
+  if(src.startsWith('data:')){bundled.set(src,src);continue;}
+  const response=await fetch(new URL(src,document.baseURI),{credentials:'same-origin'});
+  if(!response.ok)throw Error('Could not load an offline simulation script ('+response.status+').');
+  const bytes=new Uint8Array(await response.arrayBuffer());if(!bytes.length)throw Error('An offline simulation script is empty.');
+  let binary='';for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+  bundled.set(src,'data:text/javascript;charset=utf-8;base64,'+btoa(binary));
+ }
+ // The initial pristine snapshot can precede trailing parser-blocking scripts.
+ // Replace any present tags and append missing tags in original execution order.
+ const seen=new Set();
+ html=html.replace(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>\s*<\/script>/gi,(tag,src)=>{
+  const key=bundled.has(src)?src:Array.from(bundled).find(([,value])=>value===src)?.[0];
+  if(!key)return tag;seen.add(key);return '<script src="'+bundled.get(key)+'"><\/script>';
+ });
+ const missing=sources.filter(src=>!seen.has(src)).map(src=>'<script src="'+bundled.get(src)+'"><\/script>').join('\n');
+ if(missing){if(!/<\/body>/i.test(html))throw Error('Offline document is incomplete.');html=html.replace(/<\/body>/i,()=>missing+'\n<\/body>');}
+ if(/<script\b[^>]*\bsrc=["'](?:\.\/)?assets\//i.test(html))throw Error('The offline model still requires a script on this Site.');
+ return html;
+}
 async function hopeBuildPortableHtml(progress){
- const assets=hopeHostedAssets(),copies=new Map();let next=0,complete=0;
+ const assets=hopeHostedAssets(),copies=new Map(),controller=new AbortController();let next=0,complete=0,failure=null;
  const convert=blob=>new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('Could not prepare an offline image.'));reader.readAsDataURL(blob);});
  async function worker(){
-  while(next<assets.length){
-   const asset=assets[next++],response=await fetch(new URL(asset.url,document.baseURI),{credentials:'same-origin'});
+  try{while(!failure&&next<assets.length){
+   const asset=assets[next++],response=await fetch(new URL(asset.url,document.baseURI),{credentials:'same-origin',signal:controller.signal});
    if(!response.ok)throw Error('Could not load an image for the offline model ('+response.status+').');
-   const bytes=await response.arrayBuffer();
+   const bytes=await response.arrayBuffer();if(failure)return;
    if(bytes.byteLength!==asset.bytes)throw Error('An offline image is incomplete. Please retry the download.');
-   if(globalThis.crypto?.subtle){const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));const hash=Array.from(digest,b=>b.toString(16).padStart(2,'0')).join('');if(hash!==asset.sha256)throw Error('An offline image does not match its source. Please reload the page.');}
-   copies.set(asset.url,await convert(new Blob([bytes],{type:asset.mime})));
-   complete++;if(progress)progress(complete,assets.length);
-  }
+   if(globalThis.crypto?.subtle){const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));if(failure)return;const hash=Array.from(digest,b=>b.toString(16).padStart(2,'0')).join('');if(hash!==asset.sha256)throw Error('An offline image does not match its source. Please reload the page.');}
+   const data=await convert(new Blob([bytes],{type:asset.mime}));if(failure)return;
+   copies.set(asset.url,data);complete++;if(progress)progress(complete,assets.length);
+  }}catch(error){if(!failure){failure=error;controller.abort();}}
  }
- await Promise.all(Array.from({length:Math.min(4,assets.length)},worker));
+ // Do not return an error or enable Retry while sibling reads/conversions are pending.
+ await Promise.allSettled(Array.from({length:Math.min(4,assets.length)},worker));
+ if(failure)throw failure;
  let html=v15BuildCalibratedHtml();
  html=html.replace(/<script\b[^>]*id=["']hopeHostedAssets["'][^>]*>[\s\S]*?<\/script>/i,'');
- html=html.replace(/assets\/media\/[0-9a-f]{64}\.(?:png|jpg|webp|gif|svg|avif|bin)/g,url=>copies.get(url)||url);
- if(assets.length&&/assets\/media\/[0-9a-f]{64}\.(?:png|jpg|webp|gif|svg|avif|bin)/.test(html))throw Error('The offline model still references an image on this Site.');
- return html;
+ html=html.replace(/assets\/media\/[a-zA-Z0-9_.-]+\.(?:png|jpg|webp|gif|svg|avif|bin)/g,url=>copies.get(url)||url);
+ if(assets.length&&/assets\/media\/[a-zA-Z0-9_.-]+\.(?:png|jpg|webp|gif|svg|avif|bin)/.test(html))throw Error('The offline model still references an image on this Site.');
+ return hopeBundlePortableScripts(html);
 }
 async function hopeExportPortableHtml(){
  const button=document.getElementById('v15ExportHtml');if(button?.disabled)return false;
@@ -1022,7 +1062,7 @@ async function hopeExportPortableHtml(){
  }catch(error){v15Status('Offline download could not finish: '+error.message+' Your saved views are unchanged.');return false;}
  finally{if(button)button.disabled=false;}
 }
-window.hopePortableExport={build:hopeBuildPortableHtml,download:hopeExportPortableHtml,getState:()=>({assetCount:hopeHostedAssets().length,sourceBytesPreserved:true,standaloneExport:true})};
+window.hopePortableExport={build:hopeBuildPortableHtml,bundleScripts:hopeBundlePortableScripts,download:hopeExportPortableHtml,getState:()=>({assetCount:hopeHostedAssets().length,sourceBytesPreserved:true,standaloneExport:true})};
 
 let v15LensFov=46,v15LensRoll=0,v15Ready=false,v15Editing=false;
 
@@ -3681,6 +3721,17 @@ function clipCpuNear(points){let pts=points;for(const side of [v=>v[3]-.15,v=>v[
  pts=next;if(pts.length<3)return [];
  }return pts.map(cpuProject);
 }
+// The A1 end wall is solid: its tan exterior face at z≈9.0 is behind its
+// green interior face at z=9.18 when viewed from the classroom side. The
+// Canvas painter cannot correctly sort differently triangulated parallel
+// faces, so cull only these back-facing exterior triangles on that side.
+// Their geometry, walk barriers, GPU rendering and outside view are intact.
+function hopeCpuA1ExteriorMesh(o,eye){return eye[2]>9.18&&(o.id==='EX-Awall'||o.id==='V56-A-END-INFILL-LOW'||o.id==='EX-A-V9-OFFICE-CORRECTED-UPPER-WALL');}
+function hopeCpuA1ExteriorTriangle(a,k){
+ const x0=a[k],x1=a[k+6],x2=a[k+12],z0=a[k+2],z1=a[k+8],z2=a[k+14];
+ return x0>=52.45&&x0<=59.55&&x1>=52.45&&x1<=59.55&&x2>=52.45&&x2<=59.55&&z0>=8.97&&z0<=9.01&&z1>=8.97&&z1<=9.01&&z2>=8.97&&z2<=9.01;
+}
+function hopeCpuCullA1OutsideFace(o,a,k,eye){return hopeCpuA1ExteriorMesh(o,eye)&&hopeCpuA1ExteriorTriangle(a,k);}
 function drawCpu(){
  hopeCpuSolar=hopeSunRenderState()?{direction:v24KeyLight(),direct:hopeSolarDirect(),daylight:hopeEffectiveDaylight()}:null;
  const ratio=Math.min(renderPresets[renderQuality].dpr,1.5,devicePixelRatio||1),w=Math.max(1,Math.floor(canvas.clientWidth*ratio)),h=Math.max(1,Math.floor(canvas.clientHeight*ratio));
@@ -3689,8 +3740,9 @@ function drawCpu(){
  const faces=[];
  for(const o of meshes){
   if(!canRender(o))continue;
-  const a=o.raw,constructionY=hopeConstructionClipHeight(o);
+  const a=o.raw,constructionY=hopeConstructionClipHeight(o),cullA1Outer=hopeCpuA1ExteriorMesh(o,hopeCpuEye);
   for(let k=0;k<a.length;k+=18){
+   if(cullA1Outer&&hopeCpuA1ExteriorTriangle(a,k))continue;
    if(constructionY!==null||(section.enabled&&sectionApplies(o))){
     const world=cutPolyWorld([[a[k],a[k+1],a[k+2]],[a[k+6],a[k+7],a[k+8]],[a[k+12],a[k+13],a[k+14]]],constructionY);
     if(world.length<3)continue;
@@ -3898,8 +3950,9 @@ document.getElementById('savePng').onclick=()=>{
  const a=document.createElement('a');a.download='HOPE_NYO_3D_V31_annotated.png';a.href=out.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();
 };
 let v50PointerMode='orbit';
-const pointers=new Map();let isMoved=false;function pointerCoords(e){let r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}};
-canvas.addEventListener('pointerdown',e=>{pointers.set(e.pointerId,pointerCoords(e));drag={x:e.clientX,y:e.clientY,btn:e.button,buttons:e.buttons,prevCamDist:cam.dist,pt:pointerCoords(e)};isMoved=false;dest=null;canvas.setPointerCapture(e.pointerId);canvas.classList.add('drag')});
+const pointers=new Map();let isMoved=false,pointerGestureStart=null,pointerGestureHeld=false;function pointerCoords(e){let r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}};
+function pointerGestureTime(e){return Number.isFinite(e.timeStamp)?e.timeStamp:performance.now()}
+canvas.addEventListener('pointerdown',e=>{const first=pointers.size===0;if(first){isMoved=false;pointerGestureHeld=false;pointerGestureStart=pointerGestureTime(e)}else isMoved=true;pointers.set(e.pointerId,pointerCoords(e));drag={x:e.clientX,y:e.clientY,btn:e.button,buttons:e.buttons,prevCamDist:cam.dist,pt:pointerCoords(e)};dest=null;canvas.setPointerCapture(e.pointerId);canvas.classList.add('drag')});
 canvas.addEventListener('pointermove',e=>{if(document.pointerLockElement===canvas||!pointers.has(e.pointerId))return;let old=pointers.get(e.pointerId),pt=pointerCoords(e);pointers.set(e.pointerId,pt);if(pointers.size===2){isMoved=true;let vs=[...pointers.values()],d=Math.hypot(vs[1].x-vs[0].x,vs[1].y-vs[0].y);if(touchDist>0){if(nav.mode==='orbit')cam.dist=clamp(cam.dist*touchDist/d,v15Editing?.15:8,225);else freeDolly((d-touchDist)*.065);}touchDist=d;return}if(!drag)return;let dx=pt.x-old.x,dy=pt.y-old.y;if(Math.hypot(pt.x-drag.pt.x,pt.y-drag.pt.y)>4)isMoved=true;
  const both=(e.buttons&3)===3;
  if(both)isMoved=true;
@@ -3921,7 +3974,7 @@ canvas.addEventListener('pointermove',e=>{if(document.pointerLockElement===canva
   const s=cam.dist*.0013,r=navRight(),up=[-Math.sin(cam.yaw)*Math.sin(cam.el),Math.cos(cam.el),-Math.cos(cam.yaw)*Math.sin(cam.el)];
   for(let i=0;i<3;i++)cam.t[i]+=(-dx*r[i]+dy*up[i])*s;
  }else{cam.yaw+=dx*.0062*(v21UsesStandardPhotoProjection()?-1:1);cam.el=clamp(cam.el+dy*.0057,-1.45,1.569)}setActiveView('')});
-function pointerUp(e){pointers.delete(e.pointerId);if(pointers.size<2)touchDist=0;if(pointers.size===0){drag=null;canvas.classList.remove('drag')}};
+function pointerUp(e){pointers.delete(e.pointerId);if(pointers.size<2)touchDist=0;if(pointers.size===0){pointerGestureHeld=pointerGestureStart!==null&&pointerGestureTime(e)-pointerGestureStart>=400;pointerGestureStart=null;drag=null;canvas.classList.remove('drag')}};
 canvas.addEventListener('pointerup',pointerUp);canvas.addEventListener('pointercancel',pointerUp);canvas.addEventListener('contextmenu',e=>e.preventDefault());
 canvas.addEventListener('wheel',e=>{e.preventDefault();dest=null;if(nav.mode==='orbit'){cam.dist=clamp(cam.dist*Math.exp(e.deltaY*.0010),v15Editing?.15:8,230);setActiveView('')}else freeDolly(clamp(-e.deltaY*.028,-4,4));},{passive:false});
 canvas.addEventListener('dblclick',e=>{if(nav.mode==='orbit'&&!cadTool.mode)goView('overview')});
@@ -3930,7 +3983,7 @@ const pickFootprints=[['proposal',[23.85,48.65,.7,10.8]],['blockA',[46.75,56.25,
 canvas.addEventListener('click',e=>{
  if(isMoved||document.pointerLockElement===canvas)return;
  const pt=pointerCoords(e);
- if(cadTool.mode){const hit=pickAt(pt);if(hit)handleModelPoint(hit.pos);else{const el=document.getElementById(cadTool.mode==='measure'?'cadMeasurePrompt':'cadPivotPrompt');el.textContent='No visible surface at that point. Try a building face or the ground.';document.getElementById('sceneHint').textContent='NO SURFACE FOUND · TRY A WALL, ROOF, FLOOR OR GROUND';}return;}
+ if(cadTool.mode){if(cadTool.mode==='pivot'&&pointerGestureHeld)return;const hit=pickAt(pt);if(hit)handleModelPoint(hit.pos);else{const el=document.getElementById(cadTool.mode==='measure'?'cadMeasurePrompt':'cadPivotPrompt');el.textContent='No visible surface at that point. Try a building face or the ground.';document.getElementById('sceneHint').textContent='NO SURFACE FOUND · TRY A WALL, ROOF, FLOOR OR GROUND';}return;}
  const interactive=nav.mode!=='orbit',hit=pickAt(pt,{includeDetails:interactive||v50PointerMode==='select'});
  if(window.hopeRainLayerVisible&&hit&&hit.object.startsWith('HOPE-RAIN-')){const m=meshes.find(o=>o.id===hit.object);if(m?.hopeRain?.route){window.HopeRainUI.selectRoute(m.hopeRain.route);return;}}
  // A modelled wall switch controls its own room in every navigation mode.
@@ -3942,9 +3995,30 @@ canvas.addEventListener('click',e=>{
  }
  if(v50PointerMode==='select'&&hit){window.v50ShowSelected(hit);return;}
  if(nav.mode==='orbit'&&v50PointerMode==='pan')return;
- if(nav.mode==='orbit'&&hit){setOrbitPivot(hit.pos,true);redrawNow();return;}
+ if(nav.mode==='orbit'&&hit){if(!pointerGestureHeld){setOrbitPivot(hit.pos,true);redrawNow();}return;}
  let best=null,dist=100;for(let [name,box] of pickFootprints){let entity=entities[name];let [x0,x1,z0,z1]=box;let p=screenPoint([(x0+x1)*.5,entity.pos[1]*.55,(z0+z1)*.5]);if(!p)continue;let d=Math.hypot(pt.x-p.x,pt.y-p.y);if(d<dist){dist=d;best=name}}if(best)select(best)
 });
+// Photo alignment keeps the calibrated camera position while providing the
+// familiar free-navigation keys, independently of the active Orbit/Fly mode.
+const photoNavKeys=new Set(); let photoNavSpeed=1;
+function photoNavFinish(){
+ if(!photoNavKeys.size)return;
+ photoNavKeys.clear();
+ if(!comparePanel.hidden&&v15Ready&&v15Editing){v15SyncFields();v15RememberDraft();v15Status('Camera adjusted · save the view to keep it.');}
+}
+function photoNavMotion(dt){
+ if(comparePanel.hidden||!photoNavKeys.size||document.hidden)return;
+ if(!v15Editing&&typeof v27EnablePhotoEditing==='function')v27EnablePhotoEditing();
+ const has=k=>photoNavKeys.has(k),eye=v15Eye(),turn=(has('e')?1:0)-(has('q')?1:0);
+ cam.yaw+=turn*(v21UsesStandardPhotoProjection()?-1:1)*1.4*dt;
+ let forward=(has('w')?1:0)-(has('s')?1:0),side=(has('d')?1:0)-(has('a')?1:0),up=(has(' ')?1:0)-(has('x')?1:0);
+ const n=Math.hypot(forward,side,up);if(n>1){forward/=n;side/=n;up/=n;}
+ const f=navForward(false),r=navRight(),step=2*photoNavSpeed*dt;
+ for(let i=0;i<3;i++)eye[i]+=(f[i]*forward+r[i]*side+(i===1?up:0))*step;
+ if(nav.mode==='orbit'){const ce=Math.cos(cam.el);cam.t=[eye[0]-Math.sin(cam.yaw)*ce*cam.dist,eye[1]-Math.sin(cam.el)*cam.dist,eye[2]-Math.cos(cam.yaw)*ce*cam.dist];}
+ else{nav.eye=eye;syncNavigationEye();}
+ dest=null;setActiveView('');
+}
 window.addEventListener('keydown',e=>{
  const k=e.key.toLowerCase(),tag=(e.target.tagName||'').toLowerCase();
  if(k!=='escape'&&(['input','select','textarea'].includes(tag)||e.target.isContentEditable||(tag==='button'&&(k===' '||k==='enter'))))return;
@@ -3957,6 +4031,11 @@ window.addEventListener('keydown',e=>{
   if(nav.mode!=='orbit'){setNavigationMode('orbit');return}return;
  }
  if(modalOpen)return;
+ if(!comparePanel.hidden&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+  if(/^[0-9]$/.test(k)){if(!e.repeat)window.hopePhotoSetFovPreset?.(k==='0'?9:Number(k)-1);e.preventDefault();return;}
+  if(['w','a','s','d','q','e',' ','x'].includes(k)){photoNavKeys.add(k);e.preventDefault();v8Wake();return;}
+  if(['+','=','-','_'].includes(k)){if(!e.repeat){const speeds=[.25,.5,1,2,3.5,6];let index=speeds.findIndex(n=>n>=photoNavSpeed);if(index<0)index=speeds.length-1;index=clamp(index+((k==='+'||k==='=')?1:-1),0,speeds.length-1);photoNavSpeed=speeds[index];v15Status('Photo movement speed ×'+photoNavSpeed+' · +/- to change.');}e.preventDefault();return;}
+ }
  if(nav.mode==='walk'&&k===' '){if(!e.repeat)doWalkJump();e.preventDefault();return;}
  const motion=['w','a','s','d','q','e','c','arrowup','arrowdown','arrowleft','arrowright','pageup','pagedown',' '];
  if(nav.mode!=='orbit'&&(motion.includes(k)||(nav.mode==='fly'&&k==='x'))){nav.keys.add(k);e.preventDefault();return;}
@@ -3969,7 +4048,14 @@ window.addEventListener('keydown',e=>{
  if((k==='+'||k==='=')&&nav.mode!=='orbit'){applyNavSpeed(nav.speed<1?1:nav.speed<2?2:nav.speed<3.5?3.5:Math.min(6,nav.speed+2.5));e.preventDefault();}
  if((k==='-'||k==='_')&&nav.mode!=='orbit'){applyNavSpeed(nav.speed>3.5?3.5:nav.speed>2?2:nav.speed>1?1:.6);e.preventDefault();}
 });
-window.addEventListener('keyup',e=>nav.keys.delete(e.key.toLowerCase()));
+// Release before panels stop bubbling; opening controls must not strand movement.
+window.addEventListener('keyup',e=>{const key=e.key.toLowerCase();nav.keys.delete(key);if(photoNavKeys.delete(key)&&!photoNavKeys.size&&!comparePanel.hidden&&v15Ready&&v15Editing){v15SyncFields();v15RememberDraft();v15Status('Camera adjusted · save the view to keep it.');}},true);
+window.addEventListener('blur',photoNavFinish);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)photoNavFinish();});
+window.addEventListener('focusin',e=>{
+ if(!e.target.closest?.('#hopeSimulationTools,#hopeSunPanel,#hopeConstructionPanel,#hopeEvacPanel,#hopeLivingPanel,#hopeAirPanel,#hopeSupportPanel,#hopeRainPanel,#hopeLightPanel'))return;
+ nav.keys.clear();nav.velocity=[0,0,0];nav.vertical=0;resetStick();resetLookStick();
+});
 
 // Embedded photo comparison. The viewpoints are approximate illustrations; not surveyed camera stations.
 let currentPhoto='a';let priorCompareState=null;
@@ -4056,9 +4142,9 @@ document.getElementById('exitNavigation').onclick=()=>{stopV8Tour();setNavigatio
 canvas.addEventListener('pointerdown',stopV8Tour);canvas.addEventListener('wheel',stopV8Tour,{passive:true});navBar.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{stopV8Tour();if(nav.mode!=='orbit'){root.classList.add('panels-closed');panelButtons.forEach(p=>p.classList.remove('active'))}}));
 // Rendering only when view, settings or visibility changes. Frame scheduling is dormant at rest.
 let v8LastDrawKey='',v8Pending=false,v8LastTick=performance.now(),v8LastRender=-Infinity;
-function v8NeedsMotion(){return !!dest||v8Tour||(nav.mode!=='orbit'&&(walkJump.active&&nav.mode==='walk'||nav.keys.size>0||Math.abs(nav.joy.x)+Math.abs(nav.joy.y)+Math.abs(nav.look.x)+Math.abs(nav.look.y)+Math.abs(nav.vertical)>.002||Math.hypot(...(nav.velocity||[0,0,0]))>.002))}
+function v8NeedsMotion(){return !!dest||v8Tour||(!comparePanel.hidden&&photoNavKeys.size>0)||(nav.mode!=='orbit'&&(walkJump.active&&nav.mode==='walk'||nav.keys.size>0||Math.abs(nav.joy.x)+Math.abs(nav.joy.y)+Math.abs(nav.look.x)+Math.abs(nav.look.y)+Math.abs(nav.vertical)>.002||Math.hypot(...(nav.velocity||[0,0,0]))>.002))}
 function v8Wake(){if(!v8Pending&&!document.hidden){v8Pending=true;requestAnimationFrame(v8Tick)}}
-function v8Tick(now){v8Pending=false;const dt=clamp((now-v8LastTick)/1000,0,.05);v8LastTick=now;if(nav.mode!=='orbit')updateFreeMovement(dt);if(v8Tour)v12TourTick(now);if(dest){const speed=window.matchMedia('(prefers-reduced-motion: reduce)').matches?1:1-Math.exp(-7*dt);cam.yaw=mix(cam.yaw,dest.yaw,speed);cam.el=mix(cam.el,dest.el,speed);cam.dist=mix(cam.dist,dest.dist,speed);for(let i=0;i<3;i++)cam.t[i]=mix(cam.t[i],dest.t[i],speed);if(Math.abs(cam.dist-dest.dist)<.025&&Math.abs(cam.yaw-dest.yaw)<.002&&Math.hypot(...vSub(cam.t,dest.t))<.025){cam={...dest,t:[...dest.t]};dest=null}}const key=JSON.stringify([cam,state,section,screenW,screenH,v8Only,v15LensFov,v15LensRoll]);const interval=document.getElementById('v8Quality').value==='high'?16:document.getElementById('v8Quality').value==='low'?42:32;if(key!==v8LastDrawKey&&(now-v8LastRender>=interval||!v8NeedsMotion())){v8LastRender=now;v8LastDrawKey=key;lastCpu=-Infinity;draw()}if(v8NeedsMotion())v8Wake()}
+function v8Tick(now){v8Pending=false;const dt=clamp((now-v8LastTick)/1000,0,.05);v8LastTick=now;if(!comparePanel.hidden&&photoNavKeys.size)photoNavMotion(dt);else if(nav.mode!=='orbit')updateFreeMovement(dt);if(v8Tour)v12TourTick(now);if(dest){const speed=window.matchMedia('(prefers-reduced-motion: reduce)').matches?1:1-Math.exp(-7*dt);cam.yaw=mix(cam.yaw,dest.yaw,speed);cam.el=mix(cam.el,dest.el,speed);cam.dist=mix(cam.dist,dest.dist,speed);for(let i=0;i<3;i++)cam.t[i]=mix(cam.t[i],dest.t[i],speed);if(Math.abs(cam.dist-dest.dist)<.025&&Math.abs(cam.yaw-dest.yaw)<.002&&Math.hypot(...vSub(cam.t,dest.t))<.025){cam={...dest,t:[...dest.t]};dest=null}}const key=JSON.stringify([cam,state,section,screenW,screenH,v8Only,v15LensFov,v15LensRoll]);const interval=document.getElementById('v8Quality').value==='high'?16:document.getElementById('v8Quality').value==='low'?42:32;if(key!==v8LastDrawKey&&(now-v8LastRender>=interval||!v8NeedsMotion())){v8LastRender=now;v8LastDrawKey=key;lastCpu=-Infinity;draw()}if(v8NeedsMotion())v8Wake()}
 for(const name of ['pointerdown','pointermove','mousemove','pointerup','pointercancel','wheel','keydown','keyup','click','input','change'])document.addEventListener(name,v8Wake,{passive:true});window.addEventListener('resize',()=>{v8LastDrawKey='';v8Wake()});document.addEventListener('visibilitychange',()=>{if(document.hidden)stopV8Tour();else{v8LastDrawKey='';v8Wake()}});
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();document.getElementById('fallback').style.display='block';document.getElementById('fallback').textContent='The graphics context was interrupted. Reload the file to recover. Try Low power quality if this repeats.'});canvas.addEventListener('webglcontextrestored',()=>location.reload());
 // Runtime status is visible and exportable; it does not imply a measured digital twin.
@@ -4555,7 +4641,17 @@ function v15SyncFields(){
  const eye=v15Eye();for(let i=0;i<3;i++)v15Id('v15Eye'+i).value=eye[i].toFixed(3);
  v15Id('v15Yaw').value=(cam.yaw*180/Math.PI).toFixed(2);v15Id('v15Tilt').value=(cam.el*180/Math.PI).toFixed(2);
  v15Id('v15Fov').value=v15LensFov.toFixed(2);v15Id('v15Roll').value=v15LensRoll.toFixed(2);
+ document.querySelectorAll('[data-photo-fov]').forEach(button=>button.setAttribute('aria-pressed',String(Math.abs(v15LensFov-[20,30,40,50,60,70,75,90,105,120][Number(button.dataset.photoFov)])<0.01)));
 }
+// Compact, non-destructive vertical-FOV presets for the active photo camera.
+const v27PhotoFovValues=Object.freeze([20,30,40,50,60,70,75,90,105,120]);
+function v27PhotoSetFovPreset(index){
+ if(comparePanel.hidden||!v15Ready||!Number.isInteger(index)||index<0||index>=v27PhotoFovValues.length)return false;
+ if(!v15Editing)v27EnablePhotoEditing();
+ v15LensFov=v27PhotoFovValues[index];v15SyncFields();v15RememberDraft();v15Status('Vertical angle '+v15LensFov+'° · Save view to keep it.');v27SyncPhotoFlow();v15Draw();return true;
+}
+window.hopePhotoSetFovPreset=v27PhotoSetFovPreset;
+for(const b of document.querySelectorAll('[data-photo-fov]'))b.addEventListener('click',()=>v27PhotoSetFovPreset(Number(b.dataset.photoFov)));
 function v15SyncLayers(){
  for(const [id,key]of [['lRoof','roof'],['lRoofA','roofA'],['lRoofB','roofB'],['lRoofNew','roofNew'],['lTrees','trees'],['lPhoto','photo'],['lFurn','furniture'],['lTanks','tanks']])v15Id(id).checked=state[key];
  v15Id('cadCutAxis').value=section.axis;v15Id('cadCutSite').checked=section.includeSite;cutSliderSync();v14SyncReviewRoofs();walkBarrierCache=null;
@@ -4591,7 +4687,7 @@ function v15Frame(){
 }
 function v15AfterCompareClose(){
  v21StandardPresetActive=false;
- v15RememberDraft();v15Editing=false;root.classList.remove('v15-photo-frame','v15-editing','v15-compact');v15Id('v15PhotoOverlay').hidden=true;v15Id('v15AdjustCamera').setAttribute('aria-expanded','false');v15Id('v15Editor').hidden=true;
+ photoNavFinish();v15RememberDraft();v15Editing=false;root.classList.remove('v15-photo-frame','v15-editing','v15-compact');v15Id('v15PhotoOverlay').hidden=true;v15Id('v15AdjustCamera').setAttribute('aria-expanded','false');v15Id('v15Editor').hidden=true;
  v14ExitFurnitureView();
  if(v15PreCompare){for(const key of [...v15LayerKeys,'existing','proposed'])state[key]=v15PreCompare.state[key];Object.assign(section,v15PreCompare.section);state.trees=v13TreePreference;v8Only=v15PreCompare.only;v8CompareStage=null;v15PreCompare=null;v15SyncLayers();v15Id('lExisting').checked=state.existing;v15Id('lProposed').checked=state.proposed;}
  v15LensFov=46;v15LensRoll=0;v15Draw();
@@ -4650,6 +4746,38 @@ for(const id of ['v15OverlayEnabled','v15OverlayOpacity'])v15Id(id).addEventList
 canvas.addEventListener('pointerup',()=>{if(v15Editing){v15SyncFields();v15RememberDraft();v15Status('Camera adjusted · use Save this view to keep it.')}});
 canvas.addEventListener('wheel',()=>{if(v15Editing){v15SyncFields();v15RememberDraft();v15Status('Camera adjusted · use Save this view to keep it.')}},{passive:true});
 window.addEventListener('resize',()=>{if(!comparePanel.hidden)v15Frame()});
+// View-only undo for photo alignment. A drag, wheel burst, button or held-key
+// movement is one step; notes and visibility settings are not rolled back.
+const photoViewUndo=new Map(); let photoUndoLastWheel=0;
+function photoUndoSnapshot(){
+ if(comparePanel.hidden||!v15Ready||v15Applying||!v15PhotoMeta[currentPhoto])return;
+ const pose=v15Capture(), stack=photoViewUndo.get(currentPhoto)||[];
+ const copy={eye:[...pose.eye],yaw:pose.yaw,el:pose.el,dist:pose.dist,fovDeg:pose.fovDeg,rollDeg:pose.rollDeg};
+ if(stack.length>=40)stack.shift();stack.push(copy);photoViewUndo.set(currentPhoto,stack);
+}
+function photoUndoEqual(a,b){const near=(x,y)=>Math.abs(x-y)<1e-7;return a.eye.every((n,i)=>near(n,b.eye[i]))&&near(Math.atan2(Math.sin(a.yaw-b.yaw),Math.cos(a.yaw-b.yaw)),0)&&['el','dist','fovDeg','rollDeg'].every(k=>near(a[k],b[k]));}
+function photoUndoRestore(){
+ if(comparePanel.hidden||!v15Ready)return false;
+ photoNavFinish();const stack=photoViewUndo.get(currentPhoto)||[],current=v15Capture();let previous;
+ while(stack.length){const candidate=stack.pop();if(!photoUndoEqual(candidate,current)){previous=candidate;break;}}
+ if(!previous){v15Status('No earlier camera view for this photo.');return false;}
+ if(!v15Editing&&typeof v27EnablePhotoEditing==='function')v27EnablePhotoEditing();
+ // Keep the current note and scene controls: Ctrl+Z changes only the camera.
+ v15SetPose({...v15Capture(),...previous,eye:[...previous.eye]});v15RememberDraft();v15Status('Previous camera view restored · save to keep it.');v27SyncPhotoFlow();return true;
+}
+function photoUndoIsEditable(target){const t=(target?.tagName||'').toLowerCase();return ['input','textarea','select'].includes(t)||!!target?.isContentEditable||!!target?.closest?.('[contenteditable="true"]');}
+window.addEventListener('keydown',e=>{
+ if(comparePanel.hidden||!v15Ready||photoUndoIsEditable(e.target)||document.getElementById('drawingsModal').classList.contains('open'))return;
+ const k=e.key.toLowerCase();
+ if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&k==='z'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)photoUndoRestore();return;}
+ if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
+ const tag=(e.target?.tagName||'').toLowerCase();if(tag==='button'&&(k===' '||k==='enter'))return;
+ if(/^[0-9]$/.test(k)||(['w','a','s','d','q','e',' ','x'].includes(k)&&photoNavKeys.size===0))photoUndoSnapshot();
+},true);
+canvas.addEventListener('pointerdown',()=>photoUndoSnapshot(),true);
+canvas.addEventListener('wheel',e=>{if(e.ctrlKey||e.metaKey)return;const t=Date.now();if(t-photoUndoLastWheel>300)photoUndoSnapshot();photoUndoLastWheel=t;},{capture:true,passive:true});
+window.addEventListener('click',e=>{if(comparePanel.hidden)return;const t=e.target;if(t?.closest?.('[data-photo-fov],[data-v15-move],#compareCamera,#v15ResetView'))photoUndoSnapshot();},true);
+window.addEventListener('change',e=>{if(comparePanel.hidden)return;const id=e.target?.id||'';if(/^(v15(Fov|Roll|Yaw|Tilt|Eye[0-2])|v26Target[0-2])$/.test(id))photoUndoSnapshot();},true);
 v15Ready=true;Object.assign(v8Info,{version:'V31',photoCalibration:{schemaVersion:1,coordinateSystem:'hope-nyo-r10-m-v1',storage:'Local browser, JSON export/import, self-contained calibrated HTML',referenceAspect:'Each comparison canvas matches its original photograph aspect ratio'}});v15Status();
 
 
@@ -7094,6 +7222,35 @@ const v25MatchPriorCameraMatrix=cameraMatrix;cameraMatrix=function(...args){cons
 const v25MatchPriorSetPhoto=setComparePhoto;setComparePhoto=function(key,...args){const before=currentPhoto,result=v25MatchPriorSetPhoto(key,...args);if(before!==currentPhoto){v25CornerState.marking=false;v25CornerState.pending=null;v25CornerState.notice='';}v25SyncPhotoMatch();return result;};
 const v25MatchPriorClose=v15AfterCompareClose;v15AfterCompareClose=function(...args){const result=v25MatchPriorClose(...args);v25CornerState.marking=false;v25CornerState.pending=null;v25SyncPhotoMatch();return result;};
 const v25MatchPriorStatus=v15Status;v15Status=function(...args){const result=v25MatchPriorStatus(...args);v25SyncPhotoMatch();return result;};
+// Photo overlay keyboard shortcuts: use the existing blend state and preserve
+// ordinary zoom outside the image while keeping form fields fully editable.
+function photoOverlayShortcutTargetIsEditable(target){
+ const tag=(target?.tagName||'').toLowerCase();
+ return ['input','textarea','select'].includes(tag)||!!target?.isContentEditable||!!target?.closest?.('[contenteditable="true"]');
+}
+function photoOverlayShortcutNotice(){
+ if(typeof v27SyncPhotoFlow==='function')v27SyncPhotoFlow();
+}
+function photoOverlayToggleKey(e){
+ if(comparePanel.hidden||e.defaultPrevented||e.repeat||e.ctrlKey||e.metaKey||e.altKey||String(e.key).toLowerCase()!=='f'||photoOverlayShortcutTargetIsEditable(e.target)||e.target?.closest?.('[role="dialog"]'))return;
+ const overlay=v25MatchId('v15OverlayEnabled');
+ v25SetPhotoBlend(overlay.checked?0:50);
+ e.preventDefault();photoOverlayShortcutNotice();
+}
+function photoOverlayWheel(e){
+ if(comparePanel.hidden||!e.ctrlKey||e.metaKey||e.altKey||!v25MatchId('v15OverlayEnabled').checked||photoOverlayShortcutTargetIsEditable(e.target)||!Number.isFinite(e.deltaY)||e.deltaY===0)return;
+ const current=Number(v25MatchId('v15OverlayOpacity').value)||0;
+ const scale=e.deltaMode===1?3:e.deltaMode===2?30:1;
+ const step=Math.max(1,Math.min(10,Math.round(Math.abs(e.deltaY)*scale/12)));
+ const amount=Math.max(0,Math.min(100,current+(e.deltaY<0?step:-step)));
+ v25SetPhotoBlend(amount);
+ // Keep the overlay active at 0%, so scrolling back can increase it again.
+ if(amount===0){v25MatchId('v15OverlayEnabled').checked=true;v15Frame();}
+ e.preventDefault();e.stopImmediatePropagation();photoOverlayShortcutNotice();
+}
+window.addEventListener('keydown',photoOverlayToggleKey,true);
+canvas.addEventListener('wheel',photoOverlayWheel,{capture:true,passive:false});
+v25MatchId('compareImage').addEventListener('wheel',photoOverlayWheel,{capture:true,passive:false});
 window.hopePhotoMatch={getState:()=>({photoKey:currentPhoto,marking:v25CornerState.marking,pending:v25CornerState.pending?[...v25CornerState.pending]:null,points:v25CornerCopy(v25CornerRecord().points),overlayEnabled:v25MatchId('v15OverlayEnabled').checked,opacity:Number(v25MatchId('v15OverlayOpacity').value),storageAvailable:v25CornerState.storageAvailable,score:v25DrawCornerPins()}),setBlend:v25SetPhotoBlend,setMarking:v25SetCornerMarking,takePhotoPoint:v25TakePhotoCorner,takeModelPoint:v25TakeModelCorner,undo:v25UndoCorner,clearPhoto:v25ClearPhotoCorners,exportObject:v25CornerExport,importJson:v25ImportCornerJson};
 Object.assign(v8Info,{photoMatchingReviewV25:v25PhotoMatchEvidence});v25SyncPhotoMatch();
 
@@ -7628,7 +7785,7 @@ function v27SyncPhotoFlow(){
  }
  v27SelectNode.value=currentPhoto;
  const status=document.getElementById('v27ReviewStatus');status.textContent=v27PhotoNotice;status.hidden=!v27PhotoNotice;
- document.getElementById('v27ReviewHelp').textContent='Drag / pinch 3D to match. '+info.savedCount+' saved views.';
+ document.getElementById('v27ReviewHelp').textContent='Drag to look · WASD move · Q/E turn · Space/X height · +/− speed ×'+photoNavSpeed+' · Ctrl+Z undo · F overlay · Ctrl+wheel opacity'+(v15Id('v15OverlayEnabled').checked?' '+v15Id('v15OverlayOpacity').value+'%':'');
 }
 function v27EnablePhotoEditing(){
  if(comparePanel.hidden)return;
@@ -8521,6 +8678,8 @@ const v32FolderBox=document.createElement('div');v32FolderBox.id='v32PhotoFolder
 v32FolderBox.innerHTML='<label for="v32PhotoFolder">Picture folder</label><select id="v32PhotoFolder" aria-label="Picture folder"><option value="october">October 2026 · '+v32OctoberKeys.length+' latest photos</option><option value="earlier">Earlier photos · '+v32EarlierKeys.length+'</option><option value="all">All review photos · '+v32AllReviewKeys.length+'</option><option value="measurements">Measurements · October 2026 · '+v32MeasurementRefs.length+'</option></select><p id="v32PhotoEvidenceNote"></p>';
 document.querySelector('.v27-photo-nav').before(v32FolderBox);
 const v32FolderSelect=document.getElementById('v32PhotoFolder'),v32EvidenceNote=document.getElementById('v32PhotoEvidenceNote');
+// Keep repeated evidence prose out of the compact photo controls.
+v32EvidenceNote.hidden=true;
 const v32Style=document.createElement('style');v32Style.textContent='#v32PhotoFolderBox{display:grid;gap:4px;margin:7px 0;color:#34563e}#v32PhotoFolderBox label{font-size:10px;font-weight:700}#v32PhotoFolder{width:100%;padding:7px 8px;background:#edf3e8;color:#234936;border:1px solid #aabd9d;border-radius:7px;font:inherit;font-size:11px}#v32PhotoEvidenceNote{margin:3px 0;font-size:10px;line-height:1.45;color:#56705b}.v32-folder-tile{border:1px solid #afc5a4;background:#edf4e7;color:#2c573d;border-radius:7px;padding:9px;font:inherit;font-size:11px;text-align:left;min-height:40px}.v32-folder-tile[aria-pressed="true"]{background:#2d6549;color:white}#v32MeasurementViewer[hidden]{display:none!important}#v32MeasurementViewer{position:fixed;inset:0;z-index:20000;background:#122a23ed;display:flex;align-items:center;justify-content:center;padding:14px}#v32MeasurementViewer .v32-evidence-card{background:#f7faf3;color:#244936;border-radius:12px;max-width:1100px;width:100%;max-height:94vh;overflow:auto;padding:14px}#v32MeasurementViewer header{display:flex;height:auto;min-height:0;gap:12px;padding:0 0 10px;background:transparent;color:inherit}#v32MeasurementViewer h2{font-size:16px;margin:0;flex:1}#v32MeasurementViewer button{padding:8px 12px;border-radius:6px;border:1px solid #adc2a4;background:#edf3e6;color:#254b37}#v32MeasurementViewer img{display:block;width:100%;height:auto;object-fit:contain;max-height:76vh}#v32MeasurementViewer p{font-size:12px;line-height:1.5}@media(max-height:520px){#v32PhotoEvidenceNote{display:none}#v32PhotoFolderBox{margin:3px 0}}';document.head.appendChild(v32Style);
 const v32MeasurementViewer=document.createElement('div');v32MeasurementViewer.id='v32MeasurementViewer';v32MeasurementViewer.hidden=true;v32MeasurementViewer.setAttribute('role','dialog');v32MeasurementViewer.setAttribute('aria-modal','true');v32MeasurementViewer.setAttribute('aria-labelledby','v32MeasurementTitle');v32MeasurementViewer.innerHTML='<div class="v32-evidence-card"><header><h2 id="v32MeasurementTitle"></h2><button id="v32MeasurementClose" type="button">Close</button></header><img id="v32MeasurementImage" alt=""><p id="v32MeasurementCaption"></p></div>';document.body.appendChild(v32MeasurementViewer);
 let v32EvidenceReturnFocus=null;
@@ -8532,7 +8691,7 @@ function v32RebuildPhotoOptions(){v27SelectNode.replaceChildren();for(const key 
 function v32SetPhotoFolder(folder,{selectFirst=true,keepCurrent=false}={}){if(!['october','earlier','all'].includes(folder))return false;v15RememberDraft();v32PhotoFolder=folder;v32RebuildPhotoOptions();const keys=v32FolderKeys();if(selectFirst&&!keys.includes(currentPhoto)&&keys.length&&!keepCurrent)v27SelectPhoto(keys[0]);v27SyncPhotoFlow();return true;}
 const v32OriginalPhotoFlowState=v27PhotoFlowState;
 v27PhotoFlowState=function(){const info=v32OriginalPhotoFlowState(),keys=v32FolderKeys();return {...info,index:keys.indexOf(currentPhoto),count:keys.length,allCount:v32AllReviewKeys.length,folder:v32PhotoFolder,folderTitle:v32FolderLabels[v32PhotoFolder],savedCount:keys.filter(key=>!!v15Store.getSaved(key)).length,draftCount:keys.filter(key=>v15Drafts.has(key)).length,totalSavedCount:v32AllReviewKeys.filter(key=>!!v15Store.getSaved(key)).length};};
-v27SyncPhotoFlow=function(){const info=v27PhotoFlowState(),keys=v32FolderKeys();if(v27SelectNode.children.length!==keys.length||[...v27SelectNode.children].some((option,index)=>option.value!==keys[index]))v32RebuildPhotoOptions();document.getElementById('v27PhotoCounter').textContent=v32FolderLabels[v32PhotoFolder]+' · '+(Math.max(info.index,0)+1)+' / '+info.count;document.getElementById('v28AllPhotos').setAttribute('aria-label','Open '+v32FolderLabels[v32PhotoFolder]+' picture folder');document.getElementById('v27SaveState').textContent=info.draft?'Unsaved change':info.saved?(info.storageAvailable?'Saved view':'Session only'):'Estimated view';for(let i=0;i<keys.length;i++){const key=keys[i];v27SelectNode.children[i].textContent=(i+1)+' · '+v15PhotoMeta[key].title+(v15Drafts.has(key)?' •':v15Store.getSaved(key)?' ✓':'');}v27SelectNode.value=currentPhoto;v32FolderSelect.value=v32PhotoFolder;const status=document.getElementById('v27ReviewStatus');status.textContent=v27PhotoNotice;status.hidden=!v27PhotoNotice;document.getElementById('v27ReviewHelp').textContent='Drag / pinch 3D to match. '+info.savedCount+' saved in this folder.';const evidence=v32PhotoEvidence[currentPhoto];v32EvidenceNote.textContent=evidence?('Paulina & Sol · October 2026 · '+(evidence.location||'')+'. '+(evidence.confidence||'Camera estimated; review and save the angle.')):'Earlier reference photos · saved camera corrections are retained.';const disclaimer=comparePanel.querySelector('.compare-disclaimer');if(disclaimer)disclaimer.textContent=evidence?'Original school photo · October 2026. The starting camera is estimated from the scene and descriptions. Adjust and save it after checking.':'Original school reference. Camera and geometry remain approximate where unmeasured.';v28SyncRecoveryLabel();};
+v27SyncPhotoFlow=function(){const info=v27PhotoFlowState(),keys=v32FolderKeys();if(v27SelectNode.children.length!==keys.length||[...v27SelectNode.children].some((option,index)=>option.value!==keys[index]))v32RebuildPhotoOptions();document.getElementById('v27PhotoCounter').textContent=v32FolderLabels[v32PhotoFolder]+' · '+(Math.max(info.index,0)+1)+' / '+info.count;document.getElementById('v28AllPhotos').setAttribute('aria-label','Open '+v32FolderLabels[v32PhotoFolder]+' picture folder');document.getElementById('v27SaveState').textContent=info.draft?'Unsaved change':info.saved?(info.storageAvailable?'Saved view':'Session only'):'Estimated view';for(let i=0;i<keys.length;i++){const key=keys[i];v27SelectNode.children[i].textContent=(i+1)+' · '+v15PhotoMeta[key].title+(v15Drafts.has(key)?' •':v15Store.getSaved(key)?' ✓':'');}v27SelectNode.value=currentPhoto;v32FolderSelect.value=v32PhotoFolder;const status=document.getElementById('v27ReviewStatus');status.textContent=v27PhotoNotice;status.hidden=!v27PhotoNotice;document.getElementById('v27ReviewHelp').textContent='Drag to look · WASD move · Q/E turn · Space/X height · +/− speed ×'+photoNavSpeed+' · Ctrl+Z undo · F overlay · Ctrl+wheel opacity'+(v15Id('v15OverlayEnabled').checked?' '+v15Id('v15OverlayOpacity').value+'%':'');const evidence=v32PhotoEvidence[currentPhoto];v32EvidenceNote.textContent=evidence?('Paulina & Sol · October 2026 · '+(evidence.location||'')+'. '+(evidence.confidence||'Camera estimated; review and save the angle.')):'Earlier reference photos · saved camera corrections are retained.';const disclaimer=comparePanel.querySelector('.compare-disclaimer');if(disclaimer)disclaimer.textContent=evidence?'Original school photo · October 2026. The starting camera is estimated from the scene and descriptions. Adjust and save it after checking.':'Original school reference. Camera and geometry remain approximate where unmeasured.';v28SyncRecoveryLabel();};
 const v32SelectPhotoBefore=v27SelectPhoto;
 v27SelectPhoto=function(key){if(!v27PhotoKeySet.has(key))return false;if(!v32FolderKeys().includes(key))v32SetPhotoFolder(v32OctoberKeys.includes(key)?'october':'earlier',{selectFirst:false,keepCurrent:true});return v32SelectPhotoBefore(key);};
 const v32SetComparePhotoBefore=setComparePhoto;
@@ -9585,6 +9744,7 @@ if(views.v18ToiletAccessCovers){const v=views.v18ToiletAccessCovers;v.t[0]=D.bui
 // Existing per-photo saved cameras are deliberately not modified.
 if(views.v21GardenToiletEntry){const v=views.v21GardenToiletEntry;v.t[0]=D.building_bounds.T02_garden_toilets[0]+D.building_bounds.T02_garden_toilets[2]-v.t[0];v.yaw=-v.yaw;}
 
+window.hopeAncillaryFixtureStarts=D.t01_indicative_toilet_walls_and_fixtures.R28_WC_FIXTURE_UNVERIFIED.filter(e=>e.type==='LWPOLYLINE').map(e=>({x:(e.points[0][0]+e.points[2][0])/2,z:(e.points[0][1]+e.points[2][1])/2}));
 window.hopeR28Existing={getReport:()=>JSON.parse(JSON.stringify(report)),bounds:()=>JSON.parse(JSON.stringify(bounds))};
 walkBarrierCache=null;if(typeof shadowState!=='undefined')shadowState.key='';redrawNow();v8Wake();
 })();
@@ -11483,9 +11643,23 @@ function r37FurnitureAndBoards(){
   const board=r28MakeBox('CONCEPT-'+room.id+'-BOARD','#21392e',[room.x0+6.65,zc-1,room.x0+6.675,zc+1],1.02,2.12,false,2);
   const second=r28MakeBox('CONCEPT-'+room.id+'-SECOND-BOARD','#21392e',[room.x0+.075,zc-1,room.x0+.10,zc+1],1.02,2.12,false,2);
   board.v37ClassroomBoard=second.v37ClassroomBoard=true;
-  // Shelf locations only. The CAD labels 2 m but does not define a full footprint.
-  for(const [i,rect] of [[0,[room.x0,room.y0,room.x0+.30,room.y0+.30]],[1,[room.x1-.30,room.y1-.30,room.x1,room.y1]]]){
-   const marker=r28MakeBox('CONCEPT-'+room.id+'-SHELF-LOCATION-'+i,'#d4a84f',rect,.01,.025,false,2);marker.v33PlanFurniture=true;
+  // Compact illustrative open shelves at the two previously marked locations.
+  // Their dimensions and contents are a visual proposal, not a verified fit-out.
+  // Keep clear of the teacher chair and the classroom openings.
+  for(const [i,x0,z0] of [[0,room.x0+.06,room.y0+.10],[1,room.x1-.39,room.y1-.65]]){
+   const wood=[],books=[],paper=[],pencil=[];const x1=x0+.33,z1=z0+.55;
+   const add=(raw,xa,ya,za,xb,yb,zb)=>raw.push(...boxRaw(xa,ya,za,xb,yb,zb));
+   add(wood,x0,0,z0,x1,.045,z1);add(wood,x0,1.19,z0,x1,1.24,z1);
+   add(wood,x0,0,z0,x1,1.24,z0+.035);add(wood,x0,0,z1-.035,x1,1.24,z1);
+   add(wood,x0,0,z0,x0+.035,1.24,z1);
+   for(const y of [.39,.79])add(wood,x0,y,z0,x1,y+.035,z1);
+   for(let k=0;k<5;k++){const z=z0+.06+k*.066,h=.20+(k%3)*.035;add(books,x0+.07,.435,z,x0+.25,.435+h,z+.050)}
+   for(let k=0;k<3;k++)add(paper,x0+.065,.835+k*.025,z0+.07,x0+.26,.854+k*.025,z0+.28);
+   add(wood,x0+.11,.835,z0+.37,x0+.23,.955,z0+.49);
+   for(let k=0;k<3;k++)add(pencil,x0+.13+k*.025,.945,z0+.40,x0+.14+k*.025,1.08,z0+.415);
+   for(const [kind,raw,color] of [['WOOD',wood,'#92704c'],['BOOKS',books,'#4e8b81'],['PAPER',paper,'#e6ddc8'],['PENCILS',pencil,'#d5a144']]){
+    const mesh=v33PlanMesh('B','CONCEPT-'+room.id+'-SHELF-'+i+'-'+kind,raw,color,false,6);mesh.v33PlanFurniture=true;mesh.v37ShelfIllustrative=true;
+   }
   }
  }
  r28FurnitureMesh('CONCEPT-PUPIL-DESKS-69','#a88b6b',desks,'desk');
@@ -11494,7 +11668,7 @@ function r37FurnitureAndBoards(){
  r28FurnitureMesh('CONCEPT-SPARE-BENCHES-3','#c49944',spareBenches,'bench');
  r28FurnitureMesh('CONCEPT-TEACHER-DESKS-3','#765b43',teacherDesks,'desk');
  r28FurnitureMesh('CONCEPT-TEACHER-CHAIRS-3','#765b43',teacherChairs,'bench');
- window.hopeR37Furniture={desksPerRoom:23,spareDesksPerRoom:1,illustrativePlacesPerRoom:46,teacherDesksPerRoom:1,teacherChairsPerRoom:1,boardsPerRoom:2,shelfMarkersPerRoom:2,desk_m:[1.10,.45],bench_m:[1.10,.25],chair_m:[.40,.45],aisles_m:[.80,.80],emptyModuleGap_m:.275,source:'HOPE_Furniture_Reviewed_EN.dxf: four rows, six double desks per row; room wall-face datum',status:'Preliminary layout: the .275 m gap is between empty furniture footprints, not an occupied passage. Seating access, both exits, teacher chair and accessibility remain unresolved. Shelf markers are locations only; 2 m shelves are not modeled.'};
+ window.hopeR37Furniture={desksPerRoom:23,spareDesksPerRoom:1,illustrativePlacesPerRoom:46,teacherDesksPerRoom:1,teacherChairsPerRoom:1,boardsPerRoom:2,shelfMarkersPerRoom:2,illustrativeBookshelvesPerRoom:2,bookshelf_m:[.33,.55,1.24],desk_m:[1.10,.45],bench_m:[1.10,.25],chair_m:[.40,.45],aisles_m:[.80,.80],emptyModuleGap_m:.275,source:'HOPE_Furniture_Reviewed_EN.dxf: four rows, six double desks per row; room wall-face datum',status:'Preliminary layout: the .275 m gap is between empty furniture footprints, not an occupied passage. Seating access, both exits, teacher chair and accessibility remain unresolved. Compact shelf models and contents are illustrative; the CAD 2 m shelf labels and fit require review.'};
 }
 function r28RoofRaw(){
  const [x0,z0,x1,z1]=r28Proposal.roof,ordinary=[],clear=[];
@@ -11521,7 +11695,7 @@ function r37AddRoofSteel(){
   const x=r28X0+.2+(room+fraction)*(r28X1-r28X0-.4)/3;
   // Same tapered form and dense diagonal web as A/B, with the ends drawn
   // slightly into the walls. Bearing locations over openings remain TBD.
-  const z0=r28Z0-.08,z1=r28Z1+.08,top=z=>r37RoofHeight(z)-.22,base=top(z0)-.055,zs=Array.from({length:9},(_,i)=>z0+(z1-z0)*i/8);
+  const z0=r28Z0+.08,z1=r28Z1-.08,top=z=>r37RoofHeight(z)-.22,base=top(z0)-.055,zs=Array.from({length:9},(_,i)=>z0+(z1-z0)*i/8);
   tube([x,base,z0],[x,base,z1],.033);
   for(let i=0;i<8;i++){
    const a=zs[i],b=zs[i+1],ya=top(a),yb=top(b);
@@ -11533,9 +11707,9 @@ function r37AddRoofSteel(){
  // Stop purlin graphics at each rooflight; framing shown only conceptually.
  for(let i=0;i<6;i++){
   const z=r28Z0+(r28Z1-r28Z0)*(i+.5)/6,y=r37RoofHeight(z)-.06;
-  let cursor=r28X0-.35;
+  let cursor=r28X0+.02;
   for(const [a,za,b,zb] of r28Proposal.rooflights)if(z>=za&&z<=zb){tube([cursor,y,z],[a,y,z],.024);cursor=b;}
-  tube([cursor,y,z],[r28X1+.35,y,z],.024);
+  tube([cursor,y,z],[r28X1-.02,y,z],.024);
  }
  for(const [a,za,b,zb] of r28Proposal.rooflights){
   for(const x of [a,b])tube([x,r37RoofHeight(za)-.06,za],[x,r37RoofHeight(zb)-.06,zb],.024);
@@ -11646,14 +11820,25 @@ v33PlanningBuild=function(){
   const iz0=w.face==='rear'?z1:z0-.012,iz1=iz0+.012;
   for(const [y0,y1,label] of [[0,.85,'SILL'],[2.35,2.45,'LINTEL'],[2.80,3.35,'HEADER']])r28MakeBox(tag+'-INSIDE-'+label,mint,[a,iz0,b,iz1],y0,y1,false,2);
   for(const [lo,hi] of [[a-.125,a],[b,b+.125]])r28MakeBox(tag+'-INSIDE-JAMB-'+lo,mint,[lo,iz0,hi,iz1],0,3.35,false,2);
-  r28MakeBox(tag+'-GLASS','#7295a1',[a,(z0+z1)/2-.01,b,(z0+z1)/2+.01],.85,2.35,false,8).alpha=.22;
-  for(const x of [a,(a+b)/2,b])r28MakeBox(tag+'-FRAME-'+x,blue,[x-.022,z0-.015,x+.022,z1+.015],.85,2.35,false,9);
-  for(const y of [.85,1.60,2.35])r28MakeBox(tag+'-RAIL-'+y,blue,[a,z0-.015,b,z0+.02],y-.022,y+.022,false,9);
+  const glazing=r28MakeBox(tag+'-GLASS','#7295a1',[a,(z0+z1)/2-.01,b,(z0+z1)/2+.01],.85,2.35,false,8);glazing.alpha=.22;
+  // The outer frame and security grille stay fixed. Each of the three
+  // independently framed glazed leaves is hidden when this aperture opens.
+  for(const x of [a,b])r28MakeBox(tag+'-FRAME-'+x,blue,[x-.022,z0-.015,x+.022,z1+.015],.85,2.35,false,9);
+  for(const y of [.85,2.35])r28MakeBox(tag+'-RAIL-'+y,blue,[a,z0-.015,b,z0+.02],y-.022,y+.022,false,9);
+  const plane=(z0+z1)/2,sashWidth=(b-a)/3;
+  for(let leaf=0;leaf<3;leaf++){
+   const lo=a+leaf*sashWidth+.012,hi=a+(leaf+1)*sashWidth-.012,thickness=.035;
+   const sash=(part,rect,y0,y1)=>{const mesh=r28MakeBox(tag+'-CLOSED-SASH-'+leaf+'-'+part,blue,rect,y0,y1,false,9);mesh.hopeWindowSashGroup=glazing.id;return mesh;};
+   sash('LEFT',[lo,plane-.03,lo+thickness,plane+.03],.85,2.35);
+   sash('RIGHT',[hi-thickness,plane-.03,hi,plane+.03],.85,2.35);
+   sash('BOTTOM',[lo,plane-.03,hi,plane+.03],.85,.85+thickness);
+   sash('TOP',[lo,plane-.03,hi,plane+.03],2.35-thickness,2.35);
+  }
   for(let k=1;k<10;k++){const x=a+(b-a)*k/10;r28MakeBox(tag+'-GRILLE-'+k,blue,[x-.012,z0-.022,x+.012,z0+.005],.85,2.35,false,9);}
   r58OpenVent(tag,a,b,z0,z1);
   // Window remains shown shut; sash division represents an openable window
   // proposal, not a manufactured hinge or clear-air-flow certification.
-  for(const x of [a+.045,b-.045])for(const y of [1.08,2.15])
+  for(const x of [0,1,2].map(leaf=>a+leaf*sashWidth+.045))for(const y of [1.08,2.15])
    r28MakeBox(tag+'-SASH-HINGE-'+x+'-'+y,blue,[x-.015,z0-.025,x+.015,z0-.005],y-.035,y+.035,false,9);
 
  }
@@ -11746,7 +11931,7 @@ v33SyncPlanning=function(){
  if(show){
   if(v33QuickSummary)v33QuickSummary.innerHTML='';
   const title=v33ReviewNote.querySelector('strong');if(title)title.textContent='R37 concept with updated windows · R28 site';
-  if(entities.proposal){entities.proposal.name='Three-classroom proposal · R37';entities.proposal.desc='Preliminary 20.95 × 8.75 m footprint. The four-row furniture study shows 23 occupied double desks, one spare set, a teacher desk and chair, two boards and shelf location markers per room. Occupied circulation, exits, teacher access and usable capacity require further design and review. The markers are not fully sized shelves. Roof conductors and downleads show a lightning-protection concept; engineering design and earthing remain required.';entities.proposal.meta='R37 concept · site and structural review pending';}
+  if(entities.proposal){entities.proposal.name='Three-classroom proposal · R37';entities.proposal.desc='Preliminary 20.95 × 8.75 m footprint. The four-row furniture study shows 23 occupied double desks, one spare set, a teacher desk and chair, two boards and two illustrative compact bookshelves per room. Occupied circulation, exits, teacher access and usable capacity require further design and review. Bookshelf dimensions and contents are illustrative and require coordination. Roof conductors and downleads show a lightning-protection concept; engineering design and earthing remain required.';entities.proposal.meta='R37 concept · site and structural review pending';}
   const badge=document.getElementById('stageBadge');if(badge)badge.textContent='R37 CONCEPT · PRELIMINARY · TREE CONFLICTS';
  }
 };
@@ -11826,7 +12011,12 @@ v33SyncPlanning();
     // A3 already has photo-derived plaster and skirting; keep that exact
     // geometry without adding an overlapping new face in the CPU renderer.
     let work=[tri];
-    if(key==='A'){
+    // The office-side A3 end face used to keep the tan source triangle
+    // underneath a separate green plane. The CPU painter can then interleave
+    // the two triangulations, making large diagonal brown patches. Replace
+    // this face with plaster just like the other classrooms; keep the rest of
+    // the A3 photo-derived perimeter untouched.
+    if(key==='A'&&!(id===b.part&&same(2,33.675))){
      const keep=v18NurseryPartition(tri,[[2,25.455,true],[2,33.675,false]]);
      if(keep.inside.length>=3)v18NurseryEmit(remaining,keep.inside);
      work=keep.outside;
@@ -11851,6 +12041,21 @@ v33SyncPlanning();
   }
   const floor=meshes.find(o=>o.id===b.floor&&!o.hidden);if(floor){floor.col=parseColor('#999b95');floor.v8Material=2;notes.floorIds.push(floor.id);}
   notes.interiorFaces[key]=faces;
+ }
+ // Both A3 end faces now have exact V36 plaster/skirting on the original
+ // wall surface. Remove only the older offset duplicates at these two end
+ // planes; preserve A3's long-wall/window finish, the solid partition, and
+ // both exterior/opposite faces. End paint must remain visible when photo
+ // details are hidden, just like the other classrooms' architectural finish.
+ for(const [id,rawPlanes] of [['V16-INTERIOR-A3-MINT',[25.459,33.671]],['V16-INTERIOR-A3-SKIRT',[25.459,33.671]]]){
+  const o=meshes.find(m=>m.id===id&&!m.hidden&&m.raw);if(!o)throw Error('A3 interior finish unavailable');
+  const kept=[],a=o.raw;let removed=0;
+  for(let i=0;i+17<a.length;i+=18){
+   const duplicate=rawPlanes.some(z=>[2,8,14].every(j=>Math.abs(a[i+j]-z)<.001));
+   if(duplicate)removed++;else kept.push(...a.slice(i,i+18));
+  }
+  if(!removed)throw Error('A3 end finish geometry differs');
+  v18NurseryUpdate(o,kept);delete o.pickBounds;
  }
  // The photographed light-transmitting strips are broad and long; retain the
  // existing roof slope and all openings by clipping the actual roof triangles.
@@ -12707,7 +12912,7 @@ v42RecoveryReady=true;v27SyncPhotoFlow();
   for(const o of opened){o.v11DoorLeafState='open';o.hopeDoorKey=key;extraDoorIds.set(o.id,key)}
   setOne(key,inherited);sync();return true;
  }
- window.hopeDoorControls={toggleFromObject,setAll,register,isOpen:key=>groupState.get(key)===true,getState:()=>Object.fromEntries(groupState)};
+ window.hopeDoorControls={setStates(values){for(const [key,on]of Object.entries(values))setOne(key,on);refresh();},toggleFromObject,setAll,register,isOpen:key=>groupState.get(key)===true,getState:()=>Object.fromEntries(groupState)};
  window.hopeV50ClassroomDoors={frontAssemblies:6,oppositeAssemblies:6,createdClosedMeshIds:created,scope:'Existing classroom doors in Blocks A and B',status:'Door handing and swings are approximate; other modelled doors are also controlled.'};
 }
 
@@ -13680,24 +13885,38 @@ function hopeWindowPower(o){
 (function installConstructionTimeline(){
  const copy=v=>v==null?v:JSON.parse(JSON.stringify(v)),subscribers=new Set(),classification=new WeakMap();
  const phases=[
-  {index:0,name:'Site preparation',description:'Illustrative setting out of the proposed footprint.',start:0,end:8},
-  {index:1,name:'Excavation & foundations',description:'Illustrative trench and footing markers; foundation design is not modelled.',start:8,end:20},
-  {index:2,name:'Slab & structure',description:'Floor slab, veranda slab and structural posts.',start:20,end:32},
-  {index:3,name:'Brickwork & partitions',description:'The modelled masonry rises to its final roof profile.',start:32,end:50},
-  {index:4,name:'Roof structure & roofing',description:'Steelwork, roofing and translucent roof strips.',start:50,end:68},
-  {index:5,name:'Doors, windows & vents',description:'Frames, glazing, door leaves and ventilation blocks.',start:68,end:80},
-  {index:6,name:'Services',description:'Modelled lighting, drainage and electrical concept elements.',start:80,end:88},
-  {index:7,name:'Finishes & furniture',description:'Interior finishes and classroom furniture are added.',start:88,end:100},
-  {index:8,name:'Completed proposal',description:'The unchanged final model. This is not recorded construction progress.',start:100,end:100}
+  {index:0,name:'Setting out',description:'Mark the proposed building footprint.',start:0,end:6},
+  {index:1,name:'Excavation',description:'Indicative foundation trenches. Exact design and levels remain to be agreed.',start:6,end:10},
+  {index:2,name:'Reinforcement & formwork',description:'Illustrative steel and formwork before concrete. Details are schematic.',start:10,end:14},
+  {index:3,name:'Foundation concrete',description:'Illustrative concrete footings; structural design is not modelled.',start:14,end:20},
+  {index:4,name:'Slab & eight columns',description:'Floor slab and eight illustrative wall columns. Final reinforcement and foundations require structural design.',start:20,end:32},
+  {index:5,name:'Brickwork & partitions',description:'Masonry rises to its final roof profile.',start:32,end:50},
+  {index:6,name:'Steel, veranda poles & roof',description:'After the walls: metal roof structure, four veranda poles, roof sheets, then transparent panels.',start:50,end:68},
+  {index:7,name:'Doors, windows & vents',description:'Frames, glazing, doors and ventilation blocks.',start:68,end:80},
+  {index:8,name:'Services',description:'Modelled lighting, drainage and electrical concept.',start:80,end:86},
+  {index:9,name:'Painting & finishes',description:'Illustrative painting and finishing before furniture is installed.',start:86,end:92},
+  {index:10,name:'Furniture & blackboards',description:'Chairs, desks, shelves and blackboards are brought into the classrooms.',start:92,end:100},
+  {index:11,name:'Completed proposal',description:'The completed concept and optional supporter message.',start:100,end:100}
  ].map(Object.freeze);
  let enabled=false,transitioning=false,progress=0,cutaway=false,prior=null,cameraPreset='aerial',rainRoofKey='complete';
  const beforeCanRender=canRender;
+ // Keep completed-stage wall lettering and support price annotations current.
+ const beforePositionLabels=positionLabels;
+ positionLabels=function(){beforePositionLabels();window.hopeConstructionControls?.positionSupportLabel?.();window.hopeModelPriceLabels?.update?.();};
  const temporary=[];
  function outlineRaw(x0,z0,x1,z1,width,y0,y1){return [...boxRaw(x0-width,y0,z0-width,x1+width,y1,z0+width),...boxRaw(x0-width,y0,z1-width,x1+width,y1,z1+width),...boxRaw(x0-width,y0,z0+width,x0+width,y1,z1-width),...boxRaw(x1-width,y0,z0+width,x1+width,y1,z1-width)];}
  function marker(id,col,width,y0,y1,start,end){const o=pushRuntimeMesh(id,'details',col,1,outlineRaw(26,1.459568,46.95,10.209568,width,y0,y1),false,false);o.hopeConstructionTemporary={start,end};temporary.push(o);return o;}
- marker('CONSTRUCTION-SETTING-OUT','#d7b86d',.025,.035,.065,0,8);
- marker('CONSTRUCTION-TRENCH-MARKERS','#785333',.34,.025,.045,8,14);
+ marker('CONSTRUCTION-SETTING-OUT','#d7b86d',.025,.035,.065,0,6);
+ marker('CONSTRUCTION-TRENCH-MARKERS','#785333',.34,.025,.045,6,10);
+ // Schematic, temporary reinforcement/formwork: no structural details are implied.
+ marker('CONSTRUCTION-FORMWORK','#986b43',.28,.035,.13,10,14);
+ const bars=[];for(let x=26.2;x<46.95;x+=.6){bars.push(...boxRaw(x,.14,1.46,x+.025,.165,10.21));}for(let z=1.66;z<10.21;z+=.6){bars.push(...boxRaw(26,.14,z,46.95,.165,z+.025));}
+ const steel=pushRuntimeMesh('CONSTRUCTION-REBAR','details','#6f7374',1,bars,false,false);steel.hopeConstructionTemporary={start:10,end:14};temporary.push(steel);
  marker('CONSTRUCTION-FOOTING-MARKERS','#a8aaa0',.25,.035,.105,14,20);
+ const columnRaw=[];for(const x of [26.1,33.025,39.925,46.85])for(const z of [1.56,10.11])columnRaw.push(...boxRaw(x-.10,.02,z-.10,x+.10,3.2,z+.10));
+ const columns=pushRuntimeMesh('CONSTRUCTION-EIGHT-WALL-COLUMNS','details','#b4b3a4',1,columnRaw,false,false);columns.hopeConstructionTemporary={start:26,end:100};temporary.push(columns);
+ let inscription=null,inscriptionKey='';
+ function setSupportInscription(name,company,on){const lines=['Thank you for your support!',String(name||'Your name').slice(0,60),String(company||'').slice(0,60)],key=JSON.stringify([lines,on]);if(key===inscriptionKey)return;inscriptionKey=key;if(!inscription){inscription=pushRuntimeMesh('CONSTRUCTION-HANDWRITTEN-THANK-YOU','details','#171b18',1,[],false,false);inscription.hopeConstructionInscription=true;}const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=256;const ctx=canvas.getContext('2d'),raw=[];if(ctx&&on){ctx.clearRect(0,0,1024,256);ctx.fillStyle='#000';ctx.textAlign='center';for(let i=0;i<lines.length;i++){ctx.font='italic '+(i?48:57)+'px "Comic Sans MS", cursive';ctx.fillText(lines[i],512,65+i*77,980);}const pixels=ctx.getImageData?.(0,0,1024,256)?.data;if(pixels)for(let y=0;y<256;y+=4)for(let x=0;x<1024;x+=4)if(pixels[(y*1024+x)*4+3]>100){const z=8.5-x/1024*5.5,yy=3.0-y/256*1.45;addQuad(raw,[25.992,yy,z],[25.992,yy-.023,z],[25.992,yy-.023,z-.023],[25.992,yy,z-.023],[-1,0,0]);}}inscription.raw=new Float32Array(raw);inscription.n=raw.length/6;delete inscription.v8Bounds;delete inscription.faces;if(gl&&inscription.buf){gl.bindBuffer(gl.ARRAY_BUFFER,inscription.buf);gl.bufferData(gl.ARRAY_BUFFER,inscription.raw,gl.DYNAMIC_DRAW);}v8LastDrawKey='';v8Wake();}
  function member(o){return o.v33PlanVariant==='B'||(o.cat==='proposed'&&!o.r28Retired);}
  function group(o){
   if(classification.has(o))return classification.get(o);const id=o.id||'';let g;
@@ -13712,15 +13931,16 @@ function hopeWindowPower(o){
   else if(/WINDOW|DOOR|VENT|FRAME|RAIL|GRILLE|GLASS|HINGE/.test(id))g='openings';
   else g='finishes';classification.set(o,g);return g;
  }
- const reveal={slab:20,structure:26,masonry:32,roofSteel:50,roof:58,rooflight:63,openings:68,services:80,finishes:88};
+ const reveal={slab:20,structure:54,masonry:32,roofSteel:50,roof:58,rooflight:63,openings:68,services:80,finishes:92};
  function isPhysicalRoofInstalled(o){return !enabled||!member(o)||progress>=100||progress>=reveal[group(o)];}
  function refreshPhysicalRain(){const key=!enabled||progress>=100?'complete':Object.keys(reveal).map(g=>progress>=reveal[g]?1:0).join('');if(key!==rainRoofKey){rainRoofKey=key;window.HopeRainModel?.refreshWeather?.();}}
  canRender=function(o){
+  if(o.hopeConstructionInscription)return enabled&&progress>=100&&beforeCanRender(o);
   if(o.hopeConstructionTemporary){const t=o.hopeConstructionTemporary;return enabled&&progress>=t.start&&progress<t.end&&beforeCanRender(o);}
   // The blue A/B catchment runs belong to the new roof, although the rain
   // renderer stores them under tanks. Filter presentation only; its event
   // clock, visibility preference, weather and existing overflow stubs stay intact.
-  if(enabled&&progress<80&&o.hopeRain&&['A','B'].includes(o.hopeRain.variant))return false;
+  if(enabled&&progress<80&&o.hopeRain&&!String(o.hopeRain.route).startsWith('existing-')&&['A','B'].includes(o.hopeRain.variant))return false;
   if(enabled&&member(o)){
    if(cutaway&&o.roof)return false;
    if(progress<100&&progress<reveal[group(o)])return false;
@@ -13754,14 +13974,325 @@ function hopeWindowPower(o){
    stopMovement();v15SyncFields();updateNavReadout(true);return redraw();
   }finally{transitioning=false;notify();}
  }
- window.hopeConstructionTimeline=Object.freeze({get,open,close,setProgress(value){value=Number(value);if(!Number.isFinite(value))return get();progress=Math.max(0,Math.min(100,value));return enabled?redraw():notify();},setCutaway(value){cutaway=!!value;return enabled?redraw():notify();},setCamera,getCutHeight,isPhysicalRoofInstalled,getShadowKey:()=>enabled?progress.toFixed(3)+':'+cutaway:'',getMeshPhase:id=>{const o=meshes.find(m=>m.id===id);return o&&member(o)?group(o):null;},subscribe(fn){if(typeof fn!=='function')return()=>{};subscribers.add(fn);return()=>subscribers.delete(fn);}});
+ window.hopeConstructionTimeline=Object.freeze({get,open,close,setSupportInscription,projectSupportAnchor:()=>screenPoint([25.8,2.65,5.8]),setProgress(value){value=Number(value);if(!Number.isFinite(value))return get();progress=Math.max(0,Math.min(100,value));return enabled?redraw():notify();},setCutaway(value){cutaway=!!value;return enabled?redraw():notify();},setCamera,getCutHeight,isPhysicalRoofInstalled,getShadowKey:()=>enabled?progress.toFixed(3)+':'+cutaway:'',getMeshPhase:id=>{const o=meshes.find(m=>m.id===id);return o&&member(o)?group(o):null;},subscribe(fn){if(typeof fn!=='function')return()=>{};subscribers.add(fn);return()=>subscribers.delete(fn);}});
 })();
 
+// Cached anonymous figures shared by the two optional school simulations.
+// Walking parts fit inside the requested radius, including during turns and strides.
+const hopeSimulationPeople=(()=>{
+ const templates=new Map(),colors=['#4c9fa0','#6a83a1','#bb9854','#8b6785','#b88669','#926249','#b57e59','#303e46','#bf4b3c','#6a9565','#8b89b6','#bb7f65','#5790b2','#a46e98','#8c9b4c'];
+ function template(height,radius,pose,crowd){
+  const key=height+':'+radius+':'+pose+':'+crowd;if(templates.has(key))return templates.get(key);
+  const parts={cloth:[],skin:[],dark:[]},scale=radius/.102,seated=pose==='seated',stride=seated?0:pose*.012*scale;
+  const box=(part,x0,y0,z0,x1,y1,z1)=>{const raw=boxRaw(x0*scale,y0*height,z0*scale,x1*scale,y1*height,z1*scale);for(let i=0;i<raw.length;i+=6){if(crowd&&(part==='dark'&&raw[i+4]!==0||part==='cloth'&&raw[i+4]<0))continue;parts[part].push(...raw.slice(i,i+6));}};
+  box('cloth',-.071,.40,-.041,.071,seated?.71:.77,.041);
+  if(!crowd){box('cloth',-.090,.43,-.022+stride,-.073,.71,.022+stride);box('cloth',.073,.43,-.022-stride,.090,.71,.022-stride);}
+  if(seated){for(const [lo,hi]of [[-.063,-.019],[.019,.063]]){box('dark',lo,.26,-.022,hi,.405,.092);box('dark',lo,.035,.062,hi,.28,.102);}}
+  else{box('dark',-.063,.035,-.022+stride,-.019,.405,.022+stride);box('dark',.019,.035,-.022-stride,.063,.405,.022-stride);}
+  // Six-sided head is readable at courtyard scale without a per-person mesh.
+  const headR=.063*scale,y0=height*(seated?.735:.795),y1=height*(seated?.915:crowd?1:.975);
+  for(let j=0;j<6;j++){
+   const a=j*Math.PI/3,b=(j+1)*Math.PI/3,c=[headR*Math.cos(a),y0,headR*Math.sin(a)],d=[headR*Math.cos(b),y0,headR*Math.sin(b)],e=[d[0],y1,d[2]],f=[c[0],y1,c[2]],n=[Math.cos((a+b)/2),0,Math.sin((a+b)/2)];
+   addQuad(parts.skin,c,d,e,f,n);addTri(crowd?parts.dark:parts.skin,[0,y1,0],f,e,[0,1,0]);addTri(parts.skin,[0,y0,0],d,c,[0,-1,0]);
+  }
+  if(!crowd)box('dark',-.047,seated?.89:.95,-.047,.047,seated?.94:1,.047);
+  templates.set(key,parts);return parts;
+ }
+ function draw(batches,agent,history,height,radius,crowd){
+  const previous=history.get(agent.id),dx=previous?agent.x-previous.x:0,dz=previous?agent.z-previous.z:0,moved=Math.hypot(dx,dz),target=agent.path?.[agent.index||0];
+  const sitting=agent.seated&&!agent.started;const yaw=sitting?(agent.seatYaw??Math.PI/2):moved>.0001?Math.atan2(dx,dz):previous?.yaw??(target?Math.atan2(target.x-agent.x,target.z-agent.z):0),distance=(previous?.distance||0)+moved;
+  const pose=sitting?'seated':moved>.0001&&!agent.done&&!agent.arrived?Math.round(Math.sin(distance*14)*2):0,c=Math.cos(yaw),s=Math.sin(yaw),shape=template(height,radius,pose,crowd);
+  const append=(target,raw)=>{for(let i=0;i<raw.length;i+=6){target.push(agent.x+c*raw[i]+s*raw[i+2],raw[i+1],agent.z-s*raw[i]+c*raw[i+2],c*raw[i+3]+s*raw[i+5],raw[i+4],-s*raw[i+3]+c*raw[i+5]);}};
+  const classroomColor=agent.room>=1&&agent.room<=9?[0,1,2,9,10,11,12,13,14][agent.room-1]:Math.abs(agent.id)%3;append(batches[agent.visitor?4:agent.teacher?3:classroomColor],shape.cloth);append(batches[5+Math.abs(agent.id)%2],shape.skin);append(batches[7],shape.dark);
+  if(agent.blocked){const r=radius*.60;batches[8].push(...boxRaw(agent.x-r,height+.025,agent.z-r,agent.x+r,height+.075,agent.z+r));}
+  history.set(agent.id,{x:agent.x,z:agent.z,yaw,distance});
+ }
+ function paint(agents,meshes,history,prefix,flag,living){
+  const batches=colors.map(()=>[]),crowd=agents.length>160;
+  for(const agent of agents){if(!living&&agent.done&&!agent.assembly)continue;draw(batches,agent,history,living?(agent.teacher||agent.visitor?1.62:1.12):(agent.teacher?1.62:1.12),living?((agent.teacher||agent.visitor) ? .18 : .14):.102,crowd);}
+  for(let i=0;i<batches.length;i++){
+   let mesh=meshes[i];if(!mesh){mesh=pushRuntimeMesh(prefix+i,'details',colors[i],1,[],false,false);mesh[flag]=true;meshes[i]=mesh;}
+   mesh.raw=new Float32Array(batches[i]);mesh.n=mesh.raw.length/6;delete mesh.v8Bounds;delete mesh.pickBounds;delete mesh.faces;
+   if(gl&&mesh.buf){gl.bindBuffer(gl.ARRAY_BUFFER,mesh.buf);gl.bufferData(gl.ARRAY_BUFFER,mesh.raw,gl.DYNAMIC_DRAW);}
+  }
+  v8LastDrawKey='';v8Wake();
+ }
+ return {paint};
+})();
+
+// Independent optional evacuation presentation; shares the proven view snapshot schema.
+(function installEvacuationScene(){
+ const copy=v=>v==null?v:JSON.parse(JSON.stringify(v));
+ let enabled=false,transitioning=false,prior=null,doorPrior=null;const peopleMarkers=[],peopleHistory=new Map();
+ const before=canRender;
+ canRender=function(o){if(o.hopeEvacuation)return enabled&&before(o);if(enabled&&o.roof)return false;return before(o)};
+ function stopMovement(){nav.keys.clear();nav.velocity=[0,0,0];nav.vertical=0;resetStick();resetLookStick();resetWalkJump();drag=null;}
+ function redraw(){walkBarrierCache=null;shadowState.key='';v8LastDrawKey='';redrawNow();v8Wake();return get();}
+ function notify(){return get()}
+ function get(){return {open:enabled,gpu:!!gl}}
+ function capture(){return {state:copy(state),section:copy(section),cam:copy(cam),dest:copy(dest),activeCameraKey,active,savedOrbit:copy(savedOrbit),nav:{mode:nav.mode,eye:[...nav.eye],speed:nav.speed},lastWalkSpeed,lastFlySpeed,fov:v15LensFov,roll:v15LensRoll,only:v8Only,planningChoice:v33PlanningChoice,special:{furniture:copy(v14FurnitureView),overviewRoofs:copy(v17FurnitureReviewRoofs),kitchen:copy(v26KitchenReviewState),teacher:copy(v31TeacherReviewState),toilet:copy(v26ToiletReviewPrior)},priorCompareState:copy(priorCompareState),v8CompareStage:copy(v8CompareStage),v15PreCompare:copy(v15PreCompare),standard:v21StandardPresetActive,editing:v15Editing,tools:v21ToolsExpanded,key:currentPhoto,compareOpen:!comparePanel.hidden,rootClass:root.className,workspace:root.dataset.panel,notes:document.getElementById('v15Notes').value,overlay:document.getElementById('v15OverlayEnabled').checked,opacity:document.getElementById('v15OverlayOpacity').value};}
+ function stage(){if(!v33PlanningBuilt||!v33PlanVariants.B?.r28Built)v33PlanningBuild();v33PlanningChoice='B';state.existing=true;state.proposed=true;state.roof=true;state.roofNew=true;state.furniture=true;v8Only=false;section.enabled=false;document.getElementById('lExisting').checked=true;document.getElementById('lProposed').checked=true;v15SyncLayers();syncCompare();v33SyncPlanning();}
+ function close(){
+  if(!enabled||transitioning)return get();transitioning=true;enabled=false;
+  try{
+   const p=prior;prior=null;if(p){
+    if(p.compareOpen)setComparePhoto(p.key,false);Object.assign(state,p.state);Object.assign(section,p.section);setNavigationMode(p.nav.mode,false);nav.eye=[...p.nav.eye];nav.speed=p.nav.speed;lastWalkSpeed=p.lastWalkSpeed;lastFlySpeed=p.lastFlySpeed;cam=copy(p.cam);dest=copy(p.dest);savedOrbit=copy(p.savedOrbit);setActiveView(p.activeCameraKey);if(p.active)select(p.active);
+    v15LensFov=p.fov;v15LensRoll=p.roll;v8Only=p.only;v33PlanningChoice=p.planningChoice;v14FurnitureView=copy(p.special.furniture);v17FurnitureReviewRoofs=copy(p.special.overviewRoofs);v26KitchenReviewState=copy(p.special.kitchen);v31TeacherReviewState=copy(p.special.teacher);v26ToiletReviewPrior=copy(p.special.toilet);priorCompareState=copy(p.priorCompareState);v8CompareStage=copy(p.v8CompareStage);v15PreCompare=copy(p.v15PreCompare);v21StandardPresetActive=p.standard;v15Editing=p.editing;v21ToolsExpanded=p.tools;currentPhoto=p.key;comparePanel.hidden=!p.compareOpen;root.className=p.rootClass;root.dataset.panel=p.workspace;
+    document.getElementById('v15Notes').value=p.notes;document.getElementById('v15OverlayEnabled').checked=p.overlay;document.getElementById('v15OverlayOpacity').value=p.opacity;document.getElementById('v15Editor').hidden=!p.editing;document.getElementById('v15AdjustCamera').setAttribute('aria-expanded',String(p.editing));v15SyncLayers();document.getElementById('lExisting').checked=state.existing;document.getElementById('lProposed').checked=state.proposed;syncCompare();v33SyncPlanning();if(p.compareOpen)v15Frame();else document.getElementById('v15PhotoOverlay').hidden=true;
+    for(const b of panelButtons){const on=b.dataset.workspace===p.workspace&&!root.classList.contains('panels-closed');b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on));}
+   }
+   stopMovement();v15SyncFields();updateNavReadout(true);return redraw();
+  }finally{transitioning=false;notify();}
+ }
+
+ function open(){if(enabled)return get();peopleHistory.clear();prior=capture();doorPrior=window.hopeDoorControls.getState();enabled=true;stopV8Tour();stopMovement();if(!comparePanel.hidden)closeCompare();stage();
+ window.hopeDoorControls.setStates(Object.fromEntries(Array.from({length:6},(_,i)=>['proposal-'+i,true])));
+ setNavigationMode('orbit');cam={yaw:-2.31,el:1.2,dist:32,t:[36.475,0,5.9]};dest=null;savedOrbit=null;root.dataset.panel='explore';root.classList.remove('comparing','v15-photo-frame','v15-editing','v15-compact');return redraw();}
+ function data(){const d=window.hopeR28Proposal.getData(),rows=[1.425,2.450,3.475,4.500],columns=[.075,1.175,3.075,4.175,6.075,7.175];return {rooms:d.rooms.map((r,i)=>{const room={id:'CL0'+(i+1),x0:r[0],y0:r[1],x1:r[2],y1:r[3],seats:[],obstacles:[],teacherSeats:[{x:r[0]+6.4,z:r[1]+7.1}]};for(const row of rows)for(const col of columns){const x=r[0]+row,z=r[1]+col;room.obstacles.push([x+.30,z,x+.75,z+1.10]);for(const dz of [.275,.825])room.seats.push({x:x+.12,z:z+dz,yaw:Math.PI/2});}room.obstacles.push([r[0]+5.75,r[1]+6.6,r[0]+6.2,r[1]+7.7],[r[0],r[1],r[0]+.39,r[1]+.65],[r[2]-.39,r[3]-.65,r[2],r[3]]);return room;}),doors:d.doors,rows,columns};}
+
+ function existingData(){const inventory=window.hopeR28Interiors.getInventory(),uses=window.hopeClassrooms.getRoomUses(),records=[];
+  for(const [block,names] of [['A',['nursery_baby','nursery_middle','nursery_top']],['B',['P1','P2','P3']]])for(let i=0;i<3;i++){
+   const u=uses.find(q=>q.room===names[i]),b=u.bounds;const front=block==='A'?v9FacadeRegistration.doors[2-i]:v45BWoodlandDoorData[i];const rear=v11RearDoorData.find(q=>q.block===block).doors[i];
+   records.push({id:block+(i+1),source:names[i],block,bounds:b,obstacles:inventory.filter(q=>q.room===names[i]&&!/chair|mat|board/.test(q.kind)).map(q=>q.bounds),seats:inventory.filter(q=>q.room===names[i]&&(/child-chair|pupil-bench/.test(q.kind))).map(q=>({bounds:q.bounds,kind:q.kind})),doors:[{face:block==='A'?'courtyard':'rear',opening:block==='A'?[front[0],front[2]]:[front[0],front[1]],key:block+'-front-'+(block==='A'?2-i:i),side:'min'},{face:block==='A'?'rear':'courtyard',opening:[rear[0],rear[1]],key:block+'-rear-'+i,side:'max'}]});
+  }for(const r of records){r.spawnSeats=[];for(const item of r.seats){const q=item.bounds;if(item.kind==='child-chair')r.spawnSeats.push({x:(q[0]+q[2])/2,z:(q[1]+q[3])/2});else for(const t of [.25,.75])r.spawnSeats.push({x:q[0]+(q[2]-q[0])*t,z:q[1]+(q[3]-q[1])*.5});}const tables=inventory.filter(q=>q.room===r.source&&/table|desk/.test(q.kind));for(const seat of r.spawnSeats){const targets=tables.map(q=>({x:(q.bounds[0]+q.bounds[2])/2,z:(q.bounds[1]+q.bounds[3])/2})).sort((a,b)=>Math.hypot(a.x-seat.x,a.z-seat.z)-Math.hypot(b.x-seat.x,b.z-seat.z));if(targets.length)seat.yaw=Math.atan2(targets[0].x-seat.x,targets[0].z-seat.z);}r.teacherSeats=[{x:r.bounds[2]-.5,z:r.bounds[3]-.5}];}return records;}
+ function setExistingDoors(mode,scope){const updates={};for(const room of existingData())for(const d of room.doors)updates[d.key]=(scope==='all'||scope===room.block)&&(mode==='both'||mode===d.face);window.hopeDoorControls.setStates(updates);}
+ function focusScope(scope){state.roofA=!(scope==='all'||scope==='A');state.roofB=!(scope==='all'||scope==='B');state.roofNew=!(scope==='all'||scope==='proposal');cam=scope==='A'?{yaw:-.5,el:1.18,dist:30,t:[55.7,0,21.4]}:scope==='B'?{yaw:-.5,el:1.18,dist:30,t:[18.4,0,24]}:scope==='all'?{yaw:-.6,el:1.2,dist:80,t:[36,0,20]}:{yaw:-2.31,el:1.2,dist:32,t:[36.475,0,5.9]};dest=null;redraw();}
+
+ function focusView(view,scope){if(view==='campus')return focusScope(scope||'all');let target=[36,0,24],dist=48,yaw=-.6,el=1.14;if(view==='classroom'){const r=scope==='A'||scope==='B'?existingData().find(r=>r.block===scope):data().rooms[0],b=r.bounds||[r.x0,r.y0,r.x1,r.y1];target=[(b[0]+b[2])/2,0,(b[1]+b[3])/2];dist=15;yaw=scope==='A'||scope==='B'?-.5:-2.31;el=1.15;}cam={yaw,el,dist,t:target};dest=null;redraw();}
+
+ function extraGroups(){const groups=[],fixtures=window.hopeToiletFixtures.getState().rooms.filter(r=>r.building==='T02');let group=0;for(const [label,starts]of [['T01',window.hopeAncillaryFixtureStarts],['T02',fixtures.map(r=>({x:r.pan[0],z:r.pan[2]-.45}))]])for(const p of starts)groups.push({group:group++,label:label+' cubicle '+group,count:1,x0:p.x-.55,x1:p.x+.55,z0:p.z-.6,z1:p.z+.6,starts:[p]});groups.push({group:group++,label:'Former kitchen',count:7,x0:53,x1:56.2,z0:2.1,z1:6.2},{group:group++,label:'Storage',count:7,x0:56.9,x1:59,z0:2.1,z1:6.2},{group:group++,label:'Current kitchen',count:10,x0:-11,x1:-2,z0:46,z1:53.5},{group:group++,label:'Forest',count:5,x0:-15,x1:-11.9,z0:48,z1:57});return groups;}
+ function outdoorObstacles(){const updates={};for(const key of Object.keys(window.hopeDoorControls.getState()))if(/^(t01-|t02-|kitchen-|storage-)/.test(key))updates[key]=true;window.hopeDoorControls.setStates(updates);walkBarrierCache=null;const result=buildWalkBarriers().filter(b=>canRender(b.o)&&b.y1>.4&&b.y0<1.75).map(b=>({x0:b.x0,x1:b.x1,z0:b.z0,z1:b.z1}));for(const q of window.hopeR28Interiors.getInventory())if(!/chair|bench|mat|bowl|laptop|printer|globe/.test(q.kind)){const b=q.bounds;result.push({x0:b[0],z0:b[1],x1:b[2],z1:b[3]});}for(const room of data().rooms)for(const b of room.obstacles)result.push({x0:b[0],z0:b[1],x1:b[2],z1:b[3]});
+ // Match walking mode: visible trunks are solid; faded construction-conflict trees are passable.
+ if(v13TreesAreVisible())for(const t of v13TreeInventory){if((!v51TreeVisibility.near&&v51TreeNear(t))||(state.proposed&&t.candidateConstructionConflict))continue;const r=t.trunkRadius||.10;result.push({tree:true,x0:t.x-r,x1:t.x+r,z0:t.z-r,z1:t.z+r});}
+
+ // Low planting is walkable ground, but is not a suitable gathering position.
+ for(const o of meshes.filter(o=>o.id==='site-P_GRASS'||o.id==='V25-COURTYARD-IRREGULAR-LAWN-SURFACES'))for(let i=0;i<o.raw.length;i+=18){const poly=[0,6,12].map(k=>[o.raw[i+k],o.raw[i+k+2]]),xs=poly.map(p=>p[0]),zs=poly.map(p=>p[1]);result.push({assemblyOnly:true,poly,x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zs),z1:Math.max(...zs)});}
+ return result;}
+ function paint(agents){hopeSimulationPeople.paint(agents,peopleMarkers,peopleHistory,'HOPE-EVACUATION-OCCUPANTS-','hopeEvacuation',false);}
+ window.hopeEvacuationScene={get:()=>({...get(),priorPhotoOpen:!!prior?.compareOpen}),open,setExits(mode,scope='proposal'){setExistingDoors(mode,scope);const d=data();if(scope==='all'||scope==='proposal')window.hopeDoorControls.setStates(Object.fromEntries(d.doors.map((door,i)=>['proposal-'+i,mode==='both'||door.face===mode])));},close(){const r=close();if(doorPrior){window.hopeDoorControls.setStates(doorPrior);doorPrior=null;}return r;},data,existingData,focusScope,focusView,paint,outdoorObstacles,extraGroups};
+})();
+
+// Fictional courtyard activity presentation, independent from evacuation.
+(function installLivingSchoolScene(){
+ const copy=v=>v==null?v:JSON.parse(JSON.stringify(v));let enabled=false,transitioning=false,prior=null,livingDoorPrior=null;const markers=[],peopleHistory=new Map();let barriers=[],trunks=[],zone='courtyard';
+ const before=canRender;canRender=function(o){return o.hopeLivingSchool?enabled&&before(o):before(o)};
+ function stopMovement(){nav.keys.clear();nav.velocity=[0,0,0];nav.vertical=0;resetStick();resetLookStick();resetWalkJump();drag=null;}
+ function get(){return {open:enabled,priorPhotoOpen:!!prior?.compareOpen,gpu:!!gl}}
+ function redraw(){walkBarrierCache=null;shadowState.key='';v8LastDrawKey='';redrawNow();v8Wake();return get()}
+ function notify(){return get()}
+ function capture(){return {state:copy(state),section:copy(section),cam:copy(cam),dest:copy(dest),activeCameraKey,active,savedOrbit:copy(savedOrbit),nav:{mode:nav.mode,eye:[...nav.eye],speed:nav.speed},lastWalkSpeed,lastFlySpeed,fov:v15LensFov,roll:v15LensRoll,only:v8Only,planningChoice:v33PlanningChoice,special:{furniture:copy(v14FurnitureView),overviewRoofs:copy(v17FurnitureReviewRoofs),kitchen:copy(v26KitchenReviewState),teacher:copy(v31TeacherReviewState),toilet:copy(v26ToiletReviewPrior)},priorCompareState:copy(priorCompareState),v8CompareStage:copy(v8CompareStage),v15PreCompare:copy(v15PreCompare),standard:v21StandardPresetActive,editing:v15Editing,tools:v21ToolsExpanded,key:currentPhoto,compareOpen:!comparePanel.hidden,rootClass:root.className,workspace:root.dataset.panel,notes:document.getElementById('v15Notes').value,overlay:document.getElementById('v15OverlayEnabled').checked,opacity:document.getElementById('v15OverlayOpacity').value};}
+ function stage(){if(!v33PlanningBuilt||!v33PlanVariants.B?.r28Built)v33PlanningBuild();v33PlanningChoice='B';state.existing=true;state.proposed=true;state.roof=true;state.roofNew=true;state.furniture=true;v8Only=false;section.enabled=false;document.getElementById('lExisting').checked=true;document.getElementById('lProposed').checked=true;v15SyncLayers();syncCompare();v33SyncPlanning();}
+ function close(){
+  if(!enabled||transitioning)return get();transitioning=true;enabled=false;
+  try{
+   if(livingDoorPrior){window.hopeDoorControls.setStates(livingDoorPrior);livingDoorPrior=null;}const p=prior;prior=null;if(p){
+    if(p.compareOpen)setComparePhoto(p.key,false);Object.assign(state,p.state);Object.assign(section,p.section);setNavigationMode(p.nav.mode,false);nav.eye=[...p.nav.eye];nav.speed=p.nav.speed;lastWalkSpeed=p.lastWalkSpeed;lastFlySpeed=p.lastFlySpeed;cam=copy(p.cam);dest=copy(p.dest);savedOrbit=copy(p.savedOrbit);setActiveView(p.activeCameraKey);if(p.active)select(p.active);
+    v15LensFov=p.fov;v15LensRoll=p.roll;v8Only=p.only;v33PlanningChoice=p.planningChoice;v14FurnitureView=copy(p.special.furniture);v17FurnitureReviewRoofs=copy(p.special.overviewRoofs);v26KitchenReviewState=copy(p.special.kitchen);v31TeacherReviewState=copy(p.special.teacher);v26ToiletReviewPrior=copy(p.special.toilet);priorCompareState=copy(p.priorCompareState);v8CompareStage=copy(p.v8CompareStage);v15PreCompare=copy(p.v15PreCompare);v21StandardPresetActive=p.standard;v15Editing=p.editing;v21ToolsExpanded=p.tools;currentPhoto=p.key;comparePanel.hidden=!p.compareOpen;root.className=p.rootClass;root.dataset.panel=p.workspace;
+    document.getElementById('v15Notes').value=p.notes;document.getElementById('v15OverlayEnabled').checked=p.overlay;document.getElementById('v15OverlayOpacity').value=p.opacity;document.getElementById('v15Editor').hidden=!p.editing;document.getElementById('v15AdjustCamera').setAttribute('aria-expanded',String(p.editing));v15SyncLayers();document.getElementById('lExisting').checked=state.existing;document.getElementById('lProposed').checked=state.proposed;syncCompare();v33SyncPlanning();if(p.compareOpen)v15Frame();else document.getElementById('v15PhotoOverlay').hidden=true;
+    for(const b of panelButtons){const on=b.dataset.workspace===p.workspace&&!root.classList.contains('panels-closed');b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on));}
+   }
+   stopMovement();v15SyncFields();updateNavReadout(true);return redraw();
+  }finally{transitioning=false;notify();}
+ }
+
+
+ function open(){if(enabled)return get();peopleHistory.clear();prior=capture();livingDoorPrior=window.hopeDoorControls.getState();window.hopeDoorControls.setAll(true);enabled=true;stopV8Tour();stopMovement();if(!comparePanel.hidden)closeCompare();stage();barriers=buildWalkBarriers().filter(b=>canRender(b.o)&&b.y1>.4&&b.y0<1.75);for(const q of window.hopeR28Interiors.getInventory())if(!/chair|bench|mat|bowl|laptop|printer|globe/.test(q.kind)){const b=q.bounds;barriers.push({x0:b[0],z0:b[1],x1:b[2],z1:b[3]});}for(const r of window.hopeEvacuationScene.data().rooms)for(const b of r.obstacles)barriers.push({x0:b[0],z0:b[1],x1:b[2],z1:b[3]});trunks=[...v13TreeInventory,...(window.hopeR28Vegetation?.getReport().individuals||[])].map(t=>({x:t.x,z:t.z,r:(t.trunkRadius||.18)+.30}));setNavigationMode('orbit');cam={yaw:-2.35,el:.86,dist:39,t:[35,0,23]};dest=null;savedOrbit=null;root.dataset.panel='explore';root.classList.remove('comparing','v15-photo-frame','v15-editing','v15-compact');return redraw();}
+ function blocked(x,z){if(x< -15||x>63||z< -1||z>78)return true;
+ if(trunks.some(t=>Math.hypot(x-t.x,z-t.z)<t.r))return true;
+ return barriers.some(b=>x>b.x0-.22&&x<b.x1+.22&&z>b.z0-.22&&z<b.z1+.22);
+ }
+
+ function paint(agents){hopeSimulationPeople.paint(agents,markers,peopleHistory,'HOPE-LIVING-SCHOOL-','hopeLivingSchool',true);}
+ function setZone(next){zone=['campus','courtyard','blockA','blockB'].includes(next)?next:'courtyard';if(enabled){const views={campus:[35,0,23],courtyard:[35,0,23],blockA:[48,0,23],blockB:[26,0,23]};stopMovement();setNavigationMode('orbit');cam={yaw:-2.35,el:.86,dist:zone==='campus'?80:zone==='courtyard'?39:25,t:views[zone]};dest=null;savedOrbit=null;redraw();}return get();}
+ window.hopeLivingSchoolScene={get,open,close,blocked,paint,setZone};
+})();
+
+// Model-volume extraction and optional schematic ventilation presentation.
+(function installAirflowScene(){
+ const copy=v=>v==null?v:JSON.parse(JSON.stringify(v));let enabled=false,transitioning=false,prior=null,marker=null,roomIndex=0,cutaway=true,activeBuilding='new',doorPrior=null;const openingMarkers=[],sashMeshes=[],openGlazing=new Set();
+ const before=canRender;canRender=function(o){if(enabled&&(openGlazing.has(o.id)||openGlazing.has(o.hopeWindowSashGroup)))return false;if(o.hopeAirflow)return enabled&&before(o);if(enabled&&cutaway&&o.roof){if((activeBuilding==='new'&&o.v33PlanVariant==='B')||(activeBuilding==='A'&&o.cat==='existing'&&o.id.startsWith('EX-A'))||(activeBuilding==='B'&&o.cat==='existing'&&o.id.startsWith('EX-B')))return false;}return before(o)};
+ function stopMovement(){nav.keys.clear();nav.velocity=[0,0,0];nav.vertical=0;resetStick();resetLookStick();resetWalkJump();drag=null;}
+ function get(){return {open:enabled,priorPhotoOpen:!!prior?.compareOpen,gpu:!!gl,cutaway,roomIndex}}
+ function redraw(){walkBarrierCache=null;shadowState.key='';v8LastDrawKey='';redrawNow();v8Wake();return get()}
+ function notify(){return get()}
+ function capture(){return {state:copy(state),section:copy(section),cam:copy(cam),dest:copy(dest),activeCameraKey,active,savedOrbit:copy(savedOrbit),nav:{mode:nav.mode,eye:[...nav.eye],speed:nav.speed},lastWalkSpeed,lastFlySpeed,fov:v15LensFov,roll:v15LensRoll,only:v8Only,planningChoice:v33PlanningChoice,special:{furniture:copy(v14FurnitureView),overviewRoofs:copy(v17FurnitureReviewRoofs),kitchen:copy(v26KitchenReviewState),teacher:copy(v31TeacherReviewState),toilet:copy(v26ToiletReviewPrior)},priorCompareState:copy(priorCompareState),v8CompareStage:copy(v8CompareStage),v15PreCompare:copy(v15PreCompare),standard:v21StandardPresetActive,editing:v15Editing,tools:v21ToolsExpanded,key:currentPhoto,compareOpen:!comparePanel.hidden,rootClass:root.className,workspace:root.dataset.panel,notes:document.getElementById('v15Notes').value,overlay:document.getElementById('v15OverlayEnabled').checked,opacity:document.getElementById('v15OverlayOpacity').value};}
+ function stage(){if(!v33PlanningBuilt||!v33PlanVariants.B?.r28Built)v33PlanningBuild();v33PlanningChoice='B';state.existing=true;state.proposed=true;state.roof=true;state.roofNew=true;state.furniture=true;v8Only=false;section.enabled=false;document.getElementById('lExisting').checked=true;document.getElementById('lProposed').checked=true;v15SyncLayers();syncCompare();v33SyncPlanning();}
+ function close(){
+  if(!enabled||transitioning)return get();transitioning=true;enabled=false;
+  try{
+   const p=prior;prior=null;openGlazing.clear();if(doorPrior){for(const [key,want] of Object.entries(doorPrior)){if(window.hopeDoorControls.isOpen(key)!==want){const target=meshes.find(o=>o.hopeDoorKey===key);if(target)window.hopeDoorControls.toggleFromObject(target);}}doorPrior=null;}if(p){
+    if(p.compareOpen)setComparePhoto(p.key,false);Object.assign(state,p.state);Object.assign(section,p.section);setNavigationMode(p.nav.mode,false);nav.eye=[...p.nav.eye];nav.speed=p.nav.speed;lastWalkSpeed=p.lastWalkSpeed;lastFlySpeed=p.lastFlySpeed;cam=copy(p.cam);dest=copy(p.dest);savedOrbit=copy(p.savedOrbit);setActiveView(p.activeCameraKey);if(p.active)select(p.active);
+    v15LensFov=p.fov;v15LensRoll=p.roll;v8Only=p.only;v33PlanningChoice=p.planningChoice;v14FurnitureView=copy(p.special.furniture);v17FurnitureReviewRoofs=copy(p.special.overviewRoofs);v26KitchenReviewState=copy(p.special.kitchen);v31TeacherReviewState=copy(p.special.teacher);v26ToiletReviewPrior=copy(p.special.toilet);priorCompareState=copy(p.priorCompareState);v8CompareStage=copy(p.v8CompareStage);v15PreCompare=copy(p.v15PreCompare);v21StandardPresetActive=p.standard;v15Editing=p.editing;v21ToolsExpanded=p.tools;currentPhoto=p.key;comparePanel.hidden=!p.compareOpen;root.className=p.rootClass;root.dataset.panel=p.workspace;
+    document.getElementById('v15Notes').value=p.notes;document.getElementById('v15OverlayEnabled').checked=p.overlay;document.getElementById('v15OverlayOpacity').value=p.opacity;document.getElementById('v15Editor').hidden=!p.editing;document.getElementById('v15AdjustCamera').setAttribute('aria-expanded',String(p.editing));v15SyncLayers();document.getElementById('lExisting').checked=state.existing;document.getElementById('lProposed').checked=state.proposed;syncCompare();v33SyncPlanning();if(p.compareOpen)v15Frame();else document.getElementById('v15PhotoOverlay').hidden=true;
+    for(const b of panelButtons){const on=b.dataset.workspace===p.workspace&&!root.classList.contains('panels-closed');b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on));}
+   }
+   stopMovement();v15SyncFields();updateNavReadout(true);return redraw();
+  }finally{transitioning=false;notify();}
+ }
+
+
+
+ function data(){if(!v33PlanningBuilt)v33PlanningBuild();const d=window.hopeR28Proposal.getData();
+ const roof=meshes.find(o=>o.id==='V33-PLAN-B-R28-ROOF'&&!o.r28Retired),floor=meshes.find(o=>o.id==='V33-PLAN-B-R28-FLOOR');if(!roof||!floor)throw Error('Modelled room volume unavailable');
+ let floorY=-Infinity;for(let i=1;i<floor.raw.length;i+=6)floorY=Math.max(floorY,floor.raw[i]);let plane=null;
+ for(let i=0;i+17<roof.raw.length;i+=18){const a=[roof.raw[i],roof.raw[i+1],roof.raw[i+2]],b=[roof.raw[i+6],roof.raw[i+7],roof.raw[i+8]],c=[roof.raw[i+12],roof.raw[i+13],roof.raw[i+14]],ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2],nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;if(Math.abs(ny)>.001){plane={a,nx,ny,nz};break;}}
+ if(!plane)throw Error('Roof plane unavailable');const height=(x,z)=>plane.a[1]-(plane.nx*(x-plane.a[0])+plane.nz*(z-plane.a[2]))/plane.ny;
+ const rooms=d.rooms.map((r,i)=>{const [x0,z0,x1,z1]=r,area=(x1-x0)*(z1-z0),heights=[[x0,z0],[x1,z0],[x1,z1],[x0,z1]].map(([x,z])=>height(x,z)-floorY),meanHeight=heights.reduce((a,b)=>a+b)/4;return {id:'CL0'+(i+1),building:'new',x0,z0,x1,z1,area,meanHeight,floorY,volume:area*meanHeight,roofHeights:heights,windows:d.windows.filter(w=>w.room===i+1)};});
+ // The existing classroom bounds and roof profiles are the same estimated geometry used by the model.
+ for(const base of v31ClassroomRoomUses){const {id,building,x0,x1,z0,z1,floorY}=base,area=(x1-x0)*(z1-z0),meanHeight=(v16RoofHeightAt(building,x0)+v16RoofHeightAt(building,x1))/2-floorY;rooms.push({id,building,x0,x1,z0,z1,area,meanHeight,floorY,volume:area*meanHeight,windows:[]});}
+ return {rooms,source:'Current room wall-face bounds, floor top and modelled single-pitch roof plane; gross air volume, framing not deducted; not surveyed'};}
+ function selectRoom(index){roomIndex=Math.max(0,Math.min(data().rooms.length-1,Math.round(Number(index)||0)));if(!enabled)return get();const r=data().rooms[roomIndex];activeBuilding=r.building;stopMovement();setNavigationMode('orbit');cam={yaw:-2.6,el:.92,dist:17,t:[(r.x0+r.x1)/2,1.4,(r.z0+r.z1)/2]};dest=null;savedOrbit=null;return redraw();}
+ function open(){if(enabled)return get();prior=capture();doorPrior=window.hopeDoorControls.getState();enabled=true;stopV8Tour();stopMovement();if(!comparePanel.hidden)closeCompare();stage();root.dataset.panel='explore';root.classList.remove('comparing','v15-photo-frame','v15-editing','v15-compact');return selectRoom(roomIndex);}
+ function paths(reverse=false){const r=data().rooms[roomIndex];if(r.building!=='new'){return [.3,.7].map(f=>{const z=r.z0+(r.z1-r.z0)*f,y=r.floorY+Math.min(2.6,r.meanHeight*.75),a=[(r.building==='A'?r.x1+.25:r.x0-.25),y,z],b=[(r.building==='A'?r.x0-.25:r.x1+.25),y,z];return reverse?[b,a]:[a,b];});}const rear=r.windows.filter(w=>w.face==='rear'),front=r.windows.filter(w=>w.face!=='rear');return rear.map((w,i)=>{const f=front[i];if(!f)return null;const a=[(w.x[0]+w.x[1])/2,2.625,r.z0-.30],b=[(f.x[0]+f.x[1])/2,2.625,r.z1+.30];return reverse?[b,a]:[a,b];}).filter(Boolean);}
+ // Continuous illustrative air paths also include the permanently open door-top vents.
+ function doorVentPaths(reverse=false){const r=data().rooms[roomIndex],lightRoom=roomIndex<3?roomIndex+6:roomIndex-3,doors=(window.hopeWindowLightPreview?.windows||[]).filter(q=>q.room===lightRoom&&q.door);const court=q=>q.axis==='z'?q.aperture.plane>(r.z0+r.z1)/2:(r.building==='A'?q.aperture.plane<(r.x0+r.x1)/2:q.aperture.plane>(r.x0+r.x1)/2),back=doors.find(q=>!court(q)),front=doors.find(court);if(!back||!front)return [];const y=r.building==='new'?2.625:r.building==='A'?2.85:2.685,point=q=>{const mid=(q.aperture.lo+q.aperture.hi)/2;return q.axis==='z'?[mid,y,q.aperture.plane+q.side*.3]:[q.aperture.plane+q.side*.3,y,mid];},a=point(back),b=point(front);return [reverse?[b,a]:[a,b]];}
+ function paint(seconds,ach,reverse,visible=true){if(!marker){marker=pushRuntimeMesh('HOPE-AIRFLOW-SCHEMATIC','details','#45b9d2',1,[],false,false);marker.hopeAirflow=true;}const raw=[];if(visible&&ach>0)for(const [lane,[a,b]]of [...paths(reverse),...doorVentPaths(reverse)].entries())for(let k=0;k<10;k++){const t=(k/10+seconds*.12+lane*.07)%1,x=a[0]+(b[0]-a[0])*t,z=a[2]+(b[2]-a[2])*t;const y=a[1]+(b[1]-a[1])*t;raw.push(...boxRaw(x-.045,y-.045,z-.045,x+.045,y+.045,z+.045));}
+ marker.raw=new Float32Array(raw);marker.n=raw.length/6;delete marker.v8Bounds;delete marker.pickBounds;if(gl&&marker.buf){gl.bindBuffer(gl.ARRAY_BUFFER,marker.buf);gl.bufferData(gl.ARRAY_BUFFER,marker.raw,gl.DYNAMIC_DRAW);}v8LastDrawKey='';v8Wake();}
+ // Runtime-only swung sash previews at the registered apertures. Source geometry is preserved.
+ function setOpeningIndicators(selection){if(!enabled||!selection)return;const r=data().rooms[roomIndex],lightRoom=roomIndex<3?roomIndex+6:roomIndex-3,all=(window.hopeWindowLightPreview?.windows||[]).filter(q=>q.room===lightRoom),raw=[[],[]],sash=[[],[]];openGlazing.clear();
+ const court=q=>q.axis==='z'?q.aperture.plane>(r.z0+r.z1)/2:(r.building==='A'?q.aperture.plane<(r.x0+r.x1)/2:q.aperture.plane>(r.x0+r.x1)/2);
+ function mark(q,on){if(!q)return;const v=q.aperture,along=(v.lo+v.hi)/2,y=v.top+.13;for(const side of [-1,1]){const x=q.axis==='x'?v.plane+side*.13:along,z=q.axis==='x'?along:v.plane+side*.13;raw[on?1:0].push(...boxRaw(x-.13,y-.13,z-.13,x+.13,y+.13,z+.13));}}
+ function swungLeaf(q){const v=q.aperture,dir=-(q.side||1),theta=Math.PI/3,c=Math.cos(theta),sn=Math.sin(theta),t=.016,e=.035,boxes=q.axis==='z'?[boxRaw(v.lo,v.bottom,v.plane-t,v.hi,v.top,v.plane+t),boxRaw(v.lo,v.bottom,v.plane-.03,v.lo+e,v.top,v.plane+.03),boxRaw(v.hi-e,v.bottom,v.plane-.03,v.hi,v.top,v.plane+.03),boxRaw(v.lo,v.bottom,v.plane-.03,v.hi,v.bottom+e,v.plane+.03),boxRaw(v.lo,v.top-e,v.plane-.03,v.hi,v.top,v.plane+.03)]:[boxRaw(v.plane-t,v.bottom,v.lo,v.plane+t,v.top,v.hi),boxRaw(v.plane-.03,v.bottom,v.lo,v.plane+.03,v.top,v.lo+e),boxRaw(v.plane-.03,v.bottom,v.hi-e,v.plane+.03,v.top,v.hi),boxRaw(v.plane-.03,v.bottom,v.lo,v.plane+.03,v.bottom+e,v.hi),boxRaw(v.plane-.03,v.top-e,v.lo,v.plane+.03,v.top,v.hi)];
+  boxes.forEach((box,k)=>{for(let i=0;i<box.length;i+=6){const x=box[i],z=box[i+2],nx=box[i+3],nz=box[i+5];if(q.axis==='z'){const along=x-v.lo,depth=z-v.plane;box[i]=v.lo+along*c-dir*depth*sn;box[i+2]=v.plane+dir*along*sn+depth*c;box[i+3]=nx*c-dir*nz*sn;box[i+5]=dir*nx*sn+nz*c;}else{const along=z-v.lo,depth=x-v.plane;box[i+2]=v.lo+along*c-dir*depth*sn;box[i]=v.plane+dir*along*sn+depth*c;box[i+5]=nz*c-dir*nx*sn;box[i+3]=dir*nz*sn+nx*c;}}sash[k?1:0].push(...box);});}
+ function swung(q){const a=q.aperture,w=(a.hi-a.lo)/3;for(let leaf=0;leaf<3;leaf++)swungLeaf({...q,aperture:{...a,lo:a.lo+leaf*w+.012,hi:a.lo+(leaf+1)*w-.012}});}
+ for(let side=0;side<2;side++){const list=all.filter(q=>!q.door&&!q.closedDoorKey&&Number(court(q))===side).sort((a,b)=>a.aperture.lo-b.aperture.lo);for(let j=0;j<2;j++){const q=list[j],on=!!selection.windows[2*side+j];mark(q,on);if(q&&on){openGlazing.add(q.id);swung(q);}}const door=all.find(q=>q.door&&Number(court(q))===side),on=!!selection.doors[side];mark(door,on);if(door?.doorKey&&window.hopeDoorControls.isOpen(door.doorKey)!==on){const target=meshes.find(o=>o.hopeDoorKey===door.doorKey);if(target)window.hopeDoorControls.toggleFromObject(target);}}
+ for(let i=0;i<2;i++){let mesh=sashMeshes[i];if(!mesh){mesh=pushRuntimeMesh('HOPE-AIRFLOW-SWUNG-SASH-'+i,'details',i?'#215b9a':'#7295a1',i?1:.28,[],false,false);mesh.hopeAirflow=true;mesh.v8Material=i?9:8;sashMeshes[i]=mesh;}mesh.raw=new Float32Array(sash[i]);mesh.n=sash[i].length/6;delete mesh.v8Bounds;delete mesh.pickBounds;if(gl&&mesh.buf){gl.bindBuffer(gl.ARRAY_BUFFER,mesh.buf);gl.bufferData(gl.ARRAY_BUFFER,mesh.raw,gl.DYNAMIC_DRAW);}}
+ for(let i=0;i<2;i++){let mesh=openingMarkers[i];if(!mesh){mesh=pushRuntimeMesh('HOPE-AIRFLOW-OPENING-'+i,'details',i?'#19ae74':'#cf6a47',1,[],false,false);mesh.hopeAirflow=true;openingMarkers[i]=mesh;}mesh.raw=new Float32Array(raw[i]);mesh.n=raw[i].length/6;delete mesh.v8Bounds;delete mesh.pickBounds;if(gl&&mesh.buf){gl.bindBuffer(gl.ARRAY_BUFFER,mesh.buf);gl.bufferData(gl.ARRAY_BUFFER,mesh.raw,gl.DYNAMIC_DRAW);}}v8LastDrawKey='';v8Wake();}
+ window.hopeAirflowScene={get,open,close,data,selectRoom,paths,doorVentPaths,paint,setOpeningIndicators,setCutaway(value){cutaway=!!value;if(enabled)return redraw();return get();}};
+})();
+
+// Optional project-scope explorer. Highlights never alter source meshes.
+(function installSupportScene(){
+ const copy=v=>v==null?v:JSON.parse(JSON.stringify(v));let enabled=false,transitioning=false,prior=null,marker=null,cutaway=true,count=3,topic='classrooms',item='desks';
+ const before=canRender;canRender=function(o){if(o.hopeSupport)return enabled&&before(o);if(enabled&&cutaway&&o.v33PlanVariant==='B'&&o.roof)return false;return before(o)};
+ function stopMovement(){nav.keys.clear();nav.velocity=[0,0,0];nav.vertical=0;resetStick();resetLookStick();resetWalkJump();drag=null;}
+ function get(){return {open:enabled,priorPhotoOpen:!!prior?.compareOpen,cutaway,count,topic,item}}
+ function redraw(){walkBarrierCache=null;shadowState.key='';v8LastDrawKey='';redrawNow();v8Wake();return get()}
+ function notify(){return get()}
+ function capture(){return {state:copy(state),section:copy(section),cam:copy(cam),dest:copy(dest),activeCameraKey,active,savedOrbit:copy(savedOrbit),nav:{mode:nav.mode,eye:[...nav.eye],speed:nav.speed},lastWalkSpeed,lastFlySpeed,fov:v15LensFov,roll:v15LensRoll,only:v8Only,planningChoice:v33PlanningChoice,special:{furniture:copy(v14FurnitureView),overviewRoofs:copy(v17FurnitureReviewRoofs),kitchen:copy(v26KitchenReviewState),teacher:copy(v31TeacherReviewState),toilet:copy(v26ToiletReviewPrior)},priorCompareState:copy(priorCompareState),v8CompareStage:copy(v8CompareStage),v15PreCompare:copy(v15PreCompare),standard:v21StandardPresetActive,editing:v15Editing,tools:v21ToolsExpanded,key:currentPhoto,compareOpen:!comparePanel.hidden,rootClass:root.className,workspace:root.dataset.panel,notes:document.getElementById('v15Notes').value,overlay:document.getElementById('v15OverlayEnabled').checked,opacity:document.getElementById('v15OverlayOpacity').value};}
+ function stage(){if(!v33PlanningBuilt||!v33PlanVariants.B?.r28Built)v33PlanningBuild();v33PlanningChoice='B';state.existing=true;state.proposed=true;state.roof=true;state.roofNew=true;state.furniture=true;v8Only=false;section.enabled=false;document.getElementById('lExisting').checked=true;document.getElementById('lProposed').checked=true;v15SyncLayers();syncCompare();v33SyncPlanning();}
+ function close(){
+  if(!enabled||transitioning)return get();transitioning=true;enabled=false;
+  try{
+   const p=prior;prior=null;if(p){
+    if(p.compareOpen)setComparePhoto(p.key,false);Object.assign(state,p.state);Object.assign(section,p.section);setNavigationMode(p.nav.mode,false);nav.eye=[...p.nav.eye];nav.speed=p.nav.speed;lastWalkSpeed=p.lastWalkSpeed;lastFlySpeed=p.lastFlySpeed;cam=copy(p.cam);dest=copy(p.dest);savedOrbit=copy(p.savedOrbit);setActiveView(p.activeCameraKey);if(p.active)select(p.active);
+    v15LensFov=p.fov;v15LensRoll=p.roll;v8Only=p.only;v33PlanningChoice=p.planningChoice;v14FurnitureView=copy(p.special.furniture);v17FurnitureReviewRoofs=copy(p.special.overviewRoofs);v26KitchenReviewState=copy(p.special.kitchen);v31TeacherReviewState=copy(p.special.teacher);v26ToiletReviewPrior=copy(p.special.toilet);priorCompareState=copy(p.priorCompareState);v8CompareStage=copy(p.v8CompareStage);v15PreCompare=copy(p.v15PreCompare);v21StandardPresetActive=p.standard;v15Editing=p.editing;v21ToolsExpanded=p.tools;currentPhoto=p.key;comparePanel.hidden=!p.compareOpen;root.className=p.rootClass;root.dataset.panel=p.workspace;
+    document.getElementById('v15Notes').value=p.notes;document.getElementById('v15OverlayEnabled').checked=p.overlay;document.getElementById('v15OverlayOpacity').value=p.opacity;document.getElementById('v15Editor').hidden=!p.editing;document.getElementById('v15AdjustCamera').setAttribute('aria-expanded',String(p.editing));v15SyncLayers();document.getElementById('lExisting').checked=state.existing;document.getElementById('lProposed').checked=state.proposed;syncCompare();v33SyncPlanning();if(p.compareOpen)v15Frame();else document.getElementById('v15PhotoOverlay').hidden=true;
+    for(const b of panelButtons){const on=b.dataset.workspace===p.workspace&&!root.classList.contains('panels-closed');b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on));}
+   }
+   stopMovement();v15SyncFields();updateNavReadout(true);return redraw();
+  }finally{transitioning=false;notify();}
+ }
+
+
+
+ function data(){const d=window.hopeR28Proposal.getData(),f=window.hopeR37Furniture;return {rooms:copy(d.rooms),doorsPerRoom:d.doors.length/d.rooms.length,nominalPlacesPerRoom:f?.illustrativePlacesPerRoom||46,desksPerRoom:f?.desksPerRoom||23,sparesPerRoom:f?.spareDesksPerRoom||1};}
+ function paint(){
+  if(!marker){marker=pushRuntimeMesh('HOPE-SUPPORT-ROOM-OUTLINES','details','#e2b45c',1,[],false,false);marker.hopeSupport=true;}
+  const raw=[],w=.055,y=.018,top=.045;
+  const outline=(x0,z0,x1,z1)=>{raw.push(...boxRaw(x0,y,z0,x1,top,z0+w),...boxRaw(x0,y,z1-w,x1,top,z1),...boxRaw(x0,y,z0,x0+w,top,z1),...boxRaw(x1-w,y,z0,x1,top,z1));};
+  for(const [x0,z0,x1,z1]of data().rooms.slice(0,count)){
+   if(topic!=='furniture'){outline(x0+.07,z0+.07,x1-.07,z1-.07);continue;}
+   if(item==='desks')for(const dx of [1.425,2.450,3.475,4.500])for(const dz of [.075,1.175,3.075,4.175,6.075,7.175])outline(x0+dx,z0+dz,x0+dx+.75,z0+dz+1.10);
+   if(item==='teacher')outline(x0+5.75,z0+6.60,x0+6.65,z0+7.70);
+   if(item==='boards'){outline(x0+.075,z0+3.175,x0+.18,z0+5.175);outline(x0+6.57,z0+3.175,x0+6.675,z0+5.175);}
+   if(item==='shelves'){outline(x0+.06,z0+.10,x0+.39,z0+.65);outline(x1-.39,z1-.65,x1-.06,z1-.10);}
+  }
+  marker.raw=new Float32Array(raw);marker.n=raw.length/6;delete marker.v8Bounds;delete marker.pickBounds;if(gl&&marker.buf){gl.bindBuffer(gl.ARRAY_BUFFER,marker.buf);gl.bufferData(gl.ARRAY_BUFFER,marker.raw,gl.DYNAMIC_DRAW);}return redraw();
+ }
+ function camera(key){if(!enabled)return get();const r=data().rooms[Number(key)],preset=r?{yaw:-2.6,el:.95,dist:16,t:[(r[0]+r[2])/2,1.2,(r[1]+r[3])/2]}:{yaw:-2.31,el:.78,dist:35,t:[36.475,1.4,8]};stopMovement();setNavigationMode('orbit');cam=copy(preset);dest=null;savedOrbit=null;return redraw();}
+ function open(){if(enabled)return get();prior=capture();enabled=true;stopV8Tour();stopMovement();if(!comparePanel.hidden)closeCompare();stage();root.dataset.panel='explore';root.classList.remove('comparing','v15-photo-frame','v15-editing','v15-compact');paint();return camera('overview');}
+ window.hopeSupportScene={get,open,close,data,camera,projectPriceLabels(){if(!enabled)return [];const d=data(),r=d.rooms[0],anchor=topic==='classrooms'?[(d.rooms[1][0]+d.rooms[1][2])/2,2.4,(d.rooms[1][1]+d.rooms[1][3])/2]:[r[0]+2.5,1.4,r[1]+3.5];return [{...screenPoint(anchor),topic,item,count}];},setCount(value){const n=Number(value);if(Number.isFinite(n))count=Math.max(0,Math.min(3,Math.round(n)));return enabled?paint():get();},setCutaway(value){cutaway=!!value;return enabled?redraw():get();},setTopic(value){if(!['classrooms','furniture','services'].includes(value))return get();topic=value;cutaway=value!=='services';if(enabled){paint();return camera(value==='furniture'?'0':'overview')}return get();},setItem(value){if(!['desks','teacher','boards','shelves'].includes(value))return get();item=value;return enabled?paint():get();}};
+})();
+
+// Clear the courtyard doorway recesses through the late interior partition/paint
+// batches, which were introduced after the original facade openings were cut.
+{
+ const rectangles=v9FacadeRegistration.doors.map(([z0,y0,z1,y1])=>({z0,z1,y0:Math.max(.08,y0),y1}));
+ const changed=[];
+ for(const o of meshes){if(o.hidden||!o.raw||!['V36-A-ROOM-PAINT','V36-A-ROOM-SKIRT','EX-Apartition'].includes(o.id))continue;
+  let current=Array.from(o.raw),altered=false;
+  for(const r of rectangles){const out=[];for(let i=0;i<current.length;i+=18){const tri=[0,6,12].map(j=>current.slice(i+j,i+j+6));const cut=v18NurseryPartition(tri,[[0,52.25,true],[0,53.15,false],[2,r.z0,true],[2,r.z1,false],[1,r.y0,true],[1,r.y1,false]]);if(cut.inside.length>=3){altered=true;for(const poly of cut.outside)v18NurseryEmit(out,poly);}else out.push(...current.slice(i,i+18));}current=out;}
+  if(altered){v18NurseryUpdate(o,current);delete o.pickBounds;changed.push(o.id);}
+ }
+ // Stop the exposed longitudinal members just inside the end-wall faces.
+ const trimmed=[];for(const o of meshes){const match=/^EX-([AB])/.exec(o.id);if(!match||o.hidden||!o.roof||!o.raw?.length)continue;const brown=o.col?.[0]>.18&&o.col[0]>o.col[2]*1.15&&o.col[1]<.48;if(!brown)continue;const lo=match[1]==='A'?9.02:8.02,hi=match[1]==='A'?37.48:36.48,raw=Array.from(o.raw);let edit=false;for(let i=2;i<raw.length;i+=6){const z=Math.max(lo,Math.min(hi,raw[i]));if(Math.abs(z-raw[i])>1e-6){raw[i]=z;edit=true;}}if(edit){v18NurseryUpdate(o,raw);delete o.pickBounds;trimmed.push(o.id);}}
+ window.hopeDoorAndRoofRepair={doorRecessMeshes:changed,roofMembers:trimmed};walkBarrierCache=null;shadowState.key='';
+}
+
+// A3's two long interior walls had photo-derived paint drawn a few mm in
+// front of intact tan source faces. The Canvas fallback sorts triangles by
+// depth, so differently triangulated copies can form large diagonal patches.
+// Recolour only the actual inward-facing source triangles in the A3 room;
+// their existing door/window/vent holes and all exterior faces stay intact.
+{
+ const z0=25.455,z1=33.675,front=52.71370903264467,rear=58.75370903264467;
+ const area=p=>{if(p.length<3)return 0;let n=0;for(let j=1;j+1<p.length;j++){const a=p[0],b=p[j],c=p[j+1];n+=Math.hypot((b[1]-a[1])*(c[2]-a[2])-(b[2]-a[2])*(c[1]-a[1]),(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]),(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]))/2;}return n;};
+ const info=[];
+ for(const [id,plane,tag] of [['EX-Awall',front,'FRONT'],['EX-A-V21-REAR-CLASSROOM-WALL',rear,'REAR']]){
+  const o=meshes.find(m=>m.id===id&&!m.hidden&&m.raw);if(!o)throw Error('A3 long-wall source unavailable');
+  const a=o.raw,remaining=[],paint=[],skirt=[];let affected=0;
+  for(let i=0;i+17<a.length;i+=18){
+   const tri=[0,6,12].map(j=>Array.from(a.slice(i+j,i+j+6)));
+   if(tri.some(v=>Math.abs(v[0]-plane)>.001)){remaining.push(...a.slice(i,i+18));continue;}
+   let parts=[tri];
+   for(const [y0,y1,dest] of [[.135,.265,skirt],[.265,3.18,paint]]){
+    const next=[];for(const poly of parts){
+     const cut=v18NurseryPartition(poly,[[2,z0,true],[2,z1,false],[1,y0,true],[1,y1,false]]);
+     if(area(cut.inside)>1e-9){affected++;v18NurseryEmit(dest,cut.inside);for(const p of cut.outside)if(area(p)>1e-9)next.push(p);}
+     else next.push(poly);
+    }parts=next;
+   }
+   for(const p of parts)if(area(p)>1e-9)v18NurseryEmit(remaining,p);
+  }
+  if(!affected||!paint.length||!skirt.length)throw Error('A3 long-wall face differs');
+  v18NurseryUpdate(o,remaining);delete o.pickBounds;
+  for(const [name,raw,color] of [['PAINT',paint,'#8ab58e'],['SKIRT',skirt,'#303a34']]){
+   const m=pushRuntimeMesh('EX-A-A3-'+tag+'-WALL-'+name,'existing',color,1,raw,false,false);m.v8Material=2;m.v14Building='A';m.v14Room='A3';
+  }
+  info.push({id,affected});
+ }
+ // Remove just the earlier A3 front finish at x=front+4 mm, and its
+ // corresponding rear finish. Upper roof paint and aperture reveals remain.
+ for(const id of ['V16-INTERIOR-A3-MINT','V16-INTERIOR-A3-SKIRT']){
+  const o=meshes.find(m=>m.id===id&&!m.hidden&&m.raw);if(!o)throw Error('A3 front finish unavailable');
+  const kept=[],a=o.raw;let removed=0;
+  for(let i=0;i+17<a.length;i+=18){
+   const prior=[0,6,12].every(j=>Math.abs(a[i+j]-(front+.004))<.001&&a[i+j+2]>=z0-.002&&a[i+j+2]<=z1+.002);
+   if(prior)removed++;else kept.push(...a.slice(i,i+18));
+  }
+  if(!removed)throw Error('A3 front finish geometry differs');
+  v18NurseryUpdate(o,kept);delete o.pickBounds;
+ }
+ for(const id of ['EX-A-V21-NURSERY-REAR-INNER-MINT','EX-A-V21-NURSERY-REAR-INNER-SKIRT']){
+  const o=meshes.find(m=>m.id===id&&!m.hidden&&m.raw);if(!o)throw Error('A3 rear finish unavailable');o.hidden=true;
+ }
+ window.hopeA3InteriorWallRepair={faces:info,span:[z0,z1],note:'Existing openings and exterior faces preserved; same-face interior finish avoids depth sorting artefacts.'};
+ walkBarrierCache=null;shadowState.key='';
+}
+
+// Refresh physical rain interception after all final geometry/retirement passes.
+window.HopeRainModel?.refreshWeather?.();
 redrawNow();v8Wake();
+
 
 })();</script>
 <script src="assets/hope-geo-reference.js"></script>
 <script src="assets/hope-solar-math.js"></script>
 <script src="assets/hope-sun-simulation.js"></script>
+<script src="assets/hope-simulation-sessions.js"></script>
 <script src="assets/hope-construction-timeline.js"></script>
+<script src="assets/hope-evacuation.js"></script>
+<script src="assets/hope-living-school.js"></script>
+<script src="assets/hope-airflow-co2.js"></script>
+<script src="assets/hope-support-school.js"></script>
+<link rel="stylesheet" href="assets/hope-simulation-design.css">
+<script src="assets/hope-simulation-design.js"></script>
+<link rel="stylesheet" href="assets/hope-construction-stages.css">
+<link rel="stylesheet" href="assets/hope-environment-visuals.css">
+<link rel="stylesheet" href="assets/hope-simulation-experience.css">
+<script src="assets/hope-environment-visuals.js"></script>
+<script src="assets/hope-simulation-experience.js"></script>
+<link rel="stylesheet" href="assets/hope-model-price-labels.css">
+<script src="assets/hope-model-price-labels.js"></script>
 </body></html>

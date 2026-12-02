@@ -1,0 +1,373 @@
+/* Deterministic room-to-threshold study, not an egress or crowd model. */
+(function(root){
+'use strict';
+const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
+const roomColors=['#4c9fa0','#6a83a1','#bb9854','#6a9565','#8b89b6','#bb7f65','#5790b2','#a46e98','#8c9b4c'];
+function build(data,options={}){
+ const radius=Number(options.radius)||.18,count=Math.max(1,Math.min(options.illustrative?100:46,Math.round(Number(options.count)||46))),h=.08,agents=[],plans=[];
+ for(let ri=0;ri<data.rooms.length;ri++){
+  const r=data.rooms[ri],obstacles=[],seats=[];
+  if(r.obstacles){obstacles.push(...r.obstacles);seats.push(...r.seats);}else {for(let row=0;row<data.rows.length;row++)for(let col=0;col<data.columns.length;col++){
+   const x=r.x0+data.rows[row],z=r.y0+data.columns[col];obstacles.push([x,z,x+.25,z+1.10],[x+.30,z,x+.75,z+1.10]);
+   if(!(row===0&&col===2))for(const dz of [.275,.825])seats.push({x:x-.19,z:z+dz});
+  }
+  obstacles.push([r.x0+5.75,r.y0+6.60,r.x0+6.20,r.y0+7.70],[r.x0+6.25,r.y0+6.925,r.x0+6.65,r.y0+7.375],[r.x0,r.y0,r.x0+.39,r.y0+.65],[r.x1-.39,r.y1-.65,r.x1,r.y1]);}
+  const doors=data.doors.filter(d=>d.room===ri+1&&(options.exits==='rear'?d.face==='rear':options.exits==='courtyard'?d.face==='courtyard':true));
+  function free(p){
+   if(p.x<r.x0+radius||p.x>r.x1-radius)return false;
+   if(p.z<r.y0+radius||p.z>r.y1-radius){const d=doors.find(d=>p.x>=d.opening[0]+radius+.03&&p.x<=d.opening[1]-radius-.03&&(d.face==='rear'?p.z<=r.y0+radius:p.z>=r.y1-radius));if(!d||p.z<r.y0-.3||p.z>r.y1+.3)return false;}
+   return !obstacles.some(([x0,z0,x1,z1])=>p.x>x0-radius&&p.x<x1+radius&&p.z>z0-radius&&p.z<z1+radius);
+  }
+  function clear(a,b){const steps=Math.ceil(distance(a,b)/.025);for(let k=0;k<=steps;k++){const t=steps?k/steps:0;if(!free({x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t}))return false;}return true;}
+  const nx=Math.floor((r.x1-r.x0)/h)+1,nz=Math.floor((r.y1-r.y0+.6)/h)+1,N=nx*nz,points=Array.from({length:N},(_,i)=>({x:r.x0+(i%nx)*h,z:r.y0-.3+Math.floor(i/nx)*h})),valid=points.map(free),next=new Int32Array(N).fill(-1),exit=new Int16Array(N).fill(-1),queue=[];
+  const goals=doors.map(d=>({x:(d.opening[0]+d.opening[1])/2,z:d.face==='rear'?r.y0-.25:r.y1+.25}));
+  goals.forEach((goal,di)=>{for(let i=0;i<N;i++)if(valid[i]&&distance(points[i],goal)<.09&&clear(points[i],goal)){next[i]=i;exit[i]=di;queue.push(i);}});
+  for(let q=0;q<queue.length;q++){const i=queue[q],x=i%nx,z=Math.floor(i/nx);for(const [dx,dz]of [[1,0],[-1,0],[0,1],[0,-1]]){const xx=x+dx,zz=z+dz,j=zz*nx+xx;if(xx<0||xx>=nx||zz<0||zz>=nz||!valid[j]||next[j]!==-1||!clear(points[i],points[j]))continue;next[j]=i;exit[j]=exit[i];queue.push(j);}}
+  function reroute(agent,others){const avail=points.map((p,i)=>valid[i]&&!others.some(o=>!o.done&&distance(p,o)<2*radius-.015));const n=new Int32Array(N).fill(-1),ex=new Int16Array(N).fill(-1),q=[];goals.forEach((g,di)=>{for(let i=0;i<N;i++)if(avail[i]&&distance(points[i],g)<.09&&clear(points[i],g)){n[i]=i;ex[i]=di;q.push(i);}});for(let k=0;k<q.length;k++){const i=q[k],x=i%nx,z=Math.floor(i/nx);for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){const xx=x+dx,zz=z+dz,j=zz*nx+xx;if(xx<0||xx>=nx||zz<0||zz>=nz||!avail[j]||n[j]!==-1||!clear(points[i],points[j]))continue;n[j]=i;ex[j]=ex[i];q.push(j);}}let best=-1,bd=.17;for(let i=0;i<N;i++){const d=distance(agent,points[i]);if(n[i]>=0&&d<bd&&clear(agent,points[i])){best=i;bd=d;}}if(best<0)return null;const path=[{x:agent.x,z:agent.z}];for(let i=best,guard=0;guard<N;guard++){path.push(points[i]);if(n[i]===i){path.push(goals[ex[i]]);return path;}i=n[i];}return null;}
+  // Animation-only starts are distributed over reachable points, not inferred seats.
+  // More people than free, distinct positions may visually overlap; this is explicit in the UI.
+  let spawn=seats.slice(0,count);if(options.illustrative){const usable=queue.slice().sort((a,b)=>((a*2654435761)>>>0)-((b*2654435761)>>>0)),chosen=new Set();spawn=[];for(const gap of [.34]){for(const i of usable){if(spawn.length>=count+1)break;if(chosen.has(i))continue;const pt=points[i];if(spawn.some(p=>distance(p,pt)<gap))continue;chosen.add(i);spawn.push({...pt});}}if(spawn.length)spawn[spawn.length-1].teacher=true;}
+  const chosenSeats=[];const roomAgents=spawn.map((seat,si)=>{
+   let best=-1,bd=Infinity,selected=seat;for(const candidate of seat.candidates||[seat]){if(!free(candidate)||(!options.illustrative&&chosenSeats.some(p=>distance(p,candidate)<2*radius-.001)))continue;for(let i=0;i<N;i++){const d=distance(candidate,points[i]);if(next[i]>=0&&d<bd&&d<.13&&clear(candidate,points[i])){bd=d;best=i;selected=candidate;}}if(best>=0)break;}seat=selected;chosenSeats.push(seat);
+   const path=[{...seat}];if(best>=0){let i=best;for(let guard=0;guard<N;guard++){path.push(points[i]);if(next[i]===i){path.push(goals[exit[i]]);break;}i=next[i];}}
+   return {id:ri*101+si,room:ri+1,x:seat.x,z:seat.z,teacher:!!seat.teacher,delay:options.illustrative?(si%101)*.12:0,path,index:1,blocked:best<0,reason:best<0?'Standing access or furniture route infeasible at assumed body width':'',done:false,waiting:false,waitSeconds:0};
+  });agents.push(...roomAgents);plans.push({room:ri+1,bounds:r,obstacles,doors,free,clear,goals,reroute});
+ }
+ return {agents,plans,radius,count,time:0,illustrative:!!options.illustrative};
+}
+function takeAssemblySlot(a){
+ const pool=a.slotPool;if(!pool?.length)return null;
+ let best=0,cost=Infinity;
+ for(let i=0;i<Math.min(pool.length,10);i++){
+  const score=Math.abs(pool[i].x-a.x)+Math.floor(i/5)*.5;
+  if(score<cost){best=i;cost=score;}
+ }
+ return pool.splice(best,1)[0];
+}
+function segmentDistance(p,a,b){
+ const dx=b.x-a.x,dz=b.z-a.z,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/(dx*dx+dz*dz||1)));
+ return Math.hypot(p.x-a.x-t*dx,p.z-a.z-t*dz);
+}
+// Outside there are no reserved grid destinations or shared assembly gateways.
+// Only the body swept through the current 50 ms move is reserved.
+function outdoorMove(model,a,dt,near){
+ const clear=model.clearOutside||model.outdoorClear;
+ const nearby=near(a,1.1).filter(b=>b!==a);
+ while(a.index<a.path.length-1&&clear(a,a.path[a.index+1])&&(distance(a,a.path[a.index])<.22||nearby.some(b=>distance(b,a.path[a.index])<.2199)||nearby.every(b=>segmentDistance(b,a,a.path[a.index+1])>=.2199)))a.index++;
+ const goal=a.path[a.index];if(!goal)return null;
+ const d=distance(a,goal),speed=Math.min(.8,d/dt),travel=speed*dt;
+ if(d<1e-7){a.index++;return {x:a.x,z:a.z};}
+ const ux=(goal.x-a.x)/d,uz=(goal.z-a.z)/d;
+ const others=near(a,.95).filter(b=>b!==a&&distance(a,b)<.95);
+ const gap=.2149;
+ const permitted=p=>clear(a,p)&&others.every(b=>segmentDistance(b,a,p)>=gap-1e-7);
+ const direct={x:a.x+ux*travel,z:a.z+uz*travel};
+ let best=null,bestScore=-Infinity;
+ // Everybody keeps right when equally good passing directions are available.
+ for(const angle of [0,.32,-.32,.64,-.64,1.02,-1.02,1.57,-1.57,2.12,-2.12,Math.PI]){
+  const c=Math.cos(angle),sn=Math.sin(angle),dx=ux*c+uz*sn,dz=uz*c-ux*sn,p={x:a.x+dx*travel,z:a.z+dz*travel};
+  if(!permitted(p))continue;
+  let penalty=0;
+  for(const b of others){
+   const rx=a.x-b.x,rz=a.z-b.z,vx=dx*speed-(b.vx||0),vz=dz*speed-(b.vz||0),vv=vx*vx+vz*vz;
+   const t=vv?Math.max(0,Math.min(.45,d/(speed||.8),-(rx*vx+rz*vz)/vv)):0;
+   const separation=Math.hypot(rx+vx*t,rz+vz*t);
+   penalty+=50*Math.max(0,.30-separation)**2;
+  }
+  const continuity=speed?((a.vx||0)*dx+(a.vz||0)*dz)/.8:0;
+  const score=2*c-penalty+.06*continuity+.002*Math.sin(angle);
+  if(score>bestScore){bestScore=score;best=p;}
+  if(angle===0&&penalty===0)break;
+ }
+ // A short yielding step is still useful in a genuinely tight group.
+ if(!best){for(const fraction of [.5,.2]){const p={x:a.x+(direct.x-a.x)*fraction,z:a.z+(direct.z-a.z)*fraction};if(permitted(p)){best=p;break;}}}
+ if(best){a.outdoorWaitSeconds=0;return best;}
+ a.outdoorWaitSeconds=(a.outdoorWaitSeconds||0)+dt;
+ a.maxOutdoorWait=Math.max(a.maxOutdoorWait||0,a.outdoorWaitSeconds);
+ if(a.outdoorWaitSeconds>.5&&model.openGround?.(a))a.maxOpenWait=Math.max(a.maxOpenWait||0,a.outdoorWaitSeconds);
+ return null;
+}
+function step(model,seconds){
+ const dt=.05,steps=Math.floor(Math.max(0,Math.min(seconds,10))/dt+1e-6);
+ for(let k=0;k<steps;k++){
+  if(model.agents.every(a=>a.done||a.blocked))break;
+  model.time+=dt;
+  const cell=.4,bins=new Map(),key=(x,z)=>Math.floor(x/cell)+','+Math.floor(z/cell);
+  for(const a of model.agents){const q=key(a.x,a.z);if(!bins.has(q))bins.set(q,new Set());bins.get(q).add(a);}
+  const near=(p,r=.45)=>{
+   const out=[];
+   for(let x=Math.floor((p.x-r)/cell);x<=Math.floor((p.x+r)/cell);x++)for(let z=Math.floor((p.z-r)/cell);z<=Math.floor((p.z+r)/cell);z++)for(const a of bins.get(x+','+z)||[])out.push(a);
+   return out;
+  };
+  const move=(a,p)=>{
+   bins.get(key(a.x,a.z))?.delete(a);
+   a.vx=(p.x-a.x)/dt;a.vz=(p.z-a.z)/dt;
+   const travel=distance(a,p);a.x=p.x;a.z=p.z;if(travel>0)a.started=true;
+   const q=key(a.x,a.z);if(!bins.has(q))bins.set(q,new Set());bins.get(q).add(a);
+   a.waitSeconds=0;a.remaining=Math.max(0,(a.remaining||0)-travel);
+  };
+  const order=model.agents.filter(a=>!a.done&&!a.blocked).sort((a,b)=>(a.remaining||0)-(b.remaining||0)||a.id-b.id);
+  for(const a of order){
+   a.waiting=false;
+   if(model.time<(a.delay||0))continue;
+   if(model.isOutside?.(a))a.outdoors=true;
+   if(a.outdoors&&model.startOutdoor){
+    if(!a.freeWalking)model.startOutdoor(a);
+    if(a.freeWalking){
+     const remaining=distance(a,a.assemblyTarget);
+     if(!a.motionSample)a.motionSample={x:a.x,z:a.z,time:model.time,slow:0};if(model.time-a.motionSample.time>=1){const sample=a.motionSample;sample.slow=remaining>.5&&distance(a,sample)<.15?sample.slow+1:0;if(sample.slow>(a.maxOpenSlow||0)&&model.openGround?.(a)){a.maxOpenSlow=sample.slow;model.motionDiagnostic?.(a,near(a,1));}sample.x=a.x;sample.z=a.z;sample.time=model.time;}
+     if(a.outdoorBest===undefined||remaining<a.outdoorBest-.2){a.outdoorBest=remaining;a.outdoorProgressAt=model.time;}
+     const waypoint=a.path[a.index],blockedWaypoint=a.index<a.path.length-1&&waypoint&&near(waypoint,.25).some(b=>b!==a&&(b.done||(b.waitSeconds||0)>.3)&&distance(b,waypoint)<.2199);
+     if(blockedWaypoint||((a.outdoorWaitSeconds>.25||a.motionSample.slow>=1||model.time-a.outdoorProgressAt>4)&&model.time>(a.repathAt||0))){
+      a.repathAt=model.time+.8;model.repathOutdoor(a);a.outdoorProgressAt=model.time;
+     }
+     const p=outdoorMove(model,a,dt,near);
+     if(!p){a.waiting=true;a.waitSeconds+=dt;a.vx=0;a.vz=0;continue;}
+     move(a,p);
+     const current=a.path[a.index];
+     if(current&&distance(a,current)<1e-6)a.index++;
+     if(a.index>=a.path.length){a.done=true;a.vx=0;a.vz=0;}
+     continue;
+    }
+   }
+   // Keep the existing bounded room/door behaviour until the body is outside.
+   if(!a.progressAnchor){a.progressAnchor={x:a.x,z:a.z};a.progressAt=model.time;}
+   if(distance(a,a.progressAnchor)>.6){a.progressAnchor={x:a.x,z:a.z};a.progressAt=model.time;}
+   a.stallSeconds=model.time-a.progressAt;
+   if(a.waitSeconds>1&&model.detour&&model.time>(a.detourAt||0)){a.detourAt=model.time+1.5;model.detour(a,near);}
+   let goal=a.path[a.index];
+   while(goal&&distance(a,goal)<1e-7){a.index++;a.edgeActive=false;goal=a.path[a.index];}
+   if(!goal){
+    if(a.slotPool){const target=takeAssemblySlot(a);a.slotPool=null;if(target){a.path.push(target);goal=target;}else{a.blocked=true;continue;}}
+    else{a.done=true;a.vx=0;a.vz=0;continue;}
+   }
+   const d=distance(a,goal),travel=Math.min(.8*dt,d),p={x:a.x+(goal.x-a.x)*(d?travel/d:0),z:a.z+(goal.z-a.z)*(d?travel/d:0)};
+   if(!a.edgeActive){
+    if(near(goal).some(b=>b!==a&&(segmentDistance(b,a,goal)<.2149||(b.edgeActive&&b.path[b.index]&&distance(goal,b.path[b.index])<.2149)))){a.waiting=true;a.waitSeconds+=dt;a.vx=0;a.vz=0;continue;}
+    a.edgeActive=true;
+   }
+   if((model.outdoorClear&&!model.outdoorClear(a,p))||near(p).some(b=>b!==a&&distance(p,b)<.2149)){
+    a.waiting=true;a.waitSeconds+=dt;a.vx=0;a.vz=0;continue;
+   }
+   move(a,p);
+   if(d<=travel+.00001){a.index++;a.edgeActive=false;if(a.index>=a.path.length&&!a.slotPool){a.done=true;a.vx=0;a.vz=0;}}
+  }
+ }
+ return model;
+}
+function buildCampus(data,existing,options={}){
+ if(options.illustrative){const scope=options.scope||'all',count=Math.max(1,Math.min(100,Math.round(+options.count||48))),agents=[],plans=[];const rooms=[];if(scope==='proposal'||scope==='all')rooms.push(...data.rooms.map((r,i)=>({bounds:r,label:r.id,seats:r.seats,teacherSeats:r.teacherSeats,obstacles:r.obstacles,doors:data.doors.filter(d=>d.room===i+1).map(d=>({...d,axis:'z',side:d.face==='rear'?'min':'max'})).filter(d=>options.exits==='both'||!options.exits||d.face===options.exits)})));for(const r of existing.filter(r=>scope==='all'||scope===r.block))rooms.push({bounds:{x0:r.bounds[0],y0:r.bounds[1],x1:r.bounds[2],y1:r.bounds[3]},label:r.id,seats:r.spawnSeats,teacherSeats:r.teacherSeats,obstacles:r.obstacles,doors:r.doors.map(d=>({...d,axis:'x'})).filter(d=>options.exits==='both'||!options.exits||d.face===options.exits)});for(let i=0;i<rooms.length;i++){const b=rooms[i].bounds;plans.push({room:i+1,bounds:b,label:rooms[i].label,obstacles:rooms[i].obstacles||[],seats:rooms[i].seats||[],teacherSeats:rooms[i].teacherSeats||[],doors:rooms[i].doors||[],goals:[]});for(let j=0;j<=count;j++)agents.push({id:i*101+j,room:i+1,x:(b.x0+b.x1)/2,z:(b.y0+b.y1)/2,teacher:j===count,path:[],index:1,blocked:false,done:false,waiting:false,waitSeconds:0});}return {agents,plans,radius:.155,time:0,illustrative:true};}
+ const scope=options.scope||'all',models=[];if(scope==='proposal'||scope==='all')models.push(build(data,options));
+ for(const r of existing.filter(r=>scope==='all'||scope===r.block)){
+  // Existing buildings run along Z. Swap coordinates for the same bounded route planner.
+  const b=r.bounds,obstacles=r.obstacles.map(q=>[q[1],q[0],q[3],q[2]]),seats=[];
+  for(const item of (r.block==='A'?r.seats.slice(0,16):r.seats)){const q=item.bounds,cx=(q[0]+q[2])/2,cz=(q[1]+q[3])/2;if(item.kind==='child-chair')seats.push({x:cz,z:cx});else {const alongZ=(q[3]-q[1])>=(q[2]-q[0]);for(const t of [.25,.75]){const x=alongZ?q[0]-.20:q[0]+(q[2]-q[0])*t,z=alongZ?q[1]+(q[3]-q[1])*t:q[1]-.20,x2=alongZ?q[2]+.20:x,z2=alongZ?z:q[3]+.20;seats.push({x:z,z:x,candidates:[{x:z,z:x},{x:z2,z:x2}]});}}}
+  const room={id:r.id,x0:b[1],y0:b[0],x1:b[3],y1:b[2],obstacles,seats},doors=r.doors.map(d=>({room:1,face:d.side==='min'?'rear':'courtyard',opening:d.opening,originalFace:d.face})).filter(d=>options.exits==='both'||!options.exits||d.originalFace===options.exits);
+  const m=build({rooms:[room],doors,rows:[],columns:[]},{...options,exits:'both'}),swap=p=>({x:p.z,z:p.x}),plan=m.plans[0],free=plan.free,clear=plan.clear,reroute=plan.reroute;
+  const uid=models.reduce((n,x)=>n+x.plans.length,0)+1;for(const a of m.agents){[a.x,a.z]=[a.z,a.x];a.path=a.path.map(swap);a.room=uid;a.id=uid*1000+a.id;a.building=r.block;}
+  plan.room=uid;plan.label=r.id;plan.bounds={x0:b[0],y0:b[1],x1:b[2],y1:b[3]};plan.obstacles=plan.obstacles.map(q=>[q[1],q[0],q[3],q[2]]);plan.goals=plan.goals.map(swap);plan.free=p=>free(swap(p));plan.clear=(a,b)=>clear(swap(a),swap(b));plan.reroute=(a,others)=>{const path=reroute(swap(a),others.map(o=>({...swap(o),done:o.done})));return path&&path.map(swap)};models.push(m);
+ }
+ let agents=[],plans=[];for(const m of models){agents.push(...m.agents);plans.push(...m.plans);}return {agents,plans,radius:Number(options.radius)||.18,time:0,illustrative:!!options.illustrative};
+}
+// Whole-campus walk grid: all visible walls, door leaves, trees and furniture
+// participate. Every edge has swept obstacle clearance, including door thresholds.
+function routeToAssembly(model,allData,existing,barriers=[],extras=[]){
+ const h=.16,x0=-18,z0=-7,nx=540,nz=550,N=nx*nz,pad=.112;
+ const px=i=>x0+(i%nx)*h,pz=i=>z0+Math.floor(i/nx)*h,point=i=>({x:px(i),z:pz(i)});
+ const solid=barriers.filter(b=>Number.isFinite(b.x0)&&!b.assemblyOnly),gardens=barriers.filter(b=>b.assemblyOnly),bin=new Map(),tile=2;
+ for(const b of solid)for(let z=Math.floor((b.z0-pad)/tile);z<=Math.floor((b.z1+pad)/tile);z++)for(let x=Math.floor((b.x0-pad)/tile);x<=Math.floor((b.x1+pad)/tile);x++){const k=x+','+z;if(!bin.has(k))bin.set(k,[]);bin.get(k).push(b);}
+ const free=p=>!(bin.get(Math.floor(p.x/tile)+','+Math.floor(p.z/tile))||[]).some(b=>p.x>b.x0-pad&&p.x<b.x1+pad&&p.z>b.z0-pad&&p.z<b.z1+pad);
+ const clear=(a,b)=>{const seen=new Set(),dx=b.x-a.x,dz=b.z-a.z;for(let z=Math.floor(Math.min(a.z,b.z)/tile);z<=Math.floor(Math.max(a.z,b.z)/tile);z++)for(let x=Math.floor(Math.min(a.x,b.x)/tile);x<=Math.floor(Math.max(a.x,b.x)/tile);x++)for(const o of bin.get(x+','+z)||[]){if(seen.has(o))continue;seen.add(o);let lo=0,hi=1;for(const [v,d,l,r]of [[a.x,dx,o.x0-pad,o.x1+pad],[a.z,dz,o.z0-pad,o.z1+pad]]){if(Math.abs(d)<1e-10){if(v<=l+1e-8||v>=r-1e-8){lo=2;break;}}else{let p=(l-v)/d,q=(r-v)/d;if(p>q)[p,q]=[q,p];lo=Math.max(lo,p);hi=Math.min(hi,q);}}if(lo<hi-1e-8&&hi>0&&lo<1)return false;}return true;};
+
+ model.outdoorFree=free;model.outdoorClear=clear;
+ const valid=new Uint8Array(N),edges=new Uint8Array(N),dirs=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]],offset=dirs.map(([x,z])=>z*nx+x);
+ for(let i=0;i<N;i++)valid[i]=free(point(i));
+ const nearest=(p,max=.5)=>{let best=-1,bd=max;const xx=Math.round((p.x-x0)/h),zz=Math.round((p.z-z0)/h),r=Math.ceil(max/h);for(let z=Math.max(0,zz-r);z<=Math.min(nz-1,zz+r);z++)for(let x=Math.max(0,xx-r);x<=Math.min(nx-1,xx+r);x++){const i=z*nx+x,d=distance(p,point(i));if(valid[i]&&d<bd&&clear(p,point(i))){best=i;bd=d;}}return best;};
+ for(let i=0;i<N;i++){if(!valid[i])continue;const x=i%nx,z=Math.floor(i/nx);for(let d=0;d<8;d++){const [dx,dz]=dirs[d],j=i+offset[d];if(x+dx<0||x+dx>=nx||z+dz<0||z+dz>=nz||!valid[j])continue;if(d>=4&&(!valid[i+dx]||!valid[i+dz*nx]))continue;if(clear(point(i),point(j)))edges[i]|=1<<d;}}
+ function field(seeds,inside){const next=new Int32Array(N).fill(-1),depth=new Uint32Array(N),q=new Int32Array(N);let tail=0;for(const seed of seeds){const i=nearest(seed,.5);if(i>=0&&next[i]<0){next[i]=i;q[tail++]=i;}}for(let k=0;k<tail;k++){const i=q[k];for(let d=0;d<8;d++){if(!(edges[i]&(1<<d)))continue;const j=i+offset[d];if(next[j]>=0||inside&&!inside(point(j)))continue;next[j]=i;depth[j]=depth[i]+1;q[tail++]=j;}}return {next,depth};}
+ // Keep gathering positions on the courtyard paving, outside planted islands.
+ const assemblyFree=p=>free(p)&&!gardens.some(b=>{if(p.x<b.x0-.25||p.x>b.x1+.25||p.z<b.z0-.25||p.z>b.z1+.25)return false;const poly=b.poly;if(!poly)return true;let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],c=poly[j],dx=c[0]-a[0],dz=c[1]-a[1],t=Math.max(0,Math.min(1,((p.x-a[0])*dx+(p.z-a[1])*dz)/(dx*dx+dz*dz||1)));if(Math.hypot(p.x-a[0]-t*dx,p.z-a[1]-t*dz)<.25)return true;if((a[1]>p.z)!==(c[1]>p.z)&&p.x<(c[0]-a[0])*(p.z-a[1])/(c[1]-a[1])+a[0])inside=!inside;}return inside;});
+ model.assemblyFree=assemblyFree;model.assemblyGardens=gardens;
+ // Each approach is a full five-person frontage, not one common waypoint.
+ // Higher populations use a denser but still distinct formation.
+ const pitch=model.agents.length+extras.reduce((n,g)=>n+g.count,0)>700?.60:.75;
+ const lanes=[];for(const entryZ of [12.3,36.5])for(let x=25.3;x<(pitch<.7?49.4:48.2);x+=5*pitch){const slots=[],frontage=[-2,-1,0,1,2].map(dx=>({x:x+dx*pitch,z:entryZ})).filter(free),rows=Math.floor(10.5/pitch)+1;const zs=Array.from({length:rows},(_,i)=>entryZ<20?24-i*pitch:25+i*pitch);for(const z of zs)for(const dx of [-2,-1,0,1,2]){const p={x:x+dx*pitch,z};if(assemblyFree(p)&&frontage.some(e=>clear(e,p)))slots.push(p);}if(slots.length&&frontage.length)lanes.push({entry:{x,z:entryZ},frontage,slots,used:0});}
+ const inRoom=p=>model.plans.some(r=>p.x>r.bounds.x0-.02&&p.x<r.bounds.x1+.02&&p.z>r.bounds.y0-.02&&p.z<r.bounds.y1+.02);
+ const outside=p=>!inRoom(p);
+ const outdoorFields=lanes.map(l=>field(l.frontage,outside)),outdoorStarts=new Map();
+ // Static outdoor navigation is shared; each child gets their own final place.
+ const roomBounds=[...allData.rooms.map(r=>({x0:r.x0,z0:r.y0,x1:r.x1,z1:r.y1})),...existing.map(r=>({x0:r.bounds[0],z0:r.bounds[1],x1:r.bounds[2],z1:r.bounds[3]}))];
+ model.isOutside=p=>!roomBounds.some(b=>p.x>b.x0-.22&&p.x<b.x1+.22&&p.z>b.z0-.22&&p.z<b.z1+.22);
+ const crossesRoom=(a,b,r)=>{
+  let lo=0,hi=1;
+  for(const [v,d,l,u]of [[a.x,b.x-a.x,r.x0-.02,r.x1+.02],[a.z,b.z-a.z,r.z0-.02,r.z1+.02]]){
+   if(Math.abs(d)<1e-10){if(v<=l||v>=u)return false;}
+   else{let p=(l-v)/d,q=(u-v)/d;if(p>q)[p,q]=[q,p];lo=Math.max(lo,p);hi=Math.min(hi,q);}
+  }
+  return lo<hi-1e-8&&hi>0&&lo<1;
+ };
+ model.clearOutside=(a,b)=>clear(a,b)&&!roomBounds.some(r=>crossesRoom(a,b,r));
+ model.openGround=p=>{let clearRays=0;for(let i=0;i<16;i++){const angle=i*Math.PI/8;if(model.clearOutside(p,{x:p.x+.55*Math.cos(angle),z:p.z+.55*Math.sin(angle)}))clearRays++;}return clearRays>=12;};
+ const outdoorValid=new Uint8Array(N);
+ for(let i=0;i<N;i++)outdoorValid[i]=valid[i]&&!roomBounds.some(b=>px(i)>b.x0-.02&&px(i)<b.x1+.02&&pz(i)>b.z0-.02&&pz(i)<b.z1+.02);
+ const visited=new Uint32Array(N),costs=new Float64Array(N),parents=new Int32Array(N);let search=0;
+ function outdoorPath(a,target,people=[],guides){
+  const peopleClear=(u,v)=>people.every(b=>segmentDistance(b,u,v)>=Math.min(.22,distance(u,b))-1e-7);
+  const visible=(u,v)=>model.clearOutside(u,v)&&peopleClear(u,v);
+  if(visible(a,target))return [{x:a.x,z:a.z},{x:target.x,z:target.z}];
+  // Reset already computed a clear route from this exit to the assembly area.
+  // Reuse it instead of running another full-campus search per departing pupil.
+  if(!people.length&&guides?.length){
+   const raw=[{x:a.x,z:a.z},...guides,{x:target.x,z:target.z}],path=[raw[0]];let connected=true;
+   for(let i=0;i<raw.length-1;){let j=Math.min(raw.length-1,i+60);while(j>i&&!visible(raw[i],raw[j]))j--;if(j===i){connected=false;break;}path.push(raw[j]);i=j;}
+   if(connected)return path;
+  }
+  const occupiedBins=new Map(),personCell=.5;
+  for(const b of people){const k=Math.floor(b.x/personCell)+','+Math.floor(b.z/personCell);if(!occupiedBins.has(k))occupiedBins.set(k,[]);occupiedBins.get(k).push(b);}
+  const available=(p,from)=>{
+   if(!people.length)return true;
+   const x=Math.floor(p.x/personCell),z=Math.floor(p.z/personCell);
+   for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++)for(const b of occupiedBins.get((x+dx)+','+(z+dz))||[])if(distance(p,b)<.22||(from&&segmentDistance(b,from,p)<.21999))return false;
+   return true;
+  };
+  let end=-1,best=.4;
+  const tx=Math.round((target.x-x0)/h),tz=Math.round((target.z-z0)/h);
+  for(let z=Math.max(0,tz-3);z<=Math.min(nz-1,tz+3);z++)for(let x=Math.max(0,tx-3);x<=Math.min(nx-1,tx+3);x++){
+   const i=z*nx+x,p=point(i),d=distance(target,p);
+   if(outdoorValid[i]&&d<best&&available(p)&&visible(p,target)){end=i;best=d;}
+  }
+  if(end<0)return null;
+  const stamp=++search,heap=[];
+  function push(node){heap.push(node);let j=heap.length-1;while(j){const p=(j-1)>>1;if(heap[p].f<=node.f)break;heap[j]=heap[p];j=p;}heap[j]=node;}
+  function pop(){const first=heap[0],last=heap.pop();if(heap.length){let j=0;while(j*2+1<heap.length){let c=j*2+1;if(c+1<heap.length&&heap[c+1].f<heap[c].f)c++;if(heap[c].f>=last.f)break;heap[j]=heap[c];j=c;}heap[j]=last;}return first;}
+  const sx=Math.round((a.x-x0)/h),sz=Math.round((a.z-z0)/h);
+  for(let z=Math.max(0,sz-3);z<=Math.min(nz-1,sz+3);z++)for(let x=Math.max(0,sx-3);x<=Math.min(nx-1,sx+3);x++){
+   const i=z*nx+x,p=point(i),g=distance(a,p);
+   if(g>.42||!outdoorValid[i]||!available(p)||!visible(a,p))continue;
+   visited[i]=stamp;costs[i]=g;parents[i]=-1;push({i,g,f:g+distance(p,point(end))});
+  }
+  let found=false;
+  for(let count=0;heap.length&&count<120000;count++){
+   const node=pop(),i=node.i;if(node.g!==costs[i])continue;
+   if(i===end){found=true;break;}
+   for(let d=0;d<8;d++){
+    if(!(edges[i]&(1<<d)))continue;const j=i+offset[d];
+    if(!outdoorValid[j]||!available(point(j),point(i)))continue;
+    const g=node.g+h*(d>=4?Math.SQRT2:1);
+    if(visited[j]===stamp&&g>=costs[j])continue;
+    visited[j]=stamp;costs[j]=g;parents[j]=i;push({i:j,g,f:g+distance(point(j),point(end))});
+   }
+  }
+  if(!found)return null;
+  const reverse=[];for(let i=end;i>=0;i=parents[i])reverse.push(point(i));
+  const raw=[{x:a.x,z:a.z},...reverse.reverse(),{x:target.x,z:target.z}],path=[raw[0]];
+  for(let i=0;i<raw.length-1;){let j=Math.min(raw.length-1,i+60);while(j>i+1&&!visible(raw[i],raw[j]))j--;path.push(raw[j]);i=j;}
+  return path;
+ }
+ model.startOutdoor=a=>{
+  const target=a.assemblyTarget||takeAssemblySlot(a);if(!target)return false;
+  a.assemblyTarget=target;a.slotPool=null;
+  const path=outdoorPath(a,target,[],outdoorStarts.get(a.id));
+  if(!path)return false;
+  a.path=path;a.index=1;a.dynamicPath=false;a.remaining=path.reduce((n,p,i)=>n+(i?distance(p,path[i-1]):0),0);a.freeWalking=true;a.edgeActive=false;
+  a.outdoorProgressAt=model.time;a.outdoorBest=distance(a,target);return true;
+ };
+ model.repathOutdoor=a=>{
+  const people=model.agents.filter(b=>b!==a&&(b.done||(b.waitSeconds||0)>.3));
+  const path=outdoorPath(a,a.assemblyTarget,people);
+  if(path){a.path=path;a.index=1;a.dynamicPath=true;a.edgeActive=false;}
+ };
+
+ // Registered seating first; overflow pupils stand in distributed clear floor space.
+ const placed=[];
+ const spare=p=>free(p)&&!placed.some(q=>distance(p,q)<.24);
+ const halton=(n,b)=>{let f=1,r=0;while(n){f/=b;r+=f*(n%b);n=Math.floor(n/b);}return r;};
+ const getStart=(preferred,bounds,reach)=>{for(const p of preferred){if(spare(p)){const i=nearest(p,.27);if(i>=0&&reach(i)&&placed.every(q=>distance(point(i),q)>=.22)){placed.push(p);return {p,i,seated:true};}}}for(let k=1;k<=5000;k++){const p={x:bounds.x0+.18+halton(k,2)*(bounds.x1-bounds.x0-.36),z:bounds.y0+.18+halton(k,3)*(bounds.y1-bounds.y0-.36)};if(spare(p)){const i=nearest(p,.22);if(i>=0&&reach(i)&&placed.every(q=>distance(point(i),q)>=.22)){placed.push(p);return {p,i,seated:false};}}}return null;};
+ function trace(f,start){const path=[point(start)];for(let i=start,n=0;n<N;n++){if(f.next[i]===i)return path;i=f.next[i];if(i<0)return null;path.push(point(i));}return null;}
+ function finish(a,path,entryStart){const options=outdoorFields.map((f,c)=>({c,d:f.next[entryStart]>=0?f.depth[entryStart]+lanes[c].used*2:Infinity})).filter(q=>lanes[q.c].used<lanes[q.c].slots.length).sort((a,b)=>a.d-b.d);const pick=options[0];if(!pick||!Number.isFinite(pick.d)){a.blocked=true;a.reason='No clear route to assembly';return;}const lane=lanes[pick.c],tail=trace(outdoorFields[pick.c],entryStart);outdoorStarts.set(a.id,tail);if(!a.homeBounds)path.push(...tail);a.slotPool=lane.slots;lane.used++;a.path=path;a.index=1;a.assembly=true;a.delay=0;a.remaining=path.reduce((sum,p,i)=>sum+(i?distance(p,path[i-1]):0),0);}
+ for(const plan of model.plans){const people=model.agents.filter(a=>a.room===plan.room),b=plan.bounds,within=p=>p.x>=b.x0-.45&&p.x<=b.x1+.45&&p.z>=b.y0-.45&&p.z<=b.y1+.45;
+  const doors=(plan.doors||[]).map(d=>{const coord=(d.opening[0]+d.opening[1])/2,side=d.side==='min'?-1:1;const p=d.axis==='x'?{x:(side<0?b.x0:b.x1)+side*.42,z:coord}:{x:coord,z:(side<0?b.y0:b.y1)+side*.42};const i=nearest(p,.28);return {...d,p,i,f:i<0?null:field([point(i)],within),load:0};}).filter(d=>d.f&&outdoorFields.some(f=>f.next[d.i]>=0));
+  let seatIndex=0;
+  for(const a of people){a.homeBounds=b;const preferred=a.teacher?(plan.teacherSeats||[]):(plan.seats||[]).slice(seatIndex++);const start=getStart(preferred,b,i=>doors.some(d=>d.f.next[i]>=0));if(!start){a.blocked=true;a.reason='No clear occupied floor space';continue;}a.x=start.p.x;a.z=start.p.z;a.seatYaw=start.p.yaw;a.seated=start.seated&&!a.teacher;
+   const choices=doors.filter(d=>d.f.next[start.i]>=0).map(d=>({d,cost:d.f.depth[start.i]*h+d.load*(d.face==='courtyard'?.82:1.12)})).sort((a,b)=>a.cost-b.cost);const door=choices[0]?.d;if(!door){a.blocked=true;continue;}door.load++;a.exit=door.face;const path=[start.p,...trace(door.f,start.i)];a.blocked=false;finish(a,path,door.i);
+  }
+ }
+ for(const g of extras){const b={x0:g.x0,x1:g.x1,y0:g.z0,y1:g.z1};for(let n=0;n<g.count;n++){const preferred=g.starts||[];const start=getStart(preferred,b,i=>outdoorFields.some(f=>f.next[i]>=0));if(!start){model.unplaced=(model.unplaced||0)+1;continue;}const a={id:10000+model.agents.length,room:100+g.group,source:g.label,x:start.p.x,z:start.p.z,done:false,blocked:false,waitSeconds:0};model.agents.push(a);finish(a,[start.p],start.i);}}
+ model.detour=(a,nearby)=>{if(a.done||a.blocked)return;const start=nearest(a,.25);if(start<0)return;const wide=a.waitSeconds>5||a.stallSeconds>6,finishNearby=wide&&distance(a,a.path.at(-1))<14,others=model.agents.filter(b=>b!==a&&distance(a,b)<(finishNearby?17:wide?9:4)),seedOthers=others.filter(b=>distance(a,b)<.7),occupied=p=>(nearby?nearby(p):others).some(b=>b!==a&&distance(p,b)<.224),limit=finishNearby?a.path.length-1:Math.min(a.path.length-1,a.index+(wide?40:12));let goal=limit;while(goal>a.index&&occupied(a.path[goal]))goal--;if(goal<=a.index)return;const target=a.path[goal],end=nearest(target,.22);if(end<0)return;const came=new Map(),q=[];const sx=Math.round((a.x-x0)/h),sz=Math.round((a.z-z0)/h);for(let zz=sz-3;zz<=sz+3;zz++)for(let xx=sx-3;xx<=sx+3;xx++){const i=zz*nx+xx;if(i<0||i>=N||!valid[i])continue;const p=point(i);if(distance(a,p)>.42||occupied(p)||!clear(a,p))continue;const dx=p.x-a.x,dz=p.z-a.z,l=dx*dx+dz*dz;if(seedOthers.some(b=>{const t=Math.max(0,Math.min(1,((b.x-a.x)*dx+(b.z-a.z)*dz)/(l||1)));return Math.hypot(a.x+t*dx-b.x,a.z+t*dz-b.z)<.2149;}))continue;came.set(i,-1);q.push(i);}for(let k=0;k<q.length&&k<(finishNearby?30000:wide?18000:2000)&&!came.has(end);k++){const i=q[k];for(let d=0;d<8;d++){if(!(edges[i]&(1<<d)))continue;const j=i+offset[d],p=point(j);if(came.has(j)||distance(p,a)>(finishNearby?16:wide?7:2.8)||occupied(p))continue;const u=point(i),n=Math.ceil(distance(u,p)/.07);let ok=true;for(let v=1;v<=n;v++)if(occupied({x:u.x+(p.x-u.x)*v/n,z:u.z+(p.z-u.z)*v/n})){ok=false;break;}if(ok){came.set(j,i);q.push(j);}}}if(!came.has(end))return;const path=[];for(let j=end;j>=0;j=came.get(j))path.push(point(j));path.reverse();if(path.length&&clear(a,path[0])){a.path.splice(a.index,goal-a.index,...path);a.edgeActive=false;a.waitSeconds=0;}};
+ model.capacity=lanes.reduce((sum,l)=>sum+l.slots.length,0);
+}
+root.HopeEvacuationMath={build,buildCampus,step,routeToAssembly,roomColors};
+if(!root.document||!root.hopeEvacuationScene)return;
+const doc=root.document,scene=root.hopeEvacuationScene,el=id=>doc.getElementById(id);let model=null,playing=false,raf=0,last=null,carry=0,lastPaintTime=0,expectedDoors=[];
+const style=doc.createElement('style');style.textContent=`#hopeEvacPanel header::before{content:"";position:absolute;left:-14px;right:-14px;top:-16px;bottom:0;background:#f9fcf8;z-index:-1}#hopeEvacPanel header{position:sticky;top:0;z-index:2;background:#f9fcf8;padding:5px 0}#hopeEvacPanel{position:fixed;z-index:125;right:14px;top:70px;width:min(350px,calc(100vw - 24px));max-height:calc(100dvh - 84px);overflow:auto;overscroll-behavior:contain;scroll-padding-top:70px;background:#f9fcf8;border:1px solid #acc8bc;border-radius:14px;padding:14px;box-sizing:border-box;color:#173a32;font:12px/1.4 system-ui}#hopeEvacPanel[hidden]{display:none!important}#hopeEvacPanel h2{font-size:15px;margin:0}#hopeEvacPanel header,#hopeEvacPanel .evacRow{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}#hopeEvacPanel button,#hopeEvacPanel select,#hopeEvacPanel input{font:12px system-ui;min-height:38px;border:1px solid #aac0b3;border-radius:7px;background:white;color:#174c3d;padding:6px;max-width:150px}#hopeEvacPanel p{font-size:11px;margin:8px 0}#hopeEvacPanel canvas{width:100%;height:auto;background:#fff}#hopeEvacPanel summary{cursor:pointer}#hopeEvacStart{width:100%;font-size:12px;text-align:left;min-height:40px} #hopeEvacPanel #hopeEvacClose{min-width:40px;flex-shrink:0;font-size:18px}@media(max-width:700px){#hopeEvacPanel button,#hopeEvacPanel select,#hopeEvacPanel input[type=number]{min-height:44px}#hopeEvacPanel #hopeEvacClose{min-width:44px}#hopeEvacPanel{top:auto;bottom:8px;max-height:65dvh}}`;doc.head.appendChild(style);
+const entry=doc.createElement('div');entry.className='constructionEntry';entry.innerHTML='<button id="hopeEvacStart" type="button" aria-expanded="false">Evacuation →</button>';el('hopeSunPanel').appendChild(entry);
+const panel=doc.createElement('section');panel.id='hopeEvacPanel';panel.hidden=true;panel.setAttribute('aria-label','Evacuation');panel.innerHTML=`<header><h2>Evacuation</h2><button id="hopeEvacClose" aria-label="Close evacuation">×</button></header><p>Classrooms → doors → assembly · free movement outdoors</p><div class="evacViews" aria-label="Evacuation camera views"><button data-evac-view="campus">Campus</button><button data-evac-view="classroom">Classroom</button><button data-evac-view="assembly">Assembly</button></div><label class="evacRow">Buildings<select id="hopeEvacScope"><option value="proposal">2027 classrooms</option><option value="A">Block A</option><option value="B">Block B</option><option value="all" selected>Whole campus</option></select></label><label class="evacRow">Pupils / room<input id="hopeEvacCount" type="number" min="1" max="100" value="48"></label><label class="evacRow">Available doors<select id="hopeEvacExits"><option value="both">Both</option><option value="courtyard">Courtyard only</option><option value="rear">Rear only</option></select></label><div class="evacRow"><button id="hopeEvacPlay">Play</button><button id="hopeEvacReset">Reset</button><select id="hopeEvacSpeed" aria-label="Playback speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option><option value="16">16×</option></select></div><label><input type="checkbox" id="hopeEvacExtras" checked> Include toilets, kitchens, storage & forest (39)</label><p id="hopeEvacStatus" role="status"></p><div class="simEvacStats"><div><strong id="hopeEvacArrived">0</strong><span>At assembly</span></div><div><strong id="hopeEvacWaiting">0</strong><span>Waiting</span></div><div><strong id="hopeEvacElapsed">0 s</strong><span>Elapsed</span></div></div><div id="hopeEvacMovement" class="evacMovement" aria-live="off"></div><details class="evacRoomDetails"><summary>Rooms &amp; door usage</summary><div id="hopeEvacRooms"></div><p id="hopeEvacDoorTotals"></p></details><canvas id="hopeEvacPlan" width="640" height="480" aria-label="Campus route plan: room colours moving, amber waiting, green assembled, red blocked"></canvas><p>Moving: room colours · waiting: amber · assembled: green · blocked: red. Teachers are taller and wear purple.</p><details><summary>Assumptions & routes</summary><p>Each classroom has the selected number of pupils and one teacher. Optional groups: one pupil in each of five T01 and five T02 cubicles; former kitchen 7; storage 7; current kitchen 10; forest 5. Starting positions use modelled seats first. Extra pupils beyond available seats stand at distributed clear floor positions; increasing the count does not add furniture. People keep separate positions; timing and behaviour remain illustrative. The chosen doors are open; outdoor routes and the assembly point are unverified.</p><p>Illustrative simulation, not a safety assessment. Modelled obstacle clearance, a 0.16 m route-planning grid and 0.8 m/s illustrative speed. Outdoor movement follows direct routes to separate assembly positions, with immediate body avoidance. Gathering positions avoid planted islands. Intermediate outdoor route points are pass-through guides; they are not reserved stopping places. Support-building positions are approximate. Routes avoid modelled furniture and the major building footprints, but the position of furniture and doors is approximate. Starting positions and timing are illustrative; the real occupied layout, exits and assembly area require professional review. No smoke, reaction or accessibility model.</p></details>`;doc.body.appendChild(panel);
+function pause(){playing=false;if(raf)root.cancelAnimationFrame(raf);raf=0;last=null;carry=0;el('hopeEvacPlay').textContent='Play';}
+const roomRows=new Map();
+function roomSummary(){const host=el('hopeEvacRooms');host.replaceChildren();roomRows.clear();for(const plan of model.plans){const row=doc.createElement('div');row.className='evacRoomRow';const dot=doc.createElement('i');dot.style.background=roomColors[(plan.room-1)%roomColors.length];const label=doc.createElement('span');label.textContent=plan.label||('Room '+plan.room);const value=doc.createElement('strong');row.append(dot,label,value);host.appendChild(row);roomRows.set(plan.room,value);}}
+function render(){
+ if(!model)return;
+ lastPaintTime=model.time;
+ const a=model.agents,done=a.filter(p=>p.done).length,blocked=a.filter(p=>p.blocked).length,waiting=a.filter(p=>p.waiting).length,outdoorYield=a.filter(p=>p.outdoors&&p.waiting).length,stalled=a.filter(p=>!p.done&&!p.blocked&&p.waitSeconds>=5).length;
+ el('hopeEvacStatus').textContent=`${model.time.toFixed(1)} s · ${done}/${a.length} at assembly point · ${blocked} blocked${model.unplaced?' · '+model.unplaced+' unplaced':''} · ${waiting-outdoorYield} waiting inside · ${outdoorYield} yielding outside${stalled?' · '+stalled+' waiting 5+ s':''}`;
+ const stat=(id,value)=>{const node=el(id);if(node)node.textContent=value;};stat('hopeEvacArrived',done+' / '+a.length);stat('hopeEvacWaiting',String(waiting));stat('hopeEvacElapsed',Math.round(model.time)+' s');
+ const inside=a.filter(p=>!p.done&&p.homeBounds&&p.x>p.homeBounds.x0&&p.x<p.homeBounds.x1&&p.z>p.homeBounds.y0&&p.z<p.homeBounds.y1).length;el('hopeEvacMovement').textContent=inside+' in classrooms · '+(a.length-done-inside)+' on campus · '+done+' assembled';for(const [room,node]of roomRows){const members=a.filter(p=>p.room===room);node.textContent=members.filter(p=>p.done).length+' / '+members.length;}el('hopeEvacDoorTotals').textContent='Assigned classroom exits: '+a.filter(p=>p.exit==='courtyard').length+' courtyard · '+a.filter(p=>p.exit==='rear').length+' rear. Coloured groups match the 3D figures.';
+ const ctx=el('hopeEvacPlan').getContext('2d');if(ctx){
+  const W=640,H=480,x0=-15,z0=-4,x1=64,z1=78,s=5.05,ox=(W-(x1-x0)*s)/2,oz=30;
+  const x=v=>ox+(v-x0)*s,z=v=>oz+(v-z0)*s;
+  ctx.clearRect(0,0,W,H);ctx.fillStyle='#f6f8f2';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='#e4eadf';ctx.lineWidth=1;ctx.setLineDash([2,5]);
+  for(let n=-10;n<=60;n+=10){ctx.beginPath();ctx.moveTo(x(n),z(z0));ctx.lineTo(x(n),z(z1));ctx.stroke();}
+  for(let n=0;n<=70;n+=10){ctx.beginPath();ctx.moveTo(x(x0),z(n));ctx.lineTo(x(x1),z(n));ctx.stroke();}ctx.setLineDash([]);
+  ctx.fillStyle='#e1efdf';ctx.fillRect(x(27),z(14),20*s,21*s);ctx.strokeStyle='#8aae8c';ctx.setLineDash([5,4]);ctx.strokeRect(x(27),z(14),20*s,21*s);ctx.setLineDash([]);
+  ctx.font='12px system-ui';ctx.fillStyle='#5d8360';ctx.textAlign='center';ctx.fillText('Assembly rows',x(37),z(12));ctx.textAlign='left';
+  for(const p of model.plans){
+   ctx.fillStyle='#e9e2d5';ctx.fillRect(x(p.bounds.x0),z(p.bounds.y0),(p.bounds.x1-p.bounds.x0)*s,(p.bounds.y1-p.bounds.y0)*s);
+   ctx.strokeStyle='#aa9f8d';ctx.lineWidth=1.3;ctx.strokeRect(x(p.bounds.x0),z(p.bounds.y0),(p.bounds.x1-p.bounds.x0)*s,(p.bounds.y1-p.bounds.y0)*s);
+   ctx.font='11px system-ui';ctx.fillStyle='#746b59';ctx.fillText(p.label||('Room '+p.room),x(p.bounds.x0)+3,z(p.bounds.y0)-5);
+   ctx.strokeStyle='#4b9b8a44';ctx.lineWidth=1.4;
+   for(const person of model.agents.filter(a=>a.room===p.room&&!a.blocked).slice(0,3)){ctx.beginPath();person.path.forEach((g,i)=>{if(i)ctx.lineTo(x(g.x),z(g.z));else ctx.moveTo(x(g.x),z(g.z));});ctx.stroke();}
+   ctx.fillStyle='#b5a48e';for(const [a,b,c,d]of p.obstacles)ctx.fillRect(x(a),z(b),(c-a)*s,(d-b)*s);
+  }
+  for(const person of model.agents){if(person.done&&!person.assembly)continue;ctx.fillStyle=person.blocked?'#ca583e':person.waiting?'#cb9638':person.teacher?'#8b6785':roomColors[(person.room-1)%roomColors.length];ctx.beginPath();ctx.arc(x(person.x),z(person.z),person.teacher?2.6:1.9,0,Math.PI*2);ctx.fill();if(person.teacher){ctx.strokeStyle='#fff';ctx.lineWidth=.8;ctx.stroke();}}
+  ctx.font='11px system-ui';ctx.fillStyle='#83917e';ctx.fillText('Schematic routes · markers enlarged',14,H-12);
+ }
+
+ scene.paint(a);
+}
+function reset(){pause();const countInput=el('hopeEvacCount');countInput.value=String(Math.max(1,Math.min(100,Math.round(Number(countInput.value)||48))));const scope=el('hopeEvacScope').value||'proposal',exits=el('hopeEvacExits').value||'both';scene.setExits(exits,scope);scene.focusScope(scope);const data=scene.data(),existing=scene.existingData();expectedDoors=[];if(scope==='all'||scope==='proposal')data.doors.forEach((d,i)=>expectedDoors.push(['proposal-'+i,exits==='both'||exits===d.face]));for(const room of existing.filter(r=>scope==='all'||scope===r.block))for(const d of room.doors)expectedDoors.push([d.key,exits==='both'||exits===d.face]);model=buildCampus(data,existing,{scope,radius:.155,count:Number(el('hopeEvacCount').value),exits,illustrative:true});routeToAssembly(model,data,existing,scene.outdoorObstacles(),el('hopeEvacExtras').checked?scene.extraGroups():[]);roomSummary();render();}
+function close(focus=false){pause();if(scene.get().open)scene.close();panel.hidden=true;el('hopeEvacStart').setAttribute('aria-expanded','false');if(focus)el('hopeSimulationsButton')?.focus?.();}
+function open(){root.hopeSimulationSessions?.activate('evacuation');root.hopeConstructionControls?.close();root.hopeSunSimulation?.close();root.hopeSimulationToolbar?.close();scene.open();panel.hidden=false;el('hopeEvacStart').setAttribute('aria-expanded','true');reset();el('hopeEvacClose')?.focus?.();}
+function frame(t){
+ if(!playing)return;
+ if(!doorsMatch()){pause();el('hopeEvacStatus').textContent='Door state changed · Reset to rerun';return;}
+ if(last!==null)carry=Math.min(8,carry+Math.min(.5,(t-last)/1000)*(Number(el('hopeEvacSpeed').value)||1));
+ last=t;
+ // Keep the screen and Pause button responsive even at 16× on a slower device.
+ const deadline=root.performance.now()+10;let advanced=0;
+ while(carry>=.05&&advanced<12){
+  step(model,.05);carry-=.05;advanced++;
+  if(model.agents.every(a=>a.done||a.blocked)||root.performance.now()>=deadline)break;
+ }
+ const finished=model.agents.every(a=>a.done||a.blocked)||model.time>=900;
+ // Preserve the CPU renderer's coarser display cadence. Rebuilding the entire
+ // campus after every 50 ms physics tick would starve the next movement tick.
+ if(advanced&&(finished||model.time-lastPaintTime>=(scene.get().gpu?.1:.4)))render();
+ if(finished){pause();if(model.time>=900)el('hopeEvacStatus').textContent+=' · unresolved queue';return;}
+ raf=root.requestAnimationFrame(frame);
+}
+el('hopeEvacSpeed').addEventListener('change',()=>{carry=0;last=null;});
+panel.addEventListener('click',e=>{const button=e.target.closest?.('[data-evac-view]');if(button)scene.focusView?.(button.dataset.evacView,el('hopeEvacScope').value);});
+el('hopeEvacStart').addEventListener('click',open);el('hopeEvacClose').addEventListener('click',()=>close(true));el('hopeEvacReset').addEventListener('click',reset);for(const id of ['hopeEvacCount','hopeEvacExits','hopeEvacScope','hopeEvacExtras'])el(id).addEventListener('change',reset);
+// Check only the door switches during playback, not rebuilt furniture inventories.
+function doorsMatch(){return expectedDoors.every(([key,open])=>root.hopeDoorControls.isOpen(key)===open);}
+el('hopeEvacPlay').addEventListener('click',()=>{if(!doorsMatch()){pause();el('hopeEvacStatus').textContent='Door state changed · Reset to rerun';return;}if(playing){pause();return;}playing=true;el('hopeEvacPlay').textContent='Pause';raf=root.requestAnimationFrame(frame);});
+for(const type of ['keydown','keyup'])panel.addEventListener(type,e=>e.stopPropagation());root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.preventDefault();e.stopImmediatePropagation();close(true);}},true);
+function leave(event,photo){if(panel.hidden)return;const priorPhoto=scene.get().priorPhotoOpen;close();if(priorPhoto){if(photo){event.preventDefault();event.stopImmediatePropagation();}else el('closeCompare')?.click();}}
+for(const id of ['hopeSimulationsButton','hopeRainButton','hopeLightButton','learnPhotos','hopeConstructionStart'])el(id)?.addEventListener('click',e=>leave(e,false),true);
+for(const id of ['compareTool','v8Photos'])el(id)?.addEventListener('click',e=>leave(e,true),true);
+for(const b of doc.querySelectorAll('[data-workspace]'))b.addEventListener('click',e=>leave(e,b.dataset.workspace==='compare'),true);
+doc.addEventListener('visibilitychange',()=>{if(doc.hidden)pause();});root.addEventListener('pagehide',pause);
+root.hopeEvacuation={open,close,pause,reset,get:()=>({open:scene.get().open,playing,time:model?.time,agents:model?.agents.map(a=>({...a})),plans:model?.plans})};
+root.hopeSimulationSessions?.register('evacuation',{isOpen:()=>scene.get().open,close:()=>close(false)});
+})(typeof window!=='undefined'?window:globalThis);
