@@ -689,7 +689,7 @@ const existingCatchments=[
  {id:'existing-A-veranda',name:'Block A veranda → RT-02',area:28.5*2.46,intendedTank:'RT02',points:[[52.3,2.9,37.5],[52.3,2.56,5],[50.78,2.54,3.7],[50.78,1.73,3.7]]},
  {id:'existing-B-main',name:'Block B roof → RT-01',area:6.85*28.5,intendedTank:'RT01',points:[[14.8,3.1,36.5],[14.8,2.78,8],[18.14,2.73,3.68],[18.14,1.73,3.68]]},
  {id:'existing-former-kitchen',name:'Former kitchen / storage → RT-02',area:6.86*5.14,intendedTank:'RT02',points:[[59.39,2.84,1.28],[52.18,2.82,1.28],[50.78,2.78,3.7],[50.78,1.73,3.7]]}
-].map(r=>({...r,kind:'existing',connected:false,modelledConnection:true,status:'user assigned · unverified',note:'Catchment allocation supplied by user. Roof plan areas and pipe routing are approximate; inlets, slopes and clearances require field verification.'}));
+].map(r=>{const drawingAbsent=['existing-A-main-RT01','existing-A-main-RT03','existing-A-veranda','existing-B-main'].includes(r.id);return {...r,kind:'existing',connected:false,modelledConnection:!drawingAbsent,drawingAbsent,status:'user assigned · unverified',note:drawingAbsent?'Catchment allocation is assumed; no pipe connection is drawn or verified.':'Catchment allocation supplied by user. Roof plan areas and pipe routing are approximate; inlets, slopes and clearances require field verification.'};});
 for(const routes of [a,b])routes.push(...existingCatchments.map(r=>({...r})));
 const model={blockAMainShare:60,variants:{A:{name:'A · preferred concept',routes:a},B:{name:'B · split roof concept',routes:b}},tanks,issues:[
  'The rendered tank tops are around +1.73 m; the supplied +2.25 m / +2.55 m are from a different unverified model. Do not combine elevations as a survey.',
@@ -704,7 +704,7 @@ const model={blockAMainShare:60,variants:{A:{name:'A · preferred concept',route
 let api=null,visible=false,variant='A',animate=false,objects=[],arrows=[],water=[],roofWater=[],rainDrops=[];
 let rainAmount=0,eventProgress=0,weatherMesh=null,splashMesh=null,weatherDrops=[],roofBins=new Map();
 const flowPathCache=new WeakMap();let sampledRoofs=[],simulationTimeMs=0;
-function add(id,points,r,color,meta){const o=api.pushRuntimeMesh('HOPE-RAIN-'+id,'tanks',color,1,api.v17TubeRaw(points,r,10),false,false);o.v8Material=9;o.hopeRain=meta;o.hidden=true;objects.push(o);return o;}
+function add(id,points,r,color,meta){const o=api.pushRuntimeMesh('HOPE-RAIN-'+id,'tanks',color,1,api.v17TubeRaw(points,r,10),false,false);o.v8Material=9;o.hopeRain={...meta,proposed:/^[AB]-/.test(meta.route||id)};o.hidden=true;objects.push(o);return o;}
 function supports(route){if(route.id.includes('overflow'))return;const [p,q]=route.points,span=Math.abs(q[0]-p[0]),count=Math.max(1,Math.floor(span/2.4));for(let i=0;i<=count;i++){const t=i/count,x=p[0]+t*(q[0]-p[0]),gy=p[1]+t*(q[1]-p[1]),roof=route.id.includes('veranda')?roofs.verandaY:roofs.roofY;add(route.id+'-BRACKET-'+i,[[x,roof,p[2]],[x,gy,p[2]]],.012,'#788c88',{variant:route.id[0],kind:'bracket'});}}
 function arrow(route,t){const p=route.points[0],q=route.points[1],x=p[0]+(q[0]-p[0])*t,y=p[1]+(q[1]-p[1])*t+gutterRadius+.025,z=p[2],dir=Math.sign(q[0]-p[0]);const end=[x+dir*.23,y,z],up=[x,y,z+.085],down=[x,y,z-.085];add(route.id+'-ARROW-'+t,[up,end,down],.008,'#d8f4ff',{variant:route.id[0],kind:'arrow'});}
 // A real open, half-round gutter: bottom points are the route's invert.
@@ -725,7 +725,7 @@ function addOpenGutter(route,k){
   face(pa,qa,qb);face(pa,qb,pb);
  }
  const o=api.pushRuntimeMesh('HOPE-RAIN-'+route.id,'tanks','#218bc5',1,raw,false,false);
- o.v8Material=9;o.hopeRain={variant:k,route:route.id,kind:'gutter'};o.hidden=true;objects.push(o);gutterEndPlates(route,k);return o;
+ o.v8Material=9;o.hopeRain={variant:k,route:route.id,kind:'gutter',proposed:/^[AB]-/.test(route.id)};o.hidden=true;objects.push(o);gutterEndPlates(route,k);return o;
 }
 // Close the high end of the gutter with a shaped end plate. At the low end
 // the collector leaves beside the plate; connections remain schematic.
@@ -744,7 +744,7 @@ function gutterEndPlates(route,k){
   }
  }
  const o=api.pushRuntimeMesh('HOPE-RAIN-'+route.id+'-ENDPLATES','tanks','#39799b',1,raw,false,false);
- o.v8Material=9;o.hopeRain={variant:k,route:route.id,kind:'endPlate'};o.hidden=true;objects.push(o);
+ o.v8Material=9;o.hopeRain={variant:k,route:route.id,kind:'endPlate',proposed:/^[AB]-/.test(route.id)};o.hidden=true;objects.push(o);
 }
 // Short sleeve at the gutter outlet masks the raw tube seam. The path and
 // calculations continue to use the same underlying surveyed-unknown points.
@@ -798,6 +798,7 @@ function schematicSupports(r,k){
  }
 }
 function build(){for(const k of ['A','B'])for(const r of model.variants[k].routes){
+ if(r.kind==='existing'&&r.drawingAbsent)continue;
  if(r.kind==='existing'){add(r.id,r.points,.045,'#4b91af',{variant:k,route:r.id,kind:'existingCatchment'});flowMesh(r,k);continue;}
  if(r.id.includes('overflow'))continue;
  if(r.kind==='candidate'){
@@ -943,15 +944,15 @@ function init(api){
  function summary(r){const m=pointsMetrics(r),p=r.points||[],first=p[0],last=p.at(-1),status=percentStatus(r), connected=r.connected===true;
   return `<span class="rain-status ${status[0]}">${status[1]}</span> <strong>${esc(r.name||r.id)}</strong><br><span class="rain-note">${num(m.length3d)} m pipe · ${esc(r.intendedTank||r.tank||'destination undecided')} · ${r.modelledConnection?'concept modelled to tank · not verified on site':connected?'connection modelled':'segment without complete connection'}</span>`}
  function render(){
-  const d=data(),rs=routes(d),progress=api.getProgress?.()||0,paused=api.getPaused?.()||false;
-  if(!rs.some(r=>r.id===selected))selected=rs[0]?.id||null;
-  const r=rs.find(r=>r.id===selected),m=r?pointsMetrics(r):null,p=r?.points||[];
+  const d=data(),rs=routes(d),drawn=rs.filter(r=>!r.drawingAbsent),progress=api.getProgress?.()||0,paused=api.getPaused?.()||false;
+  if(!drawn.some(r=>r.id===selected))selected=drawn[0]?.id||null;
+  const r=drawn.find(r=>r.id===selected),m=r?pointsMetrics(r):null,p=r?.points||[];
   const roofByTank={};for(const route of rs){const key=route.intendedTank||route.tank;if(key&&route.area>0)roofByTank[key]=(roofByTank[key]||0)+Number(route.area);}
   let tankRows='';for(const id of ['RT01','RT02','RT03']){
    const t=d.tanks?.[id]||{},area=roofByTank[id]||0,cap=Number(t.capacity)||0,potential=area*rain*.8,volume=potential*progress;
    tankRows+=`<tr><th>${id.replace('RT0','RT-0')}</th><td>${num(area,1)} m²<br>${num(cap,0)} l gross</td><td><span data-rain-scenario="${id}" data-potential="${potential}" data-capacity="${cap}">${num(Math.min(cap,volume),0)} l filled / ${num(Math.max(0,volume-cap),0)} l overflow</span></td></tr>`;
   }
-  const comparison=['A','B'].map(k=>{const all=d.variants?.[k]?.routes||[],candidates=all.filter(x=>x.kind==='candidate'),roof=all.filter(x=>Number(x.area)>0&&!candidates.some(c=>c.id===x.id+'-candidate')),study=[...candidates,...roof],length=study.reduce((t,x)=>t+pointsMetrics(x).length3d,0),bends=study.reduce((t,x)=>t+Math.max(0,(x.points||[]).length-2),0);return `<tr><th>${k}</th><td>${num(length)} m</td><td>${bends}</td></tr>`}).join('');
+  const comparison=['A','B'].map(k=>{const all=d.variants?.[k]?.routes||[],candidates=all.filter(x=>x.kind==='candidate'),roof=all.filter(x=>!x.drawingAbsent&&Number(x.area)>0&&!candidates.some(c=>c.id===x.id+'-candidate')),study=[...candidates,...roof],length=study.reduce((t,x)=>t+pointsMetrics(x).length3d,0),bends=study.reduce((t,x)=>t+Math.max(0,(x.points||[]).length-2),0);return `<tr><th>${k}</th><td>${num(length)} m</td><td>${bends}</td></tr>`}).join('');
   const issues=(d.issues||[]).map(s=>`<li>${esc(typeof s==='string'?s:JSON.stringify(s))}</li>`).join('');
   const active=rain>0&&progress<1;
   panel.innerHTML=`<button type="button" class="rain-close" data-act="close" aria-label="Close panel">×</button><h2>Simulate rain</h2><p class="rain-note">Cloudy · automatic lights</p>
@@ -961,9 +962,9 @@ function init(api){
   <div class="rain-row"><button data-act="pause" ${active?'':'disabled'}>${paused?'Resume':'Pause'}</button><button data-act="replay" ${rain?'':'disabled'}>Replay</button><button data-rain="0" ${rain?'':'disabled'}>Stop</button></div>
   <p class="rain-note">18 s preview · illustrative flow.</p>
   <div class="rain-row"><button data-act="visible" aria-pressed="${visible}">${visible?'Pipes on':'Pipes off'}</button><button data-act="variantA" aria-pressed="${variant==='A'}">A · Main roof → RT-02</button><button data-act="variantB" aria-pressed="${variant==='B'}">B · Split roof</button></div>
-  <details><summary>Tank filling and overflow</summary><table><thead><tr><th>Tank</th><th>Assigned area / volume</th><th>Scenario</th></tr></thead><tbody>${tankRows}</tbody></table><p class="rain-note">Empty tanks · runoff 0.8 · all assigned campus roof inflows · connections unverified.</p></details>
+  <details><summary>Tank filling and overflow</summary><table><thead><tr><th>Tank</th><th>Assigned area / volume</th><th>Scenario</th></tr></thead><tbody>${tankRows}</tbody></table><p class="rain-note">Empty tanks · runoff 0.8 · roof inflows and tank totals are assumed and unverified. The Block A main-roof connections to RT-01 and RT-03, Block A veranda connection to RT-02 and Block B roof connection to RT-01 are not drawn.</p></details>
   <details><summary>Pipes and elevation profile</summary><p class="rain-warn">Levels and connections unverified.</p><p class="rain-note">A: Main roof → RT-02; Veranda → RT-01. B: main roof split; veranda destination undecided.</p>
-  ${rs.map(x=>`<button type="button" class="rain-route" data-route="${esc(x.id)}" aria-pressed="${x.id===selected}">${summary(x)}</button>`).join('')}
+  ${drawn.map(x=>`<button type="button" class="rain-route" data-route="${esc(x.id)}" aria-pressed="${x.id===selected}">${summary(x)}</button>`).join('')}
   ${r?`${profile(r)}<table><tbody><tr><th>Start / end</th><td>+${num(p[0]?.[1])} / +${num(p.at(-1)?.[1])} m</td></tr><tr><th>3D / horizontal</th><td>${num(m.length3d)} / ${num(m.horizontal)} m</td></tr><tr><th>Height difference</th><td>${num(m.drop)} m</td></tr>${segments(r)}<tr><th>Collision / gravity</th><td>${esc(r.collision===true?'Conflict detected':typeof r.collision==='string'?r.collision:'Not fully checked')} · complete connection not verified</td></tr></tbody></table><p class="rain-note">${esc(r.note||'Levels and unobstructed pipe routes must be checked on site.')}</p>`:''}
   <p class="rain-note">Concept slopes: gutter 0.25% · collector 1%.</p></details>
   <details><summary>Assumptions and option comparison</summary><table><thead><tr><th>Option</th><th>Model length</th><th>Waypoints</th></tr></thead><tbody>${comparison}</tbody></table><p class="rain-note">Illustrative flow and timing · costs unverified.</p><ul class="rain-note">${issues}</ul></details>`;
@@ -2089,6 +2090,13 @@ for (const [index,dz] of [[4,.35],[5,-.20]]) {
   group[index][0]+=dz;group[index][2]+=dz;
  }
 }
+// Shift the photographed courtyard door and its two neighbouring windows
+// 0.40 m toward the street. Moving the second window with the requested
+// window/door prevents the translated doorway from overlapping its frame.
+// Keep each opening's dimensions and the existing partition axes unchanged.
+for(const [group,index] of [[v9FacadeRegistration.windows,3],[v9FacadeRegistration.windows,4],[v9FacadeRegistration.vents,3],[v9FacadeRegistration.vents,4],[v9FacadeRegistration.doors,2],[v9FacadeRegistration.vents,7]]){
+ group[index][0]-=.40;group[index][2]-=.40;
+}
 const v9AImageToWall=[-0.020216962104079302,0.0009985761771706626,41.392300757710025,5.2609348755887414e-05,-0.017439914696903567,5.343712664820063,-4.1844518557581635e-05,5.815088212857742e-05,1.0];
 function v9AWallPoint(px,py,x=49.82){const h=v9AImageToWall,d=h[6]*px+h[7]*py+h[8];return [x,(h[3]*px+h[4]*py+h[5])/d,(h[0]*px+h[1]*py+h[2])/d]}
 function v9VisualBox(id,color,b,material=2,roof=false){const o=addBoxMesh(id,'details',color,1,...b,roof,true);o.v8Material=material;return o}
@@ -2101,10 +2109,30 @@ function v9ExistingGeometry(){
  }
  // Retain original rear/end painted structure but replace obsolete front-face strips.
  const paint=meshes.find(o=>o.id==='EX-A-PAINTED-BANDS');if(paint){const raw=[];for(let i=0;i<paint.raw.length;i+=18){const a=Array.from(paint.raw.slice(i,i+18));if(Math.max(a[0],a[6],a[12])>=50.0)raw.push(...a)}if(raw.length){const o=pushRuntimeMesh('EX-A-V9-RETAINED-REAR-END-PAINT','existing','#7eb49b',1,raw,false,true);o.v8Material=2;}}
- for(const [i,r] of [[816,134,833,307],[1218,139,1234,307],[1584,142,1597,305]].entries()){
-  const p=[v9AWallPoint(r[0],r[1],49.82),v9AWallPoint(r[2],r[1],49.82),v9AWallPoint(r[2],r[3],49.82),v9AWallPoint(r[0],r[3],49.82)];v9VisualQuad('V9-A-PHOTO-MINT-PIER-'+i,'#88b79a',p,[-1,0,0],2);
+ // Finished-school photographs show narrow, straight mint concrete bands,
+ // not skewed pixel-projected quadrilaterals. Keep the bands on the façade
+ // only and cut them around the actual registered windows, doors and vents.
+ // Their exact paint widths and positions remain visual estimates.
+ const greenClearance=[];
+ for(const [group,pad] of [[v9FacadeRegistration.windows,.045],[v9FacadeRegistration.doors,.045],[v9FacadeRegistration.vents,.010]])
+  for(const [z0,y0,z1,y1] of group)greenClearance.push([z0-pad,y0-pad,z1+pad,y1+pad]);
+ function greenBand(id,z0,z1,y0,y1,x){
+  const cuts=greenClearance.filter(r=>r[2]>z0&&r[0]<z1&&r[3]>y0&&r[1]<y1);
+  const zs=[z0,z1],ys=[y0,y1];for(const r of cuts){zs.push(Math.max(z0,r[0]),Math.min(z1,r[2]));ys.push(Math.max(y0,r[1]),Math.min(y1,r[3]));}
+  zs.sort((a,b)=>a-b);ys.sort((a,b)=>a-b);const raw=[];
+  for(let i=0;i+1<zs.length;i++)for(let j=0;j+1<ys.length;j++){
+   const a=zs[i],b=zs[i+1],c=ys[j],d=ys[j+1];if(b-a<1e-7||d-c<1e-7)continue;
+   const z=(a+b)/2,y=(c+d)/2;if(cuts.some(r=>z>r[0]&&z<r[2]&&y>r[1]&&y<r[3]))continue;
+   addQuad(raw,[x,c,a],[x,c,b],[x,d,b],[x,d,a],[-1,0,0]);
+  }
+  const o=pushRuntimeMesh(id,'details','#88b79a',1,raw,false,true);o.v8Material=2;o.v91GreenBand=true;return o;
  }
- v9VisualQuad('V9-A-PHOTO-MINT-HEADER','#88b79a',[[402,162],[1636,166],[1636,177],[402,173]].map(p=>v9AWallPoint(...p,49.83)),[-1,0,0],2);
+ // The middle line is centred on the stationary partition; the first is
+ // centred in the narrow gap between its two doors. The end line aligns
+ // with the existing end-pier continuation above the veranda.
+ for(const [i,z,width] of [[0,25.486,.12],[1,17.20,.16],[2,9.10,.16]])
+  greenBand('V9-A-PHOTO-MINT-PIER-'+i,z-width/2,z+width/2,.27,3.12,49.82);
+ greenBand('V9-A-PHOTO-MINT-HEADER',9.02,33.80,2.50,2.57,49.83);
  // The photographs show slim dark veranda supports, rather than bulky mint square columns.
  // Preserve each original post centre and level; diameter is an illustrative photo-based estimate.
  for(const block of ['A','B']){
@@ -2752,7 +2780,7 @@ function v16CorrectExistingRoofs(){
    const y1=v16RoofHeightAt(block,x)-.12;if(y1<=3.12)continue;
    upper.push(...boxRaw(x-.020,3.12,z-.095,x+.020,y1,z+.095));
   }
-  piece('UPPER-MINT-PIER-CONTINUATIONS',upper,mint);
+  piece('UPPER-MINT-PIER-CONTINUATIONS',upper,block==='A'?'#88b79a':mint);
   // End elevations WA0041/53/59/70 clearly show a mint cross frame on pale
   // brick. Fit thin painted surfaces to the existing wall faces and existing
   // mid-span; roof pitch, exact frame widths and beam levels remain estimated.
@@ -3592,7 +3620,7 @@ function drawCadOverlay(){
  if(cadTool.pivot){let p=screenPoint(cadTool.pivot);if(p&&p.z>.08){c.strokeStyle='#f6c87d';c.lineWidth=1.8;c.setLineDash([3,3]);c.beginPath();c.arc(p.x,p.y,16,0,2*Math.PI);c.stroke();c.setLineDash([]);point(cadTool.pivot,'+', '#f6c87d');}}
  if(cadTool.points.length){const a=point(cadTool.points[0],'A','#f5ca82');if(cadTool.points.length===2){const b=point(cadTool.points[1],'B','#f5ca82');if(a&&b){c.lineWidth=3;c.strokeStyle='#163a3c';c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();c.strokeStyle='#ffe2a9';c.lineWidth=1.6;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();const d=Math.hypot(...vSub(cadTool.points[1],cadTool.points[0]));const txt=d.toFixed(2)+' m';c.font='bold 13px Arial';const tx=(a.x+b.x)/2,ty=(a.y+b.y)/2-15,tw=c.measureText(txt).width+20;c.fillStyle='#112c30ed';c.strokeStyle='#e6c488';c.lineWidth=1;c.beginPath();c.roundRect(tx-tw/2,ty-12,tw,25,9);c.fill();c.stroke();c.fillStyle='#fff2cc';c.textAlign='center';c.textBaseline='middle';c.fillText(txt,tx,ty);}}}
 }
-function redrawNow(){if(!v37SceneReady)return;lastCpu=-Infinity;draw();drawCadOverlay();}
+function redrawNow(){if(!v37SceneReady)return;lastCpu=-Infinity;if(!gl&&window.HopeCpuDepth){v8LastDrawKey='';v8Wake();return;}draw();drawCadOverlay();}
 function toolPanel(name){cadTool.panel=name;
  for(const k of ['Measure','Pivot','Cut'])document.getElementById('cad'+k+'Panel').hidden=name!==k.toLowerCase();
  document.getElementById('cadMeasure').classList.toggle('active',cadTool.mode==='measure');document.getElementById('cadPivot').classList.toggle('active',cadTool.mode==='pivot');document.getElementById('cadCut').classList.toggle('active',section.enabled);document.getElementById('cadCutSettings').classList.toggle('active',name==='cut');
@@ -3652,7 +3680,7 @@ document.getElementById('cadCutOff').addEventListener('click',()=>{section.enabl
 document.getElementById('cadCloseCut').addEventListener('click',()=>{toolPanel(null)});
 cutSliderSync();toolPanel(null);
 
-function canRender(o){if(o.hopeFixtureRoom!==undefined&&o.hopeSourceSlot>=hopeSourceCount(o.hopeFixtureRoom))return false;if(o.hopeDoorOpenKey&&(!window.hopeDoorControls||!window.hopeDoorControls.isOpen(o.hopeDoorOpenKey)))return false;if(o.hopeDoorClosedKey&&window.hopeDoorControls?.isOpen(o.hopeDoorClosedKey))return false;if(o.hopeLightSpill&&(!hopeWindowPower(o)||hopeSceneDaylight>.80))return false;if(/(?:V49-[AB][123]-PENDANT-|R60-TWELVE-(?:PENDANT-CORDS|ILLUSTRATIVE-PENDANTS)|V52-B-TEACHER-(?:BARE-BULB|LIGHT-CORD|LIGHT-HOLDER))/.test(o.id))o.roof=false;if(window.hopeRainLayerVisible&&(o.v37DrainageCandidate||o.id==='R28-VERANDA-EAVES-GUTTER'))return false;if(o.v10UnverifiedPipe&&!v10PipeRoutesEnabled)return false;if(o.v9Decal&&(!gl||!v9TexturesEnabled||!v9PhotoTextures.get(o.v9Photo.key)?.ready))return false;if(o.v9Planting&&!v9PlantingEnabled)return false;
+function canRender(o){if(o.hopeRain?.proposed&&(!state.proposed||!comparePanel.hidden))return false;if(o.hopeFixtureRoom!==undefined&&o.hopeSourceSlot>=hopeSourceCount(o.hopeFixtureRoom))return false;if(o.hopeDoorOpenKey&&(!window.hopeDoorControls||!window.hopeDoorControls.isOpen(o.hopeDoorOpenKey)))return false;if(o.hopeDoorClosedKey&&window.hopeDoorControls?.isOpen(o.hopeDoorClosedKey))return false;if(o.hopeLightSpill&&(!hopeWindowPower(o)||hopeSceneDaylight>.80))return false;if(/(?:V49-[AB][123]-PENDANT-|R60-TWELVE-(?:PENDANT-CORDS|ILLUSTRATIVE-PENDANTS)|V52-B-TEACHER-(?:BARE-BULB|LIGHT-CORD|LIGHT-HOLDER))/.test(o.id))o.roof=false;if(window.hopeRainLayerVisible&&(o.v37DrainageCandidate||o.id==='R28-VERANDA-EAVES-GUTTER'))return false;if(o.v10UnverifiedPipe&&!v10PipeRoutesEnabled)return false;if(o.v9Decal&&(!gl||!v9TexturesEnabled||!v9PhotoTextures.get(o.v9Photo.key)?.ready))return false;if(o.v9Planting&&!v9PlantingEnabled)return false;
  if(o.hidden)return false;
  if(o.v13Tree&&((!v51TreeVisibility.near&&o.v51TreeNear)||(!v51TreeVisibility.faded&&state.proposed&&o.v50TreeConflictCandidate)))return false;
  if(o.photoOnly&&!state.photo)return false;
@@ -3732,42 +3760,80 @@ function hopeCpuA1ExteriorTriangle(a,k){
  return x0>=52.45&&x0<=59.55&&x1>=52.45&&x1<=59.55&&x2>=52.45&&x2<=59.55&&z0>=8.97&&z0<=9.01&&z1>=8.97&&z1<=9.01&&z2>=8.97&&z2<=9.01;
 }
 function hopeCpuCullA1OutsideFace(o,a,k,eye){return hopeCpuA1ExteriorMesh(o,eye)&&hopeCpuA1ExteriorTriangle(a,k);}
+// Opaque exterior roof sheets are fully covered by their matching grey soffit
+// for an observer inside a classroom. Avoid painter-sort bleed-through only
+// on that side; retain rooflights, fascia, steel, x-ray and exterior views.
+const hopeCpuSoffitProfiles=new WeakMap();
+function hopeCpuClassroomRoofProfile(eye){
+ if(!eye||eye[1]<=.14||state.xray)return null;
+ const block=eye[0]>52.713709&&eye[0]<58.753709&&eye[2]>9.18&&eye[2]<33.675?'A':eye[0]>15.18&&eye[0]<21.67&&eye[2]>11.825&&eye[2]<36.32?'B':null;
+ if(!block)return null;
+ const soffit=meshes.find(m=>m.id==='EX-'+block+'-ROOF-SOFFIT'&&!m.hidden&&m.raw?.length);
+ if(!soffit||!canRender(soffit)||hopeSurfaceAlpha(soffit,true)<.999)return null;
+ let p=hopeCpuSoffitProfiles.get(soffit.raw);
+ if(!p){let x0=Infinity,x1=-Infinity,y0=Infinity,y1=Infinity;const raw=soffit.raw;for(let k=0;k<raw.length;k+=6){x0=Math.min(x0,raw[k]);x1=Math.max(x1,raw[k]);}for(let k=0;k<raw.length;k+=6){if(Math.abs(raw[k]-x0)<.001)y0=Math.min(y0,raw[k+1]);if(Math.abs(raw[k]-x1)<.001)y1=Math.min(y1,raw[k+1]);}if(!Number.isFinite(y0+y1)||x1-x0<.01)return null;p={block,x0,y0,slope:(y1-y0)/(x1-x0)};hopeCpuSoffitProfiles.set(raw,p);}
+ return eye[1]<p.y0+(eye[0]-p.x0)*p.slope-.02?p:null;
+}
+function hopeCpuCullClassroomRoof(o,eye){
+ const block=o.id==='EX-A-PULT-MAIN'||o.id==='EX-A-V18-NURSERY-TRANSLUCENT-SHEET-TOP'?'A':o.id==='EX-B-PULT-MAIN'?'B':null;
+ if(!block||hopeSurfaceAlpha(o,true)<.999)return false;
+ const p=hopeCpuClassroomRoofProfile(eye);return !!p&&p.block===block;
+}
+// BSP planes put background behind the solid A1 end wall and floor, then
+// the sloped roof behind the interior steel and furniture below its underside.
+// Split draw polygons only; source buffers and GPU rendering are unchanged.
+function hopeCpuA1DepthPlane(eye){return !!eye&&eye[0]>52.713709&&eye[0]<58.753709&&eye[1]>.14&&eye[1]<4.5&&eye[2]>9.18&&eye[2]<17.095;}
+function hopeCpuSplitA1Depth(poly,axis=2,z=9.18){
+ const coord=typeof axis==='function'?axis:v=>v[axis],eps=1e-5,min=Math.min(...poly.map(coord)),max=Math.max(...poly.map(coord));
+ if(min>=z-eps&&max<=z+eps)return [{poly,bucket:1}];if(min>=z-eps)return [{poly,bucket:2}];if(max<=z+eps)return [{poly,bucket:0}];
+ function clip(greater){const out=[];for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],da=(coord(a)-z)*(greater?1:-1),db=(coord(b)-z)*(greater?1:-1),ia=da>=0,ib=db>=0;if(ia)out.push(a);if(ia!==ib){const t=da/(da-db);out.push(a.map((n,j)=>n+(b[j]-n)*t));}}return out;}
+ return [{poly:clip(false),bucket:0},{poly:clip(true),bucket:2}].filter(p=>p.poly.length>=3);
+}
 function drawCpu(){
  hopeCpuSolar=hopeSunRenderState()?{direction:v24KeyLight(),direct:hopeSolarDirect(),daylight:hopeEffectiveDaylight()}:null;
- const ratio=Math.min(renderPresets[renderQuality].dpr,1.5,devicePixelRatio||1),w=Math.max(1,Math.floor(canvas.clientWidth*ratio)),h=Math.max(1,Math.floor(canvas.clientHeight*ratio));
+ const ratio=Math.min(renderPresets[renderQuality].dpr,1,devicePixelRatio||1,Math.sqrt(600000/Math.max(1,canvas.clientWidth*canvas.clientHeight))),w=Math.max(1,Math.floor(canvas.clientWidth*ratio)),h=Math.max(1,Math.floor(canvas.clientHeight*ratio));
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
  cameraMatrix();hopeCpuEye=navEyeFromOrbit();const ctx=ctx2d;ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,screenW,screenH);v25DrawCpuSky(ctx);
- const faces=[];
+ const faces=[],hasDepthRenderer=!!window.HopeCpuDepth,a1Depth=!hasDepthRenderer&&hopeCpuA1DepthPlane(hopeCpuEye),roofDepth=!hasDepthRenderer&&hopeCpuClassroomRoofProfile(hopeCpuEye),roofCoord=roofDepth?v=>roofDepth.y0+(v[0]-roofDepth.x0)*roofDepth.slope-v[1]:null;
  for(const o of meshes){
-  if(!canRender(o))continue;
+  if(!canRender(o)||(!hasDepthRenderer&&hopeCpuCullClassroomRoof(o,hopeCpuEye)))continue;
   const a=o.raw,constructionY=hopeConstructionClipHeight(o),cullA1Outer=hopeCpuA1ExteriorMesh(o,hopeCpuEye);
   for(let k=0;k<a.length;k+=18){
-   if(cullA1Outer&&hopeCpuA1ExteriorTriangle(a,k))continue;
+   if(!hasDepthRenderer&&cullA1Outer&&hopeCpuA1ExteriorTriangle(a,k))continue;
+   if(a1Depth||roofDepth){
+    let world=[0,6,12].map(j=>[a[k+j],a[k+j+1],a[k+j+2]]);if(constructionY!==null||(section.enabled&&sectionApplies(o)))world=cutPolyWorld(world,constructionY);if(world.length<3)continue;
+    for(const endPart of a1Depth?hopeCpuSplitA1Depth(world):[{poly:world,bucket:0}])for(const floorPart of a1Depth?hopeCpuSplitA1Depth(endPart.poly,1,.13):[{poly:endPart.poly,bucket:0}])for(const part of roofDepth?hopeCpuSplitA1Depth(floorPart.poly,roofCoord,0):[{poly:floorPart.poly,bucket:0}])for(let j=1;j+1<part.poly.length;j++){
+     const tri=[part.poly[0],part.poly[j],part.poly[j+1]],center=[0,1,2].map(axis=>(tri[0][axis]+tri[1][axis]+tri[2][axis])/3),clipped=clipCpuNear(tri.map(rawCpuClip));
+     for(let m=1;m+1<clipped.length;m++){const p=clipped[0],q=clipped[m],r=clipped[m+1];if(Math.max(p.x,q.x,r.x)<-4||Math.min(p.x,q.x,r.x)>screenW+4||Math.max(p.y,q.y,r.y)<-4||Math.min(p.y,q.y,r.y)>screenH+4)continue;if(Math.abs((q.x-p.x)*(r.y-p.y)-(r.x-p.x)*(q.y-p.y))<.10)continue;faces.push([Math.max(p.z,q.z,r.z),p.x,p.y,q.x,q.y,r.x,r.y,o,a[k+3],a[k+4],a[k+5],...center,endPart.bucket*9+floorPart.bucket*3+part.bucket,p.z,q.z,r.z]);}
+    }continue;
+   }
    if(constructionY!==null||(section.enabled&&sectionApplies(o))){
     const world=cutPolyWorld([[a[k],a[k+1],a[k+2]],[a[k+6],a[k+7],a[k+8]],[a[k+12],a[k+13],a[k+14]]],constructionY);
     if(world.length<3)continue;
     const clipped=clipCpuNear(world.map(rawCpuClip));
-    for(let j=1;j+1<clipped.length;j++){let p=clipped[0],q=clipped[j],r=clipped[j+1];if(Math.abs((q.x-p.x)*(r.y-p.y)-(r.x-p.x)*(q.y-p.y))<.10)continue;faces.push([Math.max(p.z,q.z,r.z),p.x,p.y,q.x,q.y,r.x,r.y,o,a[k+3],a[k+4],a[k+5],(a[k]+a[k+6]+a[k+12])/3,(a[k+1]+a[k+7]+a[k+13])/3,(a[k+2]+a[k+8]+a[k+14])/3]);}
+    for(let j=1;j+1<clipped.length;j++){let p=clipped[0],q=clipped[j],r=clipped[j+1];if(Math.max(p.x,q.x,r.x)<-4||Math.min(p.x,q.x,r.x)>screenW+4||Math.max(p.y,q.y,r.y)<-4||Math.min(p.y,q.y,r.y)>screenH+4)continue;if(Math.abs((q.x-p.x)*(r.y-p.y)-(r.x-p.x)*(q.y-p.y))<.10)continue;faces.push([Math.max(p.z,q.z,r.z),p.x,p.y,q.x,q.y,r.x,r.y,o,a[k+3],a[k+4],a[k+5],(a[k]+a[k+6]+a[k+12])/3,(a[k+1]+a[k+7]+a[k+13])/3,(a[k+2]+a[k+8]+a[k+14])/3,0,p.z,q.z,r.z]);}
     continue;
    }
    let p0=screenPoint([a[k],a[k+1],a[k+2]]),p1=screenPoint([a[k+6],a[k+7],a[k+8]]),p2=screenPoint([a[k+12],a[k+13],a[k+14]]);
    if(!p0||!p1||!p2||p0.z<.16||p1.z<.16||p2.z<.16){
      const clipped=clipCpuNear([rawCpuClip([a[k],a[k+1],a[k+2]]),rawCpuClip([a[k+6],a[k+7],a[k+8]]),rawCpuClip([a[k+12],a[k+13],a[k+14]])]);
-     for(let j=1;j+1<clipped.length;j++){let p=clipped[0],q=clipped[j],r=clipped[j+1];if(Math.abs((q.x-p.x)*(r.y-p.y)-(r.x-p.x)*(q.y-p.y))<.1)continue;faces.push([Math.max(p.z,q.z,r.z),p.x,p.y,q.x,q.y,r.x,r.y,o,a[k+3],a[k+4],a[k+5],(a[k]+a[k+6]+a[k+12])/3,(a[k+1]+a[k+7]+a[k+13])/3,(a[k+2]+a[k+8]+a[k+14])/3])}continue;
+     for(let j=1;j+1<clipped.length;j++){let p=clipped[0],q=clipped[j],r=clipped[j+1];if(Math.max(p.x,q.x,r.x)<-4||Math.min(p.x,q.x,r.x)>screenW+4||Math.max(p.y,q.y,r.y)<-4||Math.min(p.y,q.y,r.y)>screenH+4)continue;if(Math.abs((q.x-p.x)*(r.y-p.y)-(r.x-p.x)*(q.y-p.y))<.1)continue;faces.push([Math.max(p.z,q.z,r.z),p.x,p.y,q.x,q.y,r.x,r.y,o,a[k+3],a[k+4],a[k+5],(a[k]+a[k+6]+a[k+12])/3,(a[k+1]+a[k+7]+a[k+13])/3,(a[k+2]+a[k+8]+a[k+14])/3,0,p.z,q.z,r.z])}continue;
     }
    if(Math.max(p0.x,p1.x,p2.x)<-4||Math.min(p0.x,p1.x,p2.x)>screenW+4||Math.max(p0.y,p1.y,p2.y)<-4||Math.min(p0.y,p1.y,p2.y)>screenH+4)continue;
    const area=(p1.x-p0.x)*(p2.y-p0.y)-(p2.x-p0.x)*(p1.y-p0.y);if(Math.abs(area)<.10)continue;
-   faces.push([Math.max(p0.z,p1.z,p2.z),p0.x,p0.y,p1.x,p1.y,p2.x,p2.y,o,a[k+3],a[k+4],a[k+5],(a[k]+a[k+6]+a[k+12])/3,(a[k+1]+a[k+7]+a[k+13])/3,(a[k+2]+a[k+8]+a[k+14])/3]);
+   faces.push([Math.max(p0.z,p1.z,p2.z),p0.x,p0.y,p1.x,p1.y,p2.x,p2.y,o,a[k+3],a[k+4],a[k+5],(a[k]+a[k+6]+a[k+12])/3,(a[k+1]+a[k+7]+a[k+13])/3,(a[k+2]+a[k+8]+a[k+14])/3,0,p0.z,p1.z,p2.z]);
   }
  }
- faces.sort((a,b)=>b[0]-a[0]);
- for(let f of faces){let o=f[7],alpha=hopeSurfaceAlpha(o,true);
+ faces.sort((a,b)=>(a1Depth||roofDepth?a[14]-b[14]:0)||b[0]-a[0]);
+ const depthRenderer=window.HopeCpuDepth,depthState=depthRenderer?depthRenderer.render(ctx,w,h,screenW,screenH,faces,hopeSurfaceAlpha,cpuColor):null;
+ if(!depthState)for(let f of faces){let o=f[7],alpha=hopeSurfaceAlpha(o,true);
   ctx.globalAlpha=alpha;ctx.fillStyle=cpuColor(o,f[8],f[9],f[10],f[11],f[12],f[13]);ctx.beginPath();ctx.moveTo(f[1],f[2]);ctx.lineTo(f[3],f[4]);ctx.lineTo(f[5],f[6]);ctx.closePath();ctx.fill();if(o.id.includes("-PULT-MAIN")||o.id.includes("-ROOF-SOFFIT")){ctx.lineWidth=0.9;ctx.strokeStyle=ctx.fillStyle;ctx.stroke()}
  }
- ctx.globalAlpha=1;
- for(const o of lines){if(!canRender(o))continue;ctx.strokeStyle='rgb('+o.col.map(v=>Math.floor(v*255*Math.pow(hopeEffectiveDaylight(),.45))).join(',')+')';ctx.lineWidth=o.cat==='conflict'?2.3:(o.cat==='cad'?1.0:.8);ctx.beginPath();let a=o.raw;
-  for(let k=0;k<a.length;k+=6){let segment=[[a[k],a[k+1],a[k+2]],[a[k+3],a[k+4],a[k+5]]];if(section.enabled&&sectionApplies(o))segment=cutLineWorld(...segment);if(!segment)continue;let pa=screenPoint(segment[0]),pb=screenPoint(segment[1]);if(pa&&pb){ctx.moveTo(pa.x,pa.y);ctx.lineTo(pb.x,pb.y)}}ctx.stroke();
+ ctx.globalAlpha=1;const lineImage=depthState?ctx.getImageData(0,0,w,h):null;
+ for(const o of lines){if(!canRender(o))continue;const rgb=o.col.map(v=>Math.floor(v*255*Math.pow(hopeEffectiveDaylight(),.45)));ctx.strokeStyle='rgb('+rgb.join(',')+')';ctx.lineWidth=o.cat==='conflict'?2.3:(o.cat==='cad'?1.0:.8);ctx.beginPath();let a=o.raw;
+  for(let k=0;k<a.length;k+=6){let segment=[[a[k],a[k+1],a[k+2]],[a[k+3],a[k+4],a[k+5]]];if(section.enabled&&sectionApplies(o))segment=cutLineWorld(...segment);if(!segment)continue;let pa=screenPoint(segment[0]),pb=screenPoint(segment[1]);if(pa&&pb){if(depthState)depthRenderer.line(depthState,lineImage,pa,pb,rgb,ctx.lineWidth);else{ctx.moveTo(pa.x,pa.y);ctx.lineTo(pb.x,pb.y)}}}if(!depthState)ctx.stroke();
  }
+ if(depthState)ctx.putImageData(lineImage,0,0);
  positionLabels();
  drawCadOverlay();
 }
@@ -6057,7 +6123,7 @@ function v21ResolveCamera(key,saved,draft){
 }
 function v21ApplyDefaultCamera(key){
  if(!v21CameraReviewReady||!v21CameraCorrections[key]||v15Store.getSaved(key)||v15Drafts.has(key))return false;
- const pose=v21ReviewCameraRecord(key,null);v21CameraModes.set(key,'suggested');v21CameraDisplayBaselines.set(key,v21CloneCamera(pose));
+ const original=v21CameraChoices.get(key)==='original',pose=original?v21CloneCamera(v21OriginalCameraRecords[key]):v21ReviewCameraRecord(key,null);v21CameraModes.set(key,original?'original':'suggested');v21CameraDisplayBaselines.set(key,v21CloneCamera(pose));
  v15SetPose(pose);return true;
 }
 function v21CameraDraftBaseline(key){
@@ -8653,7 +8719,7 @@ views["v32_oct26_kitchen"]={"yaw": 2.3036114285814033, "el": -0.0889598802762338
 views["v32_oct26_a_oblique"]={"yaw": -1.042721878368537, "el": -0.07662999913475012, "dist": 20.9, "t": [50.0, 3.2, 24.0], "v21StandardPhotoProjection": false};
 views["v32_oct26_b_oblique"]={"yaw": 1.0516502125483738, "el": -0.09890402751747418, "dist": 16.203703280423277, "t": [21.0, 3.2, 23.0], "v21StandardPhotoProjection": false};
 const v32DefaultPhotoBefore=setComparePhoto;
-setComparePhoto=function(key,snap=true){const result=v32DefaultPhotoBefore(key,snap);if(v32OctoberKeys.includes(key)&&snap&&!v15Store.getSaved(key)&&!v15Drafts.has(key)){const pose={...v32PhotoEvidence[key].pose,notes:"",viewState:v15Context()};v15Applying=true;try{v15SetPose(pose);v15Baselines.set(key,v15Capture(key));v21CameraDisplayBaselines.delete(key);v15Status("October 2026 · Estimated camera. Adjust and Save view to confirm.");v15Frame();}finally{v15Applying=false;}}return result;};
+setComparePhoto=function(key,snap=true){const result=v32DefaultPhotoBefore(key,snap);if(v32OctoberKeys.includes(key)&&snap&&!v21CameraCorrections[key]&&!v15Store.getSaved(key)&&!v15Drafts.has(key)){const pose={...v32PhotoEvidence[key].pose,notes:"",viewState:v15Context()};v15Applying=true;try{v15SetPose(pose);v15Baselines.set(key,v15Capture(key));v21CameraDisplayBaselines.delete(key);v15Status("October 2026 · Estimated camera. Adjust and Save view to confirm.");v15Frame();}finally{v15Applying=false;}}return result;};
 Object.assign(v8Info,{version:"V32",date:"2026-10-26",revisionReason:"Paulina and Sol October 2026 photos with estimated review cameras, source evidence and reported measurements.",october2026:{photos:17,measurementReferences:3,photographers:"Paulina and Sol",dateLabel:"October 2026",priority:"Latest supplied on-site evidence; use ahead of older photos for visible current conditions",geometryPolicy:"Footprints, tank centres, fence and site dimensions retained pending review of field endpoints and camera fit",photoEvidence:v32PhotoEvidence,measurements:v32Measurements}});
 Object.assign(window.v17PhotoArchiveInfo,{totalReferences:REFERENCE_PHOTOS.length,activeReferences:61,archivedReferences:40,october2026References:17});
 
@@ -9524,33 +9590,29 @@ box('STORAGE-ROOF','#327fa4',sx0-.35,2.75,sz0-.35,sx1+.35,2.9,sz1+.35,true);
  for(const z of [50.81,52.46]){b=box('V47-KITCHEN-FAR-WORKBENCH-LEG-'+z,'#94704f',-2.00,.02,z,-1.74,.44,z+.08);b.r28KitchenFurniture=true;}
  report.kitchen+=' Cooking vessels now lie along the photographed side wall; exact position remains estimated.';
 }
-// V47: user marked the far cooking-room opening as a doorway, not a window.
-// The position and size below are visual estimates from the October photograph.
+// Right/east kitchen wall: WA0020 and the user's correction show one window,
+// with continuous brickwork where the earlier schematic side door was drawn.
 {
  const old=meshes.filter(m=>m.id==='R28-KITCHEN-WALL-EAST'&&!m.r28Retired);
  if(old.length!==1)throw Error('V47 kitchen: expected one east wall');
- const [kx0,kz0,kx1,kz1]=K,th=.17,d0=47.40,d1=48.35,head=2.15;
+ const [kx0,kz0,kx1,kz1]=K,th=.17;
  retire(old[0]);
  const wall=(id,y0,z0,y1,z1)=>{const q=box('V47-KITCHEN-EAST-'+id,'#b1845e',kx1-th/2,y0,z0,kx1+th/2,y1,z1);q.v8Material=17;return q};
- wall('SOUTH',0,kz0,2.80,d0);wall('NORTH',0,d1,2.80,kz1);wall('ABOVE',head,d0,2.80,d1);
- const green=(id,y0,z0,y1,z1)=>box('V47-KITCHEN-EAST-DOOR-'+id,'#96c8a8',kx1-.105,y0,z0,kx1+.105,y1,z1);
- green('JAMB-1',0,d0-.09,head+.04,d0);green('JAMB-2',0,d1,head+.04,d1+.09);green('HEAD',head,d0-.09,head+.16,d1+.09);
- box('V47-KITCHEN-EAST-DOOR-LEAF','#2672a0',kx1-.035,.02,d0+.025,kx1+.035,head-.025,d1-.025);
+ wall('NORTH',0,kz0,2.80,kz1);
  box('V47-KITCHEN-EAST-BAND','#96c8a8',kx1-.095,2.18,kz0,kx1+.095,2.34,kz1);
- // Leave the black base open below the new doorway.
- for(const [a,b] of [[kz0,d0],[d1,kz1]])box('V47-KITCHEN-EAST-PLINTH-'+a,'#343b36',kx1-.105,0,a,kx1+.105,.13,b);
- report.kitchen+=' User-marked doorway replaces the former schematic east window; exact registration and dimensions unverified.';
- if(typeof v8Info!=='undefined')v8Info.v47KitchenFarDoor={source:'WA0022 and user marked screenshot 4',door:[d0,d1,0,head],status:'estimated visual registration'};
+ box('V47-KITCHEN-EAST-PLINTH','#343b36',kx1-.105,0,kz0,kx1+.105,.13,kz1);
+ report.kitchen+=' Right/east wall has one barred window and no door, matching WA0020 and the user correction.';
+ if(typeof v8Info!=='undefined')v8Info.v47KitchenEastWall={source:'WA0020 and user correction 2026-11-02',windowOnly:true,status:'Door removed; window dimensions and position remain approximate'};
 }
 
 // The garden-side kitchen photograph WA0020 shows a barred blue window on the
-// side wall. Its exact set-out and glass state are not measured. Keep the
-// previously user-identified door and cut a separate real aperture behind it.
+// side wall. Its exact set-out and glass state are not measured. Cut its single
+// aperture while keeping the rest of the right/east wall solid.
 {
  const old=meshes.find(o=>o.id==='R28-V47-KITCHEN-EAST-NORTH'&&!o.r28Retired);
  if(!old)throw Error('Kitchen side wall unavailable for photo window');
  retire(old);
- const x=K[2],t=.17,z0=48.35,z1=K[3],a=49.65,b=50.90,y0=1.02,y1=1.94;
+ const x=K[2],t=.17,z0=K[1],z1=K[3],a=49.65,b=50.90,y0=1.02,y1=1.94;
  const wall=(id,lo,hi,bot,top)=>{const q=box('V60-KITCHEN-SIDE-WINDOW-WALL-'+id,'#b1845e',x-t/2,bot,lo,x+t/2,top,hi);q.v8Material=17;return q};
  wall('BEFORE',z0,a,0,2.80);wall('AFTER',b,z1,0,2.80);
  wall('BELOW',a,b,0,y0);wall('ABOVE',a,b,y1,2.80);
@@ -9562,8 +9624,8 @@ box('STORAGE-ROOF','#327fa4',sx0-.35,2.75,sz0-.35,sx1+.35,2.9,sz1+.35,true);
  for(let i=1;i<8;i++){const z=a+(b-a)*i/8;frame('BAR-'+i,z-.012,z+.012,y0+.04,y1-.04);}
  const glass=addBoxMesh('V60-KITCHEN-SIDE-WINDOW-GLASS','existing','#2d4856',.22,x-.004,y0+.04,a+.04,x+.004,y1-.04,b-.04,false,false);
  glass.v8Material=8;glass.v12WindowGlazing=true;glass.v12WindowAssembly='V60-KITCHEN-SIDE-WINDOW';
- window.hopeV60KitchenSideWindow={source:'IMG-20261027-WA0020.jpg',status:'Barred side window is photo-visible. Exact position, size, and glazing are estimated; both side door leaf windows remain unconfirmed.'};
- if(entities.kitchenForest)entities.kitchenForest.desc+=' A blue barred side window is shown from October photo WA0020; its dimensions and position are approximate. Side-door glazing is not confirmed by the available views.';
+ window.hopeV60KitchenSideWindow={source:'IMG-20261027-WA0020.jpg',status:'One barred window and no door on the right/east wall. Exact window position, size and glazing remain estimated.'};
+ if(entities.kitchenForest)entities.kitchenForest.desc+=' The right/east wall has one blue barred window and no door, matching October photo WA0020.';
  walkBarrierCache=null;if(typeof shadowState!=='undefined')shadowState.key='';
 }
 
@@ -9733,7 +9795,7 @@ const farGarden=box('V57-FAR-GARDEN-GREEN','#83a970',10,-.15,72.9,63.2,-.115,85,
 const positions={kitchen:[(sx0+sx1)/2,3,(sz0+sz1)/2],kitchenForest:[-6.52,3,49.63],toilets:[38.83,3,39.38],gardenToilet:[52.54,3,73.47],rt01:[18.141396,2,3.677106],rt02:[49.783709,2,1.7],rt03:[55.733709,2,40.5]};
 for(const [k,p] of Object.entries(positions))if(entities[k])entities[k].pos=p;
 if(entities.kitchen){entities.kitchen.name='Former kitchen / storage room';entities.kitchen.desc='Currently unused; two rooms and three schematic door locations. 6.86 × 5.14 m reported. The roof falls from the garden side toward the street, as confirmed by the user; the gutter connects at the tank-side corner. Pitch and exact connection levels remain to be checked on site.'}
-if(entities.kitchenForest){entities.kitchenForest.name='Current kitchen and food storage';entities.kitchenForest.desc='10.10 × 8.90 m reported. October photographs show two large covered metal cooking vessels on a shared low base. Exact placement, dimensions, doors and internal layout remain provisional.'}
+if(entities.kitchenForest){entities.kitchenForest.name='Current kitchen and food storage';entities.kitchenForest.desc='10.10 × 8.90 m reported. October photographs show two large covered metal cooking vessels on a shared low base. The right/east wall has one blue barred window and no door. Exact placement, dimensions and internal layout remain provisional.'}
 if(entities.toilets)entities.toilets.desc=report.T01;if(entities.gardenToilet)entities.gardenToilet.desc=report.T02;
 const bounds={kitchen:S,kitchenForest:K,toilets:T,gardenToilet:D.building_bounds.T02_garden_toilets,rt01:[17.041396,2.577106,19.241396,4.777106],rt02:[48.683709,.6,50.883709,2.8],rt03:[54.633709,39.4,56.833709,41.6]};
 for(const [k,b] of pickFootprints)if(bounds[k]){const q=bounds[k];b.splice(0,4,q[0],q[2],q[1],q[3])}
@@ -10138,8 +10200,8 @@ for(const h of ['A45','A68']){let e=primary.find(x=>x.handle===h);if(e){
 for(const e of primary.filter(x=>x.type==='LINE')){const [x0,z0]=e.start,[x1,z1]=e.end,room=r28IRoom((x0+x1)/2,(z0+z1)/2);if(!room)continue;const raw=r28IBucket(room,'blackboard','#283c30',0);r28IBox(raw,Math.min(x0,x1),1.0,Math.min(z0,z1)-.02,Math.max(x0,x1),2.25,Math.max(z0,z1)+.02);}
 // Nursery: round tables and small chairs from CAD, four tables per room.
 for(const e of r28F.R20_NURSERY_FURN){if(e.type==='CIRCLE')r28IDisk(e,'nursery-round-table','#aa8056',.56,.60);else if(e.type==='LWPOLYLINE'){const hue=['#b74635','#c6a34b','#395f4c','#78a5a6'][parseInt(e.handle,16)%4];r28IChair(e,false,hue);}}
-// The 16 extra chairs and two mats are schematic representations of movable items in the photos.
-for(const e of r28F.R28_NURSERY_MOVABLE){const b=r28IBounds(e);if(!b)continue;if((b[2]-b[0])>1){const q=r28IRegister(e,'floor-mat',false);if(q){const raw=r28IBucket(q.room,'floor-mat','#9aa998',2);r28IBox(raw,b[0],.135,b[1],b[2],.148,b[3]);}}else r28IChair(e,false,['#b74635','#c6a34b','#395f4c','#78a5a6'][parseInt(e.handle,16)%4]);}
+// Retain the 16 movable chairs; omit the two speculative nursery floor mats.
+for(const e of r28F.R28_NURSERY_MOVABLE){const b=r28IBounds(e);if(!b||(b[2]-b[0])>1)continue;r28IChair(e,false,['#b74635','#c6a34b','#395f4c','#78a5a6'][parseInt(e.handle,16)%4]);}
 // Boards added from photographed Baby/Middle views; Baby board is on the photographed low-z end wall. Exact dimensions remain estimated.
 for(const e of r28InteriorData.nursery_boards){if(e.type!=='LINE')continue;const [x0,z0]=e.start,[x1,z1]=e.end,room=r28IRoom((x0+x1)/2,(z0+z1)/2);if(!room)continue;const raw=r28IBucket(room,'blackboard','#283c30',0);r28IBox(raw,Math.min(x0,x1),1,Math.min(z0,z1)-.02,Math.max(x0,x1),2.25,Math.max(z0,z1)+.02);}
 // Photo-informed special items P1 cabinet, P2 chair, P3 round table and chairs.
@@ -11999,13 +12061,16 @@ v33SyncPlanning();
  }
  for(const [key,b] of Object.entries(buildings)){
   const paint=[],skirt=[];let faces=0;
-  for(const id of [b.wall,b.part]){
+  // V21 replaced Block A's rear wall after its openings were registered.
+  // Include that actual wall surface so A1/A2 receive the same interior finish.
+  for(const id of [b.wall,b.part,...(key==='A'?['EX-A-V21-REAR-CLASSROOM-WALL']:[])]){
    const o=meshes.find(m=>m.id===id&&!m.hidden&&m.raw);if(!o)continue;
    const remaining=[];let changed=0;
    for(let i=0;i+17<o.raw.length;i+=18){
     const tri=[Array.from(o.raw.slice(i,i+6)),Array.from(o.raw.slice(i+6,i+12)),Array.from(o.raw.slice(i+12,i+18))];
     const same=(axis,n)=>tri.every(v=>Math.abs(v[axis]-n)<.006);let norm=null;
     if(id===b.wall){if(same(0,b.x0))norm=[1,0,0];else if(same(0,b.x1))norm=[-1,0,0];else if(same(2,b.z0))norm=[0,0,1];else if(same(2,b.z1))norm=[0,0,-1];}
+    else if(id==='EX-A-V21-REAR-CLASSROOM-WALL'){if(same(0,b.x1))norm=[-1,0,0];}
     else for(const [z,sign] of b.partitions)if(same(2,z)){norm=[0,0,sign];break;}
     if(!norm){remaining.push(...o.raw.slice(i,i+18));continue;}
     // A3 already has photo-derived plaster and skirting; keep that exact
@@ -12061,8 +12126,10 @@ v33SyncPlanning();
  // existing roof slope and all openings by clipping the actual roof triangles.
  // A previous small A3 patch is incorporated rather than overlaid on the roof.
  const sourceIds=['EX-A-PULT-MAIN','EX-A-ROOF-SOFFIT','EX-A-V18-NURSERY-TRANSLUCENT-SHEET-TOP','EX-A-V18-NURSERY-TRANSLUCENT-SHEET-UNDERSIDE'];
- // The translucent sheets run across the room, as in Cyril’s marked comparison.
- const zRanges=[[12.50,13.90],[20.69,22.09],[28.87,30.27]],x0=50.16+d,x1=55.93+d;
+ // Baby/Middle and the older Top doorway photos put the sheet above the
+ // image-left rear window, toward each room's high-Z end. Preserve the
+ // previously reviewed 1.40 m width and X length; only translate the set-out.
+ const zRanges=[[15.00,16.40],[23.19,24.59],[31.37,32.77]],x0=50.16+d,x1=55.93+d;
  for(const o of [...meshes]){
   if(o.hidden||!o.raw||!sourceIds.includes(o.id))continue;
   let current=Array.from(o.raw),glass=[];
@@ -12091,6 +12158,7 @@ v33SyncPlanning();
   }
  }
  notes.roof.sheets=zRanges.map(([z0,z1])=>({x0,x1,z0,z1,estimated:true}));
+ notes.roof.positionReview={sources:['oct26_a_baby','oct26_a_middle','nursery76','nursery78'],translationAlongBuilding_m:2.50,basis:'Photo-derived near-left rear-window alignment; width and roof slope preserved',limits:'Position estimated from corresponding windows; exact roof-sheet set-out remains unmeasured.'};
  // Two teacher desks in the October Baby/Middle photos. Exact locations are
  // indicative. Both lie away from the currently modelled door openings and
  // R28 furniture footprints; they remain controlled by the Furniture toggle.
@@ -13045,7 +13113,7 @@ v42RecoveryReady=true;v27SyncPhotoFlow();
    addQuad(brick,[b.x0,low,outer],[b.x1,low,outer],[b.x1,h1,outer],[b.x0,h0,outer],[0,0,sign]);
    addQuad(green,[b.x1,low,inner],[b.x0,low,inner],[b.x0,h0,inner],[b.x1,h1,inner],[0,0,-sign]);
    const outside=pushRuntimeMesh('V56-'+b.id+'-END-INFILL-'+name,'existing','#b89470',1,brick,false,false);outside.v8Material=17;outside.v56ExteriorEndInfill=true;
-   const inside=pushRuntimeMesh('V56-'+b.id+'-END-INTERIOR-'+name,'existing','#9bcaa7',1,green,false,false);inside.v8Material=2;inside.v56ExteriorEndInfill=true;
+   const inside=pushRuntimeMesh('V56-'+b.id+'-END-INTERIOR-'+name,'existing','#8ab58e',1,green,false,false);inside.v8Material=2;inside.v56ExteriorEndInfill=true;
   }
  }
  // The two short T-01 ends stop at 2.65 m while the mono-pitch roof rises
@@ -13294,7 +13362,6 @@ v42RecoveryReady=true;v27SyncPhotoFlow();
  }
  for(const side of ['L','R'])add('kitchen-double-'+side,matched(new RegExp('^R28-V36-KITCHEN-DOOR-'+side+'-(?:LOW|POST-|TOP|BAR-)')));
  add('kitchen-west',matched(/^R28-KITCHEN-LEFT-DOOR$/));
- add('kitchen-east',matched(/^R28-V47-KITCHEN-EAST-DOOR-LEAF$/));
  add('storage-front',matched(/^V49-STORAGE-DOOR-(?:LOWER|UPRIGHT-|HEAD|BAR-)/));
  const back=matched(/^R28-STORAGE-DOOR$/);back.forEach((o,i)=>add('storage-rear-'+i,[o]));
  for(const id of ['D80','D83','D86']){
@@ -13420,7 +13487,7 @@ var v37SceneReady=true;
   if(running&&!raf)raf=requestAnimationFrame(animate);
  }
  window.HopeRainUI.init({
-  setVisible(on){visible=!!on;window.hopeRainLayerVisible=visible;if(visible){if(window.hopePlanningOptions.getState().selected==='existing')window.hopePlanningOptions.setOption('B');state.tanks=true;const input=document.getElementById('lTanks');if(input)input.checked=true;}model.setVisible(visible);updateAnimation();redrawNow();},
+  setVisible(on){visible=!!on;window.hopeRainLayerVisible=visible;if(visible){if(comparePanel.hidden&&window.hopePlanningOptions.getState().selected==='existing')window.hopePlanningOptions.setOption('B');state.tanks=true;const input=document.getElementById('lTanks');if(input)input.checked=true;}model.setVisible(visible);updateAnimation();redrawNow();},
   setVariant(k){model.setVariant(k);if(rain){progress=0;elapsedMs=0;model.setProgress(0);window.HopeRainUI.updateProgress?.(0);updateAnimation();}redrawNow();},
   setRain(mm){rain=mm;progress=0;elapsedMs=0;paused=false;model.setRainAmount(mm);model.setProgress(0);window.HopeRainUI.updateProgress?.(0);updateAnimation();redrawNow();},
   setPaused(on){paused=!!on;updateAnimation();redrawNow();},
@@ -13504,7 +13571,7 @@ var v37SceneReady=true;
  #hopeSimulationTools{display:contents}#hopeSimulationTools[hidden]{display:none!important}
  #hopeRainPanel .rain-close,#hopeLightPanel .lightClose{position:sticky!important;top:0!important;right:auto!important;float:right;z-index:3;background:#f9fcf8;min-width:42px;min-height:42px}
  @media(max-width:700px){
-  #hopeSimulationTools{display:flex;position:fixed;top:var(--hope-sim-top,156px);right:max(10px,env(safe-area-inset-right));gap:6px;z-index:46;pointer-events:none}
+  #hopeSimulationTools{display:flex;position:fixed;top:var(--hope-sim-top,172px);right:max(10px,env(safe-area-inset-right));gap:6px;z-index:46;pointer-events:none}
   #hopeSimulationTools #hopeRainButton,#hopeSimulationTools #hopeLightButton{position:static!important;inset:auto!important;margin:0;padding:8px 11px;min-height:44px;font-size:12px;pointer-events:auto}
   #hopeRainPanel button,#hopeLightPanel button{min-height:44px}
   #hopeRainPanel,#hopeLightPanel{right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));top:auto;width:calc(100vw - 16px - env(safe-area-inset-left) - env(safe-area-inset-right));max-height:70dvh;scroll-padding-top:48px;-webkit-overflow-scrolling:touch}
@@ -13526,7 +13593,7 @@ var v37SceneReady=true;
    if(!el||el.hidden)continue;const css=getComputedStyle(el);if(css.display==='none'||css.visibility==='hidden')continue;
    const rect=el.getBoundingClientRect();if(Number.isFinite(rect.bottom))bottom=Math.max(bottom,rect.bottom);
   }
-  dock.style.setProperty('--hope-sim-top',Math.ceil(bottom+8)+'px');
+  dock.style.setProperty('--hope-sim-top',Math.ceil(bottom+24)+'px');
  }
  // Capture Escape before the scene handler: closing a preview must not also exit Walk/Fly.
  window.addEventListener('keydown',event=>{if(event.key==='Escape'&&panels().some(([p])=>p&&!p.hidden)){event.preventDefault();event.stopImmediatePropagation();closePanels(true);}},true);
@@ -13953,7 +14020,7 @@ function hopeWindowPower(o){
  function notify(){const s=get();for(const fn of subscribers){try{fn(s)}catch(e){console.warn('Construction listener failed',e)}}return s;}
  function redraw(){refreshPhysicalRain();walkBarrierCache=null;shadowState.key='';v8LastDrawKey='';redrawNow();v8Wake();return notify();}
  function stopMovement(){nav.keys.clear();nav.velocity=[0,0,0];nav.vertical=0;resetStick();resetLookStick();resetWalkJump();drag=null;}
- function capture(){return {state:copy(state),section:copy(section),cam:copy(cam),dest:copy(dest),activeCameraKey,active,savedOrbit:copy(savedOrbit),nav:{mode:nav.mode,eye:[...nav.eye],speed:nav.speed},lastWalkSpeed,lastFlySpeed,fov:v15LensFov,roll:v15LensRoll,only:v8Only,planningChoice:v33PlanningChoice,special:{furniture:copy(v14FurnitureView),overviewRoofs:copy(v17FurnitureReviewRoofs),kitchen:copy(v26KitchenReviewState),teacher:copy(v31TeacherReviewState),toilet:copy(v26ToiletReviewPrior)},priorCompareState:copy(priorCompareState),v8CompareStage:copy(v8CompareStage),v15PreCompare:copy(v15PreCompare),standard:v21StandardPresetActive,editing:v15Editing,tools:v21ToolsExpanded,key:currentPhoto,compareOpen:!comparePanel.hidden,rootClass:root.className,workspace:root.dataset.panel,notes:document.getElementById('v15Notes').value,overlay:document.getElementById('v15OverlayEnabled').checked,opacity:document.getElementById('v15OverlayOpacity').value};}
+ function capture(){window.hopeCameraFitBridge?.restore();return {state:copy(state),section:copy(section),cam:copy(cam),dest:copy(dest),activeCameraKey,active,savedOrbit:copy(savedOrbit),nav:{mode:nav.mode,eye:[...nav.eye],speed:nav.speed},lastWalkSpeed,lastFlySpeed,fov:v15LensFov,roll:v15LensRoll,only:v8Only,planningChoice:v33PlanningChoice,special:{furniture:copy(v14FurnitureView),overviewRoofs:copy(v17FurnitureReviewRoofs),kitchen:copy(v26KitchenReviewState),teacher:copy(v31TeacherReviewState),toilet:copy(v26ToiletReviewPrior)},priorCompareState:copy(priorCompareState),v8CompareStage:copy(v8CompareStage),v15PreCompare:copy(v15PreCompare),standard:v21StandardPresetActive,editing:v15Editing,tools:v21ToolsExpanded,key:currentPhoto,compareOpen:!comparePanel.hidden,rootClass:root.className,workspace:root.dataset.panel,notes:document.getElementById('v15Notes').value,overlay:document.getElementById('v15OverlayEnabled').checked,opacity:document.getElementById('v15OverlayOpacity').value};}
  function stage(){if(!v33PlanningBuilt||!v33PlanVariants.B?.r28Built)v33PlanningBuild();v33PlanningChoice='B';state.existing=true;state.proposed=true;state.roof=true;state.roofNew=true;state.furniture=true;v8Only=false;section.enabled=false;document.getElementById('lExisting').checked=true;document.getElementById('lProposed').checked=true;v15SyncLayers();syncCompare();v33SyncPlanning();}
  function setCamera(key){
   if(!enabled)return get();const preset={aerial:{yaw:-2.31,el:.83,dist:42,t:[36.475,1.5,7.1]},front:{yaw:.02,el:.25,dist:29,t:[36.475,1.7,8.1]},side:{yaw:-Math.PI/2,el:.28,dist:30,t:[36.475,1.7,6.8]},interior:{yaw:.05,el:.02,dist:4,t:[30.0,1.65,4.5]}}[key];if(!preset)return get();cameraPreset=key;stopMovement();setNavigationMode('orbit');cam=copy(preset);dest=null;savedOrbit=null;setActiveView('');v15LensFov=46;v15LensRoll=0;v21StandardPresetActive=false;updateNavReadout(true);return redraw();
@@ -14030,7 +14097,7 @@ const hopeSimulationPeople=(()=>{
  function redraw(){walkBarrierCache=null;shadowState.key='';v8LastDrawKey='';redrawNow();v8Wake();return get();}
  function notify(){return get()}
  function get(){return {open:enabled,gpu:!!gl}}
- function capture(){return {state:copy(state),section:copy(section),cam:copy(cam),dest:copy(dest),activeCameraKey,active,savedOrbit:copy(savedOrbit),nav:{mode:nav.mode,eye:[...nav.eye],speed:nav.speed},lastWalkSpeed,lastFlySpeed,fov:v15LensFov,roll:v15LensRoll,only:v8Only,planningChoice:v33PlanningChoice,special:{furniture:copy(v14FurnitureView),overviewRoofs:copy(v17FurnitureReviewRoofs),kitchen:copy(v26KitchenReviewState),teacher:copy(v31TeacherReviewState),toilet:copy(v26ToiletReviewPrior)},priorCompareState:copy(priorCompareState),v8CompareStage:copy(v8CompareStage),v15PreCompare:copy(v15PreCompare),standard:v21StandardPresetActive,editing:v15Editing,tools:v21ToolsExpanded,key:currentPhoto,compareOpen:!comparePanel.hidden,rootClass:root.className,workspace:root.dataset.panel,notes:document.getElementById('v15Notes').value,overlay:document.getElementById('v15OverlayEnabled').checked,opacity:document.getElementById('v15OverlayOpacity').value};}
+ function capture(){window.hopeCameraFitBridge?.restore();return {state:copy(state),section:copy(section),cam:copy(cam),dest:copy(dest),activeCameraKey,active,savedOrbit:copy(savedOrbit),nav:{mode:nav.mode,eye:[...nav.eye],speed:nav.speed},lastWalkSpeed,lastFlySpeed,fov:v15LensFov,roll:v15LensRoll,only:v8Only,planningChoice:v33PlanningChoice,special:{furniture:copy(v14FurnitureView),overviewRoofs:copy(v17FurnitureReviewRoofs),kitchen:copy(v26KitchenReviewState),teacher:copy(v31TeacherReviewState),toilet:copy(v26ToiletReviewPrior)},priorCompareState:copy(priorCompareState),v8CompareStage:copy(v8CompareStage),v15PreCompare:copy(v15PreCompare),standard:v21StandardPresetActive,editing:v15Editing,tools:v21ToolsExpanded,key:currentPhoto,compareOpen:!comparePanel.hidden,rootClass:root.className,workspace:root.dataset.panel,notes:document.getElementById('v15Notes').value,overlay:document.getElementById('v15OverlayEnabled').checked,opacity:document.getElementById('v15OverlayOpacity').value};}
  function stage(){if(!v33PlanningBuilt||!v33PlanVariants.B?.r28Built)v33PlanningBuild();v33PlanningChoice='B';state.existing=true;state.proposed=true;state.roof=true;state.roofNew=true;state.furniture=true;v8Only=false;section.enabled=false;document.getElementById('lExisting').checked=true;document.getElementById('lProposed').checked=true;v15SyncLayers();syncCompare();v33SyncPlanning();}
  function close(){
   if(!enabled||transitioning)return get();transitioning=true;enabled=false;
@@ -14080,7 +14147,7 @@ const hopeSimulationPeople=(()=>{
  function get(){return {open:enabled,priorPhotoOpen:!!prior?.compareOpen,gpu:!!gl}}
  function redraw(){walkBarrierCache=null;shadowState.key='';v8LastDrawKey='';redrawNow();v8Wake();return get()}
  function notify(){return get()}
- function capture(){return {state:copy(state),section:copy(section),cam:copy(cam),dest:copy(dest),activeCameraKey,active,savedOrbit:copy(savedOrbit),nav:{mode:nav.mode,eye:[...nav.eye],speed:nav.speed},lastWalkSpeed,lastFlySpeed,fov:v15LensFov,roll:v15LensRoll,only:v8Only,planningChoice:v33PlanningChoice,special:{furniture:copy(v14FurnitureView),overviewRoofs:copy(v17FurnitureReviewRoofs),kitchen:copy(v26KitchenReviewState),teacher:copy(v31TeacherReviewState),toilet:copy(v26ToiletReviewPrior)},priorCompareState:copy(priorCompareState),v8CompareStage:copy(v8CompareStage),v15PreCompare:copy(v15PreCompare),standard:v21StandardPresetActive,editing:v15Editing,tools:v21ToolsExpanded,key:currentPhoto,compareOpen:!comparePanel.hidden,rootClass:root.className,workspace:root.dataset.panel,notes:document.getElementById('v15Notes').value,overlay:document.getElementById('v15OverlayEnabled').checked,opacity:document.getElementById('v15OverlayOpacity').value};}
+ function capture(){window.hopeCameraFitBridge?.restore();return {state:copy(state),section:copy(section),cam:copy(cam),dest:copy(dest),activeCameraKey,active,savedOrbit:copy(savedOrbit),nav:{mode:nav.mode,eye:[...nav.eye],speed:nav.speed},lastWalkSpeed,lastFlySpeed,fov:v15LensFov,roll:v15LensRoll,only:v8Only,planningChoice:v33PlanningChoice,special:{furniture:copy(v14FurnitureView),overviewRoofs:copy(v17FurnitureReviewRoofs),kitchen:copy(v26KitchenReviewState),teacher:copy(v31TeacherReviewState),toilet:copy(v26ToiletReviewPrior)},priorCompareState:copy(priorCompareState),v8CompareStage:copy(v8CompareStage),v15PreCompare:copy(v15PreCompare),standard:v21StandardPresetActive,editing:v15Editing,tools:v21ToolsExpanded,key:currentPhoto,compareOpen:!comparePanel.hidden,rootClass:root.className,workspace:root.dataset.panel,notes:document.getElementById('v15Notes').value,overlay:document.getElementById('v15OverlayEnabled').checked,opacity:document.getElementById('v15OverlayOpacity').value};}
  function stage(){if(!v33PlanningBuilt||!v33PlanVariants.B?.r28Built)v33PlanningBuild();v33PlanningChoice='B';state.existing=true;state.proposed=true;state.roof=true;state.roofNew=true;state.furniture=true;v8Only=false;section.enabled=false;document.getElementById('lExisting').checked=true;document.getElementById('lProposed').checked=true;v15SyncLayers();syncCompare();v33SyncPlanning();}
  function close(){
   if(!enabled||transitioning)return get();transitioning=true;enabled=false;
@@ -14109,18 +14176,18 @@ const hopeSimulationPeople=(()=>{
 
 // Model-volume extraction and optional schematic ventilation presentation.
 (function installAirflowScene(){
- const copy=v=>v==null?v:JSON.parse(JSON.stringify(v));let enabled=false,transitioning=false,prior=null,marker=null,roomIndex=0,cutaway=true,activeBuilding='new',doorPrior=null;const openingMarkers=[],sashMeshes=[],openGlazing=new Set();
+ const copy=v=>v==null?v:JSON.parse(JSON.stringify(v));let enabled=false,transitioning=false,prior=null,marker=null,roomIndex=0,cutaway=true,activeBuilding='new',doorPrior=null,selectedOpenings=[[],[]];const openingMarkers=[],sashMeshes=[],openGlazing=new Set();
  const before=canRender;canRender=function(o){if(enabled&&(openGlazing.has(o.id)||openGlazing.has(o.hopeWindowSashGroup)))return false;if(o.hopeAirflow)return enabled&&before(o);if(enabled&&cutaway&&o.roof){if((activeBuilding==='new'&&o.v33PlanVariant==='B')||(activeBuilding==='A'&&o.cat==='existing'&&o.id.startsWith('EX-A'))||(activeBuilding==='B'&&o.cat==='existing'&&o.id.startsWith('EX-B')))return false;}return before(o)};
  function stopMovement(){nav.keys.clear();nav.velocity=[0,0,0];nav.vertical=0;resetStick();resetLookStick();resetWalkJump();drag=null;}
  function get(){return {open:enabled,priorPhotoOpen:!!prior?.compareOpen,gpu:!!gl,cutaway,roomIndex}}
  function redraw(){walkBarrierCache=null;shadowState.key='';v8LastDrawKey='';redrawNow();v8Wake();return get()}
  function notify(){return get()}
- function capture(){return {state:copy(state),section:copy(section),cam:copy(cam),dest:copy(dest),activeCameraKey,active,savedOrbit:copy(savedOrbit),nav:{mode:nav.mode,eye:[...nav.eye],speed:nav.speed},lastWalkSpeed,lastFlySpeed,fov:v15LensFov,roll:v15LensRoll,only:v8Only,planningChoice:v33PlanningChoice,special:{furniture:copy(v14FurnitureView),overviewRoofs:copy(v17FurnitureReviewRoofs),kitchen:copy(v26KitchenReviewState),teacher:copy(v31TeacherReviewState),toilet:copy(v26ToiletReviewPrior)},priorCompareState:copy(priorCompareState),v8CompareStage:copy(v8CompareStage),v15PreCompare:copy(v15PreCompare),standard:v21StandardPresetActive,editing:v15Editing,tools:v21ToolsExpanded,key:currentPhoto,compareOpen:!comparePanel.hidden,rootClass:root.className,workspace:root.dataset.panel,notes:document.getElementById('v15Notes').value,overlay:document.getElementById('v15OverlayEnabled').checked,opacity:document.getElementById('v15OverlayOpacity').value};}
+ function capture(){window.hopeCameraFitBridge?.restore();return {state:copy(state),section:copy(section),cam:copy(cam),dest:copy(dest),activeCameraKey,active,savedOrbit:copy(savedOrbit),nav:{mode:nav.mode,eye:[...nav.eye],speed:nav.speed},lastWalkSpeed,lastFlySpeed,fov:v15LensFov,roll:v15LensRoll,only:v8Only,planningChoice:v33PlanningChoice,special:{furniture:copy(v14FurnitureView),overviewRoofs:copy(v17FurnitureReviewRoofs),kitchen:copy(v26KitchenReviewState),teacher:copy(v31TeacherReviewState),toilet:copy(v26ToiletReviewPrior)},priorCompareState:copy(priorCompareState),v8CompareStage:copy(v8CompareStage),v15PreCompare:copy(v15PreCompare),standard:v21StandardPresetActive,editing:v15Editing,tools:v21ToolsExpanded,key:currentPhoto,compareOpen:!comparePanel.hidden,rootClass:root.className,workspace:root.dataset.panel,notes:document.getElementById('v15Notes').value,overlay:document.getElementById('v15OverlayEnabled').checked,opacity:document.getElementById('v15OverlayOpacity').value};}
  function stage(){if(!v33PlanningBuilt||!v33PlanVariants.B?.r28Built)v33PlanningBuild();v33PlanningChoice='B';state.existing=true;state.proposed=true;state.roof=true;state.roofNew=true;state.furniture=true;v8Only=false;section.enabled=false;document.getElementById('lExisting').checked=true;document.getElementById('lProposed').checked=true;v15SyncLayers();syncCompare();v33SyncPlanning();}
  function close(){
   if(!enabled||transitioning)return get();transitioning=true;enabled=false;
   try{
-   const p=prior;prior=null;openGlazing.clear();if(doorPrior){for(const [key,want] of Object.entries(doorPrior)){if(window.hopeDoorControls.isOpen(key)!==want){const target=meshes.find(o=>o.hopeDoorKey===key);if(target)window.hopeDoorControls.toggleFromObject(target);}}doorPrior=null;}if(p){
+   const p=prior;prior=null;openGlazing.clear();selectedOpenings=[[],[]];flowCache=null;if(doorPrior){for(const [key,want] of Object.entries(doorPrior)){if(window.hopeDoorControls.isOpen(key)!==want){const target=meshes.find(o=>o.hopeDoorKey===key);if(target)window.hopeDoorControls.toggleFromObject(target);}}doorPrior=null;}if(p){
     if(p.compareOpen)setComparePhoto(p.key,false);Object.assign(state,p.state);Object.assign(section,p.section);setNavigationMode(p.nav.mode,false);nav.eye=[...p.nav.eye];nav.speed=p.nav.speed;lastWalkSpeed=p.lastWalkSpeed;lastFlySpeed=p.lastFlySpeed;cam=copy(p.cam);dest=copy(p.dest);savedOrbit=copy(p.savedOrbit);setActiveView(p.activeCameraKey);if(p.active)select(p.active);
     v15LensFov=p.fov;v15LensRoll=p.roll;v8Only=p.only;v33PlanningChoice=p.planningChoice;v14FurnitureView=copy(p.special.furniture);v17FurnitureReviewRoofs=copy(p.special.overviewRoofs);v26KitchenReviewState=copy(p.special.kitchen);v31TeacherReviewState=copy(p.special.teacher);v26ToiletReviewPrior=copy(p.special.toilet);priorCompareState=copy(p.priorCompareState);v8CompareStage=copy(p.v8CompareStage);v15PreCompare=copy(p.v15PreCompare);v21StandardPresetActive=p.standard;v15Editing=p.editing;v21ToolsExpanded=p.tools;currentPhoto=p.key;comparePanel.hidden=!p.compareOpen;root.className=p.rootClass;root.dataset.panel=p.workspace;
     document.getElementById('v15Notes').value=p.notes;document.getElementById('v15OverlayEnabled').checked=p.overlay;document.getElementById('v15OverlayOpacity').value=p.opacity;document.getElementById('v15Editor').hidden=!p.editing;document.getElementById('v15AdjustCamera').setAttribute('aria-expanded',String(p.editing));v15SyncLayers();document.getElementById('lExisting').checked=state.existing;document.getElementById('lProposed').checked=state.proposed;syncCompare();v33SyncPlanning();if(p.compareOpen)v15Frame();else document.getElementById('v15PhotoOverlay').hidden=true;
@@ -14141,24 +14208,53 @@ const hopeSimulationPeople=(()=>{
  // The existing classroom bounds and roof profiles are the same estimated geometry used by the model.
  for(const base of v31ClassroomRoomUses){const {id,building,x0,x1,z0,z1,floorY}=base,area=(x1-x0)*(z1-z0),meanHeight=(v16RoofHeightAt(building,x0)+v16RoofHeightAt(building,x1))/2-floorY;rooms.push({id,building,x0,x1,z0,z1,area,meanHeight,floorY,volume:area*meanHeight,windows:[]});}
  return {rooms,source:'Current room wall-face bounds, floor top and modelled single-pitch roof plane; gross air volume, framing not deducted; not surveyed'};}
- function selectRoom(index){roomIndex=Math.max(0,Math.min(data().rooms.length-1,Math.round(Number(index)||0)));if(!enabled)return get();const r=data().rooms[roomIndex];activeBuilding=r.building;stopMovement();setNavigationMode('orbit');cam={yaw:-2.6,el:.92,dist:17,t:[(r.x0+r.x1)/2,1.4,(r.z0+r.z1)/2]};dest=null;savedOrbit=null;return redraw();}
+ function selectRoom(index){roomIndex=Math.max(0,Math.min(data().rooms.length-1,Math.round(Number(index)||0)));if(!enabled)return get();const r=data().rooms[roomIndex];activeBuilding=r.building;stopMovement();setNavigationMode('orbit');cam={yaw:-2.6,el:1.13,dist:17,t:[(r.x0+r.x1)/2,1.4,(r.z0+r.z1)/2]};dest=null;savedOrbit=null;return redraw();}
  function open(){if(enabled)return get();prior=capture();doorPrior=window.hopeDoorControls.getState();enabled=true;stopV8Tour();stopMovement();if(!comparePanel.hidden)closeCompare();stage();root.dataset.panel='explore';root.classList.remove('comparing','v15-photo-frame','v15-editing','v15-compact');return selectRoom(roomIndex);}
  function paths(reverse=false){const r=data().rooms[roomIndex];if(r.building!=='new'){return [.3,.7].map(f=>{const z=r.z0+(r.z1-r.z0)*f,y=r.floorY+Math.min(2.6,r.meanHeight*.75),a=[(r.building==='A'?r.x1+.25:r.x0-.25),y,z],b=[(r.building==='A'?r.x0-.25:r.x1+.25),y,z];return reverse?[b,a]:[a,b];});}const rear=r.windows.filter(w=>w.face==='rear'),front=r.windows.filter(w=>w.face!=='rear');return rear.map((w,i)=>{const f=front[i];if(!f)return null;const a=[(w.x[0]+w.x[1])/2,2.625,r.z0-.30],b=[(f.x[0]+f.x[1])/2,2.625,r.z1+.30];return reverse?[b,a]:[a,b];}).filter(Boolean);}
  // Continuous illustrative air paths also include the permanently open door-top vents.
  function doorVentPaths(reverse=false){const r=data().rooms[roomIndex],lightRoom=roomIndex<3?roomIndex+6:roomIndex-3,doors=(window.hopeWindowLightPreview?.windows||[]).filter(q=>q.room===lightRoom&&q.door);const court=q=>q.axis==='z'?q.aperture.plane>(r.z0+r.z1)/2:(r.building==='A'?q.aperture.plane<(r.x0+r.x1)/2:q.aperture.plane>(r.x0+r.x1)/2),back=doors.find(q=>!court(q)),front=doors.find(court);if(!back||!front)return [];const y=r.building==='new'?2.625:r.building==='A'?2.85:2.685,point=q=>{const mid=(q.aperture.lo+q.aperture.hi)/2;return q.axis==='z'?[mid,y,q.aperture.plane+q.side*.3]:[q.aperture.plane+q.side*.3,y,mid];},a=point(back),b=point(front);return [reverse?[b,a]:[a,b]];}
- function paint(seconds,ach,reverse,visible=true){if(!marker){marker=pushRuntimeMesh('HOPE-AIRFLOW-SCHEMATIC','details','#45b9d2',1,[],false,false);marker.hopeAirflow=true;}const raw=[];if(visible&&ach>0)for(const [lane,[a,b]]of [...paths(reverse),...doorVentPaths(reverse)].entries())for(let k=0;k<10;k++){const t=(k/10+seconds*.12+lane*.07)%1,x=a[0]+(b[0]-a[0])*t,z=a[2]+(b[2]-a[2])*t;const y=a[1]+(b[1]-a[1])*t;raw.push(...boxRaw(x-.045,y-.045,z-.045,x+.045,y+.045,z+.045));}
- marker.raw=new Float32Array(raw);marker.n=raw.length/6;delete marker.v8Bounds;delete marker.pickBounds;if(gl&&marker.buf){gl.bindBuffer(gl.ARRAY_BUFFER,marker.buf);gl.bufferData(gl.ARRAY_BUFFER,marker.raw,gl.DYNAMIC_DRAW);}v8LastDrawKey='';v8Wake();}
+ // These are conceptual traces, not calculated air velocities or streamlines.
+ // A single exposed facade gets short local in/out loops; across-room links
+ // appear only when the user has opened something on both sides.
+ function openingFlowPaths(reverse=false){
+  const [back,front]=selectedOpenings,at=(q,along,height,offset)=>{const a=q.aperture,p=a.plane+(q.side||1)*offset,v=a.lo+(a.hi-a.lo)*along,y=a.bottom+(a.top-a.bottom)*height;return q.axis==='z'?[v,y,p]:[p,y,v];};
+  let flows=[];
+  if(back.length&&front.length){for(let i=0;i<Math.max(back.length,front.length);i++){const a=back[i%back.length],b=front[i%front.length];flows.push({kind:'cross',points:[at(a,.5,.55,.12),at(a,.5,.55,-.25),at(b,.5,.55,-.25),at(b,.5,.55,.12)]});}}
+  else for(const q of [...back,...front])flows.push({kind:'local',points:[at(q,.3,.35,.12),at(q,.3,.35,-1.5),at(q,.7,.7,-1.5),at(q,.7,.7,.12)]});
+  if(reverse)flows=flows.map(f=>({...f,points:f.points.slice().reverse()}));return flows;
+ }
+ // Smooth Bezier traces with arc-length sampling keep markers moving evenly.
+ // Trails and cone tips remain directional when the CO2 playback is paused.
+ const flowMeshes=[];let flowRevision=0,flowCache=null;
+ function smoothFlows(reverse){
+  const key=roomIndex+':'+flowRevision+':'+reverse;if(flowCache?.key===key)return flowCache.flows;
+  const flows=openingFlowPaths(reverse).map(flow=>{const control=flow.points,points=[],lengths=[0];
+   for(let i=0;i<=36;i++){const t=i/36,u=1-t,p=control[0].map((v,k)=>u*u*u*v+3*u*u*t*control[1][k]+3*u*t*t*control[2][k]+t*t*t*control[3][k]);points.push(p);if(i)lengths.push(lengths[i-1]+Math.hypot(...v17VecSub(p,points[i-1])));}
+   const length=lengths.at(-1),at=f=>{const d=Math.max(0,Math.min(1,f))*length;let i=1;while(i<lengths.length-1&&lengths[i]<d)i++;const t=(d-lengths[i-1])/(lengths[i]-lengths[i-1]||1);return points[i-1].map((v,k)=>v+(points[i][k]-v)*t);};
+   return {kind:flow.kind,points,length,at};});flowCache={key,flows};return flows;
+ }
+ function arrowHead(p,direction,length=.27,radius=.105){const axis=v17VecUnit(direction),base=v17VecSub(p,v17VecScale(axis,length)),u=v17VecUnit(v17Cross(axis,Math.abs(axis[1])>.9?[1,0,0]:[0,1,0])),v=v17Cross(axis,u),raw=[];
+  for(let i=0;i<6;i++){const ring=t=>v17VecAdd(base,v17VecScale(v17VecAdd(v17VecScale(u,Math.cos(t)),v17VecScale(v,Math.sin(t))),radius)),a=ring(i*Math.PI/3),b=ring((i+1)*Math.PI/3),n=v17VecUnit(v17Cross(v17VecSub(a,p),v17VecSub(b,p)));for(const q of [p,a,b])raw.push(...q,...n);}return raw;
+ }
+ function updateFlowMesh(i,raw){let mesh=flowMeshes[i];if(!mesh){const spec=[['HOPE-AIRFLOW-SCHEMATIC','#32aabe',1],['HOPE-AIRFLOW-OUTGOING','#e7a35e',1],['HOPE-AIRFLOW-GUIDES','#7da5a3',.28]][i];mesh=pushRuntimeMesh(spec[0],'details',spec[1],spec[2],[],false,false);mesh.hopeAirflow=true;flowMeshes[i]=mesh;if(i===0)marker=mesh;}
+  mesh.raw=new Float32Array(raw);mesh.n=raw.length/6;delete mesh.v8Bounds;delete mesh.pickBounds;if(gl&&mesh.buf){gl.bindBuffer(gl.ARRAY_BUFFER,mesh.buf);gl.bufferData(gl.ARRAY_BUFFER,mesh.raw,gl.DYNAMIC_DRAW);}
+ }
+ function paint(seconds,ach,reverse,visible=true){const raw=[[],[],[]];if(visible&&ach>0)for(const [lane,flow]of smoothFlows(reverse).entries()){
+   raw[2].push(...v17TubeRaw(flow.points,.012,4));const count=flow.kind==='local'?3:5;
+   for(let k=0;k<count;k++){const t=(k/count+seconds*.12+lane*.07)%1,tail=Math.max(0,t-Math.min(.18,.65/flow.length)),pts=Array.from({length:5},(_,i)=>flow.at(tail+(t-tail)*i/4)),head=flow.at(t),before=flow.at(Math.max(0,t-.015)),ahead=flow.at(Math.min(1,t+.015)),target=raw[t<.5?0:1];
+    if(t-tail>.001)target.push(...v17TubeRaw(pts,.042,5));target.push(...arrowHead(head,v17VecSub(ahead,before)));}
+  }for(let i=0;i<3;i++)updateFlowMesh(i,raw[i]);v8LastDrawKey='';v8Wake();}
  // Runtime-only swung sash previews at the registered apertures. Source geometry is preserved.
- function setOpeningIndicators(selection){if(!enabled||!selection)return;const r=data().rooms[roomIndex],lightRoom=roomIndex<3?roomIndex+6:roomIndex-3,all=(window.hopeWindowLightPreview?.windows||[]).filter(q=>q.room===lightRoom),raw=[[],[]],sash=[[],[]];openGlazing.clear();
+ function setOpeningIndicators(selection){if(!enabled||!selection)return;const r=data().rooms[roomIndex],lightRoom=roomIndex<3?roomIndex+6:roomIndex-3,all=(window.hopeWindowLightPreview?.windows||[]).filter(q=>q.room===lightRoom),raw=[[],[]],sash=[[],[]];openGlazing.clear();selectedOpenings=[[],[]];flowRevision++;
  const court=q=>q.axis==='z'?q.aperture.plane>(r.z0+r.z1)/2:(r.building==='A'?q.aperture.plane<(r.x0+r.x1)/2:q.aperture.plane>(r.x0+r.x1)/2);
- function mark(q,on){if(!q)return;const v=q.aperture,along=(v.lo+v.hi)/2,y=v.top+.13;for(const side of [-1,1]){const x=q.axis==='x'?v.plane+side*.13:along,z=q.axis==='x'?along:v.plane+side*.13;raw[on?1:0].push(...boxRaw(x-.13,y-.13,z-.13,x+.13,y+.13,z+.13));}}
+ function mark(q,on){if(!q)return;const v=q.aperture,t=on?.028:.014;for(const side of [-1,1]){const plane=v.plane+side*.06,put=(lo,y0,hi,y1)=>raw[on?1:0].push(...(q.axis==='z'?boxRaw(lo,y0,plane-t,hi,y1,plane+t):boxRaw(plane-t,y0,lo,plane+t,y1,hi)));put(v.lo-t,v.bottom-t,v.lo+t,v.top+t);put(v.hi-t,v.bottom-t,v.hi+t,v.top+t);put(v.lo,v.bottom-t,v.hi,v.bottom+t);put(v.lo,v.top-t,v.hi,v.top+t);}}
  function swungLeaf(q){const v=q.aperture,dir=-(q.side||1),theta=Math.PI/3,c=Math.cos(theta),sn=Math.sin(theta),t=.016,e=.035,boxes=q.axis==='z'?[boxRaw(v.lo,v.bottom,v.plane-t,v.hi,v.top,v.plane+t),boxRaw(v.lo,v.bottom,v.plane-.03,v.lo+e,v.top,v.plane+.03),boxRaw(v.hi-e,v.bottom,v.plane-.03,v.hi,v.top,v.plane+.03),boxRaw(v.lo,v.bottom,v.plane-.03,v.hi,v.bottom+e,v.plane+.03),boxRaw(v.lo,v.top-e,v.plane-.03,v.hi,v.top,v.plane+.03)]:[boxRaw(v.plane-t,v.bottom,v.lo,v.plane+t,v.top,v.hi),boxRaw(v.plane-.03,v.bottom,v.lo,v.plane+.03,v.top,v.lo+e),boxRaw(v.plane-.03,v.bottom,v.hi-e,v.plane+.03,v.top,v.hi),boxRaw(v.plane-.03,v.bottom,v.lo,v.plane+.03,v.bottom+e,v.hi),boxRaw(v.plane-.03,v.top-e,v.lo,v.plane+.03,v.top,v.hi)];
   boxes.forEach((box,k)=>{for(let i=0;i<box.length;i+=6){const x=box[i],z=box[i+2],nx=box[i+3],nz=box[i+5];if(q.axis==='z'){const along=x-v.lo,depth=z-v.plane;box[i]=v.lo+along*c-dir*depth*sn;box[i+2]=v.plane+dir*along*sn+depth*c;box[i+3]=nx*c-dir*nz*sn;box[i+5]=dir*nx*sn+nz*c;}else{const along=z-v.lo,depth=x-v.plane;box[i+2]=v.lo+along*c-dir*depth*sn;box[i]=v.plane+dir*along*sn+depth*c;box[i+5]=nz*c-dir*nx*sn;box[i+3]=dir*nz*sn+nx*c;}}sash[k?1:0].push(...box);});}
  function swung(q){const a=q.aperture,w=(a.hi-a.lo)/3;for(let leaf=0;leaf<3;leaf++)swungLeaf({...q,aperture:{...a,lo:a.lo+leaf*w+.012,hi:a.lo+(leaf+1)*w-.012}});}
- for(let side=0;side<2;side++){const list=all.filter(q=>!q.door&&!q.closedDoorKey&&Number(court(q))===side).sort((a,b)=>a.aperture.lo-b.aperture.lo);for(let j=0;j<2;j++){const q=list[j],on=!!selection.windows[2*side+j];mark(q,on);if(q&&on){openGlazing.add(q.id);swung(q);}}const door=all.find(q=>q.door&&Number(court(q))===side),on=!!selection.doors[side];mark(door,on);if(door?.doorKey&&window.hopeDoorControls.isOpen(door.doorKey)!==on){const target=meshes.find(o=>o.hopeDoorKey===door.doorKey);if(target)window.hopeDoorControls.toggleFromObject(target);}}
+ for(let side=0;side<2;side++){const list=all.filter(q=>!q.door&&!q.closedDoorKey&&Number(court(q))===side).sort((a,b)=>a.aperture.lo-b.aperture.lo);for(let j=0;j<2;j++){const q=list[j],on=!!selection.windows[2*side+j];mark(q,on);if(q&&on){selectedOpenings[side].push(q);openGlazing.add(q.id);swung(q);}}const door=all.find(q=>q.door&&Number(court(q))===side),on=!!selection.doors[side];mark(door,on);if(door&&on)selectedOpenings[side].push(door);if(door?.doorKey&&window.hopeDoorControls.isOpen(door.doorKey)!==on){const target=meshes.find(o=>o.hopeDoorKey===door.doorKey);if(target)window.hopeDoorControls.toggleFromObject(target);}}
  for(let i=0;i<2;i++){let mesh=sashMeshes[i];if(!mesh){mesh=pushRuntimeMesh('HOPE-AIRFLOW-SWUNG-SASH-'+i,'details',i?'#215b9a':'#7295a1',i?1:.28,[],false,false);mesh.hopeAirflow=true;mesh.v8Material=i?9:8;sashMeshes[i]=mesh;}mesh.raw=new Float32Array(sash[i]);mesh.n=sash[i].length/6;delete mesh.v8Bounds;delete mesh.pickBounds;if(gl&&mesh.buf){gl.bindBuffer(gl.ARRAY_BUFFER,mesh.buf);gl.bufferData(gl.ARRAY_BUFFER,mesh.raw,gl.DYNAMIC_DRAW);}}
- for(let i=0;i<2;i++){let mesh=openingMarkers[i];if(!mesh){mesh=pushRuntimeMesh('HOPE-AIRFLOW-OPENING-'+i,'details',i?'#19ae74':'#cf6a47',1,[],false,false);mesh.hopeAirflow=true;openingMarkers[i]=mesh;}mesh.raw=new Float32Array(raw[i]);mesh.n=raw[i].length/6;delete mesh.v8Bounds;delete mesh.pickBounds;if(gl&&mesh.buf){gl.bindBuffer(gl.ARRAY_BUFFER,mesh.buf);gl.bufferData(gl.ARRAY_BUFFER,mesh.raw,gl.DYNAMIC_DRAW);}}v8LastDrawKey='';v8Wake();}
- window.hopeAirflowScene={get,open,close,data,selectRoom,paths,doorVentPaths,paint,setOpeningIndicators,setCutaway(value){cutaway=!!value;if(enabled)return redraw();return get();}};
+ for(let i=0;i<2;i++){let mesh=openingMarkers[i];if(!mesh){mesh=pushRuntimeMesh('HOPE-AIRFLOW-OPENING-'+i,'details',i?'#3ab79c':'#9caea9',i?.9:.45,[],false,false);mesh.hopeAirflow=true;openingMarkers[i]=mesh;}mesh.raw=new Float32Array(raw[i]);mesh.n=raw[i].length/6;delete mesh.v8Bounds;delete mesh.pickBounds;if(gl&&mesh.buf){gl.bindBuffer(gl.ARRAY_BUFFER,mesh.buf);gl.bufferData(gl.ARRAY_BUFFER,mesh.raw,gl.DYNAMIC_DRAW);}}v8LastDrawKey='';v8Wake();}
+ window.hopeAirflowScene={get,open,close,data,selectRoom,paths,doorVentPaths,openingFlowPaths,smoothFlows,paint,setOpeningIndicators,setCutaway(value){cutaway=!!value;if(enabled)return redraw();return get();}};
 })();
 
 // Optional project-scope explorer. Highlights never alter source meshes.
@@ -14169,7 +14265,7 @@ const hopeSimulationPeople=(()=>{
  function get(){return {open:enabled,priorPhotoOpen:!!prior?.compareOpen,cutaway,count,topic,item}}
  function redraw(){walkBarrierCache=null;shadowState.key='';v8LastDrawKey='';redrawNow();v8Wake();return get()}
  function notify(){return get()}
- function capture(){return {state:copy(state),section:copy(section),cam:copy(cam),dest:copy(dest),activeCameraKey,active,savedOrbit:copy(savedOrbit),nav:{mode:nav.mode,eye:[...nav.eye],speed:nav.speed},lastWalkSpeed,lastFlySpeed,fov:v15LensFov,roll:v15LensRoll,only:v8Only,planningChoice:v33PlanningChoice,special:{furniture:copy(v14FurnitureView),overviewRoofs:copy(v17FurnitureReviewRoofs),kitchen:copy(v26KitchenReviewState),teacher:copy(v31TeacherReviewState),toilet:copy(v26ToiletReviewPrior)},priorCompareState:copy(priorCompareState),v8CompareStage:copy(v8CompareStage),v15PreCompare:copy(v15PreCompare),standard:v21StandardPresetActive,editing:v15Editing,tools:v21ToolsExpanded,key:currentPhoto,compareOpen:!comparePanel.hidden,rootClass:root.className,workspace:root.dataset.panel,notes:document.getElementById('v15Notes').value,overlay:document.getElementById('v15OverlayEnabled').checked,opacity:document.getElementById('v15OverlayOpacity').value};}
+ function capture(){window.hopeCameraFitBridge?.restore();return {state:copy(state),section:copy(section),cam:copy(cam),dest:copy(dest),activeCameraKey,active,savedOrbit:copy(savedOrbit),nav:{mode:nav.mode,eye:[...nav.eye],speed:nav.speed},lastWalkSpeed,lastFlySpeed,fov:v15LensFov,roll:v15LensRoll,only:v8Only,planningChoice:v33PlanningChoice,special:{furniture:copy(v14FurnitureView),overviewRoofs:copy(v17FurnitureReviewRoofs),kitchen:copy(v26KitchenReviewState),teacher:copy(v31TeacherReviewState),toilet:copy(v26ToiletReviewPrior)},priorCompareState:copy(priorCompareState),v8CompareStage:copy(v8CompareStage),v15PreCompare:copy(v15PreCompare),standard:v21StandardPresetActive,editing:v15Editing,tools:v21ToolsExpanded,key:currentPhoto,compareOpen:!comparePanel.hidden,rootClass:root.className,workspace:root.dataset.panel,notes:document.getElementById('v15Notes').value,overlay:document.getElementById('v15OverlayEnabled').checked,opacity:document.getElementById('v15OverlayOpacity').value};}
  function stage(){if(!v33PlanningBuilt||!v33PlanVariants.B?.r28Built)v33PlanningBuild();v33PlanningChoice='B';state.existing=true;state.proposed=true;state.roof=true;state.roofNew=true;state.furniture=true;v8Only=false;section.enabled=false;document.getElementById('lExisting').checked=true;document.getElementById('lProposed').checked=true;v15SyncLayers();syncCompare();v33SyncPlanning();}
  function close(){
   if(!enabled||transitioning)return get();transitioning=true;enabled=false;
@@ -14262,7 +14358,7 @@ const hopeSimulationPeople=(()=>{
    if(prior)removed++;else kept.push(...a.slice(i,i+18));
   }
   if(!removed)throw Error('A3 front finish geometry differs');
-  v18NurseryUpdate(o,kept);delete o.pickBounds;
+  v18NurseryUpdate(o,kept);delete o.pickBounds;o.photoOnly=false;
  }
  for(const id of ['EX-A-V21-NURSERY-REAR-INNER-MINT','EX-A-V21-NURSERY-REAR-INNER-SKIRT']){
   const o=meshes.find(m=>m.id===id&&!m.hidden&&m.raw);if(!o)throw Error('A3 rear finish unavailable');o.hidden=true;
@@ -14271,12 +14367,95 @@ const hopeSimulationPeople=(()=>{
  walkBarrierCache=null;shadowState.key='';
 }
 
+// Complete the room-side green finish above the 3.18 m base wall. These
+// retained upper wall meshes are exterior-only sheets; leave their brick
+// triangles intact and derive matching inside faces from their actual outline.
+{
+ const made=[];
+ const rows=[
+  ['A','EX-A-V9-OFFICE-CORRECTED-UPPER-WALL',52.52970903264467,52.71370903264467,1,9.18,25.455,'FRONT'],
+  ['A','EX-A-V9-OFFICE-CORRECTED-UPPER-WALL',58.93770903264467,58.75370903264467,-1,9.18,25.455,'REAR'],
+  ['B','EX-B-HIGH-WALL-TRAPEZOIDS',14.996,15.18,1,11.825,36.32,'FRONT'],
+  ['B','EX-B-HIGH-WALL-TRAPEZOIDS',21.854,21.67,-1,11.825,36.32,'REAR']
+ ];
+ for(const [key,id,outer,inner,normal,z0,z1,side] of rows){
+  const source=meshes.find(o=>o.id===id&&!o.hidden&&o.raw);if(!source)throw Error('Classroom upper wall unavailable');
+  const raw=[];
+  for(let i=0;i+17<source.raw.length;i+=18){
+   const tri=[0,6,12].map(j=>Array.from(source.raw.slice(i+j,i+j+6)));
+   if(tri.some(v=>Math.abs(v[0]-outer)>.003))continue;
+   const cut=v18NurseryPartition(tri,[[2,z0,true],[2,z1,false],[1,3.18,true]]).inside;
+   if(cut.length<3)continue;
+   const poly=cut.map(v=>[inner,v[1],v[2],normal,0,0]);
+   for(let j=1;j+1<poly.length;j++){
+    const t=[poly[0],poly[j],poly[j+1]],cross=(t[1][1]-t[0][1])*(t[2][2]-t[0][2])-(t[1][2]-t[0][2])*(t[2][1]-t[0][1]);
+    if(Math.abs(cross)<1e-10)continue;if(cross*normal<0)[t[1],t[2]]=[t[2],t[1]];
+    for(const v of t)raw.push(...v);
+   }
+  }
+  if(!raw.length)throw Error('Classroom upper wall outline differs');
+  const panel=pushRuntimeMesh('EX-'+key+'-CLASSROOM-UPPER-INTERIOR-'+side,'existing','#8ab58e',1,raw,false,false);
+  panel.v8Material=2;panel.v14Building=key;panel.v36PhotoInterior=true;made.push(panel.id);
+ }
+ window.hopeClassroomUpperInteriorRepair={meshes:made,source:'Existing upper wall silhouettes; green interior finish follows Baby/Middle/Primary classroom photographs',note:'Exterior brick sheets, roof outline and aperture geometry retained.'};
+}
+
 // Refresh physical rain interception after all final geometry/retirement passes.
 window.HopeRainModel?.refreshWeather?.();
 redrawNow();v8Wake();
 
 
+
+// Camera-fit preview owns only a temporary display pose. Saved records and
+// existing drafts are restored before changing photo or leaving Photos.
+(function installCameraFitBridge(){
+ const clone=v=>v==null?v:JSON.parse(JSON.stringify(v)),listeners=new Set();let preview=null,stamp='',notifying=false,recovery=null;
+ function stateNow(){const key=currentPhoto,meta=v15PhotoMeta[key];return {photoKey:key,open:!comparePanel.hidden,pose:clone(v15Capture()),points:clone(v25CornerRecord().points),aspect:meta.aspect,standard:v21UsesStandardPhotoProjection(),pilot:window.hopePhotoFitPilots?.[key]?.photoSha256===meta.sha256?window.hopePhotoFitPilots[key]:null,previewing:!!preview};}
+ function notify(force=false){if(notifying)return;const next=JSON.stringify([currentPhoto,comparePanel.hidden,v25CornerRecord().points,!!preview,preview?[v15Eye(),cam.yaw,cam.el,cam.dist,v15LensFov,v15LensRoll]:null]);if(!force&&next===stamp)return;stamp=next;notifying=true;try{for(const fn of listeners)fn();}finally{notifying=false;}}
+ function restore(){if(!preview)return false;const p=preview;preview=null;if(p.key===currentPhoto){const applying=v15Applying;v15Applying=true;try{v15SetPose(p.pose);v15Frame();}finally{v15Applying=applying;}if(p.draft)v15Drafts.set(p.key,clone(p.draft));else v15Drafts.delete(p.key);v27SyncPhotoFlow();}notify(true);return true;}
+ function previewPose(candidate){if(comparePanel.hidden||preview||v25CornerState.marking||v25CornerState.pending)throw Error('Finish marking corners before previewing.');
+  for(const key of ['yaw','el','dist','fovDeg','rollDeg'])if(!Number.isFinite(candidate[key]))throw Error('Invalid candidate camera.');if(!Array.isArray(candidate.eye)||candidate.eye.length!==3||!candidate.eye.every(Number.isFinite))throw Error('Invalid candidate eye.');if(candidate.eye.some(v=>Math.abs(v)>1000)||candidate.fovDeg<20||candidate.fovDeg>120||Math.abs(candidate.el)>1.45||candidate.dist<=.12||candidate.dist>1500||Math.abs(candidate.rollDeg)>180)throw Error('Candidate camera is outside review limits.');
+  const base=v15Capture();preview={key:currentPhoto,pose:clone(base),draft:clone(v15Drafts.get(currentPhoto))};const pose={...base,eye:[...candidate.eye]};for(const key of ['yaw','el','dist','fovDeg','rollDeg'])pose[key]=candidate[key];const applying=v15Applying;v15Applying=true;try{v15SetPose(pose);v15Frame();v27SyncPhotoFlow();}catch(e){restore();throw e;}finally{v15Applying=applying;}notify(true);return true;
+ }
+ function keep(){if(!preview)return false;const key=currentPhoto;preview=null;v27EnablePhotoEditing();v15RememberDraft();v15Status('Fitted camera kept as an unsaved adjustment. Review before Save & Next.');v27SyncPhotoFlow();notify(true);return true;}
+ function validReviewPose(p){return p&&Array.isArray(p.eye)&&p.eye.length===3&&p.eye.every(v=>Number.isFinite(v)&&Math.abs(v)<=1000)&&['yaw','el','dist','fovDeg','rollDeg'].every(k=>Number.isFinite(p[k]))&&p.fovDeg>=20&&p.fovDeg<=120&&Math.abs(p.el)<=1.45&&p.dist>.12&&p.dist<=1500&&Math.abs(p.rollDeg)<=180;}
+ function registerReviewed(pilots){
+  let count=0;
+  for(const [key,pilot]of Object.entries(pilots||{})){
+   const meta=v15PhotoMeta[key];if(pilot?.reviewed!==true||!meta||pilot.photoSha256!==meta.sha256||!validReviewPose(pilot.candidatePose))continue;
+   const source=pilot.originalRecord;if(!source||source.photoKey!==key||source.photoSha256!==meta.sha256)continue;
+   let original;try{const baseline=createV15CalibrationStore({photoMeta:{...v15PhotoMeta,[key]:{...meta,title:source.photoTitle}},embedded:{...v15Embedded,views:[clone(source)],deleted:[]},storage:null});original=v33WorldCamera(baseline.getSaved(key),key);}catch(e){continue;}if(!original)continue;
+   const pose=Object.fromEntries(['eye','yaw','el','dist','fovDeg','rollDeg'].map(k=>[k,clone(pilot.candidatePose[k])]));
+   v21OriginalCameraRecords[key]=clone(original);v21CameraCorrections[key]={photoKey:key,preset:'reviewed-'+key,pose,reason:pilot.notes||'Reviewed camera fit. Remaining differences may be model geometry.'};count++;
+  }
+  return count;
+ }
+ const rememberBefore=v15RememberDraft;v15RememberDraft=function(...args){if(preview&&preview.key===currentPhoto)return;return rememberBefore(...args);};
+ const selectBefore=setComparePhoto;setComparePhoto=function(...args){restore();const result=selectBefore(...args);notify(true);return result;};
+ const closeBefore=closeCompare;closeCompare=function(...args){restore();const result=closeBefore(...args);notify(true);return result;};
+ const saveBefore=v15SaveCurrent;v15SaveCurrent=function(...args){if(preview)keep();return saveBefore(...args);};
+ const applyBefore=v15Apply;v15Apply=function(...args){restore();return applyBefore(...args);};
+ const resetBefore=v15Reset;v15Reset=function(...args){restore();return resetBefore(...args);};
+ Object.assign(v15CalibrationAPI,{apply:v15Apply,reset:v15Reset,saveCurrent:v15SaveCurrent});
+ const showBefore=v21ShowCamera;v21ShowCamera=function(...args){restore();return showBefore(...args);};
+ Object.assign(window.v21CameraReviewAPI,{showOriginal:(key=currentPhoto)=>v21ShowCamera(key,'original'),showSuggested:(key=currentPhoto)=>v21ShowCamera(key,'suggested')});
+ const syncBefore=v25SyncPhotoMatch;v25SyncPhotoMatch=function(...args){const result=syncBefore(...args);if(preview)document.getElementById('v25CameraMatchStatus').textContent='Camera: temporary fitted preview. Your saved view is unchanged.';notify();return result;};
+ const flowBefore=v27SyncPhotoFlow;v27SyncPhotoFlow=function(...args){const result=flowBefore(...args),mode=v21CameraStatus(currentPhoto)?.mode;if(preview)document.getElementById('v27SaveState').textContent='Preview only';else if(window.hopePhotoFitPilots?.[currentPhoto]?.reviewed===true&&['suggested','original'].includes(mode))document.getElementById('v27SaveState').textContent=mode==='suggested'?'Reviewed alignment':'Original camera';return result;};
+ document.getElementById('closeCompare')?.addEventListener('click',()=>restore(),true);
+ for(const id of ['compareCamera','v15ResetView','v15ImportButton','v25ImportCorners','v21ShowSuggestedCamera','v21ShowOriginalCamera'])document.getElementById(id)?.addEventListener('click',()=>restore(),true);
+ for(const api of [window.hopePhotoAdjust,v15CalibrationAPI,window.hopePhotoMatch])if(api?.importJson){const before=api.importJson;api.importJson=function(...args){restore();return before(...args);};}
+ window.hopeCameraFitBridge={state:stateNow,preview:previewPose,restore,keep,registerReviewed,subscribe(fn){listeners.add(fn);return()=>listeners.delete(fn);},backup(){recovery={...v15Store.exportObject(),photoFitRecovery:{createdAt:new Date().toISOString(),drafts:[...v15Drafts.entries()].map(([key,pose])=>({key,pose:clone(pose)})),corners:v25CornerExport(),current:clone(preview?.pose||v15Capture())}};v15Download(JSON.stringify(recovery,null,2),'HOPE_Photo_Recovery_'+Date.now()+'.json','application/json');return true;},getRecovery:()=>clone(recovery)};
+})();
+
+window.hopePhotoCorrectionScene={meshes,pushRuntimeMesh,addQuad,boxRaw,v17TubeRaw,state,entities,refresh(){walkBarrierCache=null;if(typeof shadowState!=='undefined')shadowState.key='';v8LastDrawKey='';v8Wake();}};
 })();</script>
+<script src="assets/hope-cpu-depth.js"></script>
+<script src="assets/hope-photo-building-details.js"></script>
+<script src="assets/hope-photo-landscape.js"></script>
+<script src="assets/hope-photo-camera-fit.js"></script>
+<script src="assets/hope-photo-fit-pilots.js"></script>
+<script src="assets/hope-photo-camera-reviewed.js"></script>
+<script src="assets/hope-photo-camera-fit-ui.js"></script>
 <script src="assets/hope-geo-reference.js"></script>
 <script src="assets/hope-solar-math.js"></script>
 <script src="assets/hope-sun-simulation.js"></script>

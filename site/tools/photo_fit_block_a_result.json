@@ -1,0 +1,710 @@
+{
+  "points": [
+    {
+      "label": "W0 upper-left",
+      "world": [
+        52.508708,
+        2.3684921265,
+        33.1005554199
+      ],
+      "photo": [
+        0.174375,
+        0.5583333333333333
+      ],
+      "pixels": [
+        279,
+        670
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W0 upper-right",
+      "world": [
+        52.508708,
+        2.3684921265,
+        30.9115829468
+      ],
+      "photo": [
+        0.219375,
+        0.5583333333333333
+      ],
+      "pixels": [
+        351,
+        670
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W0 lower-left",
+      "world": [
+        52.508708,
+        0.9921767116,
+        33.1005554199
+      ],
+      "photo": [
+        0.174375,
+        0.5883333333333334
+      ],
+      "pixels": [
+        279,
+        706
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W0 lower-right",
+      "world": [
+        52.508708,
+        0.9921767116,
+        30.9115829468
+      ],
+      "photo": [
+        0.219375,
+        0.5883333333333334
+      ],
+      "pixels": [
+        351,
+        706
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W2 upper-left",
+      "world": [
+        52.508708,
+        2.4097619057,
+        23.4834747314
+      ],
+      "photo": [
+        0.36625,
+        0.5575
+      ],
+      "pixels": [
+        586,
+        669
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W2 upper-right",
+      "world": [
+        52.508708,
+        2.4097619057,
+        21.3646202087
+      ],
+      "photo": [
+        0.39875,
+        0.5575
+      ],
+      "pixels": [
+        638,
+        669
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W2 lower-left",
+      "world": [
+        52.508708,
+        0.985490799,
+        23.4834747314
+      ],
+      "photo": [
+        0.36625,
+        0.5841666666666666
+      ],
+      "pixels": [
+        586,
+        701
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W2 lower-right",
+      "world": [
+        52.508708,
+        0.985490799,
+        21.3646202087
+      ],
+      "photo": [
+        0.39875,
+        0.5841666666666666
+      ],
+      "pixels": [
+        638,
+        701
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W5 upper-left",
+      "world": [
+        52.508708,
+        2.4968438148,
+        12.6481285095
+      ],
+      "photo": [
+        0.569375,
+        0.5566666666666666
+      ],
+      "pixels": [
+        911,
+        668
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W5 upper-right",
+      "world": [
+        52.508708,
+        2.4968438148,
+        10.3224000931
+      ],
+      "photo": [
+        0.5975,
+        0.5566666666666666
+      ],
+      "pixels": [
+        956,
+        668
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W5 lower-left",
+      "world": [
+        52.508708,
+        1.091448307,
+        12.6481285095
+      ],
+      "photo": [
+        0.569375,
+        0.5833333333333334
+      ],
+      "pixels": [
+        911,
+        700
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W5 lower-right",
+      "world": [
+        52.508708,
+        1.091448307,
+        10.3224000931
+      ],
+      "photo": [
+        0.5975,
+        0.5833333333333334
+      ],
+      "pixels": [
+        956,
+        700
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "Veranda front roof left tip",
+      "world": [
+        49.133709,
+        2.91,
+        34.01
+      ],
+      "photo": [
+        0.12375,
+        0.5366666666666666
+      ],
+      "pixels": [
+        198,
+        644
+      ],
+      "pixelUncertainty": 7,
+      "weight": 0.35,
+      "evidence": "Medium-certainty silhouette, potentially affected by gutter overhang/model estimate. Use as depth assistance only; reject if inconsistent."
+    },
+    {
+      "label": "Veranda front roof right tip",
+      "world": [
+        49.133709,
+        2.91,
+        8.55
+      ],
+      "photo": [
+        0.6325,
+        0.5416666666666666
+      ],
+      "pixels": [
+        1012,
+        650
+      ],
+      "pixelUncertainty": 7,
+      "weight": 0.35,
+      "evidence": "Medium-certainty silhouette, potentially affected by gutter overhang/model estimate. Use as depth assistance only; reject if inconsistent."
+    }
+  ],
+  "holdout": [
+    {
+      "label": "W1 upper-left",
+      "world": [
+        52.508708,
+        2.3797898293,
+        29.5219459534
+      ],
+      "photo": [
+        0.250625,
+        0.5583333333333333
+      ],
+      "pixels": [
+        401,
+        670
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W1 lower-right",
+      "world": [
+        52.508708,
+        0.9920070767,
+        27.3147754669
+      ],
+      "photo": [
+        0.291875,
+        0.5875
+      ],
+      "pixels": [
+        467,
+        705
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W3 upper-left",
+      "world": [
+        52.508708,
+        2.4177491665,
+        19.7527828217
+      ],
+      "photo": [
+        0.4275,
+        0.5575
+      ],
+      "pixels": [
+        684,
+        669
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W3 lower-right",
+      "world": [
+        52.508708,
+        1.0375201702,
+        17.6997776031
+      ],
+      "photo": [
+        0.4625,
+        0.5833333333333334
+      ],
+      "pixels": [
+        740,
+        700
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W4 upper-left",
+      "world": [
+        52.508708,
+        2.4723289013,
+        15.7091302872
+      ],
+      "photo": [
+        0.50875,
+        0.5575
+      ],
+      "pixels": [
+        814,
+        669
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    },
+    {
+      "label": "W4 lower-right",
+      "world": [
+        52.508708,
+        1.0771260262,
+        13.5304193497
+      ],
+      "photo": [
+        0.540625,
+        0.5833333333333334
+      ],
+      "pixels": [
+        865,
+        700
+      ],
+      "pixelUncertainty": 4,
+      "weight": 1,
+      "evidence": "Visual correspondence, source photo, glazing edges approximate; model aperture dimensions are estimates."
+    }
+  ],
+  "candidatePose": {
+    "eye": [
+      29.523567705243355,
+      1.2289557269189453,
+      17.959593471390075
+    ],
+    "yaw": -1.4883588450773542,
+    "el": -0.15128041932532474,
+    "dist": 11.710649790945443,
+    "fovDeg": 85,
+    "rollDeg": -0.16041613382309886
+  },
+  "notes": "First Block A trial. Image corner marks are visual estimates; roof-tip correspondence is less certain. Camera position and field of view remain approximate.",
+  "photoSha256": "72f52d03c7b978e98fea09df712e213edc1fb97f7a13fe9028413477b67ba187",
+  "report": {
+    "before": {
+      "rms": 0.06677807903506973,
+      "mean": 0.05704879617931093,
+      "max": 0.09911912332022565,
+      "residuals": [
+        {
+          "error": 0.00701116134073768,
+          "projected": [
+            0.16992037952327643,
+            0.5546079078893759
+          ]
+        },
+        {
+          "error": 0.014046229364587586,
+          "projected": [
+            0.2092408650710914,
+            0.5544969869501449
+          ]
+        },
+        {
+          "error": 0.01373901870082258,
+          "projected": [
+            0.16440099902117206,
+            0.5848828166998196
+          ]
+        },
+        {
+          "error": 0.020298708524559936,
+          "projected": [
+            0.20445564155401402,
+            0.5842926787267356
+          ]
+        },
+        {
+          "error": 0.04305891044701404,
+          "projected": [
+            0.33410904146487064,
+            0.5533104830423587
+          ]
+        },
+        {
+          "error": 0.041973152188818925,
+          "projected": [
+            0.36743359513859186,
+            0.5532282045552801
+          ]
+        },
+        {
+          "error": 0.04645837323000031,
+          "projected": [
+            0.3314270287906921,
+            0.5825613004193071
+          ]
+        },
+        {
+          "error": 0.044621810980590156,
+          "projected": [
+            0.3653209618481364,
+            0.5820599401762815
+          ]
+        },
+        {
+          "error": 0.0990323199852441,
+          "projected": [
+            0.49521095210381166,
+            0.5512742068139523
+          ]
+        },
+        {
+          "error": 0.0942274349744947,
+          "projected": [
+            0.526947612690767,
+            0.5512193856288855
+          ]
+        },
+        {
+          "error": 0.09911912332022565,
+          "projected": [
+            0.49513990204422265,
+            0.5780860147178746
+          ]
+        },
+        {
+          "error": 0.09371767876566274,
+          "projected": [
+            0.5273415791634956,
+            0.5776396175902966
+          ]
+        },
+        {
+          "error": 0.09680465439937647,
+          "projected": [
+            0.05123625313761582,
+            0.5414783916529607
+          ]
+        },
+        {
+          "error": 0.08457457028821827,
+          "projected": [
+            0.5690733195405122,
+            0.5426453704109415
+          ]
+        }
+      ]
+    },
+    "after": {
+      "rms": 0.012655700426738942,
+      "mean": 0.009471389155223794,
+      "max": 0.03203737080208506,
+      "residuals": [
+        {
+          "error": 0.005888822548933071,
+          "projected": [
+            0.1781351094158931,
+            0.55524411707164
+          ]
+        },
+        {
+          "error": 0.004414730775444058,
+          "projected": [
+            0.22179461053003585,
+            0.5553197273629253
+          ]
+        },
+        {
+          "error": 0.002372952111523505,
+          "projected": [
+            0.17508508702335907,
+            0.5905092249314392
+          ]
+        },
+        {
+          "error": 0.001976175955161792,
+          "projected": [
+            0.21918991328740905,
+            0.5902940398157862
+          ]
+        },
+        {
+          "error": 0.0035214700907933135,
+          "projected": [
+            0.3647997983266875,
+            0.5545568836223653
+          ]
+        },
+        {
+          "error": 0.007767727637904586,
+          "projected": [
+            0.4041643911900224,
+            0.5546327864364213
+          ]
+        },
+        {
+          "error": 0.006639374519729102,
+          "projected": [
+            0.3635629900276429,
+            0.5897564518409755
+          ]
+        },
+        {
+          "error": 0.008133674937840629,
+          "projected": [
+            0.4033154943983201,
+            0.5895612131549951
+          ]
+        },
+        {
+          "error": 0.013160124976428421,
+          "projected": [
+            0.5599215379709473,
+            0.5528834743755937
+          ]
+        },
+        {
+          "error": 0.004862119333141689,
+          "projected": [
+            0.5998749038228005,
+            0.5529770543864255
+          ]
+        },
+        {
+          "error": 0.012134022301814618,
+          "projected": [
+            0.5605410086105097,
+            0.5862484283970587
+          ]
+        },
+        {
+          "error": 0.00524275848332807,
+          "projected": [
+            0.6008533454753027,
+            0.5860711312035376
+          ]
+        },
+        {
+          "error": 0.024448123699005207,
+          "projected": [
+            0.10553507723149874,
+            0.5338606772745648
+          ]
+        },
+        {
+          "error": 0.03203737080208506,
+          "projected": [
+            0.656269596597612,
+            0.5369805335464765
+          ]
+        }
+      ]
+    },
+    "holdoutBefore": {
+      "rms": 0.0556026965623952,
+      "mean": 0.05178940575633181,
+      "max": 0.07742122963540987,
+      "residuals": [
+        {
+          "error": 0.02306051651092338,
+          "projected": [
+            0.23361105424462247,
+            0.5541901033388554
+          ]
+        },
+        {
+          "error": 0.03263345133720464,
+          "projected": [
+            0.26759708874297444,
+            0.583366025378576
+          ]
+        },
+        {
+          "error": 0.04731686556815216,
+          "projected": [
+            0.3921725083197127,
+            0.5530096992179571
+          ]
+        },
+        {
+          "error": 0.05441248271054512,
+          "projected": [
+            0.4217591110759527,
+            0.5801826017184122
+          ]
+        },
+        {
+          "error": 0.07589188877575569,
+          "projected": [
+            0.45199078828772477,
+            0.551818849780166
+          ]
+        },
+        {
+          "error": 0.07742122963540987,
+          "projected": [
+            0.4826705764312826,
+            0.5785377589219872
+          ]
+        }
+      ]
+    },
+    "holdoutAfter": {
+      "rms": 0.007269546805272201,
+      "mean": 0.006647604802742573,
+      "max": 0.011810369594791847,
+      "residuals": [
+        {
+          "error": 0.0037903514174735353,
+          "projected": [
+            0.24916105204949457,
+            0.5550842210240869
+          ]
+        },
+        {
+          "error": 0.0034097726053394996,
+          "projected": [
+            0.29009821063720936,
+            0.589952374267827
+          ]
+        },
+        {
+          "error": 0.008809793175920393,
+          "projected": [
+            0.4337115971310037,
+            0.5544968705297428
+          ]
+        },
+        {
+          "error": 0.011810369594791847,
+          "projected": [
+            0.4706498471573622,
+            0.587959867081141
+          ]
+        },
+        {
+          "error": 0.005257743078372975,
+          "projected": [
+            0.5063375610663936,
+            0.5533409806875829
+          ]
+        },
+        {
+          "error": 0.006807598944557184,
+          "projected": [
+            0.5450792671593642,
+            0.5866607062656695
+          ]
+        }
+      ]
+    }
+  }
+}

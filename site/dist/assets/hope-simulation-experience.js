@@ -15,13 +15,13 @@
  };
  // Give the school model more room while a simulation is open; the toggle is reversible.
  const caption=doc.createElement('aside');caption.id='hopeSimSceneCaption';caption.hidden=true;
- caption.innerHTML='<div><span class="simSceneEyebrow">EXPLORE IN 3D</span><strong></strong><span class="simSceneHint"></span></div><button type="button" aria-pressed="false">Show model tools</button>';
+ caption.innerHTML='<div><span class="simSceneEyebrow">EXPLORE IN 3D</span><strong></strong><span class="simSceneHint"></span><span class="simSceneAirLegend" hidden><span><i style="color:#32aabe">➜</i> Incoming</span><span><i style="color:#e7a35e">➜</i> Outgoing</span></span></div><button type="button" aria-pressed="false">Show model tools</button>';
  doc.body.appendChild(caption);
  const tools=caption.querySelector('button');
  tools.addEventListener('click',()=>{const shown=doc.body.classList.toggle('simModelToolsVisible');tools.setAttribute('aria-pressed',String(shown));tools.textContent=shown?'Hide model tools':'Show model tools';});
  const panels=[['hopeSunPanel','Simulation studio','Choose an experience to begin.'],['hopeEvacPanel','Evacuation','Follow the pupils to the assembly square.'],['hopeAirPanel','Airflow & CO₂','Tap windows and doors to compare openings.'],['hopeConstructionPanel','Construction','Explore the building, one phase at a time.'],['hopeLivingPanel','Living school','See the courtyard come to life.'],['hopeRainPanel','Rainwater','Follow rainfall from the roof to the tanks.'],['hopeLightPanel','Lighting','Explore daylight and classroom lighting.'],['hopeSupportPanel','Support our school','Take a closer look at the proposed classrooms.']];
  let activeId='';
- function syncScene(){const active=panels.find(([id])=>el(id)&&!el(id).hidden);doc.body.classList.toggle('simExperienceOpen',!!active);caption.hidden=!active;if(!active){doc.body.classList.remove('simModelToolsVisible');activeId='';return;}if(active[0]!==activeId){doc.body.classList.remove('simModelToolsVisible');tools.setAttribute('aria-pressed','false');tools.textContent='Show model tools';activeId=active[0];}caption.querySelector('strong').textContent=active[1];caption.querySelector('.simSceneHint').textContent=active[2];}
+ function syncScene(){const active=panels.find(([id])=>el(id)&&!el(id).hidden);doc.body.classList.toggle('simExperienceOpen',!!active);caption.hidden=!active;if(!active){doc.body.classList.remove('simModelToolsVisible');activeId='';return;}if(active[0]!==activeId){doc.body.classList.remove('simModelToolsVisible');tools.setAttribute('aria-pressed','false');tools.textContent='Show model tools';activeId=active[0];}caption.querySelector('strong').textContent=active[1];caption.querySelector('.simSceneHint').textContent=active[2];caption.querySelector('.simSceneAirLegend').hidden=active[0]!=='hopeAirPanel';}
  const panelObserver=new MutationObserver(syncScene);for(const [id]of panels)if(el(id))panelObserver.observe(el(id),{attributes:true,attributeFilter:['hidden']});syncScene();
  // A schematic room plan uses the very same four window / two door buttons.
  const air=el('hopeAirPanel');

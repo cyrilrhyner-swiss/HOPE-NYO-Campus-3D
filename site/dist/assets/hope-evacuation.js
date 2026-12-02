@@ -58,7 +58,7 @@ function outdoorMove(model,a,dt,near){
  const d=distance(a,goal),speed=Math.min(.8,d/dt),travel=speed*dt;
  if(d<1e-7){a.index++;return {x:a.x,z:a.z};}
  const ux=(goal.x-a.x)/d,uz=(goal.z-a.z)/d;
- const others=near(a,.95).filter(b=>b!==a&&distance(a,b)<.95);
+ const others=nearby.filter(b=>distance(a,b)<.95);
  const gap=.2149;
  const permitted=p=>clear(a,p)&&others.every(b=>segmentDistance(b,a,p)>=gap-1e-7);
  const direct={x:a.x+ux*travel,z:a.z+uz*travel};
@@ -92,18 +92,21 @@ function step(model,seconds){
  for(let k=0;k<steps;k++){
   if(model.agents.every(a=>a.done||a.blocked))break;
   model.time+=dt;
-  const cell=.4,bins=new Map(),key=(x,z)=>Math.floor(x/cell)+','+Math.floor(z/cell);
-  for(const a of model.agents){const q=key(a.x,a.z);if(!bins.has(q))bins.set(q,new Set());bins.get(q).add(a);}
+  // Numeric columns avoid allocating a string key for every nearby-cell lookup.
+  // Keep the same X/Z and Set iteration order so movement remains deterministic.
+  const cell=.4,bins=new Map();
+  const add=a=>{const x=Math.floor(a.x/cell),z=Math.floor(a.z/cell);let column=bins.get(x);if(!column){column=new Map();bins.set(x,column);}let bucket=column.get(z);if(!bucket){bucket=new Set();column.set(z,bucket);}bucket.add(a);};
+  for(const a of model.agents)add(a);
   const near=(p,r=.45)=>{
    const out=[];
-   for(let x=Math.floor((p.x-r)/cell);x<=Math.floor((p.x+r)/cell);x++)for(let z=Math.floor((p.z-r)/cell);z<=Math.floor((p.z+r)/cell);z++)for(const a of bins.get(x+','+z)||[])out.push(a);
+   for(let x=Math.floor((p.x-r)/cell);x<=Math.floor((p.x+r)/cell);x++){const column=bins.get(x);if(!column)continue;for(let z=Math.floor((p.z-r)/cell);z<=Math.floor((p.z+r)/cell);z++)for(const a of column.get(z)||[])out.push(a);}
    return out;
   };
   const move=(a,p)=>{
-   bins.get(key(a.x,a.z))?.delete(a);
+   bins.get(Math.floor(a.x/cell))?.get(Math.floor(a.z/cell))?.delete(a);
    a.vx=(p.x-a.x)/dt;a.vz=(p.z-a.z)/dt;
    const travel=distance(a,p);a.x=p.x;a.z=p.z;if(travel>0)a.started=true;
-   const q=key(a.x,a.z);if(!bins.has(q))bins.set(q,new Set());bins.get(q).add(a);
+   add(a);
    a.waitSeconds=0;a.remaining=Math.max(0,(a.remaining||0)-travel);
   };
   const order=model.agents.filter(a=>!a.done&&!a.blocked).sort((a,b)=>(a.remaining||0)-(b.remaining||0)||a.id-b.id);
@@ -169,21 +172,30 @@ function buildCampus(data,existing,options={}){
  }
  let agents=[],plans=[];for(const m of models){agents.push(...m.agents);plans.push(...m.plans);}return {agents,plans,radius:Number(options.radius)||.18,time:0,illustrative:!!options.illustrative};
 }
+// Reuse only the static navigation grid. The signature includes the ordered
+// coordinates of every solid obstacle, so door, tree and furniture changes
+// rebuild it. Room fields, people and assembly slots are always recalculated.
+let navigationGridCache=null;
 // Whole-campus walk grid: all visible walls, door leaves, trees and furniture
 // participate. Every edge has swept obstacle clearance, including door thresholds.
 function routeToAssembly(model,allData,existing,barriers=[],extras=[]){
  const h=.16,x0=-18,z0=-7,nx=540,nz=550,N=nx*nz,pad=.112;
  const px=i=>x0+(i%nx)*h,pz=i=>z0+Math.floor(i/nx)*h,point=i=>({x:px(i),z:pz(i)});
- const solid=barriers.filter(b=>Number.isFinite(b.x0)&&!b.assemblyOnly),gardens=barriers.filter(b=>b.assemblyOnly),bin=new Map(),tile=2;
- for(const b of solid)for(let z=Math.floor((b.z0-pad)/tile);z<=Math.floor((b.z1+pad)/tile);z++)for(let x=Math.floor((b.x0-pad)/tile);x<=Math.floor((b.x1+pad)/tile);x++){const k=x+','+z;if(!bin.has(k))bin.set(k,[]);bin.get(k).push(b);}
- const free=p=>!(bin.get(Math.floor(p.x/tile)+','+Math.floor(p.z/tile))||[]).some(b=>p.x>b.x0-pad&&p.x<b.x1+pad&&p.z>b.z0-pad&&p.z<b.z1+pad);
- const clear=(a,b)=>{const seen=new Set(),dx=b.x-a.x,dz=b.z-a.z;for(let z=Math.floor(Math.min(a.z,b.z)/tile);z<=Math.floor(Math.max(a.z,b.z)/tile);z++)for(let x=Math.floor(Math.min(a.x,b.x)/tile);x<=Math.floor(Math.max(a.x,b.x)/tile);x++)for(const o of bin.get(x+','+z)||[]){if(seen.has(o))continue;seen.add(o);let lo=0,hi=1;for(const [v,d,l,r]of [[a.x,dx,o.x0-pad,o.x1+pad],[a.z,dz,o.z0-pad,o.z1+pad]]){if(Math.abs(d)<1e-10){if(v<=l+1e-8||v>=r-1e-8){lo=2;break;}}else{let p=(l-v)/d,q=(r-v)/d;if(p>q)[p,q]=[q,p];lo=Math.max(lo,p);hi=Math.min(hi,q);}}if(lo<hi-1e-8&&hi>0&&lo<1)return false;}return true;};
+ const solid=barriers.filter(b=>Number.isFinite(b.x0)&&!b.assemblyOnly),gardens=barriers.filter(b=>b.assemblyOnly),tile=2;
+ const cacheKey=solid.every(b=>[b.x0,b.z0,b.x1,b.z1].every(Number.isFinite))?JSON.stringify(solid.map(b=>[b.x0,b.z0,b.x1,b.z1])):null;
+ const cached=cacheKey!==null&&navigationGridCache?.key===cacheKey?navigationGridCache:null;
+ const bin=cached?.bin||new Map();
+ if(!cached)for(let i=0;i<solid.length;i++){const b=solid[i];for(let z=Math.floor((b.z0-pad)/tile);z<=Math.floor((b.z1+pad)/tile);z++)for(let x=Math.floor((b.x0-pad)/tile);x<=Math.floor((b.x1+pad)/tile);x++){let column=bin.get(x);if(!column){column=new Map();bin.set(x,column);}let cell=column.get(z);if(!cell){cell=[];column.set(z,cell);}cell.push(i);}}
+ const free=p=>!(bin.get(Math.floor(p.x/tile))?.get(Math.floor(p.z/tile))||[]).some(i=>{const b=solid[i];return p.x>b.x0-pad&&p.x<b.x1+pad&&p.z>b.z0-pad&&p.z<b.z1+pad;});
+ const seen=new Uint32Array(solid.length);let seenStamp=0;
+ const clear=(a,b)=>{if(++seenStamp===4294967295){seen.fill(0);seenStamp=1;}const dx=b.x-a.x,dz=b.z-a.z;for(let z=Math.floor(Math.min(a.z,b.z)/tile);z<=Math.floor(Math.max(a.z,b.z)/tile);z++)for(let x=Math.floor(Math.min(a.x,b.x)/tile);x<=Math.floor(Math.max(a.x,b.x)/tile);x++)for(const i of bin.get(x)?.get(z)||[]){if(seen[i]===seenStamp)continue;seen[i]=seenStamp;const o=solid[i];let lo=0,hi=1;for(const [v,d,l,r]of [[a.x,dx,o.x0-pad,o.x1+pad],[a.z,dz,o.z0-pad,o.z1+pad]]){if(Math.abs(d)<1e-10){if(v<=l+1e-8||v>=r-1e-8){lo=2;break;}}else{let p=(l-v)/d,q=(r-v)/d;if(p>q)[p,q]=[q,p];lo=Math.max(lo,p);hi=Math.min(hi,q);}}if(lo<hi-1e-8&&hi>0&&lo<1)return false;}return true;};
 
  model.outdoorFree=free;model.outdoorClear=clear;
- const valid=new Uint8Array(N),edges=new Uint8Array(N),dirs=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]],offset=dirs.map(([x,z])=>z*nx+x);
- for(let i=0;i<N;i++)valid[i]=free(point(i));
+ const valid=cached?.valid||new Uint8Array(N),edges=cached?.edges||new Uint8Array(N),dirs=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]],offset=dirs.map(([x,z])=>z*nx+x);
+ if(!cached)for(let i=0;i<N;i++)valid[i]=free(point(i));
  const nearest=(p,max=.5)=>{let best=-1,bd=max;const xx=Math.round((p.x-x0)/h),zz=Math.round((p.z-z0)/h),r=Math.ceil(max/h);for(let z=Math.max(0,zz-r);z<=Math.min(nz-1,zz+r);z++)for(let x=Math.max(0,xx-r);x<=Math.min(nx-1,xx+r);x++){const i=z*nx+x,d=distance(p,point(i));if(valid[i]&&d<bd&&clear(p,point(i))){best=i;bd=d;}}return best;};
- for(let i=0;i<N;i++){if(!valid[i])continue;const x=i%nx,z=Math.floor(i/nx);for(let d=0;d<8;d++){const [dx,dz]=dirs[d],j=i+offset[d];if(x+dx<0||x+dx>=nx||z+dz<0||z+dz>=nz||!valid[j])continue;if(d>=4&&(!valid[i+dx]||!valid[i+dz*nx]))continue;if(clear(point(i),point(j)))edges[i]|=1<<d;}}
+ if(!cached)for(let i=0;i<N;i++){if(!valid[i])continue;const x=i%nx,z=Math.floor(i/nx);for(let d=0;d<8;d++){const [dx,dz]=dirs[d],j=i+offset[d];if(x+dx<0||x+dx>=nx||z+dz<0||z+dz>=nz||!valid[j])continue;if(d>=4&&(!valid[i+dx]||!valid[i+dz*nx]))continue;if(clear(point(i),point(j)))edges[i]|=1<<d;}}
+ if(!cached&&cacheKey!==null)navigationGridCache={key:cacheKey,bin,valid,edges};
  function field(seeds,inside){const next=new Int32Array(N).fill(-1),depth=new Uint32Array(N),q=new Int32Array(N);let tail=0;for(const seed of seeds){const i=nearest(seed,.5);if(i>=0&&next[i]<0){next[i]=i;q[tail++]=i;}}for(let k=0;k<tail;k++){const i=q[k];for(let d=0;d<8;d++){if(!(edges[i]&(1<<d)))continue;const j=i+offset[d];if(next[j]>=0||inside&&!inside(point(j)))continue;next[j]=i;depth[j]=depth[i]+1;q[tail++]=j;}}return {next,depth};}
  // Keep gathering positions on the courtyard paving, outside planted islands.
  const assemblyFree=p=>free(p)&&!gardens.some(b=>{if(p.x<b.x0-.25||p.x>b.x1+.25||p.z<b.z0-.25||p.z>b.z1+.25)return false;const poly=b.poly;if(!poly)return true;let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],c=poly[j],dx=c[0]-a[0],dz=c[1]-a[1],t=Math.max(0,Math.min(1,((p.x-a[0])*dx+(p.z-a[1])*dz)/(dx*dx+dz*dz||1)));if(Math.hypot(p.x-a[0]-t*dx,p.z-a[1]-t*dz)<.25)return true;if((a[1]>p.z)!==(c[1]>p.z)&&p.x<(c[0]-a[0])*(p.z-a[1])/(c[1]-a[1])+a[0])inside=!inside;}return inside;});

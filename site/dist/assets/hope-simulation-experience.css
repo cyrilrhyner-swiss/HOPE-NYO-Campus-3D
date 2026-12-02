@@ -61,3 +61,5 @@ body.simModelToolsVisible #hopeSimSceneCaption .simSceneHint{display:none}
  #hopeAirPanel.hopeSimPanel .simPlanOpenings button{min-height:60px}
 }
 @media(prefers-reduced-motion:reduce){.simPlanOpenings *{transition:none!important}}
+
+#hopeSimSceneCaption .simSceneAirLegend{display:flex;gap:14px;font-size:10px;font-weight:650;margin-top:5px;color:#57716b}#hopeSimSceneCaption .simSceneAirLegend[hidden]{display:none}#hopeSimSceneCaption .simSceneAirLegend i{font-style:normal;font-size:18px;line-height:10px;margin-right:3px}

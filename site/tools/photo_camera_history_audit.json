@@ -1,0 +1,67 @@
+{
+  "keysCompared": 83,
+  "maxUnchangedDifferenceTolerance": 1e-08,
+  "changes": {
+    "add3b78->d257cb5": {},
+    "d257cb5->28e8221": {
+      "oct26_a_overview": [
+        ".pose.el",
+        ".pose.eye[0]",
+        ".pose.eye[1]",
+        ".pose.eye[2]",
+        ".pose.fovDeg",
+        ".pose.rollDeg",
+        ".pose.yaw",
+        ".view.cam.el",
+        ".view.cam.t[0]",
+        ".view.cam.t[1]",
+        ".view.cam.t[2]",
+        ".view.cam.yaw",
+        ".view.fov",
+        ".view.roll"
+      ],
+      "oct26_b_overview": [
+        ".pose.el",
+        ".pose.eye[0]",
+        ".pose.eye[1]",
+        ".pose.eye[2]",
+        ".pose.rollDeg",
+        ".pose.yaw",
+        ".view.cam.el",
+        ".view.cam.t[0]",
+        ".view.cam.t[1]",
+        ".view.cam.t[2]",
+        ".view.cam.yaw",
+        ".view.roll"
+      ],
+      "oct26_a_corner": [
+        ".pose.el",
+        ".pose.eye[0]",
+        ".pose.eye[1]",
+        ".pose.eye[2]",
+        ".pose.rollDeg",
+        ".pose.yaw",
+        ".view.cam.el",
+        ".view.cam.t[0]",
+        ".view.cam.t[1]",
+        ".view.cam.t[2]",
+        ".view.cam.yaw",
+        ".view.roll"
+      ],
+      "oct26_a_oblique": [
+        ".pose.el",
+        ".pose.eye[0]",
+        ".pose.eye[1]",
+        ".pose.eye[2]",
+        ".pose.rollDeg",
+        ".pose.yaw",
+        ".view.cam.el",
+        ".view.cam.t[0]",
+        ".view.cam.t[1]",
+        ".view.cam.t[2]",
+        ".view.cam.yaw",
+        ".view.roll"
+      ]
+    }
+  }
+}
