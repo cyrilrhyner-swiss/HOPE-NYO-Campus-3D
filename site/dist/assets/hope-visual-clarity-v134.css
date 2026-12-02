@@ -1,0 +1,32 @@
+/* Keep labels legible over the scene without competing with the campus. */
+#label-layer .pin {
+  max-width: 188px;
+  min-height: 30px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  border: 1px solid #f5faf4c9;
+  background: #173f35ed;
+  color: #fff;
+  font-size: 10px;
+  line-height: 1.25;
+  letter-spacing: .025em;
+  box-shadow: 0 2px 7px #10281e35;
+}
+#label-layer .pin > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#label-layer .pin.minor { background: #f7faf4ed; color: #294a3c; border-color: #b6c9ba; }
+#label-layer .pin.selected {
+  z-index: 3;
+  background: #ffdc86;
+  border: 2px solid #76521f;
+  color: #332a19;
+  box-shadow: 0 0 0 3px #fff7debc, 0 4px 12px #1c2e2433;
+}
+#label-layer .pin.selected .p-dot { background: #76521f; box-shadow: none; }
+#label-layer .pin:focus-visible { outline: 3px solid #e9b755; outline-offset: 3px; }
+@media (max-width: 700px) {
+  #label-layer .pin { max-width: 158px; min-height: 34px; padding: 7px 9px; font-size: 10px; }
+}

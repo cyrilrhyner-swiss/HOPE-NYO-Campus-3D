@@ -1,0 +1,15 @@
+/* Building details occupy a small, dismissible card, never the model menu. */
+#hopeBuildingInfo{position:absolute;z-index:85;left:14px;bottom:14px;width:310px;max-width:calc(100% - 28px);max-height:calc(100% - 144px);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;padding:15px 16px 13px;border:1px solid #c8d7ca;border-radius:15px;background:#fcfdf9f7;box-shadow:0 6px 25px #153e3523;color:#254f3e;font:12px/1.45 Arial,sans-serif}
+#hopeBuildingInfo[hidden]{display:none!important}
+#hopeBuildingInfo .hope-building-close{position:absolute;right:5px;top:5px;width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#456a55;font:26px/1 Arial,sans-serif;cursor:pointer}
+#hopeBuildingInfo h2{margin:3px 28px 8px 0;font-size:16px;line-height:1.3;color:#164d3d}
+#hopeBuildingInfo .hope-building-status{margin:0 30px 0 0;color:#68806d;font-size:10px;font-weight:700;letter-spacing:.025em}
+#hopeBuildingInfo .hope-building-purpose{margin:0 0 10px;color:#567060;font-size:12px;line-height:1.45}
+#hopeBuildingInfo dl{display:grid;grid-template-columns:105px 1fr;gap:5px 9px;margin:10px 0 12px;font-size:12px}
+#hopeBuildingInfo dl[hidden]{display:none}#hopeBuildingInfo dt{color:#6c7e70}#hopeBuildingInfo dd{margin:0;font-weight:600;color:#2d5340}
+#hopeBuildingInfo .hope-building-drawings{display:flex;flex-wrap:wrap;gap:7px;padding-top:10px;border-top:1px solid #e0e7dc}
+#hopeBuildingInfo .hope-building-drawings a{display:inline-flex;align-items:center;min-height:36px;box-sizing:border-box;padding:8px 10px;border-radius:8px;background:#edf3e9;color:#285c45;text-decoration:none;font-size:12px;font-weight:600}
+#hopeBuildingInfo :focus-visible{outline:3px solid #b39a55;outline-offset:2px}
+body.hope-menu-open #hopeBuildingInfo,body.simExperienceOpen #hopeBuildingInfo,body.hope-advanced-inspect #hopeBuildingInfo,body.hope-advanced-export #hopeBuildingInfo,#main.comparing #hopeBuildingInfo,#main.v15-photo-frame #hopeBuildingInfo{display:none!important}
+@media(max-width:700px){#hopeBuildingInfo{left:8px;right:8px;bottom:10px;width:auto;max-width:none;max-height:min(44dvh,calc(100% - 120px));padding:13px 14px 11px;border-radius:14px}#hopeBuildingInfo h2{font-size:16px}#hopeBuildingInfo dl{grid-template-columns:112px 1fr;gap:4px 8px}#hopeBuildingInfo .hope-building-drawings a{min-height:40px}#main.nav-free #hopeBuildingInfo{bottom:118px;max-height:calc(100% - 238px)}}
+@media(max-height:500px) and (max-width:1000px){#hopeBuildingInfo{left:auto;right:10px;bottom:8px;width:300px;max-width:calc(100% - 20px);max-height:calc(100% - 64px);padding:10px 13px}#main.nav-free #hopeBuildingInfo{bottom:92px;max-height:calc(100% - 152px)}#hopeBuildingInfo .hope-building-purpose{margin-bottom:6px}#hopeBuildingInfo dl{margin:6px 0}#hopeBuildingInfo .hope-building-drawings{padding-top:6px}}

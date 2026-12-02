@@ -12,7 +12,7 @@
 #main.td-outdoor-active>.left,#main.td-outdoor-active>.float-badge,#main.td-outdoor-active>#label-layer{display:none!important}
 #tdOutdoorToolbar{position:absolute;z-index:46;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:7px;padding:7px;border-radius:12px;background:#fbfcf4ef;max-width:95%;box-shadow:0 5px 20px #183b3530}
 body.td-clean-body>div#app>header,body.td-clean-body header:not(#tdOutdoorPanel header){display:none!important}
-body.td-clean-body #main{height:100dvh!important}#main.td-clean>:not(#view):not(#tdOutdoorBanner):not(#tdOutdoorToolbar){display:none!important}#main.td-clean #tdOutdoorBanner{max-width:calc(100% - 30px);top:16px}body.td-clean-body>#hopeSimulationTools{display:none!important}
+body.td-clean-body #main{height:100dvh!important}body:not(.hope-simple) #main.td-clean>:not(#view):not(#tdOutdoorBanner):not(#tdOutdoorToolbar){display:none!important}#main.td-clean #tdOutdoorBanner{max-width:calc(100% - 30px);top:16px}body.td-clean-body>#hopeSimulationTools{display:none!important}
 @media(max-width:1050px){#tdOutdoorBanner{left:auto;right:16px;transform:none;max-width:calc(100% - 370px)}#main.td-clean #tdOutdoorBanner{left:50%;right:auto;transform:translateX(-50%)}}
 @media(max-width:700px){#tdOutdoorPanel{left:10px;right:10px;top:auto;bottom:72px;width:auto;max-height:42dvh;padding:12px}#tdOutdoorPanel h2{font-size:15px}#tdOutdoorPanel .td-note{font-size:10px;margin:8px 0}#tdOutdoorBanner{top:68px;left:10px;right:10px;transform:none;max-width:none;width:auto;padding:9px 12px}#tdOutdoorBanner strong{font-size:11px}#tdOutdoorBanner small{font-size:8px}#main.td-clean #tdOutdoorBanner{left:10px;right:10px;transform:none;max-width:none;width:auto}#tdOutdoorToolbar{bottom:12px;gap:4px;width:max-content;max-width:96%;padding:5px}#tdOutdoorToolbar button{padding:8px;font-size:10px}#tdOutdoorSection{margin-top:12px}}
 .td-stations{border-top:1px solid #d4ddce;padding-top:10px;margin-top:10px}.td-stations summary{font-size:11px;font-weight:700;cursor:pointer;color:#245844;padding:5px 0}.td-stations button{display:block;width:100%;text-align:left;margin-top:6px}.td-stations button strong{display:block;font-size:11px}.td-stations button span{display:block;font-size:10px;font-weight:400;margin-top:3px;line-height:1.4}.td-station-caption{padding:9px;background:#e9efdf;border-radius:8px;font-size:11px!important}#tdOutdoorToolbar{flex-wrap:wrap;justify-content:center}#tdOutdoorToolbar button{white-space:nowrap}
@@ -22,9 +22,9 @@ body.td-clean-body #main{height:100dvh!important}#main.td-clean>:not(#view):not(
 body.td-outdoor-mobile{overflow:hidden}
 body.td-outdoor-mobile #app{height:100dvh!important;min-height:0!important}
 body.td-outdoor-mobile #app>header{display:none!important}
-body.td-outdoor-mobile>:not(#app):not(script):not(style){display:none!important}
+body.td-outdoor-mobile:not(.hope-simple)>:not(#app):not(script):not(style){display:none!important}
 #main.td-outdoor-mobile{height:100dvh!important;min-height:0!important;flex:1;overflow:hidden}
-#main.td-outdoor-mobile>:not(#view):not(#tdMobileControls){display:none!important}
+body:not(.hope-simple) #main.td-outdoor-mobile>:not(#view):not(#tdMobileControls){display:none!important}
 #main.td-outdoor-mobile>#tdMobileControls{display:block!important;position:absolute;inset:0;z-index:60;pointer-events:none;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#24483b}
 #tdMobileHeader{position:absolute;top:max(8px,env(safe-area-inset-top));left:max(9px,env(safe-area-inset-left));right:max(9px,env(safe-area-inset-right));display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px 9px 13px;border:1px solid #c9d5c5;border-radius:13px;background:#fbfcf4f5;box-shadow:0 4px 16px #173d3520;pointer-events:auto}
 #tdMobileHeader strong{display:block;font-size:14px;line-height:1.3}#tdMobileHeader span{display:block;font-size:10px;line-height:1.4;margin-top:3px;color:#345d48}

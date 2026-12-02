@@ -1,0 +1,91 @@
+/* A single, compact viewer interface over the existing scene APIs. */
+(function(){'use strict';
+ const api=window.hopeCampusNavigation,doc=document;if(!api||doc.getElementById('hopeSimpleHeader'))return;
+ const el=id=>doc.getElementById(id),main=el('main');let panel=null,returnFocus=null;
+ const paths={views:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',photos:'M3 4h18v16H3zM3 16l5-5 4 4 3-3 6 6M16 8h.01',simulations:'M9 3h6M10 3v6L5 18q-1 3 2 3h10q3 0 2-3l-5-9V3M8 15h8',documents:'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7',more:'M5 12h.01M12 12h.01M19 12h.01',reset:'M4 5v6h6M4 11a8 8 0 1 1 1 7',share:'M14 3h7v7M21 3l-11 11M9 5H4v16h16v-5'};
+ const icon=key=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[key]+'"/></svg>';
+ const header=doc.createElement('div');header.id='hopeSimpleHeader';header.innerHTML=`<div class="hope-header-inner"><div class="hope-simple-brand"><span class="hope-brand-mark">H</span><div><strong>NYO School</strong><span>Ngarama, Rwanda</span></div></div><nav class="hope-projects" aria-label="Choose a project"><button type="button" data-project="existing">Existing school</button><button type="button" data-project="hope">HOPE extension</button><button type="button" data-project="outdoor">TC LDT Rwanda extension idea</button></nav><div class="hope-header-actions"><button type="button" id="hopeSimpleReset" title="Reset view">${icon('reset')}<span>Reset</span></button><button type="button" id="hopeSimpleShare" aria-label="Share this view" title="Share this view">${icon('share')}</button></div></div><p id="hopeSimpleContext" aria-live="polite"></p>`;
+ const toolbar=doc.createElement('nav');toolbar.id='hopeSimpleToolbar';toolbar.setAttribute('aria-label','Campus tools');toolbar.innerHTML=[['views','Views'],['photos','Photos'],['simulations','Simulations'],['documents','Documents'],['more','More']].map(([key,title])=>`<button type="button" data-panel="${key}" aria-expanded="false">${icon(key)}<span>${title}</span></button>`).join('');
+ const sheet=doc.createElement('section');sheet.id='hopeSimplePanel';sheet.hidden=true;sheet.setAttribute('aria-labelledby','hopeSimplePanelTitle');sheet.innerHTML='<div class="hope-sheet-head"><h2 id="hopeSimplePanelTitle"></h2><button type="button" id="hopeSimplePanelClose" aria-label="Close menu">×</button></div><div id="hopeSimplePanelContent"></div>';
+ const closeLegacy=doc.createElement('button');closeLegacy.id='hopeSimpleLegacyClose';closeLegacy.hidden=true;closeLegacy.type='button';closeLegacy.textContent='Done';closeLegacy.setAttribute('aria-label','Close advanced tools');
+ const quick=doc.createElement('div');quick.id='hopeQuickControls';quick.setAttribute('role','group');quick.setAttribute('aria-label','Navigation and roofs');
+ quick.innerHTML='<label for="hopeNavigationMode">Move</label><select id="hopeNavigationMode" aria-label="Navigation mode"><option value="orbit">Orbit</option><option value="walk">Walk</option><option value="fly">Fly</option><option value="pan">Pan</option><option value="select">Select</option></select><button type="button" id="hopeQuickRoofs" aria-pressed="false">Hide roofs</button>';
+ main.appendChild(quick);
+ doc.body.append(header,toolbar,sheet,closeLegacy);doc.body.classList.add('hope-simple');main.classList.add('panels-closed');
+ const projects={existing:'Existing school · Current campus',hope:'HOPE · Three additional classrooms proposed for 2027',outdoor:'TC LDT Rwanda · HOPE will not finance these additions.'};
+ const action=(name,title,sub='')=>`<button type="button" class="hope-action" data-action="${name}"><strong>${title}</strong>${sub?`<span>${sub}</span>`:''}</button>`;
+ const stations=[['count','Count & balance'],['leaves','Leaves & shapes'],['soil','Soil explorers'],['worms','Worm farm'],['birds','Birds & wildlife'],['crops','Herbs & salad'],['table','Outdoor classroom']];
+ function sync(){
+  const s=api.get();header.dataset.project=s.project;el('hopeSimpleContext').textContent=projects[s.project];
+  header.querySelectorAll('[data-project]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.project===s.project));b.setAttribute('aria-current',b.dataset.project===s.project?'true':'false');});
+  toolbar.querySelectorAll('[data-panel]').forEach(b=>b.setAttribute('aria-expanded',String(b.dataset.panel===panel)));
+  doc.body.classList.toggle('hope-outdoor-selected',s.project==='outdoor');
+  el('hopeSimpleRoofs')?.setAttribute('aria-pressed',String(!s.roofs));
+  el('hopeNavigationMode').value=s.navigation;
+  el('hopeQuickRoofs').textContent=s.roofs?'Hide roofs':'Show roofs';
+  el('hopeQuickRoofs').setAttribute('aria-pressed',String(!s.roofs));
+  api.refreshLabels?.();
+ }
+ function closePanel(focus=false){panel=null;sheet.hidden=true;doc.body.classList.remove('hope-menu-open');sync();if(focus)returnFocus?.focus();}
+ function closeAdvanced(){doc.body.classList.remove('hope-advanced-inspect','hope-advanced-export');closeLegacy.hidden=true;api.closeWorkspace();}
+ function yieldTour(){window.HOPEGuidedVisit?.stop({restore:false});}
+ function documents(){
+  const d=window.HOPEDocuments;if(!d)return '<p>The project document is loading.</p>';
+  return `<p class="hope-sheet-intro">${d.description}</p><a class="hope-primary-action" href="${d.href}" download="${d.downloadName}">Download project PDF <span>↓</span></a><p class="hope-small">${d.pages} pages · ${d.sizeLabel}<br>Outdoor section dated ${d.revision}</p><p class="hope-funding-note"><strong>Outdoor drawings:</strong> This older PDF shows the previous 20 × 12 m pitch. The current separate proposal has a 40 × 20 m pitch; its location and clearances need survey verification.</p><div class="hope-section-label">OPEN A DRAWING</div><div class="hope-drawing-links">${d.sections.map(s=>`<a href="${s.href}" target="_blank" rel="noopener"><span>${s.title}</span><small>p. ${s.page}${s.endPage?'–'+s.endPage:''} ↗</small></a>`).join('')}</div><p class="hope-funding-note">HOPE will not finance the separate TC LDT Rwanda additions.</p><details><summary>Earlier source files</summary><p class="hope-small">Historical references; their revisions differ from the current PDF.</p>${d.sourceRecords.map(s=>`<a class="hope-source-link" href="${s.href}" target="_blank" rel="noopener">${s.title} ↗</a>`).join('')}</details>`;
+ }
+ function viewContent(){
+  const outdoor=api.get().project==='outdoor';
+  if(outdoor)return `<p class="hope-sheet-intro">Football in the garden. Growing and nature activities among the trees.</p><div class="hope-action-grid">${action('td:forest','Forest learning','Seven places to explore')}${action('td:pitch','Garden football','40 × 20 m playing area')}${action('td:3d','Whole proposal')}${action('td:plan','Top view')}</div><div class="hope-section-label">LEARNING AREAS</div><div class="hope-station-grid">${stations.map(([id,title],i)=>action('td:station:'+id,(i+1)+' · '+title)).join('')}</div><p class="hope-funding-note">TC LDT Rwanda extension idea.<br>HOPE will not finance these additions.</p>${action('tour','Start guided visit','Six short stops through the school')}`;
+  return `<p class="hope-sheet-intro">Choose a place, then drag to look around or pinch to zoom.</p><div class="hope-action-grid">${action('view:overview','Whole campus','See how the school fits together')}${action('view:extension','New classrooms','HOPE’s 2027 proposal')}${action('view:nurseryInside','Inside a classroom','Existing nursery')}${action('view:plan','Site plan','View from above')}${action('view:tank','Rainwater system','Tanks and roof connections')}${action('view:garden','Garden','Existing growing area')}</div><button type="button" class="hope-primary-action" data-action="tour">Start guided visit <span>→</span></button><div class="hope-small-controls"><button type="button" id="hopeSimpleRoofs" data-action="roofs" aria-pressed="${!api.get().roofs}">Look under roofs</button><button type="button" data-action="doors">Open / close doors</button></div>`;
+ }
+ function moreContent(){return `<div class="hope-action-grid">${action('advanced:inspect','Advanced model tools','Layers, measurements and sections')}${action('advanced:export','Export & model notes','Images, details and source notes')}${action('save','Save this view','Download a labelled image')}${action('help','Touch & keyboard help','Moving around the model')}</div><label class="hope-quality-label">Visual quality<select id="hopeSimpleQuality"><option value="auto">Automatic</option><option value="low">Low power</option><option value="balanced">Balanced</option><option value="high">High</option></select></label><p class="hope-small">Automatic adapts while you move. Low power can help on slower phones.</p><details><summary>Technical information</summary><p class="hope-small">Photo-informed campus model. Building and tree positions are illustrative where measurements are unavailable.</p><p class="hope-small">Campus model: R28 working geometry. Classroom proposal: R37 basis. Technical drawings retain their individual issue dates.</p><button type="button" data-action="model-info">View model information</button></details>`;}
+ function openPanel(key,trigger){
+  if(panel===key){closePanel(true);return;}
+  closeAdvanced();returnFocus=trigger||doc.activeElement;panel=key;sheet.hidden=false;doc.body.classList.add('hope-menu-open');
+  el('hopeSimplePanelTitle').textContent={views:'Explore the school',documents:'Project documents',more:'More options'}[key]||key;
+  el('hopeSimplePanelContent').innerHTML=key==='views'?viewContent():key==='documents'?documents():moreContent();
+  const q=el('hopeSimpleQuality');if(q)q.value=window.hopeAdaptiveQuality?.get().mode||'auto';
+  sheet.scrollTop=0;sync();el('hopeSimplePanelClose').focus();
+ }
+ function project(choice){yieldTour();closePanel();closeAdvanced();api.project(choice);sync();}
+ header.querySelectorAll('[data-project]').forEach(b=>b.addEventListener('click',()=>project(b.dataset.project)));
+ toolbar.addEventListener('click',e=>{const b=e.target.closest('[data-panel]');if(!b)return;const key=b.dataset.panel;
+  if(key==='photos'){yieldTour();closePanel();closeAdvanced();if(api.get().project==='outdoor')api.project('existing');window.hopePhotoReview?.openGallery?.();sync();return;}
+  if(key==='simulations'){yieldTour();closePanel();closeAdvanced();window.hopeSunSimulation?.open?.();sync();return;}
+  openPanel(key,b);
+ });
+ sheet.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;const a=b.dataset.action;
+  if(a==='tour'){closePanel();closeAdvanced();window.HOPEGuidedVisit?.start();return;}
+  yieldTour();
+  if(a.startsWith('td:')){closePanel();window.hopeTDOutdoor.setView(a.slice(3));}
+  else if(a.startsWith('view:')){const key=a.slice(5);closePanel();if(key==='extension'&&api.get().project==='existing')api.project('hope');else if(key==='nurseryInside'&&api.get().project!=='existing')api.project('existing');api.view(key);}
+  else if(a.startsWith('advanced:')){const key=a.slice(9);closePanel();doc.body.classList.add('hope-advanced-'+key);closeLegacy.hidden=false;api.workspace(key);}
+  else if(a==='roofs'){api.setRoofs(!api.get().roofs);sync();}
+  else if(a==='doors'){el('classroomDoorsTool').click();}
+  else if(a==='save'){closePanel();el('savePng').click();}
+  else if(a==='help'){closePanel();el('v8Help').click();}
+  else if(a==='model-info'){el('v8Info').click();}
+  sync();
+ });
+ sheet.addEventListener('change',e=>{if(e.target.id==='hopeSimpleQuality')window.hopeAdaptiveQuality?.choose(e.target.value);});
+ el('hopeNavigationMode').addEventListener('change',e=>{const mode=e.target.value;yieldTour();closePanel();closeAdvanced();api.navigate(mode);sync();el('view').tabIndex=-1;el('view').focus({preventScroll:true});});
+ el('hopeQuickRoofs').onclick=()=>{yieldTour();api.setRoofs(!api.get().roofs);sync();if(['walk','fly'].includes(api.get().navigation))el('view').focus({preventScroll:true});};
+ // Escape leaves free movement before the proposal's own Escape handler runs.
+ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&['walk','fly'].includes(api.get().navigation)&&!e.target?.closest?.('input,select,textarea')){e.preventDefault();e.stopImmediatePropagation();api.navigate('orbit');sync();}},true);
+ el('hopeSimplePanelClose').onclick=()=>closePanel(true);closeLegacy.onclick=()=>{closeAdvanced();toolbar.querySelector('[data-panel="more"]').focus();};
+ el('hopeSimpleReset').onclick=()=>{yieldTour();closePanel();closeAdvanced();if(api.get().project==='outdoor')window.hopeTDOutdoor.setView(window.innerWidth<=700?'forest':'3d');else{api.clearSelection();api.view('overview');}sync();};
+ el('hopeSimpleShare').onclick=()=>{closePanel();el('hopeShareView')?.click();};
+ el('view').addEventListener('pointerdown',()=>{if(panel)closePanel();},true);
+ for(const node of [header,toolbar,sheet,closeLegacy,quick])for(const type of ['keydown','keyup'])node.addEventListener(type,e=>{e.stopPropagation();if(type==='keydown'&&e.key==='Escape'){closePanel(true);closeAdvanced();}});
+ doc.addEventListener('keydown',e=>{if(e.key==='Escape'){if(panel){e.preventDefault();closePanel(true);}closeAdvanced();}},true);
+ window.addEventListener('hope:tour-change',e=>{if(e.detail?.active){closePanel();closeAdvanced();}sync();});
+ window.hopeTDOutdoor?.subscribe(()=>{if(panel==='views')el('hopeSimplePanelContent').innerHTML=viewContent();sync();});
+ const observer=new MutationObserver(()=>{sync();});observer.observe(main,{attributes:true,attributeFilter:['class','data-panel']});
+ for(const node of [el('navBar'),el('v50ViewTools')])if(node)observer.observe(node,{attributes:true,subtree:true,attributeFilter:['aria-pressed']});
+ doc.addEventListener('change',e=>{if(e.target?.closest?.('#controlPanel'))sync();});
+ window.addEventListener('resize',()=>{closePanel();sync();});
+ // The previous compact TD controls are superseded by the same navigation on all projects.
+ window.HOPESimpleViewer={get:()=>({panel,project:api.get().project}),openPanel,closePanel,project,sync};
+ sync();window.dispatchEvent(new Event('resize'));
+ if(!location.hash&&!new URLSearchParams(location.search).has('outdoor'))api.view('overview');
+})();

@@ -1,4 +1,4 @@
-// Separate outdoor concept by TD Ldt Rwanda. This geometry is not an approved
+// Separate outdoor concept by TC LDT Rwanda. This geometry is not an approved
 // site set-out, is not included in HOPE funding, and is hidden until selected.
 (function (root) {
   'use strict';
@@ -8,7 +8,7 @@
     api = api || root.hopePhotoCorrectionScene;
     options = options || {};
     if (!api || !api.meshes || !api.pushRuntimeMesh || !api.boxRaw || !api.v17TubeRaw) return null;
-    const pitch = { x0:11,z0:49,x1:31,z1:61,length:20,width:12,corners:[[11,49],[31,49],[31,61],[11,61]] };
+    const pitch = { x0:3,z0:63,x1:43,z1:83,length:40,width:20,corners:[[3,63],[43,63],[43,83],[3,83]] };
     const garden = options.gardenBounds || { x0: 10.1, z0: 39.2, x1: 13.9, z1: 43.4 };
     const batches = new Map(), meshIds = [], objects = [], benches = [], trees = [], beds = [], birdhouses = [], cropBeds = [], learningTables = [], infoSigns = [];
     let visible = false;
@@ -36,17 +36,17 @@
       for(let i=0;i<lat;i++)for(let j=0;j<lon;j++){const a=p(i,j),b=p(i,j+1),c=p(i+1,j+1),d=p(i+1,j);tri(raw,a,b,c);tri(raw,a,c,d);}
     }
     // Garden football area, completely separate from the woodland classroom.
-    const mx=21,mz=55,Y=.36,L=.14;
-    box('pitch','surface','#789253',4,11,.07,49,31,.33,61);
-    for(let n=0;n<10;n++)if(n%2===0)box('pitch','grass-bands','#829d5d',4,11+n*2,.331,49,13+n*2,.334,61);
+    const mx=(pitch.x0+pitch.x1)/2,mz=(pitch.z0+pitch.z1)/2,Y=.36,L=.14;
+    box('pitch','surface','#789253',4,pitch.x0,.07,pitch.z0,pitch.x1,.33,pitch.z1);
+    for(let n=0;n<10;n++)if(n%2===0)box('pitch','grass-bands','#829d5d',4,pitch.x0+n*4,.331,pitch.z0,pitch.x0+(n+1)*4,.334,pitch.z1);
     function stripe(x0,z0,x1,z1){box('pitch','lines','#f4f0df',0,x0,Y,z0,x1,Y+.009,z1);}
-    stripe(11,49,31,49+L);stripe(11,61-L,31,61);stripe(11,49,11+L,61);stripe(31-L,49,31,61);stripe(21-L/2,49,21+L/2,61);
+    stripe(pitch.x0,pitch.z0,pitch.x1,pitch.z0+L);stripe(pitch.x0,pitch.z1-L,pitch.x1,pitch.z1);stripe(pitch.x0,pitch.z0,pitch.x0+L,pitch.z1);stripe(pitch.x1-L,pitch.z0,pitch.x1,pitch.z1);stripe(mx-L/2,pitch.z0,mx+L/2,pitch.z1);
     function ring(part,name,color,cx,cz,r,width,y){const raw=bucket(part,name,color,0);for(let n=0;n<48;n++){const a=n*Math.PI/24,b=(n+1)*Math.PI/24;
       const p=[cx+(r-width/2)*Math.cos(a),y,cz+(r-width/2)*Math.sin(a)],q=[cx+(r+width/2)*Math.cos(a),y,cz+(r+width/2)*Math.sin(a)],s=[cx+(r+width/2)*Math.cos(b),y,cz+(r+width/2)*Math.sin(b)],t=[cx+(r-width/2)*Math.cos(b),y,cz+(r-width/2)*Math.sin(b)];tri(raw,p,t,s);tri(raw,p,s,q);}}
-    ring('pitch','lines','#f4f0df',mx,mz,2,L,Y);ring('pitch','lines','#f4f0df',mx,mz,.10,.10,Y);
+    ring('pitch','lines','#f4f0df',mx,mz,3,L,Y);ring('pitch','lines','#f4f0df',mx,mz,.10,.10,Y);
     const goals=[];
     for(const side of [-1,1]){
-      const gx=side<0?11:31,back=gx+side*.9,z0=53.5,z1=56.5,h=2.1,base=.35;
+      const gx=side<0?pitch.x0:pitch.x1,back=gx+side*.9,z0=mz-1.5,z1=mz+1.5,h=2.1,base=.35;
       goals.push({x0:Math.min(gx,back),z0,x1:Math.max(gx,back),z1,width:3,depth:.9});
       tube('pitch','goal-frame','#e9e6d9',9,[[gx,base,z0],[gx,h,z0],[gx,h,z1],[gx,base,z1]],.05,8);
       for(const z of [z0,z1])tube('pitch','goal-frame','#e9e6d9',9,[[gx,h,z],[back,base,z],[gx,base,z]],.04,7);
@@ -54,7 +54,7 @@
       for(let i=1;i<12;i++){const z=z0+i*.25;tube('pitch','goal-net','#d6dcd0',0,[[gx,h,z],[back,base,z]],.012,4);}
       for(let j=1;j<7;j++){const t=j/7,y=h*(1-t)+base*t,x=gx+(back-gx)*t;tube('pitch','goal-net','#d6dcd0',0,[[x,y,z0],[x,y,z1]],.012,4);}
       const inner=gx-side*3;
-      stripe(Math.min(gx,inner),52.5,Math.max(gx,inner),52.5+L);stripe(Math.min(gx,inner),57.5-L,Math.max(gx,inner),57.5);stripe(inner-L/2,52.5,inner+L/2,57.5);
+      stripe(Math.min(gx,inner),mz-3,Math.max(gx,inner),mz-3+L);stripe(Math.min(gx,inner),mz+3-L,Math.max(gx,inner),mz+3);stripe(inner-L/2,mz-3,inner+L/2,mz+3);
     }
     // Woodland discovery and agriculture stations use gaps and two small proposed clearings.
     const learningStations=[
@@ -188,14 +188,14 @@
     for(const [key,b]of batches){if(!b.raw.length)continue;const o=api.pushRuntimeMesh('TD-'+key,'landscape',b.color,1,b.raw,false,false);o.v8Material=b.material;o.hidden=true;o.tdOutdoor=true;o.tdPart=b.part;objects.push(o);meshIds.push(o.id);}
     const enabledParts={pitch:true,seating:true,trees:true,garden:true,learning:true};
     function sync(){for(const o of objects)o.hidden=!(visible&&enabledParts[o.tdPart]);api.refresh?.();}
-    installed={title:'TD Ldt Rwanda - separate proposed extension',author:'TD Ldt Rwanda',funding:'HOPE will not finance these additions.',
+    installed={title:'TC LDT Rwanda extension idea',author:'TC LDT Rwanda',funding:'HOPE will not finance these additions.',
       status:'Garden football area and woodland learning stations; indicative locations, not an approved set-out.',
-      placementNote:'The 20 x 12 m football area is in the rear garden/open area. The forest has separate learning stations and shade seating. Confirm the final layout, ground conditions and access on site.',
+      placementNote:'The 40 x 20 m football area is in the rear garden/open area. The forest has separate learning stations and shade seating. The layout is indicative: confirm surveyed boundaries, safe clearances, ground conditions and access on site.',
       plantingNote:'Four illustrative woodland trees are proposed for removal to make two small growing and learning pockets. All other trees stay. Exact tree selection and growing light need checking on site.',
       pitch,pitchCorners:pitch.corners,goals,garden,benches,trees,beds,birdhouses,cropBeds,learningTables,infoSigns,learningStations,stations:learningStations,meshIds,objects,treeConflicts,nearTrunkChecks,
       get visible(){return visible;},setVisible(on){visible=!!on;sync();return visible;},setPart(part,on){if(part in enabledParts){enabledParts[part]=!!on;sync();}},getParts(){return {...enabledParts};},
       refreshVegetation(){root.hopeTDVegetation?.setVisible(visible);api.refresh?.();},getVegetationPreview(){return root.hopeTDVegetation?.getReport?.()||[];},vegetationNote:'Four proposed woodland tree removals create two small pockets. The remaining forest is retained; the original campus view restores every tree.',
-      camera:{overview:{yaw:-2.61,el:1.13,dist:116,t:[21,0,34]},plan:{yaw:-Math.PI,el:1.567,dist:111,t:[21,0,34]},pitch:{yaw:-2.55,el:1.05,dist:49,t:[21,0,55]},forest:{yaw:2.68,el:1.06,dist:43,t:[4.5,0,21]},garden:{yaw:-2.4,el:1.1,dist:25,t:[12,0,40]}},bounds:[-16,0,2,44,12,64]};
+      camera:{overview:{yaw:-2.61,el:1.13,dist:145,t:[21,0,40]},plan:{yaw:-Math.PI,el:1.567,dist:145,t:[21,0,40]},pitch:{yaw:-2.55,el:1.05,dist:82,t:[23,0,73]},forest:{yaw:2.68,el:1.06,dist:43,t:[4.5,0,21]},garden:{yaw:-2.4,el:1.1,dist:25,t:[12,0,40]}},bounds:[-16,0,2,44,12,83]};
     root.TD_OUTDOOR_GEOMETRY=installed;return installed;
   }
   root.installTDOutdoorGeometry=installTDOutdoorGeometry;
