@@ -1,6 +1,14 @@
-# HOPE 3D Symbol — V9.2
+# HOPE 3D Symbol — V9.3
 
-An interactive school-on-a-book logo for Help Organization Pro Education. The 14-second opening film brings Ngarama onto the book, assembles the school and follows the scene from sunlight to lit classrooms. The full 42-second tour and the individual views are available under **Explore**.
+An interactive school-on-a-book logo for Help Organization Pro Education. The 14-second opening film brings Ngarama onto the book, assembles the school and follows the scene from sunlight to lit classrooms. Use **Simulations** for rainwater, ventilation, sunlight, solar energy and school life. **Explore** opens the 42-second tour and the individual architectural views.
+
+## Sun, rain and ventilation
+
+**Sun & rooflights** starts with an oblique view of all three rooms. **Roof cutaway** switches the opaque parts of the roof between a ghosted display and their ordinary appearance. Their physical positions still determine where the sun reaches the interior. In a classroom, **Look at rooflight** frames the overhead pane and the desks. **Desk view** restores the closer view. The three openings use the original glass geometry. The light patch moves across desks, floor and walls with the direction of the sun, with soft edges for the frosted glazing.
+
+**Rainwater tank** frames the ribbed tank on the east side. Water follows the main roof and veranda canopy to their respective eaves and drainpipes. A sight glass shows the water level rising. The tank is an illustrative accessory attached to the veranda. **Airflow** shows separate paths through the windows, doors and permanent high-level vents. Operate **Windows** and **Doors** independently to compare all four configurations.
+
+The same simulation chooser is available inside the rooms and on the small phone header. Direct links use `?simulation=sun`, `air`, `rain`, `energy` or `people` as the simulation parameter. Starting sun or ventilation from inside a room keeps the visitor in that room. Rainwater opens on the tank outside. Playback continues as the visitor rotates, pans or zooms.
 
 ## Step inside a classroom
 
@@ -19,16 +27,16 @@ The **Ansichten** menu appears as **Explore** in English. It also contains the p
 | Ngarama | A sculpted map rises from the binding. Gold and mint light traces follow three Rwanda contours, and small rings expand around the Ngarama marker. |
 | Assembly | The floor, desks, walls and roof separate along illuminated guides. Fine corner brackets follow each moving tier. Tap a part to highlight it or use **Select part**. |
 | Classrooms | The roof lifts for a quiet view of the interior. |
-| Airflow | Cyan traces travel through the model’s window and ventilation openings. **Windows open / Windows closed** changes the hinged glass and door leaves, and the remaining ventilation paths. |
-| Sunlight | A gold sun moves over the school. Its position drives the WebGL lighting and shadows. |
+| Airflow | Cyan traces follow the real window, door and upper vent openings. The window and door controls operate independently. The fixed vents remain open in every configuration. |
+| Sunlight | A moving sun projects light through one frosted rooflight per classroom. Its path and the patches inside are synchronized in WebGL2 and Canvas. |
 | Solar energy | Four illustrated blue panels collect light. Energy packets travel from the roof towards the three classrooms, whose lights rise as the packets arrive. |
-| Rainwater | Rain stops at the roof surfaces. Animated runoff follows the roof edges and downpipe into a small illustrated tank. |
+| Rainwater | Rain stops at the roof surfaces. Runoff follows the two roof slopes into gutters and downpipes at opposite eaves, filling a ribbed tank with a visible level gauge. |
 | School life | Twelve illustrated pupils walk through the three front classroom doors and gather on the veranda. |
 | Dusk | The classroom lights switch on and window grilles cast their patterns across the pages. |
 
 The complete tour keeps progressing while you rotate, pan, pinch or zoom the model, including its movement after you release a drag. Selecting a simulation holds the building at that scene while its effects keep animating during camera movement. Only deliberate Pause or timeline/inspection actions stop playback. Use **Full tour · 42 s** to return to the complete sequence.
 
-**Centre the view** restores the camera by the shortest rotation without changing the selected scene, simulation time, window state or playback. The same action is available through `R` and double-click. Airflow has moving twin filaments and tapered bright tails; sunlight adds a compact corona and roof glints; rain creates roof-plane impact rings, runoff trails, downpipe packets and tank ripples. Pupils turn and greet each other after arriving. Jade and blue reflections move across the finished book and roof surfaces throughout the tour and while a selected simulation plays. A small caption names the current chapter, and the menu highlights it as the tour progresses.
+**Centre the view** restores the camera by the shortest rotation without changing the selected scene, simulation time, window state or playback. The same action is available through `R` and double-click. Airflow has moving twin filaments and tapered bright tails; sunlight crosses the rooflights and interior surfaces; rain creates roof-plane impact rings, runoff trails, downpipe packets and tank ripples. Pupils turn and greet each other after arriving. Jade and blue reflections move across the finished book and roof surfaces throughout the tour and while a selected simulation plays. A small caption names the current chapter, and the menu highlights it as the tour progresses.
 
 The solar chapter uses a six-second repeating sequence. Cyan charge sweeps cross four panel cell grids, then bright packets follow an exterior feed towards the classrooms. Each room warms as its packet arrives. A slightly darker setting makes the energy-to-light sequence visible while retaining the school’s architectural detail.
 
@@ -81,7 +89,9 @@ python -m playwright install chromium
 python hope-symbol/verify.py
 ```
 
-Use `--chromium /path/to/chromium` to test with an existing Chromium executable. The script launches an ephemeral local server for the sandboxed mobile embed tests. It exercises real rendering and asserts mode selection, camera gestures during playback, Pause, recentring, window state, timeline seeking, reduced motion, offscreen suspension, the document visibility handler and the two loop seams.
+Use `--chromium /path/to/chromium` to test with an existing Chromium executable. The script launches an ephemeral local server for the sandboxed mobile embed tests. It exercises real rendering and asserts mode selection, camera gestures during playback, Pause, recentring, independent window and door states, timeline seeking, reduced motion, offscreen suspension, the document visibility handler and the two loop seams.
+
+V9.3 checks compare rendered frames at different sun positions in all three rooms, track the tank sight glass through its fill cycle, and exercise every combination of window and door openings in both rendering engines.
 
 Each V9.2 classroom was tested through its window and chalkboard in both renderers. The phone checks cover a small embedded poster, expansion into a page-level dialog, a pinch during the classroom journey, and return to the book.
 

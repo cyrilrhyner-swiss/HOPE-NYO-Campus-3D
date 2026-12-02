@@ -298,16 +298,18 @@ def tap_projected(page, selector):
                      bounds["y"] + bounds["height"] / 2)
 
 
-def frame_sample(page):
+def frame_sample(page, width=32, height=24):
     # Read actual composited geometry. DOM overlays and camera metadata alone
     # cannot detect a blank fallback or an incorrectly clipped classroom.
-    return page.evaluate("""() => {
+    return page.evaluate("""async ([width, height]) => {
+        // A control's DOM state changes before the next scheduled draw.
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         const thumb = document.createElement('canvas');
-        thumb.width = 32; thumb.height = 24;
+        thumb.width = width; thumb.height = height;
         const ctx = thumb.getContext('2d');
         ctx.drawImage(canvas, 0, 0, thumb.width, thumb.height);
         return Array.from(ctx.getImageData(0, 0, thumb.width, thumb.height).data);
-    }""")
+    }""", [width, height])
 
 
 def check_room_pixels(exterior, interior):
@@ -386,6 +388,170 @@ def verify_classrooms(browser, url, fallback):
           "Canvas 2D" if fallback else "WebGL2", flush=True)
 
 
+def choose_simulation(view, name):
+    view.locator("#simulation-toggle").click()
+    assert view.locator("#simulation-list").is_visible()
+    for option in ("sun", "air", "rain", "energy", "people"):
+        assert view.locator(f"#select-{option}").is_visible()
+    view.locator(f"#select-{name}").click()
+
+
+def verify_rooflight(page):
+    # Subtract matched frames at each instant. Ordinary sun/shadow changes
+    # cannot satisfy the test because only transmission through the panes varies.
+    samples = page.evaluate("""() => {
+        const thumb = document.createElement('canvas');
+        thumb.width = 144; thumb.height = 96;
+        const ctx = thumb.getContext('2d', {willReadFrequently:true});
+        function frame() {
+            queuedDraw(performance.now());
+            ctx.clearRect(0, 0, thumb.width, thumb.height);
+            ctx.drawImage(canvas, 0, 0, thumb.width, thumb.height);
+            return ctx.getImageData(0, 0, thumb.width, thumb.height).data;
+        }
+        const original = rooflightDaylight;
+        return [2.1, 3.35].map(t => {
+            simulationTime = t;
+            let base;
+            try {
+                rooflightDaylight = (...args) => [...original(...args).slice(0,3), 0];
+                base = frame();
+            } finally { rooflightDaylight = original; }
+            const lit = frame();
+            let desk=0, floor=0, count=0, sumX=0;
+            for (let y=44; y<94; y++) for (let x=3; x<142; x++) {
+                const i=4*(y*144+x), r=base[i], g=base[i+1], b=base[i+2];
+                if (base[i+3]<245 || lit[i]-r<5 || lit[i]-r+lit[i+1]-g<12) continue;
+                // The lower image contains warm timber desks and the pale floor.
+                if (r>1.20*g && g>1.25*b) desk++;
+                else if (r>65 && g>65 && b>45 && r<=1.22*g && g>.97*b) floor++;
+                count++; sumX+=x;
+            }
+            return {desk, floor, x:sumX/Math.max(count,1)};
+        });
+    }""")
+    assert all(sample["desk"] >= 40 and sample["floor"] >= 10 for sample in samples), samples
+    assert samples[0]["x"] - samples[1]["x"] > 10, samples
+
+
+def verify_science(browser, url, fallback):
+    page = browser.new_page(viewport={"width": 600, "height": 400}, reduced_motion="reduce")
+    if fallback:
+        page.add_init_script(FORCE_CANVAS)
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto(f"{url}/index.html?lang=en&quality=full")
+    ready(page)
+    assert page.evaluate("!!gl") != fallback
+    choose_simulation(page, "sun")
+    cutaway = page.locator("#sun-roof-view")
+    assert cutaway.get_attribute("aria-pressed") == "true"
+    section = frame_sample(page)
+    cutaway.click()
+    page.wait_for_function("sunSectionAmount() === 0")
+    assert sum(abs(a-b) for a, b in zip(section, frame_sample(page))) > 800
+    cutaway.click()
+    for room in range(3):
+        choose(page, f"enter-room-{room}")
+        page.wait_for_function("classroomJourney.progress === 1")
+        cutaway.wait_for(state="visible")
+        if page.evaluate("sunRoomView"):
+            cutaway.click()
+        verify_rooflight(page)
+        desk_view = frame_sample(page)
+        cutaway.click()
+        page.wait_for_function("sunRoomView")
+        assert sum(abs(a-b) for a, b in zip(desk_view, frame_sample(page))) > 800
+        page.locator("#room-return").click()
+
+    choose(page, "enter-room-1")
+    choose_simulation(page, "air")
+    assert page.evaluate("classroomJourney.room === 1 && simulationMode === 'air'")
+    def flow_lines():
+        return page.evaluate("""() => {
+            let count=0;
+            appendAirflow({dot:()=>{},line:(a,b,c,strength)=>{if(strength>.01) count++;}},
+                          {...simulationState(),time:1.2,airTime:1.2});
+            return count;
+        }""")
+
+    opened = frame_sample(page)
+    flows = {(1, 1): flow_lines()}
+    for selector, window, door in (
+        ("#windows", 0, 1), ("#air-doors", 0, 0), ("#windows", 1, 0),
+    ):
+        page.locator(selector).click()
+        page.wait_for_function(
+            "v => simulationState().windows === v[0] && simulationState().doors === v[1]",
+            arg=[window, door],
+        )
+        assert page.evaluate("classroomJourney.room === 1")
+        flows[window, door] = flow_lines()
+        if window == door == 0:
+            # Record actual emitted strokes, including the remaining permanent
+            # ventilation paths, at two phases of the same paused close-up.
+            moving_vents = page.evaluate("""() => {
+                function flow(t) {
+                    const dots=[], lines=[];
+                    appendAirflow({dot:(p,c,a)=>{if(a>.05)dots.push(p)},
+                                   line:(a,b,c,alpha)=>{if(alpha>.05)lines.push(b)}},
+                                  {...simulationState(), time:t, airTime:t});
+                    return {dots,lines};
+                }
+                const a=flow(1.2), b=flow(2.9);
+                return a.lines.length > 0 && b.lines.length > 0 &&
+                    JSON.stringify(a)!==JSON.stringify(b);
+            }""")
+            assert moving_vents
+        closed = frame_sample(page)
+        assert sum(abs(a-b) for a, b in zip(opened, closed)) > 80, selector
+        opened = closed
+    for state_pair in ((1, 0), (0, 1)):
+        assert flows[1, 1] > flows[state_pair] > flows[0, 0] > 0, flows
+    choose_simulation(page, "rain")
+    page.wait_for_function("simulationMode === 'rain' && !isClassroomActive()")
+    assert page.evaluate("""() => {
+        prepareWeatherPaths();
+        const streams = weatherStreams.map(stream => stream.path.points);
+        const lid = rainwaterHardware().find(part => part.name.includes('lid'));
+        const shell = rainwaterHardware().find(part => part.name.includes('ribbed tank'));
+        const top = Math.max(...lid.v.filter((_, i) => i%3 === 1));
+        const radius = Math.max(...shell.v.filter((_, i) => i%3 === 0)) - rainTank.x;
+        return streams.some(p => p.at(-1)[2] < p[0][2]) && streams.some(p => p.at(-1)[2] > p[0][2]) &&
+            streams.every(p => p.every((point,i) => !i || point[1] <= p[i-1][1]+.001)) &&
+            rainGutters.length === 2 && rainGutters.every(g => {
+                const end = g.feeder.at(-1);
+                return end[1] < g.outlet[1] && end[1] >= top - .02 && end[1] <= top + .06 &&
+                       Math.hypot(end[0]-rainTank.x, end[2]-rainTank.z) < radius;
+            });
+    }""")
+    # Hold camera, precipitation and simulation clock fixed. The changed pixels
+    # must belong to a small rising sight gauge, rather than moving raindrops.
+    page.evaluate("""() => {
+        simulationTime=6; window.realTankLevel=rainwaterLevel;
+        rainwaterLevel=() => window.realTankLevel(.45);
+        queuedDraw(performance.now());
+    }""")
+    try:
+        low = frame_sample(page, 160, 104)
+    finally:
+        page.evaluate("""() => {
+            rainwaterLevel=window.realTankLevel; delete window.realTankLevel;
+            queuedDraw(performance.now());
+        }""")
+    high = frame_sample(page, 160, 104)
+    assert page.evaluate("rainwaterLevel(6) > rainwaterLevel(.45)")
+    changed = [(p%160, p//160) for p in range(160*104)
+               if sum(abs(high[4*p+k] - low[4*p+k]) for k in (1,2)) > 20]
+    assert len(changed) >= 12, len(changed)
+    assert max(x for x,_ in changed) - min(x for x,_ in changed) < 35
+    assert max(y for _,y in changed) - min(y for _,y in changed) < 30
+    assert not errors, errors
+    page.close()
+    print("PASS projected rooflight, classroom ventilation and roof drainage",
+          "Canvas 2D" if fallback else "WebGL2", flush=True)
+
+
 def verify_small_header(browser, url):
     # The header fits a 324×220 slot; registered hosts open a larger reader.
     ctx = browser.new_context(viewport={"width": 390, "height": 680}, device_scale_factor=1,
@@ -423,6 +589,21 @@ def verify_small_header(browser, url):
     page.keyboard.press("Escape")
     dialog.wait_for(state="hidden")
     assert poster.is_visible()
+    frame.locator("#simulation-toggle").tap()
+    choices = frame.locator("#simulation-list")
+    assert choices.is_visible()
+    for option in ("sun", "air", "rain", "energy", "people"):
+        assert choices.locator(f"#select-{option}").is_visible()
+    frame.locator("#select-air").tap()
+    dialog.wait_for(state="visible")
+    air = page.locator("#hope-logo-expanded").element_handle().content_frame()
+    ready(air)
+    air.wait_for_function("simulationMode === 'air'")
+    air.locator("#windows").tap()
+    air.locator("#air-doors").tap()
+    air.wait_for_function("simulationState().windows === 0 && simulationState().doors === 0")
+    air.locator("#playback").tap()
+    wait_for_motion(air, state(air))
     ctx.close()
 
     # A restrictive third-party sandbox has no host listener. Its poster still
@@ -506,6 +687,8 @@ def main():
             verify_desktop(browser, url, fallback=True)
             verify_classrooms(browser, url, fallback=False)
             verify_classrooms(browser, url, fallback=True)
+            verify_science(browser, url, fallback=False)
+            verify_science(browser, url, fallback=True)
             verify_touch(browser, url, fallback=False)
             verify_touch(browser, url, fallback=True)
             verify_mobile_layout(browser, url)

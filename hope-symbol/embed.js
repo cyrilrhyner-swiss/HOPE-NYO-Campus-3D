@@ -18,9 +18,10 @@
   `;
   document.head.append(style);
   let active = null;
-  const send = (frame, type) => frame.contentWindow?.postMessage({type}, '*');
+  const send = (frame, type) => frame.contentWindow?.postMessage(
+    type === 'hope-logo:available' ? {type,simulations:true} : {type}, '*');
 
-  function open(source, url) {
+  function open(source, url, simulation) {
     if (active) {
       if (active.source === source) send(source, 'hope-logo:expanded');
       return;
@@ -38,7 +39,13 @@
     if (source.hasAttribute('sandbox')) view.setAttribute('sandbox',source.getAttribute('sandbox'));
     if (source.hasAttribute('referrerpolicy')) view.referrerPolicy = source.referrerPolicy;
     url.searchParams.set('mode','compact');
-    url.searchParams.set('reveal','classroom');
+    if (['rain','sun','air','energy','people'].includes(simulation)) {
+      url.searchParams.delete('reveal');
+      url.searchParams.set('simulation',simulation);
+    } else {
+      url.searchParams.delete('simulation');
+      url.searchParams.set('reveal','classroom');
+    }
     view.src = url.href;
     const close = document.createElement('button');
     close.type = 'button';
@@ -81,6 +88,6 @@
     const opaque = source.hasAttribute('sandbox') && !source.sandbox.contains('allow-same-origin');
     if (event.origin !== url.origin && !(opaque && event.origin === 'null')) return;
     if (type === 'hope-logo:hello') send(source,'hope-logo:available');
-    else open(source,url);
+    else open(source,url,event.data.simulation);
   });
 })();

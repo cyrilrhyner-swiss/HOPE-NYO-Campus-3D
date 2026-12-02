@@ -226,6 +226,38 @@ html.standalone .stage:before{
 #classroom-portals [hidden],#room-tools[hidden],.phone-logo-poster #classroom-portals,.phone-logo-poster #room-tools{display:none!important}
 @media(pointer:coarse){#room-tools :is(button,a){min-height:44px}}
 
+
+#simulation-dock{--sim-offset:10px;position:absolute;z-index:10;top:var(--sim-offset);right:var(--sim-offset);
+ display:flex;flex-direction:column;align-items:flex-end;gap:3px;color:#edf7ec;font:600 12px/1.18 system-ui}
+#simulation-dock button{font:inherit;cursor:pointer}
+#simulation-dock[hidden],#simulation-dock [hidden]{display:none!important}
+#simulation-toggle,#simulation-options button{min-height:32px;display:flex;align-items:center;gap:6px;
+ padding:5px 9px;border:1px solid #709382;border-radius:17px;background:#142d25f0;color:inherit}
+#simulation-toggle svg,#simulation-list svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#simulation-toggle[aria-expanded=true]{background:#d2e6d5;color:#142d25}
+#simulation-options button{color:#f0e2bd;background:#24332afa;border-color:#aa986e;font-size:11px}
+#simulation-options button[aria-pressed=true]::before{content:"✓"}
+#simulation-list{position:absolute;right:0;top:calc(100% + 3px);width:206px;max-width:calc(100vw - 18px);
+ max-height:calc(100dvh - 52px);overflow:auto;overscroll-behavior:contain;padding:4px;border-radius:13px;
+ border:1px solid #739381;background:#142922fa;box-shadow:0 6px 16px #0006}
+#simulation-list button{display:flex;align-items:center;gap:9px;width:100%;border:0;border-radius:8px;
+ background:transparent;color:inherit;text-align:left;min-height:38px;padding:7px 9px}
+#simulation-list button[aria-pressed=true]{background:#294d3f}
+#simulation-list button[aria-pressed=true]::after{content:"✓";margin-left:auto;color:#deecd9}
+#simulation-dock button:hover,#simulation-dock button:focus-visible{outline:2px solid #accdb2;outline-offset:-2px}
+#select-sun svg,#select-energy svg{color:#f2d18b}#select-air svg{color:#96e4de}#select-rain svg{color:#abd9f6}
+#scene-caption{max-width:calc(100% - 148px)}
+.hosted-large-viewer #simulation-dock{right:60px}
+.hosted-large-viewer #simulation-list{max-width:calc(100vw - 68px)}
+.hosted-large-viewer #scene-caption{max-width:calc(100% - 200px)}
+@media(max-height:300px){
+ #simulation-dock{--sim-offset:4px}
+ #simulation-list{width:268px;display:grid;grid-template-columns:1fr 1fr;max-height:calc(100dvh - 49px)}
+ #simulation-list button{font-size:11px;min-height:36px;gap:5px;padding:5px 6px}
+}
+@media(pointer:coarse){
+ #simulation-toggle,#simulation-options button,#simulation-list button{min-height:44px}
+}
 </style></head><body><div class="stage" id="stage"><canvas id="webgl" tabindex="0" aria-label="Drehbares 3D-Logo mit Buch und Schule"></canvas><div id="fallback"></div>
 <button id="open-classroom-film" type="button"><span><b></b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11m-4-4 4 4-4 4"/></svg></span></button>
 <div id="viewer-controls"><div id="views"><button type="button" id="viewMenuToggle" aria-expanded="false" aria-controls="viewMenu"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2.5 7 9.5-5 9.5 5-9.5 5-9.5-5Zm1 5.5L12 17l8.5-4.5M4 17l8 4 8-4"/></svg><b></b><i class="chev" aria-hidden="true">⌄</i></span></button><button id="tierFocus" type="button" hidden><span><b></b></span></button><div id="viewMenu" role="group" aria-labelledby="viewMenuToggle" hidden><button type="button" id="atlas"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v15l-6 3-6-3-6 3z M9 3v15m6-13v16"/></svg><b></b></button><button type="button" id="assembly"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2.5 7 9.5-5 9.5 5-9.5 5-9.5-5Zm1 5.5L12 17l8.5-4.5M4 17l8 4 8-4"/></svg><b></b></button><button type="button" id="rooms"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 9 9-5 9 5-9 5-9-5Zm1 4 8 4 8-4M5 16v2l7 3.5 7-3.5v-2"/></svg><b></b></button><button type="button" id="dusk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19.5 14.8a7.9 7.9 0 0 1-10.3-10A8.2 8.2 0 1 0 19.5 14.8Z M16.7 4.2v4m-2-2h4"/></svg><b></b></button></div></div>
@@ -295,6 +327,9 @@ void main(){float c=cos(rotation),s=sin(rotation);mat2 fold=mat2(pageFold.x,page
 vec3 p=position;
 p.xy=fold*(p.xy-vec2(0.,.133))+vec2(0.,.133);
 p+=offset;p.y+=levitation;fragPos=vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z);vec3 sheetNormal=vec3(fold*normal.xy,normal.z);norm=vec3(c*sheetNormal.x+s*sheetNormal.z,sheetNormal.y,-s*sheetNormal.x+c*sheetNormal.z);lightPosition=(shadowMatrix*vec4(fragPos,1.)).xyz*.5+.5;objectPosition=position;featureBary=featureVertex;shade=contact;gl_Position=projection*view*vec4(fragPos,1.);}`;
+// Measured in the original ROOFLIGHT FROSTED-GLASS primitive. Its three
+// sheets share one pitched plane and rectangular extents in the XZ plane.
+const rooflightGeometry={spacing:2.89833,halfWidth:.29403,centerZ:-.420229,halfLength:1.260143,height:3.70521,slope:.114286};
 const fragment=`#version 300 es
 precision highp float;
 in vec3 fragPos,norm,objectPosition,lightPosition;
@@ -314,6 +349,9 @@ float visibility(float incidence) {
     texture(studioDepth,p+vec3(-.46*radius, .83*radius,0.)));
 }in float shade;uniform vec4 lighting;uniform float surfaceKind;uniform vec2 sectionScan; uniform vec3 bayLight;in vec3 featureBary;out vec4 outColor;
 uniform vec2 drawingReveal;
+uniform float sunCutaway;
+uniform vec4 rooflightSun; // building-local direction toward the sun and transmitted intensity
+uniform vec2 rainGauge; // local water height and rain scene visibility
 uniform vec3 lessonRoom; // room centre X, material blend, chalkboard flag
 uniform sampler2D chalkMask;
 uniform vec3 simulationSun;uniform float blueHour;uniform float inspectTier;uniform vec2 assemblyMaterial;uniform vec3 studio;uniform vec4 pointerLamp;
@@ -350,6 +388,18 @@ float bayAt(float x) {
   float west=smoothstep(-1.54,-1.35,x), east=smoothstep(1.35,1.54,x);
   return mix(mix(bayLight.x,bayLight.y,west),bayLight.z,east);
 }
+// Trace from the receiving surface to the three original sloped glass panels.
+// Each classroom owns its own aperture; its partition blocks light from its neighbour.
+float rooflightExposure(vec3 p,vec3 localNormal) {
+ if(p.y<2.025 || p.y>3.71 || abs(p.x)>4.40 || p.z< -2.258 || p.z>1.418) return 0.;
+ float bay=clamp(floor((p.x+.025*localNormal.x)/${rooflightGeometry.spacing}+.5),-1.,1.)*${rooflightGeometry.spacing};
+ float travel=(${rooflightGeometry.height}+${rooflightGeometry.slope}*p.z-p.y)/(rooflightSun.y-${rooflightGeometry.slope}*rooflightSun.z);
+ if(travel<=0.)return 0.;
+ vec2 hit=p.xz+travel*rooflightSun.xz;
+ float edge=max(abs(hit.x-bay)-${rooflightGeometry.halfWidth},abs(hit.y-(${rooflightGeometry.centerZ}))-${rooflightGeometry.halfLength});
+ float pen=.024+.067*travel;
+ return (1.-smoothstep(-pen,pen,edge))*(.76+.24*(1.-smoothstep(-2.4*pen,pen*.30,edge)));
+}
 vec3 film(vec3 c){c=max(c,vec3(0.));c=clamp((c*(2.51*c+.03))/(c*(2.43*c+.59)+.14),0.,1.);return pow(c,vec3(1./2.2));}
 void main(){
  bool cutting=surfaceKind>.5 && blueMode<.5 && sectionScan.x>.0001;
@@ -371,17 +421,24 @@ void main(){
  tint=mix(tint,vec3(1.,.71,.29),.82*warm);
  // The sill reflects more amber near the bottom of a lit pane. The original
  // grille remains opaque in front of it, and the desks remain visible beyond.
+ float sunGlass=surfaceKind<1.5 ? rooflightSun.w : 0.;
  float litPane=blueHour*warm;
  float paneHeight=smoothstep(2.38,3.08,objectPosition.y);
  tint=mix(tint,mix(vec3(.89,.47,.18),vec3(1.,.85,.51),paneHeight),.82*litPane);
  if(cutting) tint=mix(tint,vec3(.19,.58,.66),sectionScan.x*.78);
- float paneOpacity=min(.79,opacity*(.65+fresnel*.8)*fade+.17*warm+.21*litPane);
+ float paneOpacity=min(.79,opacity*(.65+fresnel*.8)*fade+.17*warm+.21*litPane+.22*sunGlass);
  if(lessonRoom.y>0. && surfaceKind>.5){
    float roomPane=lessonRoom.y*(1.-smoothstep(1.32,1.49,abs(objectPosition.x-lessonRoom.x)));
    float daylight=roomPane*(1.-.80*blueHour);
    vec3 sky=mix(vec3(.51,.61,.53),vec3(.75,.84,.85),smoothstep(2.38,2.95,objectPosition.y));
    tint=mix(tint,sky,.81*daylight);
    paneOpacity=mix(paneOpacity,.92,daylight);
+ }
+ // The underside of the frosted panel sees the bright sky, even while
+ // the classroom ceiling either side remains in shade.
+ if(sunGlass>0.){
+   tint=mix(tint,mix(vec3(.96,.92,.78),vec3(.96,.97,.92),rooflightSun.y),.86*sunGlass);
+   paneOpacity=mix(paneOpacity,.95,sunGlass*lessonRoom.y);
  }
  outColor=vec4(tint,paneOpacity);return;}
  vec3 local=objectPosition;float glow=0.;
@@ -487,9 +544,10 @@ c += lamp * (finishedSurface>.5 ? vec3(.37,.49,.44) : vec3(.16,.17,.13));
    else c=mix(c,vec3(.045,.40,.31)*(.33+1.80*lum),.66*assemblyMaterial.y);
  }
  // The book's white/green split gives way to classroom finishes as the camera enters.
- if(lessonRoom.y>0. && (surfaceKind>1.5 || (surfaceKind>.5 && n.y<-.15)) && local.z<1.45 && local.z> -2.30){
+ float sectionMaterial=sunCutaway*float(surfaceKind>1.5 && local.y<3.45 && local.z<1.33 && local.z> -2.22);
+ if(max(sectionMaterial,lessonRoom.y)>0. && (surfaceKind>1.5 || (surfaceKind>.5 && n.y<-.15)) && local.z<1.45 && local.z> -2.30){
    float dx=local.x-lessonRoom.x;
-   float amount=lessonRoom.y*(1.-smoothstep(1.45,1.505,abs(dx)));
+   float amount=max(sectionMaterial,lessonRoom.y*(1.-smoothstep(1.45,1.505,abs(dx))));
    float sunPatch=frontWindow(dx-.24*(local.z+2.23),local.y+.24*(local.z+2.23),.055);
    sunPatch*=smoothstep(-.3,.6,n.y)*(1.-blueHour);
    float luminance=dot(c,vec3(.213,.715,.072));
@@ -508,7 +566,21 @@ c += lamp * (finishedSurface>.5 ? vec3(.37,.49,.44) : vec3(.16,.17,.13));
    }else if(base.g>.25){
      c=mix(c,vec3(.73,.73,.64)*incident,amount*.91);
    }
-   c+=vec3(.31,.173,.059)*sunPatch*amount;
+   c+=vec3(.31,.173,.059)*sunPatch*amount*(1.-rooflightSun.w);
+ }
+ if(rooflightSun.w>.001 && surfaceKind>1.5 && abs(local.x)<4.402 && local.z> -2.26 && local.z<1.42 && local.y>=2.025){
+   vec3 normalLocal=vec3(facadeFrame.x*n.x-facadeFrame.y*n.z,n.y,facadeFrame.y*n.x+facadeFrame.x*n.z);
+   bool outward=(local.z>1.35 && normalLocal.z>.4)||(local.z< -2.19 && normalLocal.z<-.4)||
+                (abs(local.x)>4.32 && normalLocal.x*sign(local.x)>.4);
+   float sunRoom=outward?0.:rooflightSun.w;
+   float aperture=rooflightExposure(local,normalLocal);
+   float incident=max(dot(normalLocal,rooflightSun.xyz),0.);
+   // The solid roof and furniture still cast shadows in the cutaway. A little
+   // transmission reaches a shadow's penumbra through the frosted material.
+   vec3 diffuseColour=clamp(2.5*c,vec3(.014),vec3(.96));
+   c*=1.-.42*sunRoom;
+   c+=sunRoom*aperture*incident*(.19+.81*sunlight)*
+      diffuseColour*vec3(2.45,2.12,1.73);
  }
  c=film(c*(lightMode>.5?.81:.75));if(blueMode>.5)c=base*.10+vec3(.04,.20,.26);
  if(blueHour>.001 && blueMode<.5 && (surfaceKind<.5 || (surfaceKind>1.5 && abs(local.y-2.04)<.04))){
@@ -525,6 +597,12 @@ c += lamp * (finishedSurface>.5 ? vec3(.37,.49,.44) : vec3(.16,.17,.13));
    }
    c+=(1.-c)*vec3(.98,.57,.20)*bounce;
    c+=(1.-c)*vec3(.99,.72,.31)*direct;
+ }
+ if(surfaceKind>2.5 && rainGauge.y>0. && blueMode<.5){
+   float submerged=1.-smoothstep(-.003,.003,local.y-rainGauge.x);
+   float depth=clamp((rainGauge.x-local.y)/.69,0.,1.);
+   vec3 liquid=mix(vec3(.14,.67,.72),vec3(.035,.32,.43),depth);
+   c=mix(c,liquid,rainGauge.y*submerged*.90);
  }
  // Ink only the architectural creases. Coplanar triangle diagonals stay invisible.
  if(drawingReveal.x>.001 && surfaceKind>.5){
@@ -697,6 +775,99 @@ function readStudioParts(base64){
  const out=[];for(const node of j.nodes){if(node.mesh==null)continue;for(const p of j.meshes[node.mesh].primitives){const name=node.name||'part',v=ac(p.attributes.POSITION),n=ac(p.attributes.NORMAL),col=ac(p.attributes.COLOR_0),f=ac(p.indices),material=j.materials[p.material],mat=material.pbrMetallicRoughness;let group=/cover/i.test(name)?'cover':/pages/i.test(name)?'page':/^roof/i.test(name)?'roof':/binding/i.test(name)?'detail':'structure';let o=group==='roof'?[0,.8,-.1]:group==='page'?[/left/i.test(name)?-.4:.4,name.endsWith('2')?.42:.24,.1]:group==='cover'?[/left/i.test(name)?-.48:.48,-.1,0]:group==='detail'?[0,0,0]:[0,.2,0];out.push({name,tier:assemblyTier(name),v,n,col,f,group,o,color:mat.baseColorFactor.slice(0,3),metallic:mat.metallicFactor,roughness:mat.roughnessFactor??.5,coat:material.extensions?.KHR_materials_clearcoat?.clearcoatFactor??0,alpha:mat.baseColorFactor[3]??1,center:meshCenter(v)})}}
  return out;
 }
+// An independent tank and its short east-side slab extension sit beside the
+// original veranda. Both renderers use these same surfaces. The school GLB
+// is untouched. Water levels illustrate collection, rather than a capacity.
+const rainTank={x:4.83,z:1.94,bottom:2.040};
+const rainGutters=[
+ {span:4.694,edge:-2.552,lip:3.406,outlet:[4.766,3.355,-2.588],
+  feeder:[[4.81,3.30,-2.588],[4.81,3.243,1.80],[4.81,3.105,1.80]]},
+ {span:4.526,edge:2.552,lip:3.258,outlet:[4.645,3.207,2.588],
+  feeder:[[4.74,3.160,2.52],[4.88,3.13,2.09],[4.88,3.105,2.09]]}
+];
+let rainHardware;
+function rainwaterHardware(){
+ if(rainHardware)return rainHardware;
+ const meshes=[];
+ function part(name,color,tier,roughness=.55){
+   const mesh={name:'Rainwater '+name,tier,group:tier===3?'roof':'structure',o:tier===3?[0,.8,-.1]:[0,.2,0],color,
+     metallic:.12,roughness,coat:.15,alpha:1,v:[],n:[],col:[],f:[]};
+   meshes.push(mesh);return mesh;
+ }
+ function quad(mesh,a,b,c,d){
+   const normal=norm(cross(c.map((v,i)=>v-a[i]),d.map((v,i)=>v-b[i])));
+   const k=mesh.v.length/3;
+   mesh.v.push(...a,...b,...c,...d);
+   for(let i=0;i<4;i++){mesh.n.push(...normal);mesh.col.push(.93,.93,.93,1);}
+   mesh.f.push(k,k+1,k+2,k,k+2,k+3);
+ }
+ const pad=part('pad',[.47,.54,.48],0);
+ // The inboard edge meets the east slab at X=4.40, with matching top level.
+ const footprint=[[4.395,1.411],[5.177,1.411],[5.362,1.596],[5.362,2.278],[5.18,2.467],[4.395,2.467]];
+ for(let i=0;i<footprint.length;i++){
+   const [x,z]=footprint[i],[u,w]=footprint[(i+1)%footprint.length];
+   quad(pad,[x,2.038,z],[u,2.038,w],[u,1.969,w],[x,1.969,z]);
+   quad(pad,[4.81,2.038,1.94],[u,2.038,w],[x,2.038,z],[x,2.038,z]);
+ }
+ const shell=part('ribbed tank',[.255,.395,.38],0),trim=part('lid and gauge frame',[.33,.46,.445],0);
+ const tank=rainTank, sides=28;
+ const point=(y,r,a)=>[tank.x+r*Math.cos(a),y,tank.z+r*Math.sin(a)];
+ function turn(mesh,profile,first=0,last=Math.PI*2,count=sides){
+   for(let j=1;j<profile.length;j++)for(let i=0;i<count;i++){
+     const a=first+(last-first)*i/count,b=first+(last-first)*(i+1)/count;
+     quad(mesh,point(...profile[j-1],a),point(...profile[j],a),point(...profile[j],b),point(...profile[j-1],b));
+   }
+ }
+ const profile=[[tank.bottom,.38],[2.071,.429],[2.105,.435]];
+ for(const y of [2.16,2.34,2.52,2.70,2.88])profile.push([y,.425],[y+.017,.446],[y+.042,.446],[y+.059,.425]);
+ profile.push([2.964,.425],[3.010,.401],[3.059,.240],[3.063,.12]);
+ turn(shell,profile);
+ turn(trim,[[3.060,.135],[3.087,.135],[3.100,.115],[3.100,0]]);
+ // A contrasting sight window spans the east/front quadrant, where visitors
+ // can see both the return from the gutters and the rising water together.
+ const gauge=part('sight window',[.075,.17,.19],0);
+ turn(trim,[[2.158,.452],[2.921,.452]],.17,1.60,10);
+ turn(gauge,[[2.185,.456],[2.894,.456]],.235,1.535,10);
+ const gutterMesh=part('roof gutters',[.27,.37,.38],3,.48);
+ for(const g of rainGutters){
+   const outward=Math.sign(g.edge),left=-g.span,right=g.outlet[0];
+   const crossSection=(x,u)=>{
+     const fall=.041*(x-left)/(right-left),a=Math.PI*u;
+     return [x,g.lip-fall-.041*Math.sin(a),g.edge+outward*(.045-.045*Math.cos(a))];
+   };
+   for(let i=0;i<8;i++)quad(gutterMesh,crossSection(left,i/8),crossSection(right,i/8),crossSection(right,(i+1)/8),crossSection(left,(i+1)/8));
+ }
+ const pipes=part('downpipes',[.39,.49,.48],0,.45);
+ function tube(a,b,r){
+   const axis=norm(b.map((v,i)=>v-a[i])),right=norm(cross(axis,Math.abs(axis[1])>.8?[1,0,0]:[0,1,0])),up=cross(axis,right);
+   const ring=(p,i)=>p.map((v,k)=>v+r*(right[k]*Math.cos(i*Math.PI/5)+up[k]*Math.sin(i*Math.PI/5)));
+   for(let i=0;i<10;i++)quad(pipes,ring(a,i),ring(a,i+1),ring(b,i+1),ring(b,i));
+ }
+ for(const g of rainGutters){
+   const path=[g.outlet,...g.feeder];
+   for(let i=1;i<path.length;i++)tube(path[i-1],path[i],.033);
+   const [x,y,z]=path.at(-1);
+   tube([x,y+.010,z],[x,3.041,z],.044);
+ }
+ for(const mesh of meshes){
+   mesh.v=new Float32Array(mesh.v);mesh.n=new Float32Array(mesh.n);
+   mesh.f=new Uint16Array(mesh.f);mesh.col=new Float32Array(mesh.col);
+   mesh.center=meshCenter(mesh.v);
+ }
+ rainHardware=meshes;return meshes;
+}
+function rainwaterSurface(seconds){return 2.194+.688*rainwaterLevel(seconds);}
+function rainwaterLevel(seconds){
+ return .11+.77*(1-Math.exp(-Math.max(0,seconds-.28)*.35));
+}
+function frameRainwaterView(){
+ // A one-time east-facing view. Further gestures remain entirely user-owned.
+ renderer.targetYaw=.60;renderer.targetElevation=.40;renderer.targetPanX=.72;
+ renderer.targetPanY=.62;renderer.targetDist=adaptiveDistance*.86;
+ if(reduced){renderer.yaw=renderer.targetYaw;renderer.elevation=renderer.targetElevation;
+   renderer.panX=renderer.targetPanX;renderer.panY=renderer.targetPanY;renderer.dist=renderer.targetDist;}
+}
+
 // Keep glass as individual meshes for correct depth sorting; merge only opaque
 // geometry with identical material, part movement and explode offsets.
 function meshCenter(v){let minX=Infinity,minY=Infinity,minZ=Infinity,maxX=-Infinity,maxY=-Infinity,maxZ=-Infinity;for(let i=0;i<v.length;i+=3){minX=Math.min(minX,v[i]);maxX=Math.max(maxX,v[i]);minY=Math.min(minY,v[i+1]);maxY=Math.max(maxY,v[i+1]);minZ=Math.min(minZ,v[i+2]);maxZ=Math.max(maxZ,v[i+2]);}return [(minX+maxX)/2,(minY+maxY)/2,(minZ+maxZ)/2];}
@@ -710,7 +881,7 @@ function makeWire(parts){
 }
 function parseGLB(base64){
  const batches=new Map(),result=[];
- for(const p of readStudioParts(base64)){
+ for(const p of [...readStudioParts(base64),...rainwaterHardware()]){
   const key=JSON.stringify([bookPartNames.has(p.name),p.tier,p.group,p.o,p.color,p.metallic,p.roughness,p.coat,p.alpha]);
   const canBatch=p.alpha>=.995&&p.group!=='roof'&&!isSimulationDoor(p.name);
   let batch=canBatch?batches.get(key):null;
@@ -740,9 +911,69 @@ const introSeconds = 14;
 let sequence = viewerParams.get('mode') === 'explore' ? 'explore' : 'compact';
 const duration = () => sequence === 'compact' ? introSeconds : tourSeconds;
 let simulationMode = null;
+let sunRoofSection=true, sunRoomView=false, sunRoomBlend=0;
+function setSunRoomView(enabled){
+ sunRoomView=Boolean(enabled);
+ const j=classroomJourney,r=renderer;
+ if(j.reference){
+   // A deliberate framing action centres the lens. A subsequent drag immediately owns it again.
+   stopInertia();
+   r.targetYaw=j.reference.yaw;r.targetElevation=j.reference.elevation;
+   r.targetPanX=j.reference.panX;r.targetPanY=j.reference.panY;r.targetDist=j.reference.zoom*adaptiveDistance;
+   if(reduced){
+     r.yaw=r.targetYaw;r.elevation=r.targetElevation;r.panX=r.targetPanX;r.panY=r.targetPanY;r.dist=r.targetDist;
+   }
+ }
+ if(reduced)sunRoomBlend=sunRoomView?1:0;
+ wakeScene();
+}
+function sunRoomTarget(){return sunRoomView && simulationMode==='sun' && isClassroomActive()?1:0;}
+function setSunRoofSection(enabled){
+ sunRoofSection=Boolean(enabled);
+ wakeScene();
+}
+function frameSunlightOverview(){
+ const r=renderer;
+ setSunRoofSection(true);
+ // A high three-quarter view exposes each room while keeping the veranda in front.
+ r.targetYaw=-.12;r.targetElevation=.94;r.targetPanX=0;r.targetPanY=.90;
+ r.targetDist=adaptiveDistance*.81;
+ if(reduced){
+   r.yaw=r.targetYaw;r.elevation=r.targetElevation;r.panX=0;r.panY=r.targetPanY;r.dist=r.targetDist;
+ }
+}
+function sunSectionAmount(){
+ if(simulationMode!=='sun'||!sunRoofSection)return 0;
+ // Restore the real ceiling on the way through a door.
+ return 1-easeBetween(0,.49,classroomJourney.progress);
+}
+function sunRoofVisibility(glass,amount){
+ // Drawing opacity is independent of sunlight transmission in the shadow pass.
+ return 1-amount*(glass ? .31 : .966);
+}
+function appendSunSection(draw){
+ const amount=sunSectionAmount();
+ if(amount<.01)return;
+ // Outline the actual panes on their roof plane while most of the cladding is hidden.
+ const {spacing,halfWidth,centerZ,halfLength,height,slope}=rooflightGeometry;
+ const back=centerZ-halfLength,front=centerZ+halfLength;
+ for(const x of [-spacing,0,spacing]){
+   const edges=[[x-halfWidth,back],[x+halfWidth,back],[x+halfWidth,front],[x-halfWidth,front]];
+   const points=edges.map(([px,pz])=>[px,height+slope*pz+.007,pz]);
+   for(let i=0;i<4;i++)draw.line(points[i],points[(i+1)%4],[.79,.88,.81],amount*.48,.95,'roof');
+ }
+}
 let simulationTime = 0;
 let windowOpening = 1;
 let targetWindowOpening = 1;
+let doorOpening = 1, targetDoorOpening = 1;
+function airDoorsOpen(){return targetDoorOpening>.5;}
+function toggleAirDoors(){
+ targetDoorOpening=airDoorsOpen()?0:1;
+ if(reduced)doorOpening=targetDoorOpening;
+ syncSimulationControls();
+ wakeScene();
+}
 const simulationChapters = {air:13.4, sun:18.6, energy:24.0, rain:29.5, people:34.4};
 
 function simulationTour(time) {
@@ -770,6 +1001,7 @@ function simulationState() {
   state.rainTime = simulationMode ? simulationTime : Math.max(0,time-26.5);
   state.peopleTime = simulationMode ? simulationTime : Math.max(0,time-31.5);
   state.windows = windowOpening;
+  state.doors = doorOpening;
   return state;
 }
 
@@ -931,6 +1163,7 @@ function setJourneyRoom(room){
  const j=classroomJourney,r=renderer;
  if(showcase){stopShowcase();isSpin=!reduced;setPressed('spin',isSpin);}
  j.room=room;j.pendingRoom=-1;j.deskHold=0;j.bookHold=0;j.reveal=false;
+ sunRoomView=simulationMode==='sun';sunRoomBlend=sunRoomView?1:0;
  stopInertia();
  j.reference={yaw:r.yaw,elevation:r.elevation,panX:r.panX,panY:r.panY,zoom:r.dist/adaptiveDistance};
  // Finish outstanding damping before recording the user's starting viewpoint.
@@ -1049,6 +1282,12 @@ function updateViewerCamera(aspect){
    let i=0;while(i+2<classroomTrack.length&&time>classroomTrack[i+1][0])i++;
    const t=(time-classroomTrack[i][0])/(classroomTrack[i+1][0]-classroomTrack[i][0]);
    const sample=Array.from({length:7},(_,k)=>trackComponent(i,k+1,t));
+   const lightView=sunRoomBlend*easeBetween(.82,.98,j.progress);
+   if(lightView>0){
+     // From beside the front desks the frosted rooflight and its receivers fit in one view.
+     const rooflightView=[-4.08,2.55,1.14,-2.70,2.79,-.78,72];
+     for(let k=0;k<sample.length;k++)sample[k]+=(rooflightView[k]-sample[k])*lightView;
+   }
    const shift=j.room*classroomSpan*easeBetween(.05,.49,j.progress);
    const origin=j.reference;
    const eyeMove=[limit(r.panX-origin.panX,-2,2)*.075,limit(r.panY-origin.panY,-2,2)*.08,0];
@@ -1107,7 +1346,9 @@ function motionSample(delta,now){
 }
 function advanceMotion(dt,t){
  updatePointerLight(dt);
- windowOpening = reduced ? targetWindowOpening : windowOpening + (targetWindowOpening-windowOpening)*(1-Math.exp(-dt*5));
+ const openingGain=1-Math.exp(-dt*5);
+ windowOpening=reduced?targetWindowOpening:windowOpening+(targetWindowOpening-windowOpening)*openingGain;
+ doorOpening=reduced?targetDoorOpening:doorOpening+(targetDoorOpening-doorOpening)*openingGain;
  const R=renderer;
  if(reduced)stopInertia();
  if(!R.dragging&&coastUntil){
@@ -1133,6 +1374,9 @@ function advanceMotion(dt,t){
  // Bound a stalled frame so returning from a busy tab cannot skip scenes.
  const elapsed = previousAutoTime === null ? 0 : limit((t-previousAutoTime)/1000,0,.25);
  previousAutoTime = t;
+ const sunTarget=sunRoomTarget();
+ sunRoomBlend=reduced?sunTarget:sunRoomBlend+(sunTarget-sunRoomBlend)*(1-Math.exp(-dt*8));
+ if(Math.abs(sunTarget-sunRoomBlend)<.001)sunRoomBlend=sunTarget;
  const hadJourney=isClassroomActive()||classroomJourney.bookHold>0;
  advanceClassroomJourney(elapsed);
  if (isSpin) {
@@ -1232,8 +1476,9 @@ let frameId = 0;
 let sceneInView = !('IntersectionObserver' in window);
 let lastWake = 0;
 function sceneSettled() {
+ if(Math.abs(sunRoomBlend-sunRoomTarget())>.001)return false;
  if(classroomJourney.direction||classroomJourney.bookHold>0)return false;
- if(Math.abs(windowOpening-targetWindowOpening)>.001)return false;
+ if(Math.abs(windowOpening-targetWindowOpening)>.001 || Math.abs(doorOpening-targetDoorOpening)>.001)return false;
  if(Math.abs(pointerLight.targetStrength-pointerLight.strength)>.002 ||
     (pointerLight.targetStrength && Math.abs(pointerLight.targetX-pointerLight.x)+Math.abs(pointerLight.targetY-pointerLight.y)>.003)) return false;
  if(isSpin || showcase || coastUntil || renderer.dragging || Math.abs(roomMix-(inside?1:0))>.0001) return false;
@@ -1828,8 +2073,7 @@ function weatherSun(state) {
   return {progress, strength, position: weatherSunPoint(progress, state)};
 }
 
-function simulationSunDirection() {
-  const state = simulationState();
+function simulationSunDirection(state=simulationState()) {
   const sun = weatherSun(state);
   const pose = partPose({name: 'school sunlight', tier: 2, group: 'structure', offset: [0, 0, 0]});
   const local = [sun.position[0], sun.position[1] - 2.45, sun.position[2]];
@@ -1843,6 +2087,15 @@ function simulationSunDirection() {
   return norm(daylight.map((value,axis)=>value+(energyDirection[axis]-value)*state.energy));
 }
 
+// Geometry sampled from the GLB. The three strips share a sloping plane;
+// its Y intercept is 3.70521 and its slope is 0.114286 along Z.
+function rooflightDaylight(state=simulationState(),worldDirection=simulationSunDirection(state)){
+  if(state.sun<.001)return [0,1,0,0];
+  const frame=facadeLightFrame(), d=worldDirection;
+  const strength=state.sun*weatherSun(state).strength*(1.-easeBetween(.04,.45,Math.max(renderer.explode,Math.abs(signature.roofHeight))));
+  return [frame[0]*d[0]-frame[1]*d[2],d[1],frame[1]*d[0]+frame[0]*d[2],strength];
+}
+
 function weatherRing(draw, center, radius, alpha, color, segments = 28) {
   for (let i = 0; i < segments; i++) {
     const a = i * Math.PI * 2 / segments, b = (i + 1) * Math.PI * 2 / segments;
@@ -1851,7 +2104,7 @@ function weatherRing(draw, center, radius, alpha, color, segments = 28) {
   }
 }
 
-let weatherDrops, weatherStreams, weatherSunTargets;
+let weatherDrops, weatherStreams;
 function prepareWeatherPaths() {
   if (weatherDrops) return;
   weatherDrops = Array.from({length: 88}, (_, i) => {
@@ -1860,16 +2113,19 @@ function prepareWeatherPaths() {
     const roof=weatherRoofSurface(x,z);
     return {x,z,floor:roof.height+.025,slopeX:roof.slopeX,slopeZ:roof.slopeZ,phase:(i*.754877666)%1};
   });
-  weatherStreams = Array.from({length: 18}, (_, i) => {
-    const x = -4.2 + i * 8.4 / 17;
-    // Cache the roof slope once. A runoff packet follows these samples toward
-    // the eave, then drops onto the veranda canopy beneath it.
-    const points = Array.from({length: 30}, (_, j) => {
-      const z = -.25 + 2.77 * j / 29;
-      return [x, weatherRoofHeight(x, z) + .04, z];
+  // The main roof slopes towards the rear gutter; the lower veranda canopy
+  // slopes in the opposite direction. Both planes are sampled from the GLB.
+  weatherStreams=rainGutters.flatMap((g,side)=>Array.from({length:side?8:13},(_,i)=>{
+    const x=-4.29+8.56*i/(side?7:12);
+    const start=side?1.728:1.64, end=g.edge*.998;
+    const points=Array.from({length:18},(_,j)=>{
+      const z=start+(end-start)*j/17;
+      return [x,weatherRoofHeight(x,z)+.022,z];
     });
-    return {points, phase: (i * .61803398875) % 1};
-  });
+    const fall=.041*(x+g.span)/(g.outlet[0]+g.span);
+    points.push([x,g.lip-fall-.012,g.edge+Math.sign(g.edge)*.042]);
+    return {path:solarPath(points),phase:(i*.61803+side*.35)%1};
+  }));
 }
 
 function appendSun(draw, state) {
@@ -1900,21 +2156,15 @@ function appendSun(draw, state) {
       sun.position[1] + Math.sin(angle) * distance, sun.position[2]];
     draw.line(point(.23), point(.35+.02*Math.sin(clock*1.2+i)), gold, .68 * alpha, 1.1);
   }
-  // Three sparse incident rays tie the source to the roof as its shadow moves.
-  if(!weatherSunTargets)weatherSunTargets=[-2.9,0,2.9].map(x=>[x,weatherRoofHeight(x,-.25)+.025,-.25]);
-  for (const end of weatherSunTargets) {
-    const x=end[0];
-    const point = u => sun.position.map((value, axis) => value + (end[axis] - value) * u);
-    const travel = (clock * .47 + (x + 3) * .07) % 1;
-    for(let tail=0;tail<3;tail++) {
-      const t=.18+.80*travel-tail*.025;
-      draw.line(point(t-.025),point(t),gold,(.55-tail*.13)*alpha,1.25-tail*.17);
-    }
-    if(travel>.84) {
-      const impact=(travel-.84)/.16;
-      weatherRing(draw,end,.04+.14*impact,(1-impact)*alpha*.55,gold,10);
-      draw.dot(end,[1,.93,.68],(1-impact)*alpha*.60,1.5);
-    }
+  // The source is far away at this scale: all three incoming segments are
+  // parallel to the sun vector used for the footprints and cast shadows.
+  const normal=rooflightDaylight(state);
+  for(const room of [-1,0,1]){
+    const {spacing,height,slope,centerZ}=rooflightGeometry;
+    const hit=[room*spacing,height+slope*centerZ,centerZ];
+    const length=.52+.35*sun.progress;
+    const tip=hit.map((v,k)=>v+normal[k]*length);
+    draw.line(hit,tip,[1,.89,.60],alpha*.24,1.0);
   }
 }
 
@@ -1941,44 +2191,27 @@ function appendRain(draw, state) {
       if(impact<.28)draw.dot([drop.x,drop.floor+.018,drop.z],pale,(1-impact/.28)*alpha*.75,1.1);
     }
   }
-  for (const stream of weatherStreams) {
-    const index = Math.floor(((time * .48 + stream.phase) % 1) * 27);
-    for(let tail=0;tail<3;tail++) {
-      const at=index-tail;
-      if(at<0)continue;
-      draw.line(stream.points[at],stream.points[at+1],tail?water:pale,(.93-tail*.20)*alpha,1.6-tail*.25);
-    }
+  for(const stream of weatherStreams){
+    const travel=(time*.39+stream.phase)%1;
+    solarDrawPacket(draw,stream.path,travel,water,alpha*.92,'roof');
   }
-  const gutter = [[-4.53, 3.30, 2.59], [4.54, 3.30, 2.59], [4.77, 3.25, 2.59], [4.96, 3.08, 2.20]];
-  for (let i = 0; i < gutter.length - 1; i++) draw.line(gutter[i], gutter[i + 1], metal, .6 * alpha, 1.25);
-  for (let i = 0; i < 7; i++) {
-    const x = -4.5 + 9.0 * ((time * .33 + i / 7) % 1);
-    draw.line([x, 3.325, 2.59], [Math.min(4.54, x + .33), 3.325, 2.59], pale, .95 * alpha, 1.5);
+  // Runoff converges at the low east ends. Each animated trace is centred
+  // just above the metal so it remains visible through the whole connection.
+  for(const g of rainGutters){
+    const atGutter=x=>[x,g.lip-.041*(x+g.span)/(g.outlet[0]+g.span)-.010,g.edge+Math.sign(g.edge)*.044];
+    const collection=solarPath([atGutter(-g.span),atGutter(g.outlet[0])]);
+    for(let i=0;i<5;i++)solarDrawPacket(draw,collection,(time*.26+i/5)%1,pale,alpha*.97,'roof');
+    const feed=solarPath([g.outlet,...g.feeder].map(p=>[p[0]+.032,p[1]+.018,p[2]+.009]));
+    for(let i=0;i<2;i++)solarDrawPacket(draw,feed,(time*.60+i*.5)%1,pale,alpha);
   }
-  const tank = [4.96, 2.12, 1.92], radius = .36;
-  weatherRing(draw, tank, radius, .65 * alpha, metal);
-  weatherRing(draw, [tank[0], 3.10, tank[2]], radius, .85 * alpha, metal);
-  for (const angle of [0, Math.PI / 2, Math.PI, Math.PI * 1.5]) {
-    const x = tank[0] + radius * Math.cos(angle), z = tank[2] + radius * Math.sin(angle);
-    draw.line([x, tank[1], z], [x, 3.10, z], metal, .5 * alpha, 1);
+  const level=rainwaterLevel(time),gaugeFloor=2.194,gaugeHeight=.688;
+  const tank=rainTank,point=(a,f)=>[tank.x+.461*Math.cos(a),gaugeFloor+gaugeHeight*f,tank.z+.461*Math.sin(a)];
+  for(let i=0;i<14;i++){
+    const a=.255+1.255*i/14,b=.255+1.255*(i+1)/14;
+    draw.line(point(a,level),point(b,level),[.84,1,.96],alpha,1.38);
   }
-  const fill = .15 + .74 * (1 - Math.exp(-time * .43));
-  const level = tank[1] + fill;
-  weatherRing(draw,[tank[0],level,tank[2]],radius*.92,.95*alpha,water,24);
-  // Quiet submerged contours make the rising water legible at logo scale.
-  for(const fraction of [.28,.58,.84]) {
-    weatherRing(draw,[tank[0],tank[1]+fill*fraction,tank[2]],radius*.90,.17*alpha,water,16);
-  }
-  for(let wave=0;wave<2;wave++) {
-    const phase=(time*.88+wave*.5)%1;
-    weatherRing(draw,[tank[0],level+.008,tank[2]],radius*(.10+.77*phase),
-      .45*(1-phase)*alpha,pale,12);
-  }
-  draw.line([4.96,3.08,2.20],[4.96,level,2.20],metal,.32*alpha,2.4);
-  for(let packet=0;packet<4;packet++) {
-    const phase=(time*.95+packet*.25)%1;
-    const y=3.08-(3.08-level)*phase;
-    draw.line([4.96,Math.min(3.08,y+.065),2.20],[4.96,y,2.20],pale,.92*alpha,1.4);
+  for(const mark of [.25,.5,.75]){
+    draw.line(point(1.33,mark),point(1.49,mark),[.78,.91,.87],.86*alpha,.95);
   }
 }
 
@@ -2044,7 +2277,7 @@ void main() {
     const sunChanged = nextDirection.some((value, i) => Math.abs(value - direction[i]) > 1e-6);
     const pose=shadowPoseFields.map(key=>key==='leafTurn' && signature.leafOpacity<.003?0:signature[key]);
     const doors=simulationState();
-    pose.push(renderer.modelAngle,renderer.explode,renderer.roofOpacity,windowOpening,doors.air,doors.people,
+    pose.push(renderer.modelAngle,renderer.explode,renderer.roofOpacity,windowOpening,doorOpening,doors.air,doors.people,
       classroomJourney.room,easeBetween(.16,.50,classroomJourney.progress),blueprint);
     if (!active || (!sunChanged && pose.every((value,i)=>value===lastPose[i]))) return;
     if (sunChanged) { direction = nextDirection; updateSunMatrix(); }
@@ -2060,7 +2293,7 @@ void main() {
     gl.uniform1f(D.levitation,0);
     for (const part of parts) {
       if (part.alpha < .99) continue;
-      const solidity = part.group==='roof' ? renderer.roofOpacity * signature.roofAlpha : 1;
+      const solidity = part.group==='roof' && doors.sun<.001 ? renderer.roofOpacity * signature.roofAlpha : 1;
       gl.uniform1f(D.solidity,solidity);
       gl.uniform1f(D.cutHeight,bookPartNames.has(part.name)||blueprint||signature.scan<=.0001?100.:signature.scanX);
       syncPoseUniforms(D,partPose(part));
@@ -2169,17 +2402,20 @@ function isSimulationDoor(name) {
   return /DOOR-[0-5]-OPEN-(?:LEAF|GLASS)-/.test(name);
 }
 
+const simulationDoorHinges=[-4.2319813,-2.0687354,-1.3336519,.8295946,1.5646781,3.7279229];
 function simulationPartPose(part, pose) {
   if (typeof simulationWindowPose === 'function') pose=simulationWindowPose(part,pose);
   if (!isSimulationDoor(part.name)) return pose;
   const door = Number(part.name.match(/DOOR-(\d)-/)[1]);
   const state = simulationState();
   const front = door % 2 === 0;
-  const visit=door===2*classroomJourney.room ? easeBetween(.16,.50,classroomJourney.progress) : 0;
-  const opening = Math.max(visit,state.air*state.windows, front ? state.people : 0);
+  const travel=classroomJourney.progress;
+  // Keep the passage clear while the camera crosses the sill. At the desk the
+  // selected door setting controls the actual leaf as well as the airflow.
+  const visit=door===2*classroomJourney.room ? easeBetween(.16,.50,travel)*(1-state.air*easeBetween(.79,.97,travel)) : 0;
+  const opening=Math.max(visit,state.air*state.doors,front?state.people:0);
   if (opening < .0001) return pose;
-  const hinges = [-4.2319813, -2.0687354, -1.3336519, .8295946, 1.5646781, 3.7279229];
-  const hx=hinges[door], hz=front ? 1.4174796 : -2.2579379;
+  const hx=simulationDoorHinges[door], hz=front ? 1.4174796 : -2.2579379;
   const angle=(front ? -1 : 1)*Math.PI*.49*opening;
   const c=Math.cos(angle), s=Math.sin(angle);
   // Convert hinge rotation back to the renderer's offset-then-rotation form.
@@ -2566,6 +2802,7 @@ function buildSimulationPrimitives() {
     }
   };
   if (typeof appendSignature === 'function') appendSignature(primitives,state);
+  appendSunSection(primitives);
   if (typeof appendAirflow === 'function') appendAirflow(primitives,state);
   if (typeof appendWeather === 'function') appendWeather(primitives,state);
   if (typeof appendSolar === 'function') appendSolar(primitives,state);
@@ -2723,80 +2960,100 @@ function sampleAirCurve(points,t) {
 }
 
 const simulationAirRoutes=[];
-for (let room=0;room<3;room++) {
-  for (let strand=0;strand<2;strand++) {
-    const x=simulationWindowBounds[4*room+strand][0]+.455;
-    const rear=x-.588067;
-    simulationAirRoutes.push({room,strand,points:[
-      [x+.10,2.59,3.03], [x,2.72,1.375475],
-      [x-.11,2.80,.42], [rear+.09,2.91,-1.13],
-      [rear,3.14,-2.215933], [rear-.13,3.27,-3.06]
+for(let room=0;room<3;room++){
+  for(let pair=0;pair<2;pair++){
+    const [frontX,frontZ]=simulationWindowBounds[4*room+pair];
+    const [backX,backZ]=simulationWindowBounds[4*room+pair+2];
+    // Cross between the glazing sill and lintel, clear of the fixed grille bars.
+    const x=frontX+.54, rear=backX+.54, h=2.63+.12*pair;
+    simulationAirRoutes.push({room,kind:'window',phase:.29*room+.12*pair,points:[
+      [x+.14,h-.09,3.06],[x,h,frontZ],[x-.11,h-.11,.45],
+      [rear+.10,h+.12,-1.13],[rear,h+.15,backZ],[rear-.12,h+.24,-3.08]
+    ]});
+    // The open cells above each window span y=3.091..3.194. Offset
+    // .49 falls between the original masonry webs on both façades.
+    const high=frontX+.49,exit=backX+.49;
+    simulationAirRoutes.push({room,kind:'vent',phase:.23*room+.36*pair,points:[
+      [high+.03,3.12,2.15],[high,3.142,frontZ],[high-.05,2.99,.38],
+      [exit+.09,3.055,-1.14],[exit,3.142,backZ],[exit-.04,3.205,-2.80]
     ]});
   }
+  // Front doors are towards the left, rear doors towards the right of each
+  // classroom. Stay above the desktops between the two measured openings.
+  const front=simulationDoorHinges[room*2]+.32, back=simulationDoorHinges[room*2+1]+.32;
+  simulationAirRoutes.push({room,kind:'door',phase:.21+room*.26,points:[
+    [front+.12,2.44,3.02],[front,2.52,1.41748],[front+.26,2.48,.53],
+    [back-.46,2.55,-1.13],[back,2.64,-2.25794],[back+.13,2.72,-3.06]
+  ]});
 }
 
-function airflowPigment(progress) {
-  const warm=Math.max(0,Math.min(1,(progress-.22)/.69));
-  return [.36+.40*warm,.96-.015*warm,1-.18*warm];
-}
-
-// Subtle moving curvature between the original route knots. The perturbation
-// is exactly zero at each opening, so the ribbons stay registered to the GLB.
-function sampleAirRibbon(route, progress, clock, lane=0) {
-  const point=sampleAirCurve(route.points,progress);
-  const interval=progress*(route.points.length-1);
-  const taper=Math.sin(Math.PI*(interval-Math.floor(interval)))**2;
-  const phase=clock*1.9-progress*11+route.room*.67+route.strand*1.7;
-  point[0]+=.034*taper*Math.sin(phase+lane*.8);
-  point[1]+=.029*taper*Math.cos(phase*.82)+lane*.045*taper*Math.sin(Math.PI*progress)**2;
+function sampleAirRibbon(route,t,clock){
+  const point=sampleAirCurve(route.points,t);
+  const j=t*(route.points.length-1), edge=Math.sin(Math.PI*(j-Math.floor(j)))**2;
+  const amplitude=route.kind==='vent'?.016:.045;
+  const phase=clock*1.6-t*10+route.phase*6;
+  point[0]+=amplitude*edge*Math.sin(phase);
+  point[1]+=.56*amplitude*edge*Math.cos(phase);
   return point;
 }
 
-function appendAirflow(primitives,state) {
-  if (state.air<.001) return;
-  const clock=state.airTime??state.time, opening=Math.max(0,Math.min(1,state.windows));
-  for (const route of simulationAirRoutes) {
-    const intensity=state.air*opening;
-    if (intensity>.001) {
-      let previous=sampleAirRibbon(route,0,clock);
-      for (let segment=1;segment<=24;segment++) {
-        const t=segment/24, current=sampleAirRibbon(route,t,clock);
-        // A saturated edge keeps each ribbon legible over the pale desks.
-        primitives.line(previous,current,[.025,.33,.45],intensity*.72,2.2);
-        primitives.line(previous,current,[.12,.74,.78],intensity*.64,.85);
-        previous=current;
-      }
-      // A fine companion filament gives the flow depth without a wide glow.
-      for (let segment=1;segment<=16;segment++) {
-        primitives.line(sampleAirRibbon(route,(segment-1)/16,clock,1),
-          sampleAirRibbon(route,segment/16,clock,1),[.55,.93,.91],intensity*.18,.65);
-      }
-      for (let packet=0;packet<3;packet++) {
-        const phase=(clock*(.155+route.room*.012)+route.strand*.16+route.room*.12+packet/3)%1;
-        const visibility=Math.min(1,phase*15,(1-phase)*15)*intensity;
-        for (let segment=0;segment<8;segment++) {
-          const t=phase-segment*.014;
-          if(t<.014) continue;
-          primitives.line(sampleAirRibbon(route,t-.014,clock),sampleAirRibbon(route,t,clock),
-            airflowPigment(t),visibility*(.98-segment*.105),2.85-segment*.23);
-        }
-        const point=sampleAirRibbon(route,phase,clock), color=airflowPigment(phase);
-        primitives.dot(point,color,visibility*.13,3.4);
-        primitives.dot(point,[.92,1,1],visibility*.98,1.3);
-      }
+function drawFlowPacket(draw,route,t,clock,strength,scale){
+  const fade=strength*Math.min(1,t*12,(1-t)*12);
+  if(fade<.01)return;
+  const head=sampleAirRibbon(route,t,clock);
+  for(let i=0;i<5;i++){
+    const hi=t-i*.015,lo=Math.max(0,hi-.015);
+    if(hi<=0)break;
+    draw.line(sampleAirRibbon(route,lo,clock),sampleAirRibbon(route,hi,clock),
+      [.33,.94,.98],fade*(1-i*.14),(2.7-i*.30)*scale);
+  }
+  // A small moving arrow makes the direction readable even on a paused frame.
+  const behind=sampleAirRibbon(route,Math.max(0,t-.012),clock);
+  const dir=norm(head.map((v,i)=>v-behind[i]));
+  const v=renderer.view, projection=renderer.projection;
+  if(v && projection){
+    const pose=partPose(facadeMount),c=Math.cos(pose.angle),s=Math.sin(pose.angle);
+    const viewBack=[c*v[2]-s*v[10],v[6],s*v[2]+c*v[10]];
+    const side=norm(cross(dir,viewBack));
+    const point=classroomLocalToWorld(head);
+    const depth=-(point[0]*v[2]+point[1]*v[6]+point[2]*v[10]+v[14]);
+    // Face the chevron towards the visitor; cap its apparent size near a desk.
+    const unitsPerPixel=2*Math.max(.01,depth)/(Math.max(1,canvas.clientHeight)*projection[5]);
+    const span=Math.min(.092*scale,3.8*scale*unitsPerPixel);
+    for(const sign of [-1,1]){
+      const tip=head.map((value,i)=>value+span*(sign*side[i]-2.2*dir[i]));
+      draw.line(tip,head,[.22,.89,.93],fade,1.65*scale);
     }
-    // A faint independent strand passes through the permanent ventilation bands.
-    if (route.strand===0) {
-      const x=route.points[1][0], rear=route.points[4][0];
-      const vent=[[x,3.14,2.3],[x,3.14,1.375475],[x-.15,3.19,-.35],
-        [rear,3.14,-2.215933],[rear,3.22,-2.8]];
-      const alpha=state.air*(.18+.16*(1-opening));
-      for(let segment=1;segment<=18;segment++) {
-        primitives.line(sampleAirCurve(vent,(segment-1)/18),sampleAirCurve(vent,segment/18),[.045,.40,.53],alpha,.95);
-      }
-      const phase=(clock*.085+route.room*.31)%1,point=sampleAirCurve(vent,phase);
-      if(phase>.025)primitives.line(sampleAirCurve(vent,phase-.025),point,[.50,.87,.95],state.air*.50,1.1);
-      primitives.dot(point,[.72,.95,1],state.air*.75,1.1);
+  }
+  draw.dot(head,[.91,1,.99],fade,1.03*scale);
+}
+
+function appendAirflow(draw,state){
+  if(state.air<.001)return;
+  const clock=state.airTime??state.time;
+  // With both operable pairs closed, the permanent bands are still open.
+  const windows=easeBetween(.55,.98,state.windows),doors=easeBetween(.55,.98,state.doors);
+  const occupied=classroomJourney.progress>.70 ? classroomJourney.room : -1;
+  for(const route of simulationAirRoutes){
+    if(occupied>=0 && route.room!==occupied)continue;
+    const vent=route.kind==='vent';
+    const amount=vent ? .48+.40*(1-Math.max(windows,doors)) : route.kind==='door'?doors:windows;
+    const strength=state.air*amount;
+    if(strength<.001)continue;
+    const insideRoom=occupied===route.room;
+    const scale=(vent?.78:1)*(insideRoom?1.37:1);
+    let previous=sampleAirRibbon(route,0,clock);
+    const segments=vent?15:19;
+    for(let i=1;i<=segments;i++){
+      const current=sampleAirRibbon(route,i/segments,clock);
+      // Fine dark underlay holds on white plaster; the blue core holds on green.
+      draw.line(previous,current,[.012,.26,.34],strength*.82,2.0*scale);
+      draw.line(previous,current,[.22,.79,.84],strength*.64,.87*scale);
+      previous=current;
+    }
+    const speed=vent?.105:route.kind==='door'?.158:.173;
+    for(let packet=0;packet<2;packet++){
+      drawFlowPacket(draw,route,(clock*speed+route.phase+packet*.5)%1,clock,strength,scale);
     }
   }
 }
@@ -2846,7 +3103,7 @@ function start(){
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
  gl.generateMipmap(gl.TEXTURE_2D);gl.activeTexture(gl.TEXTURE0);
- const U=uniforms(solidProgram,['chalkMask','lessonRoom','projection','view','drawingReveal','offset','rotation','levitation','base','metallic','lightMode','blueMode','time','opacity','eye','glassFlag','roughness','coat','pageFold','fade','lighting','surfaceKind','sectionScan','bayLight','shadowMatrix','studioDepth','shadowTexel','hasShadow','studio','pointerLamp','assemblyMaterial','inspectTier','facadeFrame','blueHour','simulationSun']);
+ const U=uniforms(solidProgram,['rainGauge','chalkMask','lessonRoom','sunCutaway','rooflightSun','projection','view','drawingReveal','offset','rotation','levitation','base','metallic','lightMode','blueMode','time','opacity','eye','glassFlag','roughness','coat','pageFold','fade','lighting','surfaceKind','sectionScan','bayLight','shadowMatrix','studioDepth','shadowTexel','hasShadow','studio','pointerLamp','assemblyMaterial','inspectTier','facadeFrame','blueHour','simulationSun']);
  const W=uniforms(wireProgram,['projection','view','offset','rotation','levitation','pageFold']);const F=uniforms(floorProgram,['projection','view','time','blueMode','lightMode','blueHour','skyPass']);const P=uniforms(particleProgram,['projection','view','time','blueMode','lightMode']);
  renderer.parts=parseGLB(MODEL_BLOCK);
  for(const part of renderer.parts)part.isChalkboard=/-BOARD$/i.test(part.name);
@@ -2910,7 +3167,10 @@ function start(){
   gl.uniform1i(F.skyPass,0);gl.drawArrays(gl.TRIANGLES,0,floor.count);gl.depthMask(true);
   gl.useProgram(solidProgram);gl.uniformMatrix4fv(U.projection,false,R.projection);gl.uniformMatrix4fv(U.view,false,R.view);gl.uniform3fv(U.eye,eye);gl.uniform1f(U.rotation,R.modelAngle);gl.uniform1f(U.levitation,levitation);gl.uniform1f(U.blueMode,blueprint?1:0);gl.uniform1f(U.lightMode,light?1:0);gl.uniform1f(U.time,groupMotionTime);gl.uniform1f(U.opacity,1);
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,shadows.texture);
-  gl.uniform3fv(U.simulationSun,simulationSunDirection());gl.uniform1i(U.studioDepth,0); gl.uniform1f(U.shadowTexel,1/shadows.size);
+  const daylightState=simulationState(),sunDirection=simulationSunDirection(daylightState);
+  gl.uniform3fv(U.simulationSun,sunDirection);
+  gl.uniform2f(U.rainGauge,rainwaterSurface(daylightState.rainTime),daylightState.rain);
+  gl.uniform4fv(U.rooflightSun,rooflightDaylight(daylightState,sunDirection));gl.uniform1i(U.studioDepth,0); gl.uniform1f(U.shadowTexel,1/shadows.size);
   gl.uniform1i(U.hasShadow,shadows.active ? 1 : 0); gl.uniformMatrix4fv(U.shadowMatrix,false,shadows.matrix);
   const drawing=assemblyDrawing();
   gl.uniform2f(U.drawingReveal,drawing.opacity,drawing.front);
@@ -2926,11 +3186,13 @@ function start(){
   gl.uniform4f(U.pointerLamp,pointerLight.x*width,(1-pointerLight.y)*height,1/height,pointerLight.strength);
   gl.uniform4f(U.lighting,signature.cool,signature.travel,signature.roofTint,signature.warm);
   const roofOpacity=R.roofOpacity*signature.roofAlpha;
-  function alpha(p){return p.alpha*(p.group==='roof'?roofOpacity:1)}
+  const section=sunSectionAmount();
+  gl.uniform1f(U.sunCutaway,section);
+  function alpha(p){return p.alpha*(p.group==='roof'?roofOpacity*sunRoofVisibility(p.alpha<.99,section):1)}
    function drawPart(p,a){const pose=partPose(p);
     gl.uniform2f(U.assemblyMaterial,p.tier,signature.stack);
     gl.uniform3f(U.lessonRoom,roomX,roomDetail,p.isChalkboard?1:0);
-    gl.uniform1f(U.surfaceKind, bookPartNames.has(p.name) ? 0 : p.group === 'roof' ? 1 : 2);
+    gl.uniform1f(U.surfaceKind, bookPartNames.has(p.name) ? 0 : p.group === 'roof' ? 1 : p.name==='Rainwater sight window' ? 3 : 2);
     syncPoseUniforms(U,pose);gl.uniform3fv(U.base,p.color);gl.uniform1f(U.metallic,p.metallic);gl.uniform1f(U.roughness,p.roughness);gl.uniform1f(U.coat,p.coat);gl.uniform1f(U.fade,p.group==='roof'?roofOpacity:1);gl.uniform1f(U.opacity,a);gl.uniform1f(U.glassFlag,p.alpha<.99?1:0);gl.bindVertexArray(p.solid.vao);gl.drawArrays(gl.TRIANGLES,0,p.solid.count)}
    for(const p of R.parts)if(alpha(p)>=.995)drawPart(p,1);
    drawRegistration();
@@ -2986,7 +3248,7 @@ $('spin').onclick=()=>{stopInertia();
 $('explode').onclick=()=>{exploded=!exploded;renderer.targetExplode=exploded?1:0;setPressed('explode',exploded);toast(exploded?'Bauteile getrennt':'Bauteile zusammengefügt')};
 $('blueprint').onclick=()=>{blueprint=!blueprint;stage.classList.toggle('blueprint',blueprint);setPressed('blueprint',blueprint);toast(blueprint?'Technischer Blueprint-Modus':'3D-Materialien')};
 $('theme').onclick=()=>{light=!light;stage.classList.toggle('light',light);toast(light?'Helles Studio':'Dunkles Studio')};
-function reset(){cancelClassroomJourney();simulationMode=null;simulationTime=0;targetWindowOpening=1;stopShowcase();stopInertia();lastMotionAt=0;groupMotionTime=0;signature=signatureAt(0);previousAutoTime=null;renderer.targetPanX=0;renderer.targetPanY=0;renderer.targetRoofOpacity=1;inside=false;roomMix=0;syncRooms();setPressed('inside',false);renderer.targetYaw=-.54;renderer.targetElevation=.38;renderer.targetDist=adaptiveDistance;renderer.targetAngle=-.17;renderer.lastInteraction=performance.now();renderer.targetExplode=0;exploded=false;setPressed('explode',false);toast('Ausgangsansicht')}
+function reset(){cancelClassroomJourney();simulationMode=null;simulationTime=0;targetWindowOpening=targetDoorOpening=1;stopShowcase();stopInertia();lastMotionAt=0;groupMotionTime=0;signature=signatureAt(0);previousAutoTime=null;renderer.targetPanX=0;renderer.targetPanY=0;renderer.targetRoofOpacity=1;inside=false;roomMix=0;syncRooms();setPressed('inside',false);renderer.targetYaw=-.54;renderer.targetElevation=.38;renderer.targetDist=adaptiveDistance;renderer.targetAngle=-.17;renderer.lastInteraction=performance.now();renderer.targetExplode=0;exploded=false;setPressed('explode',false);toast('Ausgangsansicht')}
 let inside=false;
 const roomControl=$('rooms');
 const roomLabels={
@@ -3028,6 +3290,61 @@ const simulationIcons = {
   rain:'M6 12a4 4 0 0 1 0-8 6 6 0 0 1 11 0 4 4 0 0 1 0 8M6 16l-1 3m7-3-1 5m7-5-1 3',
   people:'M9 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0M6 22v-5a6 6 0 0 1 12 0v5M2 11v5m20-5v5'
 };
+
+const simulationCopy={
+ de:{menu:'Simulationen',rain:'Regenwassertank',sun:'Sonne & Oberlichter',doors:['Türen zu','Türen offen'],section:'Dachschnitt',rooflight:'Oberlicht ansehen',desk:'Pultansicht'},
+ en:{menu:'Simulations',rain:'Rainwater tank',sun:'Sun & rooflights',doors:['Doors closed','Doors open'],section:'Roof cutaway',rooflight:'Look at rooflight',desk:'Desk view'},
+ fr:{menu:'Simulations',rain:'Cuve d’eau de pluie',sun:'Soleil et lanterneaux',doors:['Portes fermées','Portes ouvertes'],section:'Coupe du toit',rooflight:'Voir le lanterneau',desk:'Vue du pupitre'},
+ es:{menu:'Simulaciones',rain:'Depósito de lluvia',sun:'Sol y lucernarios',doors:['Puertas cerradas','Puertas abiertas'],section:'Corte del techo',rooflight:'Ver el lucernario',desk:'Vista del pupitre'}
+}[document.documentElement.lang];
+const simulationDock=document.createElement('div');
+simulationDock.id='simulation-dock';
+simulationDock.innerHTML='<button id="simulation-toggle" type="button" aria-controls="simulation-list" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 4h9m3 0h4M2 10h3m3 0h10M2 16h10m3 0h3"/><circle cx="12.5" cy="4" r="1.5"/><circle cx="6.5" cy="10" r="1.5"/><circle cx="13.5" cy="16" r="1.5"/></svg><span></span></button><div id="simulation-list" role="group" aria-labelledby="simulation-toggle" hidden></div><div id="simulation-options"><button type="button" id="air-doors" hidden></button><button type="button" id="sun-roof-view" hidden></button></div>';
+stage.append(simulationDock);
+const simToggle=$('simulation-toggle'),simList=$('simulation-list'),simOptions=$('simulation-options');
+const doorButton=$('air-doors'),sectionButton=$('sun-roof-view');
+simToggle.querySelector('span').textContent=simulationCopy.menu;
+sectionButton.textContent=simulationCopy.section;
+doorButton.addEventListener('click',toggleAirDoors);
+sectionButton.addEventListener('click',()=>{
+ if(isClassroomActive())setSunRoomView(!sunRoomView);else setSunRoofSection(!sunRoofSection);
+ syncSimulationControls();
+});
+
+function showSimulationList(open,focusTrigger=false){
+ simList.hidden=!open;simOptions.hidden=open;simToggle.setAttribute('aria-expanded',String(open));
+ if(open)showViewMenu(false);
+ if(focusTrigger)simToggle.focus({preventScroll:true});
+}
+for(const key of ['rain','air','sun','energy','people']){
+ const option=document.createElement('button');option.type='button';option.id='select-'+key;
+ option.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+simulationIcons[key]+'"/></svg>';
+ option.append(simulationCopy[key]||scienceCopy[key]);option.setAttribute('aria-pressed','false');
+ option.addEventListener('click',()=>{
+   showSimulationList(false,true);
+   const request=new CustomEvent('simulationrequest',{cancelable:true,detail:{key}});
+   if(window.dispatchEvent(request))selectSimulation(key);
+ });
+ simList.append(option);
+}
+simToggle.addEventListener('click',()=>showSimulationList(simList.hidden));
+simulationDock.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!simList.hidden){e.preventDefault();showSimulationList(false,true);return;}
+ if(e.target===simToggle&&['ArrowDown','ArrowUp'].includes(e.key)){
+   e.preventDefault();showSimulationList(true);
+   (e.key==='ArrowDown'?simList.firstElementChild:simList.lastElementChild).focus();return;
+ }
+ if(!simList.contains(e.target))return;
+ const choices=Array.from(simList.children),i=choices.indexOf(e.target);
+ if(!['ArrowDown','ArrowUp','ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+ e.preventDefault();
+ const next=e.key==='Home'?0:e.key==='End'?choices.length-1:
+            (i+(['ArrowUp','ArrowLeft'].includes(e.key)?-1:1)+choices.length)%choices.length;
+ choices[next].focus();
+});
+for(const type of ['pointerdown','focusin'])document.addEventListener(type,e=>{
+ if(!simList.hidden&&!simulationDock.contains(e.target))showSimulationList(false);
+});
 
 for (const key of Object.keys(simulationChapters)) {
   const button = document.createElement('button');
@@ -3255,8 +3572,20 @@ const sceneName=$('scene-name'),sceneNote=$('scene-note');
 sceneNote.textContent=sequenceCopy.note;
 
 function selectSimulation(key) {
-  jumpChapter(simulationChapters[key]);
+  const inRoom=isClassroomActive() && (key==='sun'||key==='air');
+  if(inRoom){
+    // Keep the visitor's room and camera offsets as the physical effect changes.
+    if(classroomJourney.target!==1)enterClassroom(classroomJourney.room);
+    sequence='explore';groupMotionTime=simulationChapters[key];
+    signature=signatureAt(groupMotionTime);
+    settleClassroomStructure(signature,classroomPoseStrength());
+  }else{
+    jumpChapter(simulationChapters[key]);
+  }
   simulationMode=key;
+  if(!inRoom&&key==='sun')frameSunlightOverview();
+  if(key==='rain')frameRainwaterView();
+  if(key==='air')doorOpening=targetDoorOpening=1;
   simulationTime=reduced?2.5:.6;
   targetWindowOpening=windowOpening=1;
   isSpin=!reduced;
@@ -3275,13 +3604,14 @@ function syncSimulationControls() {
   const atlasVisible=signature.atlasLift>.31;
   const assembling=signature.stack>(sequence==='compact'?.21:.40);
   const room=classroomJourney.room;
-  const caption=room>=0?portalCopy.rooms[room]:key?scienceCopy[key]:inside?viewsCopy[3]:atlasVisible?sequenceCopy.atlas:assembling?viewsCopy[2]:signature.night>.38?viewsCopy[4]:sequenceCopy.school;
+  const effectLabel=simulationCopy[key]||scienceCopy[key];
+  const caption=room>=0?portalCopy.rooms[room]:key?effectLabel:inside?viewsCopy[3]:atlasVisible?sequenceCopy.atlas:assembling?viewsCopy[2]:signature.night>.38?viewsCopy[4]:sequenceCopy.school;
   if(caption!==lastScienceLabel){
     sceneName.textContent=caption;
     lastScienceLabel=caption;
   }
   const atDesk=room>=0 && classroomJourney.progress>.92 && classroomJourney.target===1;
-  const detail=key?(room>=0?scienceCopy[key]+' · ':'')+sequenceCopy.note:atDesk?portalCopy.hint:'';
+  const detail=key?(room>=0?effectLabel+' · ':'')+sequenceCopy.note:atDesk?portalCopy.hint:'';
   sceneNote.hidden=!detail;
   if(detail && sceneNote.textContent!==detail)sceneNote.textContent=detail;
   const airVisible=state.air>.9 && !inside;
@@ -3293,6 +3623,21 @@ function syncSimulationControls() {
     windowsButton.setAttribute('aria-pressed',String(opening));
     windowsButton.setAttribute('aria-label',buttonText+'. '+scienceCopy.toggle);
   }
+  const showDoors=simulationMode==='air';
+  if(doorButton.hidden===showDoors)doorButton.hidden=!showDoors;
+  if(!doorButton.hidden){
+    const open=airDoorsOpen(),label=simulationCopy.doors[Number(open)];
+    if(doorButton.textContent!==label){doorButton.textContent=label;doorButton.setAttribute('aria-pressed',String(open));}
+  }
+  const showSection=simulationMode==='sun'&&(!isClassroomActive()||atDesk);
+  if(sectionButton.hidden===showSection)sectionButton.hidden=!showSection;
+  if(!sectionButton.hidden){
+    const text=atDesk?(sunRoomView?simulationCopy.desk:simulationCopy.rooflight):simulationCopy.section;
+    if(sectionButton.textContent!==text)sectionButton.textContent=text;
+    if(atDesk)sectionButton.removeAttribute('aria-pressed');
+    else if(sectionButton.getAttribute('aria-pressed')!==String(sunRoofSection))
+      sectionButton.setAttribute('aria-pressed',String(sunRoofSection));
+  }
   for(const name of Object.keys(simulationChapters)){
     const button=$('sim-'+name),active=simulationMode===name;
     const current=active||(!simulationMode&&key===name);
@@ -3300,11 +3645,16 @@ function syncSimulationControls() {
       button.dataset.current=String(current);
       if(current)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current');
     }
-    if(button.getAttribute('aria-pressed')!==String(active))button.setAttribute('aria-pressed',String(active));
+    if(button.getAttribute('aria-pressed')!==String(active)){
+      button.setAttribute('aria-pressed',String(active));
+      $('select-'+name).setAttribute('aria-pressed',String(active));
+    }
   }
 }
 
 function showViewMenu(open,restoreFocus=false){
+ if(open)showSimulationList(false);
+ simulationDock.hidden=open;
  viewMenu.hidden=!open;viewToggle.setAttribute('aria-expanded',String(open));
  if(restoreFocus)viewToggle.focus({preventScroll:true});
 }
@@ -3728,7 +4078,7 @@ function startSoftware(targetCanvas){
  let width=0,height=0,lastFrame=performance.now();
  let picture,depths,lastPane,lastPaneDepth;
  const R=renderer;R.ready=true;R.explode=0;R.modelAngle=-.17;R.targetAngle=-.17;R.dist=adaptiveDistance;R.targetDist=adaptiveDistance;
- const meshes=readStudioParts(MODEL_BLOCK).map(p=>({v:p.v,f:p.f,n:p.n,ao:p.col,color:p.color.map(x=>x*255),offset:p.o,g:p.group,tier:p.tier,roughness:p.roughness,coat:p.coat,metallic:p.metallic,alpha:p.alpha,name:p.name}));
+ const meshes=[...readStudioParts(MODEL_BLOCK),...rainwaterHardware()].map(p=>({v:p.v,f:p.f,n:p.n,ao:p.col,color:p.color.map(x=>x*255),offset:p.o,g:p.group,tier:p.tier,roughness:p.roughness,coat:p.coat,metallic:p.metallic,alpha:p.alpha,name:p.name}));
  // Precompute stationary light masks once, in original GLB coordinates.
  // The building and book keep their light detail as they move independently.
  function smoothStep(lo,hi,x){
@@ -3739,6 +4089,7 @@ function startSoftware(targetCanvas){
   mesh.projected=Array.from({length:6},()=>new Float32Array(mesh.v.length/3));
   mesh.isBook=bookPartNames.has(mesh.name);
   mesh.isChalkboard=/-BOARD$/i.test(mesh.name);
+  mesh.isRainGauge=mesh.name==='Rainwater sight window';
   mesh.isRoof=mesh.g==='roof';
   if(!mesh.isBook) {
     if(mesh.alpha>=.99) mesh.featureEdges=architecturalCreases(mesh.v,mesh.f);
@@ -3762,6 +4113,32 @@ function startSoftware(targetCanvas){
   }
  }
  const chalk=classroomChalk();
+ // Two small masks of the original GLB furniture tops give the software
+ // renderer an occlusion test at desktop and seat height for shadowed floors.
+ let furnitureShadows=null;
+ function prepareFurnitureShadows(){
+   const scale=32,ox=-4.40,oz=-2.26,w=282,h=119;
+   return [2.369737,2.233206].map(height=>{
+     const sheet=document.createElement('canvas');sheet.width=w;sheet.height=h;
+     const brush=sheet.getContext('2d');brush.fillStyle='#fff';brush.beginPath();
+     for(const mesh of meshes){
+       if(mesh.tier!==1)continue;
+       const {v,f}=mesh;
+       for(let k=0;k<f.length;k+=3){
+         const a=f[k]*3,b=f[k+1]*3,c=f[k+2]*3;
+         if(Math.abs(v[a+1]-height)>.001 || Math.abs(v[b+1]-height)>.001 || Math.abs(v[c+1]-height)>.001)continue;
+         brush.moveTo((v[a]-ox)*scale,(v[a+2]-oz)*scale);
+         brush.lineTo((v[b]-ox)*scale,(v[b+2]-oz)*scale);
+         brush.lineTo((v[c]-ox)*scale,(v[c+2]-oz)*scale);brush.closePath();
+       }
+     }
+     brush.fill();const data=brush.getImageData(0,0,w,h).data;
+     return {height,at(x,z){
+       const i=Math.floor((x-ox)*scale),j=Math.floor((z-oz)*scale);
+       return i>=0&&i<w&&j>=0&&j<h ? data[(j*w+i)*4+3]/255 : 0;
+     }};
+   });
+ }
  const paintRegistration=makeRegistrationPixels();
  const paintLeaf=drawingLeafPixels();
  const paintRelief=makeReliefPixels();
@@ -3828,9 +4205,10 @@ function sectionPixel(rgba,pixel,tri,u,v,q,d,du,dv,dq) {
     }
     clipped[0]=(clipped[8]+clipped[9]+clipped[10])/3;
     clipped.lightFacing=tr.lightFacing;
-    clipped.classroomSun=tr.classroomSun;
+    clipped.classroomSun=tr.classroomSun;clipped.rooflight=tr.rooflight;
     const interpolate=attribute=>face.map(v=>depths.reduce((sum,z,j)=>
       sum+(Number.isFinite(attribute[j])?attribute[j]*z:0)*v[3+j],0)/v[2]);
+    if(tr.gaugeY)clipped.gaugeY=interpolate(tr.gaugeY);
     if(tr.chalk)clipped.chalk=[...interpolate(tr.chalk),...interpolate(tr.chalk.slice(3)),tr.chalk[6]];
     if(tr.drawing)clipped.drawing=[...interpolate(tr.drawing),0];
     if(tr.length>16)clipped.splice(16,4,...interpolate(tr.slice(16)),0);
@@ -3891,10 +4269,30 @@ function sectionPixel(rgba,pixel,tri,u,v,q,d,du,dv,dq) {
     bounce*=.21/(1+1.65*falloff*falloff);
     return signature.night*upwards*Math.min(1,bounce+Math.min(exposure,1)*clear/(1+.08*(reach-1)*(reach-1)));
   }
-  const [sunX,sunY,sunZ]=simulationSunDirection();
+  const sunState=simulationState(),sunDirection=simulationSunDirection(sunState);
+  const gaugeLevel=rainwaterSurface(sunState.rainTime);
+  const [sunX,sunY,sunZ]=sunDirection;
+  const [sxLocal,syLocal,szLocal,throughRoof]=rooflightDaylight(sunState,sunDirection);
+  if(throughRoof>.001&&!furnitureShadows)furnitureShadows=prepareFurnitureShadows();
+  function projectedRooflight(px,py,pz,bay){
+   const glass=rooflightGeometry;
+   const travel=(glass.height+glass.slope*pz-py)/(syLocal-glass.slope*szLocal);
+   if(travel<=0.)return 0;
+   const edge=Math.max(Math.abs(px+travel*sxLocal-bay)-glass.halfWidth,Math.abs(pz+travel*szLocal-glass.centerZ)-glass.halfLength);
+   const pen=.024+.067*travel;
+   if(edge>=pen)return 0;
+   let visible=1;
+   for(const mask of furnitureShadows){
+     if(py>=mask.height-.004)continue;
+     const d=(mask.height-py)/syLocal;
+     visible=Math.min(visible,1-.81*mask.at(px+d*sxLocal,pz+d*szLocal));
+   }
+   return visible*(1-smoothStep(-pen,pen,edge))*(.76+.24*(1-smoothStep(-2.4*pen,.30*pen,edge)));
+  }
   const drawing=assemblyDrawing();
   const roomX=(classroomJourney.room-1)*2.89833;
   const roomDetail=easeBetween(.15,.60,classroomJourney.progress);
+  const solarSection=sunSectionAmount();
   const faces=[],transparentFaces=[];let triCount=0;let meshID=0;
   const exposure=light?.81:.75;
   function film(value){
@@ -3941,7 +4339,8 @@ function sectionPixel(rgba,pixel,tri,u,v,q,d,du,dv,dq) {
     const litPane=warmGlass*signature.night;
     // The GLB has floor and roof triangles spanning several rooms. Grading the
     // whole interior avoids a visible colour seam across a shared surface.
-    const localRoom=!mesh.isBook && (!mesh.isRoof || ny<-.15) && lz<1.45 && lz> -2.30 ? roomDetail : 0;
+    const sectionMaterial=!glass && !mesh.isRoof && ly<3.45 && lz<1.33 && lz> -2.22 ? solarSection : 0;
+    const localRoom=!mesh.isBook && (!mesh.isRoof || ny<-.15) && lz<1.45 && lz> -2.30 ? Math.max(sectionMaterial,roomDetail) : 0;
     const daylightGlass=glass && !mesh.isBook ? localRoom*(1-.80*signature.night) : 0;
     if(blueprint){
      r=12;g=100;bb=130;
@@ -4063,12 +4462,21 @@ function sectionPixel(rgba,pixel,tri,u,v,q,d,du,dv,dq) {
     }
     let paneAlpha=(glass?Math.min(.44,mesh.alpha+rim*.10)+.17*warmGlass+.21*litPane:mesh.alpha)*(mesh.isRoof?R.roofOpacity*signature.roofAlpha:1);
     if(daylightGlass>0)paneAlpha+=(.92-paneAlpha)*daylightGlass;
+    if(mesh.isRoof && glass && throughRoof>0){
+      r+=(245-r)*throughRoof*.86;g+=(235+12*syLocal-g)*throughRoof*.86;bb+=(199+35*syLocal-bb)*throughRoof*.86;
+      paneAlpha=!roomDetail?Math.min(.84,paneAlpha+.22*throughRoof):Math.max(paneAlpha,.95*throughRoof*roomDetail);
+    }
+    if(mesh.isRoof)paneAlpha*=sunRoofVisibility(glass,solarSection);
     const area=Math.abs((xx[b]-xx[a])*(yy[c]-yy[a])-(xx[c]-xx[a])*(yy[b]-yy[a]));if(area<.10)continue;
     const tr=[(zz[a]+zz[b]+zz[c])/3,xx[a],yy[a],xx[b],yy[b],xx[c],yy[c],`rgb(${r},${g},${bb})`,zz[a],zz[b],zz[c],r,g,bb,paneAlpha,meshID];
     if(signature.night>.001 && ny>.12 && (mesh.isBook || (!mesh.isRoof && Math.abs(ly-2.04)<.04))){
       tr.lightFacing=smoothStep(.12,.50,ny);
     }
-    if(localRoom>0 && ny>.12 && !glass)tr.classroomSun=localRoom*(1-signature.night)*smoothStep(.12,.60,ny);
+    if(localRoom>0 && ny>.12 && !glass)tr.classroomSun=localRoom*(1-signature.night)*smoothStep(.12,.60,ny)*(1-throughRoof);
+    if(throughRoof>.001 && !mesh.isBook && !mesh.isRoof && !glass && ly>=2.015){
+      tr.rooflight=[diff,facadeC*nx-facadeS*nz,facadeS*nx+facadeC*nz];
+    }
+    if(mesh.isRainGauge && sunState.rain>.001)tr.gaugeY=[v[3*a+1]/zz[a],v[3*b+1]/zz[b],v[3*c+1]/zz[c]];
     if(mesh.isChalkboard && localRoom>0 && Math.abs(ox)>.9){
       // Perspective interpolation keeps the drawing painted onto the existing board during orbit.
       tr.chalk=[
@@ -4113,6 +4521,14 @@ function sectionPixel(rgba,pixel,tri,u,v,q,d,du,dv,dq) {
       const d=tr.length>16?z*(u*tr[16]+v*tr[17]+q*tr[18]):-10;
       if(d>0) continue;
       depths[idx]=z;let p=idx*4;rgba[p]=tr[11];rgba[p+1]=tr[12];rgba[p+2]=tr[13];rgba[p+3]=255;
+      if(tr.gaugeY){
+       const localY=z*(u*tr.gaugeY[0]+v*tr.gaugeY[1]+q*tr.gaugeY[2]);
+       const wet=.90*sunState.rain*(1-smoothStep(-.003,.003,localY-gaugeLevel));
+       const depth=Math.max(0,Math.min(1,(gaugeLevel-localY)/.69));
+       rgba[p]+=(36-27*depth-rgba[p])*wet;
+       rgba[p+1]+=(171-89*depth-rgba[p+1])*wet;
+       rgba[p+2]+=(184-74*depth-rgba[p+2])*wet;
+      }
       if(tr.lightFacing) {
        const direct=projectWindow(x,y,z,tr.lightFacing);
        if(direct>0){
@@ -4131,6 +4547,23 @@ function sectionPixel(rgba,pixel,tri,u,v,q,d,du,dv,dq) {
         const grille=Math.min(dx,Math.abs(dx-.253));
         const through=(1-smoothStep(-.055,.055,edge))*(.20+.80*smoothStep(.010,.0475,grille))*tr.classroomSun;
         rgba[p]+=(255-rgba[p])*.33*through;rgba[p+1]+=(255-rgba[p+1])*.23*through;rgba[p+2]+=(255-rgba[p+2])*.10*through;
+       }
+      }
+      if(tr.rooflight){
+       const sx=(x+.5-w*.5)/focal,sy=(h*.5-y-.5)/focal;
+       const px=lightEye[0]+z*(lightRight[0]*sx+lightUp[0]*sy-lightZ[0]);
+       const py=lightEye[1]+z*(lightRight[1]*sx+lightUp[1]*sy-lightZ[1]);
+       const pz=lightEye[2]+z*(lightRight[2]*sx+lightUp[2]*sy-lightZ[2]);
+       const outward=(pz>1.35&&tr.rooflight[2]>.4)||(pz< -2.19&&tr.rooflight[2]<-.4)||
+         (Math.abs(px)>4.32&&tr.rooflight[1]*Math.sign(px)>.4);
+       if(!outward && Math.abs(px)<4.402 && py>=2.025 && py<3.71 && pz>=-2.258 && pz<=1.418){
+        const bay=clamp(Math.floor((px+.025*tr.rooflight[1])/rooflightGeometry.spacing+.5),-1,1)*rooflightGeometry.spacing;
+        const transmitted=tr.rooflight[0]*throughRoof*projectedRooflight(px,py,pz,bay);
+        const shade=1-.22*throughRoof;
+        let r=rgba[p]*shade,g=rgba[p+1]*shade,b=rgba[p+2]*shade;
+        rgba[p]=r+(255-r)*Math.min(.93,.10+r/150)*transmitted;
+        rgba[p+1]=g+(251-g)*Math.min(.86,.085+g/155)*transmitted;
+        rgba[p+2]=b+(238-b)*Math.min(.77,.07+b/165)*transmitted;
        }
       }
       if(tr.chalk){
@@ -4197,7 +4630,9 @@ function sectionPixel(rgba,pixel,tri,u,v,q,d,du,dv,dq) {
 }
 
 function initializePhoneOpening(){
- const requested=viewerParams.get('reveal')==='classroom';
+ const selected=viewerParams.get('simulation');
+ const requestedSimulation=Object.hasOwn(simulationChapters,selected)?selected:null;
+ const requested=viewerParams.get('reveal')==='classroom' || requestedSimulation;
  const inFrame=window.parent!==window;
  const phoneScreen=matchMedia('(pointer: coarse)').matches || innerHeight>=480;
  const small=innerWidth<=480 && (inFrame?innerHeight<=330:phoneScreen);
@@ -4208,11 +4643,12 @@ function initializePhoneOpening(){
  const copy={de:'Die Schule betreten',en:'Step inside',fr:'Entrer dans l’école',es:'Entrar en la escuela'};
  opener.querySelector('b').textContent=copy[root.lang]||copy.en;
  const parentOrigin=(()=>{try{return new URL(document.referrer).origin;}catch{return '';}})();
- const tellHost=type=>window.parent.postMessage({type},parentOrigin && parentOrigin!=='null'?parentOrigin:'*');
+ const tellHost=(type,simulation)=>window.parent.postMessage({type,simulation},parentOrigin && parentOrigin!=='null'?parentOrigin:'*');
 
  if(requested){
    root.classList.add('standalone');
-   startClassroomReveal(0);
+   if(inFrame)root.classList.add('hosted-large-viewer');
+   if(requestedSimulation)selectSimulation(requestedSimulation);else startClassroomReveal(0);
    if(inFrame)window.addEventListener('keydown',event=>{
      if(event.key==='Escape'&&!event.defaultPrevented)tellHost('hope-logo:close');
    });
@@ -4222,7 +4658,7 @@ function initializePhoneOpening(){
  root.classList.add('phone-logo-poster');
  holdAt(0);
  canvas.tabIndex=-1;
- let pending=null,hostAvailable=false;
+ let pending=null,hostAvailable=false,hostSimulations=false,returnFocus=opener;
  window.addEventListener('classroomchange',()=>{
    if(isClassroomActive() && root.classList.contains('phone-logo-poster')){
      clearTimeout(pending);pending=null;
@@ -4230,33 +4666,43 @@ function initializePhoneOpening(){
      canvas.tabIndex=0;
    }
  });
- function playHere(){
+ function playHere(simulation){
    if(!root.classList.contains('phone-logo-poster'))return;
    clearTimeout(pending);pending=null;
    root.classList.remove('phone-logo-poster');
    canvas.tabIndex=0;
    isSpin=!reduced;previousAutoTime=null;syncPlayback();
-   startClassroomReveal(0);
+   if(simulation)selectSimulation(simulation);else startClassroomReveal(0);
    canvas.focus({preventScroll:true});
  }
  if(inFrame){
    window.addEventListener('message',event=>{
      if(event.source!==window.parent || (parentOrigin&&parentOrigin!=='null'&&event.origin!==parentOrigin))return;
-     if(event.data?.type==='hope-logo:available')hostAvailable=true;
+     if(event.data?.type==='hope-logo:available'){hostAvailable=true;hostSimulations=event.data.simulations===true;}
      if(event.data?.type==='hope-logo:expanded'){clearTimeout(pending);pending=null;}
-     if(event.data?.type==='hope-logo:closed')opener.focus({preventScroll:true});
+     if(event.data?.type==='hope-logo:closed')returnFocus.focus({preventScroll:true});
    });
    tellHost('hope-logo:hello');
  }
- opener.addEventListener('click',()=>{
-   if(!inFrame){playHere();return;}
+ function openFromPoster(simulation){
+   returnFocus=simulation?simToggle:opener;
+   if(!inFrame || (simulation&&hostAvailable&&!hostSimulations)){
+     // The previous host understands the classroom reveal only. The selected
+     // simulation remains usable in the existing embedded viewer.
+     playHere(simulation);return;
+   }
    if(pending!==null)return;
    if(!hostAvailable && document.fullscreenEnabled && stage.requestFullscreen){
-     stage.requestFullscreen().then(playHere,playHere);
+     stage.requestFullscreen().then(()=>playHere(simulation),()=>playHere(simulation));
      return;
    }
-   pending=setTimeout(playHere,hostAvailable?900:300);
-   tellHost('hope-logo:expand');
+   pending=setTimeout(()=>playHere(simulation),hostAvailable?900:300);
+   tellHost('hope-logo:expand',simulation);
+ }
+ opener.addEventListener('click',()=>openFromPoster(null));
+ window.addEventListener('simulationrequest',event=>{
+   if(!root.classList.contains('phone-logo-poster'))return;
+   event.preventDefault();openFromPoster(event.detail.key);
  });
 }
 
