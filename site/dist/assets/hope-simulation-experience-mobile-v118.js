@@ -21,8 +21,22 @@
  tools.addEventListener('click',()=>{const shown=doc.body.classList.toggle('simModelToolsVisible');tools.setAttribute('aria-pressed',String(shown));tools.textContent=shown?'Hide model tools':'Show model tools';});
  const panels=[['hopeSunPanel','Simulation studio','Choose an experience to begin.'],['hopeEvacPanel','Evacuation','Follow the pupils to the assembly square.'],['hopeAirPanel','Airflow & CO₂','Tap windows and doors to compare openings.'],['hopeConstructionPanel','Construction','Explore the building, one phase at a time.'],['hopeLivingPanel','Living school','See the courtyard come to life.'],['hopeRainPanel','Rainwater','Follow rainfall from the roof to the tanks.'],['hopeLightPanel','Lighting','Explore daylight and classroom lighting.'],['hopeSupportPanel','Support our school','Take a closer look at the proposed classrooms.']];
  let activeId='';
- function syncScene(){const active=panels.find(([id])=>el(id)&&!el(id).hidden);doc.body.classList.toggle('simExperienceOpen',!!active);caption.hidden=!active;if(!active){doc.body.classList.remove('simModelToolsVisible');activeId='';return;}if(active[0]!==activeId){doc.body.classList.remove('simModelToolsVisible');tools.setAttribute('aria-pressed','false');tools.textContent='Show model tools';activeId=active[0];}caption.querySelector('strong').textContent=active[1];caption.querySelector('.simSceneHint').textContent=active[2];caption.querySelector('.simSceneAirLegend').hidden=active[0]!=='hopeAirPanel';}
+ // On phones a full-height controls panel covers the model. Keep playback visible
+ // in a compact sheet and let the user expand the same controls when needed.
+ function mobileToggle(panel,title){
+  const nav=panel.querySelector('.simNavigation')||(panel.id==='hopeSunPanel'&&panel.querySelector('.simHubHero'));if(!nav)return;
+  let button=nav.querySelector('.simMobileToggle');
+  if(!button){button=doc.createElement('button');button.type='button';button.className='simMobileToggle';button.setAttribute('aria-controls',panel.id);nav.appendChild(button);
+   button.addEventListener('click',()=>{panel.classList.toggle('simMobileCollapsed');panel.scrollTop=0;updateMobileToggle(panel,button,title);});}
+  updateMobileToggle(panel,button,title);
+ }
+ function updateMobileToggle(panel,button,title){const open=!panel.classList.contains('simMobileCollapsed');button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',(open?'Hide':'Show')+' '+title+' controls');button.textContent=open?'Hide controls':'Show controls';}
+ function syncScene(){const active=panels.find(([id])=>el(id)&&!el(id).hidden);doc.body.classList.toggle('simExperienceOpen',!!active);caption.hidden=!active;if(!active){doc.body.classList.remove('simModelToolsVisible');activeId='';return;}const panel=el(active[0]);if(active[0]!==activeId){doc.body.classList.remove('simModelToolsVisible');tools.setAttribute('aria-pressed','false');tools.textContent='Show model tools';activeId=active[0];if(activeId!=='hopeSunPanel')panel.classList.add('simMobileCollapsed');}if(activeId!=='hopeSunPanel')mobileToggle(panel,active[1]);caption.querySelector('strong').textContent=active[1];caption.querySelector('.simSceneHint').textContent=active[2];caption.querySelector('.simSceneAirLegend').hidden=active[0]!=='hopeAirPanel';}
  const panelObserver=new MutationObserver(syncScene);for(const [id]of panels)if(el(id))panelObserver.observe(el(id),{attributes:true,attributeFilter:['hidden']});syncScene();
+ // The rain panel can rebuild its header after a selection.
+ if(el('hopeRainPanel'))new MutationObserver(syncScene).observe(el('hopeRainPanel'),{childList:true});
+ const solar=el('hopeSolarControls'),hub=el('hopeSunPanel');
+ if(solar&&hub)solar.addEventListener('toggle',()=>{hub.classList.toggle('simSolarActive',solar.open);hub.classList.toggle('simMobileCollapsed',solar.open);mobileToggle(hub,'Sun & shadow');});
  // A schematic room plan uses the very same four window / two door buttons.
  const air=el('hopeAirPanel');
  if(air){
@@ -33,6 +47,35 @@
   air.querySelectorAll('.openingCaption,.openingGrid').forEach(node=>node.remove());
   const setup=doc.createElement('div');setup.className='simAirSetup';const occupants=el('hopeAirOccupants')?.closest('label'),activity=el('hopeAirActivity')?.closest('label');if(occupants&&activity){occupants.before(setup);setup.append(occupants,activity);}
   const views=doc.createElement('details');views.className='simSceneOptions';views.innerHTML='<summary>3D display options</summary>';const direction=el('hopeAirDirection')?.closest('label');if(direction){direction.before(views);for(const id of ['hopeAirDirection','hopeAirParticles','hopeAirCutaway']){const row=el(id)?.closest('label');if(row)views.appendChild(row);}}
+  // Mobile shortcuts operate the real opening buttons, so the calculation and
+  // visual scene continue from the current CO₂ value while playback is running.
+  const quick=doc.createElement('div');quick.className='simMobileQuick simMobileAir';quick.setAttribute('aria-label','Quick airflow controls');
+  quick.innerHTML='<div class="simMobileReading"><strong></strong><span></span></div><div class="simMobileWindowRow"><button type="button" class="simWindowMinus" aria-label="Close one window">−</button><span role="status" aria-live="polite"></span><button type="button" class="simWindowPlus" aria-label="Open one window">+</button></div><div class="simMobileDoorRow"><button type="button" class="simDoorRear"></button><button type="button" class="simDoorCourtyard"></button></div>';
+  air.querySelector('.simPlayback')?.after(quick);
+  const windowOrder=[0,2,1,3];
+  const syncQuick=()=>{
+   quick.querySelector('strong').textContent=el('hopeAirPPM').textContent||'420 ppm';
+   quick.querySelector('.simMobileReading span').textContent=el('hopeAirTime').textContent||'0.0 min';
+   const windows=windowOrder.map(i=>el('hopeAirWindow'+i).getAttribute('aria-pressed')==='true');
+   quick.querySelector('.simMobileWindowRow span').textContent=windows.filter(Boolean).length+' of 4 windows open';
+   quick.querySelector('.simWindowMinus').disabled=!windows.some(Boolean);
+   quick.querySelector('.simWindowPlus').disabled=windows.every(Boolean);
+   for(const [n,name]of [[0,'Rear'],[1,'Courtyard']]){const button=quick.querySelector(n?'.simDoorCourtyard':'.simDoorRear'),open=el('hopeAirDoor'+n).getAttribute('aria-pressed')==='true';button.textContent=name+' door '+(open?'open':'closed');button.setAttribute('aria-pressed',String(open));}
+  };
+  quick.querySelector('.simWindowPlus').addEventListener('click',()=>{const i=windowOrder.find(i=>el('hopeAirWindow'+i).getAttribute('aria-pressed')!=='true');if(i!==undefined)el('hopeAirWindow'+i).click();syncQuick();});
+  quick.querySelector('.simWindowMinus').addEventListener('click',()=>{const i=[...windowOrder].reverse().find(i=>el('hopeAirWindow'+i).getAttribute('aria-pressed')==='true');if(i!==undefined)el('hopeAirWindow'+i).click();syncQuick();});
+  for(const [n,selector]of [[0,'.simDoorRear'],[1,'.simDoorCourtyard']])quick.querySelector(selector).addEventListener('click',()=>{el('hopeAirDoor'+n).click();syncQuick();});
+  const observed=[el('hopeAirPPM'),el('hopeAirTime'),...windowOrder.map(i=>el('hopeAirWindow'+i)),el('hopeAirDoor0'),el('hopeAirDoor1')];
+  const quickObserver=new MutationObserver(syncQuick);for(const node of observed)quickObserver.observe(node,{attributes:true,attributeFilter:['aria-pressed'],childList:true,characterData:true,subtree:true});syncQuick();
+ }
+ const light=el('hopeLightPanel');
+ if(light){
+  const quick=doc.createElement('div');quick.className='simMobileQuick simMobileLight';quick.setAttribute('aria-label','Quick lighting controls');
+  quick.innerHTML='<div class="simMobileLightModes"><button type="button" data-quick-light="normal">Day</button><button type="button" data-quick-light="dim">Evening</button><button type="button" data-quick-light="dark">Night</button></div><div class="simMobileLightPower"><button type="button" data-quick-power="1">Lights on</button><button type="button" data-quick-power="0">Lights off</button></div>';
+  light.querySelector('.simHeader')?.after(quick);
+  const sync=()=>{for(const [attribute,original]of [['data-quick-light','data-light'],['data-quick-power','data-power']])for(const button of quick.querySelectorAll('['+attribute+']')){const source=light.querySelector('['+original+'="'+button.getAttribute(attribute)+'"]');button.setAttribute('aria-pressed',source?.getAttribute('aria-pressed')||'false');}};
+  quick.addEventListener('click',event=>{const button=event.target.closest('button');if(!button)return;const attribute=button.hasAttribute('data-quick-light')?'data-light':'data-power',value=button.getAttribute(attribute==='data-light'?'data-quick-light':'data-quick-power');light.querySelector('['+attribute+'="'+value+'"]').click();sync();});
+  const observer=new MutationObserver(sync);for(const source of light.querySelectorAll('[data-light],[data-power]'))observer.observe(source,{attributes:true,attributeFilter:['aria-pressed']});sync();
  }
  // The assembly indicator derives from the existing arrival count, not elapsed time.
  const arrivals=el('hopeEvacArrived');

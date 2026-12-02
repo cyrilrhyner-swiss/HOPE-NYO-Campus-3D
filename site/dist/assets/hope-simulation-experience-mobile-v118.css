@@ -60,6 +60,51 @@ body.simModelToolsVisible #hopeSimSceneCaption .simSceneHint{display:none}
  #hopeAirPanel.hopeSimPanel .simAirPlan{padding:12px 9px}
  #hopeAirPanel.hopeSimPanel .simPlanOpenings button{min-height:60px}
 }
+/* Keep the phone view usable while a simulation runs. The hub stays open;
+   individual panels start compact and their existing playback stays available. */
+.hopeSimPanel .simMobileToggle{display:none}
+.hopeSimPanel .simMobileQuick{display:none}
+@media(max-width:700px), (max-width:1000px) and (max-height:500px) and (pointer:coarse){
+ :is(#hopeEvacPanel,#hopeAirPanel,#hopeConstructionPanel,#hopeLivingPanel,#hopeSupportPanel,#hopeRainPanel,#hopeLightPanel).hopeSimPanel .simMobileToggle,#hopeSunPanel.simSolarActive .simMobileToggle{display:block;min-height:40px;padding:7px 11px;border:1px solid #c8d9cb;border-radius:9px;background:#eaf3ea;color:#235743;font-size:12px;white-space:nowrap}
+ .hopeSimPanel .simNavigation>span{display:none}
+ :is(#hopeSunPanel,#hopeEvacPanel,#hopeAirPanel,#hopeConstructionPanel,#hopeLivingPanel,#hopeSupportPanel,#hopeRainPanel,#hopeLightPanel).hopeSimPanel.simMobileCollapsed{max-height:min(58dvh,340px);padding-bottom:8px;overflow:auto}
+ .hopeSimPanel.simMobileCollapsed>:not(.simHeader):not(.simHubHero):not(.simPlayback):not(.simMobileQuick){display:none!important}
+ .hopeSimPanel.simMobileCollapsed>.simMobileQuick{display:block}
+ .hopeSimPanel.simMobileCollapsed .simHeader{margin-bottom:0;padding-top:7px;padding-bottom:6px}
+ .hopeSimPanel.simMobileCollapsed .simHeader h2{font-size:16px}
+ .hopeSimPanel.simMobileCollapsed .simHeadingIcon{width:30px;height:30px}
+ .hopeSimPanel.simMobileCollapsed .simPlayback{margin:6px 0 0;padding:5px}
+ .hopeSimPanel.simMobileCollapsed .simPlayback> :is(button,select){min-width:0;padding:5px;font-size:12px}
+ .hopeSimPanel.simMobileCollapsed .simMobileAir{margin:5px 0 0}
+ .simMobileReading{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#376459;font-size:11px}
+ .simMobileReading strong{font-size:17px;font-variant-numeric:tabular-nums}
+ .simMobileWindowRow{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:7px;margin-top:5px;text-align:center;font-size:11px;font-weight:650;color:#385f56}
+ #hopeAirPanel .simMobileWindowRow button{width:44px;min-height:44px;padding:4px;font-size:22px;line-height:1}
+ .simMobileDoorRow,.simMobileLightPower{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+ .simMobileDoorRow button,.simMobileLightPower button{min-height:40px;padding:5px;font-size:11px}
+ .simMobileLight{margin:5px 0 0}
+ .simMobileLightModes{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+ .simMobileLightModes button{min-height:40px;padding:5px;font-size:11px}
+ .simMobileLight button[aria-pressed=true],.simMobileAir button[aria-pressed=true]{background:var(--sim-accent);color:white;border-color:var(--sim-accent)}
+ #hopeRainPanel.simMobileCollapsed>.rainQuickControls{display:flex!important;gap:6px;flex-wrap:wrap}
+ #hopeRainPanel.simMobileCollapsed>.rainQuickControls button{flex:1;min-width:55px;min-height:40px;padding:5px;font-size:11px}
+ #hopeLightPanel.simMobileCollapsed .simHeader{margin-bottom:0}
+ #hopeSunPanel.simSolarActive .simHubHero .simMobileToggle{margin-top:10px}
+ #hopeSunPanel.simSolarActive.simMobileCollapsed .simHubHero{padding-top:12px;padding-bottom:12px;margin-bottom:0}
+ #hopeSunPanel.simSolarActive.simMobileCollapsed .simHubHero p{display:none}
+ #hopeSimSceneCaption,body.simModelToolsVisible #hopeSimSceneCaption{top:64px;left:auto;right:max(8px,env(safe-area-inset-right));bottom:auto;width:auto;max-width:calc(100vw - 16px);padding:4px}
+ #hopeSimSceneCaption>div{display:none}
+ #hopeSimSceneCaption button{min-height:40px;font-size:11px}
+}
+@media(min-width:701px) and (max-width:1000px) and (max-height:500px) and (pointer:coarse){
+ :is(#hopeEvacPanel,#hopeAirPanel,#hopeConstructionPanel,#hopeLivingPanel,#hopeSupportPanel,#hopeRainPanel,#hopeLightPanel,#hopeSunPanel.simSolarActive).hopeSimPanel{top:auto;right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));width:min(340px,48vw);max-height:calc(100dvh - 72px)}
+ :is(#hopeEvacPanel,#hopeAirPanel,#hopeConstructionPanel,#hopeLivingPanel,#hopeSupportPanel,#hopeRainPanel,#hopeLightPanel,#hopeSunPanel.simSolarActive).hopeSimPanel.simMobileCollapsed{max-height:calc(100dvh - 16px - env(safe-area-inset-bottom));overflow:auto}
+ #hopeSimSceneCaption,body.simModelToolsVisible #hopeSimSceneCaption{left:8px;right:auto}
+}
+@media(max-width:700px) and (max-height:500px){
+ :is(#hopeSunPanel,#hopeEvacPanel,#hopeAirPanel,#hopeConstructionPanel,#hopeLivingPanel,#hopeSupportPanel,#hopeRainPanel,#hopeLightPanel).hopeSimPanel.simMobileCollapsed{max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:auto}
+ #hopeSimSceneCaption{display:none}
+}
 @media(prefers-reduced-motion:reduce){.simPlanOpenings *{transition:none!important}}
 
 #hopeSimSceneCaption .simSceneAirLegend{display:flex;gap:14px;font-size:10px;font-weight:650;margin-top:5px;color:#57716b}#hopeSimSceneCaption .simSceneAirLegend[hidden]{display:none}#hopeSimSceneCaption .simSceneAirLegend i{font-style:normal;font-size:18px;line-height:10px;margin-right:3px}

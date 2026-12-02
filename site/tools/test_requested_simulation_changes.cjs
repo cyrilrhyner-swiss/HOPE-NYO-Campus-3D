@@ -1,0 +1,66 @@
+// Executes real model/data and all inline JS in Node with a lightweight DOM mock.
+// No browser/GPU, pixel correctness, CSS layout or accessibility rendering claim.
+const fs=require('fs'),vm=require('vm'),path=require('path');const html=fs.readFileSync(process.argv[2]||path.join(__dirname,'../dist/index.html'),'utf8');
+const ctx2d=new Proxy({measureText:s=>({width:String(s).length*8}),createLinearGradient:()=>({addColorStop(){}}),createRadialGradient:()=>({addColorStop(){}})}, {get:(o,k)=>k in o?o[k]:(()=>{})});
+const ids=new Map(),els=[];let document;
+class El{
+ constructor(tag='div'){this.tagName=tag.toUpperCase();this.style={getPropertyValue:()=>'',setProperty(){},removeProperty(){}};this.attrs={};this.dataset={};this.children=[];this.listeners={};this.hidden=false;this.value='';this.textContent='';this.checked=false;this.width=1200;this.height=800;this.clientWidth=1200;this.clientHeight=800;this.scrollTop=0;this.className='';this.classList={add(){},remove(){},toggle(){},contains:()=>false};els.push(this);}
+ set id(v){this.attrs.id=v;ids.set(v,this)}get id(){return this.attrs.id||''}
+ setAttribute(k,v){this.attrs[k]=String(v);if(k==='id')this.id=v;if(k==='value')this.value=v;if(k==='class')this.className=v;if(k==='hidden')this.hidden=true;if(k==='checked')this.checked=true;if(k.startsWith('data-'))this.dataset[k.slice(5).replace(/-([a-z])/g,(_,x)=>x.toUpperCase())]=String(v)}
+ getAttribute(k){return this.attrs[k]??null}removeAttribute(k){delete this.attrs[k]}
+ set innerHTML(h){this._html=h;parse(h,this)}get innerHTML(){return this._html||''}
+ get options(){return this.children.filter(e=>e.tagName==='OPTION')}get selectedOptions(){return this.options.filter(e=>e.value===this.value)}
+ get lastChild(){return this.children.at(-1)}get firstChild(){return this.children[0]}
+ get outerHTML(){return this._html||''}
+ insertAdjacentHTML(where,h){parse(h,this)}
+ appendChild(e){this.children.push(e);e.parentNode=this;e.parentElement=this;return e}append(...a){a.forEach(e=>typeof e==='object'&&this.appendChild(e))}prepend(e){return this.appendChild(e)}insertBefore(e){return this.appendChild(e)}replaceChildren(...a){this.children=[];this.append(...a)}
+ querySelector(q){return query(q)[0]||new El('span')}querySelectorAll(q){return query(q)}
+ addEventListener(t,f){(this.listeners[t]||=[]).push(f)}removeEventListener(){}dispatchEvent(){return true}
+ before(){}after(){}insertAdjacentElement(where,e){return this.appendChild(e)}
+ closest(){return this.parentElement||new El('label')}remove(){}focus(){}click(){}blur(){}scrollIntoView(){}setPointerCapture(){}releasePointerCapture(){}
+ getBoundingClientRect(){return {left:0,top:0,right:1200,bottom:800,width:1200,height:800}}
+ getContext(t){return t==='2d'?ctx2d:null}toDataURL(){return 'data:image/png;base64,'}
+}
+function parse(h,parent){for(const m of h.matchAll(/<([a-z0-9]+)\b([^>]*)>/gi)){let e=new El(m[1]);for(const a of m[2].matchAll(/([\w-]+)(?:="([^"]*)"|='([^']*)')?/g))e.setAttribute(a[1],a[2]||a[3]||'');if(parent)parent.appendChild(e)}for(const m of h.matchAll(/<script\b[^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/script>/gi)){if(ids.has(m[1]))ids.get(m[1]).textContent=m[2]}}
+function query(q){if(q.includes(' '))q=q.split(/\s+/).at(-1);if(q.startsWith('#'))return ids.has(q.slice(1))?[ids.get(q.slice(1))]:[];if(q.startsWith('[')){let m=q.match(/^\[([^=\]]+)(?:=["']?([^"'\]]+)["']?)?\]$/);if(m)return els.filter(e=>m[2]===undefined?Object.hasOwn(e.attrs,m[1]):e.attrs[m[1]]===m[2]);}if(q.startsWith('.'))return els.filter(e=>e.className.split(' ').includes(q.slice(1)));return []}
+document={getElementById:id=>ids.get(id)||null,createElement:t=>new El(t),createTextNode:t=>Object.assign(new El('text'),{textContent:t}),querySelector:q=>query(q)[0]||null,querySelectorAll:query,addEventListener(){},removeEventListener(){},dispatchEvent(){},baseURI:'https://example.test/',body:new El('body'),head:new El('head'),documentElement:new El('html'),readyState:'complete',fullscreenElement:null};parse(html,document.body);document.documentElement._html=html;
+const windowEvents=new Map();const localStorage={getItem:()=>null,setItem(){},removeItem(){}};let tasks=[];let context={console,document,localStorage,sessionStorage:localStorage,navigator:{userAgent:'Node test',maxTouchPoints:0},location:{href:'https://example.test/',origin:'https://example.test',protocol:'https:'},performance:{now:()=>1},atob:s=>Buffer.from(s,'base64').toString('binary'),btoa:s=>Buffer.from(s,'binary').toString('base64'),TextDecoder,TextEncoder,URL,URLSearchParams,Blob,Float32Array,Uint8Array,Uint32Array,Float64Array,ArrayBuffer,Math,Date,Map,Set,Number,requestAnimationFrame:f=>{tasks.push(f);return tasks.length},cancelAnimationFrame(){},setTimeout(){return 1},clearTimeout(){},setInterval(){return 1},clearInterval(){},Image:class{set src(v){this._src=v}addEventListener(){}},CustomEvent:class{constructor(type,init){this.type=type;Object.assign(this,init)}},ResizeObserver:class{observe(){}},MutationObserver:class{observe(){}},devicePixelRatio:1,innerWidth:1200,innerHeight:800,matchMedia:()=>({matches:false,addEventListener(){}}),addEventListener(t,f){if(!windowEvents.has(t))windowEvents.set(t,[]);windowEvents.get(t).push(f)},removeEventListener(){},dispatchEvent(e){for(const f of windowEvents.get(e.type)||[])f(e);return true},getComputedStyle:()=>({display:'block',getPropertyValue:()=>''}),confirm:()=>false,alert(){}};context.window=context;context.globalThis=context;vm.createContext(context);
+const scripts=[...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m=>!m[1].includes('application/json')).map(require('./model-script-source.cjs'));
+for(let i=0;i<scripts.length;i++){try{vm.runInContext(i===4?scripts[i].replace('window.HopeRainUI.init({','window.__rainInit=window.HopeRainUI.init;window.HopeRainUI.init=api=>{window.__rainApi=api;window.__rainInit(api)};window.HopeRainUI.init({').replace(/\}\)\(\);\s*$/, 'redrawNow=()=>{};v8Wake=()=>{};window.__audit={meshes,canRender,state,section,nav,goView,walkBlocked,cutPolyWorld,hopeConstructionClipHeight,special:()=>JSON.stringify({v14FurnitureView,v17FurnitureReviewRoofs,v26ToiletReviewPrior,v26KitchenReviewState,v31TeacherReviewState}),setNavigationMode,openCompare,closeCompare,v15Store,v15Drafts,view:()=>({cam:JSON.parse(JSON.stringify(cam)),dest:JSON.parse(JSON.stringify(dest)),savedOrbit:JSON.parse(JSON.stringify(savedOrbit)),activeCameraKey,currentPhoto,fov:v15LensFov,roll:v15LensRoll,v8Only,compareOpen:!comparePanel.hidden,section:JSON.parse(JSON.stringify(section)),state:JSON.parse(JSON.stringify(state)),nav:{mode:nav.mode,eye:[...nav.eye],speed:nav.speed}})};})();'):scripts[i],context,{timeout:120000,filename:'hope-script-'+i+'.js'})}catch(e){console.error(e.stack);process.exit(1)}}
+for(const file of ['hope-geo-reference.js','hope-solar-math.js','hope-sun-simulation.js','hope-construction-timeline.js','hope-evacuation.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../dist/assets/'+file),'utf8'),context);const assert=require('node:assert/strict');
+require('../dist/assets/hope-evacuation.js');const native=global.HopeEvacuationMath,scene=context.hopeEvacuationScene,M=context.HopeEvacuationMath;scene.open();scene.setExits('both','all');
+
+
+for(const file of ['hope-living-school.js','hope-airflow-co2.js','hope-support-school.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../dist/assets/'+file),'utf8'),context);
+scene.close();
+const rain=context.HopeRainModel.getData();for(const k of ['A','B']){const routes=rain.variants[k].routes;assert.equal(routes.filter(r=>r.kind==='existing').length,5);assert(routes.some(r=>r.id==='existing-B-main'&&r.intendedTank==='RT01'));}context.HopeRainModel.setExistingSplit(70);assert.equal(rain.blockAMainShare,70);assert(Math.abs(rain.variants.A.routes.find(r=>r.id==='existing-A-main-RT03').area-182.4*.7)<1e-8);context.HopeRainModel.setExistingSplit(60);
+const groups=scene.extraGroups();assert.equal(groups.filter(g=>g.label.startsWith('T01')).length,5);assert.equal(groups.filter(g=>g.label.startsWith('T02')).length,5);assert(groups.filter(g=>/^T0/.test(g.label)).every(g=>g.count===1));assert.equal(groups.reduce((n,g)=>n+g.count,0),39);
+ids.get('hopeLivingZone').value='campus';ids.get('hopeLivingPupils').value='300';ids.get('hopeLivingActivity').value='gathering';ids.get('hopeLivingDensity').value='normal';context.hopeLivingSchool.open();const living=context.hopeLivingSchool.get().model;assert.equal(living.agents.length,309);const indoor=living.agents.filter(a=>living.g.indoor.some(b=>a.x>b[0]&&a.x<b[2]&&a.z>b[1]&&a.z<b[3]));assert(indoor.length>=40,'people inside classrooms');assert(living.agents.every(a=>!context.hopeLivingSchoolScene.blocked(a.x,a.z)));console.log('PASS catchment routing, adjustable share, one per toilet cubicle, indoor/outdoor population',living.agents.length,indoor.length);context.hopeLivingSchool.close();
+
+const construction=context.hopeConstructionTimeline, audit=context.__audit;construction.open();construction.setProgress(26);
+const columns=audit.meshes.find(o=>o.id==='CONSTRUCTION-EIGHT-WALL-COLUMNS');assert(columns&&audit.canRender(columns));assert.equal(columns.raw.length,8*36*6,'eight box columns');
+const poles=audit.meshes.filter(o=>construction.getMeshPhase(o.id)==='structure'&&o.v33PlanVariant==='B');assert(poles.length>=4);construction.setProgress(50);assert(poles.every(o=>!audit.canRender(o)));construction.setProgress(54);assert(poles.some(audit.canRender));
+construction.setProgress(87);assert.equal(construction.get().phaseName,'Painting & finishes');assert(!audit.meshes.some(o=>o.id==='CONSTRUCTION-PAINT-WORK'));construction.setProgress(94);assert.equal(construction.get().phaseName,'Furniture & blackboards');construction.setProgress(100);assert(!audit.canRender(columns));construction.close();console.log('PASS eight early columns, later veranda poles, painting before furniture');
+
+const cameraBefore=JSON.stringify(context.__audit.view());scene.open();scene.setExits('both','all');for(const view of ['campus','classroom','assembly']){scene.focusView(view,'all');const pose=context.__audit.view().cam;assert(pose.t.every(Number.isFinite));assert(Number.isFinite(pose.dist)&&pose.dist>0);}scene.close();assert.equal(JSON.stringify(context.__audit.view()),cameraBefore,'evacuation inspection camera restores previous view');console.log('PASS evacuation camera shortcuts and restoration');
+// Playback must inspect door switches without rebuilding scene/furniture data.
+ids.get('hopeEvacScope').value='proposal';ids.get('hopeEvacCount').value='1';ids.get('hopeEvacExits').value='both';
+const readData=scene.data,readExisting=scene.existingData;let dataReads=0,existingReads=0;
+scene.data=(...args)=>{dataReads++;return readData(...args)};scene.existingData=(...args)=>{existingReads++;return readExisting(...args)};
+context.hopeEvacuation.open();const initialReads=[dataReads,existingReads];
+ids.get('hopeEvacSpeed').value='16';ids.get('hopeEvacPlay').listeners.click[0]();const playbackFrame=tasks.at(-1);playbackFrame(0);playbackFrame(100);
+assert(context.hopeEvacuation.get().time>0,'16× playback advances');assert.deepEqual([dataReads,existingReads],initialReads,'playback does not rebuild scene inventories');
+context.hopeDoorControls.setStates({'proposal-0':false});playbackFrame(200);assert.equal(context.hopeEvacuation.get().playing,false,'changing an exit still pauses playback');assert.match(ids.get('hopeEvacStatus').textContent,/Door state changed/);
+context.hopeEvacuation.close();scene.data=readData;scene.existingData=readExisting;console.log('PASS evacuation playback data cache and live door invalidation');
+
+// Repeated resets must preserve routes, and a changed solid obstacle must
+// invalidate the static grid before any person is routed through it.
+scene.open();scene.setExits('both','all');
+const geometry={data:scene.data(),existing:scene.existingData(),barriers:scene.outdoorObstacles(),extras:scene.extraGroups()};
+function resetModel(barriers){const m=native.buildCampus(geometry.data,geometry.existing,{scope:'all',count:48,exits:'both',illustrative:true});native.routeToAssembly(m,geometry.data,geometry.existing,barriers,geometry.extras);return m;}
+function routes(m){return JSON.stringify(m.agents.map(a=>({id:a.id,x:a.x,z:a.z,path:a.path,exit:a.exit,blocked:a.blocked})));}
+const first=resetModel(geometry.barriers),repeated=resetModel(geometry.barriers);assert.equal(routes(repeated),routes(first),'repeated reset preserves all routes and starting positions');
+const outdoor=first.agents.find(a=>a.source&&a.path.length>8);assert(outdoor);const mid=outdoor.path[Math.floor(outdoor.path.length/2)];
+const changed=resetModel([...geometry.barriers,{x0:mid.x-.3,z0:mid.z-.3,x1:mid.x+.3,z1:mid.z+.3}]);assert.notEqual(routes(changed),routes(first),'a new obstacle changes affected routes');
+for(const a of changed.agents.filter(a=>!a.blocked))for(let i=1;i<a.path.length;i++)assert(changed.outdoorClear(a.path[i-1],a.path[i]),'changed obstacle is respected');
+const restored=resetModel(geometry.barriers);assert.equal(routes(restored),routes(first),'removing the obstacle restores the original routes');scene.close();console.log('PASS evacuation reset reuse and obstacle-change invalidation');

@@ -2,3 +2,7 @@
 
 #hopeModelPriceLabel[data-detached=true]::after{display:none}
 @media(max-width:700px){#hopeModelPriceLabel{padding:8px 12px}#hopeModelPriceLabel strong{font-size:17px}}
+
+#hopeModelPriceLabel small{display:block;color:#77734c;font-size:8px;letter-spacing:.12em;margin-bottom:4px}#hopeModelPriceLabel b{display:block;font-size:11px;font-weight:600;margin-bottom:3px}#hopeModelPriceLabel button{pointer-events:auto;margin:8px 0 0;padding:6px 8px;border:1px solid #b6cdbb;border-radius:6px;background:#edf4e8;color:#285a41;font:10px system-ui;cursor:pointer}#hopeModelPriceLabel button:hover{background:#dcebd8}#hopeModelPriceLabel button:focus-visible{outline:3px solid #cfa859;outline-offset:2px}@media(prefers-reduced-motion:no-preference){#hopeModelPriceLabel:not([hidden]){animation:hopePriceAppear .25s ease-out}@keyframes hopePriceAppear{from{opacity:.2}to{opacity:1}}}
+
+#hopeModelPriceLabel[data-compact=true] small,#hopeModelPriceLabel[data-compact=true] b,#hopeModelPriceLabel[data-compact=true] button{display:none}#hopeModelPriceLabel[data-compact=true]{padding:8px 12px}
