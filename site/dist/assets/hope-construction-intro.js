@@ -23,6 +23,7 @@
  const tracking = /^(?:utm_[a-z0-9_]+|fbclid|gclid|igsh)$/i;
  const viewChanges = [
   '#hopeSimpleHeader [data-project]',
+  '#hopeSimpleToolbar [data-panel]',
   '[data-panel="photos"]',
   '[data-panel="simulations"]',
   '[data-action="tour"]',

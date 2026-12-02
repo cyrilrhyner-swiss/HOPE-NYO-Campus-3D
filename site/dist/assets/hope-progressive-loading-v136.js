@@ -22,10 +22,14 @@
  const domReady=new Promise(resolve=>{finishDom=resolve;});
  const loaded=new Set(),pending=new Map(),hints=new Map(),jobs=new Set();
  let wantsDetail=false;
- const triggers='[data-panel="photos"],[data-panel="simulations"],#hopeSimpleShare,#hopeShareView,[data-action="advanced:inspect"],[data-action="advanced:export"],#v8Photos,#compareTool,#learnPhotos,#v28AllPhotos,#v29ArchivePhotos,#openSources,#hopeRainButton,#hopeLightButton,#hopeSunButton,#hopeProjectBackupDownload,#hopeProjectBackupChoose';
+ const triggers='[data-panel="photos"],#hopeSimpleShare,#hopeShareView,[data-action="advanced:inspect"],[data-action="advanced:export"],#v8Photos,#compareTool,#learnPhotos,#v28AllPhotos,#v29ArchivePhotos,#openSources,#hopeRainButton,#hopeLightButton,#hopeSunButton,#hopeProjectBackupDownload,#hopeProjectBackupChoose';
+ function cancelPending(){
+  intent++;lastAction=null;
+  if(box)box.hidden=true;
+ }
  function show(label,failed=false){
   if(!box){box=doc.createElement('section');box.id='hopeFeatureStatus';box.setAttribute('role','status');box.setAttribute('aria-live','polite');box.innerHTML='<strong id="hopeFeatureMessage"></strong><progress id="hopeFeatureProgress" aria-label="Loading optional tools"></progress><button type="button" id="hopeFeatureDismiss">Cancel</button><button type="button" id="hopeFeatureRetry" hidden>Try again</button>';doc.body.appendChild(box);
-   el('hopeFeatureDismiss').onclick=()=>{intent++;lastAction=null;box.hidden=true;};
+   el('hopeFeatureDismiss').onclick=cancelPending;
    el('hopeFeatureRetry').onclick=()=>{if(lastAction)lastAction();else ensure('Opening shared view').catch(()=>{});};
    for(const kind of ['keydown','keyup'])box.addEventListener(kind,e=>e.stopPropagation());
   }
@@ -40,7 +44,8 @@
   const scenery=node=>node.getAttribute('data-hope-group')==='scenery';
   if(scope==='quality')return nodes.filter(quality);
   if(scope==='scenery')return nodes.filter(scenery);
-  const optional=nodes.filter(node=>!quality(node)&&!scenery(node));
+  if(scope==='immersive')return nodes.filter(node=>node.getAttribute('data-hope-group')==='immersive');
+  const optional=nodes.filter(node=>!quality(node)&&!scenery(node)&&node.getAttribute('data-hope-group')!=='immersive');
   if(scope==='simulations')return optional.filter(node=>!['photos','extras'].includes(node.getAttribute('data-hope-group')));
   if(scope==='photos'){
    const photos=optional.filter(node=>node.getAttribute('data-hope-group')==='photos');
@@ -70,9 +75,9 @@
  }
  const pendingStyles=new WeakMap();
  function styleLinks(scope){
-  if(scope!=='tools'&&scope!=='simulations')return [];
+  if(!['tools','simulations','immersive'].includes(scope))return [];
   return [...doc.querySelectorAll('link[data-hope-style-src]')]
-   .filter(link=>scope==='tools'||link.dataset.hopeStyleGroup===scope);
+   .filter(link=>scope==='tools'?link.dataset.hopeStyleGroup!=='immersive':link.dataset.hopeStyleGroup===scope);
  }
  function activateStyles(scope){
   return styleLinks(scope).flatMap(link=>{
@@ -300,5 +305,5 @@
    }
   },'simulations');
  }
- root.hopeProgressiveLoading=Object.freeze({ensure,openExpansion,openTourPhoto,openSimulation,get:()=>({ready,loading:jobs.size>0,loaded:loaded.size,total:entries('tools').length+entries('quality').length+entries('scenery').length})});
+ root.hopeProgressiveLoading=Object.freeze({ensure,requestAction,cancelPending,openExpansion,openTourPhoto,openSimulation,get:()=>({ready,loading:jobs.size>0,loaded:loaded.size,total:entries('tools').length+entries('quality').length+entries('scenery').length+entries('immersive').length})});
 })(window);

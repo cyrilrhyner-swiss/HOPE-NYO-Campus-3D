@@ -1,0 +1,31 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const path = require('node:path');
+const context = {window:{},Float32Array};
+vm.createContext(context);
+vm.runInContext(fs.readFileSync(path.join(__dirname,'../dist/assets/hope-immersive.js'),'utf8'),context);
+const {packMeshes,multiply} = context.window.HopeImmersiveMath;
+// Include a transparent triangle first to check opaque-buffer ordering and
+// retain normals, source colours and positions without mutating source data.
+const glass={raw:new Float32Array([0,1,0,0,0,1, 1,1,0,0,0,1, 0,2,0,0,0,1]),color:[.4,.6,.9],alpha:.4};
+const wall={raw:new Float32Array([0,0,0,0,0,1, 1,0,0,0,0,1, 0,1,0,0,0,1]),color:[.7,.4,.2],alpha:1};
+const before = JSON.stringify([glass,wall]);
+const packed=packMeshes([glass,wall]);
+assert.equal(packed.vertices,6);
+assert.equal(packed.opaqueCount,3);
+assert.deepEqual(Array.from(packed.min),[0,0,0]);
+assert.deepEqual(Array.from(packed.max),[1,2,0]);
+assert.equal(packed.data[9],1);
+assert(Math.abs(packed.data[39]-.4)<1e-6);
+assert.equal(JSON.stringify([glass,wall]),before);
+const translation=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,10,2,30,1]);
+const scale=new Float32Array([.1,0,0,0,0,.1,0,0,0,0,.1,0,-1,0,-3,1]);
+const result=multiply(translation,scale);
+assert.equal(result[12],9);
+assert.equal(result[13],2);
+assert.equal(result[14],27);
+assert.throws(()=>packMeshes([]),/No visible/);
+assert.throws(()=>packMeshes([{...wall,raw:new Float32Array([NaN,0,0,0,0,1,1,0,0,0,0,1,0,1,0,0,0,1])}]),/Invalid/);
+console.log('Immersive geometry packing, opacity ordering and AR transform checks passed.');

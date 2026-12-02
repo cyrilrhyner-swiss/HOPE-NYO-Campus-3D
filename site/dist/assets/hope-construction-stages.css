@@ -21,3 +21,15 @@
 #hopeConstructionPanel.hopeSimPanel .constructionRoadmap>summary:focus-visible,#hopeConstructionPanel.hopeSimPanel button.constructionStage:focus-visible{outline:3px solid #c58b39;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){#hopeConstructionPanel .constructionStageTrack>span{transition:none}}
 @media(max-width:700px){#hopeConstructionPanel.hopeSimPanel button.constructionStage{min-height:55px;font-size:11px}#hopeConstructionPanel.hopeSimPanel .constructionRoadmap>summary{min-height:44px}}
+#hopeConstructionPanel .constructionConcept {font-size: .875rem; font-weight: 650; color: #245d47; margin: 12px 0 8px;}
+#hopeConstructionPanel .constructionPhaseJump {display: grid; gap: 6px; font-size: .875rem;}
+#hopeConstructionPanel .constructionPhaseJump select {width: 100%; min-height: 44px; font-size: .875rem;}
+#hopeConstructionPanel .constructionStageCosts {width: 100%; min-height: 44px; text-align: left; font-size: .875rem;}
+#hopeConstructionPanel .constructionDiary {margin: 14px 0; padding: 12px; background: #edf4ed; border: 1px solid #bbd0c0; border-radius: 10px;}
+#hopeConstructionPanel .constructionDiary summary {cursor: pointer; font-size: 1rem; font-weight: 650; min-height: 30px;}
+#hopeConstructionPanel .constructionDiary p {font-size: .875rem; margin: 8px 0; line-height: 1.5; overflow-wrap: anywhere;}
+#hopeConstructionPanel .constructionDiary ol {list-style: none; padding: 0; margin: 0 0 10px;}
+#hopeConstructionPanel .constructionDiary li {border-top: 1px solid #bbd0c0; padding: 12px 0;}
+#hopeConstructionPanel .constructionDiary li strong {font-size: 1rem;}
+#hopeConstructionPanel .constructionDiaryStatus {color: #52695e;}
+#hopeConstructionPanel .constructionDiary button {min-height: 44px; font-size: .875rem;}

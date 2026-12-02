@@ -221,9 +221,33 @@ function fixture(hash='',search='',sources,paintAvailable=false,styles=[]){
  photoDuringStartup.click(authoredPhoto);await photoDuringStartup.complete();
  assert.deepEqual(photoDuringStartup.requests.map(r=>r.src),['photo.js'],'photos can open before background scenery is requested');
 
- const html=fs.readFileSync('dist/index.html','utf8'),lazy=[...html.matchAll(/<script type="application\/x-hope-lazy" data-hope-src="([^"]+)"/g)].map(m=>m[1]);
- assert.equal(lazy.length,new Set(lazy).size);assert(!lazy.some(s=>s.includes('simulation-sessions')),'TC session coordinator remains eager');assert.match(lazy.at(-1),/^assets\/hope-share-view-v\d+\.js(?:\?.+)?$/,'share restores after all optional APIs');assert(html.includes("script[src],script[data-hope-src]"),'portable export includes lazy sources');assert(html.includes('data-hope-offline-src'),'portable exports retain embedded lazy source bytes');
+ const html=fs.readFileSync('dist/index.html','utf8');
+ const attributes=tag=>Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map(([,key,value])=>[key,value]));
+ const authoredLazy=[...html.matchAll(/<script type="application\/x-hope-lazy"[^>]*>/g)].map(([tag])=>attributes(tag));
+ const lazy=authoredLazy.map(attrs=>attrs['data-hope-src']);
+ const independentlyLoaded=attrs=>['immersive','scenery','language','language-es','language-fr'].includes(attrs['data-hope-group'])||attrs['data-hope-quality']==='full';
+ const toolDependencies=authoredLazy.filter(attrs=>!independentlyLoaded(attrs));
+ assert.equal(lazy.length,new Set(lazy).size);assert(!lazy.some(s=>s.includes('simulation-sessions')),'TC session coordinator remains eager');
+ assert.match(toolDependencies.at(-1)['data-hope-src'],/^assets\/hope-share-view-v\d+\.js(?:\?.+)?$/,'share restores after all APIs in its dependency group');
+ assert(html.includes("script[src],script[data-hope-src]"),'portable export includes lazy sources');assert(html.includes('data-hope-offline-src'),'portable exports retain embedded lazy source bytes');
  for(const src of lazy)assert(fs.existsSync('dist/'+src.split('?')[0]));
+ // Exercise the actual index groups. Immersive scripts and styles stay dormant
+ // during ordinary tools/simulations and load together only when requested.
+ const authoredStyles=[...html.matchAll(/^[\t ]*<link\b[^>]*data-hope-style-src="[^"]+"[^>]*>/gm)].map(([tag])=>attributes(tag));
+ assert(authoredLazy.some(attrs=>attrs['data-hope-group']==='immersive'),'the real page declares its immersive group');
+ assert(authoredStyles.some(attrs=>attrs['data-hope-style-group']==='immersive'),'the immersive group includes its own styles');
+ for(const scope of ['tools','simulations','immersive']){
+  const links=authoredStyles.map(attrs=>({dataset:{hopeStyleSrc:attrs['data-hope-style-src'],hopeStyleGroup:attrs['data-hope-style-group']}}));
+  const actual=fixture('','',authoredLazy,false,links);
+  const loading=actual.context.hopeProgressiveLoading.ensure('Testing '+scope,scope);
+  await actual.complete();
+  const expectedScripts=(scope==='immersive'?authoredLazy.filter(attrs=>attrs['data-hope-group']==='immersive'):toolDependencies.filter(attrs=>scope==='tools'||!['photos','extras'].includes(attrs['data-hope-group']))).map(attrs=>attrs['data-hope-src']);
+  assert.deepEqual(actual.requests.map(request=>request.src),expectedScripts,scope+' loads only its ordered script dependencies');
+  const expectedStyles=authoredStyles.filter(attrs=>scope==='tools'?attrs['data-hope-style-group']!=='immersive':attrs['data-hope-style-group']===scope).map(attrs=>attrs['data-hope-style-src']);
+  assert.deepEqual(links.filter(link=>link.href).map(link=>link.href),expectedStyles,scope+' activates only its stylesheet group');
+  for(const link of links)if(link.href){link.sheet={};link.onload();}
+  await loading;
+ }
  // Execute the actual exporter, including query-versioned styles, lazy sources,
  // duplicate runtime tags, and assets absent from the original HTML snapshot.
  const exportSource=html.slice(html.indexOf('async function hopeBundlePortableScripts(html){'),html.indexOf('async function hopeBuildPortableHtml('));

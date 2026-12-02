@@ -1,0 +1,51 @@
+#hopeSchoolGuidePanel {
+  position: fixed;
+  z-index: 190;
+  top: calc(var(--hope-header-height, 80px) + 12px);
+  right: 16px;
+  bottom: 86px;
+  width: min(420px, calc(100vw - 32px));
+  padding: 0 20px 22px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #173e32;
+  background: #f8fbf7;
+  border: 1px solid #acc8bc;
+  border-radius: 16px;
+  box-shadow: 0 16px 45px #16382c38;
+  font: 400 1rem/1.5 system-ui, sans-serif;
+  box-sizing: border-box;
+  scroll-padding-top: 76px;
+}
+#hopeSchoolGuidePanel[hidden] {display: none;}
+#hopeSchoolGuidePanel * {box-sizing: border-box;}
+#hopeSchoolGuidePanel header {height:auto;min-height:0;box-sizing:border-box;color:#173e32;display: flex; align-items: center; justify-content: space-between; gap: 12px; position: sticky; top: 0; background: #f8fbf7; padding: 14px 0; z-index: 1;}
+#hopeSchoolGuidePanel h2 {font-size: 1.3rem; margin: 0;}
+#hopeSchoolGuidePanel #hopeSchoolGuideIntro {margin: 0 0 18px; color: #52695e;}
+#hopeSchoolGuidePanel button, #hopeSchoolGuidePanel input, #hopeSchoolGuidePanel a {font: inherit;}
+#hopeSchoolGuidePanel button, #hopeSchoolGuidePanel .hope-guide-actions a {min-height: 44px; border: 1px solid #aac4b3; border-radius: 9px; background: white; color: #1e5b45; padding: 8px 12px; cursor: pointer; text-align: left;}
+#hopeSchoolGuidePanel #hopeSchoolGuideClose {min-width: 44px; text-align: center; font-size: 1.5rem; line-height: 1; flex: 0 0 auto;}
+#hopeSchoolGuideSearchLabel {display: block; margin-bottom: 6px; font-size: .875rem; font-weight: 650;}
+#hopeSchoolGuidePanel .hope-guide-search {display: flex; gap: 8px; flex-wrap: wrap;}
+#hopeSchoolGuidePanel #hopeSchoolGuideSearch {flex: 1 1 220px; min-width: 0; width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid #91b29f; border-radius: 10px; background: #fff; color: #173e32;}
+#hopeSchoolGuidePanel #hopeSchoolGuideSearch::placeholder {font-size: .875rem; color: #60766b; opacity: 1;}
+#hopeSchoolGuidePanel .hope-guide-categories {display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 10px;}
+#hopeSchoolGuidePanel .hope-guide-categories button {font-size: .875rem; padding: 7px 10px;}
+#hopeSchoolGuidePanel button[aria-pressed=true] {background: #205e49; border-color: #205e49; color: white;}
+#hopeSchoolGuidePanel .hope-guide-count {color: #52695e; font-size: .875rem; margin: 8px 0;}
+#hopeSchoolGuidePanel details {border-bottom: 1px solid #cfdfd2; padding: 4px 0;}
+#hopeSchoolGuidePanel summary {padding: 12px 4px; cursor: pointer; font-weight: 650; line-height: 1.45;}
+#hopeSchoolGuidePanel details p {margin: 0 4px 16px;}
+#hopeSchoolGuidePanel .hope-guide-actions {display: flex; flex-wrap: wrap; gap: 8px; margin: 0 4px 14px;}
+#hopeSchoolGuidePanel .hope-guide-actions a {display: inline-flex; align-items: center; font-size: .875rem; text-decoration: none;}
+#hopeSchoolGuidePanel .hope-guide-actions a:last-child {border-color: transparent; text-decoration: underline; background: transparent;}
+#hopeSchoolGuidePanel .hope-guide-actions button {font-size: .875rem; background: #205e49; color: white; border-color: #205e49;}
+#hopeSchoolGuidePanel :is(button, input, a, summary):focus-visible {outline: 3px solid #b88d40; outline-offset: 3px;}
+#hopeSchoolGuidePanel .hope-guide-empty {padding: 16px 0;}
+#hopeSchoolGuideError {color: #873c24;}
+@media (max-width: 700px) {
+  #hopeSchoolGuidePanel {top: calc(var(--hope-header-height, 92px) + 6px); left: 8px; right: 8px; bottom: max(78px, calc(env(safe-area-inset-bottom) + 70px)); width: auto; padding-inline: 16px;}
+}
+@media (max-height: 480px) {
+  #hopeSchoolGuidePanel {top: 8px; bottom: 8px;}
+}
