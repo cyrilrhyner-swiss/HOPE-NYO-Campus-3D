@@ -1,0 +1,251 @@
+{
+  "reviewStatus": "Unverified candidate poses for root live QA; no defaults changed",
+  "notes": "Geometry unchanged. All candidate eyes in current V33 frame and mirrored projection. Original saved records extracted from actual initialized runtime. B/tank fit residual and uncertain woodland identity preclude promotion without full live comparison.",
+  "candidates": {
+    "b": {
+      "geometryFrame": "V33",
+      "photoSha256": "16119c4ebc196998f3812db165649132c162dfa28659bb9e0d552b98aa8b4ccf",
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "b",
+        "photoSha256": "16119c4ebc196998f3812db165649132c162dfa28659bb9e0d552b98aa8b4ccf",
+        "photoTitle": "Block B \u00b7 steps and veranda",
+        "eye": [
+          7.652915907751984,
+          0.975752081389761,
+          0.9941703978119909
+        ],
+        "yaw": -2.3250547886025252,
+        "el": 0.029249176075845606,
+        "dist": 4.983828161163122,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-23T07:44:02.882Z",
+        "updatedAt": "2026-10-23T07:44:02.883Z",
+        "photoAspect": 2.1115107913669067,
+        "viewport": {
+          "width": 2058,
+          "height": 975
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "candidatePose": {
+        "eye": [
+          9.78549133,
+          1.15133852,
+          6.7697416
+        ],
+        "yaw": -2.081615741047168,
+        "el": -0.12379981405751554,
+        "fovDeg": 71.69210539,
+        "rollDeg": 0,
+        "dist": 4.983828161163122
+      },
+      "reason": "Source near roof/wall corner, far veranda and tank anchor fit. Main corner and tank framing improve numerically, but end-wall width remains too small; live obstruction/tank/corner check required.",
+      "status": "live_review_required"
+    },
+    "treeEntry": {
+      "geometryFrame": "V33",
+      "photoSha256": "68cc4a3b387a607a0ee9e802a89dbead4022ee77af1d5202adfb9f114f3c0640",
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "treeEntry",
+        "photoSha256": "68cc4a3b387a607a0ee9e802a89dbead4022ee77af1d5202adfb9f114f3c0640",
+        "photoTitle": "Courtyard trees from the entrance",
+        "eye": [
+          31.889655802741313,
+          1.7536151432344012,
+          -7.068646941749826
+        ],
+        "yaw": -3.0857,
+        "el": -0.071,
+        "dist": 38.71399486662714,
+        "fovDeg": 120,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-23T07:53:12.819Z",
+        "updatedAt": "2026-10-23T07:53:12.820Z",
+        "photoAspect": 1.3333333333333333,
+        "viewport": {
+          "width": 1393,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "candidatePose": {
+        "eye": [
+          36.91069980839853,
+          1.3000000000022742,
+          -13.220783750000157
+        ],
+        "yaw": -3.182914483590105,
+        "el": -0.2696555108347907,
+        "fovDeg": 86.58051324909258,
+        "rollDeg": 0,
+        "dist": 38.71399486662714
+      },
+      "reason": "Narrowed original implausible 120 degree vertical lens and moved slightly farther/sideways outside entrance, fitted Block B near/far roof and base corners. Must independently confirm Block A and trunks in full frame.",
+      "status": "live_review_required"
+    },
+    "p_0515_0054": {
+      "geometryFrame": "V33",
+      "photoSha256": "28985d16a54bb9e88eabea447777ffdda1d15af4542f234122a97dff0ab044cf",
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "p_0515_0054",
+        "photoSha256": "28985d16a54bb9e88eabea447777ffdda1d15af4542f234122a97dff0ab044cf",
+        "photoTitle": "Open ground at Block B \u00b7 0515-0054",
+        "eye": [
+          14.123793951371475,
+          0.5864208386713077,
+          40.52400647525036
+        ],
+        "yaw": 1.084440833237899,
+        "el": -0.10962095270990861,
+        "dist": 9.359156369713068,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-25T19:00:17.981Z",
+        "updatedAt": "2026-10-25T19:00:17.982Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "candidatePose": {
+        "eye": [
+          13.5,
+          1.7,
+          34.5
+        ],
+        "yaw": 1.2,
+        "el": -0.06,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "dist": 9.359156369713068
+      },
+      "reason": "Return eye to last B forest veranda bay. Source roof wedge and green post at left, kitchen distant right, woodland centrally. Existing eye lies beyond veranda end.",
+      "status": "live_review_required"
+    },
+    "p_0515_0060": {
+      "geometryFrame": "V33",
+      "photoSha256": "64546dd80006f463831c485d2f9d7fa11ea54246aa02e091826e2cae4847099f",
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "p_0515_0060",
+        "photoSha256": "64546dd80006f463831c485d2f9d7fa11ea54246aa02e091826e2cae4847099f",
+        "photoTitle": "Woodland side of Block B \u00b7 0515-0060",
+        "eye": [
+          11.773800157320608,
+          2.1795875832560743,
+          39.54624019662239
+        ],
+        "yaw": 0.7652712646702327,
+        "el": 0.23825189249693476,
+        "dist": 7.837094033942936,
+        "fovDeg": 70,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-24T08:01:46.676Z",
+        "updatedAt": "2026-10-25T19:02:58.698Z",
+        "photoAspect": 2.1658206429780034,
+        "viewport": {
+          "width": 374,
+          "height": 173
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "candidatePose": {
+        "eye": [
+          13.5,
+          1.7,
+          34.5
+        ],
+        "yaw": 1.2,
+        "el": 0.08,
+        "fovDeg": 46,
+        "rollDeg": 0,
+        "dist": 7.837094033942936
+      },
+      "reason": "Same source location as 0054; more foreground motivates tilt difference. Existing 70 degree lens unusually wide for nearly identical framing.",
+      "status": "live_review_required"
+    }
+  },
+  "blocked": {
+    "p_0515_0052": "Unresolved identity: source crop shows mint pilaster/brick wall/grey pipe and bananas only; actual saved camera beside current kitchen conflicts with Block B catalog label. Do not force a near-fit."
+  },
+  "liveReview": {
+    "treeEntry": "Passed whole-frame and independent review; installed as good.",
+    "b": "Rejected: clears tree but end-wall/roof/tank relationships still differ. Previous default retained.",
+    "p_0515_0054": "Rejected: veranda restored but unique woodland/building-edge composition still not confirmed.",
+    "p_0515_0060": "Rejected: veranda restored but dominant woodland/edge composition still differs."
+  }
+}

@@ -1,0 +1,924 @@
+{
+  "p_0515_0058": {
+    "reviewed": true,
+    "originalRecord": {
+      "photoKey": "p_0515_0058",
+      "photoSha256": "7aadac3178121fee174fcfcd57347c182c2a9f94ad9827cd52b0ffca7c0a3773",
+      "photoTitle": "Entrance / Block B gable · 0515-0058",
+      "eye": [
+        16.889683717762885,
+        7.757909113233724,
+        -7.919531994597143
+      ],
+      "yaw": 3.0713749703402904,
+      "el": 0.2832220758042575,
+      "dist": 16.621040647548956,
+      "fovDeg": 46,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-25T19:02:54.923Z",
+      "updatedAt": "2026-10-25T19:02:54.924Z",
+      "photoAspect": 2.1658206429780034,
+      "viewport": {
+        "width": 374,
+        "height": 173
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "7aadac3178121fee174fcfcd57347c182c2a9f94ad9827cd52b0ffca7c0a3773",
+    "candidatePose": {
+      "eye": [
+        16.889683717762885,
+        7.757909113233724,
+        -7.919531994597143
+      ],
+      "yaw": 2.4221997550610004,
+      "el": 0.19770094245653536,
+      "dist": 16.621040647548956,
+      "fovDeg": 46,
+      "rollDeg": 0
+    },
+    "notes": "Elevated entrance view: original 7.758 m camera height, eye and lens retained; direction and tilt place Block B at the photographed right edge. Gate, roof and foliage remain approximate.",
+    "review": {
+      "date": "2026-11-16",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "quality": "good",
+      "method": "Whole-frame live comparison, with photo-informed scene corners where available. No survey accuracy claimed.",
+      "screenshot": "docs/qa/elevated58-candidate.jpg"
+    }
+  },
+  "p_0518_0024": {
+    "reviewed": true,
+    "originalRecord": {
+      "photoKey": "p_0518_0024",
+      "photoSha256": "0fbb9a0332e0260c589d6fff237b2f461f568d27c0926ecfec4f1b9a29bcdf3f",
+      "photoTitle": "Classroom facade · 0518-0024",
+      "eye": [
+        58.380890421212975,
+        1.916625223013149,
+        33.13882677909633
+      ],
+      "yaw": 0.5375381573642155,
+      "el": 0.23381024210047363,
+      "dist": 4.073329643319332,
+      "fovDeg": 46,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-25T19:05:20.881Z",
+      "updatedAt": "2026-10-25T19:05:20.882Z",
+      "photoAspect": 1.3333333333333333,
+      "viewport": {
+        "width": 235,
+        "height": 176
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "0fbb9a0332e0260c589d6fff237b2f461f568d27c0926ecfec4f1b9a29bcdf3f",
+    "candidatePose": {
+      "eye": [
+        61.06459945385764,
+        1.916625223013149,
+        10.6
+      ],
+      "yaw": 2.6040544962255776,
+      "el": 0.23381024210047363,
+      "dist": 4.073329643319332,
+      "fovDeg": 46,
+      "rollDeg": 0
+    },
+    "notes": "Corrected exterior side and direction using the Block A opposite-facade door/window sequence. The camera is outside the building; pupils and local aperture details remain approximate.",
+    "review": {
+      "date": "2026-11-16",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "quality": "good",
+      "method": "Whole-frame live comparison, with photo-informed scene corners where available. No survey accuracy claimed.",
+      "screenshot": "docs/qa/facade64-candidate.jpg"
+    }
+  },
+  "p_0518_0045": {
+    "reviewed": true,
+    "originalRecord": {
+      "photoKey": "p_0518_0045",
+      "photoSha256": "5b3dcc759cf7195200a2c4da15d86d7da52ba247d3799315e4875f9101eab04d",
+      "photoTitle": "Kitchen side and long block · 0518-0045",
+      "eye": [
+        58.94493326658975,
+        1.3246047720302347,
+        -1.6239020968926905
+      ],
+      "yaw": 2.701720644833328,
+      "el": -0.08456977907738594,
+      "dist": 6.351453572311879,
+      "fovDeg": 46,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-25T19:08:36.409Z",
+      "updatedAt": "2026-10-25T19:08:36.410Z",
+      "photoAspect": 2.1658206429780034,
+      "viewport": {
+        "width": 374,
+        "height": 173
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "5b3dcc759cf7195200a2c4da15d86d7da52ba247d3799315e4875f9101eab04d",
+    "candidatePose": {
+      "eye": [
+        61.628642299234414,
+        1.3246047720302347,
+        0.2
+      ],
+      "yaw": 2.600540585471551,
+      "el": -0.08456977907738594,
+      "dist": 6.351453572311879,
+      "fovDeg": 46,
+      "rollDeg": 0
+    },
+    "notes": "Near former-kitchen/storage end wall and long classroom facade framed from an exterior standing camera. Local roof and tree details remain approximate.",
+    "review": {
+      "date": "2026-11-16",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "quality": "good",
+      "method": "Whole-frame live comparison, with photo-informed scene corners where available. No survey accuracy claimed.",
+      "screenshot": "docs/qa/end67-candidate.jpg"
+    }
+  },
+  "p_0518_0063": {
+    "reviewed": true,
+    "originalRecord": {
+      "photoKey": "p_0518_0063",
+      "photoSha256": "2161ddce12adbeb0427226307367a8489343dcda39964695fea04c3eeb1cc321",
+      "photoTitle": "Courtyard and paths · 0518-0063",
+      "eye": [
+        21.798271410717366,
+        1.8958680443731122,
+        1.4281976265943404
+      ],
+      "yaw": -2.1521346337877176,
+      "el": 0.01751418426154833,
+      "dist": 3.761032358981912,
+      "fovDeg": 70,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-24T08:04:55.317Z",
+      "updatedAt": "2026-10-25T19:11:54.082Z",
+      "photoAspect": 2.1658206429780034,
+      "viewport": {
+        "width": 374,
+        "height": 173
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "2161ddce12adbeb0427226307367a8489343dcda39964695fea04c3eeb1cc321",
+    "candidatePose": {
+      "eye": [
+        24.507933007534135,
+        1.8958680443731122,
+        6.30200537960581
+      ],
+      "yaw": -1.9793209394307245,
+      "el": -0.07716783087366014,
+      "dist": 3.761032358981912,
+      "fovDeg": 65,
+      "rollDeg": 0
+    },
+    "notes": "Courtyard camera moved outside the near Block B canopy. Block A windows, left toilet context and right tree stand now reasonably match. The small foreground roof crop and paths remain approximate.",
+    "review": {
+      "date": "2026-11-16",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "quality": "good",
+      "method": "Whole-frame live comparison, with photo-informed scene corners where available. No survey accuracy claimed.",
+      "screenshot": "docs/qa/courtyard76-candidate.jpg",
+      "metrics": {
+        "fitRmsPx": 9.610373540875848,
+        "holdoutRmsPx": 12.405956103287966
+      }
+    },
+    "points": [
+      {
+        "label": "W0 UL",
+        "world": [
+          52.508708,
+          2.3684921265,
+          33.1005554199
+        ],
+        "photo": [
+          0.36640625,
+          0.550761421319797
+        ],
+        "pixels": [
+          938,
+          651
+        ],
+        "pixelUncertainty": 8,
+        "evidence": "Manually marked visible blue aperture-frame corners; model openings approximate."
+      },
+      {
+        "label": "W0 LR",
+        "world": [
+          52.508708,
+          0.9921767116,
+          30.9115829468
+        ],
+        "photo": [
+          0.381640625,
+          0.5769881556683587
+        ],
+        "pixels": [
+          977,
+          682
+        ],
+        "pixelUncertainty": 8,
+        "evidence": "Manually marked visible blue aperture-frame corners; model openings approximate."
+      },
+      {
+        "label": "W2 UL",
+        "world": [
+          52.508708,
+          2.4097619057,
+          23.4834747314
+        ],
+        "photo": [
+          0.448828125,
+          0.550761421319797
+        ],
+        "pixels": [
+          1149,
+          651
+        ],
+        "pixelUncertainty": 8,
+        "evidence": "Manually marked visible blue aperture-frame corners; model openings approximate."
+      },
+      {
+        "label": "W2 LR",
+        "world": [
+          52.508708,
+          0.985490799,
+          21.3646202087
+        ],
+        "photo": [
+          0.465234375,
+          0.5786802030456852
+        ],
+        "pixels": [
+          1191,
+          684
+        ],
+        "pixelUncertainty": 8,
+        "evidence": "Manually marked visible blue aperture-frame corners; model openings approximate."
+      },
+      {
+        "label": "W5 UL",
+        "world": [
+          52.508708,
+          2.4968438148,
+          12.6481285095
+        ],
+        "photo": [
+          0.575,
+          0.550761421319797
+        ],
+        "pixels": [
+          1472,
+          651
+        ],
+        "pixelUncertainty": 8,
+        "evidence": "Manually marked visible blue aperture-frame corners; model openings approximate."
+      },
+      {
+        "label": "W5 LR",
+        "world": [
+          52.508708,
+          1.091448307,
+          10.3224000931
+        ],
+        "photo": [
+          0.59765625,
+          0.583756345177665
+        ],
+        "pixels": [
+          1530,
+          690
+        ],
+        "pixelUncertainty": 8,
+        "evidence": "Manually marked visible blue aperture-frame corners; model openings approximate."
+      }
+    ],
+    "holdout": [
+      {
+        "label": "W1 UL",
+        "world": [
+          52.508708,
+          2.3797898293,
+          29.5219459534
+        ],
+        "photo": [
+          0.39765625,
+          0.5516074450084603
+        ],
+        "pixels": [
+          1018,
+          652
+        ],
+        "pixelUncertainty": 8,
+        "evidence": "Manually marked visible blue aperture-frame corners; model openings approximate."
+      },
+      {
+        "label": "W1 LR",
+        "world": [
+          52.508708,
+          0.9920070767,
+          27.3147754669
+        ],
+        "photo": [
+          0.414453125,
+          0.5786802030456852
+        ],
+        "pixels": [
+          1061,
+          684
+        ],
+        "pixelUncertainty": 8,
+        "evidence": "Manually marked visible blue aperture-frame corners; model openings approximate."
+      },
+      {
+        "label": "W3 UL",
+        "world": [
+          52.508708,
+          2.4177491665,
+          19.7527828217
+        ],
+        "photo": [
+          0.48046875,
+          0.5524534686971235
+        ],
+        "pixels": [
+          1230,
+          653
+        ],
+        "pixelUncertainty": 8,
+        "evidence": "Manually marked visible blue aperture-frame corners; model openings approximate."
+      },
+      {
+        "label": "W3 LR",
+        "world": [
+          52.508708,
+          1.0375201702,
+          17.6997776031
+        ],
+        "photo": [
+          0.502734375,
+          0.5820642978003384
+        ],
+        "pixels": [
+          1287,
+          688
+        ],
+        "pixelUncertainty": 8,
+        "evidence": "Manually marked visible blue aperture-frame corners; model openings approximate."
+      },
+      {
+        "label": "W4 UL",
+        "world": [
+          52.508708,
+          2.4723289013,
+          15.7091302872
+        ],
+        "photo": [
+          0.53125,
+          0.5516074450084603
+        ],
+        "pixels": [
+          1360,
+          652
+        ],
+        "pixelUncertainty": 8,
+        "evidence": "Manually marked visible blue aperture-frame corners; model openings approximate."
+      },
+      {
+        "label": "W4 LR",
+        "world": [
+          52.508708,
+          1.0771260262,
+          13.5304193497
+        ],
+        "photo": [
+          0.55,
+          0.5829103214890017
+        ],
+        "pixels": [
+          1408,
+          689
+        ],
+        "pixelUncertainty": 8,
+        "evidence": "Manually marked visible blue aperture-frame corners; model openings approximate."
+      }
+    ]
+  },
+  "p_0518_0061": {
+    "reviewed": true,
+    "originalRecord": {
+      "photoKey": "p_0518_0061",
+      "photoSha256": "8a610a1b129047cd3eebe8cf242aea3f7de23893b28c1448f2183bc6baed7fc7",
+      "photoTitle": "Block B end / roof collection · 0518-0061",
+      "eye": [
+        58.39181330345618,
+        1.8414177202282307,
+        40.06663337127017
+      ],
+      "yaw": 0.9474636950196604,
+      "el": 0.053283327026067945,
+      "dist": 4.403094348878689,
+      "fovDeg": 60,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-25T19:11:50.943Z",
+      "updatedAt": "2026-10-25T19:11:50.944Z",
+      "photoAspect": 2.1658206429780034,
+      "viewport": {
+        "width": 374,
+        "height": 173
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "8a610a1b129047cd3eebe8cf242aea3f7de23893b28c1448f2183bc6baed7fc7",
+    "candidatePose": {
+      "eye": [
+        63.246958440159744,
+        2.098573188329417,
+        41.26176425437627
+      ],
+      "yaw": 0.8013166961758584,
+      "el": -0.13432409849781834,
+      "dist": 4.403094348878689,
+      "fovDeg": 38.75260178134994,
+      "rollDeg": 0
+    },
+    "notes": "Identified as Block A opposite/garden-end wall by the original source camera, curved vents, glass doors and office return. Near corner, return and apertures align reasonably. Adjacent tank/pipe position remains unmeasured and offset in the frame.",
+    "review": {
+      "date": "2026-11-16",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "quality": "good",
+      "method": "Whole-frame live comparison, with photo-informed scene corners where available. No survey accuracy claimed.",
+      "screenshot": "docs/qa/a61-candidate.jpg"
+    },
+    "points": [
+      {
+        "label": "North rear door2 UL",
+        "world": [
+          58.988708,
+          2.485,
+          32.35
+        ],
+        "photo": [
+          0.256875,
+          0.6470389170896785
+        ],
+        "weight": 1,
+        "pixelUncertaintyAt1600": 7,
+        "evidence": "Manually marked source aperture corner, excludes open casement leaf. Model dimensions remain approximate."
+      },
+      {
+        "label": "North rear door2 UR",
+        "world": [
+          58.988708,
+          2.485,
+          33.41
+        ],
+        "photo": [
+          0.28875,
+          0.644331641285956
+        ],
+        "weight": 1,
+        "pixelUncertaintyAt1600": 7,
+        "evidence": "Manually marked source aperture corner, excludes open casement leaf. Model dimensions remain approximate."
+      },
+      {
+        "label": "North rear door2 LL",
+        "world": [
+          58.988708,
+          0.08,
+          32.35
+        ],
+        "photo": [
+          0.235625,
+          0.966497461928934
+        ],
+        "weight": 1,
+        "pixelUncertaintyAt1600": 7,
+        "evidence": "Manually marked source aperture corner, excludes open casement leaf. Model dimensions remain approximate."
+      },
+      {
+        "label": "North rear door2 LR",
+        "world": [
+          58.988708,
+          0.08,
+          33.41
+        ],
+        "photo": [
+          0.269375,
+          0.9868020304568528
+        ],
+        "weight": 1,
+        "pixelUncertaintyAt1600": 7,
+        "evidence": "Manually marked source aperture corner, excludes open casement leaf. Model dimensions remain approximate."
+      },
+      {
+        "label": "Rear window5 UL",
+        "world": [
+          59.080708,
+          2.5,
+          29.55
+        ],
+        "photo": [
+          0.173125,
+          0.6619289340101523
+        ],
+        "weight": 1,
+        "pixelUncertaintyAt1600": 7,
+        "evidence": "Manually marked source aperture corner, excludes open casement leaf. Model dimensions remain approximate."
+      },
+      {
+        "label": "Rear window5 UR",
+        "world": [
+          59.080708,
+          2.5,
+          31.65
+        ],
+        "photo": [
+          0.22875,
+          0.6524534686971235
+        ],
+        "weight": 1,
+        "pixelUncertaintyAt1600": 7,
+        "evidence": "Manually marked source aperture corner, excludes open casement leaf. Model dimensions remain approximate."
+      },
+      {
+        "label": "Rear window5 LL",
+        "world": [
+          59.080708,
+          1,
+          29.55
+        ],
+        "photo": [
+          0.16875,
+          0.8040609137055837
+        ],
+        "weight": 1,
+        "pixelUncertaintyAt1600": 7,
+        "evidence": "Manually marked source aperture corner, excludes open casement leaf. Model dimensions remain approximate."
+      },
+      {
+        "label": "Rear window5 LR",
+        "world": [
+          59.080708,
+          1,
+          31.65
+        ],
+        "photo": [
+          0.223125,
+          0.8230118443316413
+        ],
+        "weight": 1,
+        "pixelUncertaintyAt1600": 7,
+        "evidence": "Manually marked source aperture corner, excludes open casement leaf. Model dimensions remain approximate."
+      },
+      {
+        "label": "Near end roof",
+        "world": [
+          59.383709,
+          3.58,
+          37.95
+        ],
+        "photo": [
+          0.548125,
+          0.28697123519458545
+        ],
+        "weight": 1.5,
+        "constraint": "equal",
+        "evidence": "Manually identified full-frame roof/end corner; cropped source edge treated as bound, not exact corner."
+      },
+      {
+        "label": "Far end roof",
+        "world": [
+          52.083709,
+          4.46,
+          37.95
+        ],
+        "photo": [
+          0.845625,
+          0.477834179357022
+        ],
+        "weight": 1.5,
+        "constraint": "equal",
+        "evidence": "Manually identified full-frame roof/end corner; cropped source edge treated as bound, not exact corner."
+      },
+      {
+        "label": "Near end wall base",
+        "world": [
+          59.013709,
+          0.11,
+          37.5
+        ],
+        "photo": [
+          0.523125,
+          1.0
+        ],
+        "weight": 0.75,
+        "constraint": "at_or_below",
+        "evidence": "Manually identified full-frame roof/end corner; cropped source edge treated as bound, not exact corner."
+      }
+    ],
+    "holdout": [
+      {
+        "label": "Rear window4 UL",
+        "world": [
+          59.080708,
+          2.5,
+          26.64
+        ],
+        "photo": [
+          0.110625,
+          0.6686971235194585
+        ],
+        "weight": 1,
+        "pixelUncertaintyAt1600": 7,
+        "evidence": "Manually marked source aperture corner, excludes open casement leaf. Model dimensions remain approximate."
+      },
+      {
+        "label": "Rear window4 UR",
+        "world": [
+          59.080708,
+          2.5,
+          28.74
+        ],
+        "photo": [
+          0.145625,
+          0.665989847715736
+        ],
+        "weight": 1,
+        "pixelUncertaintyAt1600": 7,
+        "evidence": "Manually marked source aperture corner, excludes open casement leaf. Model dimensions remain approximate."
+      },
+      {
+        "label": "Rear window4 LL",
+        "world": [
+          59.080708,
+          1,
+          26.64
+        ],
+        "photo": [
+          0.108125,
+          0.7918781725888325
+        ],
+        "weight": 1,
+        "pixelUncertaintyAt1600": 7,
+        "evidence": "Manually marked source aperture corner, excludes open casement leaf. Model dimensions remain approximate."
+      },
+      {
+        "label": "Rear window4 LR",
+        "world": [
+          59.080708,
+          1,
+          28.74
+        ],
+        "photo": [
+          0.14125,
+          0.8
+        ],
+        "weight": 1,
+        "pixelUncertaintyAt1600": 7,
+        "evidence": "Manually marked source aperture corner, excludes open casement leaf. Model dimensions remain approximate."
+      }
+    ]
+  },
+  "p_0518_0066": {
+    "reviewed": true,
+    "originalRecord": {
+      "photoKey": "p_0518_0066",
+      "photoSha256": "2a6b392881635d1c4f3315d1c0aadf4d9371bfe135c3a50be99c545926ce7b95",
+      "photoTitle": "Block B classroom facade · 0518-0066",
+      "eye": [
+        58.29038069473976,
+        2.0810173514774033,
+        40.89356001842478
+      ],
+      "yaw": 0.8163638377808233,
+      "el": 0.019109796815769953,
+      "dist": 4.955909443887544,
+      "fovDeg": 46,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-25T19:12:18.681Z",
+      "updatedAt": "2026-10-25T19:12:18.682Z",
+      "photoAspect": 2.1658206429780034,
+      "viewport": {
+        "width": 374,
+        "height": 173
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "2a6b392881635d1c4f3315d1c0aadf4d9371bfe135c3a50be99c545926ce7b95",
+    "candidatePose": {
+      "eye": [
+        63.294648552622704,
+        1.7832435137486207,
+        40.39541666586221
+      ],
+      "yaw": 0.8781459609932387,
+      "el": -0.061268804047608746,
+      "dist": 4.955909443887544,
+      "fovDeg": 46,
+      "rollDeg": 0
+    },
+    "notes": "Provisional correction from the wrong Block B subject to the identified Block A opposite/garden-end face. Framing still needs work: roof cropping, end-wall width and adjacent tank proportions differ. This reviewed starting angle is not counted as good.",
+    "review": {
+      "date": "2026-11-16",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "quality": "needs_work",
+      "method": "Whole-frame live comparison, with photo-informed scene corners where available. No survey accuracy claimed.",
+      "screenshot": "docs/qa/a66-candidate.jpg"
+    }
+  },
+  "p_0518_0069": {
+    "reviewed": true,
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "p_0518_0069",
+      "photoSha256": "793b9272da5d27dfd6cce9749e7cdc7da071d8ec03775274ae7155892e257d93",
+      "photoTitle": "Block B end and RT-01 · 0518-0069",
+      "eye": [
+        -5.0855759481503355,
+        9.231524547529531,
+        4.219308646558588
+      ],
+      "yaw": -1.72,
+      "el": 0.31,
+      "dist": 26,
+      "fovDeg": 46,
+      "rollDeg": 0,
+      "notes": "Recovered exact factory fallback from source views.photoTank; no embedded personal saved camera existed. Recovery timestamps mark reconstruction, not a user save; viewport metadata uses the source image dimensions.",
+      "photoAspect": 2.1658206429780034,
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      },
+      "createdAt": "2026-11-16T15:31:11.414Z",
+      "updatedAt": "2026-11-16T15:31:11.414Z",
+      "viewport": {
+        "width": 2560,
+        "height": 1182
+      }
+    },
+    "photoSha256": "793b9272da5d27dfd6cce9749e7cdc7da071d8ec03775274ae7155892e257d93",
+    "candidatePose": {
+      "eye": [
+        61.96468617695718,
+        2.3944756561224603,
+        40.27316552872995
+      ],
+      "yaw": 0.6790436769323706,
+      "el": -0.020539587599146446,
+      "dist": 26,
+      "fovDeg": 44.30694674059518,
+      "rollDeg": 0
+    },
+    "notes": "Provisional correction from an inherited high Block B factory view to the identified Block A garden-end face. Facade alignment improves, but the photographed adjacent tank remains outside the model frame. This angle is not counted as good; exact original factory view is preserved.",
+    "review": {
+      "date": "2026-11-16",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "quality": "needs_work",
+      "method": "Whole-frame live comparison, with photo-informed scene corners where available. No survey accuracy claimed.",
+      "screenshot": "docs/qa/a69-candidate.jpg",
+      "originalRecordRecovery": {
+        "factoryPreset": "photoTank",
+        "userSaved": false,
+        "recoveredAt": "2026-11-16T15:31:11.414Z",
+        "viewportBasis": "Source image dimensions; the original factory camera had no saved viewport."
+      }
+    }
+  }
+}

@@ -6039,7 +6039,9 @@ function v21BuildFrontDoors(){
   make(tag+'-MINT-REVEALS',reveal,mint,14);
   // A simple near-right-angle leaf keeps the photograph's open doorway. The
   // geometry is a visual estimate; no exact handing or opening angle is claimed.
-  const hingeHigh=r.index===0,hingeZ=hingeHigh?z1-.035:z0+.035,sign=hingeHigh?-1:1;
+  // May74 and October Baby show A1's leaf hinged at the high-Z edge.
+  // Use the opposite end of its original closed footprint (5 mm inset correction).
+  const hingeHigh=r.index===0||r.index===2,hingeZ=r.index===2?z1-.040:hingeHigh?z1-.035:z0+.035,sign=hingeHigh?-1:1;
   const opening=(r.index===1?84:88)*Math.PI/180,width=z1-z0-.075,hx=49.805;
   const widthAxis=[Math.sin(opening),0,sign*Math.cos(opening)],depthAxis=[sign*Math.cos(opening),0,-Math.sin(opening)];
   const blueRaw=[],glassRaw=[],brassRaw=[];
@@ -6631,7 +6633,7 @@ const v22TreeStandWidePose={"eye":[25,1.7,20],"target":[42,4.0,23],"fovDeg":66,"
 {const p=v22TreeStandWidePose,d=p.eye.map((n,i)=>n-p.target[i]),dist=Math.hypot(...d);views.v22TreeStandWide={yaw:Math.atan2(d[0],d[2]),el:Math.asin(d[1]/dist),dist,t:[...p.target]};}
 const v22TreePriorGoView=goView;goView=function(name,...args){const r=v22TreePriorGoView(name,...args);if(name==='v22TreeStandWide'){v15LensFov=v22TreeStandWidePose.fovDeg;v15LensRoll=v22TreeStandWidePose.rollDeg;v15SyncFields();}return r;};
 v17PhotoDefaults.p_0518_0063={...v17PhotoDefaults.p_0518_0063,view:'v22TreeStandWide'};
-const v22TreePriorSetComparePhoto=setComparePhoto;setComparePhoto=function(key,snap=true){const r=v22TreePriorSetComparePhoto(key,snap);if(snap&&key==='p_0518_0063'&&!v15Store.getSaved(key)&&!v15Drafts.has(key)){const applying=v15Applying;v15Applying=true;try{v15LensFov=v22TreeStandWidePose.fovDeg;v15LensRoll=v22TreeStandWidePose.rollDeg;v15Baselines.set(key,v15Capture(key));v15SyncFields();v15Frame();}finally{v15Applying=applying}}return r;};
+const v22TreePriorSetComparePhoto=setComparePhoto;setComparePhoto=function(key,snap=true){const r=v22TreePriorSetComparePhoto(key,snap);if(snap&&key==='p_0518_0063'&&!String(v21CameraCorrections[key]?.preset||'').startsWith('reviewed-')&&!v15Store.getSaved(key)&&!v15Drafts.has(key)){const applying=v15Applying;v15Applying=true;try{v15LensFov=v22TreeStandWidePose.fovDeg;v15LensRoll=v22TreeStandWidePose.rollDeg;v15Baselines.set(key,v15Capture(key));v15SyncFields();v15Frame();}finally{v15Applying=applying}}return r;};
 Object.assign(v8Info,{treePhotoReviewV22:v22TreeEvidence});
 
 // V22: the photographed garden toilet has grass and earth at its base, not a
@@ -7362,7 +7364,7 @@ const v25InteriorEvidence={"version":"V25","room":"A3","sourcePhoto":"IMG-202605
 }
 
 
-const v25WaterEvidence={"sources":["IMG-20260518-WA0053.jpg","IMG-20260518-WA0057.jpg","IMG-20260520-WA0041.jpg","IMG-20260520-WA0069.jpg","IMG-20260520-WA0070.jpg"],"observed":["Black tank bodies have many closely spaced horizontal moulded ribs and restrained worn highlights.","Pale exposed collectors are weathered PVC; the round bases have mottled, damp-stained concrete or source-photographed masonry."],"scope":"Finish-only changes on existing tank shells/lids, visible pale collectors and concrete bases; every tank centre, proportion, fitting bore and route vertex is retained. Three unsaved RT01 source references start at an explicitly approximate ground-level tank context rather than the inherited high view behind the woodland.","limits":"Rib pitch, scuff detail, colours and staining are illustrative. Pipe dimensions and tank heights remain photo estimates. The RT02 annex-corner join and complete RT03 roof connection remain unconfirmed.","materials":{"tank":27,"base":28,"pvc":31},"unconfirmedConnections":["RT02 annex-corner span","RT03 complete gutter-to-tank route"],"rt01DefaultReview":{"pose":{"eye":[36.8,1.65,7.5],"target":[21.0,2.0,14.0],"fovDeg":60,"rollDeg":0},"photoKeys":["p_0518_0053","p_0518_0057","p_0518_0061"],"status":"Approximate review angle, not a fitted camera. Original/newer user saves and genuine drafts retain priority."}};
+const v25WaterEvidence={"sources":["IMG-20260518-WA0053.jpg","IMG-20260518-WA0057.jpg","IMG-20260520-WA0041.jpg","IMG-20260520-WA0069.jpg","IMG-20260520-WA0070.jpg"],"observed":["Black tank bodies have many closely spaced horizontal moulded ribs and restrained worn highlights.","Pale exposed collectors are weathered PVC; the round bases have mottled, damp-stained concrete or source-photographed masonry."],"scope":"Finish-only changes on existing tank shells/lids, visible pale collectors and concrete bases; every tank centre, proportion, fitting bore and route vertex is retained. Two unsaved RT01 source references start at an explicitly approximate ground-level tank context rather than the inherited high view behind the woodland.","limits":"Rib pitch, scuff detail, colours and staining are illustrative. Pipe dimensions and tank heights remain photo estimates. The RT02 annex-corner join and complete RT03 roof connection remain unconfirmed.","materials":{"tank":27,"base":28,"pvc":31},"unconfirmedConnections":["RT02 annex-corner span","RT03 complete gutter-to-tank route"],"rt01DefaultReview":{"pose":{"eye":[36.8,1.65,7.5],"target":[21.0,2.0,14.0],"fovDeg":60,"rollDeg":0},"photoKeys":["p_0518_0053","p_0518_0057"],"status":"Approximate review angle, not a fitted camera. Original/newer user saves and genuine drafts retain priority."}};
 {
  const tankIds=['tanks-body','tanks-rim','PHOTO-RIBBED-TANK-SHELLS','PHOTO-TANK-LIDS'];
  const changed=[];
@@ -7379,7 +7381,7 @@ const v25WaterEvidence={"sources":["IMG-20260518-WA0053.jpg","IMG-20260518-WA005
  Object.assign(v8Info,{rainwaterReviewV25:v25WaterEvidence});
 }
 {
- const keys=["p_0518_0053", "p_0518_0057", "p_0518_0061"],p=v25WaterEvidence.rt01DefaultReview.pose;
+ const keys=["p_0518_0053", "p_0518_0057"],p=v25WaterEvidence.rt01DefaultReview.pose;
  views.v25RT01PhotoContext={"yaw":1.961085000557463,"el":-0.020483194665920853,"dist":17.088373240305817,"t":[21.0,2.0,14.0]};
  for(const key of keys){
   v17PhotoDefaults[key]={...v17PhotoDefaults[key],view:'v25RT01PhotoContext'};
@@ -9248,6 +9250,97 @@ for(const key of v33AEntities)if(entities[key]?.pos)entities[key].pos[0]+=v33DX;
 for(const [key,b]of pickFootprints)if(v33AEntities.has(key)){b[0]+=v33DX;b[1]+=v33DX;if(key==='blockA')b[0]+=.64;}
 const v33ViewSeen=new WeakSet();
 function v33ShiftView(key,view){if(!view||view.geometryFrame==='V33'||view.v33CoordinateFrame==='M5-A-registered'||v33ViewSeen.has(view)||!Array.isArray(view.t))return;view.t=[view.t[0]+v33DX,...view.t.slice(1)];view.v33CoordinateFrame='M5-A-registered';v33ViewSeen.add(view);v33Review.viewKeys.push(key);}
+// PASS4 PHOTO IDENTITY CORRECTIONS — dedicated V33 views preserve shared Block B presets.
+{
+ const identities={
+  "p_0518_0061": {
+    "title": "Block A · garden-end wall and adjacent tank",
+    "description": "May 2026 source photo. Block A identification follows the original source camera, curved ventilation blocks, glass-panel doors and office-end return. Adjacent tank/roof geometry remains approximate.",
+    "view": "v150_A_north_p_0518_0061",
+    "pose": {
+      "geometryFrame": "V33",
+      "yaw": 0.8013166961758584,
+      "el": -0.13432409849781834,
+      "dist": 4.403094348878689,
+      "t": [
+        60.112824117935745,
+        2.6882379110807184,
+        38.22585625014959
+      ]
+    }
+  },
+  "p_0518_0066": {
+    "title": "Block A · opposite facade and garden-end wall",
+    "description": "May 2026 source photo. Block A identification follows the original source camera, curved ventilation blocks, glass-panel doors and office-end return. Adjacent tank/roof geometry remains approximate.",
+    "view": "v150_A_north_p_0518_0066",
+    "pose": {
+      "geometryFrame": "V33",
+      "yaw": 0.8781459609932387,
+      "el": -0.061268804047608746,
+      "dist": 4.955909443887544,
+      "t": [
+        59.487953561315074,
+        2.0866962216795755,
+        37.236614976421016
+      ]
+    }
+  },
+  "p_0518_0069": {
+    "title": "Block A · garden-end wall and adjacent tank",
+    "description": "May 2026 source photo. Block A identification follows the original source camera, curved ventilation blocks, glass-panel doors and office-end return. Adjacent tank/roof geometry remains approximate.",
+    "view": "v150_A_north_p_0518_0069",
+    "pose": {
+      "geometryFrame": "V33",
+      "yaw": 0.6790436769323706,
+      "el": -0.020539587599146446,
+      "dist": 26,
+      "t": [
+        45.638853237341564,
+        2.9284673855891,
+        20.044917170045427
+      ]
+    }
+  }
+};
+ for(const [key,item]of Object.entries(identities)){
+  views[item.view]=item.pose;
+  v17PhotoDefaults[key]={...v17PhotoDefaults[key],view:item.view,entity:'blockA'};
+  const catalog=v17PhotoCatalog.find(row=>row.key===key);
+  if(catalog)Object.assign(catalog,{title:item.title,description:item.description,view:item.view,entity:'blockA',categories:['blockA']});
+  const reference=REFERENCE_PHOTOS.find(row=>row.key===key);
+  if(reference)Object.assign(reference,{title:item.title,caption:item.description});
+  v15PhotoMeta[key].title=item.title;
+ }
+ v28GalleryBuilt=false;v32RebuildPhotoOptions();
+}
+// END PASS4 PHOTO IDENTITY CORRECTIONS
+// PASS5 NURSERY ROOM REGISTRATION — matched photo context, physical bay not surveyed.
+{
+ const nurseryPhotoViews={"nursery74":{"view":"v155_A1_nursery74","pose":{"yaw":0.8285443334928332,"el":-0.048129180141711525,"dist":25.78823725684395,"t":[39.10172230815393,2.9335325892703525,-1.2980419476717238],"geometryFrame":"V33"}},"nursery76":{"view":"v155_A1_nursery76","pose":{"yaw":-0.8620377556083048,"el":-0.06124377498972482,"dist":16.71965803004138,"t":[65.53699953975516,2.6017336375399003,4.389718032166339],"geometryFrame":"V33"}},"nursery78":{"view":"v155_A1_nursery78","pose":{"yaw":-0.8768285721671174,"el":-0.058942821889293374,"dist":16.719658030041373,"t":[65.59032045642213,2.5349332756309755,5.344806883732845],"geometryFrame":"V33"}}};
+ const note='Matched Block A Baby Class / A1 room: distinctive board writing, two folded tan papers, the central yellow card and taped diagram match the May nursery photographs. These details supersede the earlier generic A2 inference. Registration is photo-informed, not surveyed; local furniture and openings remain approximate.';
+ for(const [key,item]of Object.entries(nurseryPhotoViews)){
+  views[item.view]=item.pose;
+  v17PhotoDefaults[key]={...(v17PhotoDefaults[key]||{}),entity:'blockA',view:item.view};
+  const catalog=v17PhotoCatalog.find(p=>p.key===key);if(catalog)Object.assign(catalog,{entity:'blockA',view:item.view,description:note});
+  const photo=REFERENCE_PHOTOS.find(p=>p.key===key);if(photo)photo.caption=note;
+ }
+ v16PhotoReviewNotes.nursery76='Distinctive board writing and paper arrangement match October Baby Class / A1. This supersedes the earlier generic A2 inference; bay registration remains photo-informed.';
+ if(v8Info.photoReview)v8Info.photoReview.nursery=note;
+ v28GalleryBuilt=false;v32RebuildPhotoOptions();
+}
+// END PASS5 NURSERY ROOM REGISTRATION
+// PASS7 GARDEN PHOTO SUBJECT — original photo shows the Block A office, not T01.
+{
+ const key='wa27_0025',view='v155_A_office_garden',title='Garden · Block A office and nursery veranda';
+ const description='Source-identified Block A office: recessed green window-left/door-right face and adjoining mural veranda. Current geometry does not yet reproduce this distant garden sightline; camera remains provisional.';
+ views[view]={"yaw":-1.3962634015954636,"el":-0.2617993877991494,"dist":22.02123315692037,"t":[65.74772540331641,7.349514537654098,35.3063508269232],"geometryFrame":"V33"};
+ v17PhotoDefaults[key]={...(v17PhotoDefaults[key]||{}),entity:'blockA',view};
+ const catalog=v17PhotoCatalog.find(p=>p.key===key);if(catalog)Object.assign(catalog,{entity:'blockA',view,title,description,categories:['october2026','garden','blockA']});
+ const photo=REFERENCE_PHOTOS.find(p=>p.key===key);if(photo)Object.assign(photo,{title,caption:description});
+ if(v15PhotoMeta[key])v15PhotoMeta[key].title=title;
+ v28GalleryBuilt=false;v32RebuildPhotoOptions();
+}
+// END PASS7 GARDEN PHOTO SUBJECT
 const v33CatalogAViews=new Set(v17PhotoCatalog.filter(p=>v33AEntities.has(p.entity)).map(p=>p.view));
 for(const [key,view]of Object.entries(views))if(v33CatalogAViews.has(key)||v33AEntities.has(v11EntityFor[key])||['tank','photoA','photoOffice','existingFurnitureA','v17RT02','v17RT03','v17Kitchen','v17Store','v19RT03Rim'].includes(key)||/^v32_oct26_(?:a_|office_tank|passage|storage_)/.test(key))v33ShiftView(key,view);
 // Photo anchor keys derive from catalog subject, not arbitrary camera position.
@@ -12795,6 +12888,26 @@ v28ReadRecovery();
  if(window.v17PhotoArchiveInfo)Object.assign(window.v17PhotoArchiveInfo,{totalReferences:REFERENCE_PHOTOS.length,activeReferences:v32AllReviewKeys.length,october2026References:v32OctoberKeys.length,october2026VideoFrameCount:1});
  v32RebuildPhotoOptions();v17ApplyPhotoFilter();
 }
+// Duplicate active views are alternate encodings of the same photographs. Keep the
+// source files and calibration records for recovery, but show each once in the
+// normal review folders. Legacy direct access points use the retained view.
+{
+ const duplicateAliases={campus:'a',p_0518_0067:'b',tank:'p_0518_0053'};
+ if(!v29ArchivedPhotoKeys.includes('tank'))v29ArchivedPhotoKeys.push('tank');
+ document.getElementById('v29ArchivePhotos').textContent='Archived photos ('+v29ArchivedPhotoKeys.length+')';
+ for(const keys of [v27PhotoKeys,v32EarlierKeys,v32AllReviewKeys]){
+  for(let i=keys.length-1;i>=0;i--)if(duplicateAliases[keys[i]])keys.splice(i,1);
+ }
+ for(const [alias,retained]of Object.entries(duplicateAliases))document.querySelectorAll('[data-photo="'+alias+'"]').forEach(button=>{button.dataset.photo=retained;});
+ if(duplicateAliases[currentPhoto])currentPhoto=duplicateAliases[currentPhoto];
+ if(duplicateAliases[v28RecoveredPhoto])v28RecoveredPhoto=duplicateAliases[v28RecoveredPhoto];
+ for(const info of [window.v17PhotoArchiveInfo,window.hopePhotoReview?.photoArchive,v8Info.photoArchiveV29])if(info)Object.assign(info,{activeReferences:v32AllReviewKeys.length,archivedReferences:v29ArchivedPhotoKeys.length});
+ for(const option of v32FolderSelect.options){
+  if(option.value==='earlier')option.textContent='Earlier photos · '+v32EarlierKeys.length;
+  if(option.value==='all')option.textContent='All review photos · '+v32AllReviewKeys.length;
+ }
+ v28GalleryBuilt=false;v32RebuildPhotoOptions();
+}
 v42RecoveryReady=true;v27SyncPhotoFlow();
 // V45: the user adjusted RT-02, adjacent to the former kitchen/storage,
 // one metre right and two metres up in the working plan. This changes the
@@ -13163,7 +13276,7 @@ v42RecoveryReady=true;v27SyncPhotoFlow();
   const block=m[1],i=Number(m[2]);let hx,hz,angle,sign;
   if(block==='A'){
    const r=v9FacadeRegistration.doors[i];if(!r)throw Error('A front door data unavailable');
-   const high=i===0;sign=high?-1:1;hx=49.805+2.6837090326446678;hz=high?r[2]-.035:r[0]+.035;angle=(i===1?84:88)*Math.PI/180;
+   const high=i===0||i===2;sign=high?-1:1;hx=49.805+2.6837090326446678;hz=i===2?r[2]-.040:high?r[2]-.035:r[0]+.035;angle=(i===1?84:88)*Math.PI/180;
   }else{
    const d=v45BWoodlandDoorData[i];if(!d)throw Error('B front door data unavailable');
    hx=14.985;hz=d[0]+.035;angle=82*Math.PI/180;sign=1;
@@ -13206,7 +13319,7 @@ v42RecoveryReady=true;v27SyncPhotoFlow();
   const states=[...groupState.values()],allOpen=states.every(Boolean),allClosed=states.every(x=>!x);
   v11RearDoorsOpen=allOpen;legacy.checked=allOpen;
   for(const o of decoration){const isFront=o.id.includes('-LOWER-front-');const state=isFront?'open':o.v11DoorLeafState;
-   o.hidden=!(allOpen&&state==='open'||allClosed&&state==='closed');}
+   o.hidden=!(allOpen&&state==='open'||allClosed&&state==='closed')||(isFront&&o.id.startsWith('EX-A-V23-DOOR-LOWER-front-')&&a1AngleDeg!==88);}
   controls.querySelector('.tool-words').textContent=allOpen?'Close all doors':'Open all doors';
   controls.title=allOpen?'Close all doors':'Open all doors';
   controls.setAttribute('aria-label',controls.title);controls.setAttribute('aria-pressed',String(allOpen));
@@ -13217,6 +13330,23 @@ v42RecoveryReady=true;v27SyncPhotoFlow();
   return true;
  }
  function refresh(){sync();walkBarrierCache=null;if(typeof shadowState!=='undefined')shadowState.key='';redrawNow();if(typeof v8Wake==='function')v8Wake();}
+ // Photo-specific A1 opening angle; transform the same three physical open
+ // parts from a retained 88-degree basis, including their normals and GPU data.
+ const a1AngleParts=(groups.get('A-front-2')||[]).filter(o=>o.v11DoorLeafState==='open').map(o=>({o,base:new Float32Array(o.raw)}));
+ let a1AngleDeg=88;
+ function setAngle(key,angleDeg){
+  if(key!=='A-front-2'||!Number.isFinite(angleDeg)||angleDeg<20||angleDeg>110)return false;
+  if(Math.abs(angleDeg-a1AngleDeg)<1e-9)return true;
+  const angle=(angleDeg-88)*Math.PI/180,c=Math.cos(angle),sn=Math.sin(angle),hx=49.805+2.6837090326446678,hz=v9FacadeRegistration.doors[2][2]-.040;
+  for(const {o,base}of a1AngleParts){
+   if(angleDeg===88)o.raw.set(base);
+   else for(let j=0;j<base.length;j+=6){const x=base[j]-hx,z=base[j+2]-hz,nx=base[j+3],nz=base[j+5];o.raw[j]=hx+c*x-sn*z;o.raw[j+1]=base[j+1];o.raw[j+2]=hz+sn*x+c*z;o.raw[j+3]=c*nx-sn*nz;o.raw[j+4]=base[j+4];o.raw[j+5]=sn*nx+c*nz;}
+   delete o.faces;delete o.v8Bounds;delete o.pickBounds;
+   if(gl&&o.buf){gl.bindBuffer(gl.ARRAY_BUFFER,o.buf);gl.bufferData(gl.ARRAY_BUFFER,o.raw,gl.DYNAMIC_DRAW);}
+  }
+  a1AngleDeg=angleDeg;window.HopeCpuVisibility?.clear();window.HopeSunShadowFallback?.clear();refresh();return true;
+ }
+
  function setAll(open){for(const key of groups.keys())setOne(key,open);refresh();}
  function toggleFromObject(target){const id=typeof target==='string'?target:target?.id;const key=id&&identify(id);if(!key||!groups.has(key))return false;setOne(key,!groupState.get(key));refresh();return true;}
  controls.addEventListener('click',()=>setAll(![...groupState.values()].every(Boolean)));
@@ -13228,7 +13358,7 @@ v42RecoveryReady=true;v27SyncPhotoFlow();
   for(const o of opened){o.v11DoorLeafState='open';o.hopeDoorKey=key;extraDoorIds.set(o.id,key)}
   setOne(key,inherited);sync();return true;
  }
- window.hopeDoorControls={setStates(values){for(const [key,on]of Object.entries(values))setOne(key,on);refresh();},toggleFromObject,setAll,register,isOpen:key=>groupState.get(key)===true,getState:()=>Object.fromEntries(groupState)};
+ window.hopeDoorControls={setAngle,getAngle:key=>key==='A-front-2'?a1AngleDeg:null,setStates(values){for(const [key,on]of Object.entries(values))setOne(key,on);refresh();},toggleFromObject,setAll,register,isOpen:key=>groupState.get(key)===true,getState:()=>Object.fromEntries(groupState)};
  window.hopeV50ClassroomDoors={frontAssemblies:6,oppositeAssemblies:6,createdClosedMeshIds:created,scope:'Existing classroom doors in Blocks A and B',status:'Door handing and swings are approximate; other modelled doors are also controlled.'};
 }
 
@@ -15065,6 +15195,9 @@ window.hopeCampusNavigation={
 <script defer src="assets/hope-photo-teacher-furniture.js"></script>
 <script defer src="assets/hope-photo-middle-class.js"></script>
 <script defer src="assets/hope-photo-door-evidence.js"></script>
+<script defer src="assets/hope-photo-door-angles.js"></script>
+<script defer src="assets/hope-photo-primary3-reveal.js"></script>
+<script defer src="assets/hope-photo-teacher-b-reveal.js"></script>
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-photo-camera-fit-ui.js"></script>
 <link rel="stylesheet" href="assets/hope-photo-review-v121.css">
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-photo-review-v121.js"></script>

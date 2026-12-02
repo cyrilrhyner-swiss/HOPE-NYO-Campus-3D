@@ -1,0 +1,504 @@
+{
+  "oct26_kitchen": {
+    "reviewed": true,
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "oct26_kitchen",
+      "photoSha256": "d365915594c102b2c3dac7065dabf288b956bf5d559df22bcee81deb414bb969",
+      "photoTitle": "School kitchen · forest-side building",
+      "eye": [
+        10.47673627401473,
+        1.6199654948270572,
+        35.24314396945617
+      ],
+      "yaw": 2.2602114285813997,
+      "el": -0.020559880276233837,
+      "dist": 8.757210016337176,
+      "fovDeg": 50,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T14:19:13.092Z",
+      "updatedAt": "2026-10-28T15:37:24.173Z",
+      "photoAspect": 0.75,
+      "viewport": {
+        "width": 784,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "d365915594c102b2c3dac7065dabf288b956bf5d559df22bcee81deb414bb969",
+    "candidatePose": {
+      "eye": [
+        10.47673627401473,
+        1.6199654948270572,
+        35.24314396945617
+      ],
+      "yaw": 2.3266212066197838,
+      "el": -0.08059920654483876,
+      "dist": 8.757210016337176,
+      "fovDeg": 50,
+      "rollDeg": 0
+    },
+    "notes": "Fixed-eye direction and tilt refine the kitchen corner, wall openings and base. Vegetation and roof shape remain approximate.",
+    "review": {
+      "date": "2026-11-16",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "quality": "good",
+      "criterion": "Correct identifiable subject and side, unobstructed useful view, reasonable major-feature framing; model geometry remains approximate.",
+      "screenshot": "docs/qa/kitchen15-candidate.jpg",
+      "method": "Live equal-size side-by-side whole-frame check; manually marked landmarks assist where available. No surveyed accuracy claimed.",
+      "metrics": {
+        "beforeRmsPx": 170.12133147277817,
+        "afterRmsPx": 31.517853521000085,
+        "holdoutBeforeRmsPx": 223.60875738595567,
+        "holdoutFixedLensAfterRmsPx": 68.85471612895512,
+        "alternativeFitRmsPx": 19.919956941961058,
+        "holdoutAlternativeAfterRmsPx": 33.73848560527781
+      }
+    },
+    "points": [
+      {
+        "label": "East/front mint corner bottom",
+        "world": [
+          -1.47,
+          0,
+          45.18
+        ],
+        "pixels": [
+          491,
+          1093
+        ],
+        "weight": 1,
+        "pixelUncertainty": 12,
+        "photo": [
+          0.4091666666666667,
+          0.683125
+        ]
+      },
+      {
+        "label": "East veranda post base",
+        "world": [
+          -1.47,
+          0,
+          43.98
+        ],
+        "pixels": [
+          416,
+          1110
+        ],
+        "weight": 1,
+        "pixelUncertainty": 12,
+        "photo": [
+          0.3466666666666667,
+          0.69375
+        ]
+      },
+      {
+        "label": "Far side window outer UL",
+        "world": [
+          -1.47,
+          1.94,
+          51.55
+        ],
+        "pixels": [
+          905,
+          941
+        ],
+        "weight": 0.5,
+        "pixelUncertainty": 14,
+        "photo": [
+          0.7541666666666667,
+          0.588125
+        ]
+      },
+      {
+        "label": "Far side window outer UR",
+        "world": [
+          -1.47,
+          1.94,
+          52.8
+        ],
+        "pixels": [
+          961,
+          940
+        ],
+        "weight": 0.5,
+        "pixelUncertainty": 14,
+        "photo": [
+          0.8008333333333333,
+          0.5875
+        ]
+      },
+      {
+        "label": "Far side window outer LL",
+        "world": [
+          -1.47,
+          1.02,
+          51.55
+        ],
+        "pixels": [
+          904,
+          1012
+        ],
+        "weight": 0.5,
+        "pixelUncertainty": 14,
+        "photo": [
+          0.7533333333333333,
+          0.6325
+        ]
+      },
+      {
+        "label": "Far side window outer LR",
+        "world": [
+          -1.47,
+          1.02,
+          52.8
+        ],
+        "pixels": [
+          964,
+          1011
+        ],
+        "weight": 0.5,
+        "pixelUncertainty": 14,
+        "photo": [
+          0.8033333333333333,
+          0.631875
+        ]
+      }
+    ],
+    "holdout": [
+      {
+        "label": "Far roof silhouette",
+        "world": [
+          -1.07,
+          3.09,
+          54.48
+        ],
+        "photo": [
+          0.8441666666666666,
+          0.541875
+        ],
+        "pixels": [
+          1013,
+          867
+        ],
+        "pixelUncertainty": 15,
+        "evidence": "Visual farroof silhouette; vegetation, roof-overhang point identification and unsurveyed dimensions limit certainty."
+      },
+      {
+        "label": "Far wall/base corner",
+        "world": [
+          -1.47,
+          0,
+          54.08
+        ],
+        "photo": [
+          0.825,
+          0.665625
+        ],
+        "pixels": [
+          990,
+          1065
+        ],
+        "pixelUncertainty": 15,
+        "evidence": "Far corner at plinth, partially behind vegetation; model wall dimensions remain approximate."
+      }
+    ]
+  },
+  "wa27_0027": {
+    "reviewed": true,
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "wa27_0027",
+      "photoSha256": "b7db57ad1f814a985f7cf3d65b3486663f2120a062993d5c0ad2dd0d31d05df8",
+      "photoTitle": "Current kitchen · garden context",
+      "eye": [
+        11.760175345534439,
+        2.006131713152445,
+        42.26612427823408
+      ],
+      "yaw": 1.9621046033699727,
+      "el": 0.010434920687248724,
+      "dist": 19.754386280617396,
+      "fovDeg": 75,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T15:47:06.275Z",
+      "updatedAt": "2026-10-28T15:47:06.276Z",
+      "photoAspect": 1.3333333333333333,
+      "viewport": {
+        "width": 1393,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "b7db57ad1f814a985f7cf3d65b3486663f2120a062993d5c0ad2dd0d31d05df8",
+    "candidatePose": {
+      "eye": [
+        11.760175345534439,
+        2.006131713152445,
+        42.26612427823408
+      ],
+      "yaw": 2.1256419542818414,
+      "el": -0.08075853272945499,
+      "dist": 19.754386280617396,
+      "fovDeg": 61.810000000000024,
+      "rollDeg": 0
+    },
+    "notes": "Fixed-eye direction, tilt and lens refine the garden-side kitchen corner and window framing. The partly obscured roof and vegetation remain approximate.",
+    "review": {
+      "date": "2026-11-16",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "quality": "good",
+      "criterion": "Correct identifiable subject and side, unobstructed useful view, reasonable major-feature framing; model geometry remains approximate.",
+      "screenshot": "docs/qa/kitchen32-candidate.jpg",
+      "method": "Live equal-size side-by-side whole-frame check; manually marked landmarks assist where available. No surveyed accuracy claimed."
+    },
+    "points": [
+      {
+        "label": "Corner base",
+        "world": [
+          -1.47,
+          0,
+          45.18
+        ],
+        "photo": [
+          0.28125,
+          0.7008333333333333
+        ]
+      },
+      {
+        "label": "Near veranda post base",
+        "world": [
+          -1.47,
+          0,
+          43.98
+        ],
+        "photo": [
+          0.20875,
+          0.7241666666666666
+        ]
+      },
+      {
+        "label": "Far window UL",
+        "world": [
+          -1.47,
+          1.94,
+          51.55
+        ],
+        "photo": [
+          0.54,
+          0.5658333333333333
+        ]
+      },
+      {
+        "label": "Far window UR",
+        "world": [
+          -1.47,
+          1.94,
+          52.8
+        ],
+        "photo": [
+          0.56875,
+          0.5683333333333334
+        ]
+      },
+      {
+        "label": "Far window LL",
+        "world": [
+          -1.47,
+          1.02,
+          51.55
+        ],
+        "photo": [
+          0.54,
+          0.6158333333333333
+        ]
+      },
+      {
+        "label": "Far window LR",
+        "world": [
+          -1.47,
+          1.02,
+          52.8
+        ],
+        "photo": [
+          0.57,
+          0.6125
+        ]
+      }
+    ]
+  },
+  "oct26_passage": {
+    "reviewed": true,
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "oct26_passage",
+      "photoSha256": "091b05e042b34b88847a64937b0675ddca93e2c522f2ca3a395a29e0619991f8",
+      "photoTitle": "Nursery and storage · passage",
+      "eye": [
+        47.48370903264467,
+        1.6,
+        7.4
+      ],
+      "yaw": -1.5707963267948966,
+      "el": -0.16910122600137698,
+      "dist": 8.318653737234172,
+      "fovDeg": 96,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T14:17:49.289Z",
+      "updatedAt": "2026-10-28T15:36:20.580Z",
+      "photoAspect": 0.75,
+      "viewport": {
+        "width": 784,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "091b05e042b34b88847a64937b0675ddca93e2c522f2ca3a395a29e0619991f8",
+    "candidatePose": {
+      "eye": [
+        47.48370903264467,
+        1.6,
+        7.4
+      ],
+      "yaw": -1.710422666954443,
+      "el": 0.12217304763960307,
+      "dist": 8.318653737234172,
+      "fovDeg": 96,
+      "rollDeg": 0
+    },
+    "notes": "Fixed-eye direction and tilt align the two near corners, passage and roof edges. Right post/pipe height, window width and apron shape still need geometry review.",
+    "review": {
+      "date": "2026-11-16",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "quality": "good",
+      "criterion": "Correct identifiable subject and side, unobstructed useful view, reasonable major-feature framing; model geometry remains approximate.",
+      "screenshot": "docs/qa/passage-candidate.jpg",
+      "method": "Live equal-size side-by-side whole-frame check; manually marked landmarks assist where available. No surveyed accuracy claimed."
+    }
+  },
+  "oct26_kitchen_cooking": {
+    "reviewed": true,
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "oct26_kitchen_cooking",
+      "photoSha256": "d93432bfd0fde27926f4c964b39056d3cd3cab42129ca0877cce250c4e4d7573",
+      "photoTitle": "Current kitchen · two cooking vessels",
+      "eye": [
+        -7.925376493176568,
+        0.6288905818759168,
+        49.8674139457942
+      ],
+      "yaw": -2.387019829856607,
+      "el": 0.15887244861491376,
+      "dist": 0.6559956507648345,
+      "fovDeg": 70,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-29T05:54:52.623Z",
+      "updatedAt": "2026-10-29T15:15:50.215Z",
+      "photoAspect": 1.3333333333333333,
+      "viewport": {
+        "width": 1393,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "d93432bfd0fde27926f4c964b39056d3cd3cab42129ca0877cce250c4e4d7573",
+    "candidatePose": {
+      "eye": [
+        -2.9999999999999996,
+        1.7819405035425697,
+        49.60000000000001
+      ],
+      "yaw": 2.8949323328238106,
+      "el": 0.25573226044044217,
+      "dist": 0.6559956507648345,
+      "fovDeg": 39.46784646504102,
+      "rollDeg": 0
+    },
+    "notes": "Close-up camera moved to the east/south side of the provisional modeled vessel pair. The right vessel is nearer and larger, matching the reference composition. Pot proportions, rear vent pattern and precise equipment position remain approximate.",
+    "review": {
+      "date": "2026-11-16",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "quality": "good",
+      "criterion": "Correct identifiable subject and side, unobstructed useful view, reasonable major-feature framing; model geometry remains approximate.",
+      "screenshot": "docs/qa/cooking80-candidate.jpg",
+      "method": "Live equal-size side-by-side whole-frame check; manually marked landmarks assist where available. No surveyed accuracy claimed."
+    }
+  }
+}

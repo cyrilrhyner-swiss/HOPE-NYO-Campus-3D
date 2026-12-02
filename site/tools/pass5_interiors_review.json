@@ -1,0 +1,335 @@
+{
+  "purpose": "Source and runtime-geometry evidence for pass5 candidate review, not accepted defaults",
+  "photos": {
+    "wa27_0005": {
+      "reviewed": false,
+      "geometryFrame": "V33",
+      "candidatePose": {
+        "eye": [
+          57.5902434356837,
+          1.8999999999999997,
+          36.77124276908002
+        ],
+        "yaw": 0.28222654619817705,
+        "el": 0.10191281023733108,
+        "fovDeg": 97.64271855331047,
+        "rollDeg": -0.35005781345179904,
+        "dist": 2.305577169846276
+      },
+      "points": [
+        {
+          "world": [
+            56.105709,
+            2.4,
+            34.12
+          ],
+          "photo": [
+            0.67578125,
+            0.3955078125
+          ]
+        },
+        {
+          "world": [
+            56.105709,
+            0.135,
+            34.12
+          ],
+          "photo": [
+            0.67578125,
+            0.69970703125
+          ]
+        },
+        {
+          "world": [
+            56.105709,
+            2.4,
+            35.04
+          ],
+          "photo": [
+            0.7395833333333334,
+            0.3701171875
+          ]
+        },
+        {
+          "world": [
+            56.105709,
+            0.135,
+            35.04
+          ],
+          "photo": [
+            0.7395833333333334,
+            0.72021484375
+          ]
+        },
+        {
+          "world": [
+            56.105709,
+            2.38,
+            35.67
+          ],
+          "photo": [
+            0.9537760416666666,
+            0.3046875
+          ]
+        },
+        {
+          "world": [
+            56.105709,
+            1.03,
+            35.67
+          ],
+          "photo": [
+            0.9309895833333334,
+            0.7177734375
+          ]
+        },
+        {
+          "world": [
+            56.105709,
+            3.88985,
+            33.845
+          ],
+          "photo": [
+            0.6302083333333334,
+            0.1533203125
+          ]
+        },
+        {
+          "world": [
+            58.733709,
+            3.516,
+            33.845
+          ],
+          "photo": [
+            0.0,
+            0.15087890625
+          ]
+        }
+      ],
+      "projectionStandard": false,
+      "method": "Camera-only robust least squares on current opening/feature corners; source corners manually identified and uncertain. Requires live whole-frame review.",
+      "status": "Candidate improves doorway/roof/wall position but furniture table/bench order remains inconsistent; needs_work."
+    },
+    "wa27_0009": {
+      "reviewed": false,
+      "geometryFrame": "V33",
+      "candidatePose": {
+        "eye": [
+          17.812135280935856,
+          1.8999999999999997,
+          8.630624302797205
+        ],
+        "yaw": -1.89533001815069,
+        "el": 0.08905414185030963,
+        "fovDeg": 95.0,
+        "rollDeg": -2.7172598953092053,
+        "dist": 2.8900692033236868
+      },
+      "points": [
+        {
+          "world": [
+            18.63,
+            2.365,
+            9.5
+          ],
+          "photo": [
+            0.13671875,
+            0.2685546875
+          ]
+        },
+        {
+          "world": [
+            18.63,
+            2.365,
+            8.55
+          ],
+          "photo": [
+            0.7747395833333334,
+            0.1455078125
+          ]
+        },
+        {
+          "world": [
+            21.03,
+            1.45,
+            10.25
+          ],
+          "photo": [
+            0.4231770833333333,
+            0.517578125
+          ]
+        },
+        {
+          "world": [
+            21.03,
+            0.13,
+            10.25
+          ],
+          "photo": [
+            0.4231770833333333,
+            0.673828125
+          ]
+        },
+        {
+          "world": [
+            21.03,
+            1.45,
+            9.65
+          ],
+          "photo": [
+            0.5143229166666666,
+            0.52734375
+          ]
+        },
+        {
+          "world": [
+            21.03,
+            0.13,
+            9.65
+          ],
+          "photo": [
+            0.5143229166666666,
+            0.68603515625
+          ]
+        }
+      ],
+      "projectionStandard": false,
+      "method": "Camera-only robust least squares on current opening/feature corners; source corners manually identified and uncertain. Requires live whole-frame review.",
+      "status": "Requires live review; source near door lintel and relocated fridge are both constrained."
+    },
+    "oct26_b_p3": {
+      "reviewed": false,
+      "geometryFrame": "V33",
+      "candidatePose": {
+        "eye": [
+          22.04627654179044,
+          1.6994612873391517,
+          28.670000000000258
+        ],
+        "yaw": 2.294572383611417,
+        "el": -0.43536590193388375,
+        "fovDeg": 80.32472274239683,
+        "rollDeg": -6.2878832731136,
+        "dist": 3.7446336284896877
+      },
+      "points": [
+        {
+          "world": [
+            15.055,
+            2.33,
+            29.15
+          ],
+          "photo": [
+            0.161875,
+            0.7258333333333333
+          ]
+        },
+        {
+          "world": [
+            15.055,
+            1.06,
+            29.15
+          ],
+          "photo": [
+            0.15125,
+            0.945
+          ]
+        },
+        {
+          "world": [
+            15.055,
+            2.33,
+            31.25
+          ],
+          "photo": [
+            0.324375,
+            0.7233333333333334
+          ]
+        },
+        {
+          "world": [
+            15.055,
+            1.06,
+            31.25
+          ],
+          "photo": [
+            0.324375,
+            0.9083333333333333
+          ]
+        },
+        {
+          "world": [
+            15.055,
+            2.33,
+            32.45
+          ],
+          "photo": [
+            0.4125,
+            0.7266666666666667
+          ]
+        },
+        {
+          "world": [
+            15.055,
+            1.06,
+            32.45
+          ],
+          "photo": [
+            0.411875,
+            0.8458333333333333
+          ]
+        },
+        {
+          "world": [
+            15.055,
+            2.33,
+            34.55
+          ],
+          "photo": [
+            0.5075,
+            0.7258333333333333
+          ]
+        },
+        {
+          "world": [
+            15.055,
+            1.06,
+            34.55
+          ],
+          "photo": [
+            0.509375,
+            0.8383333333333334
+          ]
+        },
+        {
+          "world": [
+            21.85,
+            2.24,
+            29.66
+          ],
+          "photo": [
+            0.775,
+            0.365
+          ]
+        }
+      ],
+      "projectionStandard": false,
+      "method": "Camera-only robust least squares on current opening/feature corners; source corners manually identified and uncertain. Requires live whole-frame review.",
+      "status": "Outside rear doorway candidate; requires live review with B-rear-2 open.",
+      "doorState": {
+        "B-rear-2": true
+      }
+    },
+    "wa27_0022": {
+      "reviewed": false,
+      "status": "needs_work",
+      "candidatePose": null,
+      "reason": "Current saved eye at westwall faces garden windows. Source oblique interior includes foreground double blue entrance, two left-side vessels and distant small blue door. Current shell/placed vessel set cannot establish all relations in one physically suitable view; exact interior plan/door identity needs confirmation."
+    }
+  },
+  "liveReview": {
+    "teacherA": "Rejected: door/roof improves but table/bench order is reversed.",
+    "teacherB": "Rejected: visible lintel/door frame and interior roof do not match, including tighter lens trial.",
+    "primary3": "Rejected after scoped opening: near blue leaf/lintel obstructs the photographed green doorway/roof composition."
+  }
+}

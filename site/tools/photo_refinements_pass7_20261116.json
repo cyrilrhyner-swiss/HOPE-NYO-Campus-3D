@@ -1,0 +1,761 @@
+{
+  "nursery74": {
+    "reviewed": true,
+    "originalRecord": {
+      "photoKey": "nursery74",
+      "photoSha256": "be40304267aef7de8199c6da5a519bc12b93f1d949ab741337d560b2bc134589",
+      "photoTitle": "Nursery classroom \u00b7 original overview",
+      "eye": [
+        55.046879793236045,
+        1.3484860169795732,
+        32.806249881748926
+      ],
+      "yaw": 0.9773843811168241,
+      "el": 0.04843193522052469,
+      "dist": 25.78823725684395,
+      "fovDeg": 70,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-23T07:58:02.325Z",
+      "updatedAt": "2026-10-23T07:58:02.326Z",
+      "photoAspect": 2.1658206429780034,
+      "viewport": {
+        "width": 2058,
+        "height": 950
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": false,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "be40304267aef7de8199c6da5a519bc12b93f1d949ab741337d560b2bc134589",
+    "candidatePose": {
+      "eye": [
+        58.08431017799088,
+        1.6928449941194836,
+        16.1133116146
+      ],
+      "yaw": 0.8285443334928332,
+      "el": -0.048129180141711525,
+      "dist": 25.78823725684395,
+      "fovDeg": 65.2652310384289,
+      "rollDeg": 0,
+      "geometryFrame": "V33"
+    },
+    "notes": "May nursery room registered to the October Baby Class / A1 context using distinctive board writing, two folded tan papers with a central yellow card, and the blue-taped diagram. These unique details supersede the earlier A2 inference from repeated window/door geometry. Camera framing remains photo-informed; exact furniture, bars and opening dimensions remain approximate. Original raw source camera remains available.",
+    "review": {
+      "date": "2026-11-16",
+      "quality": "good",
+      "sourceIdentityReviewed": true,
+      "sourceRegistrationCorrected": "A1, supersedes generic A2 inference",
+      "browserChecked": true,
+      "independentVisualReview": false,
+      "countChange": 0,
+      "priorDisplayPose": {
+        "eye": [
+          58.08431017799088,
+          1.6928449941194836,
+          24.298166614550095
+        ],
+        "yaw": 0.8285443334928332,
+        "el": -0.048129180141711525,
+        "dist": 25.78823725684395,
+        "fovDeg": 65.2652310384289,
+        "rollDeg": 0,
+        "geometryFrame": "V33"
+      }
+    },
+    "fitEvidence": {
+      "landmarks": [
+        {
+          "world": [
+            52.713709,
+            2.452749083410796,
+            18.06477839695147
+          ],
+          "photo": [
+            0.45546875,
+            0.46362098138747887
+          ],
+          "weight": 1
+        },
+        {
+          "world": [
+            52.713709,
+            2.452749083410796,
+            20.187782580854506
+          ],
+          "photo": [
+            0.53046875,
+            0.4576988155668359
+          ],
+          "weight": 1
+        },
+        {
+          "world": [
+            52.713709,
+            1.002520122153597,
+            18.06477839695147
+          ],
+          "photo": [
+            0.45546875,
+            0.5922165820642978
+          ],
+          "weight": 1
+        },
+        {
+          "world": [
+            52.713709,
+            1.002520122153597,
+            20.187782580854506
+          ],
+          "photo": [
+            0.530078125,
+            0.5989847715736041
+          ],
+          "weight": 1
+        },
+        {
+          "world": [
+            52.713709,
+            2.4447618416131625,
+            21.329620574456694
+          ],
+          "photo": [
+            0.6046875,
+            0.4526226734348562
+          ],
+          "weight": 1
+        },
+        {
+          "world": [
+            52.713709,
+            2.4447618416131625,
+            23.518474640180074
+          ],
+          "photo": [
+            0.7453125,
+            0.43316412859560066
+          ],
+          "weight": 1
+        },
+        {
+          "world": [
+            52.713709,
+            0.9504907989514305,
+            21.329620574456694
+          ],
+          "photo": [
+            0.60625,
+            0.6074450084602369
+          ],
+          "weight": 1
+        },
+        {
+          "world": [
+            52.713709,
+            0.9504907989514305,
+            23.518474640180074
+          ],
+          "photo": [
+            0.7453125,
+            0.626057529610829
+          ],
+          "weight": 1
+        }
+      ],
+      "boardChecks": [
+        {
+          "world": [
+            57.9,
+            2.25,
+            17.43389
+          ],
+          "photo": [
+            0.119140625,
+            0.48223350253807107
+          ],
+          "weight": 0.5
+        },
+        {
+          "world": [
+            54.1,
+            2.25,
+            17.43389
+          ],
+          "photo": [
+            0.390625,
+            0.4906937394247039
+          ],
+          "weight": 0.5
+        },
+        {
+          "world": [
+            57.9,
+            1,
+            17.43389
+          ],
+          "photo": [
+            0.12109375,
+            0.6954314720812182
+          ],
+          "weight": 0.5
+        },
+        {
+          "world": [
+            54.1,
+            1,
+            17.43389
+          ],
+          "photo": [
+            0.390625,
+            0.622673434856176
+          ],
+          "weight": 0.5
+        }
+      ],
+      "constrainedFitRms": 0.030614059638045338,
+      "maxMoveFromBayShiftedSeed": 0.5,
+      "bayRepeatZ": 8.184855,
+      "standardProjection": false
+    }
+  },
+  "nursery76": {
+    "reviewed": true,
+    "originalRecord": {
+      "photoKey": "nursery76",
+      "photoSha256": "6e7d2fc79ac55772266f8e59f09a5bf7281809ae360eadcc05f3ddd6df25866e",
+      "photoTitle": "Nursery classroom \u00b7 tables and teacher desk",
+      "eye": [
+        50.37940634246997,
+        1.3379450572546099,
+        23.591313182853494
+      ],
+      "yaw": -0.9162978572970228,
+      "el": 0.014231935220525075,
+      "dist": 16.71965803004138,
+      "fovDeg": 70,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-23T07:59:32.177Z",
+      "updatedAt": "2026-10-23T07:59:32.178Z",
+      "photoAspect": 2.1658206429780034,
+      "viewport": {
+        "width": 2058,
+        "height": 950
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": false,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "6e7d2fc79ac55772266f8e59f09a5bf7281809ae360eadcc05f3ddd6df25866e",
+    "candidatePose": {
+      "eye": [
+        52.86772559530163,
+        1.5783986640900147,
+        15.2520036063
+      ],
+      "yaw": -0.8620377556083048,
+      "el": -0.06124377498972482,
+      "dist": 16.71965803004138,
+      "fovDeg": 66.84923171873807,
+      "rollDeg": 0,
+      "geometryFrame": "V33"
+    },
+    "notes": "May nursery room registered to the October Baby Class / A1 context using distinctive board writing, two folded tan papers with a central yellow card, and the blue-taped diagram. These unique details supersede the earlier A2 inference from repeated window/door geometry. Camera framing remains photo-informed; exact furniture, bars and opening dimensions remain approximate. Original raw source camera remains available.",
+    "review": {
+      "date": "2026-11-16",
+      "quality": "good",
+      "sourceIdentityReviewed": true,
+      "sourceRegistrationCorrected": "A1, supersedes generic A2 inference",
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "countChange": 0,
+      "priorDisplayPose": {
+        "eye": [
+          52.86772559530163,
+          1.5783986640900147,
+          23.43685860625724
+        ],
+        "yaw": -0.8620377556083048,
+        "el": -0.06124377498972482,
+        "dist": 16.71965803004138,
+        "fovDeg": 66.84923171873807,
+        "rollDeg": 0,
+        "geometryFrame": "V33"
+      }
+    },
+    "fitEvidence": {
+      "landmarks": [
+        {
+          "world": [
+            58.73870903264467,
+            2.5,
+            24.28
+          ],
+          "photo": [
+            0.1046875,
+            0.3739424703891709
+          ],
+          "weight": 1
+        },
+        {
+          "world": [
+            58.73870903264467,
+            2.5,
+            22.18
+          ],
+          "photo": [
+            0.285546875,
+            0.4272419627749577
+          ],
+          "weight": 1
+        },
+        {
+          "world": [
+            58.73870903264467,
+            1,
+            24.28
+          ],
+          "photo": [
+            0.10390625,
+            0.5981387478849408
+          ],
+          "weight": 1
+        },
+        {
+          "world": [
+            58.73870903264467,
+            1,
+            22.18
+          ],
+          "photo": [
+            0.28515625,
+            0.5913705583756346
+          ],
+          "weight": 1
+        },
+        {
+          "world": [
+            58.73870903264467,
+            2.5,
+            21.36
+          ],
+          "photo": [
+            0.380078125,
+            0.43908629441624364
+          ],
+          "weight": 1
+        },
+        {
+          "world": [
+            58.73870903264467,
+            2.5,
+            19.26
+          ],
+          "photo": [
+            0.4625,
+            0.4576988155668359
+          ],
+          "weight": 1
+        },
+        {
+          "world": [
+            58.73870903264467,
+            1,
+            21.36
+          ],
+          "photo": [
+            0.378515625,
+            0.5888324873096447
+          ],
+          "weight": 1
+        },
+        {
+          "world": [
+            58.73870903264467,
+            1,
+            19.26
+          ],
+          "photo": [
+            0.461328125,
+            0.5905245346869712
+          ],
+          "weight": 1
+        }
+      ],
+      "boardChecks": [
+        {
+          "world": [
+            57.9,
+            2.25,
+            17.43389
+          ],
+          "photo": [
+            0.561328125,
+            0.48815566835871405
+          ]
+        },
+        {
+          "world": [
+            54.1,
+            2.25,
+            17.43389
+          ],
+          "photo": [
+            0.781640625,
+            0.5050761421319797
+          ]
+        },
+        {
+          "world": [
+            57.9,
+            1,
+            17.43389
+          ],
+          "photo": [
+            0.557421875,
+            0.6065989847715736
+          ]
+        },
+        {
+          "world": [
+            54.1,
+            1,
+            17.43389
+          ],
+          "photo": [
+            0.778515625,
+            0.6725888324873096
+          ]
+        }
+      ],
+      "constrainedFitRms": 0.04242627407775694,
+      "maxMoveFromHeightAdjustedSeed": 0.25,
+      "standardProjection": false
+    }
+  },
+  "nursery78": {
+    "reviewed": true,
+    "photoSha256": "7b4fd48408d60ef045962cd1c52db561d1d8301ca8c2d2f62ddd4fc9c5eda52e",
+    "originalRecord": {
+      "photoKey": "nursery78",
+      "photoSha256": "7b4fd48408d60ef045962cd1c52db561d1d8301ca8c2d2f62ddd4fc9c5eda52e",
+      "photoTitle": "Nursery classroom \u00b7 doorway view",
+      "eye": [
+        50.11786648540949,
+        1.1708858584928847,
+        32.92537889729656
+      ],
+      "yaw": -0.951204442336909,
+      "el": -0.025668064779475194,
+      "dist": 16.719658030041373,
+      "fovDeg": 70,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-23T08:01:18.240Z",
+      "updatedAt": "2026-10-23T08:02:20.236Z",
+      "photoAspect": 2.1658206429780034,
+      "viewport": {
+        "width": 2058,
+        "height": 950
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": false,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "candidatePose": {
+      "geometryFrame": "V33",
+      "eye": [
+        52.76,
+        1.55,
+        16.02
+      ],
+      "yaw": -0.8768285721671174,
+      "el": -0.058942821889293374,
+      "dist": 16.719658030041373,
+      "fovDeg": 57.54154294772794,
+      "rollDeg": 0
+    },
+    "notes": "May nursery room registered to the October Baby Class / A1 context using distinctive board writing, two folded tan papers with a central yellow card, and the blue-taped diagram. These unique details supersede the earlier A2 inference from repeated window/door geometry. Camera framing remains photo-informed; exact furniture, bars and opening dimensions remain approximate. Original raw source camera remains available. The final threshold eye clears the glass and grille; thicker modeled doorway bars remain a detail limit.",
+    "review": {
+      "date": "2026-11-16",
+      "quality": "good",
+      "sourceIdentityReviewed": true,
+      "sourceRegistrationCorrected": "A1, supersedes generic A2 inference",
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "countChange": 0,
+      "priorDisplayPose": {
+        "geometryFrame": "V33",
+        "eye": [
+          52.76,
+          1.55,
+          24.32
+        ],
+        "yaw": -0.8768285721671174,
+        "el": -0.058942821889293374,
+        "dist": 16.719658030041373,
+        "fovDeg": 57.54154294772794,
+        "rollDeg": 0
+      },
+      "priorA1TrialPose": {
+        "geometryFrame": "V33",
+        "eye": [
+          52.76,
+          1.55,
+          16.08
+        ],
+        "yaw": -0.8768285721671174,
+        "el": -0.058942821889293374,
+        "dist": 16.719658030041373,
+        "fovDeg": 57.54154294772794,
+        "rollDeg": 0
+      },
+      "screenshot": "docs/qa/nursery78-a1-balanced-pass7-candidate.jpg",
+      "clearanceMm": {
+        "glazing": 31.93,
+        "grille": 46.85
+      }
+    }
+  },
+  "wa27_0025": {
+    "reviewed": true,
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "wa27_0025",
+      "photoSha256": "23f96cfae56dc6ca2b2dca9f869bafe1b8b49c5ee61831078c0225356512c35d",
+      "photoTitle": "Garden \u00b7 view toward central toilet",
+      "eye": [
+        16.802726651696826,
+        1.7484013206993336,
+        41.02583249297081
+      ],
+      "yaw": -1.52419555984988,
+      "el": 0.0021979404752276513,
+      "dist": 22.02123315692037,
+      "fovDeg": 75,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T15:46:23.676Z",
+      "updatedAt": "2026-10-28T15:46:23.677Z",
+      "photoAspect": 0.75,
+      "viewport": {
+        "width": 784,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "23f96cfae56dc6ca2b2dca9f869bafe1b8b49c5ee61831078c0225356512c35d",
+    "candidatePose": {
+      "eye": [
+        44.8,
+        1.65,
+        39
+      ],
+      "yaw": -1.3962634015954636,
+      "el": -0.2617993877991494,
+      "dist": 22.02123315692037,
+      "fovDeg": 120,
+      "rollDeg": 0,
+      "geometryFrame": "V33"
+    },
+    "notes": "Corrected subject: the original garden photo shows Block A office and nursery veranda, identified by its recessed green window-left/door-right office face and mural-lined long facade. This is a provisional clear view of that subject. The distant garden composition cannot yet be reproduced with current end-wall/toilet/roof geometry; this photo still needs adjustment and is not counted good. The original raw source camera is retained.",
+    "review": {
+      "date": "2026-11-16",
+      "quality": "needs_work",
+      "browserChecked": true,
+      "sourceIdentityReviewed": true,
+      "screenshot": "docs/qa/garden25-correct-subject-pass7-provisional.jpg"
+    }
+  },
+  "wa27_0009": {
+    "reviewed": true,
+    "photoSha256": "3f3e288630707bc6950b435e53f7940e881bced579f670c2673e47d6430df1dc",
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "wa27_0009",
+      "photoSha256": "3f3e288630707bc6950b435e53f7940e881bced579f670c2673e47d6430df1dc",
+      "photoTitle": "Block B teacher room \u00b7 doorway",
+      "eye": [
+        18.007012490210446,
+        1.5835464608934404,
+        8.604123455967242
+      ],
+      "yaw": -2.037010317257823,
+      "el": 0.04622520189528817,
+      "dist": 2.8900692033236868,
+      "fovDeg": 75,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T15:41:35.701Z",
+      "updatedAt": "2026-10-28T15:41:35.702Z",
+      "photoAspect": 0.75,
+      "viewport": {
+        "width": 784,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "candidatePose": {
+      "eye": [
+        18.35,
+        1.85,
+        8.65
+      ],
+      "yaw": -1.9222216235517466,
+      "el": 0.003768716426149616,
+      "dist": 2.8900692033236868,
+      "fovDeg": 105,
+      "rollDeg": 1.3976921308,
+      "geometryFrame": "V33"
+    },
+    "notes": "Teacher B threshold camera reviewed after restoring the photographed green inner lintel/jamb behind blue exterior casing. Doorway, roof band, back corner and TV/fridge/desk arrangement now frame reasonably without a major obstruction. Ceiling steel, leaf/glazing detail, upper blue casing visibility and furniture proportions remain approximate. Original raw camera is retained.",
+    "review": {
+      "date": "2026-11-16",
+      "quality": "good",
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "screenshot": "docs/qa/teacherB-green-reveal-pass7-candidate.jpg",
+      "modelDetailRequired": "Green inner reveal with retained blue exterior casing"
+    }
+  },
+  "wa27_0021": {
+    "reviewed": true,
+    "photoSha256": "ff79e8ce34519ad0b3c63e74b9874f3d674c17f36cd08a10075ceb0f7622ab05",
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "wa27_0021",
+      "photoSha256": "ff79e8ce34519ad0b3c63e74b9874f3d674c17f36cd08a10075ceb0f7622ab05",
+      "photoTitle": "Current kitchen \u00b7 blue doors",
+      "eye": [
+        -14.009224318619225,
+        2.132643872621942,
+        41.23773250646852
+      ],
+      "yaw": -2.0302054078145204,
+      "el": 0.04837952388786371,
+      "dist": 8.946195761147592,
+      "fovDeg": 75,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T15:44:57.608Z",
+      "updatedAt": "2026-10-28T15:44:57.609Z",
+      "photoAspect": 0.75,
+      "viewport": {
+        "width": 784,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "candidatePose": {
+      "eye": [
+        -10.572202206676765,
+        1.3784511879615673,
+        41.31247548284855
+      ],
+      "yaw": -1.954131990375232,
+      "el": -0.10802243834708306,
+      "fovDeg": 85.07859979820734,
+      "rollDeg": 0,
+      "dist": 8.946195761147592,
+      "geometryFrame": "V33"
+    },
+    "notes": "Provisional view from the photographed front/left kitchen side, replacing the opposite-end factory angle. Both photographed front leaves open during this comparison. Door and veranda-post framing improve, but roof/canopy proportions and prominent modeled banana planting still differ; this view remains needs work and is not counted good. Exact door swing angles remain estimated. Original raw camera is available.",
+    "review": {
+      "date": "2026-11-16",
+      "quality": "needs_work",
+      "browserChecked": true,
+      "screenshot": "docs/qa/kitchen21-open-leaves-pass7-candidate.jpg"
+    }
+  }
+}

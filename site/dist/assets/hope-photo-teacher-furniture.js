@@ -1,5 +1,6 @@
-/* B teacher room: photos 19/20/21 show a low dark corner cabinet and a
-   separate white refrigerator beside the TV. Positions remain photo estimates. */
+/* Teacher-room furniture: B photos show a low dark corner cabinet and a
+   separate white refrigerator; A shows the bench on the aisle side of its
+   long table. Positions remain photo estimates. */
 (function(root){'use strict';
  let initialized=false;
  function init(api){
@@ -45,7 +46,27 @@
   emit('HOPE-PHOTO-B-TEACHER-LOW-DARK-CABINET',cabinet,'#252e2b');emit('HOPE-PHOTO-B-TEACHER-LOW-CABINET-TOP',top,'#484f4a');
   relocate('HOPE-B-TEACHER-LOW-CABINET',[...cabinet,...top],'low dark cabinet; function unconfirmed');
   if(api.entities?.officeB)api.entities.officeB.desc='Teacher desk and chairs, a white refrigerator and TV at the rear wall, and a separate low dark cabinet below the entrance-side window shelf. Locations and dimensions are photo-informed estimates.';
-  initialized=true;root.hopePhotoTeacherFurniture={made,retired,items,sources:['wa27_0006','wa27_0007','wa27_0009'],status:'Separate low dark cabinet and white fridge confirmed across the three photographs. Rear group ordering is cross-view supported; exact positions and dimensions are visual estimates. Existing handles, object forms and collision roles, shell, services and saved cameras are retained.'};api.refresh?.();return root.hopePhotoTeacherFurniture;
+  const teacherA={source:'wa27_0005',items:[],status:'Original A furniture retained; exact source geometry required for the bounded side-order correction.'};
+  const aTable=find('R28-EXISTING-teacher_A-teacher-table'),aBench=find('R28-EXISTING-teacher_A-bench'),aSmall=find('R28-EXISTING-teacher_A-small-items');
+  if(aTable&&aBench&&aSmall&&aTable.raw.length===1080&&aBench.raw.length===1080&&aSmall.raw.length===648&&['A01','A02','A06','A07','A08'].every(h=>byHandle[h]?.room==='teacher_A')){
+   // WA0005 shows table at image-left, bench immediately to its right and
+   // an aisle along the door/window wall. Swap their sides inside the same
+   // combined footprint. Lengths, heights, forms and the 0.25 m gap remain.
+   const moveX=(raw,dx)=>{const out=Array.from(raw);for(let i=0;i<out.length;i+=6)out[i]+=dx;return out;};
+   const aEmit=(id,raw,old)=>{const o=emit(id,raw,color(old),old.v8Material);o.v28Room='teacher_A';o.v14Building='A';return o;};
+   const aPlace=(handle,raw,kind,collision=true)=>{const b=bounds(raw),footprint=[b[0],b[2],b[3],b[5]];interiors.setFurnitureFootprint(handle,'teacher_A',footprint,collision);teacherA.items.push({handle,kind,footprint,height:[b[1],b[4]],collision});};
+   const aTableRaw=moveX(aTable.raw,.53),aBenchRaw=moveX(aBench.raw,-.90);
+   aEmit('HOPE-PHOTO-A-TEACHER-TABLE',aTableRaw,aTable);retire(aTable);aPlace('A01',aTableRaw,'existing long table');
+   aEmit('HOPE-PHOTO-A-TEACHER-AISLE-BENCH',aBenchRaw,aBench);retire(aBench);aPlace('A02',aBenchRaw,'existing aisle-side bench');
+   // The first two source boxes are the table bowls (A06/A07). Carry them
+   // with their table; leave the bookshelf item A08 exactly where it was.
+   const aSmallRaw=[...moveX(aSmall.raw.slice(0,432),.53),...aSmall.raw.slice(432)];
+   aEmit('HOPE-PHOTO-A-TEACHER-SMALL-ITEMS',aSmallRaw,aSmall);retire(aSmall);
+   aPlace('A06',aSmallRaw.slice(0,216),'existing table bowl',false);aPlace('A07',aSmallRaw.slice(216,432),'existing table bowl',false);
+   teacherA.status='Table/bench side order follows WA0005. Combined footprint, dimensions, forms and counts are retained; absolute positions remain visual estimates. The bookshelf, its item, shell, openings, services and all camera records are unchanged.';
+   if(api.entities?.officeA)api.entities.officeA.desc='Long table and bowls, with the bench on its aisle side along the door/window wall, plus the existing bookshelf and globe. Side order follows the October 2026 photo; exact locations and dimensions remain estimates.';
+  }
+  initialized=true;root.hopePhotoTeacherFurniture={made,retired,items,teacherA,sources:['wa27_0005','wa27_0006','wa27_0007','wa27_0009'],status:'Separate low dark cabinet and white fridge confirmed across the B photographs. A table/bench side order follows WA0005 within the prior combined footprint. Exact positions and dimensions remain visual estimates. Existing handles, object forms and collision roles, shell, services and saved cameras are retained.'};api.refresh?.();return root.hopePhotoTeacherFurniture;
  }
  root.HopePhotoTeacherFurniture={init};if(root.hopePhotoCorrectionScene)init(root.hopePhotoCorrectionScene);
 })(typeof window!=='undefined'?window:globalThis);

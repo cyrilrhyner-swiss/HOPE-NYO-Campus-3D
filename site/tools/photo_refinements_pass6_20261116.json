@@ -1,0 +1,314 @@
+{
+  "nursery78": {
+    "reviewed": true,
+    "photoSha256": "7b4fd48408d60ef045962cd1c52db561d1d8301ca8c2d2f62ddd4fc9c5eda52e",
+    "originalRecord": {
+      "photoKey": "nursery78",
+      "photoSha256": "7b4fd48408d60ef045962cd1c52db561d1d8301ca8c2d2f62ddd4fc9c5eda52e",
+      "photoTitle": "Nursery classroom \u00b7 doorway view",
+      "eye": [
+        50.11786648540949,
+        1.1708858584928847,
+        32.92537889729656
+      ],
+      "yaw": -0.951204442336909,
+      "el": -0.025668064779475194,
+      "dist": 16.719658030041373,
+      "fovDeg": 70,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-23T08:01:18.240Z",
+      "updatedAt": "2026-10-23T08:02:20.236Z",
+      "photoAspect": 2.1658206429780034,
+      "viewport": {
+        "width": 2058,
+        "height": 950
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": false,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "candidatePose": {
+      "geometryFrame": "V33",
+      "eye": [
+        52.76,
+        1.55,
+        24.32
+      ],
+      "yaw": -0.8768285721671174,
+      "el": -0.058942821889293374,
+      "dist": 16.719658030041373,
+      "fovDeg": 57.54154294772794,
+      "rollDeg": 0
+    },
+    "notes": "Reviewed threshold view of the matched Block A A2 nursery room. The camera clears the actual open door leaf and masonry; blue doorway bars now lie at the photographed left side, with the rear windows, door and main board reasonably framed. Door bars and glazing are heavier than in the source, and furniture/roof details remain approximate.",
+    "review": {
+      "date": "2026-11-16",
+      "quality": "good",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "screenshot": "docs/qa/nursery78-balanced-pass6-trial.jpg",
+      "clearance": {
+        "eye": [
+          52.76,
+          1.55,
+          24.32
+        ],
+        "closestVisibleDoorOrWallTriangles": [
+          {
+            "id": "EX-A-V21-FRONT-DOOR-1-WALL-OPEN-UPPER-GLAZING",
+            "distance": 0.05723805303658118,
+            "nearest": [
+              52.76598309378083,
+              1.55,
+              24.26307551226205
+            ]
+          },
+          {
+            "id": "EX-A-V21-FRONT-DOOR-1-WALL-OPEN-BLUE-LEAF",
+            "distance": 0.08589337151421254,
+            "nearest": [
+              52.81517028808594,
+              1.55,
+              24.254167556762695
+            ]
+          },
+          {
+            "id": "EX-A-V21-FRONT-DOOR-1-MINT-REVEALS",
+            "distance": 0.12894305125843886,
+            "nearest": [
+              52.72870635986328,
+              1.5500000000000003,
+              24.19491195678711
+            ]
+          },
+          {
+            "id": "EX-Awall",
+            "distance": 0.25856467663347255,
+            "nearest": [
+              52.53370666503906,
+              1.55,
+              24.19491195678711
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "oct26_storage_wide": {
+    "reviewed": true,
+    "photoSha256": "13cdd4ce486790e658bc45a05c950b7e52c5a97d2dee5f44ed569df3bac8bbf7",
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "oct26_storage_wide",
+      "photoSha256": "13cdd4ce486790e658bc45a05c950b7e52c5a97d2dee5f44ed569df3bac8bbf7",
+      "photoTitle": "Block A and storage \u00b7 wide context",
+      "eye": [
+        43.18370903264467,
+        1.6000000000000003,
+        6.5
+      ],
+      "yaw": -1.5707963267948966,
+      "el": -0.12659212727997204,
+      "dist": 11.08873302050329,
+      "fovDeg": 77,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T14:18:00.201Z",
+      "updatedAt": "2026-10-28T15:37:14.700Z",
+      "photoAspect": 1.3333333333333333,
+      "viewport": {
+        "width": 1393,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "candidatePose": {
+      "eye": [
+        46.00000000000001,
+        2.0499999999999994,
+        6.742488957806311
+      ],
+      "yaw": -1.501355524703832,
+      "el": 0.024846782956816523,
+      "fovDeg": 91.64237955210245,
+      "rollDeg": -0.7801280857316666,
+      "dist": 11.08873302050329,
+      "geometryFrame": "V33"
+    },
+    "notes": "Storage-wide camera reviewed using the visible curved tank silhouette, Block A facade/return, storage end and passage. Foreground tree obstruction is cleared; tank and building composition now correspond reasonably. Roof/eave shapes, window proportions and planting remain approximate.",
+    "review": {
+      "date": "2026-11-16",
+      "quality": "good",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "screenshot": "docs/qa/storage-wide-silhouette-pass6-trial.jpg"
+    }
+  },
+  "wa27_0005": {
+    "reviewed": true,
+    "photoSha256": "b4a93e45a9a09c8e7c1b53152b1582f693b752dfd16bfc4d99499f604fe99026",
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "wa27_0005",
+      "photoSha256": "b4a93e45a9a09c8e7c1b53152b1582f693b752dfd16bfc4d99499f604fe99026",
+      "photoTitle": "Block A teacher room \u00b7 table and door",
+      "eye": [
+        57.60872450258757,
+        1.2011144961379565,
+        36.232610510749815
+      ],
+      "yaw": 0.4066338844544237,
+      "el": 0.24834146808566349,
+      "dist": 2.305577169846276,
+      "fovDeg": 120,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T14:31:00.977Z",
+      "updatedAt": "2026-10-28T15:37:30.209Z",
+      "photoAspect": 0.75,
+      "viewport": {
+        "width": 784,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "candidatePose": {
+      "eye": [
+        57.5902434356837,
+        1.8999999999999997,
+        36.77124276908002
+      ],
+      "yaw": 0.28222654619817705,
+      "el": 0.10191281023733108,
+      "fovDeg": 97.64271855331047,
+      "rollDeg": -0.35005781345179904,
+      "dist": 2.305577169846276,
+      "geometryFrame": "V33"
+    },
+    "notes": "Teacher A camera reviewed after correcting table/bench sides within the original combined furniture envelope. Doorway head, roof/wall corner, right window edge and clear aisle now frame reasonably, with the table left and bench immediately right. Bench/table widths and glazing/recess details remain approximate; original camera remains available.",
+    "review": {
+      "date": "2026-11-16",
+      "quality": "good",
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "modelDetailRequired": "Teacher A table/bench sides",
+      "screenshot": "docs/qa/teacherA-details-pass6-candidate.jpg"
+    }
+  },
+  "oct26_b_p3": {
+    "reviewed": true,
+    "photoSha256": "ff36240d0545b281be0f6094ea92db87d8b43be325c178973d7438efc5481b6c",
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "oct26_b_p3",
+      "photoSha256": "ff36240d0545b281be0f6094ea92db87d8b43be325c178973d7438efc5481b6c",
+      "photoTitle": "Block B \u00b7 Primary 3",
+      "eye": [
+        21.466679172119786,
+        1.3754751460058243,
+        12.24135712961289
+      ],
+      "yaw": 2.334735022912634,
+      "el": 0.06560089175457934,
+      "dist": 3.7446336284896877,
+      "fovDeg": 81,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T14:15:35.069Z",
+      "updatedAt": "2026-10-28T15:36:08.715Z",
+      "photoAspect": 1.3333333333333333,
+      "viewport": {
+        "width": 1393,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "candidatePose": {
+      "eye": [
+        21.95,
+        1.7883816019,
+        28.82
+      ],
+      "yaw": 2.2252947962927703,
+      "el": -0.4367406449943912,
+      "fovDeg": 77.5,
+      "rollDeg": -3.91172815,
+      "dist": 3.74463362849,
+      "geometryFrame": "V33"
+    },
+    "notes": "Primary 3 threshold camera reviewed after restoring the photographed green inner doorway reveal behind the exterior blue casing. The eye clears the open door leaf and main board is exposed, with the opposite windows and roof-heavy composition in reasonable corresponding regions. Jamb width, far door/furniture and simplified truss layout remain approximate. Original camera remains available.",
+    "review": {
+      "date": "2026-11-16",
+      "quality": "good",
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "modelDetailRequired": "Primary3 green inner reveal with retained blue exterior casing",
+      "screenshot": "docs/qa/primary3-final-balanced-pass6-candidate.jpg"
+    }
+  }
+}

@@ -1,0 +1,1371 @@
+{
+  "date": "2026-11-16",
+  "purpose": "Source-identity and existing A1 rooflight investigation. No application geometry edited.",
+  "sources": {
+    "oct26_a_baby": "f98e3ac3a0bd525588a770430ba325a3b795cda5b019427a0faac51bd8bc3a5e",
+    "oct26_a_middle": "4d8949464c33a2853d42b147ec4a17345dc2022c90d30c1e737665a7ce6ca60a",
+    "nursery76": "6e7d2fc79ac55772266f8e59f09a5bf7281809ae360eadcc05f3ddd6df25866e"
+  },
+  "identity": {
+    "conclusion": "The older May nursery set has stronger unique-decor correspondence with October Baby Class than October Middle Class. Prior A2 attribution based on repeated W-W-D architecture and camera fits should remain provisional; it is not confirmed room identity.",
+    "mayBabyShared": [
+      "Two curled brown sheets taped above the main board, with a yellow card between them",
+      "Blue-taped house/diagram sheet at the board-left corner beside the rear door",
+      "Matching position/sequence of board-right tracing marks: repeated short strokes, diagonal strokes, zig-zag and curved loops",
+      "Same near teacher-desk/cupboard context; room furnishings rearranged between dates"
+    ],
+    "middleDifferent": [
+      "Three smaller neat pale sheets above board instead of the two curled sheets plus yellow card",
+      "Anatomy/human poster by the rear doorway instead of the house/diagram sheet",
+      "Alphabet board differs from the May/Baby tracing-board composition"
+    ],
+    "limits": [
+      "Decor can be moved and chalk can be rewritten; original October class labels remain the best absolute A1/A2 identification available.",
+      "The same source-board context is stronger identity evidence than an accidentally similar neighboring-room camera view."
+    ],
+    "nextAction": "Visually verify accepted May cameras in the explicitly labeled A1 Baby room before asserting A2 as the physical bay. Do not move boards/rooflights to preserve an uncertain camera attribution.",
+    "A1TrialCameraTranslations": {
+      "nursery76": {
+        "eye": [
+          52.86772559530163,
+          1.5783986640900147,
+          15.25200360625724
+        ],
+        "keep": "yaw, tilt, lens and roll from accepted May76 candidate"
+      },
+      "nursery74": {
+        "eye": [
+          58.08431017799088,
+          1.6928449941194836,
+          16.113311614550096
+        ],
+        "keep": "yaw, tilt, lens and roll from accepted May74 candidate"
+      },
+      "nursery78": {
+        "eye": [
+          52.76,
+          1.55,
+          16.08
+        ],
+        "keep": "accepted May78 angles and lens first; exact leaf handing/set-out differs so live check required"
+      }
+    }
+  },
+  "rooflight": {
+    "conclusion": "A1 daylight strip already exists and its two surfaces are visible to the source-expected upper-left camera rays. No missing-panel or opaque-overlay clipping defect found. Do not duplicate it.",
+    "sourceCode": "dist/index.html V36 zRanges [[15,16.40],[23.19,24.59],[31.37,32.77]], X52.843709..58.613709; panel alpha0.82",
+    "panels": [
+      {
+        "id": "EX-A-V36-ROOF-DAYLIGHT-TOP-0",
+        "canRender": true,
+        "bounds": [
+          52.84370803833008,
+          3.6728217601776123,
+          15,
+          58.61370849609375,
+          4.368383407592773,
+          32.77000045776367
+        ],
+        "alpha": 0.82,
+        "surfaceAlpha": 0.82,
+        "flags": {
+          "v36DaylightRoof": true,
+          "v14Building": "A"
+        }
+      },
+      {
+        "id": "EX-A-V36-ROOF-DAYLIGHT-UNDERSIDE-1",
+        "canRender": true,
+        "bounds": [
+          52.84370803833008,
+          3.577821969985962,
+          15,
+          58.61370849609375,
+          4.273383140563965,
+          32.77000045776367
+        ],
+        "alpha": 0.82,
+        "surfaceAlpha": 0.82,
+        "flags": {
+          "v36DaylightRoof": true,
+          "v14Building": "A"
+        }
+      }
+    ],
+    "probes": [
+      {
+        "u": 0.2,
+        "v": 0.05,
+        "hits": [
+          {
+            "id": "EX-A-ROOF-SOFFIT",
+            "t": 2.1426064939208405,
+            "point": [
+              54.873459523186675,
+              4.028701468002663,
+              16.74127780277245
+            ],
+            "alpha": 1,
+            "col": [
+              0.7333333333333333,
+              0.7568627450980392,
+              0.7176470588235294
+            ],
+            "cat": "existing"
+          },
+          {
+            "id": "EX-A-PULT-MAIN",
+            "t": 2.214359653299285,
+            "point": [
+              54.944236587681424,
+              4.115169331101964,
+              16.757730069943975
+            ],
+            "alpha": 1,
+            "col": [
+              0.19215686274509805,
+              0.4235294117647059,
+              0.5803921568627451
+            ],
+            "cat": "existing"
+          }
+        ]
+      },
+      {
+        "u": 0.3,
+        "v": 0.05,
+        "hits": [
+          {
+            "id": "EX-A-V36-ROOF-DAYLIGHT-UNDERSIDE-1",
+            "t": 2.1767635572892994,
+            "point": [
+              54.53200470786807,
+              4.069863255229907,
+              16.29893200269653
+            ],
+            "alpha": 0.82,
+            "col": [
+              0.8980392156862745,
+              0.8901960784313725,
+              0.8352941176470589
+            ],
+            "cat": "existing"
+          },
+          {
+            "id": "EX-A-V36-ROOF-DAYLIGHT-TOP-0",
+            "t": 2.249660496941388,
+            "point": [
+              54.59134680766578,
+              4.157709458139942,
+              16.300570670909106
+            ],
+            "alpha": 0.82,
+            "col": [
+              0.8980392156862745,
+              0.8901960784313725,
+              0.8352941176470589
+            ],
+            "cat": "existing"
+          }
+        ]
+      },
+      {
+        "u": 0.35,
+        "v": 0.05,
+        "hits": [
+          {
+            "id": "EX-A-V36-ROOF-DAYLIGHT-UNDERSIDE-1",
+            "t": 2.1942538403101546,
+            "point": [
+              54.357161991523995,
+              4.090940339652613,
+              16.072427750489897
+            ],
+            "alpha": 0.82,
+            "col": [
+              0.8980392156862745,
+              0.8901960784313725,
+              0.8352941176470589
+            ],
+            "cat": "existing"
+          },
+          {
+            "id": "EX-A-V36-ROOF-DAYLIGHT-TOP-0",
+            "t": 2.267736478567627,
+            "point": [
+              54.410648819121455,
+              4.179492352693748,
+              16.066481092388813
+            ],
+            "alpha": 0.82,
+            "col": [
+              0.8980392156862745,
+              0.8901960784313725,
+              0.8352941176470589
+            ],
+            "cat": "existing"
+          }
+        ]
+      },
+      {
+        "u": 0.2,
+        "v": 0.2,
+        "hits": [
+          {
+            "id": "EX-A-ROOF-SOFFIT",
+            "t": 2.69923003213947,
+            "point": [
+              55.64610625219886,
+              3.9355603351534585,
+              16.682576958632946
+            ],
+            "alpha": 1,
+            "col": [
+              0.7333333333333333,
+              0.7568627450980392,
+              0.7176470588235294
+            ],
+            "cat": "existing"
+          },
+          {
+            "id": "EX-A-PULT-MAIN",
+            "t": 2.7896238195155134,
+            "point": [
+              55.742758286964175,
+              4.018909034745348,
+              16.69706341186474
+            ],
+            "alpha": 1,
+            "col": [
+              0.19215686274509805,
+              0.4235294117647059,
+              0.5803921568627451
+            ],
+            "cat": "existing"
+          }
+        ]
+      },
+      {
+        "u": 0.3,
+        "v": 0.2,
+        "hits": [
+          {
+            "id": "HOPE-PHOTO-EX-A-V37-CLASSROOM-ROOF-STEEL-JOINED",
+            "t": 2.748469710150964,
+            "point": [
+              55.2250788918104,
+              3.980962383786604,
+              16.122055549995693
+            ],
+            "alpha": 1,
+            "col": [
+              0.5019607843137255,
+              0.27058823529411763,
+              0.23137254901960785
+            ],
+            "cat": "existing"
+          },
+          {
+            "id": "EX-A-V36-ROOF-DAYLIGHT-UNDERSIDE-1",
+            "t": 2.7536648922588034,
+            "point": [
+              55.22973840605057,
+              3.9857526651256316,
+              16.121813708248265
+            ],
+            "alpha": 0.82,
+            "col": [
+              0.8980392156862745,
+              0.8901960784313725,
+              0.8352941176470589
+            ],
+            "cat": "existing"
+          },
+          {
+            "id": "EX-A-V36-ROOF-DAYLIGHT-TOP-0",
+            "t": 2.845881723279472,
+            "point": [
+              55.31244689025876,
+              4.070782324454794,
+              16.11752090790104
+            ],
+            "alpha": 0.82,
+            "col": [
+              0.8980392156862745,
+              0.8901960784313725,
+              0.8352941176470589
+            ],
+            "cat": "existing"
+          }
+        ]
+      },
+      {
+        "u": 0.2,
+        "v": 0.35,
+        "hits": [
+          {
+            "id": "EX-A-ROOF-SOFFIT",
+            "t": 3.6465639421890104,
+            "point": [
+              56.96109629162435,
+              3.777040947693674,
+              16.582672329433166
+            ],
+            "alpha": 1,
+            "col": [
+              0.7333333333333333,
+              0.7568627450980392,
+              0.7176470588235294
+            ],
+            "cat": "existing"
+          },
+          {
+            "id": "EX-A-PULT-MAIN",
+            "t": 3.768682589848569,
+            "point": [
+              57.10178550096063,
+              3.8550809384818763,
+              16.59381308978406
+            ],
+            "alpha": 1,
+            "col": [
+              0.19215686274509805,
+              0.4235294117647059,
+              0.5803921568627451
+            ],
+            "cat": "existing"
+          }
+        ]
+      },
+      {
+        "u": 0.3,
+        "v": 0.35,
+        "hits": [
+          {
+            "id": "EX-A-V36-ROOF-DAYLIGHT-UNDERSIDE-1",
+            "t": 3.7466214201183305,
+            "point": [
+              56.430670231971135,
+              3.8409827355004245,
+              15.816959639216924
+            ],
+            "alpha": 0.82,
+            "col": [
+              0.8980392156862745,
+              0.8901960784313725,
+              0.8352941176470589
+            ],
+            "cat": "existing"
+          },
+          {
+            "id": "EX-A-V36-ROOF-DAYLIGHT-TOP-0",
+            "t": 3.8720908615899994,
+            "point": [
+              56.55359616768458,
+              3.9211640529675735,
+              15.802457685026841
+            ],
+            "alpha": 0.82,
+            "col": [
+              0.8980392156862745,
+              0.8901960784313725,
+              0.8352941176470589
+            ],
+            "cat": "existing"
+          }
+        ]
+      },
+      {
+        "u": 0.1,
+        "v": 0.2,
+        "hits": [
+          {
+            "id": "EX-A-UPPER-PARTITION-INFILL",
+            "t": 2.302011752026317,
+            "point": [
+              55.61812001075374,
+              3.569300351335894,
+              17.094999313354492
+            ],
+            "alpha": 1,
+            "col": [
+              0.5411764705882353,
+              0.7098039215686275,
+              0.5568627450980392
+            ],
+            "cat": "existing"
+          },
+          {
+            "id": "EX-A-ROOF-SOFFIT",
+            "t": 2.6469056315377237,
+            "point": [
+              56.04633159470867,
+              3.8873139802470327,
+              17.22159948866236
+            ],
+            "alpha": 1,
+            "col": [
+              0.7333333333333333,
+              0.7568627450980392,
+              0.7176470588235294
+            ],
+            "cat": "existing"
+          },
+          {
+            "id": "EX-A-PULT-MAIN",
+            "t": 2.735547032409971,
+            "point": [
+              56.156386533129904,
+              3.969046870384383,
+              17.254137082271907
+            ],
+            "alpha": 1,
+            "col": [
+              0.19215686274509805,
+              0.4235294117647059,
+              0.5803921568627451
+            ],
+            "cat": "existing"
+          }
+        ]
+      },
+      {
+        "u": 0.4,
+        "v": 0.2,
+        "hits": [
+          {
+            "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-BLUE-LEAF",
+            "t": 0.8642737880843285,
+            "point": [
+              53.386209292189406,
+              2.243616439565052,
+              16.03102611710489
+            ],
+            "alpha": 1,
+            "col": [
+              0.10588235294117647,
+              0.396078431372549,
+              0.6431372549019608
+            ],
+            "cat": "existing"
+          },
+          {
+            "id": "EX-A-V36-ROOF-DAYLIGHT-UNDERSIDE-1",
+            "t": 2.810340607688793,
+            "point": [
+              54.796231373686226,
+              4.038011203202791,
+              15.537967304333689
+            ],
+            "alpha": 0.82,
+            "col": [
+              0.8980392156862745,
+              0.8901960784313725,
+              0.8352941176470589
+            ],
+            "cat": "existing"
+          },
+          {
+            "id": "EX-A-V36-ROOF-DAYLIGHT-TOP-0",
+            "t": 2.9044552963039934,
+            "point": [
+              54.864422140726596,
+              4.12479080538872,
+              15.514122246103687
+            ],
+            "alpha": 0.82,
+            "col": [
+              0.8980392156862745,
+              0.8901960784313725,
+              0.8352941176470589
+            ],
+            "cat": "existing"
+          }
+        ]
+      },
+      {
+        "u": 0.5,
+        "v": 0.1,
+        "hits": [
+          {
+            "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-UPPER-GLAZING",
+            "t": 0.6070503969873327,
+            "point": [
+              53.061694023151624,
+              2.1209753656321824,
+              15.998588871882934
+            ],
+            "alpha": 0.32,
+            "col": [
+              0.20784313725490197,
+              0.3333333333333333,
+              0.41568627450980394
+            ],
+            "cat": "existing"
+          },
+          {
+            "id": "EX-A-V36-ROOF-DAYLIGHT-UNDERSIDE-1",
+            "t": 2.423252187084658,
+            "point": [
+              53.96431632210562,
+              4.1382973812560575,
+              15.246405291734261
+            ],
+            "alpha": 0.82,
+            "col": [
+              0.8980392156862745,
+              0.8901960784313725,
+              0.8352941176470589
+            ],
+            "cat": "existing"
+          },
+          {
+            "id": "EX-A-V36-ROOF-DAYLIGHT-TOP-0",
+            "t": 2.5044037018213614,
+            "point": [
+              54.004647284884435,
+              4.2284353483983566,
+              15.212796230658581
+            ],
+            "alpha": 0.82,
+            "col": [
+              0.8980392156862745,
+              0.8901960784313725,
+              0.8352941176470589
+            ],
+            "cat": "existing"
+          }
+        ]
+      }
+    ],
+    "appearanceLimit": "Source strip is much brighter than modeled translucent material; that may reflect lighting/exposure/material appearance, not missing geometry. No brightness hack or new strip installed."
+  },
+  "actualA1Door": {
+    "openingZ": [
+      15.93957805633545,
+      16.958499908447266
+    ],
+    "leafBounds": [
+      {
+        "id": "EX-A-V21-FRONT-DOOR-2-MINT-REVEALS",
+        "canRender": true,
+        "bounds": [
+          52.518707275390625,
+          0.07999999821186066,
+          15.93957805633545,
+          52.72870635986328,
+          2.484929323196411,
+          16.958499908447266
+        ],
+        "alpha": 1,
+        "surfaceAlpha": 1,
+        "flags": {}
+      },
+      {
+        "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-BLUE-LEAF",
+        "hidden": false,
+        "canRender": true,
+        "bounds": [
+          52.48776626586914,
+          0.12999999523162842,
+          15.947593688964844,
+          53.43299865722656,
+          2.439929246902466,
+          16.034503936767578
+        ],
+        "alpha": 1,
+        "surfaceAlpha": 1,
+        "flags": {}
+      },
+      {
+        "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-UPPER-GLAZING",
+        "hidden": false,
+        "canRender": true,
+        "bounds": [
+          52.53354263305664,
+          1.024999976158142,
+          15.972150802612305,
+          53.38722229003906,
+          2.3949294090270996,
+          16.009946823120117
+        ],
+        "alpha": 0.32,
+        "surfaceAlpha": 0.32,
+        "flags": {}
+      },
+      {
+        "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-HANDLE",
+        "hidden": false,
+        "canRender": true,
+        "bounds": [
+          53.253910064697266,
+          0.9599999785423279,
+          15.921286582946777,
+          53.34989929199219,
+          1.059999942779541,
+          15.974223136901855
+        ],
+        "alpha": 1,
+        "surfaceAlpha": 1,
+        "flags": {}
+      }
+    ],
+    "basis": "Requested 0.40m streetward opening adjustment at the front facade is already applied before runtime assembly.",
+    "nextTrialEye": [
+      52.76,
+      1.4467022,
+      16.08
+    ]
+  },
+  "MayA1Relocation": {
+    "basis": "Source-detail identity overrides the earlier neighboring-room inference. Raw original calibration records remain unchanged. Camera defaults are V33; no new geometric board, window, rooflight or door handing is inferred.",
+    "counting": "Retain a good label only after native whole-frame confirmation in A1; relocation itself is not evidence of good framing.",
+    "poses": {
+      "nursery74": {
+        "photoSha256": "be40304267aef7de8199c6da5a519bc12b93f1d949ab741337d560b2bc134589",
+        "originalRecord": {
+          "photoKey": "nursery74",
+          "photoSha256": "be40304267aef7de8199c6da5a519bc12b93f1d949ab741337d560b2bc134589",
+          "photoTitle": "Nursery classroom \u00b7 original overview",
+          "eye": [
+            55.046879793236045,
+            1.3484860169795732,
+            32.806249881748926
+          ],
+          "yaw": 0.9773843811168241,
+          "el": 0.04843193522052469,
+          "dist": 25.78823725684395,
+          "fovDeg": 70,
+          "rollDeg": 0,
+          "notes": "",
+          "createdAt": "2026-10-23T07:58:02.325Z",
+          "updatedAt": "2026-10-23T07:58:02.326Z",
+          "photoAspect": 2.1658206429780034,
+          "viewport": {
+            "width": 2058,
+            "height": 950
+          },
+          "viewState": {
+            "roof": true,
+            "roofA": true,
+            "roofB": false,
+            "roofNew": true,
+            "trees": true,
+            "photo": true,
+            "furniture": true,
+            "tanks": true,
+            "section": {
+              "enabled": false,
+              "axis": "y",
+              "value": 2.4,
+              "reverse": false,
+              "includeSite": false
+            }
+          }
+        },
+        "candidatePose": {
+          "eye": [
+            58.08431017799088,
+            1.6928449941194836,
+            16.113311614550092
+          ],
+          "yaw": 0.8285443334928332,
+          "el": -0.048129180141711525,
+          "dist": 25.78823725684395,
+          "fovDeg": 65.2652310384289,
+          "rollDeg": 0,
+          "geometryFrame": "V33"
+        },
+        "review": {
+          "quality": "good",
+          "physicalBay": "A1 / Baby Class",
+          "cameraChange": "Translate previous camera by the exact classroom-repeat offset in Z; preserve X/height/lens/angles.",
+          "sourceIdentity": "Distinctive two curled papers with yellow centre card, taped diagram and tracing-board marks match October Baby Class.",
+          "browserChecked": true,
+          "independentVisualReview": true,
+          "screenshot": "docs/qa/nursery74-a1-identity-pass7-trial.jpg",
+          "framingVerdict": "The A1 relocation preserves the accepted major-feature window/board/roof framing and corrects the room identity using distinctive Baby Class board/paper evidence.",
+          "limits": "Exact window heights, furnishings and board size remain approximate; scoped A1 door context should be checked after publication."
+        }
+      },
+      "nursery76": {
+        "photoSha256": "6e7d2fc79ac55772266f8e59f09a5bf7281809ae360eadcc05f3ddd6df25866e",
+        "originalRecord": {
+          "photoKey": "nursery76",
+          "photoSha256": "6e7d2fc79ac55772266f8e59f09a5bf7281809ae360eadcc05f3ddd6df25866e",
+          "photoTitle": "Nursery classroom \u00b7 tables and teacher desk",
+          "eye": [
+            50.37940634246997,
+            1.3379450572546099,
+            23.591313182853494
+          ],
+          "yaw": -0.9162978572970228,
+          "el": 0.014231935220525075,
+          "dist": 16.71965803004138,
+          "fovDeg": 70,
+          "rollDeg": 0,
+          "notes": "",
+          "createdAt": "2026-10-23T07:59:32.177Z",
+          "updatedAt": "2026-10-23T07:59:32.178Z",
+          "photoAspect": 2.1658206429780034,
+          "viewport": {
+            "width": 2058,
+            "height": 950
+          },
+          "viewState": {
+            "roof": true,
+            "roofA": true,
+            "roofB": false,
+            "roofNew": true,
+            "trees": true,
+            "photo": true,
+            "furniture": true,
+            "tanks": true,
+            "section": {
+              "enabled": false,
+              "axis": "y",
+              "value": 2.4,
+              "reverse": false,
+              "includeSite": false
+            }
+          }
+        },
+        "candidatePose": {
+          "eye": [
+            52.86772559530163,
+            1.5783986640900147,
+            15.252003606257238
+          ],
+          "yaw": -0.8620377556083048,
+          "el": -0.06124377498972482,
+          "dist": 16.71965803004138,
+          "fovDeg": 66.84923171873807,
+          "rollDeg": 0,
+          "geometryFrame": "V33"
+        },
+        "review": {
+          "quality": "good",
+          "physicalBay": "A1 / Baby Class",
+          "cameraChange": "Translate previous camera by the exact classroom-repeat offset in Z; preserve X/height/lens/angles.",
+          "sourceIdentity": "Distinctive two curled papers with yellow centre card, taped diagram and tracing-board marks match October Baby Class.",
+          "browserChecked": true,
+          "independentVisualReview": true,
+          "screenshot": "docs/qa/nursery76-a1-identity-pass7-trial.jpg",
+          "framingVerdict": "The A1 relocation preserves the accepted major-feature window/board/roof framing and corrects the room identity using distinctive Baby Class board/paper evidence.",
+          "limits": "Exact window heights, furnishings and board size remain approximate; scoped A1 door context should be checked after publication."
+        }
+      },
+      "nursery78": {
+        "photoSha256": "7b4fd48408d60ef045962cd1c52db561d1d8301ca8c2d2f62ddd4fc9c5eda52e",
+        "originalRecord": {
+          "photoKey": "nursery78",
+          "photoSha256": "7b4fd48408d60ef045962cd1c52db561d1d8301ca8c2d2f62ddd4fc9c5eda52e",
+          "photoTitle": "Nursery classroom \u00b7 doorway view",
+          "eye": [
+            50.11786648540949,
+            1.1708858584928847,
+            32.92537889729656
+          ],
+          "yaw": -0.951204442336909,
+          "el": -0.025668064779475194,
+          "dist": 16.719658030041373,
+          "fovDeg": 70,
+          "rollDeg": 0,
+          "notes": "",
+          "createdAt": "2026-10-23T08:01:18.240Z",
+          "updatedAt": "2026-10-23T08:02:20.236Z",
+          "photoAspect": 2.1658206429780034,
+          "viewport": {
+            "width": 2058,
+            "height": 950
+          },
+          "viewState": {
+            "roof": true,
+            "roofA": true,
+            "roofB": false,
+            "roofNew": true,
+            "trees": true,
+            "photo": true,
+            "furniture": true,
+            "tanks": true,
+            "section": {
+              "enabled": false,
+              "axis": "y",
+              "value": 2.4,
+              "reverse": false,
+              "includeSite": false
+            }
+          }
+        },
+        "candidatePose": {
+          "geometryFrame": "V33",
+          "eye": [
+            52.76,
+            1.55,
+            16.02
+          ],
+          "yaw": -0.8768285721671174,
+          "el": -0.058942821889293374,
+          "dist": 16.719658030041373,
+          "fovDeg": 57.54154294772794,
+          "rollDeg": 0
+        },
+        "clearance": {
+          "eye": [
+            52.76,
+            1.55,
+            16.02
+          ],
+          "closestVisibleDoorOrWallTriangles": [
+            {
+              "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-UPPER-GLAZING",
+              "distance": 0.03192703442589061,
+              "nearest": [
+                52.761114235292155,
+                1.5500000000000003,
+                15.988092414586093
+              ]
+            },
+            {
+              "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-BLUE-LEAF",
+              "distance": 0.04685226133819962,
+              "nearest": [
+                52.7708625793457,
+                1.55,
+                15.974424362182617
+              ]
+            },
+            {
+              "id": "EX-A-V21-FRONT-DOOR-2-MINT-REVEALS",
+              "distance": 0.08629589176658667,
+              "nearest": [
+                52.72870635986328,
+                1.5500000000000003,
+                15.93957805633545
+              ]
+            },
+            {
+              "id": "EX-Awall",
+              "distance": 0.24015903578780098,
+              "nearest": [
+                52.53370666503906,
+                1.55,
+                15.93957805633545
+              ]
+            }
+          ]
+        },
+        "opaqueRayChecks": {
+          "eye": [
+            52.76,
+            1.55,
+            16.02
+          ],
+          "rays": {
+            "boardNear": [],
+            "boardFar": [
+              [
+                0.008396205121387623,
+                "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-BLUE-LEAF"
+              ],
+              [
+                0.009411210443202154,
+                "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-BLUE-LEAF"
+              ]
+            ],
+            "windowNear": [
+              [
+                0.042626445255688435,
+                "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-BLUE-LEAF"
+              ],
+              [
+                0.04498262863293233,
+                "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-BLUE-LEAF"
+              ]
+            ],
+            "windowFar": []
+          }
+        },
+        "alternateClearRayTrial": {
+          "eye": [
+            52.78,
+            1.55,
+            16.08
+          ],
+          "changeFromCandidate": "X +0.02m only",
+          "fourTargetOpaqueRays": "Both main board ends and both rear-window centres clear at this eye; panes remain transparent."
+        },
+        "review": {
+          "quality": "good",
+          "physicalBay": "A1 / Baby Class",
+          "physicalClearance": "Final camera is outside the actual pane and grille. Min glazing31.93mm; opaque grille46.85mm; reveal86.30mm; masonry240.16mm.",
+          "rayLimit": "Foreground photographed glazing/bars necessarily occlude parts of the near left room. The final whole-frame native comparison retains useful board/window visibility; exact source door/glass widths remain approximate.",
+          "doorStateRequired": {
+            "A-front-2": true
+          },
+          "doorHardware": "Existing A1 88-degree leaf/hinge geometry retained unchanged.",
+          "browserChecked": true,
+          "independentVisualReview": true,
+          "screenshot": "docs/qa/nursery78-a1-balanced-pass7-candidate.jpg",
+          "majorFeatureReview": "Photographed left blue leaf/bar context, rear near/far windows and main board at right now align reasonably in the source-supported A1 room. Door handing, board geometry, global projection and raw original records remain unchanged."
+        },
+        "thresholdZTrials": {
+          "16.0": {
+            "eye": [
+              52.76,
+              1.55,
+              16.0
+            ],
+            "closestVisibleDoorOrWallTriangles": [
+              {
+                "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-UPPER-GLAZING",
+                "distance": 0.011939217838684351,
+                "nearest": [
+                  52.76041667189314,
+                  1.5500000000000003,
+                  15.988068055182284
+                ]
+              },
+              {
+                "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-BLUE-LEAF",
+                "distance": 0.027786847244832963,
+                "nearest": [
+                  52.7708625793457,
+                  1.55,
+                  15.974424362182617
+                ]
+              },
+              {
+                "id": "EX-A-V21-FRONT-DOOR-2-MINT-REVEALS",
+                "distance": 0.06804486159298495,
+                "nearest": [
+                  52.72870635986328,
+                  1.5500000000000003,
+                  15.93957805633545
+                ]
+              },
+              {
+                "id": "EX-Awall",
+                "distance": 0.23422101682800436,
+                "nearest": [
+                  52.53370666503906,
+                  1.55,
+                  15.93957805633545
+                ]
+              }
+            ]
+          },
+          "16.02": {
+            "eye": [
+              52.76,
+              1.55,
+              16.02
+            ],
+            "closestVisibleDoorOrWallTriangles": [
+              {
+                "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-UPPER-GLAZING",
+                "distance": 0.03192703442589061,
+                "nearest": [
+                  52.761114235292155,
+                  1.5500000000000003,
+                  15.988092414586093
+                ]
+              },
+              {
+                "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-BLUE-LEAF",
+                "distance": 0.04685226133819962,
+                "nearest": [
+                  52.7708625793457,
+                  1.55,
+                  15.974424362182617
+                ]
+              },
+              {
+                "id": "EX-A-V21-FRONT-DOOR-2-MINT-REVEALS",
+                "distance": 0.08629589176658667,
+                "nearest": [
+                  52.72870635986328,
+                  1.5500000000000003,
+                  15.93957805633545
+                ]
+              },
+              {
+                "id": "EX-Awall",
+                "distance": 0.24015903578780098,
+                "nearest": [
+                  52.53370666503906,
+                  1.55,
+                  15.93957805633545
+                ]
+              }
+            ]
+          },
+          "16.025": {
+            "eye": [
+              52.76,
+              1.55,
+              16.025
+            ],
+            "closestVisibleDoorOrWallTriangles": [
+              {
+                "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-UPPER-GLAZING",
+                "distance": 0.036923988572691406,
+                "nearest": [
+                  52.76128862614191,
+                  1.55,
+                  15.988098504437046
+                ]
+              },
+              {
+                "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-BLUE-LEAF",
+                "distance": 0.05172901285233151,
+                "nearest": [
+                  52.7708625793457,
+                  1.55,
+                  15.974424362182617
+                ]
+              },
+              {
+                "id": "EX-A-V21-FRONT-DOOR-2-MINT-REVEALS",
+                "distance": 0.09097362459765893,
+                "nearest": [
+                  52.72870635986328,
+                  1.5500000000000003,
+                  15.93957805633545
+                ]
+              },
+              {
+                "id": "EX-Awall",
+                "distance": 0.24187927134661955,
+                "nearest": [
+                  52.53370666503906,
+                  1.55,
+                  15.93957805633545
+                ]
+              }
+            ]
+          },
+          "16.03": {
+            "eye": [
+              52.76,
+              1.55,
+              16.03
+            ],
+            "closestVisibleDoorOrWallTriangles": [
+              {
+                "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-UPPER-GLAZING",
+                "distance": 0.04192094271949551,
+                "nearest": [
+                  52.76146301699166,
+                  1.55,
+                  15.988104594287998
+                ]
+              },
+              {
+                "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-BLUE-LEAF",
+                "distance": 0.056627265065962495,
+                "nearest": [
+                  52.7708625793457,
+                  1.55,
+                  15.974424362182617
+                ]
+              },
+              {
+                "id": "EX-A-V21-FRONT-DOOR-2-MINT-REVEALS",
+                "distance": 0.09568395795054535,
+                "nearest": [
+                  52.72870635986328,
+                  1.5500000000000003,
+                  15.93957805633545
+                ]
+              },
+              {
+                "id": "EX-Awall",
+                "distance": 0.24368996972345325,
+                "nearest": [
+                  52.53370666503906,
+                  1.55,
+                  15.93957805633545
+                ]
+              }
+            ]
+          },
+          "16.04": {
+            "eye": [
+              52.76,
+              1.55,
+              16.04
+            ],
+            "closestVisibleDoorOrWallTriangles": [
+              {
+                "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-UPPER-GLAZING",
+                "distance": 0.051914851013095085,
+                "nearest": [
+                  52.76181179869117,
+                  1.55,
+                  15.988116773989905
+                ]
+              },
+              {
+                "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-BLUE-LEAF",
+                "distance": 0.0664692402935237,
+                "nearest": [
+                  52.7708625793457,
+                  1.55,
+                  15.974424362182617
+                ]
+              },
+              {
+                "id": "EX-A-V21-FRONT-DOOR-2-MINT-REVEALS",
+                "distance": 0.10518487858229608,
+                "nearest": [
+                  52.72870635986328,
+                  1.5500000000000003,
+                  15.93957805633545
+                ]
+              },
+              {
+                "id": "EX-Awall",
+                "distance": 0.24757471643346013,
+                "nearest": [
+                  52.53370666503906,
+                  1.55,
+                  15.93957805633545
+                ]
+              }
+            ]
+          },
+          "16.05": {
+            "eye": [
+              52.76,
+              1.55,
+              16.05
+            ],
+            "closestVisibleDoorOrWallTriangles": [
+              {
+                "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-UPPER-GLAZING",
+                "distance": 0.061908759306699986,
+                "nearest": [
+                  52.76216058039068,
+                  1.55,
+                  15.98812895369181
+                ]
+              },
+              {
+                "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-BLUE-LEAF",
+                "distance": 0.07635229309946145,
+                "nearest": [
+                  52.7708625793457,
+                  1.55,
+                  15.974424362182617
+                ]
+              },
+              {
+                "id": "EX-A-V21-FRONT-DOOR-2-MINT-REVEALS",
+                "distance": 0.11477063019633427,
+                "nearest": [
+                  52.72870635986328,
+                  1.5500000000000003,
+                  15.93957805633545
+                ]
+              },
+              {
+                "id": "EX-Awall",
+                "distance": 0.2517969004781424,
+                "nearest": [
+                  52.53370666503906,
+                  1.55,
+                  15.93957805633545
+                ]
+              }
+            ]
+          }
+        },
+        "finalCameraGuidance": "Accepted final eyeZ16.02 after native whole-frame and independent visual checks. All other camera components retain the earlier reviewed framing. Exact physical bay is supported by unique board/paper/diagram identity with October Baby Class; dimensions remain photo-informed.",
+        "clearEdgeReview": {
+          "screenshot": "docs/qa/nursery78-a1-clear-edge-pass7-trial.jpg",
+          "quality": "good_for_visual_framing",
+          "independentVisualReview": true,
+          "eyeZ": 16.0,
+          "limit": "Final native comparison recommended atZ16.02 for larger camera/pane clearance; no automatic source record or pose mutation made here."
+        },
+        "historicalTrial16_08": {
+          "candidatePose": {
+            "geometryFrame": "V33",
+            "eye": [
+              52.76,
+              1.55,
+              16.08
+            ],
+            "yaw": -0.8768285721671174,
+            "el": -0.058942821889293374,
+            "dist": 16.719658030041373,
+            "fovDeg": 57.54154294772794,
+            "rollDeg": 0
+          },
+          "clearance": {
+            "eye": [
+              52.76,
+              1.55,
+              16.08
+            ],
+            "closestVisibleDoorOrWallTriangles": [
+              {
+                "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-UPPER-GLAZING",
+                "distance": 0.09189048418750784,
+                "nearest": [
+                  52.76320692548921,
+                  1.55,
+                  15.988165492797524
+                ]
+              },
+              {
+                "id": "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-BLUE-LEAF",
+                "distance": 0.10613298700492968,
+                "nearest": [
+                  52.7708625793457,
+                  1.55,
+                  15.974424362182617
+                ]
+              },
+              {
+                "id": "EX-A-V21-FRONT-DOOR-2-MINT-REVEALS",
+                "distance": 0.14386665414729058,
+                "nearest": [
+                  52.72870635986328,
+                  1.5500000000000003,
+                  15.93957805633545
+                ]
+              },
+              {
+                "id": "EX-Awall",
+                "distance": 0.2663212265484521,
+                "nearest": [
+                  52.53370666503906,
+                  1.55,
+                  15.93957805633545
+                ]
+              }
+            ]
+          },
+          "opaqueRayChecks": {
+            "eye": [
+              52.76,
+              1.55,
+              16.08
+            ],
+            "rays": {
+              "boardNear": [],
+              "boardFar": [
+                [
+                  0.015452489750987017,
+                  "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-BLUE-LEAF"
+                ],
+                [
+                  0.018079229377911957,
+                  "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-BLUE-LEAF"
+                ]
+              ],
+              "windowNear": [
+                [
+                  0.08518776871338654,
+                  "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-BLUE-LEAF"
+                ],
+                [
+                  0.08572727324438885,
+                  "EX-A-V21-FRONT-DOOR-2-WALL-OPEN-BLUE-LEAF"
+                ]
+              ],
+              "windowFar": []
+            }
+          }
+        },
+        "notes": "Reviewed at the source-supported A1 Baby Class entrance. The blue glazed leaf and bars frame the left while the near/far rear windows and main board remain visible at right. Final eye is clear of actual glass, grille and masonry. Existing door handing and geometry are unchanged; exact hardware, window and furniture proportions remain approximate. Original source camera is preserved."
+      }
+    }
+  },
+  "BabyFinalCameraQA": {
+    "photoKey": "oct26_a_baby",
+    "photoSha256": "f98e3ac3a0bd525588a770430ba325a3b795cda5b019427a0faac51bd8bc3a5e",
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "oct26_a_baby",
+      "photoSha256": "f98e3ac3a0bd525588a770430ba325a3b795cda5b019427a0faac51bd8bc3a5e",
+      "photoTitle": "Block A \u00b7 Baby Class",
+      "eye": [
+        53.37990868183146,
+        1.4467022084350107,
+        16.430989750730575
+      ],
+      "yaw": -0.6424851157202589,
+      "el": 0.07129067455050518,
+      "dist": 8.523189800776766,
+      "fovDeg": 82,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T15:33:35.932Z",
+      "updatedAt": "2026-10-29T06:13:15.226Z",
+      "photoAspect": 1.3333333333333333,
+      "viewport": {
+        "width": 1393,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "candidatePose": {
+      "geometryFrame": "V33",
+      "eye": [
+        52.76,
+        1.4467022,
+        16.02
+      ],
+      "yaw": -0.8760591418325874,
+      "el": -0.36402555533372377,
+      "dist": 8.523189800776766,
+      "fovDeg": 90.54317109458631,
+      "rollDeg": 0
+    },
+    "review": {
+      "quality": "needs_work",
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "screenshot": "docs/qa/baby-a1-clear-door-pass7-trial.jpg",
+      "decision": "Reject for good-count/default promotion. Retain current default pending doorway/camera investigation.",
+      "improved": [
+        "Correct A1 Baby Class identity and useful unobstructed room view beyond the modeled leaf",
+        "Rear windows, board and roof-heavy horizontal band reasonably close"
+      ],
+      "remainingMajorFramingMismatch": [
+        "Blue leaf slopes across approximately frameX0.10\u20130.44, versus source left-edge0.00\u20130.18, hiding substantially more near-window context",
+        "Right green pier starts approximately0.10frame-width away from photographed position",
+        "Foreground doorway composition remains materially different despite reasonable interior wall anchors"
+      ],
+      "notAFailure": [
+        "The photographed overexposed daylight strip is brighter than the modeled panel; brightness alone is not a camera-position failure.",
+        "People, furniture arrangement and exact bar/glass widths remain illustrative details."
+      ],
+      "preserved": [
+        "Raw original calibration",
+        "Existing A1 door handing and 88-degree swing",
+        "Existing rooflight geometry, panel alpha and material brightness"
+      ],
+      "nextAction": "Verify doorway hardware/set-out and source camera before another fit. Do not flip a hinge or brighten/duplicate roof panels merely to fit this photo."
+    }
+  }
+}

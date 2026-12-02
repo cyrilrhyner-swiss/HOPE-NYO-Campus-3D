@@ -1,0 +1,132 @@
+{
+  "status": "Live review required; no app defaults changed",
+  "runtimeBasis": "Full current inline scripts initialized from dist/index.html; actual openCompare states, R28 and later meshes. Old hidden source anchors excluded.",
+  "candidates": {
+    "t01": {
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "t01",
+        "photoSha256": "fd67477f3f953d50983599bd8977b42df960480dac068f49ee017b40367717ed",
+        "photoTitle": "T-01 \u00b7 main toilets and screened entrance",
+        "eye": [
+          37.60700582219813,
+          1.999581231400731,
+          37.00800265522629
+        ],
+        "yaw": 2.403163323308462,
+        "el": 0.05610045618863861,
+        "dist": 2.647726866228141,
+        "fovDeg": 70,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-23T07:51:39.647Z",
+        "updatedAt": "2026-10-23T07:51:39.648Z",
+        "photoAspect": 1.3333333333333333,
+        "viewport": {
+          "width": 1393,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "candidatePose": {
+        "eye": [
+          44.33786282219813,
+          1.999581231400731,
+          34.99353265522629
+        ],
+        "yaw": 2.403163323308462,
+        "el": 0.05610045618863861,
+        "dist": 2.647726866228141,
+        "fovDeg": 70,
+        "rollDeg": 0
+      },
+      "reason": "Rigid camera translation corresponding to the old\u2192R28 T01 footprint move: x+6.730857,z\u22122.01447. Existing saved eye remained inside new front privacy corridor. Camera remains just outside new front/right corner, preserving original lens/angles/height.",
+      "limit": "The current 0.935m solid strip to right of 1.0m aperture is conspicuously wider relative to door than the source strip; registration alone does not establish good positioning."
+    },
+    "wa27_0021": {
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "wa27_0021",
+        "photoSha256": "ff79e8ce34519ad0b3c63e74b9874f3d674c17f36cd08a10075ceb0f7622ab05",
+        "photoTitle": "Current kitchen \u00b7 blue doors",
+        "eye": [
+          -14.009224318619225,
+          2.132643872621942,
+          41.23773250646852
+        ],
+        "yaw": -2.0302054078145204,
+        "el": 0.04837952388786371,
+        "dist": 8.946195761147592,
+        "fovDeg": 75,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-28T15:44:57.608Z",
+        "updatedAt": "2026-10-28T15:44:57.609Z",
+        "photoAspect": 0.75,
+        "viewport": {
+          "width": 784,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "candidatePose": {
+        "eye": [
+          -10.572202206676765,
+          1.3784511879615673,
+          41.31247548284855
+        ],
+        "yaw": -1.954131990399724,
+        "el": -0.10802243826041974,
+        "fovDeg": 85.07859979820734,
+        "rollDeg": 0,
+        "dist": 8.946195761147592
+      },
+      "reason": "Fit actual R28 door heads and two veranda posts rather than old hidden geometry; moves mid-post from u.59 toward sourceu.36 andfarpostfrom.70to.55.",
+      "photoDoorContext": {
+        "kitchen-double-L": true,
+        "kitchen-double-R": false
+      },
+      "limit": "Source shows left leaf projecting and right leaf near facade, so closed double leaves remain a composition conflict. Post and aperture sizes are approximate; live full-frame check required."
+    }
+  },
+  "blocked": {
+    "p_0518_0053": "Actual current RT01 centre18.141396,3.677106 and renderedtop1.73 used. Combined currentroof/base/tank constraints still conflict; lowcamera bound1.0m approached. No new candidate installed.",
+    "p_0518_0057": "Same canopy/mainroof/endwidth relation as b; no new camera-only solution established."
+  },
+  "liveReview": {
+    "t01": "Translated raw-source trial remains needs work. Existing reviewed pilot already provides an outside ground-level view of the current footprint; do not treat an old saved/raw eye alone as a missing default registration. No new default installed.",
+    "wa27_0021": "Not trialled in this pass. Asymmetric left/right kitchen-door context remains a possible next check."
+  }
+}

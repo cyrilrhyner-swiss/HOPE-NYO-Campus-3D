@@ -1,0 +1,129 @@
+{
+  "date": "2026-11-16",
+  "photoKey": "wa27_0025",
+  "photoSha256": "23f96cfae56dc6ca2b2dca9f869bafe1b8b49c5ee61831078c0225356512c35d",
+  "originalRecord": {
+    "geometryFrame": "V33",
+    "photoKey": "wa27_0025",
+    "photoSha256": "23f96cfae56dc6ca2b2dca9f869bafe1b8b49c5ee61831078c0225356512c35d",
+    "photoTitle": "Garden \u00b7 view toward central toilet",
+    "eye": [
+      16.802726651696826,
+      1.7484013206993336,
+      41.02583249297081
+    ],
+    "yaw": -1.52419555984988,
+    "el": 0.0021979404752276513,
+    "dist": 22.02123315692037,
+    "fovDeg": 75,
+    "rollDeg": 0,
+    "notes": "",
+    "createdAt": "2026-10-28T15:46:23.676Z",
+    "updatedAt": "2026-10-28T15:46:23.677Z",
+    "photoAspect": 0.75,
+    "viewport": {
+      "width": 784,
+      "height": 1045
+    },
+    "viewState": {
+      "roof": true,
+      "roofA": true,
+      "roofB": true,
+      "roofNew": true,
+      "trees": true,
+      "photo": true,
+      "furniture": true,
+      "tanks": true,
+      "section": {
+        "enabled": false,
+        "axis": "y",
+        "value": 2.4,
+        "reverse": false,
+        "includeSite": false
+      }
+    }
+  },
+  "sourceIdentity": {
+    "building": "Block A office and adjoining nursery veranda",
+    "evidence": "Originalportraitshowsbrickshortendatleft,greenrecesswithleftwindow/rightdoor,thenlongmuralverandaimmediatelyright. It is not a T01toilet facade.",
+    "confidence": "Visualidentitystrong;exactgardeneyeunconfirmed."
+  },
+  "suggestedMetadata": {
+    "title": "Garden \u00b7 Block A office and nursery veranda",
+    "entity": "blockA",
+    "canonicalSubjectId": "blockA",
+    "categories": [
+      "october2026",
+      "garden",
+      "blockA"
+    ]
+  },
+  "visibilityStudy": {
+    "greenWindowCentre": [
+      55.914,
+      1.705,
+      36.285
+    ],
+    "aGardenEndWall": {
+      "z": 37.5,
+      "x0": 52.533709
+    },
+    "mintPorchEndReturn": {
+      "z": 37.312,
+      "x0": 52.533709,
+      "x1": 55.925709
+    },
+    "t01RoofBoundsXZ": [
+      33.830856,
+      36.685532,
+      43.830856,
+      42.085529
+    ],
+    "farNWNoGap": {
+      "eyeX25": {
+        "officeWindowNeedsEyeZBelowApprox": 47.4,
+        "t01NorthClearanceNeedsEyeZAboveApprox": 51.1
+      },
+      "eyeX20": {
+        "officeWindowNeedsEyeZBelowApprox": 49.2,
+        "t01NorthClearanceNeedsEyeZAboveApprox": 53.5
+      },
+      "conclusion": "No overlap for the farNWgarden camera tosee theofficewindow aroundAendwallwhileclearingT01north. Retainneedswork;do notforceexactsourcefit."
+    },
+    "provisionalRayClearance": {
+      "eye": [
+        44.8,
+        1.65,
+        39
+      ],
+      "windowRayAtGardenEndWall": [
+        50.9403314917127,
+        1.6803867403314916,
+        37.5
+      ],
+      "windowRayAtMintReturn": [
+        51.7099197053407,
+        1.684195211786372,
+        37.312
+      ],
+      "conclusion": "BothcrossingswestofAendwallstart;T01isbehindeye,maxX43.830856<44.8."
+    }
+  },
+  "candidatePose": {
+    "eye": [
+      44.8,
+      1.65,
+      39
+    ],
+    "yaw": -1.3962634015954636,
+    "el": -0.2617993877991494,
+    "dist": 22.02123315692037,
+    "fovDeg": 120,
+    "rollDeg": 0,
+    "geometryFrame": "V33"
+  },
+  "accepted": false,
+  "quality": "needs_work",
+  "requiresLiveReview": true,
+  "candidatePurpose": "Provisionalcorrect-subjectviewwithvisibleofficeandnurseryfront;notanacceptedmatchtothephoto. Ultra-wideFOVneededfromcurrentclearposition. Sourcecompositionremainsblockedbycurrentgeometry."
+}

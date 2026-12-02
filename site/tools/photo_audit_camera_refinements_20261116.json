@@ -1,0 +1,452 @@
+{
+  "oct26_b_p1": {
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "oct26_b_p1",
+      "photoSha256": "3d4fc63047680d1abbe88eeeb1b76a331a401094a5fb7c2520dbad0971ef4451",
+      "photoTitle": "Block B \u00b7 Primary 1",
+      "eye": [
+        15.270860215986549,
+        1.1529183867369803,
+        19.302514269725563
+      ],
+      "yaw": -0.897975110225607,
+      "el": -0.34998174706588403,
+      "dist": 4.803658532466036,
+      "fovDeg": 80,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T15:34:51.907Z",
+      "updatedAt": "2026-10-28T15:34:51.908Z",
+      "photoAspect": 1.3333333333333333,
+      "viewport": {
+        "width": 1393,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "3d4fc63047680d1abbe88eeeb1b76a331a401094a5fb7c2520dbad0971ef4451",
+    "candidatePose": {
+      "eye": [
+        15.270860215986549,
+        1.1529183867369803,
+        19.302514269725563
+      ],
+      "yaw": -0.8346161579327624,
+      "el": -0.509995766591223,
+      "dist": 4.803658532466036,
+      "fovDeg": 80,
+      "rollDeg": 0
+    },
+    "points": [
+      {
+        "label": "near UL",
+        "world": [
+          21.67,
+          2.465,
+          18.84
+        ],
+        "photo": [
+          0.14375,
+          0.6716666666666666
+        ],
+        "pixels": [
+          230,
+          806
+        ],
+        "pixelUncertainty": 10
+      },
+      {
+        "label": "near UR",
+        "world": [
+          21.67,
+          2.465,
+          16.81
+        ],
+        "photo": [
+          0.318125,
+          0.685
+        ],
+        "pixels": [
+          509,
+          822
+        ],
+        "pixelUncertainty": 10
+      },
+      {
+        "label": "near LL",
+        "world": [
+          21.67,
+          1.035,
+          18.84
+        ],
+        "photo": [
+          0.115625,
+          0.8575
+        ],
+        "pixels": [
+          185,
+          1029
+        ],
+        "pixelUncertainty": 10
+      },
+      {
+        "label": "near LR",
+        "world": [
+          21.67,
+          1.035,
+          16.81
+        ],
+        "photo": [
+          0.3,
+          0.8391666666666666
+        ],
+        "pixels": [
+          480,
+          1007
+        ],
+        "pixelUncertainty": 10
+      }
+    ],
+    "holdout": [
+      {
+        "label": "middle UL",
+        "world": [
+          21.67,
+          2.465,
+          15.715
+        ],
+        "photo": [
+          0.4,
+          0.6916666666666667
+        ],
+        "pixels": [
+          640,
+          830
+        ],
+        "pixelUncertainty": 10
+      },
+      {
+        "label": "middle UR",
+        "world": [
+          21.67,
+          2.465,
+          13.685
+        ],
+        "photo": [
+          0.5,
+          0.6991666666666667
+        ],
+        "pixels": [
+          800,
+          839
+        ],
+        "pixelUncertainty": 10
+      },
+      {
+        "label": "middle LL",
+        "world": [
+          21.67,
+          1.035,
+          15.715
+        ],
+        "photo": [
+          0.3875,
+          0.8225
+        ],
+        "pixels": [
+          620,
+          987
+        ],
+        "pixelUncertainty": 10
+      },
+      {
+        "label": "middle LR",
+        "world": [
+          21.67,
+          1.035,
+          13.685
+        ],
+        "photo": [
+          0.5,
+          0.8125
+        ],
+        "pixels": [
+          800,
+          975
+        ],
+        "pixelUncertainty": 10
+      }
+    ],
+    "metrics": {
+      "before": {
+        "fitRmsPx": 155.71408314200633,
+        "holdoutRmsPx": 113.2974025674925
+      },
+      "after": {
+        "fitRmsPx": 22.18789909514991,
+        "holdoutRmsPx": 30.54149102943069
+      }
+    },
+    "notes": "Fixed eye, lens, roll and distance. Angular-only fit of first courtyard window checked against second window. Source corners manually marked ~10px; model opening/reveal approximate.",
+    "reviewed": true,
+    "review": {
+      "date": "2026-11-16",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "screenshot": "docs/qa/oct26_b_p1-audit-candidate.jpg",
+      "fixed": [
+        "eye",
+        "dist",
+        "fovDeg",
+        "rollDeg"
+      ],
+      "visualCheck": "Window band and board height now reasonably match the whole photograph; unobstructed near entrance. Roof, furniture and opening-width differences remain approximate."
+    }
+  },
+  "p_0518_0051": {
+    "reviewed": true,
+    "originalRecord": {
+      "photoKey": "p_0518_0051",
+      "photoSha256": "65cfca8b404cc25b04bf77a96dd584a54e6dc469440dce9d0aeb562c51597f2a",
+      "photoTitle": "Block A courtyard facade \u00b7 0518-0051",
+      "eye": [
+        24.791854676580858,
+        1.6843761116301363,
+        0.10110098038651927
+      ],
+      "yaw": -2.360506575588639,
+      "el": 0.14009835995779135,
+      "dist": 13.27964279516021,
+      "fovDeg": 46,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-25T19:09:14.331Z",
+      "updatedAt": "2026-10-25T19:09:14.332Z",
+      "photoAspect": 2.1658206429780034,
+      "viewport": {
+        "width": 374,
+        "height": 173
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "65cfca8b404cc25b04bf77a96dd584a54e6dc469440dce9d0aeb562c51597f2a",
+    "candidatePose": {
+      "eye": [
+        27.475563709225526,
+        1.6843761116301363,
+        0.10110098038651927
+      ],
+      "yaw": -2.360506575588639,
+      "el": -0.06981317007977318,
+      "dist": 13.27964279516021,
+      "fovDeg": 46,
+      "rollDeg": 0
+    },
+    "notes": "Tilt-only adjustment lowers the Block A facade to the photographed roofline. Runtime eye, direction, lens and roll retained; original source camera preserved. Trees and small horizontal/model differences remain approximate.",
+    "review": {
+      "date": "2026-11-16",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "method": "Manual full-frame comparison; no numeric landmark accuracy claimed.",
+      "fixed": [
+        "eye",
+        "yaw",
+        "dist",
+        "fovDeg",
+        "rollDeg"
+      ],
+      "tiltBeforeDeg": 8.027044742286055,
+      "tiltAfterDeg": -4,
+      "coordinateFrame": "V33",
+      "registeredSourceXOffset": 2.6837090326446678,
+      "screenshot": "docs/qa/p_0518_0051-audit-candidate.jpg"
+    }
+  },
+  "p_0518_0055": {
+    "reviewed": true,
+    "originalRecord": {
+      "photoKey": "p_0518_0055",
+      "photoSha256": "adc44aec3c407e54cf37125678674840d6835cc3156462786cdee7f8f329ee3b",
+      "photoTitle": "Block A facade / support end \u00b7 0518-0055",
+      "eye": [
+        22.553595541290868,
+        2.241151384462076,
+        6.467216255960373
+      ],
+      "yaw": -2.081977453067678,
+      "el": 0.12211249746261478,
+      "dist": 19.794486037421397,
+      "fovDeg": 46,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-25T19:10:48.665Z",
+      "updatedAt": "2026-10-25T19:10:48.666Z",
+      "photoAspect": 2.1658206429780034,
+      "viewport": {
+        "width": 374,
+        "height": 173
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "adc44aec3c407e54cf37125678674840d6835cc3156462786cdee7f8f329ee3b",
+    "candidatePose": {
+      "eye": [
+        25.237304573935536,
+        2.241151384462076,
+        6.467216255960373
+      ],
+      "yaw": -2.081977453067678,
+      "el": 0.0,
+      "dist": 19.794486037421397,
+      "fovDeg": 46,
+      "rollDeg": 0
+    },
+    "notes": "Tilt-only adjustment lowers the Block A facade to the photographed roofline. Runtime eye, direction, lens and roll retained; original source camera preserved. Trees and small horizontal/model differences remain approximate.",
+    "review": {
+      "date": "2026-11-16",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "method": "Manual full-frame comparison; no numeric landmark accuracy claimed.",
+      "fixed": [
+        "eye",
+        "yaw",
+        "dist",
+        "fovDeg",
+        "rollDeg"
+      ],
+      "tiltBeforeDeg": 6.996530730409801,
+      "tiltAfterDeg": 0,
+      "coordinateFrame": "V33",
+      "registeredSourceXOffset": 2.6837090326446678,
+      "screenshot": "docs/qa/p_0518_0055-audit-candidate.jpg"
+    }
+  },
+  "p_0518_0059": {
+    "reviewed": true,
+    "originalRecord": {
+      "photoKey": "p_0518_0059",
+      "photoSha256": "23de53370f81ad72d26df4facad30a916a3f6eb45eb0b0da82aa17e05c10e4c2",
+      "photoTitle": "RT-02 / Block A support annex \u00b7 0518-0059",
+      "eye": [
+        28.47544372871338,
+        3.0203356378687762,
+        5.580152420871202
+      ],
+      "yaw": -2.0783078885657353,
+      "el": 0.16142055942763306,
+      "dist": 14.580686363786585,
+      "fovDeg": 46,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-25T19:11:13.386Z",
+      "updatedAt": "2026-10-25T19:11:13.387Z",
+      "photoAspect": 2.1658206429780034,
+      "viewport": {
+        "width": 374,
+        "height": 173
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "photoSha256": "23de53370f81ad72d26df4facad30a916a3f6eb45eb0b0da82aa17e05c10e4c2",
+    "candidatePose": {
+      "eye": [
+        31.159152761358047,
+        3.0203356378687762,
+        5.580152420871202
+      ],
+      "yaw": -2.0783078885657353,
+      "el": -0.05235987755982989,
+      "dist": 14.580686363786585,
+      "fovDeg": 46,
+      "rollDeg": 0
+    },
+    "notes": "Tilt-only adjustment lowers the Block A facade to the photographed roofline. Runtime eye, direction, lens and roll retained; original source camera preserved. Trees and small horizontal/model differences remain approximate.",
+    "review": {
+      "date": "2026-11-16",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "method": "Manual full-frame comparison; no numeric landmark accuracy claimed.",
+      "fixed": [
+        "eye",
+        "yaw",
+        "dist",
+        "fovDeg",
+        "rollDeg"
+      ],
+      "tiltBeforeDeg": 9.248716781844065,
+      "tiltAfterDeg": -3,
+      "coordinateFrame": "V33",
+      "registeredSourceXOffset": 2.6837090326446678,
+      "screenshot": "docs/qa/p_0518_0059-audit-candidate.jpg"
+    }
+  }
+}

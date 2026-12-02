@@ -1,0 +1,445 @@
+{
+  "date": "2026-11-16",
+  "pass": 5,
+  "method": "Camera-only source-corner trials against initialized V33 visible mesh bounds; mirrored photo projection. Candidate anchor pixels are visual estimates, not measured registration. Live whole-frame review required before installation.",
+  "photos": {
+    "oct26_storage_tank": {
+      "accepted": false,
+      "requiresLiveReview": true,
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "oct26_storage_tank",
+        "photoSha256": "54469f2a0845fdac8d42f2abe1933353b6066750ae4acf7ef6ff2612eed758e5",
+        "photoTitle": "Storage / workshop \u00b7 adjacent tank",
+        "eye": [
+          46.8465952360328,
+          1.5229196044460716,
+          7.212159258811493
+        ],
+        "yaw": -1.1219002500907642,
+        "el": -0.165324445148936,
+        "dist": 6.848539990392111,
+        "fovDeg": 78,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-28T14:17:53.278Z",
+        "updatedAt": "2026-10-28T15:36:57.473Z",
+        "photoAspect": 1.3333333333333333,
+        "viewport": {
+          "width": 1393,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "photoSha256": "54469f2a0845fdac8d42f2abe1933353b6066750ae4acf7ef6ff2612eed758e5",
+      "candidatePose": {
+        "eye": [
+          48.63542201808521,
+          1.418707961270093,
+          7.6809292783059675
+        ],
+        "yaw": -0.9038958126817113,
+        "el": 0.06396637374076683,
+        "fovDeg": 78,
+        "rollDeg": 0,
+        "dist": 6.848539990392111,
+        "geometryFrame": "V33"
+      },
+      "report": {
+        "pose": {
+          "eye": [
+            48.63542201808521,
+            1.418707961270093,
+            7.6809292783059675
+          ],
+          "yaw": -0.9038958126817113,
+          "el": 0.06396637374076683,
+          "fovDeg": 78,
+          "rollDeg": 0
+        },
+        "valid": true,
+        "before": {
+          "rms": 0.21137966994106278,
+          "mean": 0.1957769894997168,
+          "max": 0.33822155575699864,
+          "residuals": [
+            {
+              "error": 0.33822155575699864,
+              "projected": [
+                0.28825168117058897,
+                0.3989477322108773
+              ]
+            },
+            {
+              "error": 0.16958134020762655,
+              "projected": [
+                0.6842158120247537,
+                0.49997064148509673
+              ]
+            },
+            {
+              "error": 0.1380523165655171,
+              "projected": [
+                0.3009767036075955,
+                0.795125618043005
+              ]
+            },
+            {
+              "error": 0.2671289501845933,
+              "projected": [
+                0.31901853944224084,
+                0.43289831319854366
+              ]
+            },
+            {
+              "error": 0.14272565600946877,
+              "projected": [
+                0.6303531434749586,
+                0.47868739120881987
+              ]
+            },
+            {
+              "error": 0.11895211827409641,
+              "projected": [
+                0.640793404342549,
+                0.7733757758353519
+              ]
+            }
+          ]
+        },
+        "after": {
+          "rms": 0.04293152820187584,
+          "mean": 0.03527444965540629,
+          "max": 0.07921612361602293,
+          "residuals": [
+            {
+              "error": 0.025263223770256738,
+              "projected": [
+                0.21831518226760088,
+                0.09819911701918399
+              ]
+            },
+            {
+              "error": 0.004750609805749313,
+              "projected": [
+                0.6948798748836256,
+                0.33574790902563073
+              ]
+            },
+            {
+              "error": 0.04396004149454163,
+              "projected": [
+                0.27890675085255967,
+                0.6998494502554886
+              ]
+            },
+            {
+              "error": 0.013710205703854693,
+              "projected": [
+                0.26667924324127645,
+                0.17778987199142154
+              ]
+            },
+            {
+              "error": 0.07921612361602293,
+              "projected": [
+                0.7047280597092177,
+                0.2884568896459237
+              ]
+            },
+            {
+              "error": 0.04474649354201243,
+              "projected": [
+                0.6974999442088934,
+                0.6362584718741127
+              ]
+            }
+          ]
+        },
+        "improvement": 0.7968984992083388,
+        "robustLoss": 0.004741290600720358,
+        "iterations": 32,
+        "fitFov": false,
+        "fitRoll": false,
+        "outliers": [],
+        "warnings": [],
+        "improved": true,
+        "method": "Bounded camera-only robust landmark fit; a low residual is not survey accuracy."
+      },
+      "note": "Fixed-lens close storage. Storage wall/roof remains lower than source by roughly4% frame; tank and roof must be checked together, not isolated landmarks."
+    },
+    "oct26_storage_wide": {
+      "accepted": false,
+      "requiresLiveReview": true,
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "oct26_storage_wide",
+        "photoSha256": "13cdd4ce486790e658bc45a05c950b7e52c5a97d2dee5f44ed569df3bac8bbf7",
+        "photoTitle": "Block A and storage \u00b7 wide context",
+        "eye": [
+          43.18370903264467,
+          1.6000000000000003,
+          6.5
+        ],
+        "yaw": -1.5707963267948966,
+        "el": -0.12659212727997204,
+        "dist": 11.08873302050329,
+        "fovDeg": 77,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-28T14:18:00.201Z",
+        "updatedAt": "2026-10-28T15:37:14.700Z",
+        "photoAspect": 1.3333333333333333,
+        "viewport": {
+          "width": 1393,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "photoSha256": "13cdd4ce486790e658bc45a05c950b7e52c5a97d2dee5f44ed569df3bac8bbf7",
+      "candidatePose": {
+        "eye": [
+          47.4050553137353,
+          1.9248010070799793,
+          6.0054031927720395
+        ],
+        "yaw": -1.5996689362760577,
+        "el": -0.012858231872896475,
+        "fovDeg": 105.37016288817098,
+        "rollDeg": 0,
+        "dist": 11.08873302050329,
+        "geometryFrame": "V33"
+      },
+      "report": {
+        "pose": {
+          "eye": [
+            47.4050553137353,
+            1.9248010070799793,
+            6.0054031927720395
+          ],
+          "yaw": -1.5996689362760577,
+          "el": -0.012858231872896475,
+          "fovDeg": 105.37016288817098,
+          "rollDeg": 0
+        },
+        "valid": true,
+        "before": {
+          "rms": 0.07665285112541265,
+          "mean": 0.07158610497469677,
+          "max": 0.11981321489944106,
+          "residuals": [
+            {
+              "error": 0.07903392078947907,
+              "projected": [
+                0.39483514459621194,
+                0.38280011667310876
+              ]
+            },
+            {
+              "error": 0.06920800614245341,
+              "projected": [
+                0.3649047129270542,
+                0.6917434545973242
+              ]
+            },
+            {
+              "error": 0.11981321489944106,
+              "projected": [
+                0.4643511728284329,
+                0.47167187618165335
+              ]
+            },
+            {
+              "error": 0.09276783000237569,
+              "projected": [
+                0.7675925878560272,
+                0.4996876122024338
+              ]
+            },
+            {
+              "error": 0.028809256715811686,
+              "projected": [
+                0.48233369322892244,
+                0.6917434545973242
+              ]
+            },
+            {
+              "error": 0.06242933429801248,
+              "projected": [
+                0.6723474678505518,
+                0.5014062326642444
+              ]
+            },
+            {
+              "error": 0.049041171975303915,
+              "projected": [
+                0.6792314057772851,
+                0.6987326054474076
+              ]
+            }
+          ]
+        },
+        "after": {
+          "rms": 0.027810661575023765,
+          "mean": 0.025404672709487913,
+          "max": 0.046562473512221765,
+          "residuals": [
+            {
+              "error": 0.016215459029670354,
+              "projected": [
+                0.3560529483959884,
+                0.30285554195926967
+              ]
+            },
+            {
+              "error": 0.01856641107590333,
+              "projected": [
+                0.33781788853658934,
+                0.6462328372418842
+              ]
+            },
+            {
+              "error": 0.046562473512221765,
+              "projected": [
+                0.43804445991371493,
+                0.40735722475298775
+              ]
+            },
+            {
+              "error": 0.027634134035098245,
+              "projected": [
+                0.7943625303094202,
+                0.4372997668004349
+              ]
+            },
+            {
+              "error": 0.033970114741259404,
+              "projected": [
+                0.46173345117717696,
+                0.6480317444149692
+              ]
+            },
+            {
+              "error": 0.024933678785299833,
+              "projected": [
+                0.7068890649918188,
+                0.43309451632234436
+              ]
+            },
+            {
+              "error": 0.009950437786962486,
+              "projected": [
+                0.7087738645353494,
+                0.7024861476070018
+              ]
+            }
+          ]
+        },
+        "improvement": 0.6371868604140711,
+        "robustLoss": 0.002685482111042456,
+        "iterations": 8,
+        "fitFov": true,
+        "fitRoll": false,
+        "outliers": [],
+        "warnings": [],
+        "improved": true,
+        "method": "Bounded camera-only robust landmark fit; a low residual is not survey accuracy."
+      },
+      "note": "Wide standing camera ahead of foreground tree. Storage wall/roof remains lower than source by roughly4% frame; tank and roof must be checked together, not isolated landmarks."
+    },
+    "oct26_office_tank": {
+      "accepted": false,
+      "originalRecord": {
+        "geometryFrame": "V33",
+        "photoKey": "oct26_office_tank",
+        "photoSha256": "ebd03b483ac24446e65895051df0b70318aa29f205d61a437194a1ab97347c98",
+        "photoTitle": "Block A office \u00b7 garden-side tank",
+        "eye": [
+          49.39866275325325,
+          1.9746765725248854,
+          38.46685921901678
+        ],
+        "yaw": -1.5825970114513321,
+        "el": -0.2733716974489567,
+        "dist": 6.0201744160779915,
+        "fovDeg": 96,
+        "rollDeg": 0,
+        "notes": "",
+        "createdAt": "2026-10-28T14:17:07.662Z",
+        "updatedAt": "2026-10-28T15:36:17.175Z",
+        "photoAspect": 0.75,
+        "viewport": {
+          "width": 784,
+          "height": 1045
+        },
+        "viewState": {
+          "roof": true,
+          "roofA": true,
+          "roofB": true,
+          "roofNew": true,
+          "trees": true,
+          "photo": true,
+          "furniture": true,
+          "tanks": true,
+          "section": {
+            "enabled": false,
+            "axis": "y",
+            "value": 2.4,
+            "reverse": false,
+            "includeSite": false
+          }
+        }
+      },
+      "photoSha256": "ebd03b483ac24446e65895051df0b70318aa29f205d61a437194a1ab97347c98",
+      "rejectedTrial": {
+        "eye": [
+          50.79932313184212,
+          1.124270328502702,
+          37.273271503326455
+        ],
+        "yaw": -1.7819423919143493,
+        "el": -0.3338283826822823,
+        "fovDeg": 107.2993586505466,
+        "rollDeg": 0
+      },
+      "reason": "First trial used older hidden V9 office window/pier anchors. Live photo showed improved roof corner but incorrect roof slope/post perspective. Do not install. Visible V11 return is x52.5337,z37.312 withtop4.30175; V12windowfrontx55.9137,top2.38. Levelroofandpost/tankperspectivecannotallmatchwithtrialcamera; needs geometry review."
+    }
+  },
+  "liveReview": {
+    "office": "Rejected: near corner improves but roof slope and post perspective worsen.",
+    "storage_tank": "Rejected: source roof/tank scale cannot both match whole frame.",
+    "storage_wide": "Rejected: removes foreground tree but tank remains too large relative to storage."
+  }
+}

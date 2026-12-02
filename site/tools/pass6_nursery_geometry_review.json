@@ -1,0 +1,246 @@
+{
+  "purpose": "Camera-first threshold correction, retaining actual modeled hinges and open-door swings. nursery78 now independently accepted after live whole-frame and actual triangle-clearance checks; Baby Class remains unvalidated.",
+  "date": "2026-11-16",
+  "geometryModules": [
+    "hope-photo-building-details.js",
+    "hope-photo-exterior-bands.js",
+    "hope-photo-teacher-repair.js",
+    "hope-photo-a-veranda-repair.js",
+    "hope-photo-storage-bands.js",
+    "hope-photo-passage-ground.js",
+    "hope-photo-roof-details.js",
+    "hope-photo-kitchen-repair.js",
+    "hope-photo-primary-cabinets.js",
+    "hope-photo-room-cables.js",
+    "hope-photo-garden-lettuce.js",
+    "hope-photo-landscape.js",
+    "hope-photo-garden-context.js",
+    "hope-photo-teacher-furniture.js",
+    "hope-photo-middle-class.js",
+    "hope-photo-door-evidence.js"
+  ],
+  "cameraFrame": "V33",
+  "nursery78": {
+    "photoSha256": "7b4fd48408d60ef045962cd1c52db561d1d8301ca8c2d2f62ddd4fc9c5eda52e",
+    "originalRecord": {
+      "photoKey": "nursery78",
+      "photoSha256": "7b4fd48408d60ef045962cd1c52db561d1d8301ca8c2d2f62ddd4fc9c5eda52e",
+      "photoTitle": "Nursery classroom \u00b7 doorway view",
+      "eye": [
+        50.11786648540949,
+        1.1708858584928847,
+        32.92537889729656
+      ],
+      "yaw": -0.951204442336909,
+      "el": -0.025668064779475194,
+      "dist": 16.719658030041373,
+      "fovDeg": 70,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-23T08:01:18.240Z",
+      "updatedAt": "2026-10-23T08:02:20.236Z",
+      "photoAspect": 2.1658206429780034,
+      "viewport": {
+        "width": 2058,
+        "height": 950
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": false,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "candidatePose": {
+      "geometryFrame": "V33",
+      "eye": [
+        52.76,
+        1.55,
+        24.32
+      ],
+      "yaw": -0.8768285721671174,
+      "el": -0.058942821889293374,
+      "dist": 16.719658030041373,
+      "fovDeg": 57.54154294772794,
+      "rollDeg": 0
+    },
+    "review": {
+      "date": "2026-11-16",
+      "quality": "good",
+      "cameraOnly": true,
+      "browserChecked": true,
+      "independentVisualReview": true,
+      "screenshot": "docs/qa/nursery78-balanced-pass6-trial.jpg",
+      "basis": [
+        "Prominent blue glazed leaf and bars now frame left as photographed",
+        "Main board at right and rear W-W-D arrangement retain useful full-frame match",
+        "Roof direction and corner remain consistent",
+        "Eye is outside the pane, grille, door reveals and masonry according to actual final-module triangles"
+      ],
+      "limits": [
+        "Door bars are heavier and exact furniture/window proportions differ from the photo.",
+        "Room bay registration and hardware remain photo-informed estimates; no new surveyed dimensions or hinge handing inferred."
+      ]
+    },
+    "door": "A-front-1",
+    "doorLeafBounds": [
+      52.48588562011719,
+      0.12999999523162842,
+      24.20305824279785,
+      53.58772277832031,
+      2.3765156269073486,
+      24.371976852416992
+    ],
+    "rayChecks": {
+      "targets": {
+        "boardNear": [
+          57.9,
+          1.7,
+          17.434
+        ],
+        "boardFar": [
+          54.1,
+          1.7,
+          17.434
+        ],
+        "windowNear": [
+          58.7387,
+          1.7,
+          23.23
+        ],
+        "windowFar": [
+          58.7387,
+          1.7,
+          20.31
+        ]
+      },
+      "eye524_z2474": "Far board ray hits actual open blue leaf and reveal.",
+      "eye524_z24205": "All four subject rays hit actual EX-Awall.",
+      "eye5276_z24205": "All four subject rays clear tested main wall/open-leaf/reveal/frame triangles.",
+      "scope": "Full main script and all sixteen deferred photo modules initialized. Checks include visible/renderable extracted main wall and door/reveal/frame meshes; not a pixel or full-scene visibility proof."
+    },
+    "reviewed": true,
+    "notes": "Reviewed through the existing open A2 front entrance. The camera stays clear of the leaf and wall while the blue glazed bars frame the left, with the rear W-W-D wall and board visible at right. Existing door handing and geometry are retained; exact pane, window, board and furniture proportions remain approximate. Original source camera is preserved.",
+    "clearance": {
+      "eye": [
+        52.76,
+        1.55,
+        24.32
+      ],
+      "closestVisibleDoorOrWallTriangles": [
+        {
+          "id": "EX-A-V21-FRONT-DOOR-1-WALL-OPEN-UPPER-GLAZING",
+          "distance": 0.05723805303658118,
+          "nearest": [
+            52.76598309378083,
+            1.55,
+            24.26307551226205
+          ]
+        },
+        {
+          "id": "EX-A-V21-FRONT-DOOR-1-WALL-OPEN-BLUE-LEAF",
+          "distance": 0.08589337151421254,
+          "nearest": [
+            52.81517028808594,
+            1.55,
+            24.254167556762695
+          ]
+        },
+        {
+          "id": "EX-A-V21-FRONT-DOOR-1-MINT-REVEALS",
+          "distance": 0.12894305125843886,
+          "nearest": [
+            52.72870635986328,
+            1.5500000000000003,
+            24.19491195678711
+          ]
+        },
+        {
+          "id": "EX-Awall",
+          "distance": 0.25856467663347255,
+          "nearest": [
+            52.53370666503906,
+            1.55,
+            24.19491195678711
+          ]
+        }
+      ]
+    },
+    "clearanceMethod": "Euclidean nearest-point distance to actual rendered front-door, glazing, reveal and EX-Awall triangles after all sixteen deployed photo-geometry modules. Glass is included. Camera min distance to pane=57.24mm, grille=85.89mm; not in either surface/volume."
+  },
+  "oct26_a_baby": {
+    "photoSha256": "f98e3ac3a0bd525588a770430ba325a3b795cda5b019427a0faac51bd8bc3a5e",
+    "originalRecord": {
+      "geometryFrame": "V33",
+      "photoKey": "oct26_a_baby",
+      "photoSha256": "f98e3ac3a0bd525588a770430ba325a3b795cda5b019427a0faac51bd8bc3a5e",
+      "photoTitle": "Block A \u00b7 Baby Class",
+      "eye": [
+        53.37990868183146,
+        1.4467022084350107,
+        16.430989750730575
+      ],
+      "yaw": -0.6424851157202589,
+      "el": 0.07129067455050518,
+      "dist": 8.523189800776766,
+      "fovDeg": 82,
+      "rollDeg": 0,
+      "notes": "",
+      "createdAt": "2026-10-28T15:33:35.932Z",
+      "updatedAt": "2026-10-29T06:13:15.226Z",
+      "photoAspect": 1.3333333333333333,
+      "viewport": {
+        "width": 1393,
+        "height": 1045
+      },
+      "viewState": {
+        "roof": true,
+        "roofA": true,
+        "roofB": true,
+        "roofNew": true,
+        "trees": true,
+        "photo": true,
+        "furniture": true,
+        "tanks": true,
+        "section": {
+          "enabled": false,
+          "axis": "y",
+          "value": 2.4,
+          "reverse": false,
+          "includeSite": false
+        }
+      }
+    },
+    "candidatePose": {
+      "eye": [
+        52.76,
+        1.4467022084350107,
+        16.35
+      ],
+      "yaw": -0.6424851157202589,
+      "el": -0.2617993877991494,
+      "dist": 8.523189800776766,
+      "fovDeg": 82,
+      "rollDeg": 0,
+      "geometryFrame": "V33"
+    },
+    "door": "A-front-2",
+    "review": {
+      "quality": "needs_work",
+      "browserChecked": false,
+      "reason": "Untested camera at low-Z side of opened A1 leaf. Upward tilt follows roof-heavy source framing. Exact doorway hardware remains approximate."
+    },
+    "liveReview": "Unaccepted: opening/leaf framing and large rooflight arrangement still differ. Previous suggested camera restored; no promotion."
+  }
+}
