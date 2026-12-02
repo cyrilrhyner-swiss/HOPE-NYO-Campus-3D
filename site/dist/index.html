@@ -739,7 +739,7 @@ const existingCatchments=[
  {id:'existing-A-veranda',name:'Block A veranda → RT-02',area:28.5*2.46,intendedTank:'RT02',points:[[52.3,2.9,37.5],[52.3,2.56,5],[50.78,2.54,3.7],[50.78,1.73,3.7]]},
  {id:'existing-B-main',name:'Block B roof → RT-01',area:6.85*28.5,intendedTank:'RT01',points:[[14.8,3.1,36.5],[14.8,2.78,8],[18.14,2.73,3.68],[18.14,1.73,3.68]]},
  {id:'existing-former-kitchen',name:'Former kitchen / storage → RT-02',area:6.86*5.14,intendedTank:'RT02',points:[[59.39,2.84,1.28],[52.18,2.82,1.28],[50.78,2.78,3.7],[50.78,1.73,3.7]]}
-].map(r=>{const drawingAbsent=['existing-A-main-RT01','existing-A-main-RT03','existing-A-veranda','existing-B-main'].includes(r.id);return {...r,kind:'existing',connected:false,modelledConnection:!drawingAbsent,drawingAbsent,status:'user assigned · unverified',note:drawingAbsent?'Catchment allocation is assumed; no pipe connection is drawn or verified.':'Catchment allocation supplied by user. Roof plan areas and pipe routing are approximate; inlets, slopes and clearances require field verification.'};});
+].map(r=>{const drawingAbsent=['existing-A-main-RT01','existing-A-main-RT03','existing-A-veranda','existing-B-main','existing-former-kitchen'].includes(r.id);return {...r,kind:'existing',connected:false,modelledConnection:!drawingAbsent,drawingAbsent,status:'user assigned · unverified',note:drawingAbsent?'Catchment allocation is assumed. Flow follows the existing visible collectors where modelled; complete connections are not verified.':'Catchment allocation supplied by user. Roof plan areas and pipe routing are approximate; inlets, slopes and clearances require field verification.'};});
 for(const routes of [a,b])routes.push(...existingCatchments.map(r=>({...r})));
 const model={blockAMainShare:60,variants:{A:{name:'A · preferred concept',routes:a},B:{name:'B · split roof concept',routes:b}},tanks,issues:[
  'The rendered tank tops are around +1.73 m; the supplied +2.25 m / +2.55 m are from a different unverified model. Do not combine elevations as a survey.',
@@ -826,8 +826,8 @@ function addPhysicalFlows(paths){
   if(length<.08)continue;
   const markers=Math.min(6,Math.max(2,Math.ceil(length/2.4)));
   for(let n=0;n<markers;n++){
-   const start=points[0],mesh=add('PHYSICAL-'+source.id+'-FLOW-'+n,[start,[start[0]+.03,start[1],start[2]]],Math.min(.038,(Number(source.radius)||.063)*.48),'#8de6f3',{variant:'both',route:source.id,kind:'flow',physical:true});
-   water.push({mesh,route,phase:n/markers,physical:true});count++;
+   const start=points[0],radius=(Number(source.radius)||.063)+.004,mesh=add('PHYSICAL-'+source.id+'-FLOW-'+n,[start,[start[0]+.03,start[1],start[2]]],radius,'#8de6f3',{variant:'both',route:source.id,kind:'flow',physical:true,sourceMesh:source.sourceMesh||source.id});
+   water.push({mesh,route,phase:n/markers,physical:true,radius});count++;
   }
  }
  physicalFlowCount+=count;sync();return count;
@@ -903,8 +903,10 @@ function tick(now){if(!api||!visible||!animate)return;
   // The first segment is an open gutter: sit above its invert. At all other
   // segments keep the capsule centred so it remains visible on vertical pipes.
   if(!item.physical&&distance<=lengths[0]){a[1]+=.055;b[1]+=.055;}
-  if(item.physical){a[1]+=.055;b[1]+=.055;}
-  const raw=new Float32Array(api.v17TubeRaw([a,b],item.physical ? .034 : .055,10));o.raw=raw;o.n=raw.length/6;delete o.v8Bounds;delete o.pickBounds;
+  // A short surface pulse follows the actual tube centreline, including elbows.
+  // Never offset it in world Y: that creates a second pipe on sloping spans.
+  const pulse=[a];if(item.physical){let along=0;for(let i=0;i<lengths.length;i++){along+=lengths[i];if(along>distance&&along<distance+.35)pulse.push(path[i+1]);}}pulse.push(b);
+  const raw=new Float32Array(api.v17TubeRaw(pulse,item.physical?item.radius:.055,10));o.raw=raw;o.n=raw.length/6;delete o.v8Bounds;delete o.pickBounds;
   if(api.gl&&o.buf){api.gl.bindBuffer(api.gl.ARRAY_BUFFER,o.buf);api.gl.bufferData(api.gl.ARRAY_BUFFER,raw,api.gl.DYNAMIC_DRAW);}
  }
  for(const item of roofWater){
@@ -1043,7 +1045,7 @@ function init(api){
   <p class="simMobileQuick rain-note" data-rain-total>Scenario storage ${num(['RT01','RT02','RT03'].reduce((n,id)=>n+window.HopeRainModel.storageResult(id,rain,progress,variant).stored,0),0)} l · excess ${num(['RT01','RT02','RT03'].reduce((n,id)=>n+window.HopeRainModel.storageResult(id,rain,progress,variant).excess,0),0)} l</p>
   <p class="simMobileQuick rain-note" data-rain-week-summary></p>
   <div class="rain-row simPlayback"><button data-act="pause" ${active?'':'disabled'}>${paused?'Resume':'Pause'}</button><button data-act="replay" ${rain?'':'disabled'}>Replay</button><button data-rain="0" ${rain?'':'disabled'}>Stop</button></div>
-  <p class="rain-note">18 s preview · illustrative flow.</p>
+  <p class="rain-note">18 s preview · illustrative flow. Drag or pinch to explore.</p><button type="button" data-act="focus">View new building</button>
   <div class="rain-row"><button data-act="visible" aria-pressed="${visible}">${visible?'Pipes on':'Pipes off'}</button><button data-act="variantA" aria-pressed="${variant==='A'}">A · Main roof → RT-02</button><button data-act="variantB" aria-pressed="${variant==='B'}">B · Split roof</button></div>
   <details id="hopeRainStorage"><summary>Potential tank storage · scenario inputs</summary><p class="rain-note">Assumed connections · not measured tank readings. Defaults: RT01 5,000 l; RT02 / RT03 3,000 l, founder estimate November 2026. Earlier geometry estimates were 7,400 / 8,900 / 8,900 l. Check tank labels and inlet levels on site.</p>${storageInputs}<div class="rain-storage-row"><label>Runoff fraction<input type="number" min="0" max="1" step="0.05" data-rain-storage="runoff" value="${storage.runoff}"></label><label>Event duration (h)<input type="number" min="0.1" max="168" step="0.5" data-rain-storage="hours" value="${storage.hours}"></label><label>Total use (l/day)<input type="number" min="0" max="150000" step="50" data-rain-storage="dailyUse" value="${storage.dailyUse}"></label></div><table><thead><tr><th>Tank</th><th>Assigned area / capacity</th><th>Potential result</th></tr></thead><tbody>${tankRows}</tbody></table><p class="rain-note">Storm preview: constant rainfall and the daily use assigned to each tank. Editing total use redistributes it equally; per-tank fields then allow a different split. Excess means water above assumed capacity, not a verified overflow route. Existing roof connections and catchment areas remain unverified.</p><h3>Rainy and dry days</h3><p class="rain-note">Separate seven-day scenario, starting from the selected initial tank levels. The storm preview above is not added again. Enter example rainfall, not measured weather.</p><div class="rain-row"><button type="button" data-rain-days-preset="rain-dry">20 mm rain, then 6 dry days</button><button type="button" data-rain-days-preset="dry">7 dry days</button></div><div class="rain-day-grid">${storage.rainDays.map((mm,i)=>`<label>Day ${i+1} (mm)<input type="number" min="0" max="250" step="1" data-rain-day="${i}" value="${mm}"></label>`).join('')}</div><p class="rain-note">Daily order: capture rain up to capacity, lose excess, then supply that tank’s daily use. No transfer between tanks. Days left assumes no further rain and unchanged demand.</p><div data-rain-week-results></div><button type="button" data-act="storage-defaults">Restore founder estimates</button></details>
   <details id="hopeRainPipes"><summary>Pipes and elevation profile</summary><p class="rain-warn">Levels and connections unverified.</p><p class="rain-note">A: Main roof → RT-02; Veranda → RT-01. B: main roof split; veranda destination undecided.</p>
@@ -1056,8 +1058,8 @@ function init(api){
  }
  panel.addEventListener('input',e=>{const t=e.target;if(t.dataset.rainCapacity)window.HopeRainModel.configureStorage({capacities:{[t.dataset.rainCapacity]:t.value}});else if(t.dataset.rainInitial)window.HopeRainModel.configureStorage({initial:{[t.dataset.rainInitial]:t.value}});else if(t.dataset.rainDemand)window.HopeRainModel.configureStorage({dailyByTank:{[t.dataset.rainDemand]:t.value}});else if(t.dataset.rainDay!==undefined){const days=window.HopeRainModel.getStorage().rainDays;days[Number(t.dataset.rainDay)]=Number(t.value);window.HopeRainModel.configureStorage({rainDays:days});}else if(t.dataset.rainStorage)window.HopeRainModel.configureStorage({[t.dataset.rainStorage]:t.value});else return;window.HopeRainUI.updateProgress?.(api.getProgress?.()||0);});
  panel.addEventListener('change',e=>{const t=e.target;if(t.hasAttribute('data-rain-split'))window.HopeRainModel.setExistingSplit(t.value);else if(t.dataset.rainCapacity)window.HopeRainModel.configureStorage({capacities:{[t.dataset.rainCapacity]:t.value}});else if(t.dataset.rainInitial)window.HopeRainModel.configureStorage({initial:{[t.dataset.rainInitial]:t.value}});else if(t.dataset.rainDemand)window.HopeRainModel.configureStorage({dailyByTank:{[t.dataset.rainDemand]:t.value}});else if(t.dataset.rainDay!==undefined){const days=window.HopeRainModel.getStorage().rainDays;days[Number(t.dataset.rainDay)]=Number(t.value);window.HopeRainModel.configureStorage({rainDays:days});}else if(t.dataset.rainStorage)window.HopeRainModel.configureStorage({[t.dataset.rainStorage]:t.value});else return;const keep=!!panel.querySelector('#hopeRainStorage')?.open;render();if(keep)panel.querySelector('#hopeRainStorage').open=true;});
- panel.addEventListener('click',e=>{const el=e.target.closest('button');if(!el)return;if(el.dataset.rainDaysPreset){window.HopeRainModel.configureStorage({rainDays:el.dataset.rainDaysPreset==='rain-dry'?[20,0,0,0,0,0,0]:[0,0,0,0,0,0,0]});render();panel.querySelector('#hopeRainStorage').open=true;return;}if(el.dataset.act==='close'){panel.hidden=true;return;}if(el.dataset.act==='storage-defaults'){window.HopeRainModel.configureStorage({capacities:{RT01:5000,RT02:3000,RT03:3000},initial:{RT01:0,RT02:0,RT03:0},runoff:.8,hours:1,dailyUse:0,rainDays:[0,0,0,0,0,0,0]});render();panel.querySelector('#hopeRainStorage').open=true;return;}if(el.dataset.act==='visible'){updateVisible(!visible);render();return;}if(el.dataset.act==='variantA'||el.dataset.act==='variantB'){variant=el.dataset.act.endsWith('A')?'A':'B';selected=null;api.setVariant(variant);render();return;}if(el.dataset.route){selected=el.dataset.route;api.selectRoute?.(selected);render();panel.querySelector('#hopeRainPipes').open=true;return;}if(el.dataset.act==='pause'){api.setPaused?.(!api.getPaused?.());render();return;}if(el.dataset.act==='replay'){api.setRain?.(rain);render();return;}if(el.dataset.rain!==undefined){rain=Number(el.dataset.rain);if(rain&&!visible)updateVisible(true);api.setRain?.(rain);render();}});
- button.addEventListener('click',()=>{if(panel.hidden){const light=document.getElementById('hopeLightPanel');if(light)light.hidden=true;document.getElementById('hopeLightButton')?.setAttribute('aria-expanded','false');panel.hidden=false;if(!visible)updateVisible(true);render();}else panel.hidden=true;});
+ panel.addEventListener('click',e=>{const el=e.target.closest('button');if(!el)return;if(el.dataset.rainDaysPreset){window.HopeRainModel.configureStorage({rainDays:el.dataset.rainDaysPreset==='rain-dry'?[20,0,0,0,0,0,0]:[0,0,0,0,0,0,0]});render();panel.querySelector('#hopeRainStorage').open=true;return;}if(el.dataset.act==='close'){panel.hidden=true;api.cancelFocus?.();return;}if(el.dataset.act==='focus'){api.focusNewBuilding?.();return;}if(el.dataset.act==='storage-defaults'){window.HopeRainModel.configureStorage({capacities:{RT01:5000,RT02:3000,RT03:3000},initial:{RT01:0,RT02:0,RT03:0},runoff:.8,hours:1,dailyUse:0,rainDays:[0,0,0,0,0,0,0]});render();panel.querySelector('#hopeRainStorage').open=true;return;}if(el.dataset.act==='visible'){updateVisible(!visible);render();return;}if(el.dataset.act==='variantA'||el.dataset.act==='variantB'){variant=el.dataset.act.endsWith('A')?'A':'B';selected=null;api.setVariant(variant);render();return;}if(el.dataset.route){selected=el.dataset.route;api.selectRoute?.(selected);render();panel.querySelector('#hopeRainPipes').open=true;return;}if(el.dataset.act==='pause'){api.setPaused?.(!api.getPaused?.());render();return;}if(el.dataset.act==='replay'){api.setRain?.(rain);render();return;}if(el.dataset.rain!==undefined){rain=Number(el.dataset.rain);if(rain&&!visible)updateVisible(true);api.setRain?.(rain);render();}});
+ button.addEventListener('click',()=>{if(panel.hidden){const light=document.getElementById('hopeLightPanel');if(light&&!light.hidden)window.hopeVisualLight?.leave?.();if(light)light.hidden=true;document.getElementById('hopeLightButton')?.setAttribute('aria-expanded','false');panel.hidden=false;if(!visible)updateVisible(true);render();api.focusNewBuilding?.();}else{panel.hidden=true;api.cancelFocus?.();}});
  window.HopeRainUI.updateProgress=p=>{
   p=Math.max(0,Math.min(1,Number(p)||0));const status=panel.querySelector('#hopeRainProgress');
   if(status)status.textContent=rain?(api.getPaused?.()?'Paused · ':p>=1?'Complete · ':'')+Math.round(p*100)+'% of event':'Choose a rainfall amount to start';const bar=panel.querySelector('#hopeRainBar');if(bar)bar.value=p;
@@ -1675,11 +1677,20 @@ if(gl){
  uShadow=gl.getUniformLocation(program,'uShadow');uShadowOn=gl.getUniformLocation(program,'uShadowOn');uShadowTexel=gl.getUniformLocation(program,'uShadowTexel');uFootprints=gl.getUniformLocation(program,'uFootprints[0]');uFootprintCount=gl.getUniformLocation(program,'uFootprintCount');
 }
 const shadowState={program:null,fbo:null,texture:null,depth:null,size:0,key:'',matrix:null,failed:false};
+let hopeCpuShadow=null;
+function hopeSunShadowCasters(visible){return visible.filter(o=>!o.v9Decal&&o.cat!=='terrain'&&o.cat!=='landscape'&&!/floor|slab|ground/i.test(o.id)&&(o.alpha||1)>=.65&&materialFor(o)!==8&&!o.hopeLightSpill&&!o.hopeFixture);}
+function hopeCpuSunShadows(visible){
+ const solar=hopeSunRenderState();if(!solar||solar.shadows===false||solar.altitude<=.3||!window.HopeSunShadowFallback){hopeCpuShadow=null;renderStats.shadowMap=false;return null;}
+ const casters=hopeSunShadowCasters(visible),key=JSON.stringify(section)+':'+(window.hopeConstructionTimeline?.getShadowKey?.()||'');
+ const clipped=section.enabled||!!window.hopeConstructionTimeline?.get?.().open;
+ hopeCpuShadow=window.HopeSunShadowFallback.build({meshes:casters,matrix:v24LightMatrix(),size:renderQuality==='low'?384:512,key,clip:clipped?(points,o)=>(hopeConstructionClipHeight(o)!==null||(section.enabled&&sectionApplies(o)))?cutPolyWorld(points,hopeConstructionClipHeight(o)):points:undefined});
+ renderStats.shadowMap=hopeCpuShadow.fragments>0;return hopeCpuShadow;
+}
 window.hopeSunRender={
  invalidate(){shadowState.key='';redrawNow();v8Wake();},
- get(){const s=hopeSunRenderState(),available=!!gl&&renderQuality!=='low'&&fragmentPrecision==='highp'&&!shadowState.failed;
+ get(){const s=hopeSunRenderState(),available=gl?fragmentPrecision==='highp'&&!shadowState.failed:!!window.HopeSunShadowFallback;
   return {backend:renderStats.backend,quality:renderQuality,shadowsAvailable:available,shadowsActive:available&&!!renderStats.shadowMap&&(!s||s.shadows!==false&&s.altitude>.3),daylightFactor:hopeSolarDaylight(),
-   direction:[...v24KeyLight()],status:!gl?'Shadows require WebGL':renderQuality==='low'?'Shadows: choose Balanced or High':shadowState.failed?'Shadows unavailable':'Shadows active'};}
+   direction:[...v24KeyLight()],status:!available?'Shadows unavailable':!s?'Choose Play or a time to show solar shadows':s.shadows===false?'Shadows off':s.altitude<=.3?'Sun below the horizon':!gl?'Solar shadows · efficient software preview':renderQuality==='low'?'Solar shadows · low-power preview':'Solar shadows active'};}
 };
 
 // Original photograph sampling. Registration is illustrative; photographs remain unchanged.
@@ -3873,6 +3884,7 @@ function cpuColor(o,nx,ny,nz,x,y,z){
  if(intensity!==null&&hopeLampOutput()>0&&(o.hopeFixture||/(?:V49-[AB][123]-PENDANT-\d+-LAMP|R60-TWELVE-ILLUSTRATIVE-PENDANTS|V52-B-TEACHER-BARE-BULB)/.test(o.id))){const glow=Math.min(1,hopeLampOutput()),warm=[255,237,184];return 'rgb('+col.map((c,j)=>Math.round(c*255*s*day*(1-glow)+warm[j]*glow)).join(',')+')';}
  const warm=[1,.83,.61],rgb=col.map((v,i)=>Math.min(255,v*255*(s*day+(intensity||0)*.60*warm[i]))),power=hopeWindowPower(o);
  if(power>0){const blend=(.18+.58*(1-(solar?solar.daylight:hopeSceneDaylight)))*Math.min(1,power),glow=[255,201,117];for(let i=0;i<3;i++)rgb[i]=rgb[i]*(1-blend)+glow[i]*blend;}
+ if(hopeCpuShadow&&!window.HopeCpuDepth&&!o.hopeFixture){const shade=hopeCpuShadow.sample(x,y,z);for(let i=0;i<3;i++)rgb[i]*=shade;}
  return 'rgb('+rgb.map(Math.round).join(',')+')';
 }
 
@@ -3929,6 +3941,7 @@ function drawCpu(){
  const ratio=Math.min(renderPresets[renderQuality].dpr,1,devicePixelRatio||1,Math.sqrt(600000/Math.max(1,canvas.clientWidth*canvas.clientHeight)))*(renderQuality==='low'?.75:1),w=Math.max(1,Math.floor(canvas.clientWidth*ratio)),h=Math.max(1,Math.floor(canvas.clientHeight*ratio));
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
  cameraMatrix();hopeCpuEye=navEyeFromOrbit();const ctx=ctx2d;ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,screenW,screenH);v25DrawCpuSky(ctx);
+ const visible=meshes.filter(canRender);hopeCpuSunShadows(visible);
  const faces=[],hasDepthRenderer=!!window.HopeCpuDepth,a1Depth=!hasDepthRenderer&&hopeCpuA1DepthPlane(hopeCpuEye),roofDepth=!hasDepthRenderer&&hopeCpuClassroomRoofProfile(hopeCpuEye),roofCoord=roofDepth?v=>roofDepth.y0+(v[0]-roofDepth.x0)*roofDepth.slope-v[1]:null;
  for(const o of meshes){
   if(!canRender(o)||(!hasDepthRenderer&&hopeCpuCullClassroomRoof(o,hopeCpuEye)))continue;
@@ -3960,7 +3973,7 @@ function drawCpu(){
   }
  }
  faces.sort((a,b)=>(a1Depth||roofDepth?a[14]-b[14]:0)||b[0]-a[0]);
- const depthRenderer=window.HopeCpuDepth,depthState=depthRenderer?depthRenderer.render(ctx,w,h,screenW,screenH,faces,hopeSurfaceAlpha,cpuColor,{inverseVP:inverse4(vp),material:materialFor,near:.12,far:360}):null;
+ const depthRenderer=window.HopeCpuDepth,depthState=depthRenderer?depthRenderer.render(ctx,w,h,screenW,screenH,faces,hopeSurfaceAlpha,cpuColor,{inverseVP:inverse4(vp),material:materialFor,near:.12,far:360,shadow:hopeCpuShadow}):null;
  if(!depthState)for(let f of faces){let o=f[7],alpha=hopeSurfaceAlpha(o,true);
   ctx.globalAlpha=alpha;ctx.fillStyle=cpuColor(o,f[8],f[9],f[10],f[11],f[12],f[13]);ctx.beginPath();ctx.moveTo(f[1],f[2]);ctx.lineTo(f[3],f[4]);ctx.lineTo(f[5],f[6]);ctx.closePath();ctx.fill();if(o.id.includes("-PULT-MAIN")||o.id.includes("-ROOF-SOFFIT")){ctx.lineWidth=0.9;ctx.strokeStyle=ctx.fillStyle;ctx.stroke()}
  }
@@ -3998,7 +4011,7 @@ function v8ShadowTarget(size){
 function v8UpdateShadows(visible){
  const solar=hopeSunRenderState();
  if(solar&&(solar.shadows===false||solar.altitude<=.3)){renderStats.shadowMap=false;return false;}
- const size=renderPresets[renderQuality].shadow;
+ const size=solar&&solar.shadows!==false?Math.max(512,renderPresets[renderQuality].shadow):renderPresets[renderQuality].shadow;
  if(!v8ShadowTarget(size)){renderStats.shadowMap=false;return false;}
  const sunKey=solar?[solar.altitude,solar.azimuth,solar.northOffset].map(v=>v.toFixed(4)).join(','):'preset:'+v24LightingMode;
  const key=visible.map(o=>o.id).join('|')+JSON.stringify(section)+':'+size+':'+sunKey+':'+(window.hopeConstructionTimeline?.getShadowKey?.()||'');
@@ -4216,7 +4229,7 @@ window.hopeSimulationView={
   stopV8Tour();nav.keys.clear();nav.velocity=[0,0,0];nav.vertical=0;resetStick();resetLookStick();resetWalkJump();setNavigationMode('orbit');cam=pose;dest=null;savedOrbit=null;v50PointerMode='orbit';window.hopeViewTools?.setMode('orbit');setActiveView('');v15LensFov=46;v15LensRoll=0;v21StandardPresetActive=false;updateNavReadout(true);redrawNow();v8Wake();
  },
  // V122: target framing includes the roof and veranda envelope without changing layers.
- focusTarget(target){
+ focusTarget(target,options={}){
   if(!['all','new','A','B','other'].includes(target))return false;
   const existing=window.hopeEvacuationScene?.existingData?.()||[],proposal=window.hopeR28Proposal?.getData?.()||{},proposed=[...(proposal.rooms||[]),proposal.bounds,proposal.roof,proposal.veranda].filter(Array.isArray),campus=target==='all'||target==='other';
   const boxes=campus?[...existing.map(r=>r.bounds),...proposed,...(window.hopeEvacuationScene?.extraGroups?.()||[]).map(r=>[r.x0,r.z0,r.x1,r.z1])]:target==='new'?proposed:existing.filter(r=>r.block===target).map(r=>r.bounds);
@@ -4228,9 +4241,9 @@ window.hopeSimulationView={
   const yaw=campus?-2.35:target==='new'?-2.31:-.5,el=campus?.86:1.08,center=[(x0+x1)/2,1.5,(z0+z1)/2],w=canvas.clientWidth||window.innerWidth||1200,h=canvas.clientHeight||window.innerHeight||800,aspect=Math.max(.2,w/h),canvasBox=canvas.getBoundingClientRect(),scaleX=w/(canvasBox.width||w),scaleY=h/(canvasBox.height||h);
   let pane={left:12,top:12,right:w-12,bottom:h-12};
   const mobile=(window.innerWidth||w)<=700||((window.innerWidth||w)<=1000&&(window.innerHeight||h)<=500),relative=node=>{const b=node.getBoundingClientRect();return {left:(b.left-canvasBox.left)*scaleX,top:(b.top-canvasBox.top)*scaleY,right:(b.right-canvasBox.left)*scaleX,bottom:(b.bottom-canvasBox.top)*scaleY};};
-  if(mobile){
+  if(mobile||options.panelId){
    const caption=document.getElementById('hopeSimSceneCaption');if(caption&&!caption.hidden){const b=relative(caption);if(b.bottom>0&&b.top<h*.4&&b.bottom<h*.5)pane.top=Math.max(pane.top,b.bottom+8);}
-   const panel=document.getElementById('hopeLightPanel');if(panel&&!panel.hidden&&!panel.classList.contains('simMobileMinimized')){const b=relative(panel);if(b.right>pane.left&&b.left<pane.right&&b.bottom>pane.top&&b.top<pane.bottom){const options=[{...pane,right:Math.min(pane.right,b.left-10)},{...pane,left:Math.max(pane.left,b.right+10)},{...pane,bottom:Math.min(pane.bottom,b.top-10)},{...pane,top:Math.max(pane.top,b.bottom+10)}].filter(p=>p.right-p.left>=100&&p.bottom-p.top>=90).sort((a,b)=>(b.right-b.left)*(b.bottom-b.top)-(a.right-a.left)*(a.bottom-a.top));if(options.length)pane=options[0];}}
+   const panel=document.getElementById(options.panelId||'hopeLightPanel');if(panel&&!panel.hidden&&!panel.classList.contains('simMobileMinimized')){const b=relative(panel);if(b.right>pane.left&&b.left<pane.right&&b.bottom>pane.top&&b.top<pane.bottom){const options=[{...pane,right:Math.min(pane.right,b.left-10)},{...pane,left:Math.max(pane.left,b.right+10)},{...pane,bottom:Math.min(pane.bottom,b.top-10)},{...pane,top:Math.max(pane.top,b.bottom+10)}].filter(p=>p.right-p.left>=100&&p.bottom-p.top>=90).sort((a,b)=>(b.right-b.left)*(b.bottom-b.top)-(a.right-a.left)*(a.bottom-a.top));if(options.length)pane=options[0];}}
   }
   const flip=v21UsesStandardPhotoProjection()?1:-1,xLimits=[(pane.left/w*2-1)*flip,(pane.right/w*2-1)*flip].sort((a,b)=>a-b),yLimits=[1-pane.bottom/h*2,1-pane.top/h*2],nx=(xLimits[0]+xLimits[1])/2,ny=(yLimits[0]+yLimits[1])/2;
   const halfV=Math.tan(46*Math.PI/360),halfH=halfV*aspect,r=[Math.cos(yaw),0,-Math.sin(yaw)],up=[-Math.sin(yaw)*Math.sin(el),Math.cos(el),-Math.cos(yaw)*Math.sin(el)],towardEye=[Math.sin(yaw)*Math.cos(el),Math.sin(el),Math.cos(yaw)*Math.cos(el)],dot=(a,b)=>a.reduce((sum,n,i)=>sum+n*b[i],0);
@@ -4238,7 +4251,11 @@ window.hopeSimulationView={
   // Fit real bounds plus a vertical camera envelope into the unoccluded pane.
   for(const x of [x0,x1])for(const y of [0,5])for(const z of [z0,z1]){const q=[x-center[0],y-center[1],z-center[2]],depth=dot(q,towardEye),rx=dot(q,r)/halfH,uy=dot(q,up)/halfV;dist=Math.max(dist,(rx+xLimits[1]*depth)/(xLimits[1]-nx),(-rx-xLimits[0]*depth)/(nx-xLimits[0]),(uy+yLimits[1]*depth)/(yLimits[1]-ny),(-uy-yLimits[0]*depth)/(ny-yLimits[0]));}
   dist=Math.min(campus?300:225,dist*1.10);const t=center.map((n,i)=>n-r[i]*nx*halfH*dist-up[i]*ny*halfV*dist),pose={yaw,el,dist,t};
-  stopV8Tour();nav.keys.clear();nav.velocity=[0,0,0];nav.vertical=0;resetStick();resetLookStick();resetWalkJump();setNavigationMode('orbit');cam=pose;dest=null;savedOrbit=null;v50PointerMode='orbit';window.hopeViewTools?.setMode('orbit');setActiveView('');v15LensFov=46;v15LensRoll=0;v21StandardPresetActive=false;updateNavReadout(true);redrawNow();v8Wake();return true;
+  if(options.animate&&options.rainFocus)v8LastTick=performance.now();
+  const previousPose={...cam,t:[...cam.t]};
+  stopV8Tour();nav.keys.clear();nav.velocity=[0,0,0];nav.vertical=0;resetStick();resetLookStick();resetWalkJump();setNavigationMode('orbit');
+  if(options.animate&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){pose.yaw=previousPose.yaw+Math.atan2(Math.sin(pose.yaw-previousPose.yaw),Math.cos(pose.yaw-previousPose.yaw));cam=previousPose;dest={...pose,transitionRate:Math.max(.5,Math.min(7,Number(options.transitionRate)||7)),rainFocus:!!options.rainFocus};}else{cam=pose;dest=null;}
+  savedOrbit=null;v50PointerMode='orbit';window.hopeViewTools?.setMode('orbit');setActiveView('');v15LensFov=46;v15LensRoll=0;v21StandardPresetActive=false;updateNavReadout(true);redrawNow();v8Wake();return true;
  },
  get:()=>({mode:v50PointerMode==='pan'?'pan':'orbit'})
 };
@@ -4417,7 +4434,7 @@ canvas.addEventListener('pointerdown',stopV8Tour);canvas.addEventListener('wheel
 let v8LastDrawKey='',v8Pending=false,v8LastTick=performance.now(),v8LastRender=-Infinity;
 function v8NeedsMotion(){return !!dest||v8Tour||(!comparePanel.hidden&&photoNavKeys.size>0)||(nav.mode!=='orbit'&&(walkJump.active&&nav.mode==='walk'||nav.keys.size>0||Math.abs(nav.joy.x)+Math.abs(nav.joy.y)+Math.abs(nav.look.x)+Math.abs(nav.look.y)+Math.abs(nav.vertical)>.002||Math.hypot(...(nav.velocity||[0,0,0]))>.002))}
 function v8Wake(){if(!v8Pending&&!document.hidden){v8Pending=true;requestAnimationFrame(v8Tick)}}
-function v8Tick(now){v8Pending=false;const dt=clamp((now-v8LastTick)/1000,0,.05);v8LastTick=now;if(!comparePanel.hidden&&photoNavKeys.size)photoNavMotion(dt);else if(nav.mode!=='orbit')updateFreeMovement(dt);if(v8Tour)v12TourTick(now);if(dest){const speed=window.matchMedia('(prefers-reduced-motion: reduce)').matches?1:1-Math.exp(-7*dt);cam.yaw=mix(cam.yaw,dest.yaw,speed);cam.el=mix(cam.el,dest.el,speed);cam.dist=mix(cam.dist,dest.dist,speed);for(let i=0;i<3;i++)cam.t[i]=mix(cam.t[i],dest.t[i],speed);if(Math.abs(cam.dist-dest.dist)<.025&&Math.abs(cam.yaw-dest.yaw)<.002&&Math.hypot(...vSub(cam.t,dest.t))<.025){cam={...dest,t:[...dest.t]};dest=null}}const key=JSON.stringify([cam,state,section,screenW,screenH,v8Only,v15LensFov,v15LensRoll]);const interval=renderQuality==='high'?16:renderQuality==='low'?42:32;if(key!==v8LastDrawKey&&(now-v8LastRender>=interval||!v8NeedsMotion())){v8LastRender=now;v8LastDrawKey=key;lastCpu=-Infinity;draw()}if(v8NeedsMotion())v8Wake()}
+function v8Tick(now){v8Pending=false;const cameraElapsed=clamp((now-v8LastTick)/1000,0,1),dt=Math.min(cameraElapsed,.05);v8LastTick=now;if(!comparePanel.hidden&&photoNavKeys.size)photoNavMotion(dt);else if(nav.mode!=='orbit')updateFreeMovement(dt);if(v8Tour)v12TourTick(now);if(dest?.rainFocus&&document.getElementById('hopeRainPanel')?.hidden)dest=null;if(dest){const speed=window.matchMedia('(prefers-reduced-motion: reduce)').matches?1:1-Math.exp(-(dest.transitionRate||7)*(dest.rainFocus?cameraElapsed:dt));cam.yaw=mix(cam.yaw,dest.yaw,speed);cam.el=mix(cam.el,dest.el,speed);cam.dist=mix(cam.dist,dest.dist,speed);for(let i=0;i<3;i++)cam.t[i]=mix(cam.t[i],dest.t[i],speed);if(Math.abs(cam.dist-dest.dist)<.025&&Math.abs(cam.yaw-dest.yaw)<.002&&Math.hypot(...vSub(cam.t,dest.t))<.025){cam={...dest,t:[...dest.t]};dest=null}}const key=JSON.stringify([cam,state,section,screenW,screenH,v8Only,v15LensFov,v15LensRoll]);const interval=renderQuality==='high'?16:renderQuality==='low'?42:32;if(key!==v8LastDrawKey&&(now-v8LastRender>=interval||!v8NeedsMotion())){v8LastRender=now;v8LastDrawKey=key;lastCpu=-Infinity;draw()}if(v8NeedsMotion())v8Wake()}
 for(const name of ['pointerdown','pointermove','mousemove','pointerup','pointercancel','wheel','keydown','keyup','click','input','change'])document.addEventListener(name,v8Wake,{passive:true});window.addEventListener('resize',()=>{v8LastDrawKey='';v8Wake()});document.addEventListener('visibilitychange',()=>{if(document.hidden)stopV8Tour();else{v8LastDrawKey='';v8Wake()}});
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();document.getElementById('fallback').style.display='block';document.getElementById('fallback').textContent='The graphics context was interrupted. Reload the file to recover. Try Low power quality if this repeats.'});canvas.addEventListener('webglcontextrestored',()=>location.reload());
 // Runtime status is visible and exportable; it does not imply a measured digital twin.
@@ -4945,7 +4962,9 @@ function v15Frame(){
  const width=root.clientWidth||innerWidth,height=root.clientHeight||innerHeight-74,aspect=v15PhotoMeta[currentPhoto].aspect,mobile=width<=700||height<480;
  const compact=mobile&&height<480;root.classList.toggle('v15-compact',compact);
  let x,y,w,h;
- if(compact){const panel=Math.min(310,width*.48),areaW=width-panel-30,areaH=height-20;root.style.setProperty('--v15-panel-width',panel+'px');w=areaW;h=w/aspect;if(h>areaH){h=areaH;w=h*aspect}x=10+(areaW-w)/2;y=10+(areaH-h)/2}
+ const paired=window.hopePhotoCompareLayout?.getFrame(width,height,aspect);
+ if(paired){({x,y,w,h}=paired.model);root.classList.remove('v15-compact');}
+ else if(compact){const panel=Math.min(310,width*.48),areaW=width-panel-30,areaH=height-20;root.style.setProperty('--v15-panel-width',panel+'px');w=areaW;h=w/aspect;if(h>areaH){h=areaH;w=h*aspect}x=10+(areaW-w)/2;y=10+(areaH-h)/2}
  else if(mobile){
   // Reserve a useful review card for EVERY source aspect, including portrait.
   const top=104,gap=10,bottom=height-78,minModel=Math.min(110,Math.max(65,height*.17));
@@ -4961,6 +4980,7 @@ function v15Frame(){
  v15Draw();
 }
 function v15AfterCompareClose(){
+ window.hopePhotoCompareLayout?.close();
  v21StandardPresetActive=false;
  photoNavFinish();v15RememberDraft();v15Editing=false;root.classList.remove('v15-photo-frame','v15-editing','v15-compact');v15Id('v15PhotoOverlay').hidden=true;v15Id('v15AdjustCamera').setAttribute('aria-expanded','false');v15Id('v15Editor').hidden=true;
  v14ExitFurnitureView();
@@ -8155,6 +8175,7 @@ const v27SourceImage=document.getElementById('compareImage');
 v27SourceImage.setAttribute('tabindex','0');v27SourceImage.setAttribute('role','button');v27SourceImage.setAttribute('aria-label','Enlarge the original photograph');
 v27SourceImage.addEventListener('click',()=>document.getElementById('v19InspectPhoto').click());
 v27SourceImage.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('v19InspectPhoto').click();}});
+window.hopePhotoLayoutScene={refresh:v15Frame,isOpen:()=>!comparePanel.hidden};
 window.hopePhotoReview={getState:v27PhotoFlowState,getKeys:()=>[...v27PhotoKeys],select:v27SelectPhoto,step:v27StepPhoto,saveNext:v27SaveNext,download:v27DownloadAngles,exportObject:()=>v15Store.exportObject(),setAdvanced:open=>{document.getElementById('v27MoreOptions').open=!!open;return v27PhotoFlowState();}};
 Object.assign(v8Info,{photoReviewFlowV27:v27PhotoFlowEvidence});v27SyncPhotoFlow();
 
@@ -10016,7 +10037,7 @@ if(views.v18ToiletAccessCovers){const v=views.v18ToiletAccessCovers;v.t[0]=D.bui
 if(views.v21GardenToiletEntry){const v=views.v21GardenToiletEntry;v.t[0]=D.building_bounds.T02_garden_toilets[0]+D.building_bounds.T02_garden_toilets[2]-v.t[0];v.yaw=-v.yaw;}
 
 window.hopeAncillaryFixtureStarts=D.t01_indicative_toilet_walls_and_fixtures.R28_WC_FIXTURE_UNVERIFIED.filter(e=>e.type==='LWPOLYLINE').map(e=>({x:(e.points[0][0]+e.points[2][0])/2,z:(e.points[0][1]+e.points[2][1])/2}));
-window.hopeR28Existing={getReport:()=>JSON.parse(JSON.stringify(report)),bounds:()=>JSON.parse(JSON.stringify(bounds))};
+window.hopeR28Existing={getReport:()=>JSON.parse(JSON.stringify(report)),bounds:()=>JSON.parse(JSON.stringify(bounds)),fences:()=>JSON.parse(JSON.stringify(Object.values(D.fence).flat()))};
 walkBarrierCache=null;if(typeof shadowState!=='undefined')shadowState.key='';redrawNow();v8Wake();
 })();
 
@@ -13703,7 +13724,9 @@ var v37SceneReady=true;
   if(running&&!raf)raf=requestAnimationFrame(animate);
  }
  window.HopeRainUI.init({
-  setVisible(on){visible=!!on;window.hopeRainLayerVisible=visible;if(visible){if(comparePanel.hidden&&window.hopePlanningOptions.getState().selected==='existing')window.hopePlanningOptions.setOption('B');state.tanks=true;const input=document.getElementById('lTanks');if(input)input.checked=true;}model.setVisible(visible);updateAnimation();redrawNow();},
+  focusNewBuilding(){if(!comparePanel.hidden)return false;return window.hopeSimulationView.focusTarget('new',{animate:true,transitionRate:1.4,rainFocus:true,panelId:'hopeRainPanel'});},
+  cancelFocus(){if(dest?.rainFocus)dest=null;},
+  setVisible(on){visible=!!on;if(!visible&&dest?.rainFocus)dest=null;window.hopeRainLayerVisible=visible;if(visible){if(comparePanel.hidden&&window.hopePlanningOptions.getState().selected==='existing')window.hopePlanningOptions.setOption('B');state.tanks=true;const input=document.getElementById('lTanks');if(input)input.checked=true;}model.setVisible(visible);updateAnimation();redrawNow();},
   setVariant(k){model.setVariant(k);if(rain){progress=0;elapsedMs=0;model.setProgress(0);window.HopeRainUI.updateProgress?.(0);updateAnimation();}redrawNow();},
   setRain(mm){rain=mm;progress=0;elapsedMs=0;paused=false;model.setRainAmount(mm);model.setProgress(0);window.HopeRainUI.updateProgress?.(0);updateAnimation();redrawNow();},
   setPaused(on){paused=!!on;updateAnimation();redrawNow();},
@@ -13715,17 +13738,31 @@ var v37SceneReady=true;
  // The photo repair scripts can replace an existing collector after this model
  // initializes. Wait until they finish, then animate only their visible spans.
  window.addEventListener('DOMContentLoaded',()=>{
-  const physical=[],v17=id=>v17RainwaterEvidence.routes.find(r=>r.id===id);
-  for(const id of ['V17-RT01-RAISED-COLLECTOR','V17-RT02-ANNEX-ROOF-COLLECTOR']){
-   const r=v17(id);if(r)physical.push({id:r.id,points:r.points,radius:r.radius});
-  }
+  // V124: extract final tube rings, after geometry/photo corrections. Old V17
+  // evidence coordinates describe retired collectors and must not drive water.
+  const physical=[],specs=[
+   ['V36-SITE-RT01-EAVE-DROP',10,.065],['R28-RT01-COLLECTOR-ESTIMATED',10,.065],
+   ['V17-RT02-ANNEX-ROOF-COLLECTOR',14,.063],['V17-RT02-MAIN-TANK-INLET',14,.063],
+   ['V50-RT03-ROOF-TO-TANK-COLLECTOR',16,.065],
+   ['V54-FORMER-KITCHEN-STREET-GUTTER',14,.063],['V54-FORMER-KITCHEN-GUTTER-DROP',14,.063]
+  ];
   const repaired=window.hopePhotoAVerandaRepair?.drainage;
-  if(repaired?.length)physical.push(...repaired.map(r=>({id:r.id,points:r.points,radius:r.radius})));
-  else if(window.hopeV52RT02Collector){const n=window.hopeV52RT02Collector;physical.push({id:'RT02-VERANDA-TO-COLLECTOR',points:[n.canopyGutter,[n.canopyGutter[0],2.81,8.55],n.junction],radius:.067},{id:'RT02-ROOF-COLLECTOR',points:[[59.453709,3.52,8.58],[59.453709,3.20,8.58],n.junction,n.support,n.bridge],radius:.063});}
-  const n=window.hopeV52RT02Collector;
-  if(n)physical.push({id:'RT02-TANK-INLET',points:[n.bridge,n.inlet,n.socket],radius:.063});
-  if(window.hopeV50RT03Collector?.points)physical.push({id:'RT03-ROOF-TO-TANK',points:window.hopeV50RT03Collector.points,radius:.065});
-  if(window.hopeV54FormerKitchenPipe?.points)physical.push({id:'FORMER-KITCHEN-GUTTER',points:[[59.743709,2.84,1.28],window.hopeV54FormerKitchenPipe.points[0]],radius:.063},{id:'FORMER-KITCHEN-DROP',points:window.hopeV54FormerKitchenPipe.points,radius:.063});
+  if(repaired?.length)specs.push(...repaired.map(r=>[r.id,14,r.radius]));
+  else specs.push(['V17-RT02-MAIN-ROOF-COLLECTOR',14,.063],['V46-RT02-COLLECTOR-CONNECTION',14,.063],['V52-RT02-VERANDA-GUTTER-ELBOW',14,.067]);
+  for(const [id,sides,radius] of specs){
+   const source=meshes.find(o=>o.id===id&&!o.hidden&&!o.r28Retired),raw=source?.raw,stride=sides*36;
+   if(!raw?.length||raw.length%stride)continue;
+   const count=raw.length/stride,points=[];
+   // v17TubeRaw emits (a,b,c),(a,c,d) for each ring face. Averaging one
+   // copy of every a (or final d) gives the exact authored pipe centre.
+   for(let k=0;k<=count;k++){
+    const base=(k===count?count-1:k)*stride+(k===count?30:0),p=[0,0,0];
+    for(let j=0;j<sides;j++)for(let axis=0;axis<3;axis++)p[axis]+=raw[base+j*36+axis]/sides;
+    points.push(p);
+   }
+   if(points.every(p=>p.every(Number.isFinite)))physical.push({id,sourceMesh:id,points,radius,sides});
+  }
+  window.hopeRainPhysicalRoutes={source:'Final visible pipe mesh centreline rings',routes:physical};
   model.addPhysicalFlows(physical);
  },{once:true});
  window.hopePlanningOptions.setOption('B');
@@ -13738,7 +13775,17 @@ var v37SceneReady=true;
  window.hopeLightSettings=Object.assign({lumens:1500,dimmer:1,count:4,layout:'design',boards:false,veranda:false},window.hopeLightSettings||{});
  const names=['Block A · 1','Block A · 2','Block A · 3','Block B · 1','Block B · 2','Block B · 3','New block · 1','New block · 2','New block · 3','Teacher room B','Teacher room A','Former kitchen / Storage room','Current kitchen','T01 · Toilets','T02 · Garden toilet'];
  const targets={all:names.map((_,i)=>i),new:[6,7,8],A:[0,1,2,10],B:[3,4,5,9],other:[11,12,13,14]};
- let mode='normal',rainSnapshot=null,target='all';
+// V124 lighting lifecycle and real support-building apertures.
+ let mode='normal',rainSnapshot=null,target='all',keepOnLeave=false;
+ // A simulation exit resets presentation, not lamp specifications or door positions.
+ // If rain is already active, only update the state it will restore afterwards.
+ function leave(){
+  if(keepOnLeave)return false;
+  if(rainSnapshot){rainSnapshot.mode='normal';rainSnapshot.rooms=rainSnapshot.rooms.map(()=>0);rainSnapshot.settings={...rainSnapshot.settings,boards:false,veranda:false};return true;}
+  hopeRoomPowers.fill(0);setSettings({boards:false,veranda:false});setMode('normal');return true;
+ }
+ function close(){leave();panel.hidden=true;toggle.setAttribute('aria-expanded','false');}
+ function setKeepOnLeave(value){if(typeof value!=='boolean')return keepOnLeave;keepOnLeave=value;window.hopeLightQuickControls?.refresh?.();return keepOnLeave;}
  const style=document.createElement('style');
  style.textContent=`
  #hopeLightButton{position:absolute;z-index:45;right:15px;bottom:116px;border:1px solid #a7c9bd;border-radius:12px;padding:10px 13px;background:#125a47;color:#fff;font:600 14px system-ui;box-shadow:0 3px 12px #0003;cursor:pointer}
@@ -13781,16 +13828,18 @@ var v37SceneReady=true;
   if(on&&settings().dimmer===0)setSettings({dimmer:1});
   setPower(on,[room]);return true;
  }};
- toggle.addEventListener('click',()=>{panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden){const rainPanel=document.getElementById('hopeRainPanel');if(rainPanel)rainPanel.hidden=true;sync();}});
- window.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.hidden){panel.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.focus?.();}});
- panel.addEventListener('click',event=>{const b=event.target.closest('button');if(!b)return;if(b.classList.contains('lightClose')){panel.hidden=true;toggle.setAttribute('aria-expanded','false');return;}if(b.dataset.light)setMode(b.dataset.light);if(b.dataset.power!==undefined){setPower(b.dataset.power==='1');if(target==='all'||target==='new')setSettings({boards:b.dataset.power==='1',veranda:b.dataset.power==='1'});}if(b.dataset.lightPreset){setSettings({layout:'design',count:4});target='new';panel.querySelector('#hopeLightTarget').value='new';sync();redrawNow();}if(b.dataset.circuit){const key=b.dataset.circuit;if(key==='general')setPower(![6,7,8].every(i=>hopeRoomPowers[i]>0),[6,7,8]);else setSettings({[key]:!settings()[key]});}if(b.dataset.count)setSettings({layout:'custom',count:+b.dataset.count});if(b.dataset.room!==undefined){const i=+b.dataset.room;setPower(!hopeRoomPowers[i],[i]);}});
+ toggle.addEventListener('click',()=>{if(!panel.hidden){close();return;}panel.hidden=false;toggle.setAttribute('aria-expanded','true');const rainPanel=document.getElementById('hopeRainPanel');if(rainPanel)rainPanel.hidden=true;sync();});
+ window.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.hidden){close();toggle.focus?.();}});
+ panel.addEventListener('click',event=>{const b=event.target.closest('button');if(!b)return;if(b.classList.contains('lightClose')){close();return;}if(b.dataset.light)setMode(b.dataset.light);if(b.dataset.power!==undefined){setPower(b.dataset.power==='1');if(target==='all'||target==='new')setSettings({boards:b.dataset.power==='1',veranda:b.dataset.power==='1'});}if(b.dataset.lightPreset){setSettings({layout:'design',count:4});target='new';panel.querySelector('#hopeLightTarget').value='new';sync();redrawNow();}if(b.dataset.circuit){const key=b.dataset.circuit;if(key==='general')setPower(![6,7,8].every(i=>hopeRoomPowers[i]>0),[6,7,8]);else setSettings({[key]:!settings()[key]});}if(b.dataset.count)setSettings({layout:'custom',count:+b.dataset.count});if(b.dataset.room!==undefined){const i=+b.dataset.room;setPower(!hopeRoomPowers[i],[i]);}});
  panel.querySelector('#hopeLightTarget').addEventListener('change',event=>{target=event.target.value;sync();});
  panel.querySelector('#hopeDimmer').addEventListener('input',event=>setSettings({dimmer:Number(event.target.value)/100}));
  panel.querySelector('#hopeLumens').addEventListener('input',event=>setSettings({lumens:Number(event.target.value)}));
- window.hopeVisualLight={set:setMode,setSettings,setPower,get:()=>({mode,brightness:hopeSceneDaylight,roomLights:Array.from(hopeRoomPowers),settings:settings(),raining:!!rainSnapshot,status:'Illustrative lighting comparison; not measured photometry.'}),
+ window.hopeVisualLight={set:setMode,setSettings,setPower,leave,close,setKeepOnLeave,isOpen:()=>!panel.hidden,get:()=>({mode,keepOnLeave,brightness:hopeSceneDaylight,roomLights:Array.from(hopeRoomPowers),settings:settings(),raining:!!rainSnapshot,status:'Illustrative lighting comparison; not measured photometry.'}),
   beginRain(){if(rainSnapshot)return;window.hopeRainWeatherActive=true;rainSnapshot={mode,rooms:Array.from(hopeRoomPowers),settings:settings()};setMode(mode==='dark'?'dark':'dim');setPower(true,names.map((_,i)=>i));if(settings().dimmer===0)setSettings({dimmer:1});sync();},
   endRain(){if(!rainSnapshot)return;window.hopeRainWeatherActive=false;const saved=rainSnapshot;rainSnapshot=null;hopeRoomPowers.set(saved.rooms);setSettings(saved.settings);setMode(saved.mode);sync();},
   refresh:sync};
+ // Legacy panels can still be hidden by their own controls; retain a safe fallback.
+ let wasVisible=!panel.hidden;new MutationObserver(()=>{const visible=!panel.hidden;if(wasVisible&&!visible)leave();wasVisible=visible;}).observe(panel,{attributes:true,attributeFilter:['hidden']});
  sync();
 })();
 
@@ -13814,7 +13863,7 @@ var v37SceneReady=true;
  `;document.head.appendChild(style);
  const panels=()=>[[document.getElementById('hopeLightPanel'),lightButton],[document.getElementById('hopeRainPanel'),rainButton]];
  function closePanels(focus=false){
-  let last=null;for(const [panel,button]of panels()){if(panel&&!panel.hidden){panel.hidden=true;last=button;}button.setAttribute('aria-expanded','false');}
+  let last=null;for(const [panel,button]of panels()){if(panel&&!panel.hidden){if(panel.id==='hopeLightPanel')window.hopeVisualLight?.leave?.();panel.hidden=true;last=button;}button.setAttribute('aria-expanded','false');}
   if(focus)last?.focus?.();return !!last;
  }
  function layout(){
@@ -13923,10 +13972,46 @@ function hopeWindowPower(o){
   emit({id:key,i,axis,out},lo,hi,plane,.03,Math.min(2.4,b.mx[1]),key,false);
  }
  for(const [key,b]of buckets){const o=pushRuntimeMesh('HOPE-APERTURE-LIGHT-'+key,b.proposed?'proposed':'existing','#ffe2a0',b.alpha,b.raw,false,false);o.hopeLightSpill=true;o.hopeApertureIds=[...b.apertureIds];o.hopeWindowLightIdx=b.i;o.hopeSourceSlot=b.slot;o.hopeDoorOpenKey=b.doorKey;o.hopeDoorClosedKey=b.closedDoorKey;o.v8Material=0;if(b.proposed)o.v33PlanVariant='B';}
- // Soft illustrative pools from the two veranda wall fittings and a much
- // weaker suggestion of light through existing T01 breeze blocks and T02
- // upper transoms. They switch with the corresponding room, and do not
- // claim measured luminance or an actual outdoor luminaire specification.
+ // V124: diffuse glow follows the actual ventilation voids, not circles placed
+ // outside a toilet wall. T01 uses gaps between modeled piers; T02 uses the
+ // authored transom rectangles. High vents may project upwards from the lamps.
+ const ventilation=[];
+ function ventGlow(q,lo,hi,plane,bottom,top,slot,closedDoorKey=null){
+  if(hi-lo<.03||top-bottom<.03)return;
+  const lamp=hopeSourcePositions(q.i,true)[slot];if(!lamp)return;
+  const pn=q.axis==='x'?0:2,pa=q.axis==='x'?2:0,D=(plane-lamp[pn])*q.out;
+  if(D<.08)return;
+  const point=(along,y,d)=>q.axis==='x'?[plane+q.out*d,y,along]:[along,y,plane+q.out*d],normal=q.axis==='x'?[q.out,0,0]:[0,0,q.out];
+  const raw=[],margin=.009;
+  addQuad(raw,point(lo+margin,bottom+margin,.012),point(hi-margin,bottom+margin,.012),point(hi-margin,top-margin,.012),point(lo+margin,top-margin,.012),normal);
+  const glow=pushRuntimeMesh('HOPE-VENT-APERTURE-'+q.id,'existing','#ffe4af',.22,raw,false,false);
+  const mid=(bottom+top)/2,beam=[],distance=.8,ray=(edge,d)=>point(lamp[pa]+(edge-lamp[pa])*(D+d)/D,mid+(mid-lamp[1])*d/D,d);
+  // Two faint outward bands supply visible direction without claiming a lux field.
+  for(let band=0;band<2;band++){
+   const d0=.015+distance*band/2,d1=distance*(band+1)/2,strip=[];
+   addQuad(strip,ray(lo,d0),ray(hi,d0),ray(hi,d1),ray(lo,d1),[0,1,0]);
+   beam.push(pushRuntimeMesh('HOPE-VENT-RAY-'+q.id+'-'+band,'existing','#ffe2a0',band?.018:.055,strip,false,false));
+  }
+  for(const o of [glow,...beam]){o.hopeLightSpill=true;o.hopeWindowLightIdx=q.i;o.hopeSourceSlot=slot;o.hopeDoorClosedKey=closedDoorKey;o.hopeApertureIds=[q.id];o.hopeVentAperture=true;o.v8Material=0;}
+  ventilation.push({id:q.id,room:q.i,sourceSlot:slot,axis:q.axis,side:q.out,closedDoorKey,aperture:{lo,hi,plane,bottom,top}});
+ }
+ const ventGroups=new Map();
+ for(const o of candidates){if(o.hidden||!o.raw?.length)continue;let m,key,slot,out;
+  if((m=/^R28-T01-PHOTO-VENT-PIER-(\d+)-\d+$/.exec(o.id))){key='t01-front-'+m[1];slot=+m[1];out=-1;}
+  else if(/^R28-T01-PHOTO-WIDE-VENT-PIER-\d+$/.test(o.id)){key='t01-wide';slot=4;out=-1;}
+  else if(/^V51-T01-REAR-VENT-PIER-\d+$/.test(o.id)){key='t01-rear';slot=3;out=1;}
+  if(!key)continue;if(!ventGroups.has(key))ventGroups.set(key,{slot,out,piers:[]});ventGroups.get(key).piers.push(bounds([o]));
+ }
+ for(const [key,g]of ventGroups){const piers=g.piers.sort((a,b)=>a.mn[0]-b.mn[0]);for(let i=0;i<piers.length-1;i++){
+  const a=piers[i],b=piers[i+1],plane=g.out>0?Math.max(a.mx[2],b.mx[2]):Math.min(a.mn[2],b.mn[2]);
+  ventGlow({id:key+'-gap-'+i,i:13,axis:'z',out:g.out},a.mx[0],b.mn[0],plane,Math.max(a.mn[1],b.mn[1]),Math.min(a.mx[1],b.mx[1]),g.slot);
+ }}
+ for(const o of candidates){if(!o.raw?.length||o.v11DoorLeafState==='open')continue;const m=/^EX-toilet-garden-V22-(FRONT|REAR)-DOOR-(\d+)-DARK-UPPER-TRANSOM$/.exec(o.id),end=o.id==='EX-toilet-garden-V22-SHORT-END-DOOR-DARK-UPPER-TRANSOM';if(!m&&!end)continue;
+  const b=bounds([o]),axis=end?'x':'z',out=end||m[1]==='FRONT'?-1:1,along=axis==='x'?2:0,pn=axis==='x'?0:2,slot=end?0:4-Number(m[2]);
+  const key=o.hopeDoorKey||null;o.hopeWindowLightIdx=14;o.hopeSourceSlot=slot;
+  ventGlow({id:o.id,i:14,axis,out},b.mn[along],b.mx[along],out>0?b.mx[pn]:b.mn[pn],b.mn[1],b.mx[1],slot,key);
+ }
+ // Soft pools remain only beneath the two actual exterior veranda wall fittings.
  function groundGlow(id,i,slot,x,z,rx,rz,alpha){
   const raw=[],n=20,c=[x,floor(x,z),z];
   for(let k=0;k<n;k++){const a=k*Math.PI*2/n,b=(k+1)*Math.PI*2/n;
@@ -13937,12 +14022,6 @@ function hopeWindowPower(o){
   groundGlow('HOPE-WALL-LAMP-POOL-'+i,i,null,x,z,.95,1.22,.12);
   groundGlow('HOPE-WALL-LAMP-HALO-'+i,i,null,x,z,1.38,1.65,.035);
  }
- for(const [slot,x]of [[0,34.955857],[1,36.605857],[2,38.255857]])
-  groundGlow('HOPE-T01-VENT-LIGHT-'+slot,13,slot,x,38.06,.40,.46,.028);
- groundGlow('HOPE-T01-VENT-LIGHT-4',13,4,42.096,36.82,.48,.42,.028);
- for(const [slot,x]of [[1,51.87],[2,52.79],[3,53.71],[4,54.63]])
-  groundGlow('HOPE-T02-TRANSOM-LIGHT-'+slot,14,slot,x,72.42,.38,.36,.022);
- for(const o of candidates)if(/^EX-toilet-garden-V22-(?:FRONT|REAR)-DOOR-\d+-DARK-UPPER-TRANSOM$/.test(o.id))o.hopeWindowLightIdx=14;
  // Only the proposal's already-modelled translucent rooflight is brightened;
  // T02 has an opaque modeled roof, so no speculative rooflight is invented.
  const rooflight=candidates.find(o=>o.id==='V33-PLAN-B-R28-ROOFLIGHT'&&!o.hidden);
@@ -13951,7 +14030,7 @@ function hopeWindowPower(o){
    for(let j=0;j<18;j++)parts[idx].push(a[k+j]+(j%6===1?.012:0));}
   parts.forEach((raw,j)=>{if(!raw.length)return;const o=pushRuntimeMesh('HOPE-NEW-ROOFLIGHT-GLOW-'+j,'proposed','#ffe3a6',.075,raw,true,false);o.hopeLightSpill=true;o.hopeWindowLightIdx=6+j;o.v33PlanVariant='B';o.v8Material=0;});
  }
- window.hopeWindowLightPreview={windows:memo,transmissionAssumed:transmission,status:'Illustrative lamp-to-aperture projections onto modeled ground; no measured photometry, lux result or detailed obstacle shadows.'};
+ window.hopeWindowLightPreview={windows:memo,ventilation,transmissionAssumed:transmission,status:'Illustrative lamp-to-aperture projections onto modeled ground; no measured photometry, lux result or detailed obstacle shadows.'};
  // Visible emitters use the identical positions as the lighting functions. Existing lamp meshes stay as authored.
  for(let i=0;i<hopeLightRooms.length;i++){
   const r=hopeLightRooms[i],sources=hopeSourcePositions(i,true);
@@ -14345,9 +14424,10 @@ const hopeSimulationPeople=(()=>{
   if(!crowd)box('dark',-.047,seated?.89:.95,-.047,.047,seated?.94:1,.047);
   templates.set(key,parts);return parts;
  }
- function draw(batches,agent,history,height,radius,crowd){
+ // V123: adult silhouettes and final class-facing orientation.
+ function draw(batches,agent,history,height,radius,crowd,assemblyYaw){
   const previous=history.get(agent.id),dx=previous?agent.x-previous.x:0,dz=previous?agent.z-previous.z:0,moved=Math.hypot(dx,dz),target=agent.path?.[agent.index||0];
-  const sitting=agent.seated&&!agent.started;const yaw=sitting?(agent.seatYaw??Math.PI/2):moved>.0001?Math.atan2(dx,dz):previous?.yaw??(target?Math.atan2(target.x-agent.x,target.z-agent.z):0),distance=(previous?.distance||0)+moved;
+  const sitting=agent.seated&&!agent.started;const yaw=sitting?(agent.seatYaw??Math.PI/2):Number.isFinite(assemblyYaw)?assemblyYaw:moved>.0001?Math.atan2(dx,dz):previous?.yaw??(target?Math.atan2(target.x-agent.x,target.z-agent.z):0),distance=(previous?.distance||0)+moved;
   const pose=sitting?'seated':moved>.0001&&!agent.done&&!agent.arrived?Math.round(Math.sin(distance*14)*2):0,c=Math.cos(yaw),s=Math.sin(yaw),shape=template(height,radius,pose,crowd);
   const append=(target,raw)=>{for(let i=0;i<raw.length;i+=6){target.push(agent.x+c*raw[i]+s*raw[i+2],raw[i+1],agent.z-s*raw[i]+c*raw[i+2],c*raw[i+3]+s*raw[i+5],raw[i+4],-s*raw[i+3]+c*raw[i+5]);}};
   const classroomColor=agent.room>=1&&agent.room<=9?[0,1,2,9,10,11,12,13,14][agent.room-1]:Math.abs(agent.id)%3;append(batches[agent.visitor?4:agent.teacher?3:classroomColor],shape.cloth);append(batches[5+Math.abs(agent.id)%2],shape.skin);append(batches[7],shape.dark);
@@ -14356,7 +14436,7 @@ const hopeSimulationPeople=(()=>{
  }
  function paint(agents,meshes,history,prefix,flag,living){
   const batches=colors.map(()=>[]),crowd=agents.length>160;
-  for(const agent of agents){if(!living&&agent.done&&!agent.assembly)continue;draw(batches,agent,history,living?(agent.teacher||agent.visitor?1.62:1.12):(agent.teacher?1.62:1.12),living?((agent.teacher||agent.visitor) ? .18 : .14):.102,crowd);}
+  for(const agent of agents){if(!living&&agent.done&&!agent.assembly)continue;draw(batches,agent,history,living?(agent.teacher||agent.visitor?1.62:1.12):(agent.teacher?1.72:1.12),living?((agent.teacher||agent.visitor) ? .18 : .14):(agent.teacher?.106:.102),crowd,!living&&agent.done?agent.assemblyYaw:undefined);}
   for(let i=0;i<batches.length;i++){
    let mesh=meshes[i];if(!mesh){mesh=pushRuntimeMesh(prefix+i,'details',colors[i],1,[],false,false);mesh[flag]=true;meshes[i]=mesh;}
    mesh.raw=new Float32Array(batches[i]);mesh.n=mesh.raw.length/6;delete mesh.v8Bounds;delete mesh.pickBounds;delete mesh.faces;
@@ -14423,7 +14503,7 @@ const hopeSimulationPeople=(()=>{
 
 // Fictional courtyard activity presentation, independent from evacuation.
 (function installLivingSchoolScene(){
- const copy=v=>v==null?v:JSON.parse(JSON.stringify(v));let enabled=false,transitioning=false,prior=null,livingDoorPrior=null;const markers=[],peopleHistory=new Map();let barriers=[],trunks=[],zone='courtyard',scenario='expanded';
+ const copy=v=>v==null?v:JSON.parse(JSON.stringify(v));let enabled=false,transitioning=false,prior=null,livingDoorPrior=null;const markers=[],peopleHistory=new Map();let barriers=[],trunks=[],fences=[],garden=null,zone='courtyard',scenario='expanded';
  const before=canRender;canRender=function(o){return o.hopeLivingSchool?enabled&&before(o):before(o)};
  function stopMovement(){nav.keys.clear();nav.velocity=[0,0,0];nav.vertical=0;resetStick();resetLookStick();resetWalkJump();drag=null;}
  function get(){return {open:enabled,priorPhotoOpen:!!prior?.compareOpen,gpu:!!gl,scenario,geometry:scenario==='current'?'current':'expanded'}}
@@ -14445,8 +14525,15 @@ const hopeSimulationPeople=(()=>{
  }
 
 
+ function fenceGap(x,z,a,b){const dx=b.x-a.x,dz=b.z-a.z,t=Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.z)*dz)/(dx*dx+dz*dz||1)));return Math.hypot(x-a.x-t*dx,z-a.z-t*dz);}
  function rebuildObstacles(){
   walkBarrierCache=null;barriers=buildWalkBarriers().filter(b=>canRender(b.o)&&b.y1>.4&&b.y0<1.75);
+  // Landscape wires are omitted by the camera-walk helper. Their CAD axes are
+  // complete barriers for children, with the modeled entrance/garden gaps intact.
+  const source=window.hopeR28Existing.fences();fences=source.map(f=>({id:f.handle,a:{x:f.start[0],z:f.start[1]},b:{x:f.end[0],z:f.end[1]},r:.26}));
+  const left=source.find(f=>f.handle==='224'),right=source.find(f=>f.handle==='225'),bed=window.hopeR28Vegetation.getReport().gardenBed;
+  garden=left&&right?{boundary:[{x:left.start[0],z:left.start[1]},{x:left.end[0],z:left.end[1]},{x:right.start[0],z:right.start[1]},{x:right.end[0],z:right.end[1]}],visit:{x:(left.end[0]+right.start[0])/2,z:Math.max(left.end[1],right.start[1])+4}}:null;
+  if(bed)barriers.push({x0:bed[0],z0:bed[1],x1:bed[2],z1:bed[3],gardenBed:true});
   for(const q of window.hopeR28Interiors.getInventory())if(!/chair|bench|mat|bowl|laptop|printer|globe/.test(q.kind)){const b=q.bounds;barriers.push({x0:b[0],z0:b[1],x1:b[2],z1:b[3]});}
   if(scenario!=='current')for(const r of window.hopeEvacuationScene.data().rooms)for(const b of r.obstacles)barriers.push({x0:b[0],z0:b[1],x1:b[2],z1:b[3]});
   // This inventory already contains the R28 individuals. Do not add them twice.
@@ -14456,13 +14543,13 @@ const hopeSimulationPeople=(()=>{
  function setScenario(next='expanded'){const mode=['current','expanded','event','custom'].includes(next)?next:'expanded';const changed=scenario!==mode;scenario=mode;if(enabled&&(changed||state.proposed!==(mode!=='current'))){state.proposed=mode!=='current';document.getElementById('lProposed').checked=state.proposed;v15SyncLayers();syncCompare();v33SyncPlanning();rebuildObstacles();return redraw();}return get();}
  function open(next='expanded'){if(enabled)return setScenario(next);setScenario(next);peopleHistory.clear();prior=capture();livingDoorPrior=window.hopeDoorControls.getState();window.hopeDoorControls.setAll(true);enabled=true;stopV8Tour();stopMovement();if(!comparePanel.hidden)closeCompare();stage();rebuildObstacles();setNavigationMode('orbit');cam={yaw:-2.35,el:.86,dist:39,t:[35,0,23]};dest=null;savedOrbit=null;root.dataset.panel='explore';root.classList.remove('comparing','v15-photo-frame','v15-editing','v15-compact');return redraw();}
  function blocked(x,z){if(x< -15||x>63||z< -1||z>78)return true;
- if(trunks.some(t=>Math.hypot(x-t.x,z-t.z)<t.r))return true;
+ if(trunks.some(t=>Math.hypot(x-t.x,z-t.z)<t.r)||fences.some(f=>fenceGap(x,z,f.a,f.b)<f.r))return true;
  return barriers.some(b=>x>b.x0-.22&&x<b.x1+.22&&z>b.z0-.22&&z<b.z1+.22);
  }
 
  function paint(agents){hopeSimulationPeople.paint(agents,markers,peopleHistory,'HOPE-LIVING-SCHOOL-','hopeLivingSchool',true);}
  function setZone(next){zone=['campus','courtyard','blockA','blockB'].includes(next)?next:'courtyard';if(enabled){const views={campus:[35,0,23],courtyard:[35,0,23],blockA:[48,0,23],blockB:[26,0,23]};stopMovement();setNavigationMode('orbit');cam={yaw:-2.35,el:.86,dist:zone==='campus'?80:zone==='courtyard'?39:25,t:views[zone]};dest=null;savedOrbit=null;redraw();}return get();}
- window.hopeLivingSchoolScene={get,open,close,blocked,paint,setZone,setScenario,obstacles:()=>({barriers:barriers.map(b=>({x0:b.x0-.22,z0:b.z0-.22,x1:b.x1+.22,z1:b.z1+.22})),trunks:trunks.map(t=>({...t}))})};
+ window.hopeLivingSchoolScene={get,open,close,blocked,paint,setZone,setScenario,refreshObstacles:rebuildObstacles,obstacles:()=>({barriers:barriers.map(b=>({x0:b.x0-.22,z0:b.z0-.22,x1:b.x1+.22,z1:b.z1+.22,gardenBed:!!b.gardenBed})),trunks:trunks.map(t=>({...t})),segments:fences.map(f=>({...f,a:{...f.a},b:{...f.b}})),garden:copy(garden)})};
 })();
 
 // Model-volume extraction and optional schematic ventilation presentation.
@@ -14504,22 +14591,38 @@ const hopeSimulationPeople=(()=>{
  function paths(reverse=false){const r=data().rooms[roomIndex];if(r.building!=='new'){return [.3,.7].map(f=>{const z=r.z0+(r.z1-r.z0)*f,y=r.floorY+Math.min(2.6,r.meanHeight*.75),a=[(r.building==='A'?r.x1+.25:r.x0-.25),y,z],b=[(r.building==='A'?r.x0-.25:r.x1+.25),y,z];return reverse?[b,a]:[a,b];});}const rear=r.windows.filter(w=>w.face==='rear'),front=r.windows.filter(w=>w.face!=='rear');return rear.map((w,i)=>{const f=front[i];if(!f)return null;const a=[(w.x[0]+w.x[1])/2,2.625,r.z0-.30],b=[(f.x[0]+f.x[1])/2,2.625,r.z1+.30];return reverse?[b,a]:[a,b];}).filter(Boolean);}
  // Continuous illustrative air paths also include the permanently open door-top vents.
  function doorVentPaths(reverse=false){const r=data().rooms[roomIndex],lightRoom=roomIndex<3?roomIndex+6:roomIndex-3,doors=(window.hopeWindowLightPreview?.windows||[]).filter(q=>q.room===lightRoom&&q.door);const court=q=>q.axis==='z'?q.aperture.plane>(r.z0+r.z1)/2:(r.building==='A'?q.aperture.plane<(r.x0+r.x1)/2:q.aperture.plane>(r.x0+r.x1)/2),back=doors.find(q=>!court(q)),front=doors.find(court);if(!back||!front)return [];const y=r.building==='new'?2.625:r.building==='A'?2.85:2.685,point=q=>{const mid=(q.aperture.lo+q.aperture.hi)/2;return q.axis==='z'?[mid,y,q.aperture.plane+q.side*.3]:[q.aperture.plane+q.side*.3,y,mid];},a=point(back),b=point(front);return [reverse?[b,a]:[a,b]];}
- // These are conceptual traces, not calculated air velocities or streamlines.
- // A single exposed facade gets short local in/out loops; across-room links
- // appear only when the user has opened something on both sides.
+ // V124: permanent ventilation and connected room-volume traces.
+ // Conceptual exchange paths only; the curves are not calculated air velocities.
+ function backgroundFlowPaths(reverse=false){
+  const r=data().rooms[roomIndex];return [...paths(reverse),...doorVentPaths(reverse)].map(([a,b],index)=>{
+   const at=t=>a.map((v,k)=>v+(b[k]-v)*t),c=at(.32),d=at(.68);
+   c[1]=Math.max(r.floorY+1.5,Math.min(a[1],b[1])-.65);d[1]=Math.max(r.floorY+1.65,Math.min(a[1],b[1])-.5);
+   return {kind:'background',vent:index<2?'window':'door',points:[a,c,d,b]};
+  });
+ }
  function openingFlowPaths(reverse=false){
-  const [back,front]=selectedOpenings,at=(q,along,height,offset)=>{const a=q.aperture,p=a.plane+(q.side||1)*offset,v=a.lo+(a.hi-a.lo)*along,y=a.bottom+(a.top-a.bottom)*height;return q.axis==='z'?[v,y,p]:[p,y,v];};
+  const r=data().rooms[roomIndex],[back,front]=selectedOpenings;
+  const at=(q,along,height,offset)=>{const a=q.aperture,p=a.plane+(q.side||1)*offset,v=a.lo+(a.hi-a.lo)*along,y=a.bottom+(a.top-a.bottom)*height;return q.axis==='z'?[v,y,p]:[p,y,v];};
+  const depth=q=>Math.min(2.6,(q.axis==='z'?r.z1-r.z0:r.x1-r.x0)*.43);
+  const connect=(a,b,kind)=>({kind,from:a.id,to:b.id,points:[at(a,.45,.48,.12),at(a,.45,.38,-depth(a)),at(b,.55,.67,-depth(b)),at(b,.55,.58,.12)]});
   let flows=[];
-  if(back.length&&front.length){for(let i=0;i<Math.max(back.length,front.length);i++){const a=back[i%back.length],b=front[i%front.length];flows.push({kind:'cross',points:[at(a,.5,.55,.12),at(a,.5,.55,-.25),at(b,.5,.55,-.25),at(b,.5,.55,.12)]});}}
-  else for(const q of [...back,...front])flows.push({kind:'local',points:[at(q,.3,.35,.12),at(q,.3,.35,-1.5),at(q,.7,.7,-1.5),at(q,.7,.7,.12)]});
-  if(reverse)flows=flows.map(f=>({...f,points:f.points.slice().reverse()}));return flows;
+  if(back.length&&front.length){for(let i=0;i<Math.max(back.length,front.length);i++)flows.push(connect(back[i%back.length],front[i%front.length],'cross'));}
+  else {
+   const side=[...back,...front].sort((a,b)=>a.aperture.lo-b.aperture.lo);
+   if(side.length>1)for(let i=0;i<side.length-1;i++)flows.push(connect(side[i],side[i+1],'same-side'));
+   else if(side.length){const q=side[0];flows.push({kind:'local',from:q.id,to:q.id,points:[at(q,.25,.35,.12),at(q,.2,.4,-depth(q)),at(q,.8,.72,-depth(q)),at(q,.75,.7,.12)]});}
+  }
+  if(reverse)flows=flows.map(f=>({...f,from:f.to,to:f.from,points:f.points.slice().reverse()}));return flows;
+ }
+ function volumeFlowPaths(reverse=false){
+  const r=data().rooms[roomIndex];return openingFlowPaths(reverse).flatMap(flow=>[-1,1].map(side=>({...flow,kind:'volume',sourceKind:flow.kind,points:flow.points.map((p,i)=>[p[0],Math.max(r.floorY+.7,Math.min(r.floorY+r.meanHeight-.35,p[1]+side*(i===0||i===3?.12:.48))),p[2]])})));
  }
  // Smooth Bezier traces with arc-length sampling keep markers moving evenly.
  // Trails and cone tips remain directional when the CO2 playback is paused.
  const flowMeshes=[];let flowRevision=0,flowCache=null;
  function smoothFlows(reverse){
   const key=roomIndex+':'+flowRevision+':'+reverse;if(flowCache?.key===key)return flowCache.flows;
-  const flows=openingFlowPaths(reverse).map(flow=>{const control=flow.points,points=[],lengths=[0];
+  const flows=[...backgroundFlowPaths(reverse),...openingFlowPaths(reverse),...volumeFlowPaths(reverse)].map(flow=>{const control=flow.points,points=[],lengths=[0];
    for(let i=0;i<=36;i++){const t=i/36,u=1-t,p=control[0].map((v,k)=>u*u*u*v+3*u*u*t*control[1][k]+3*u*t*t*control[2][k]+t*t*t*control[3][k]);points.push(p);if(i)lengths.push(lengths[i-1]+Math.hypot(...v17VecSub(p,points[i-1])));}
    const length=lengths.at(-1),at=f=>{const d=Math.max(0,Math.min(1,f))*length;let i=1;while(i<lengths.length-1&&lengths[i]<d)i++;const t=(d-lengths[i-1])/(lengths[i]-lengths[i-1]||1);return points[i-1].map((v,k)=>v+(points[i][k]-v)*t);};
    return {kind:flow.kind,points,length,at};});flowCache={key,flows};return flows;
@@ -14527,14 +14630,15 @@ const hopeSimulationPeople=(()=>{
  function arrowHead(p,direction,length=.27,radius=.105){const axis=v17VecUnit(direction),base=v17VecSub(p,v17VecScale(axis,length)),u=v17VecUnit(v17Cross(axis,Math.abs(axis[1])>.9?[1,0,0]:[0,1,0])),v=v17Cross(axis,u),raw=[];
   for(let i=0;i<6;i++){const ring=t=>v17VecAdd(base,v17VecScale(v17VecAdd(v17VecScale(u,Math.cos(t)),v17VecScale(v,Math.sin(t))),radius)),a=ring(i*Math.PI/3),b=ring((i+1)*Math.PI/3),n=v17VecUnit(v17Cross(v17VecSub(a,p),v17VecSub(b,p)));for(const q of [p,a,b])raw.push(...q,...n);}return raw;
  }
- function updateFlowMesh(i,raw){let mesh=flowMeshes[i];if(!mesh){const spec=[['HOPE-AIRFLOW-SCHEMATIC','#32aabe',1],['HOPE-AIRFLOW-OUTGOING','#e7a35e',1],['HOPE-AIRFLOW-GUIDES','#7da5a3',.28]][i];mesh=pushRuntimeMesh(spec[0],'details',spec[1],spec[2],[],false,false);mesh.hopeAirflow=true;flowMeshes[i]=mesh;if(i===0)marker=mesh;}
+ function updateFlowMesh(i,raw){let mesh=flowMeshes[i];if(!mesh){const spec=[['HOPE-AIRFLOW-SCHEMATIC','#32aabe',1],['HOPE-AIRFLOW-OUTGOING','#e7a35e',1],['HOPE-AIRFLOW-GUIDES','#7da5a3',.22],['HOPE-AIRFLOW-BACKGROUND','#7fb8b9',.48]][i];mesh=pushRuntimeMesh(spec[0],'details',spec[1],spec[2],[],false,false);mesh.hopeAirflow=true;flowMeshes[i]=mesh;if(i===0)marker=mesh;}
   mesh.raw=new Float32Array(raw);mesh.n=raw.length/6;delete mesh.v8Bounds;delete mesh.pickBounds;if(gl&&mesh.buf){gl.bindBuffer(gl.ARRAY_BUFFER,mesh.buf);gl.bufferData(gl.ARRAY_BUFFER,mesh.raw,gl.DYNAMIC_DRAW);}
  }
- function paint(seconds,ach,reverse,visible=true){const raw=[[],[],[]];if(visible&&ach>0)for(const [lane,flow]of smoothFlows(reverse).entries()){
-   raw[2].push(...v17TubeRaw(flow.points,.012,4));const count=flow.kind==='local'?3:5;
-   for(let k=0;k<count;k++){const t=(k/count+seconds*.12+lane*.07)%1,tail=Math.max(0,t-Math.min(.18,.65/flow.length)),pts=Array.from({length:5},(_,i)=>flow.at(tail+(t-tail)*i/4)),head=flow.at(t),before=flow.at(Math.max(0,t-.015)),ahead=flow.at(Math.min(1,t+.015)),target=raw[t<.5?0:1];
-    if(t-tail>.001)target.push(...v17TubeRaw(pts,.042,5));target.push(...arrowHead(head,v17VecSub(ahead,before)));}
-  }for(let i=0;i<3;i++)updateFlowMesh(i,raw[i]);v8LastDrawKey='';v8Wake();}
+ function paint(seconds,ach,reverse,visible=true){const raw=[[],[],[],[]];if(visible&&ach>0)for(const [lane,flow]of smoothFlows(reverse).entries()){
+   const subtle=flow.kind==='background',volume=flow.kind==='volume',count=subtle?2:volume?3:5;
+   raw[subtle?3:2].push(...v17TubeRaw(flow.points,subtle?.006:volume?.008:.012,4));
+   for(let k=0;k<count;k++){const rate=subtle?.065:.12,t=(k/count+seconds*rate+lane*.07)%1,tail=Math.max(0,t-Math.min(.18,.65/flow.length)),pts=Array.from({length:5},(_,i)=>flow.at(tail+(t-tail)*i/4)),head=flow.at(t),before=flow.at(Math.max(0,t-.015)),ahead=flow.at(Math.min(1,t+.015)),target=raw[subtle?3:t<.5?0:1];
+    if(t-tail>.001)target.push(...v17TubeRaw(pts,subtle?.018:volume?.025:.042,5));target.push(...arrowHead(head,v17VecSub(ahead,before),subtle?.16:volume?.21:.27,subtle?.055:volume?.075:.105));}
+  }for(let i=0;i<4;i++)updateFlowMesh(i,raw[i]);v8LastDrawKey='';v8Wake();}
  // Runtime-only swung sash previews at the registered apertures. Source geometry is preserved.
  function setOpeningIndicators(selection){if(!enabled||!selection)return;const r=data().rooms[roomIndex],lightRoom=roomIndex<3?roomIndex+6:roomIndex-3,all=(window.hopeWindowLightPreview?.windows||[]).filter(q=>q.room===lightRoom),raw=[[],[]],sash=[[],[]];openGlazing.clear();selectedOpenings=[[],[]];flowRevision++;
  const court=q=>q.axis==='z'?q.aperture.plane>(r.z0+r.z1)/2:(r.building==='A'?q.aperture.plane<(r.x0+r.x1)/2:q.aperture.plane>(r.x0+r.x1)/2);
@@ -14545,7 +14649,7 @@ const hopeSimulationPeople=(()=>{
  for(let side=0;side<2;side++){const list=all.filter(q=>!q.door&&!q.closedDoorKey&&Number(court(q))===side).sort((a,b)=>a.aperture.lo-b.aperture.lo);for(let j=0;j<2;j++){const q=list[j],on=!!selection.windows[2*side+j];mark(q,on);if(q&&on){selectedOpenings[side].push(q);openGlazing.add(q.id);swung(q);}}const door=all.find(q=>q.door&&Number(court(q))===side),on=!!selection.doors[side];mark(door,on);if(door&&on)selectedOpenings[side].push(door);if(door?.doorKey&&window.hopeDoorControls.isOpen(door.doorKey)!==on){const target=meshes.find(o=>o.hopeDoorKey===door.doorKey);if(target)window.hopeDoorControls.toggleFromObject(target);}}
  for(let i=0;i<2;i++){let mesh=sashMeshes[i];if(!mesh){mesh=pushRuntimeMesh('HOPE-AIRFLOW-SWUNG-SASH-'+i,'details',i?'#215b9a':'#7295a1',i?1:.28,[],false,false);mesh.hopeAirflow=true;mesh.v8Material=i?9:8;sashMeshes[i]=mesh;}mesh.raw=new Float32Array(sash[i]);mesh.n=sash[i].length/6;delete mesh.v8Bounds;delete mesh.pickBounds;if(gl&&mesh.buf){gl.bindBuffer(gl.ARRAY_BUFFER,mesh.buf);gl.bufferData(gl.ARRAY_BUFFER,mesh.raw,gl.DYNAMIC_DRAW);}}
  for(let i=0;i<2;i++){let mesh=openingMarkers[i];if(!mesh){mesh=pushRuntimeMesh('HOPE-AIRFLOW-OPENING-'+i,'details',i?'#3ab79c':'#9caea9',i?.9:.45,[],false,false);mesh.hopeAirflow=true;openingMarkers[i]=mesh;}mesh.raw=new Float32Array(raw[i]);mesh.n=raw[i].length/6;delete mesh.v8Bounds;delete mesh.pickBounds;if(gl&&mesh.buf){gl.bindBuffer(gl.ARRAY_BUFFER,mesh.buf);gl.bufferData(gl.ARRAY_BUFFER,mesh.raw,gl.DYNAMIC_DRAW);}}v8LastDrawKey='';v8Wake();}
- window.hopeAirflowScene={get,open,close,data,selectRoom,paths,doorVentPaths,openingFlowPaths,smoothFlows,paint,setOpeningIndicators,setCutaway(value){cutaway=!!value;if(enabled)return redraw();return get();}};
+ window.hopeAirflowScene={get,open,close,data,selectRoom,paths,doorVentPaths,backgroundFlowPaths,openingFlowPaths,volumeFlowPaths,smoothFlows,paint,setOpeningIndicators,setCutaway(value){cutaway=!!value;if(enabled)return redraw();return get();}};
 })();
 
 // Optional project-scope explorer. Highlights never alter source meshes.
@@ -14768,7 +14872,8 @@ window.hopeViewBridge={
  }
 };
 })();</script>
-<script defer src="assets/hope-cpu-depth.js"></script>
+<script defer src="assets/hope-sun-shadow-fallback-v124.js"></script>
+<script defer src="assets/hope-cpu-depth-v124.js"></script>
 <script defer src="assets/hope-photo-building-details.js"></script>
 <script defer src="assets/hope-photo-exterior-bands.js"></script>
 <script defer src="assets/hope-photo-teacher-repair.js"></script>
@@ -14796,9 +14901,9 @@ window.hopeViewBridge={
 <script defer src="assets/hope-sun-simulation.js"></script>
 <script defer src="assets/hope-simulation-sessions.js"></script>
 <script defer src="assets/hope-construction-timeline-v121.js"></script>
-<script defer src="assets/hope-evacuation-v121.js"></script>
-<script defer src="assets/hope-living-school-v121.js"></script>
-<script defer src="assets/hope-airflow-co2-v121.js"></script>
+<script defer src="assets/hope-evacuation-v124.js"></script>
+<script defer src="assets/hope-living-school-v124.js"></script>
+<script defer src="assets/hope-airflow-co2-v124.js"></script>
 <script defer src="assets/hope-project-data-v121.js"></script>
 <script defer src="assets/hope-support-school-v121.js"></script>
 <link rel="stylesheet" href="assets/hope-simulation-design.css">
@@ -14808,13 +14913,15 @@ window.hopeViewBridge={
 <link rel="stylesheet" href="assets/hope-simulation-experience-mobile-v122.css">
 <script defer src="assets/hope-environment-visuals-v121.js"></script>
 <script defer src="assets/hope-simulation-experience-mobile-v122.js"></script>
-<link rel="stylesheet" href="assets/hope-light-quick-controls-v122.css">
-<script defer src="assets/hope-light-quick-controls-v122.js"></script>
+<link rel="stylesheet" href="assets/hope-light-quick-controls-v124.css">
+<script defer src="assets/hope-light-quick-controls-v124.js"></script>
 <link rel="stylesheet" href="assets/hope-model-price-labels.css">
 <script defer src="assets/hope-model-price-labels.js"></script>
 <link rel="stylesheet" href="assets/hope-adaptive-quality.css">
 <script defer src="assets/hope-adaptive-quality.js"></script>
-<script defer src="assets/hope-share-view-v122.js"></script>
+<script defer src="assets/hope-share-view-v124.js"></script>
 <link rel="stylesheet" href="assets/hope-project-backup.css">
 <script defer src="assets/hope-project-backup.js"></script>
+<link rel="stylesheet" href="assets/hope-photo-layout-v124.css">
+<script defer src="assets/hope-photo-layout-v124.js"></script>
 </body></html>

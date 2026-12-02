@@ -4,7 +4,7 @@
  const schemas={
   evacuation:{scope:['all','existing','proposal','A','B'],count:[1,100],exits:['both','rear','courtyard'],extras:'bool',speed:[1,16]},
   living:{scenario:['current','expanded','event','custom'],zone:['campus','courtyard','blockA','blockB'],pupils:[0,300],visitors:'bool',density:['normal','reduced'],activity:['gathering','break','lesson','lunch'],speed:[1,4]},
-  airflow:{room:[0,8],occupants:[0,100],activity:['class','sport','custom'],generation:[0,1],outdoor:[250,1500],initial:[250,10000],duration:[10,240],ventMode:['openings','manual'],ach:[0,100],weather:['calm','typical','breezy'],wind:['across','along'],direction:['forward','reverse'],speed:[1,120],particles:'bool',cutaway:'bool'},
+  airflow:{room:[0,8],occupants:[0,100],activity:['class','sport','custom'],generation:[0,1],outdoor:[250,1500],initial:[250,10000],duration:[10,240],ventMode:['openings','manual'],ach:[0,100],weather:['calm','typical','breezy'],wind:['across','along'],direction:['forward','reverse'],speed:[1,1200],particles:'bool',cutaway:'bool'},
   construction:{progress:[0,100],cutaway:'bool',speed:[.5,2]},
   support:{topic:['classrooms','furniture','services'],item:['desks','teacher','boards','shelves'],count:[0,3],cutaway:'bool',basis:['unit','classroom','selection'],service:['gutters','downpipe','electrical','lightning','handwash']},
   sun:{minutes:[0,1440],speed:[1,60],enabled:'bool',shadows:'bool'},
