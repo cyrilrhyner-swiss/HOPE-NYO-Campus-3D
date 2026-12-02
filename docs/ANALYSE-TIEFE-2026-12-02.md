@@ -66,6 +66,7 @@ Ergänzt `docs/REVIEW-2026-12-02.md`. Geometrie, Masse und Ingenieurentscheide w
 | **Summe** | **75** |
 
 Die Zuordnung folgt der ersten Fehlermeldung und ist nicht in jedem Fall eindeutig.
+Ausserdem überschreibt mindestens ein Prüfskript beim Lauf eine versionierte Datei (`site/tools/pass9_garden_path_runtime_check.json`). Ausgaben von Tests gehören in einen ignorierten Ordner.
 
 → Jeden Test einordnen: **reparieren**, **auf den ausgelieferten Code umstellen** oder **ausmustern**. Danach GitHub-Aktion, die `npm test` bei jedem Branch ausführt. Ein Teil der Tests prüft zudem ältere Dateikopien statt der geladenen Versionen (siehe Review-Bericht, A1).
 
