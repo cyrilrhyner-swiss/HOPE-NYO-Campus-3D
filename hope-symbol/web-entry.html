@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HOPE · Schule in Ngarama</title>
+<style>
+*{box-sizing:border-box}
+html,body,main{margin:0;width:100%;height:100%;overflow:hidden}
+body{background:#10191b;color:#f2f6ed;font:600 13px/1.25 system-ui,sans-serif;color-scheme:dark}
+main{position:relative;isolation:isolate}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+video.cover{opacity:0;transition:opacity .22s ease-out}video.playing{opacity:1}
+[hidden]{display:none!important}
+button,a,summary{color:inherit;font:inherit;-webkit-tap-highlight-color:transparent}
+a,summary{cursor:pointer;text-decoration:none}
+a:focus-visible,summary:focus-visible{outline:2px solid #9ceacb;outline-offset:2px}
+.actions{position:absolute;right:max(6px,env(safe-area-inset-right));top:max(5px,env(safe-area-inset-top));z-index:2;display:flex;align-items:flex-start;gap:4px}
+.quick,summary,.enter{border:1px solid #789b88;border-radius:24px;background:#11271ef2}
+.quick{display:flex;overflow:hidden}
+.quick a,summary,.enter{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:0 10px}
+.quick a+a{border-left:1px solid #648373}.quick a:focus-visible{outline-offset:-3px}
+svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#quick-air svg{color:#9ce5dc}#quick-rain svg{color:#a5d9fc}
+summary{list-style:none}summary::-webkit-details-marker{display:none}
+details[open] summary{background:#274133}
+.menu{position:absolute;right:0;top:calc(100% + 4px);min-width:180px;max-height:calc(100dvh - 54px);overflow:auto;padding:4px;background:#12271ffb;border:1px solid #769580;border-radius:10px;box-shadow:0 3px 16px #0005}
+.menu a{display:block;padding:8px;border-radius:6px}.menu a:hover,.menu a:focus-visible{background:#2d483a}
+.enter{position:absolute;bottom:max(9px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);white-space:nowrap;padding:0 14px}
+.enter:hover,summary:hover,.quick a:hover{background:#284738}
+#loop-toggle{position:absolute;right:7px;bottom:5px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#eff9ef;cursor:pointer}
+#loop-toggle span{display:grid;place-items:center;margin:auto;width:30px;height:30px;border:1px solid #789b88;border-radius:50%;background:#11271ef2;font-size:12px}
+#loop-toggle:focus-visible{outline:2px solid #9ceacb;outline-offset:-2px}
+@media(min-height:380px) and (max-aspect-ratio:4/5){.enter{bottom:max(16px,calc(50% - 31vw - 44px))}}
+@media(pointer:coarse){.quick a,summary,.enter{min-height:44px;min-width:44px}}
+@media(max-height:245px){.cover{top:20px;height:calc(100% - 35px)}.enter{bottom:3px}}
+@media(prefers-reduced-motion:reduce){video.cover{transition:none}}
+</style>
+<main>
+  <img id="cover" class="cover" width="960" height="520" alt="">
+  <video class="cover" muted playsinline loop preload="none" aria-hidden="true"></video>
+  <div class="actions">
+    <div class="quick">
+      <a id="quick-air" href="__HOPE_VIEWER_URL__?simulation=air"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7h9a2 2 0 1 0-2-2M2 10h14a2 2 0 1 0-2-2M4 13h7a2 2 0 1 1-2 2"/></svg><span>Luft</span></a>
+      <a id="quick-rain" href="__HOPE_VIEWER_URL__?simulation=rain"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 12a3 3 0 0 1 0-6 4.5 4.5 0 0 1 8.4-1A3.5 3.5 0 0 1 15 12M6 14l-1 2m5-2-1 2m5-2-1 2"/></svg><span>Regen</span></a>
+    </div>
+    <details>
+      <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/><circle cx="7" cy="5" r="1.7"/><circle cx="13" cy="10" r="1.7"/><circle cx="8" cy="15" r="1.7"/></svg><span>Simulationen</span></summary>
+      <nav class="menu"></nav>
+    </details>
+  </div>
+  <button id="loop-toggle" type="button" hidden><span aria-hidden="true">Ⅱ</span></button>
+  <a id="open-view" class="enter" href="__HOPE_VIEWER_URL__?reveal=classroom"><span>Die Schule betreten</span><span aria-hidden="true">›</span></a>
+</main>
+<noscript><a href="__HOPE_VIEWER_URL__"><img class="cover" src="__HOPE_COVER_URL__" alt="HOPE – Schule in Ngarama"></a></noscript>
+<script>
+(() => {
+  'use strict';
+  const params = new URLSearchParams(location.search);
+  const languages = {
+    de:['Schule in Ngarama','Die Schule betreten','Luft','Regen','Simulationen','Lüftung','Regenwasser','Sonne & Oberlichter','Solarstrom · Block B','Schulalltag','Film abspielen'],
+    en:['School in Ngarama','Step inside','Air','Rain','Simulations','Airflow','Rainwater','Sun & rooflights','Solar PV · Block B','School life','Play film'],
+    fr:['École de Ngarama','Entrer dans l’école','Air','Pluie','Simulations','Ventilation','Eau de pluie','Soleil et lanterneaux','Solaire · Bloc B','Vie scolaire','Lire le film'],
+    es:['Escuela de Ngarama','Entrar en la escuela','Aire','Lluvia','Simulaciones','Ventilación','Agua de lluvia','Sol y lucernarios','Solar · Bloque B','Vida escolar','Ver la película']
+  };
+  const lang = Object.hasOwn(languages,params.get('lang')) ? params.get('lang') : 'de';
+  const copy = languages[lang];
+  document.documentElement.lang = lang;
+  document.title = 'HOPE · '+copy[0];
+  const viewer = new URL('__HOPE_VIEWER_URL__',location.href);
+  viewer.search = params.toString();
+  viewer.hash = location.hash;
+  const scenes = ['air','rain','sun','energy','people'];
+  const framed = window.top !== window;
+  const header = framed && innerHeight <= 330;
+  const phone = innerWidth <= 480 && (matchMedia('(pointer: coarse)').matches || innerHeight >= 480);
+  function urlFor(action) {
+    const target = new URL(viewer);
+    target.searchParams.set('lang',lang);
+    if (scenes.includes(action)) {
+      target.searchParams.set('simulation',action);
+      target.searchParams.delete('reveal');
+    } else if (action === 'inside') {
+      target.searchParams.set('reveal','classroom');
+      target.searchParams.delete('simulation');
+    }
+    return target;
+  }
+  if (scenes.includes(params.get('simulation')) || params.get('reveal') === 'classroom' || params.get('mode') === 'explore') {
+    location.replace(viewer.href);
+    return;
+  }
+  document.querySelector('#cover').src = '__HOPE_COVER_URL__';
+  const opener = document.querySelector('#open-view');
+  const details = document.querySelector('details');
+  const menu = details.querySelector('nav');
+  const video = document.querySelector('video');
+  let visible = false, pageReady = false, pending = 0, host = false, expanded = false;
+  let launchTimer = 0, returnFocus = opener;
+  const loopControl = document.querySelector('#loop-toggle');
+  const loopLabels = {
+    de:['Vorschau pausieren','Vorschau abspielen'],en:['Pause preview','Play preview'],
+    fr:['Mettre l’aperçu en pause','Lire l’aperçu'],es:['Pausar la vista previa','Reproducir la vista previa']
+  }[lang];
+  let pausedByUser = false;
+  function syncLoopControl() {
+    loopControl.setAttribute('aria-label',loopLabels[pausedByUser ? 1 : 0]);
+    loopControl.querySelector('span').textContent = pausedByUser ? '▶' : 'Ⅱ';
+  }
+  loopControl.addEventListener('click',() => {
+    pausedByUser = !pausedByUser;
+    syncLoopControl();
+    if (pausedByUser) video.pause(); else refresh();
+  });
+  syncLoopControl();
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const connection = navigator.connection;
+  const parentOrigin = (() => { try {return new URL(document.referrer).origin;} catch {return '*';} })();
+  function hostMessage(type,simulation) {
+    parent.postMessage({type,simulation},parentOrigin === 'null' ? '*' : parentOrigin);
+  }
+  function activate(event,action) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button > 0) return;
+    event.preventDefault();
+    returnFocus = menu.contains(event.currentTarget) ? details.querySelector('summary') : event.currentTarget;
+    details.open = false;
+    const url = urlFor(action);
+    if (header && host) {
+      clearTimeout(launchTimer);
+      hostMessage('hope-logo:expand',scenes.includes(action) ? action : undefined);
+      launchTimer = setTimeout(() => location.replace(url.href),450);
+    } else location.replace(url.href);
+  }
+  function link(element,label,action) {
+    const span = element.querySelector('span');
+    if (span) span.textContent = label; else element.textContent = label;
+    element.href = urlFor(action).href;
+    element.addEventListener('click',event => activate(event,action));
+  }
+  link(opener,copy[header || phone ? 1 : 10],header || phone ? 'inside' : 'film');
+  link(document.querySelector('#quick-air'),copy[2],'air');
+  link(document.querySelector('#quick-rain'),copy[3],'rain');
+  details.querySelector('summary span').textContent = copy[4];
+  menu.setAttribute('aria-label',copy[4]);
+  scenes.forEach((scene,i) => {
+    const a = document.createElement('a');
+    link(a,copy[i+5],scene);
+    menu.append(a);
+  });
+  document.addEventListener('keydown',event => {
+    if (event.key === 'Escape' && details.open) {details.open = false; details.querySelector('summary').focus();}
+  });
+  document.addEventListener('pointerdown',event => {if (!details.contains(event.target)) details.open = false;});
+  function refresh() {
+    clearTimeout(pending);
+    if (!pageReady || !visible || document.hidden || expanded || motion.matches || connection?.saveData || /^(slow-2g|2g)$/.test(connection?.effectiveType || '')) {
+      video.pause();
+      video.classList.remove('playing');
+      loopControl.hidden = true;
+      return;
+    }
+    if (!header && !phone) {
+      // The full studio starts automatically for visitors opening the full-size film.
+      pending = setTimeout(() => { if (!details.open && !document.querySelector('.actions :focus')) location.replace(urlFor('film').href); },450);
+      return;
+    }
+    if (pausedByUser) {loopControl.hidden = false; return;}
+    pending = setTimeout(() => {
+      if (!video.getAttribute('src')) video.src = '__HOPE_LOOP_URL__';
+      video.play().catch(() => {});
+    },350);
+  }
+  video.addEventListener('playing',() => {video.classList.add('playing');loopControl.hidden=false;});
+  if (header) {
+    window.addEventListener('message',event => {
+      if (event.source !== parent || (parentOrigin !== '*' && parentOrigin !== 'null' && event.origin !== parentOrigin)) return;
+      if (event.data?.type === 'hope-logo:available') host = true;
+      if (event.data?.type === 'hope-logo:expanded') {clearTimeout(launchTimer); expanded = true; refresh();}
+      if (event.data?.type === 'hope-logo:closed') {expanded = false; returnFocus.focus({preventScroll:true}); refresh();}
+    });
+    hostMessage('hope-logo:hello');
+    addEventListener('load',() => hostMessage('hope-logo:hello'),{once:true});
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {visible = entries[0].isIntersecting; refresh();}).observe(document.querySelector('main'));
+  } else visible = true;
+  function afterLoad() {pageReady = true; refresh();}
+  if (document.readyState === 'complete') afterLoad(); else addEventListener('load',afterLoad,{once:true});
+  motion.addEventListener?.('change',refresh);
+  connection?.addEventListener?.('change',refresh);
+  document.addEventListener('visibilitychange',refresh);
+})();
+</script>
+</html>
