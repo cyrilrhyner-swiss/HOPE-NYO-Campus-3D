@@ -141,3 +141,16 @@ body.hopePhoneSim[data-hope-phone-sheet="hub"] #hopeSunPanel .simTileArrow {righ
 @supports (-webkit-touch-callout:none) {
   body.hopePhoneSim[data-hope-phone-sheet="quick"] [data-hope-phone-active] :is(select,input[type="date"],input[type="text"],input[type="number"]) {font-size:16px!important}
 }
+
+/* These non-interactive overlays report a real change on the selected model opening. */
+#hopeOpeningStatus, #hopeOpeningRing {display:none;position:absolute;z-index:39;pointer-events:none}
+body.simInspectActive #hopeOpeningStatus {
+  display:block; bottom:12px; left:50%; transform:translateX(-50%); width:max-content; max-width:calc(100% - 16px);
+  padding:6px 10px; border-radius:9px; border:1px solid #dce7d7; background:#214d3e; color:#fff;
+  box-shadow:0 2px 9px #192f2930; text-align:center; font:600 13px/1.35 system-ui,sans-serif;
+}
+body.simInspectActive #hopeOpeningStatus:empty {width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(100%)}
+body.simInspectActive #hopeOpeningRing:not([hidden]) {
+  display:block; width:26px; height:26px; transform:translate(-50%,-50%); box-sizing:border-box;
+  border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 2px #28664e, inset 0 0 0 1px #28664e;
+}

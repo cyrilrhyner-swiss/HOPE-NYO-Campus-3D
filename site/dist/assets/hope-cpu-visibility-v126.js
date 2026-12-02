@@ -28,11 +28,11 @@ function bounds(mesh){
  for(let i=0;i+2<raw.length;i+=stride){const x=raw[i],y=raw[i+1],z=raw[i+2];if(!Number.isFinite(x+y+z))return null;x0=Math.min(x0,x);y0=Math.min(y0,y);z0=Math.min(z0,z);x1=Math.max(x1,x);y1=Math.max(y1,y);z1=Math.max(z1,z);}
  box={x0,y0,z0,x1,y1,z1,stride,length:raw.length};if(!dynamic)boxes.set(raw,box);return box;
 }
-function frame(matrix,width,height,renderer){
+function frame(matrix,width,height,renderer,region){
  const m=matrix;if(!m||m.length!==16||!Array.from(m).every(Number.isFinite)||!(width>0&&height>0))return null;
  // Keep four pixels of padding so geometry touching the edge always passes.
- const mx=1+8/width,my=1+8/height,planes=[];
- for(const [row,scale,sign]of [[0,mx,1],[0,mx,-1],[1,my,1],[1,my,-1]])planes.push([scale*m[3]+sign*m[row],scale*m[7]+sign*m[4+row],scale*m[11]+sign*m[8+row],scale*m[15]+sign*m[12+row]]);
+ const left=(region?.left||0)-4,right=(region?.right??width)+4,top=(region?.top||0)-4,bottom=(region?.bottom??height)+4,planes=[];
+ for(const [row,scale,sign]of [[0,1-2*left/width,1],[0,2*right/width-1,-1],[1,2*bottom/height-1,1],[1,1-2*top/height,-1]])planes.push([scale*m[3]+sign*m[row],scale*m[7]+sign*m[4+row],scale*m[11]+sign*m[8+row],scale*m[15]+sign*m[12+row]]);
  const gpu=renderer==='webgl';
  // WebGL clips exactly at its projection near plane. Canvas also clips w below .15.
  if(!gpu)planes.push([m[3],m[7],m[11],m[15]-.15]);
@@ -74,13 +74,12 @@ function frame(matrix,width,height,renderer){
   // triangle. Only visible faces and triangles crossing the near plane need
   // their own output objects. Keep exactly the same face order and metadata.
   const raw=mesh.raw;
-  const xRight=width+4,yBottom=height+4;
   const x0=m[0],x1=m[4],x2=m[8],x3=m[12];
   const y0=m[1],y1=m[5],y2=m[9],y3=m[13];
   const w0=m[3],w1=m[7],w2=m[11],w3=m[15];
   const z0=m[2],z1=m[6],z2=m[10],z3=m[14];
   function push(k,px,py,pw,qx,qy,qw,rx,ry,rw){
-   if(Math.max(px,qx,rx)<-4||Math.min(px,qx,rx)>xRight||Math.max(py,qy,ry)<-4||Math.min(py,qy,ry)>yBottom)return;
+   if(Math.max(px,qx,rx)<left||Math.min(px,qx,rx)>right||Math.max(py,qy,ry)<top||Math.min(py,qy,ry)>bottom)return;
    if(Math.abs((qx-px)*(ry-py)-(rx-px)*(qy-py))<minimumArea)return;
    faces.push([Math.max(pw,qw,rw),px,py,qx,qy,rx,ry,mesh,raw[k+3],raw[k+4],raw[k+5],
     (raw[k]+raw[k+6]+raw[k+12])/3,(raw[k+1]+raw[k+7]+raw[k+13])/3,

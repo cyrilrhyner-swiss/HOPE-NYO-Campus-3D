@@ -203,6 +203,19 @@ function render(ctx,w,h,sw,sh,faces,alpha,color,options){
   buckets[Math.max(0,Math.min(63,Math.floor(near*2)))].push(entry);
  }
  const pattern=/[\d.]+/g,fast=prepareFastClay(options,w,h);
+ const rainMask=options?.rainMask,wet=options?.rainWetness||0;
+ const wetR=1-.34*wet,wetG=1-.29*wet,wetB=1-.27*wet;
+ let exposedGround=null;
+ if(rainMask&&wet&&options.inverseVP){
+  const m=options.inverseVP,near=options.near||.12,far=options.far||360,A=(far+near)/(far-near),B=-2*far*near/(far-near);
+  const axis=(j,origin)=>[2*m[j]/(w*rainMask.step),-2*m[4+j]/(h*rainMask.step),
+   (-m[j]+m[4+j]+A*m[8+j]+m[12+j])/rainMask.step,(B*m[8+j]-origin)/rainMask.step];
+  const u=axis(0,rainMask.x0),v=axis(2,rainMask.z0),size=rainMask.size;
+  exposedGround=(x,y,z)=>{
+   const ix=Math.floor((u[0]*x+u[1]*y+u[2])/z+u[3]),iz=Math.floor((v[0]*x+v[1]*y+v[2])/z+v[3]);
+   return ix<0||iz<0||ix>=size||iz>=size||!rainMask.pixels[iz*size+ix];
+  };
+ }
  // One row per contrast level, shared by all soffit triangles of the same
  // colour in this frame. Packed colours avoid four float conversions per pixel.
  const roofPalettes=new Map();
@@ -278,10 +291,10 @@ function render(ctx,w,h,sw,sh,faces,alpha,color,options){
  // Walk only the covered span of large solid triangles. On phone-sized
  // buffers, a long roof or wall often spans tens of thousands of pixels.
  // Reciprocal depth and coverage use the same viewport tolerance as below.
- function fastSolidTriangle(f,left,right,top,bottom,du,dv,inv,invDepthDx){
+ function fastSolidTriangle(f,left,right,top,bottom,du,dv,inv,invDepthDx,rainGround){
   const x0=f[1]*sx,y0=f[2]*sy,x1=f[3]*sx,y1=f[4]*sy,x2=f[5]*sx,y2=f[6]*sy;
   const d0=1/f[15],d1=1/f[16],d2=1/f[17],gradients=[du,dv,-du-dv];
-  let solid,shaded=false;
+  let solid,damp,shaded=false;
   for(let y=top;y<=bottom;y++){
    const u=((y1-y2)*(left+.5-x2)+(x2-x1)*(y+.5-y2))*inv;
    const v=((y2-y0)*(left+.5-x2)+(x0-x2)*(y+.5-y2))*inv;
@@ -295,8 +308,9 @@ function render(ctx,w,h,sw,sh,faces,alpha,color,options){
      const rgb=color(f[7],f[8],f[9],f[10],f[11],f[12],f[13]).match(pattern);
      if(!rgb||rgb.length<3)return;
      rgba[0]=+rgb[0];rgba[1]=+rgb[1];rgba[2]=+rgb[2];solid=packed[0];shaded=true;
+     if(rainGround){rgba[0]=+rgb[0]*wetR;rgba[1]=+rgb[1]*wetG;rgba[2]=+rgb[2]*wetB;damp=packed[0];}
     }
-    depth[i]=z;pixels[i]=solid;
+    depth[i]=z;pixels[i]=rainGround&&exposedGround(i-y*w+.5,y+.5,z)?damp:solid;
    }
   }
  }
@@ -312,9 +326,10 @@ function render(ctx,w,h,sw,sh,faces,alpha,color,options){
   let skyShare=null;
   const d0=1/f[15],d1=1/f[16],d2=1/f[17],inv=1/det,du=(y1-y2)*inv,dv=(y2-y0)*inv;
   const invDepthDx=(d0-d2)*du+(d1-d2)*dv,invDepthDy=((d0-d2)*(x2-x1)+(d1-d2)*(x0-x2))*inv;
+  const mesh=f[7],rainGround=exposedGround&&Math.abs(f[9])>.58&&(mesh.hopeGroundFinish||mesh.cat==='terrain'&&/^site-P_(?:CAMPUS|GRASS|FOREST)$/i.test(mesh.id));
   const finish=fast&&f[7].hopeFastClay&&Math.abs(det)>1.5?fastClay(f,fast,invDepthDx,invDepthDy):detailedFinish;
   if(options?.fast&&!finish&&writeDepth&&pixels&&!shadow&&right-left>=24&&bottom-top>=8){
-   fastSolidTriangle(f,left,right,top,bottom,du,dv,inv,invDepthDx);
+   fastSolidTriangle(f,left,right,top,bottom,du,dv,inv,invDepthDx,rainGround);
    return;
   }
   if(options?.fast&&finish?.ridges&&writeDepth&&pixels&&!shadow){
@@ -329,7 +344,7 @@ function render(ctx,w,h,sw,sh,faces,alpha,color,options){
      const sky=color(f[7],f[8],f[9],f[10],f[11],f[12],f[13],true).match(pattern);
      skyShare=[Math.min(1,+sky[0]/Math.max(1,red)),Math.min(1,+sky[1]/Math.max(1,green)),Math.min(1,+sky[2]/Math.max(1,blue))];
     }
-    rgba[0]=red;rgba[1]=green;rgba[2]=blue;solid=packed[0];shaded=true;}if(writeDepth&&!finish&&!reflective&&!shadow&&!classroom&&pixels){depth[di]=z;pixels[di]=solid;continue;}const px=di*4;let r=red,g=green,b=blue;if(finish){const c=finish,u=((c.u[0]*(x+.5)+c.u[1]*(y+.5)+c.u[2])/z+c.u[3])/c.periodU,v=((c.v[0]*(x+.5)+c.v[1]*(y+.5)+c.v[2])/z+c.v[3])/c.periodV,tx=Math.floor(u*c.tw+1e-7),ty=c.grid?Math.floor(v*c.th+1e-7):0;
+    rgba[0]=red;rgba[1]=green;rgba[2]=blue;solid=packed[0];shaded=true;}if(writeDepth&&!finish&&!reflective&&!shadow&&!classroom&&!rainGround&&pixels){depth[di]=z;pixels[di]=solid;continue;}const px=di*4;let r=red,g=green,b=blue;if(finish){const c=finish,u=((c.u[0]*(x+.5)+c.u[1]*(y+.5)+c.u[2])/z+c.u[3])/c.periodU,v=((c.v[0]*(x+.5)+c.v[1]*(y+.5)+c.v[2])/z+c.v[3])/c.periodV,tx=Math.floor(u*c.tw+1e-7),ty=c.grid?Math.floor(v*c.th+1e-7):0;
     let i=tx&(c.tw-1),j=ty&(c.th-1);
     if(c.mirror){if(tx&c.tw)i=c.tw-1-i;if(ty&c.th)j=c.th-1-j;}
     const index=j*c.tw+i;
@@ -375,7 +390,8 @@ function render(ctx,w,h,sw,sh,faces,alpha,color,options){
      const grain=top*(1-fy)+bottom*fy;r*=grain;g*=grain;b*=grain;
     }else if(c.rgb){r*=c.data[index*3];g*=c.data[index*3+1];b*=c.data[index*3+2];}
     else{const tone=c.data[index],factor=c.grid?tone:1+tone*c.strength;r*=factor;g*=factor;b*=factor;}
-   }if(classroom){indoorRGB[0]=r;indoorRGB[1]=g;indoorRGB[2]=b;classroom(x+.5,y+.5,z,indoorRGB,skyShare);r=indoorRGB[0];g=indoorRGB[1];b=indoorRGB[2];}if(shadow&&!f[7].hopeLightSpill&&!f[7].hopeFixture){const shade=shadow(x+.5,y+.5,z);r*=shade;g*=shade;b*=shade;}if(reflective){reflective(data,px,x+.5,y+.5,z,r,g,b,red);if(writeDepth)depth[di]=z;continue;}if(writeDepth){depth[di]=z;data[px]=r;data[px+1]=g;data[px+2]=b;data[px+3]=255;}else{const invA=1-a;data[px]=r*a+data[px]*invA;data[px+1]=g*a+data[px+1]*invA;data[px+2]=b*a+data[px+2]*invA;data[px+3]=255;}}
+   }if(rainGround&&exposedGround(x+.5,y+.5,z)){r*=wetR;g*=wetG;b*=wetB;}
+   if(classroom){indoorRGB[0]=r;indoorRGB[1]=g;indoorRGB[2]=b;classroom(x+.5,y+.5,z,indoorRGB,skyShare);r=indoorRGB[0];g=indoorRGB[1];b=indoorRGB[2];}if(shadow&&!f[7].hopeLightSpill&&!f[7].hopeFixture){const shade=shadow(x+.5,y+.5,z);r*=shade;g*=shade;b*=shade;}if(reflective){reflective(data,px,x+.5,y+.5,z,r,g,b,red);if(writeDepth)depth[di]=z;continue;}if(writeDepth){depth[di]=z;data[px]=r;data[px+1]=g;data[px+2]=b;data[px+3]=255;}else{const invA=1-a;data[px]=r*a+data[px]*invA;data[px+1]=g*a+data[px+1]*invA;data[px+2]=b*a+data[px+2]*invA;data[px+3]=255;}}
   }
  }
  // Near-first buckets make hidden fragments cheap while per-pixel depth

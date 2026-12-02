@@ -2,24 +2,27 @@
 (function(root){
 'use strict';
 function geometry(width,height,aspect,orientation='side-by-side'){
- const W=Math.max(240,Number(width)||240),H=Math.max(200,Number(height)||200),A=Math.max(.1,Number(aspect)||1),gap=12;
+ const W=Math.max(240,Number(width)||240),H=Math.max(200,Number(height)||200),A=Math.max(.1,Number(aspect)||1);
+ const narrow=W<=760||(W<=1000&&H<=430),gap=narrow?8:12;
  const sidebar=W>=900||(W>=640&&H<600),panelW=sidebar?(W>=1000?238:190):W-2*gap;
- const panelH=sidebar?H-2*gap:Math.min(220,Math.max(150,H*.28));
- const areaW=sidebar?W-panelW-3*gap:W-2*gap,areaH=sidebar?H-74:H-panelH-84;
- if(orientation==='stacked'){
-  const rowGap=42,cellH=Math.max(1,(areaH-rowGap)/2),w=Math.max(1,Math.min(areaW,cellH*A)),h=w/A;
-  const x=gap+(areaW-w)/2,y=36+(Math.max(1,areaH)-2*h-rowGap)/2;
-  return {sidebar,model:{x,y,w,h},photo:{x,y:y+h+rowGap,w,h},panel:{x:sidebar?W-panelW-gap:gap,y:sidebar?gap:H-panelH-gap,w:panelW,h:panelH}};
- }
- const cellW=(areaW-gap)/2,w=Math.max(1,Math.min(cellW,Math.max(1,areaH)*A)),h=w/A;
- const y=36+(Math.max(1,areaH)-h)/2,left=gap+(cellW-w)/2;
- return {sidebar,model:{x:left,y,w,h},photo:{x:gap+cellW+gap+(cellW-w)/2,y,w,h},panel:{x:sidebar?W-panelW-gap:gap,y:sidebar?gap:H-panelH-gap,w:panelW,h:panelH}};
+ const panelH=sidebar?H-2*gap:narrow?Math.min(180,Math.max(108,H*.24)):Math.min(220,Math.max(150,H*.28));
+ const panel={x:sidebar?W-panelW-gap:gap,y:sidebar?gap:H-panelH-gap,w:panelW,h:panelH};
+ const areaW=sidebar?W-panelW-3*gap:W-2*gap,top=narrow?27:36;
+ const areaH=Math.max(1,(sidebar?H-30:panel.y-30)-top),rowGap=narrow?36:42;
+ const sideW=Math.max(1,Math.min((areaW-gap)/2,areaH*A));
+ const stackW=Math.max(1,Math.min(areaW,Math.max(1,(areaH-rowGap)/2)*A));
+ const stacked=orientation==='stacked'||(orientation==='auto'&&stackW>sideW);
+ const w=stacked?stackW:sideW,h=w/A;
+ const y=top+(areaH-(stacked?2*h+rowGap:h))/2;
+ const x=gap+((stacked?areaW:(areaW-gap)/2)-w)/2;
+ return {sidebar,orientation:stacked?'stacked':'side-by-side',model:{x,y,w,h},
+  photo:{x:stacked?x:x+(areaW+gap)/2,y:stacked?y+h+rowGap:y,w,h},panel};
 }
 root.HopePhotoLayoutMath={geometry};
 const doc=root.document,scene=root.hopePhotoLayoutScene,main=doc?.getElementById('main'),panel=doc?.getElementById('photoComparePanel'),image=doc?.getElementById('compareImage');
 if(!scene||!main||!panel||!image||doc.getElementById('hopePhotoEqualViews'))return;
 const figure=image.parentElement,originalParent=figure.parentElement,originalNext=figure.nextSibling,originalId=figure.id,moved=[],sections=[],disclosures=[];
-let enabled=false,active=false,orientation='side-by-side';
+let preference=null,enabled=false,active=false,orientation='auto',placement='side-by-side';
 const make=(tag,text,id)=>{const el=doc.createElement(tag);if(text)el.textContent=text;if(id)el.id=id;return el;};
 const toggle=make('button','Equal side-by-side','hopePhotoEqualViews');toggle.type='button';toggle.setAttribute('aria-pressed','false');toggle.title='Give the original photo and 3D model identical frame sizes';
 panel.querySelector('.compare-heading').after(toggle);
@@ -47,14 +50,33 @@ function restore(){
  for(const {el,open}of disclosures.splice(0))el.open=open;
 }
 function setVars(name,rect){for(const [key,value]of Object.entries(rect))main.style.setProperty('--hope-photo-'+name+'-'+key,value+'px');}
+function syncButtons(){
+ const enabledText=enabled?'Standard layout':'Compare photo and model';
+ const directionText=placement==='stacked'?'Place side by side':'Stack views';
+ if(toggle.textContent!==enabledText)toggle.textContent=enabledText;
+ if(stackToggle.textContent!==directionText)stackToggle.textContent=directionText;
+ if(toggle.getAttribute('aria-pressed')!==String(enabled))toggle.setAttribute('aria-pressed',String(enabled));
+ if(stackToggle.getAttribute('aria-pressed')!==String(placement==='stacked'))stackToggle.setAttribute('aria-pressed',String(placement==='stacked'));
+ stackToggle.hidden=!enabled;
+}
 root.hopePhotoCompareLayout={
- getFrame(width,height,aspect){if(!enabled){restore();return null;}arrange();const layout=geometry(width,height,aspect,orientation);main.classList.toggle('hope-photo-paired-bottom',!layout.sidebar);setVars('reference',layout.photo);setVars('controls',layout.panel);setVars('model',layout.model);return layout;},
- setEnabled(value){enabled=!!value;toggle.setAttribute('aria-pressed',String(enabled));toggle.textContent=enabled?'Return to standard layout':'Equal side-by-side';stackToggle.hidden=!enabled;if(!enabled)restore();scene.refresh();return enabled;},
- setOrientation(value){orientation=value==='stacked'?'stacked':'side-by-side';stackToggle.setAttribute('aria-pressed',String(orientation==='stacked'));stackToggle.textContent=orientation==='stacked'?'Place side by side':'Stack views';if(enabled)scene.refresh();return orientation;},
+ getFrame(width,height,aspect){
+  // The main viewport already excludes the phone's project header and toolbar.
+  // Fit into its actual size. Reusing the source aspect keeps calibration intact.
+  enabled=preference??(width<=760||(width<=1000&&height<=430));
+  if(!enabled){restore();syncButtons();return null;}
+  arrange();
+  const layout=geometry(width,height,aspect,orientation);
+  placement=layout.orientation;syncButtons();
+  main.classList.toggle('hope-photo-paired-bottom',!layout.sidebar);
+  setVars('reference',layout.photo);setVars('controls',layout.panel);setVars('model',layout.model);return layout;
+ },
+ setEnabled(value){preference=enabled=!!value;if(!enabled)restore();syncButtons();scene.refresh();return enabled;},
+ setOrientation(value){orientation=['stacked','side-by-side'].includes(value)?value:'auto';if(enabled)scene.refresh();return orientation;},
  isEnabled:()=>enabled,
  close(){restore();},
- get:()=>({enabled,active,orientation})
+ get:()=>({enabled,active,orientation:orientation==='auto'?placement:orientation})
 };
 toggle.addEventListener('click',()=>root.hopePhotoCompareLayout.setEnabled(!enabled));
-stackToggle.addEventListener('click',()=>root.hopePhotoCompareLayout.setOrientation(orientation==='stacked'?'side-by-side':'stacked'));
+stackToggle.addEventListener('click',()=>root.hopePhotoCompareLayout.setOrientation(placement==='stacked'?'side-by-side':'stacked'));
 })(typeof window!=='undefined'?window:globalThis);

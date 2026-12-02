@@ -36,15 +36,15 @@
  }
  function closePanel(focus=false){panel=null;sheet.hidden=true;doc.body.classList.remove('hope-menu-open');sync();if(focus)returnFocus?.focus();}
  function closeAdvanced(){doc.body.classList.remove('hope-advanced-inspect','hope-advanced-export');closeLegacy.hidden=true;api.closeWorkspace();}
- function yieldTour(){window.HOPEGuidedVisit?.stop({restore:false});}
+ function yieldTour(){window.hopeSchoolTour?.stop();window.HOPEGuidedVisit?.stop({restore:false});}
  function documents(){
   const d=window.HOPEDocuments;if(!d)return '<p>The project document is loading.</p>';
   return `<p class="hope-sheet-intro">${d.description}</p><a class="hope-primary-action" href="${d.href}" download="${d.downloadName}">Download project PDF <span>↓</span></a><p class="hope-small">${d.pages} pages · ${d.sizeLabel}<br>Outdoor section dated ${d.revision}</p><p class="hope-funding-note"><strong>Outdoor drawings:</strong> This older PDF shows the previous 20 × 12 m pitch. The current separate proposal has a 40 × 20 m pitch; its location and clearances need survey verification.</p><div class="hope-section-label">OPEN A DRAWING</div><div class="hope-drawing-links">${d.sections.map(s=>`<a href="${s.href}" target="_blank" rel="noopener"><span>${s.title}</span><small>p. ${s.page}${s.endPage?'–'+s.endPage:''} ↗</small></a>`).join('')}</div><p class="hope-funding-note">HOPE will not finance the separate TC LDT Rwanda additions.</p><details><summary>Earlier source files</summary><p class="hope-small">Historical references; their revisions differ from the current PDF.</p>${d.sourceRecords.map(s=>`<a class="hope-source-link" href="${s.href}" target="_blank" rel="noopener">${s.title} ↗</a>`).join('')}</details>`;
  }
  function viewContent(){
   const outdoor=api.get().project==='outdoor';
-  if(outdoor)return `<p class="hope-sheet-intro">Football in the garden. Growing and nature activities among the trees.</p><div class="hope-action-grid">${action('td:forest','Forest learning','Seven places to explore')}${action('td:pitch','Garden football','40 × 20 m playing area')}${action('td:3d','Whole proposal')}${action('td:plan','Top view')}</div><div class="hope-section-label">LEARNING AREAS</div><div class="hope-station-grid">${stations.map(([id,title],i)=>action('td:station:'+id,(i+1)+' · '+title)).join('')}</div><p class="hope-funding-note">TC LDT Rwanda extension idea.<br>HOPE will not finance these additions.</p>${action('tour','Start guided visit','Six short stops through the school')}`;
-  return `<p class="hope-sheet-intro">Choose a place, then drag to look around or pinch to zoom.</p><div class="hope-action-grid">${action('view:overview','Whole campus','See how the school fits together')}${action('view:extension','New classrooms','HOPE’s 2027 proposal')}${action('view:nurseryInside','Inside a classroom','Existing nursery')}${action('view:plan','Site plan','View from above')}${action('view:tank','Rainwater system','Tanks and roof connections')}${action('view:garden','Garden','Existing growing area')}</div><button type="button" class="hope-primary-action" data-action="tour">Start guided visit <span>→</span></button><div class="hope-small-controls"><button type="button" id="hopeSimpleRoofs" data-action="roofs" aria-pressed="${!api.get().roofs}">Look under roofs</button><button type="button" data-action="doors">Open / close doors</button></div>`;
+  if(outdoor)return `<p class="hope-sheet-intro">Football in the garden. Growing and nature activities among the trees.</p><div class="hope-action-grid">${action('td:forest','Forest learning','Seven places to explore')}${action('td:pitch','Garden football','40 × 20 m playing area')}${action('td:3d','Whole proposal')}${action('td:plan','Top view')}</div><div class="hope-section-label">LEARNING AREAS</div><div class="hope-station-grid">${stations.map(([id,title],i)=>action('td:station:'+id,(i+1)+' · '+title)).join('')}</div><p class="hope-funding-note">TC LDT Rwanda extension idea.<br>HOPE will not finance these additions.</p>${action('extended-tour','Start extended visit','Include the outdoor proposal')}`;
+  return `<p class="hope-sheet-intro">Choose a place, then drag to look around or pinch to zoom.</p><div class="hope-action-grid">${action('view:overview','Whole campus','See how the school fits together')}${action('view:extension','New classrooms','HOPE’s 2027 proposal')}${action('support-expansion','Support the classroom expansion','See the plan and donate through HOPE')}${action('view:nurseryInside','Inside a classroom','Existing nursery')}${action('view:plan','Site plan','View from above')}${action('view:tank','Rainwater system','Tanks and roof connections')}${action('view:garden','Garden','Existing growing area')}</div><button type="button" class="hope-primary-action" data-action="tour">Start school tour</button><div class="hope-small-controls"><button type="button" id="hopeSimpleRoofs" data-action="roofs" aria-pressed="${!api.get().roofs}">Look under roofs</button><button type="button" data-action="doors">Open / close doors</button></div>`;
  }
  function moreContent(){return `${window.hopeSiteBoundary?.menu?.()||''}`+`${/^https?:$/.test(location.protocol)?'<a class="hope-primary-action" href="project.html">Project overview <span>↗</span></a><p class="hope-small">A simple page to share or print.</p>':''}<div class="hope-action-grid">${action('advanced:inspect','Advanced model tools','Layers, measurements and sections')}${action('advanced:export','Export & model notes','Images, details and source notes')}${action('save','Save this view','Download a labelled image')}${action('help','Touch & keyboard help','Moving around the model')}</div><label class="hope-quality-label">Visual quality<select id="hopeSimpleQuality">${qualityOptions}</select></label><p class="hope-small">Fast opens a lighter model. Full quality adds detailed trees, materials and shadows. This device remembers your choice.</p><details><summary>Technical information</summary><p class="hope-small">Photo-informed campus model. Building and tree positions are illustrative where measurements are unavailable.</p><p class="hope-small">Campus model: R28 working geometry. Classroom proposal: R37 basis. Technical drawings retain their individual issue dates.</p><button type="button" data-action="model-info">View model information</button></details>`;}
  function openPanel(key,trigger){
@@ -63,11 +63,19 @@
   openPanel(key,b);
  });
  sheet.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;const a=b.dataset.action;
-  if(a==='tour'){closePanel();closeAdvanced();window.HOPEGuidedVisit?.start();return;}
+  if(a==='tour'||a==='extended-tour'){closePanel();closeAdvanced();if(a==='tour')window.hopeSchoolTour?.start();else window.HOPEGuidedVisit?.start();return;}
   yieldTour();
   if(a.startsWith('td:')){closePanel();window.hopeTDOutdoor.setView(a.slice(3));}
-  else if(a.startsWith('view:')){const key=a.slice(5);closePanel();if(key==='extension'&&api.get().project==='existing')api.project('hope');else if(key==='nurseryInside'&&api.get().project!=='existing')api.project('existing');api.view(key);}
+  else if(a.startsWith('view:')){
+   const key=a.slice(5);closePanel();
+   if(!window.hopeConstructionIntro?.get().active){
+    if(key==='extension'&&api.get().project==='existing')api.project('hope');
+    else if(key==='nurseryInside'&&api.get().project!=='existing')api.project('existing');
+   }
+   api.view(key);
+  }
   else if(a.startsWith('advanced:')){const key=a.slice(9);closePanel();doc.body.classList.add('hope-advanced-'+key);closeLegacy.hidden=false;api.workspace(key);}
+  else if(a==='support-expansion'){closePanel();closeAdvanced();window.hopeProgressiveLoading.openExpansion();}
   else if(a==='roofs'){api.setRoofs(!api.get().roofs);sync();}
   else if(a==='doors'){el('classroomDoorsTool').click();}
   else if(a==='save'){closePanel();el('savePng').click();}
@@ -101,5 +109,5 @@
  // The previous compact TD controls are superseded by the same navigation on all projects.
  window.HOPESimpleViewer={get:()=>({panel,project:api.get().project}),openPanel,closePanel,project,sync};
  sync();window.dispatchEvent(new Event('resize'));
- if(!location.hash&&!new URLSearchParams(location.search).has('outdoor'))api.view('overview');
+ if(!window.hopeConstructionIntro?.start()&&!location.hash&&!new URLSearchParams(location.search).has('outdoor'))api.view('overview');
 })();

@@ -96,6 +96,52 @@
   layoutObserver.observe(header);
   layoutObserver.observe(dock);
 
+  // Feedback stays in the model viewport and lets the next gesture reach the canvas.
+  const stage = byId('main');
+  const openingStatus = document.createElement('div');
+  openingStatus.id = 'hopeOpeningStatus';
+  openingStatus.setAttribute('role', 'status');
+  openingStatus.setAttribute('aria-atomic', 'true');
+  const openingRing = document.createElement('span');
+  openingRing.id = 'hopeOpeningRing';
+  openingRing.setAttribute('aria-hidden', 'true');
+  openingRing.hidden = true;
+  stage.append(openingStatus, openingRing);
+  let openingTimer, offeredOpeningHint = false;
+  function clearOpeningFeedback() {
+    if (!openingTimer) return;
+    clearTimeout(openingTimer);
+    openingTimer = 0;
+    openingRing.hidden = true;
+    openingStatus.textContent = '';
+    openingStatus.removeAttribute('style');
+  }
+  function showOpeningHint() {
+    if (offeredOpeningHint) return;
+    offeredOpeningHint = true;
+    openingStatus.textContent = 'Tap a door or window to open or close it.';
+    openingTimer = setTimeout(clearOpeningFeedback, 6000);
+  }
+  window.addEventListener('hope:opening-changed', event => {
+    clearOpeningFeedback();
+    const {label, open, clientX, clientY} = event.detail;
+    const bounds = stage.getBoundingClientRect();
+    const x = clientX - bounds.left, y = clientY - bounds.top;
+    openingRing.style.left = x + 'px';
+    openingRing.style.top = y + 'px';
+    openingRing.hidden = false;
+    openingStatus.textContent = label + (open ? ' opened' : ' closed');
+    const width = openingStatus.offsetWidth, height = openingStatus.offsetHeight;
+    openingStatus.style.left = Math.max(4, Math.min(bounds.width-width-4, x-width/2)) + 'px';
+    openingStatus.style.top = Math.max(4, Math.min(bounds.height-height-4, y > height+20 ? y-height-16 : y+16)) + 'px';
+    openingStatus.style.bottom = 'auto';
+    openingStatus.style.transform = 'none';
+    openingTimer = setTimeout(clearOpeningFeedback, 2400);
+  });
+  document.addEventListener('pointerdown', clearOpeningFeedback, {capture:true, passive:true});
+  stage.addEventListener('wheel', clearOpeningFeedback, {passive:true});
+  window.addEventListener('resize', clearOpeningFeedback);
+
   function closeCamera(returnFocus = false) {
     menu.hidden = true;
     camera.setAttribute('aria-expanded', 'false');
@@ -146,6 +192,8 @@
   function setSheet(value) {
     if (!active || value === sheet) return;
     closeCamera();
+    clearOpeningFeedback();
+    if (value === 'quick') showOpeningHint();
     sheet = value;
     body.dataset.hopePhoneSheet = sheet;
     active.panel.scrollTop = 0;
@@ -256,6 +304,7 @@
     }
     if (!active) {
       if (!previous) return;
+      clearOpeningFeedback();
       closeCamera();
       body.classList.remove('hopePhoneSim');
       delete body.dataset.hopePhoneSheet;

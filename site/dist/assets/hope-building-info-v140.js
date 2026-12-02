@@ -52,14 +52,27 @@
   const close = card.querySelector('button'), status = card.querySelector('.hope-building-status');
   const title = card.querySelector('h2'), purpose = card.querySelector('.hope-building-purpose');
   const facts = card.querySelector('dl'), drawings = card.querySelector('.hope-building-drawings');
+  const support = doc.createElement('button');
+  support.type = 'button';
+  support.className = 'hope-building-support';
+  support.textContent = 'Support this project';
+  support.hidden = true;
+  card.appendChild(support);
   let selected = null, returnFocus = null;
+  support.addEventListener('click', () => {
+    window.hopeProgressiveLoading.openExpansion(() => {
+      if (selected !== 'proposal' || blocked()) return false;
+      hide();
+      return true;
+    });
+  });
   function hide(restoreFocus) {
     const wasOpen = !card.hidden;
     selected = null; card.hidden = true;
     if (restoreFocus && wasOpen && returnFocus && typeof returnFocus.focus === 'function') returnFocus.focus({ preventScroll: true });
   }
   function blocked() {
-    return ['hope-menu-open', 'simExperienceOpen', 'hope-advanced-inspect', 'hope-advanced-export'].some(c => doc.body.classList.contains(c)) ||
+    return ['hope-menu-open', 'hope-school-touring', 'simExperienceOpen', 'hope-advanced-inspect', 'hope-advanced-export'].some(c => doc.body.classList.contains(c)) ||
       main.classList.contains('comparing') || main.classList.contains('v15-photo-frame') || !!window.HOPEGuidedVisit?.get?.().active;
   }
   function show(key) {
@@ -83,6 +96,7 @@
       drawings.appendChild(a);
     });
     drawings.hidden = !drawings.children.length;
+    support.hidden = key !== 'proposal';
     card.hidden = false; card.scrollTop = 0;
     const old = doc.getElementById('v50ObjectInfo'); if (old) old.hidden = true;
     return true;

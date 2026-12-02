@@ -20,7 +20,6 @@
   body.hopePhoneSim[data-hope-phone-sheet=quick] #hopeRainPanel :is(.rainQuickControls,.phoneEnvRainRoutes) button {
     min-height:44px; min-width:0; padding:3px 5px; font-size:.79rem; line-height:1.2; white-space:normal;
   }
-  body.hopePhoneSim[data-hope-phone-sheet=quick] #hopeRainPanel [data-rain-total] {font-size:.78rem; line-height:1.35; margin:3px 0; font-variant-numeric:tabular-nums}
   body.hopePhoneSim[data-hope-phone-sheet=expanded] #hopeRainPanel .rain-storage-row {
     display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; align-items:end;
   }

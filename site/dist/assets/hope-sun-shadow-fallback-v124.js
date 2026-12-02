@@ -1,10 +1,11 @@
 /* Bounded, cached software shadow map for the Canvas renderer.
    Uses the same actual caster triangles and geographic light matrix as WebGL. */
 (function(root){'use strict';
-let cache=null;
-function build({meshes,matrix,size=512,key='',clip,strength=.36}){
+let cache=null,stationaryCache=null;
+function sameSources(sources,meshes){return sources.length===meshes.length&&sources.every((p,i)=>p.mesh===meshes[i]&&p.raw===meshes[i].raw);}
+function build({meshes,matrix,size=512,key='',clip,clipForMesh,stationary,strength=.36}){
  size=Math.max(128,Math.min(512,Math.round(size)));const m=Array.from(matrix);
- if(cache&&cache.key===key&&cache.size===size&&cache.strength===strength&&cache.matrix.every((n,i)=>Math.abs(n-m[i])<1e-9)&&cache.sources.length===meshes.length&&cache.sources.every((p,i)=>p.mesh===meshes[i]&&p.raw===meshes[i].raw))return cache;
+ if(cache&&cache.key===key&&cache.size===size&&cache.strength===strength&&cache.matrix.every((n,i)=>Math.abs(n-m[i])<1e-9)&&sameSources(cache.sources,meshes))return cache;
  const depth=new Float32Array(size*size).fill(Infinity);let triangles=0,fragments=0;
  const project=(x,y,z)=>[(m[0]*x+m[4]*y+m[8]*z+m[12])*.5*size+.5*size,(m[1]*x+m[5]*y+m[9]*z+m[13])*.5*size+.5*size,(m[2]*x+m[6]*y+m[10]*z+m[14])*.5+.5];
  function raster(a,b,c){
@@ -31,15 +32,27 @@ function build({meshes,matrix,size=512,key='',clip,strength=.36}){
    }}
   }
  }
- for(const mesh of meshes){const raw=mesh.raw;for(let k=0;k+17<raw.length;k+=18){
+ function drawCaster(mesh){const raw=mesh.raw,cut=clipForMesh?clipForMesh(mesh):clip;for(let k=0;k+17<raw.length;k+=18){
   if(mesh.hopeCanopy){
    const plane=mesh.hopeCanopy[Math.floor(k/36)];
    const tri=[0,6,12].map(i=>[raw[k+i],raw[k+i+1],raw[k+i+2]]);
-   const pts=(clip?clip(tri,mesh):tri).map(p=>[...project(...p),...plane.axes.map((a,j)=>p[0]*a[0]+p[1]*a[1]+p[2]*a[2]+plane.origin[j])]);
+   const pts=(cut?cut(tri,mesh):tri).map(p=>[...project(...p),...plane.axes.map((a,j)=>p[0]*a[0]+p[1]*a[1]+p[2]*a[2]+plane.origin[j])]);
    for(let i=1;i+1<pts.length;i++)raster(pts[0],pts[i],pts[i+1]);
-  }else if(clip){const poly=clip([[raw[k],raw[k+1],raw[k+2]],[raw[k+6],raw[k+7],raw[k+8]],[raw[k+12],raw[k+13],raw[k+14]]],mesh);for(let i=1;i+1<poly.length;i++)raster(project(...poly[0]),project(...poly[i]),project(...poly[i+1]));}
+  }else if(cut){const poly=cut([[raw[k],raw[k+1],raw[k+2]],[raw[k+6],raw[k+7],raw[k+8]],[raw[k+12],raw[k+13],raw[k+14]]],mesh);for(let i=1;i+1<poly.length;i++)raster(project(...poly[0]),project(...poly[i]),project(...poly[i+1]));}
   else raster(project(raw[k],raw[k+1],raw[k+2]),project(raw[k+6],raw[k+7],raw[k+8]),project(raw[k+12],raw[k+13],raw[k+14]));
  }}
+ // During the wall rise, the existing school casts the same shadows.
+ // Retain its exact depth samples and rasterize only the moving casters.
+ if(stationary){
+  const fixed=[],moving=[];for(const mesh of meshes)(stationary(mesh)?fixed:moving).push(mesh);
+  if(stationaryCache&&stationaryCache.size===size&&stationaryCache.matrix.every((v,i)=>v===m[i])&&sameSources(stationaryCache.sources,fixed)){
+   depth.set(stationaryCache.depth);triangles=stationaryCache.triangles;fragments=stationaryCache.fragments;
+  }else{
+   for(const mesh of fixed)drawCaster(mesh);
+   stationaryCache={size,matrix:m,depth:depth.slice(),triangles,fragments,sources:fixed.map(mesh=>({mesh,raw:mesh.raw}))};
+  }
+  for(const mesh of moving)drawCaster(mesh);
+ }else{stationaryCache=null;for(const mesh of meshes)drawCaster(mesh);}
  function lightSample(x,y,z){
   const u=(m[0]*x+m[4]*y+m[8]*z+m[12])*.5+.5,v=(m[1]*x+m[5]*y+m[9]*z+m[13])*.5+.5,d=(m[2]*x+m[6]*y+m[10]*z+m[14])*.5+.5;
   return sampleMap(u,v,d);
@@ -85,5 +98,5 @@ function build({meshes,matrix,size=512,key='',clip,strength=.36}){
  }
  cache={key,size,strength,matrix:m,sources:meshes.map(mesh=>({mesh,raw:mesh.raw})),depth,triangles,fragments,sample:lightSample,screenSampler};return cache;
 }
-root.HopeSunShadowFallback={build,clear(){cache=null;}};
+root.HopeSunShadowFallback={build,clear(){cache=null;stationaryCache=null;}};
 })(typeof window!=='undefined'?window:globalThis);

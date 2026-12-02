@@ -118,7 +118,7 @@
   requestAction('Opening photo comparison',()=>{
    if(!review.select(key))return;
    const layout=root.hopePhotoCompareLayout;
-   if(root.innerWidth<=700)layout?.setOrientation('stacked');
+   if(root.innerWidth<=700)layout?.setOrientation('auto');
    layout?.setEnabled(true);
    const hint=el('hopeManualPhotoHint');
    if(hint&&!hint.hidden)hint.open=true;
@@ -155,5 +155,11 @@
  if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',finishStartup,{once:true});else finishStartup();
  root.addEventListener('hashchange',sharedView);
  root.addEventListener('error',()=>{const startup=el('hopeStartupStatus');if(startup)startup.hidden=true;doc.body.classList?.remove('hope-booting');});
- root.hopeProgressiveLoading=Object.freeze({ensure,get:()=>({ready,loading:jobs.size>0,loaded:loaded.size,total:entries('tools').length+entries('quality').length})});
+ function openExpansion(beforeOpen){
+  requestAction('Opening the classroom expansion',()=>{
+   if(beforeOpen?.()===false)return;
+   root.hopeSupportSchool.openExpansion();
+  },'simulations');
+ }
+ root.hopeProgressiveLoading=Object.freeze({ensure,openExpansion,get:()=>({ready,loading:jobs.size>0,loaded:loaded.size,total:entries('tools').length+entries('quality').length})});
 })(window);

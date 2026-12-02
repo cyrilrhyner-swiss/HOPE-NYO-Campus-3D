@@ -19,8 +19,9 @@
  const navigation=()=>root.hopeCampusNavigation;
  const get=()=>({active,index,total:stops.length,stop:stops[index].id});
  function notify(){const state=get();for(const fn of listeners)fn(state);root.dispatchEvent(new root.CustomEvent('hope:tour-change',{detail:state}));return state;}
- function capture(){return navigation()?.capture?.() || {view:copy(root.hopeViewBridge.capture()),rootClass:el('main')?.className,workspace:el('main')?.dataset.panel};}
+ function capture(){if(root.hopeSchoolTour&&root.hopeSchoolTourScene)return {campus:root.hopeSchoolTourScene.capture()};return navigation()?.capture?.() || {view:copy(root.hopeViewBridge.capture()),rootClass:el('main')?.className,workspace:el('main')?.dataset.panel};}
  function restore(snapshot){
+  if(snapshot.campus&&root.hopeSchoolTourScene)return root.hopeSchoolTourScene.restore(snapshot.campus);
   if(navigation()?.restore)return navigation().restore(snapshot);
   root.hopeViewBridge.apply(snapshot.view);
   if(el('main')&&snapshot.rootClass!==undefined)el('main').className=snapshot.rootClass;
@@ -70,6 +71,7 @@
  function start(at=0){
   if(active)return go(at);
   if(!root.hopeViewBridge||!root.hopeTDOutdoor)return get();
+  root.hopeSchoolTour?.stop();
   navigation()?.stopLegacyTour?.();
   returnFocus=doc.activeElement;
   const td={...root.hopeTDOutdoor.get()},snapshot=capture();

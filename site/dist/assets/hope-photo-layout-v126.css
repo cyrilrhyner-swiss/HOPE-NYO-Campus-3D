@@ -29,3 +29,31 @@ main.hope-photo-paired #v27ReviewDock .v27-review-actions{display:grid;grid-temp
 main.hope-photo-paired #photoComparePanel :is(button,summary,select):focus-visible{outline:3px solid #a87736;outline-offset:2px}
 @media(max-width:700px){main.hope-photo-paired #photoComparePanel{padding:8px 10px!important}main.hope-photo-paired #v27PhotoSelect{font-size:16px!important}main.hope-photo-paired #photoComparePanel>details,main.hope-photo-paired .hopePhotoSection{margin:5px 0}main.hope-photo-paired .hopePhotoSection>summary,main.hope-photo-paired #photoComparePanel>details>summary{min-height:24px}main.hope-photo-paired #hopePhotoReferenceFrame figcaption{font-size:10px}}
 @media(max-width:700px){main.hope-photo-paired #photoComparePanel :is(button,select){min-height:44px}main.hope-photo-paired .v27-photo-nav{grid-template-columns:48px minmax(0,1fr) 48px}main.hope-photo-paired #hopePhotoEqualViews,main.hope-photo-paired #hopePhotoStackViews{display:inline-block;vertical-align:top;width:calc(50% - 4px);min-height:52px;margin:6px 0 10px}main.hope-photo-paired #hopePhotoStackViews{margin-left:8px}}
+
+/* Let photo rows take their natural height. A constrained gallery scrolls its
+   rows instead of sharing the viewport height among every thumbnail. */
+@media (max-width:760px), (max-width:1000px) and (max-height:520px) {
+ #v28PhotoGallery {padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+ #v28PhotoGallery .v28-gallery-card {width:100%;height:100%;max-height:none;min-width:0;border-radius:0}
+ #v28PhotoGallery .v28-gallery-head {padding:10px 14px;gap:8px}
+ #v28PhotoGallery #v28GalleryGrid {
+  flex:1 1 0;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:max-content;
+  align-items:start;align-content:start;gap:10px;padding:12px 14px 20px;overflow:auto;scroll-padding:12px;
+ }
+ #v28GalleryGrid .v32-folder-tile {align-self:stretch;min-width:0;min-height:44px;padding:7px 9px;font-size:12px;line-height:1.25}
+ #v28GalleryGrid .v28-photo-tile {width:100%;min-height:min-content;align-self:start}
+ #v28GalleryGrid .v28-photo-tile img {
+  flex:none;display:block;width:100%;height:auto;max-height:min(55svh,420px);object-fit:contain;background:#e9eee8;
+ }
+ #v28GalleryGrid .v28-photo-tile span {font-size:14px;font-weight:650}
+ #v28GalleryGrid .v28-photo-tile small {font-size:12px;line-height:1.35}
+ .modal .photo-grid {grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ .modal .photo-grid img {display:block;width:100%;height:auto;max-height:60svh;object-fit:contain}
+ main.hope-photo-paired #hopePhotoReferenceFrame {overflow:visible}
+ main.hope-photo-paired #hopePhotoReferenceFrame::before,main.hope-photo-paired #hopePhotoModelLabel {font-size:12px}
+ main.hope-photo-paired #photoComparePanel .v27-photo-nav button {min-height:44px}
+}
+@media (max-width:480px) {
+ #v28GalleryGrid .v28-photo-tile {grid-column:1/-1}
+ .modal .photo-grid {grid-template-columns:minmax(0,1fr)}
+}

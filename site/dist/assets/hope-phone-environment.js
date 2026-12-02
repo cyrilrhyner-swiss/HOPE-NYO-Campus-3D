@@ -34,7 +34,6 @@
         const routes = rain.querySelector('[data-act="variantA"]')?.parentElement;
         promote(amounts, true);
         promote(routes, true);
-        promote(rain.querySelector('[data-rain-total]'), true);
         routes?.classList.add('phoneEnvRainRoutes');
         if (amounts) amounts.setAttribute('aria-label', 'Start a rain event');
       }
@@ -115,8 +114,9 @@
       basis.addEventListener('click', () => window.hopeModelPriceLabels?.showInclusions());
       price.append(basis);
       const count = byId('hopeSupportCount');
+      const placesPerRoom = window.hopeSupportScene.data().nominalPlacesPerRoom;
       const rooms = select('Highlighted classrooms', Array.from({length:Number(count.max) + 1}, (_, i) => [
-        String(i), i === 0 ? 'No rooms' : i + (i === 1 ? ' classroom' : ' classrooms')
+        String(i), i === 0 ? 'No rooms' : i + (i === 1 ? ' room' : ' rooms') + ' · ' + i * placesPerRoom + ' places'
       ]));
       support.prepend(topic, rooms);
       topic.addEventListener('change', () => topics.find(button => button.dataset.supportTopic === topic.value)?.click());
