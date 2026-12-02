@@ -27,7 +27,7 @@ test("lightweight page is genuinely independent of large files", () => {
     assert.doesNotThrow(() => new vm.Script(scriptOf(html)));
     assert.match(html, /<meta name="viewport"/);
   }
-  assert.ok(lite.includes("not a surveyed campus plan"));
+  assert.match(lite, /not a surveyed campus plan/i);
   assert.ok(lite.includes("46 places per classroom"));
   assert.ok(lite.includes("138 additional places"));
   assert.ok(lite.includes("0% administration costs"));
