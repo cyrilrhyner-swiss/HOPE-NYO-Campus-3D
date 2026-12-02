@@ -1,5 +1,7 @@
 /* French display text for the NYO school campus. Keys are the English source labels. */
 window.hopeFrenchLabels = Object.freeze({
+  "Show school today": "Voir l’école actuelle",
+  "Show planned classrooms": "Voir les salles prévues",
   "The red line is an approximate planning reference based on the adjusted parcel plan. The blue fence and gate follow the campus photos and marked views.": "La ligne rouge est un repère indicatif basé sur le plan parcellaire ajusté. La clôture bleue et le portail suivent les photos et les vues annotées.",
   "The fence and gate follow the annotated campus view near RT01. The red line shows the parcel plan used for reference.": "Près de RT01, la clôture et le portail suivent le tracé annoté. La ligne rouge montre le plan parcellaire de référence.",
   "In this May comparison, the two foreground fence sections are hidden so you can see RT01 and the classroom wall.": "Dans cette vue de mai, les deux tronçons de clôture au premier plan sont masqués pour laisser voir RT01 et la façade des classes.",

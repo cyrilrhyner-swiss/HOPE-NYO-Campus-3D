@@ -10,7 +10,7 @@ Private source-control repository for the interactive campus model of Help Organ
 - HOPE covers administrative costs privately, so 100% of donations support project work.
 
 ## Status
-The `site/` folder contains the reviewed GitHub export of **Site version 308**, published on 29 November 2026. Its source commit is `602e1ee1ba6a76a0cb4ab203e5d30dcc2f870083`. The export includes the interactive campus model, simulations and language files. The original photos and project PDFs are kept separately. See the [V308 import record](docs/IMPORT_V308.md) for the scope and checks.
+The `site/` folder contains the reviewed daily export of **Site version 309**, published on 2026-11-30. Its original Sites commit is `91d147dec8fd740d11f22edd87add62f2e89b855`. The export includes the interactive campus model, simulations and language files. Original photos and project PDFs are held separately. See the [V308 import record](docs/IMPORT_V308.md) for the baseline export scope and the [manifest](site/PRIVACY_EXPORT.json) for this snapshot.
 
 Run `python3 -m http.server 8000 --directory site/dist` from this repository and open `http://localhost:8000` in a browser.
 

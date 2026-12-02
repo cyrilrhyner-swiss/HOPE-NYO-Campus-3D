@@ -77,6 +77,20 @@ for(const [width,height] of [[709,910],[390,750],[390,480],[1440,900],[1280,560]
  stepCamera(830);
  assert.equal(a.view().dest,null);
  for(const rect of [plan.roof,plan.veranda])for(const x of [rect[0],rect[2]])for(const z of [rect[1],rect[3]])for(const y of [0,roof.roofHeightAt(z)])contained([x,y,z],'Proposed block after glide');
+ // Use the real intro sequence on each viewport: existing overview straight to
+ // the empty construction site, with the full future roof and veranda in frame.
+ assert(nav.frameIntro({cut:true}));
+ a.cameraMatrix();
+ const projectedWidth=()=>{
+  const [x0,z0,x1,z1]=plan.roof;
+  const xs=[x0,x1].flatMap(x=>[z0,z1].map(z=>project([x,roof.roofHeightAt(z),z]).x));
+  return Math.max(...xs)-Math.min(...xs);
+ };
+ const widthBefore=projectedWidth();
+ assert(nav.focusIntroExtension({includeTank:false}));
+ stepCamera(1250);
+ for(const rect of [plan.roof,plan.veranda])for(const x of [rect[0],rect[2]])for(const z of [rect[1],rect[3]])for(const y of [0,roof.roofHeightAt(z)])contained([x,y,z],'Extension close-up');
+ assert(projectedWidth()>widthBefore*1.2,'extension appears larger than in the opening overview');
  assert(nav.focusIntroExtension());
  stepCamera(1250);
  assert(nav.focusIntroAirflow());

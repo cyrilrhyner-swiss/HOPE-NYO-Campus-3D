@@ -95,6 +95,21 @@ context.hopeRenderStats.detailLoading=true;
 viewer.sync();assert.equal(contextText(),'Loading model detail…','a visitor’s quality change still shows feedback during the intro');
 context.hopeRenderStats.detailLoading=false;
 delete context.hopeConstructionIntro;
+viewer.project('hope');
+for(let i=0;i<6;i++)a.advanceCamera(500);
+const comparisonCamera=plain(a.view().cam);
+const compareButton=ids.get('hopeCompareExtension');
+assert.equal(compareButton.hidden,false);
+for(const [key,label] of [['existing','Show planned classrooms'],['hope','Show school today']]){
+ compareButton.onclick();
+ assert.equal(bridge.get().project,key);
+ assert.equal(bridge.get().cameraKey,'extension');
+ assert.equal(compareButton.textContent,label);
+ assert.deepEqual(plain(a.view().cam),comparisonCamera,'before and after use the same camera');
+ assert.equal(a.view().dest,null,'comparison does not start a camera transition');
+}
+viewer.project('existing');
+assert.equal(compareButton.hidden,true,'comparison is scoped to the extension view');
 
 // Exercise the actual quick-control event handlers, not only their bridge.
 // Closing an open panel synchronizes the select; the chosen value must be

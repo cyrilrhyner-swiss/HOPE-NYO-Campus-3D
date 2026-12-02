@@ -354,7 +354,7 @@ function cameraFixture() {
   const x = fixture(), frames = [];
   Object.assign(x.root.hopeCampusNavigation, {
     frameIntro({cut,building}) { frames.push(building?'construction glide':cut?'overview cut':'overview glide'); return true; },
-    focusIntroExtension() { frames.push('extension glide'); return true; },
+    focusIntroExtension({includeTank=true}={}) { frames.push(includeTank?'rainwater glide':'extension glide'); return true; },
     focusIntroAirflow({inside}) { frames.push(inside?'airflow desk':'airflow overhead'); return true; },
     focusIntroCourtyard({cut}) { frames.push(cut?'courtyard cut':'courtyard glide'); return true; },
     interruptIntroCamera({cancel=false}={}) { if(cancel)frames.push('release camera'); }
@@ -363,28 +363,30 @@ function cameraFixture() {
   return {...x,frames};
 }
 const idleCamera = cameraFixture();
-idleCamera.timer.advance(holdMs-1);
-assert.deepEqual(idleCamera.frames,['overview cut'],'both titles keep the original composition');
+idleCamera.timer.advance(schoolTitleMs-1);
+assert.deepEqual(idleCamera.frames,['overview cut'],'the opening establishes the existing school');
 idleCamera.timer.step(1);
-assert.deepEqual(idleCamera.frames,['overview cut','construction glide'],'the camera moves as the second title clears');
+assert.deepEqual(idleCamera.frames,['overview cut','extension glide'],'the second title moves to the planned site');
+idleCamera.timer.advance(buildTitleMs);
+assert.deepEqual(idleCamera.frames,['overview cut','extension glide'],'construction starts in the same view of the empty footprint');
 idleCamera.timer.advance(buildMs+1800+2300+800);
 assert.equal(idleCamera.frames.at(-1),'airflow overhead');
 idleCamera.timer.advance(1000);
 assert.equal(idleCamera.frames.at(-1),'airflow desk','descend once the roof fade has finished');
 idleCamera.timer.advance(postBuildMs-5900);
-assert.deepEqual(idleCamera.frames,['overview cut','construction glide','extension glide','airflow overhead','airflow desk','courtyard cut','overview glide']);
+assert.deepEqual(idleCamera.frames,['overview cut','extension glide','rainwater glide','airflow overhead','airflow desk','courtyard cut','overview glide']);
 const guidedThenMoved = cameraFixture();
 guidedThenMoved.timer.advance(builtAt+6500);
 guidedThenMoved.doc.getElementById('view').emit('pointerdown');
 assert(guidedThenMoved.classes.has('hope-construction-intro-exploring'),'touching the scene makes navigation available');
 guidedThenMoved.timer.advance(7000);
 assert(!guidedThenMoved.classes.has('hope-construction-intro-exploring'));
-assert.deepEqual(guidedThenMoved.frames,['overview cut','construction glide','extension glide','airflow overhead','airflow desk','release camera'],'a visitor who takes the camera during airflow keeps their viewpoint into the overview');
+assert.deepEqual(guidedThenMoved.frames,['overview cut','extension glide','rainwater glide','airflow overhead','airflow desk','release camera'],'a visitor who takes the camera during airflow keeps their viewpoint into the overview');
 const rotated = cameraFixture();
 rotated.root.emit('resize');
 rotated.timer.advance(schoolTitleMs);
 rotated.root.emit('resize');
-assert.deepEqual(rotated.frames,['overview cut','overview cut','overview cut'],'both titles refit the overview when the viewport rotates');
+assert.deepEqual(rotated.frames,['overview cut','overview cut','extension glide','extension glide'],'rotation refits the intended subject of each title');
 rotated.doc.getElementById('view').emit('pointerdown');
 rotated.root.emit('resize');
 assert.equal(rotated.frames.at(-1),'release camera','rotation preserves a visitor-controlled view');

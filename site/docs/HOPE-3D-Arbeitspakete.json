@@ -1,7 +1,7 @@
 {
-  "version": 308,
-  "round": 47,
-  "next": "Als Nächstes Höhe und Überstand der unteren blauen Vordachkante von Block A im Hofbild und im Foto vom Durchgang zum Lager vergleichen.",
+  "version": 309,
+  "round": 48,
+  "next": "Am ersten grünen Verandapfosten von Block A die Höhe der unteren blauen Vordachkante am Beet und an der Wand sowie den waagrechten Abstand zur Fassade messen.",
   "latestPhoto": {"key": "oct26_a_corner", "label": "Die Verandaecke von Block A mit der Oktoberaufnahme vergleichen"},
   "survey": [
     {
@@ -14,7 +14,7 @@
       ],
       "photo": {
         "key": "p_0518_0057",
-        "src": "assets/media/display-73e21667034b02bb0bc22732b1dc1de0e08f9e33b60af20c98be1f3cef2a8ca9-1024.webp",
+        "src": "assets/media/privacy-photo-omitted.svg",
         "width": 1024,
         "height": 473,
         "alt": "Block B mit Eingangsstufen, blauem Hauptdach, Vordach und Tank RT01 rechts."
@@ -36,7 +36,7 @@
       ],
       "photo": {
         "key": "oct26_office_tank",
-        "src": "assets/media/ebd03b483ac24446e65895051df0b70318aa29f205d61a437194a1ab97347c98.jpg",
+        "src": "assets/media/privacy-photo-omitted.svg",
         "width": 1200,
         "height": 1600,
         "alt": "Büroseite von Block A mit grüner Eckstütze, sichtbarer Dachunterseite und Tank RT03 links."
