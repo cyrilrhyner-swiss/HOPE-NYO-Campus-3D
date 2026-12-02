@@ -8,7 +8,9 @@
  const guides = {
   move:{label:'Move', actions:[['orbit', 'Orbit'], ['walk', 'Walk'], ['fly', 'Fly']]},
   photos:{label:'Campus tools · Photos', actions:[['photos', 'Open Photos']]},
-  simulations:{label:'Campus tools · Simulations', actions:[['simulations', 'Open Simulations']]}
+  simulations:{label:'Campus tools · Simulations', actions:[
+   ['rain', 'Follow the rainwater'], ['airflow', 'Explore classroom airflow'], ['simulations', 'All simulations']
+  ]}
  };
 
  function install() {
@@ -47,9 +49,15 @@
    <div id="hopeSchoolTourContent">
     <nav id="hopeSchoolTourStopsPanel" aria-label="Tour stops" hidden></nav>
     <div id="hopeSchoolTourChapter">
-     <div id="hopeSchoolTourDescription" aria-live="polite" aria-atomic="true">
-      <h2 id="hopeSchoolTourTitle"></h2>
-      <p id="hopeSchoolTourText"></p>
+     <div id="hopeSchoolTourStory">
+      <div id="hopeSchoolTourDescription" aria-live="polite" aria-atomic="true">
+       <h2 id="hopeSchoolTourTitle"></h2>
+       <p id="hopeSchoolTourText"></p>
+      </div>
+      <button type="button" id="hopeSchoolTourPhotoPreview" aria-controls="hopeSchoolTourPhoto" aria-label="Enlarge original photo" hidden>
+       <img id="hopeSchoolTourPhotoThumbnail" alt="" decoding="async">
+       <span>Original photo</span>
+      </button>
      </div>
      <div id="hopeSchoolTourCompare" role="group" aria-label="Compare the campus" hidden>
       <button type="button" data-tour-state="before" aria-pressed="true">Existing campus</button>
@@ -74,8 +82,11 @@
   const content = byId('Content');
   const stopsPanel = byId('StopsPanel');
   const chapterPanel = byId('Chapter');
+  const story = byId('Story');
   const guidePanel = byId('Guide');
   const photoToggle = byId('PhotoToggle');
+  const photoPreview = byId('PhotoPreview');
+  const previewImage = byId('PhotoThumbnail');
   const photoFigure = byId('Photo');
   const image = photoFigure.querySelector('img');
   const caption = photoFigure.querySelector('figcaption');
@@ -106,7 +117,18 @@
   function paintMeter(state) {
    const value = state.finished ? 1 : (state.index + (state.progress || 0)) / state.total;
    meter.value = Math.max(0, Math.min(1, value));
+   paintPhotoPreview(state);
   }
+
+  function paintPhotoPreview(state) {
+   const timing = state.chapter?.photoPreview;
+   const elapsed = state.elapsed - (state.beat?.elapsed ?? 0);
+   photoPreview.hidden = !(
+    state.active && !state.freeCamera && photo && timing && previewImage.naturalWidth > 0 &&
+    stopsPanel.hidden && photoFigure.hidden && elapsed >= timing.delay && elapsed < timing.delay + timing.duration
+   );
+  }
+  previewImage.addEventListener('load', () => paintPhotoPreview(tour.get()));
 
   function setMeterRunning(running) {
    if (running && meterTimer === null) {
@@ -122,13 +144,18 @@
    stopsPanel.hidden = !open;
    chapterPanel.hidden = open || !photoFigure.hidden;
    content.scrollTop = 0;
+   paintPhotoPreview(tour.get());
   }
 
   function showPhoto(open) {
    photoToggle.setAttribute('aria-expanded', String(open));
+   const label = open ? 'Close original photo' : 'Original photo';
+   photoToggle.setAttribute('aria-label', label);
+   photoToggle.title = label;
    photoFigure.hidden = !open;
    chapterPanel.hidden = open || !stopsPanel.hidden;
    content.scrollTop = 0;
+   paintPhotoPreview(tour.get());
    if (!open) return;
    image.hidden = false;
    image.alt = photo.alt;
@@ -139,6 +166,14 @@
    image.hidden = true;
    caption.textContent = 'The original photo could not load.';
   });
+
+  function openOriginalPhoto() {
+   if (!photo) return;
+   tour.pause();
+   showStops(false);
+   showPhoto(true);
+   photoToggle.focus({preventScroll:true});
+  }
 
   function viewerTool(to) {
    return doc.getElementById('hopeSimpleToolbar')?.querySelector('[data-panel="' + to + '"]');
@@ -158,7 +193,17 @@
    doc.body.dataset.hopeTourGuide = key;
   }
 
-  function openViewerTool(guide, action) {
+  function openViewerTool(guide, action, button) {
+   if (guide === 'simulations' && action !== 'simulations') {
+    tour.pause();
+    root.hopeProgressiveLoading.openSimulation(action, () => {
+     const view = tour.get();
+     if (!view.active || view.playing || view.beat?.guide !== guide || !guidePanel.contains(button)) return false;
+     tour.stop({restore:false});
+     return true;
+    });
+    return;
+   }
    if (guide === 'move') {
     const move = doc.getElementById('hopeNavigationMode');
     if (!move) return;
@@ -185,12 +230,12 @@
     const icon = viewerTool(action)?.querySelector('svg')?.cloneNode(true);
     button.type = 'button';
     button.dataset.tourGuideAction = action;
-    button.title = 'Leave the tour and ' + (key === 'move' ? 'use ' + label : label.toLowerCase());
+    if (key === 'move') button.title = 'Leave the tour and use ' + label;
     if (icon) button.append(icon);
     const text = doc.createElement('span');
     text.textContent = label;
     button.append(text);
-    button.addEventListener('click', () => openViewerTool(key, action));
+    button.addEventListener('click', () => openViewerTool(key, action, button));
     guidePanel.append(button);
    }
   }
@@ -201,6 +246,8 @@
    setMeterRunning(state.active && state.playing);
    if (!state.active) {
     sceneLabel.hidden = true;
+    photoPreview.hidden = true;
+    previewImage.removeAttribute('src');
     previewGuide();
     if (wasActive && (doc.activeElement === doc.body || panel.contains(doc.activeElement))) {
      const target = returnFocus !== doc.body && returnFocus?.getClientRects().length ? returnFocus : launch;
@@ -232,6 +279,14 @@
     image.removeAttribute('src');
     photo = chapter.photo && root.hopeSchoolTourPhoto?.(chapter.photo);
     photoToggle.hidden = !photo;
+    photoPreview.hidden = true;
+    if (photo && chapter.photoPreview) {
+     story.dataset.photoPreview = '';
+     previewImage.src = photo.src;
+    } else {
+     delete story.dataset.photoPreview;
+     previewImage.removeAttribute('src');
+    }
     showGuide(chapter.guide);
     content.scrollTop = 0;
     previousBeat = beat;
@@ -294,13 +349,11 @@
   });
   photoToggle.addEventListener('click', () => {
    if (!photo) return;
-   const open = photoFigure.hidden;
-   if (open) {
-    tour.pause();
-    showStops(false);
-   }
-   showPhoto(open);
+   if (photoFigure.hidden) openOriginalPhoto();
+   else showPhoto(false);
   });
+  photoPreview.addEventListener('focus', () => tour.pause());
+  photoPreview.addEventListener('click', openOriginalPhoto);
   byId('Compare').addEventListener('click', event => {
    const choice = event.target.closest('[data-tour-state]');
    if (!choice) return;

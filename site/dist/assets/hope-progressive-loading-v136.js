@@ -161,5 +161,17 @@
    root.hopeSupportSchool.openExpansion();
   },'simulations');
  }
- root.hopeProgressiveLoading=Object.freeze({ensure,openExpansion,get:()=>({ready,loading:jobs.size>0,loaded:loaded.size,total:entries('tools').length+entries('quality').length})});
+ function openSimulation(kind,beforeOpen){
+  if(kind!=='rain'&&kind!=='airflow')return;
+  const rain=kind==='rain';
+  requestAction(rain?'Opening Rainwater':'Opening classroom airflow',()=>{
+   if(beforeOpen?.()===false)return;
+   if(rain){
+    const panel=el('hopeRainPanel');
+    if(panel?.hidden)el('hopeRainButton')?.click();
+    panel?.querySelector('.rain-close')?.focus({preventScroll:true});
+   }else root.hopeAirflowCO2.open();
+  },'simulations');
+ }
+ root.hopeProgressiveLoading=Object.freeze({ensure,openExpansion,openSimulation,get:()=>({ready,loading:jobs.size>0,loaded:loaded.size,total:entries('tools').length+entries('quality').length})});
 })(window);

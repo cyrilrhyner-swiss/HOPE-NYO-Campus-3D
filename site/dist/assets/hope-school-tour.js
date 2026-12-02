@@ -4,26 +4,27 @@
  if (root.hopeSchoolTour || !root.document) return;
  const doc = root.document;
  const canvas = doc.getElementById('view');
+ const classroomPreview = Object.freeze({delay:2500, duration:2800});
  const chapters = Object.freeze([
   {id:'campus', label:'Campus', beats:[
    {id:'campus', title:'Start in the courtyard', text:'At NYO School in Ngarama, the nursery and primary blocks share a courtyard. Follow a pupil from Nursery 1 through the first three primary grades.', photo:'campus', duration:7000}
   ]},
   {id:'nursery', label:'Nursery · Block A', beats:[
-   {id:'nursery1', title:'Nursery 1 · Baby Class', text:'The first nursery year starts here in Block A. Follow the gold outline as pupils move through the three rooms.', photo:'nursery', duration:4300},
-   {id:'nursery2', title:'Nursery 2 · Middle Class', text:'In their second year, pupils move next door to Middle Class.', duration:4100},
-   {id:'nursery3', title:'Nursery 3 · Top Class', text:'Pupils finish nursery here before crossing the courtyard to Block B for primary school.', duration:4600}
+   {id:'nursery1', title:'Nursery 1 · Baby Class', text:'The first nursery year starts here in Block A. Follow the gold outline as pupils move through the three rooms.', photo:'nursery', photoPreview:classroomPreview, duration:6500},
+   {id:'nursery2', title:'Nursery 2 · Middle Class', text:'In their second year, pupils move next door to Middle Class.', duration:5600},
+   {id:'nursery3', title:'Nursery 3 · Top Class', text:'Pupils finish nursery here before crossing the courtyard to Block B for primary school.', duration:5900}
   ]},
   {id:'primary', label:'Primary · Block B', beats:[
-   {id:'primary1', title:'Primary 1 · Block B', text:'Primary school begins here, across the courtyard from the nursery.', photo:'classroom', duration:4800},
-   {id:'primary2', title:'Primary 2 · Block B', text:'The next classroom is just along the veranda.', duration:4000},
-   {id:'primary3', title:'Primary 3 · Block B', text:'Primary 3 is the highest grade at the school today. The proposed extension would make room for Primary 4 to 6.', duration:4800}
+   {id:'primary1', title:'Primary 1 · Block B', text:'Primary school begins here, across the courtyard from the nursery.', duration:6500},
+   {id:'primary2', title:'Primary 2 · Block B', text:'The next classroom is just along the veranda.', photo:'classroom', photoPreview:classroomPreview, duration:6500},
+   {id:'primary3', title:'Primary 3 · Block B', text:'Primary 3 is the highest grade at the school today. The proposed extension would make room for Primary 4 to 6.', duration:6300}
   ]},
   {id:'facilities', label:'Toilets, garden & kitchen', beats:[
-   {id:'facilities', title:'Toilets, garden and kitchen', text:'Paths lead from the classrooms to the toilets and vegetable garden. The kitchen prepares the school’s daily meals.', photo:'garden', duration:7200}
+   {id:'facilities', title:'Toilets, garden and kitchen', text:'Paths lead from the classrooms to the toilets and vegetable garden. The kitchen prepares the school’s daily meals.', photo:'garden', photoPreview:{delay:1500, duration:2800}, duration:7200}
   ]},
   {id:'extension', label:'Solar, rainwater & expansion', beats:[
    {id:'infrastructure', title:'Solar power and rainwater', text:'Block B’s solar panels help power the school. Gutters and downpipes carry roof runoff to three rainwater tanks around the campus.', photo:'tank', cut:true, duration:6600},
-   {id:'reveal', pose:'infrastructure', title:'Here’s where the school grows', text:'From the same angle, watch the proposed 2027 building rise beside the courtyard. Three new classrooms make room for Primary 4 to 6.', duration:5900}
+   {id:'reveal', pose:'infrastructure', title:'Room to finish primary school', text:'Three new classrooms for Primary 4 to 6 would let pupils stay at NYO School after Primary 3.', duration:5900}
   ]},
   {id:'newClassrooms', label:'Inside the proposed extension', beats:[
    {id:'newClassrooms', title:'Three more classrooms', text:'With the roof hidden, you can see how the rooms for Primary 4, 5 and 6 fit side by side.', duration:4300},
@@ -160,7 +161,9 @@
   if (!samePose) {
    lastWidth = canvas?.clientWidth;
    lastHeight = canvas?.clientHeight;
-   scene().show(beat.pose, {cut:first || !!beat.cut});
+   const reducedMotion = reduced();
+   const animate = playing && !reducedMotion;
+   scene().show(beat.pose, {cut:first || reducedMotion || (!!beat.cut && !animate), animateRoof:animate});
   }
   scene().focus?.(beat.id);
   schedule(beat.duration);
@@ -219,12 +222,12 @@
   if (!chapters[next]) return get();
   return visit(next, direction < 0 ? chapters[next].beats.length - 1 : 0, false);
  }
- function pause() {
+ function pause({interrupt = false} = {}) {
   if (!active || !playing) return get();
   remaining = timeLeft();
   cancelTimer();
   playing = false;
-  scene().freeze();
+  scene().freeze({interrupt});
   return notify();
  }
  function play() {
@@ -283,8 +286,8 @@
  function userOrbit() {
   if (!active || (freeCamera && !playing)) return;
   freeCamera = true;
-  if (playing) return pause();
-  scene().freeze();
+  if (playing) return pause({interrupt:true});
+  scene().freeze({interrupt:true});
   return notify();
  }
  doc.addEventListener('visibilitychange', () => { if (doc.hidden) pause(); });
