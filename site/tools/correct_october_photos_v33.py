@@ -41,7 +41,7 @@ CANONICAL={
  'oct26_b_tank':('rt01','B1','B Primary 1 entrance/road-end corner, RT01 and perimeter fence'),
  'oct26_kitchen':('current-kitchen',None,'Separate current school kitchen near Block B Primary 3 / woodland end'),
  'oct26_a_oblique':('blockA',None,'A overview from garden/office end of courtyard towards the Baby-side construction end'),
- 'oct26_b_oblique':('blockB',None,'B overview taken in front of the toilet building, as explicitly described by Paulina'),
+ 'oct26_b_oblique':('blockB',None,'B overview taken in front of the toilet building, as explicitly described in the field account'),
 }
 
 def extract_json_assignment(html:str,name:str):
@@ -73,7 +73,7 @@ def make_delta(evidence:dict):
             row.update(poseOverride=pose,entityOverride='blockA',
                        titleOverride='Block A · Baby Class (construction end)',
                        oldDefaultRoom='A3',newDefaultRoom='A1',
-                       cameraChangeReason='Paulina explicitly places Baby nearest the former kitchen/construction end; V32 placed its default eye in garden-end A3.')
+                       cameraChangeReason='The field account places Baby nearest the former kitchen/construction end; V32 placed its default eye in garden-end A3.')
         if key=='oct26_a_corner':row['titleOverride']='Block A · Baby-side construction corner'
         if key=='oct26_passage':row['titleOverride']='Block A · Baby / storage passage'
         delta[key]=row
@@ -101,7 +101,7 @@ def runtime_patch(delta:dict):
   const record=REFERENCE_PHOTOS.find(item=>item.key===key);
   if(record){{
    if(title)record.title=title;
-   record.caption='October 2026 · Paulina & Sol · '+change.location+'. Estimated camera; adjust and Save view to confirm.';
+   record.caption='October 2026 · Project team · '+change.location+'. Estimated camera; adjust and Save view to confirm.';
    record.canonicalSubjectId=change.canonicalSubjectId;
    record.canonicalRoomId=change.canonicalRoomId;
    if(change.entityOverride)record.entity=change.entityOverride;
@@ -132,7 +132,7 @@ def runtime_patch(delta:dict):
   }}
  }}
  Object.assign(v8Info,{{octoberRoomNames:correctedRoomNames,octoberPhotoCorrectionV33:{{
-  source:'Paulina / Sol captions and visually reviewed October originals',
+  source:'Field captions and visually reviewed October originals',
   canonicalRoomRule:'A1 Baby by construction/former kitchen, A2 Middle, A3 Top by office/garden; B1/2/3 primary in sequence',
   existingOctoberKeysPreserved:17,existingSavedCalibrationRecordsChanged:0,
   estimatedCameraKeysChanged:['oct26_a_baby'],allCameraPositionsStillRequireReview:true,

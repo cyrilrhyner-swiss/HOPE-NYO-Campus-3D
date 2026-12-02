@@ -95,7 +95,7 @@
       "titleOverride": "Block A \u00b7 Baby Class (construction end)",
       "oldDefaultRoom": "A3",
       "newDefaultRoom": "A1",
-      "cameraChangeReason": "Paulina explicitly places Baby nearest the former kitchen/construction end; V32 placed its default eye in garden-end A3."
+      "cameraChangeReason": "The field account places Baby nearest the former kitchen/construction end; V32 placed its default eye in garden-end A3."
     },
     "oct26_a_middle": {
       "canonicalSubjectId": "blockA",
@@ -214,7 +214,7 @@
     "oct26_b_oblique": {
       "canonicalSubjectId": "blockB",
       "canonicalRoomId": null,
-      "location": "B overview taken in front of the toilet building, as explicitly described by Paulina",
+      "location": "B overview taken in front of the toilet building, as explicitly described in the field account",
       "confidence": "Subject / room from October captions and visible landmarks. Camera remains estimated; review required.",
       "cameraStatus": "estimated default; preserve user-saved correction when available",
       "dateLabel": "October 2026"

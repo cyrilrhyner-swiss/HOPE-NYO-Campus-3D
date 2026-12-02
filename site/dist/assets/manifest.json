@@ -1,13 +1,19 @@
 {
   "format": "hope-nyo-hosted-assets",
   "version": 1,
-  "sourceVersion": 83,
+  "sourceVersion": 1,
   "privacySafe": true,
   "assets": [
     {
       "url": "assets/media/privacy-photo-omitted.svg",
-      "sha256": "7e8f1cb61c300771500d1dbd94455b3d9c1f7910c2f3b4ca42a830f6694f8264",
-      "bytes": 645,
+      "sha256": "a214486056bd950a8da6cb43b8c094b32b69f75e240c239d369494b06b77bdbf",
+      "bytes": 364,
+      "mime": "image/svg+xml"
+    },
+    {
+      "url": "assets/media/privacy-material.svg",
+      "sha256": "36cf4bafbb553e98045a3021e7e2f0b0fb9410d450984fadbac089867b8ccdb2",
+      "bytes": 115,
       "mime": "image/svg+xml"
     }
   ]
