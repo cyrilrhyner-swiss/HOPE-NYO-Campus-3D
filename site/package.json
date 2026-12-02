@@ -1,0 +1,10 @@
+{
+  "name": "hope-nyo-campus-3d",
+  "private": true,
+  "description": "Interactive 3D campus model of the NYO school in Ngarama, Rwanda (HOPE – Help Organization Pro Education).",
+  "scripts": {
+    "start": "python3 -m http.server 8000 --directory dist",
+    "test": "node --test tests/*.cjs",
+    "audit:assets": "node tools/list-unreferenced-assets.cjs"
+  }
+}

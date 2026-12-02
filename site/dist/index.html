@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
+<link rel="icon" type="image/svg+xml" href="assets/hope-icon.svg">
 <title>HOPE / NYO · Campus 3D · November 2026</title>
 <link rel="preload" as="script" href="assets/hope-model-data.js?rev=packed-cad-1" data-hope-boot-preload="true">
 <style>
@@ -613,7 +614,7 @@ main.v15-photo-frame.v15-compact #photoComparePanel>figure figcaption{font-size:
 </div>
 <p id="v26PhotoAdjustHint">Move the 3D camera to match this photo, then Save view. Download my angles to share your corrections.</p>
 <div class="v21-review-actions"><button id="v21ToggleTools" type="button" aria-expanded="false" aria-controls="v21PhotoToolsBlock v21CalibrationBlock">Photos &amp; camera tools ▾</button><button id="v21DownloadAngles" type="button">Download my angles ↓</button><button id="v26ImportAngles" type="button">Import my angles ↑</button></div>
-<p id="v21TransferHint">Saved angles stay on this device. Download the JSON and attach it in this chat to share them.</p>
+<p id="v21TransferHint">Saved angles stay on this device. Download the JSON file and send it to the HOPE project team to share them.</p>
 <div class="v15-calibration" id="v21CalibrationBlock">
 <div class="v17-photo-tools" id="v21PhotoToolsBlock">
   <label for="v17PhotoSearch">Find a reference<input id="v17PhotoSearch" type="search" placeholder="Trees, tank, classroom or filename…" autocomplete="off"></label>
@@ -1597,7 +1598,7 @@ window.hopePortableExport={build:hopeBuildPortableHtml,bundleScripts:hopeBundleP
 let v15LensFov=46,v15LensRoll=0,v15Ready=false,v15Editing=false;
 
 const canvas=document.getElementById('view'),root=document.getElementById('main');
-const gl=canvas.getContext('webgl',{antialias:true,alpha:true,preserveDrawingBuffer:true,depth:true,premultipliedAlpha:false}) || canvas.getContext('experimental-webgl');
+const gl=canvas.getContext('webgl',{antialias:true,alpha:true,preserveDrawingBuffer:false,depth:true,premultipliedAlpha:false}) || canvas.getContext('experimental-webgl');
 const ctx2d=gl?null:canvas.getContext('2d',{alpha:true,willReadFrequently:true});
 if(!gl && !ctx2d){document.getElementById('fallback').style.display='block';document.getElementById('loading').classList.add('hidden');return;}
 
@@ -6992,7 +6993,7 @@ v15Id('v15PhotoSelect').addEventListener('change',e=>setComparePhoto(e.target.va
 v15Id('v15AdjustCamera').addEventListener('click',()=>{v15Editing=!v15Editing;v15Id('v15Editor').hidden=!v15Editing;root.classList.toggle('v15-editing',v15Editing);v15Id('v15AdjustCamera').setAttribute('aria-expanded',String(v15Editing));if(v15Editing){const pose=v15Capture();v15SetPose(pose)}v15SyncFields();v15Frame()});
 v15Id('v15SaveView').addEventListener('click',()=>{try{v15SaveCurrent()}catch(e){v15Status(e.message)}});
 v15Id('v15ResetView').addEventListener('click',()=>v15Reset());
-v15Id('v15ExportJson').addEventListener('click',()=>{const notice=v15ExportNotice();v15Download(JSON.stringify(v15Store.exportObject(),null,2),'HOPE_NYO_Photo_Calibrations_'+new Date().toISOString().slice(0,10)+'.json','application/json');v15Status('Corrections downloaded. Attach the JSON in this chat so I can use them.'+notice)});
+v15Id('v15ExportJson').addEventListener('click',()=>{const notice=v15ExportNotice();v15Download(JSON.stringify(v15Store.exportObject(),null,2),'HOPE_NYO_Photo_Calibrations_'+new Date().toISOString().slice(0,10)+'.json','application/json');v15Status('Corrections downloaded. Send the JSON file to the HOPE project team so they can be reviewed.'+notice)});
 v15Id('v15ExportHtml').addEventListener('click',()=>hopeExportPortableHtml());
 v15Id('v15ImportButton').addEventListener('click',()=>v15Id('v15ImportFile').click());
 v15Id('v15ImportFile').addEventListener('change',async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;try{if(file.size>2097152)throw Error('Correction file is too large (maximum 2 MiB).');v15ImportJson(await file.text())}catch(error){v15Status('Import rejected: '+error.message)}finally{e.target.value=''}});
@@ -10180,7 +10181,7 @@ function v27DownloadAngles(){
  try{
   const saved=v27SavePendingPhotoDrafts(),bundle=v15Store.exportObject();
   v15Download(JSON.stringify(bundle,null,2),'HOPE_NYO_Photo_Calibrations_'+new Date().toISOString().slice(0,10)+'.json','application/json');
-  const portable='Angles downloaded. Attach the JSON in this chat to share '+(saved?'all '+saved+' pending adjustment'+(saved===1?'':'s'):'your saved views')+'.';
+  const portable='Angles downloaded. Send the JSON file to the HOPE project team to share '+(saved?'all '+saved+' pending adjustment'+(saved===1?'':'s'):'your saved views')+'.';
   v27PhotoNotice=v15Store.getStorageStatus().available?portable:'Device saving unavailable. '+portable+' Keep the downloaded file before closing.';
   v15Status();v27SyncPhotoFlow();return bundle;
  }catch(error){v27PhotoNotice='Could not download angles: '+error.message+' Your current photo has been kept.';v27SyncPhotoFlow();return false;}
