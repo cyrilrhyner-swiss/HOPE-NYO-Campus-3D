@@ -10587,7 +10587,16 @@ function r28IBucket(room,key,colour,material=6){let id=room+'-'+key;if(!r28IBuck
 function r28IBox(raw,x0,y0,z0,x1,y1,z1){raw.push(...boxRaw(x0,y0,z0,x1,y1,z1));}
 function r28IRegister(e,kind,collision=true){const b=r28IBounds(e);if(!b)return null;const x=(b[0]+b[2])/2,z=(b[1]+b[3])/2,room=r28IRoom(x,z);if(!room)return null;const item={handle:e.handle,room,kind,bounds:b,estimated:true};r28IManifest.inventory.push(item);if(collision)r28IFootprints.push(item);r28IManifest.rooms[room]??={};r28IManifest.rooms[room][kind]=(r28IManifest.rooms[room][kind]||0)+1;return {b,room,x,z};}
 function r28IRectObject(e,kind,col='#aa8056',height=.72,collision=true){const q=r28IRegister(e,kind,collision);if(!q)return;const [x0,z0,x1,z1]=q.b,f=.13,raw=r28IBucket(q.room,kind,col),t=Math.min(.045,height*.08);r28IBox(raw,x0,f+height-t,z0,x1,f+height,z1);const w=Math.min(.05,(x1-x0)/4,(z1-z0)/4);if(w>.008)for(const x of [x0,x1-w])for(const z of [z0,z1-w])r28IBox(raw,x,f,z,x+w,f+height-t,z+w);}
-function r28IChair(e,adult=false,col='#b75e49'){const q=r28IRegister(e,adult?'adult-chair':'child-chair');if(!q)return;const [x0,z0,x1,z1]=q.b,raw=r28IBucket(q.room,adult?'adult-chair':col,col),f=.13,seat=adult?.43:.30,back=adult?.86:.61,w=Math.min(.035,(x1-x0)/5,(z1-z0)/5);r28IBox(raw,x0,f+seat,z0,x1,f+seat+.035,z1);for(const x of [x0,x1-w])for(const z of [z0,z1-w])r28IBox(raw,x,f,z,x+w,f+seat,z+w);r28IBox(raw,x0,f+seat,z1-w,x0+w,f+back,z1);r28IBox(raw,x1-w,f+seat,z1-w,x1,f+back,z1);r28IBox(raw,x0,f+back-.10,z1-w,x1,f+back-.045,z1);}
+function r28IChair(e,adult=false,col='#b75e49'){const q=r28IRegister(e,adult?'adult-chair':'child-chair');if(!q)return;const [x0,z0,x1,z1]=q.b,raw=r28IBucket(q.room,adult?'adult-chair':col,col),start=raw.length,f=.13,seat=adult?.43:.30,back=adult?.86:.61,w=Math.min(.035,(x1-x0)/5,(z1-z0)/5);r28IBox(raw,x0,f+seat,z0,x1,f+seat+.035,z1);for(const x of [x0,x1-w])for(const z of [z0,z1-w])r28IBox(raw,x,f,z,x+w,f+seat,z+w);r28IBox(raw,x0,f+seat,z1-w,x0+w,f+back,z1);r28IBox(raw,x1-w,f+seat,z1-w,x1,f+back,z1);r28IBox(raw,x0,f+back-.10,z1-w,x1,f+back-.045,z1);
+ if(e.photoBack){
+  const [cos,sin]=e.photoBack;
+  for(let i=start;i<raw.length;i+=6){
+   const x=raw[i]-q.x,z=raw[i+2]-q.z,nx=raw[i+3],nz=raw[i+5];
+   raw[i]=q.x+cos*x+sin*z;raw[i+2]=q.z-sin*x+cos*z;
+   raw[i+3]=cos*nx+sin*nz;raw[i+5]=-sin*nx+cos*nz;
+  }
+ }
+}
 function r28IDisk(e,kind,col,y0,y1){const q=r28IRegister(e,kind);if(!q)return;const raw=r28IBucket(q.room,kind,col),f=.13,r=e.radius,n=20;for(let i=0;i<n;i++){const a=i*Math.PI*2/n,b=(i+1)*Math.PI*2/n,p=[q.x+r*Math.cos(a),f+y1,q.z+r*Math.sin(a)],t=[q.x+r*Math.cos(b),f+y1,q.z+r*Math.sin(b)];addTri(raw,[q.x,f+y1,q.z],t,p,[0,1,0]);addQuad(raw,[p[0],f+y0,p[2]],[t[0],f+y0,t[2]],t,p,[Math.cos((a+b)/2),0,Math.sin((a+b)/2)]);}for(const dx of[-.27,.27])for(const dz of[-.27,.27])if(Math.hypot(dx,dz)<r)r28IBox(raw,q.x+dx-.025,f,q.z+dz-.025,q.x+dx+.025,f+y0,q.z+dz+.025);}
 // Retire outdated representative furniture while preserving architectural shells, wall finishes and photo views.
 for(const o of meshes){if(o.v31ClassroomNurseryFurniture||o.v17FurnitureEstimate&&o.v17FurnitureBuilding==='B'||o.v31TeacherFurniture||o.v18OfficeFurniture||/^V16-FURNITURE-A3-/.test(o.id)||o.v19ClassroomDetail&&o.v14Furniture){if(!o.hidden){o.hidden=true;r28IManifest.retiredMeshes.push(o.id);}o.v28InteriorRetired=true;}}
@@ -10604,10 +10613,41 @@ for(const h of ['A45','A68']){let e=primary.find(x=>x.handle===h);if(e){
 }}
 // Six boards have location in CAD and are fixed in each primary classroom.
 for(const e of primary.filter(x=>x.type==='LINE')){const [x0,z0]=e.start,[x1,z1]=e.end,room=r28IRoom((x0+x1)/2,(z0+z1)/2);if(!room)continue;const raw=r28IBucket(room,'blackboard','#283c30',0);r28IBox(raw,Math.min(x0,x1),1.0,Math.min(z0,z1)-.02,Math.max(x0,x1),2.25,Math.max(z0,z1)+.02);}
-// Nursery: round tables and small chairs from CAD, four tables per room.
-for(const e of r28F.R20_NURSERY_FURN){if(e.type==='CIRCLE')r28IDisk(e,'nursery-round-table','#aa8056',.56,.60);else if(e.type==='LWPOLYLINE'){const hue=['#b74635','#c6a34b','#395f4c','#78a5a6'][parseInt(e.handle,16)%4];r28IChair(e,false,hue);}}
-// Retain the 16 movable chairs; omit the two speculative nursery floor mats.
-for(const e of r28F.R28_NURSERY_MOVABLE){const b=r28IBounds(e);if(!b||(b[2]-b[0])>1)continue;r28IChair(e,false,['#b74635','#c6a34b','#395f4c','#78a5a6'][parseInt(e.handle,16)%4]);}
+// October photos 2 and 3 show activity tables on the entrance side and
+// small chairs around the teaching area. Keep the CAD item counts and sizes.
+const nurseryReview={
+ nursery_baby:{tableZ:[16.32,16.36,16.36,16.28],chairs:0,tables:0},
+ nursery_middle:{tableZ:[24.01,24.04,24.52,24.49],chairs:0,tables:0}
+};
+function nurseryPhotoPlacement(e){
+ const [x0,z0,x1,z1]=r28IBounds(e),x=(x0+x1)/2,z=(z0+z1)/2;
+ const room=r28IRoom(x,z),layout=nurseryReview[room];
+ if(!layout)return e;
+ if(e.type==='CIRCLE'){
+  const i=layout.tables++;
+  return {...e,center:[54.05+1.29*i,layout.tableZ[i]]};
+ }
+ const row=layout.chairs++,edge=r28InteriorData.rooms[room][1];
+ const atBoard=row<12;
+ const cx=atBoard?53.23+row*.36:58.24;
+ const cz=atBoard?edge+.31:edge+1.62+(row-12)*.30;
+ const [cos,sin]=atBoard?[-1,0]:[0,1];
+ return {...e,points:e.points.map(([px,pz])=>[cx+cos*(px-x)+sin*(pz-z),cz-sin*(px-x)+cos*(pz-z)]),photoBack:[cos,sin]};
+}
+for(const original of r28F.R20_NURSERY_FURN){
+ const e=nurseryPhotoPlacement(original);
+ if(e.type==='CIRCLE')r28IDisk(e,'nursery-round-table','#aa8056',.56,.60);
+ else if(e.type==='LWPOLYLINE')r28IChair(e,false,['#b74635','#c6a34b','#395f4c','#78a5a6'][parseInt(e.handle,16)%4]);
+}
+// Move the remaining chairs to the same perimeter. The broad CAD symbols
+// describe mats and remain excluded from the photographed furniture layout.
+for(const original of r28F.R28_NURSERY_MOVABLE){
+ const b=r28IBounds(original);
+ if(!b||(b[2]-b[0])>1)continue;
+ const e=nurseryPhotoPlacement(original);
+ r28IChair(e,false,['#b74635','#c6a34b','#395f4c','#78a5a6'][parseInt(e.handle,16)%4]);
+}
+r28IManifest.nurseryPhotoLayout={sources:['oct26_a_baby','oct26_a_middle'],rooms:['nursery_baby','nursery_middle'],status:'Photographed arrangement with estimated furniture set-out.'};
 // Boards added from photographed Baby/Middle views; Baby board is on the photographed low-z end wall. Exact dimensions remain estimated.
 for(const e of r28InteriorData.nursery_boards){if(e.type!=='LINE')continue;const [x0,z0]=e.start,[x1,z1]=e.end,room=r28IRoom((x0+x1)/2,(z0+z1)/2);if(!room)continue;const raw=r28IBucket(room,'blackboard','#283c30',0);r28IBox(raw,Math.min(x0,x1),1,Math.min(z0,z1)-.02,Math.max(x0,x1),2.25,Math.max(z0,z1)+.02);}
 // Photo-informed special items P1 cabinet, P2 chair, P3 round table and chairs.
@@ -12577,7 +12617,7 @@ v33SyncPlanning();
  // Two teacher desks in the October Baby/Middle photos. Exact locations are
  // indicative. Both lie away from the currently modelled door openings and
  // R28 furniture footprints; they remain controlled by the Furniture toggle.
- const teacherDesks=[{room:'nursery_baby',x:57.5,z:12.01},{room:'nursery_middle',x:57.5,z:20.19}];
+ const teacherDesks=[{room:'nursery_baby',x:57.5,z:14.72},{room:'nursery_middle',x:57.5,z:22.91}];
  for(const [i,dsk] of teacherDesks.entries()){
   const x=dsk.x,z=dsk.z,top=[],legs=[],front=[];
   top.push(...boxRaw(x,.84,z,x+.9,.88,z+.5));
@@ -15351,7 +15391,8 @@ window.hopeCampusNavigation={
 <script defer src="assets/hope-photo-teacher-repair.js"></script>
 <script defer src="assets/hope-photo-a-veranda-repair.js"></script>
 <script defer src="assets/hope-photo-storage-bands.js"></script>
-<script defer src="assets/hope-photo-passage-ground.js"></script>
+<script defer src="assets/hope-photo-passage-ground.js?rev=2"></script>
+<script defer src="assets/hope-photo-a-veranda-landing.js"></script>
 <script defer src="assets/hope-photo-roof-details.js"></script>
 <script defer src="assets/hope-photo-kitchen-repair.js"></script>
 <script defer src="assets/hope-photo-primary-cabinets.js"></script>
@@ -15361,7 +15402,7 @@ window.hopeCampusNavigation={
 <script defer src="assets/hope-photo-garden-context.js"></script>
 <script defer src="assets/hope-photo-garden-path.js"></script>
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-photo-camera-fit.js"></script>
-<script type="application/x-hope-lazy" data-hope-src="assets/hope-photo-fit-pilots.js?v=16"></script>
+<script type="application/x-hope-lazy" data-hope-src="assets/hope-photo-fit-pilots.js?v=19"></script>
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-photo-camera-reviewed.js"></script>
 <script defer src="assets/hope-photo-teacher-furniture.js"></script>
 <script defer src="assets/hope-photo-middle-class.js"></script>
@@ -15372,7 +15413,7 @@ window.hopeCampusNavigation={
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-photo-camera-fit-ui.js"></script>
 <link rel="stylesheet" href="assets/hope-photo-review-v121.css">
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-photo-review-v121.js"></script>
-<script type="application/x-hope-lazy" data-hope-src="assets/hope-photo-position-review.js?v=16"></script>
+<script type="application/x-hope-lazy" data-hope-src="assets/hope-photo-position-review.js?v=19"></script>
 <script defer src="assets/hope-geo-reference.js"></script>
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-solar-math.js"></script>
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-sun-simulation-v140.js"></script>

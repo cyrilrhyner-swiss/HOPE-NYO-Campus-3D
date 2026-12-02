@@ -18,14 +18,22 @@
   }
   const pb=bounds(post),px=(pb.lo[0]+pb.hi[0])/2,pz=(pb.lo[2]+pb.hi[2])/2,padGround=groundAt(px,pz);
   if(!Number.isFinite(padGround))return {initialized:false,reason:'Pipe support is outside source ground'};
-  // The inherited plan apron is its own two triangles. Separate it by its
-  // exact footprint, not by deleting another building's shared plan batch.
+  // Boundary clipping can split the plan apron into extra triangles.
+  // Match its footprint and total area so other slab groups stay intact.
   const kept=[],passage=[];
   for(let i=0;i+17<plan.raw.length;i+=18){const tri=Array.from(plan.raw.slice(i,i+18));
    if([0,6,12].every(j=>tri[j]>=wb.lo[0]-.004&&tri[j]<=wb.hi[0]+.004&&tri[j+2]>=6.39&&tri[j+2]<=8.51))passage.push(...tri);else kept.push(...tri);
   }
-  if(passage.length!==36||!kept.length)return {initialized:false,reason:'Independent passage plan triangles unavailable'};
+  if(passage.length<36||!kept.length)return {initialized:false,reason:'Independent passage plan triangles unavailable'};
   const old=bounds({raw:passage}),width=old.hi[2]-old.lo[2],level=old.hi[1],x0=old.lo[0],x1=old.hi[0],z0=sb.hi[2],z1=z0+width,outer=vb.lo[0];
+  let area=0;
+  for(let i=0;i<passage.length;i+=18){
+   const dx1=passage[i+6]-passage[i],dz1=passage[i+8]-passage[i+2];
+   const dx2=passage[i+12]-passage[i],dz2=passage[i+14]-passage[i+2];
+   area+=Math.abs(dx1*dz2-dz1*dx2)/2;
+  }
+  if(Math.abs(area-width*(wb.hi[0]-wb.lo[0]))>.004||old.hi[1]-old.lo[1]>.001)
+   return {initialized:false,reason:'Passage plan area or level differs'};
   if(z1>wb.lo[2]+.002||z1<vb.lo[2]||Math.abs(width-2.10)>.004||Math.abs(level+.002)>.004||outer>=x0)return {initialized:false,reason:'Passage anchors differ from expected clear gap'};
   const created=[],retired=[],surfaces=[];
   const color=o=>'#'+o.col.map(n=>Math.round(Math.max(0,Math.min(1,n))*255).toString(16).padStart(2,'0')).join('');
