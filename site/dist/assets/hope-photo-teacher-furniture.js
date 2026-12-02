@@ -28,7 +28,36 @@
   // Both 20 and 21 show TV, fridge, then desk. The prior schematic layout
   // reversed that order. Keep each real item's identity and form together.
   const tvMap=raw=>{const out=Array.from(raw),s=1/1.3;for(let i=0;i<out.length;i+=6){const x=out[i],z=out[i+2],nx=out[i+3],ny=out[i+4],nz=out[i+5];out[i]=21.44-(z-8.40);out[i+2]=10.35+(x-19.05)*s;const n=norm([-nz,ny,nx/s]);out.splice(i+3,3,...n);}return out;};
-  const tableRaw=tvMap(table.raw);emit('HOPE-PHOTO-B-TEACHER-REAR-TV-TABLE',tableRaw,color(table),table.v8Material);retire(table);relocate('9FD',tableRaw,'existing television table');
+  const tableRaw=tvMap(table.raw);
+  // Both furniture views show a bowed table edge and the rail below it.
+  // Keep the mapped envelope and tabletop height that seat the TV.
+  const [front,floor,z0,back,y1,z1]=bounds(tableRaw);
+  const y0=bounds(tableRaw.slice(0,216))[1], bow=.105, strips=12;
+  const topRaw=[],legsAndRail=[];
+  const point=(i,y,rear=false)=>{
+   const t=i/strips;
+   return [rear?back:front+bow*(2*t-1)**2,y,z0+(z1-z0)*t];
+  };
+  for(let i=0;i<strips;i++){
+   const a=point(i,y0),b=point(i+1,y0),c=point(i+1,y1),d=point(i,y1);
+   api.addQuad(topRaw,d,c,point(i+1,y1,true),point(i,y1,true),[0,1,0]);
+   api.addQuad(topRaw,a,point(i,y0,true),point(i+1,y0,true),b,[0,-1,0]);
+   api.addQuad(topRaw,a,b,c,d,norm([a[2]-b[2],0,b[0]-a[0]]));
+  }
+  api.addQuad(topRaw,point(strips,y0,true),point(0,y0,true),point(0,y1,true),point(strips,y1,true),[1,0,0]);
+  api.addQuad(topRaw,point(0,y0,true),point(0,y0),point(0,y1),point(0,y1,true),[0,0,-1]);
+  api.addQuad(topRaw,point(strips,y0),point(strips,y0,true),point(strips,y1,true),point(strips,y1),[0,0,1]);
+  for(let i=216;i<tableRaw.length;i+=216){
+   const leg=tableRaw.slice(i,i+216);
+   if(bounds(leg)[0]<front+.001){
+    for(let j=0;j<leg.length;j+=6)leg[j]+=bow;
+   }
+   legsAndRail.push(...leg);
+  }
+  legsAndRail.push(...api.boxRaw(front+bow+.011,floor+.12,z0+.022,front+bow+.036,floor+.16,z1-.022));
+  emit('HOPE-PHOTO-B-TEACHER-REAR-TV-TABLE',topRaw,'#704b34',6);
+  emit('HOPE-PHOTO-B-TEACHER-REAR-TV-TABLE-LEGS-AND-RAIL',legsAndRail,'#ad7948',6);
+  retire(table);relocate('9FD',tableRaw,'existing television table');
   const translated=(raw,dz)=>{const out=Array.from(raw);for(let i=0;i<out.length;i+=6)out[i+2]+=dz;return out;};
   const deskRaw=translated(desk.raw,-2.35);
   // The photographed desk has a dark timber top and a pale metal frame.

@@ -92,10 +92,10 @@
   if(stored)storageSurfaces(room,r,baby?10.65:52.92,baby?14.45:58.11);
   const tableHandles=[...tables.map(t=>t.handle),'PHOTO-'+room+'-TABLE-5','PHOTO-'+room+'-TABLE-6'];
   tableHandles.forEach((handle,i)=>{
-   if(stored&&i>=2){r.footprints.set(handle,r.supports[i-2]);return;}
+   if(stored&&i>=2){r.footprints.set(handle,{bounds:r.supports[i-2],round:false});return;}
    const b=tables[i]?.bounds,c=stored?[(b[0]+b[2])/2,(b[1]+b[3])/2]:mayTables[i];
    const radius=stored?(b[2]-b[0])/2:.55;
-   r.footprints.set(handle,roundTable(r.tables,r.paint[(i+1)%4],...c,radius));
+   r.footprints.set(handle,{bounds:roundTable(r.tables,r.paint[(i+1)%4],...c,radius),round:true});
   });
   const frontCount=baby?12:16;
   chairs.forEach((item,i)=>{
@@ -109,10 +109,12 @@
    }else{
     const [x,z]=mayTables[Math.floor(i/4)],angle=i%4*Math.PI/2;
     const vx=Math.cos(angle),vz=Math.sin(angle);
-    p={x:x+vx*.70,z:z+vz*.70,y:floor,vx,vz,tipped:false};
+    // Tuck the seat fronts just under the tabletop edge to keep the
+    // photographed chair groups and a continuous aisle between them.
+    p={x:x+vx*.64,z:z+vz*.64,y:floor,vx,vz,tipped:false};
    }
    const colorNumber=parseInt(item.handle,16)%colors.length;
-   r.footprints.set(item.handle,putChair(r.paint[colorNumber],p));r.chairBases.push(p);
+   r.footprints.set(item.handle,{bounds:putChair(r.paint[colorNumber],p),round:false});r.chairBases.push(p);
   });
   return r;
  }
@@ -270,7 +272,7 @@
    if(selected===entry.current)continue;
    const groups=[selected.tables,...selected.paint];
    entry.targets.forEach((mesh,i)=>scene.replaceMesh(mesh,groups[i]));
-   for(const [handle,bounds] of selected.footprints)interiors.setFurnitureFootprint(handle,entry.room,bounds,true,'nursery-activity-table');
+   for(const [handle,{bounds,round}] of selected.footprints)interiors.setFurnitureFootprint(handle,entry.room,bounds,true,'nursery-activity-table',round);
    entry.current=selected;changed=true;
   }
   for(const {sheets,cloth} of deskCovers){

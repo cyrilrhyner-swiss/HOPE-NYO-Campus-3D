@@ -9,8 +9,8 @@
   { id:'classroom', title:'Inside a classroom', project:'existing', view:'nurseryInside', context:'Existing school', text:'Look around the nursery classroom to see the teaching area, furniture and openings in their modelled setting.' },
   { id:'extension', title:'Three additional classrooms', project:'B', view:'extension', context:'HOPE classroom extension', text:'The proposed classroom block adds three rooms and a covered veranda beside the existing school.' },
   { id:'rainwater', title:'Collecting rainwater', project:'B', view:'tank', context:'HOPE classroom extension', text:'Roofs, gutters and pipes connect with the campus rainwater tanks; the model illustrates the proposed routes.' },
-  { id:'garden', title:'Football in the garden', outdoor:'pitch', context:'TC LDT Rwanda extension idea', text:'A proposed 40 × 20 m football pitch sits in the rear garden, separate from the forest learning area.' },
-  { id:'forest', title:'Learning among the trees', outdoor:'forest', context:'TC LDT Rwanda extension idea', text:'Small growing beds, birdhouses, a worm farm and a learning table introduce children to agriculture and nature.' }
+  { id:'garden', title:'Football in the garden', outdoor:'pitch', context:'TC LTD Rwanda extension idea', text:'A proposed 40 × 20 m football pitch sits in the rear garden, separate from the forest learning area.' },
+  { id:'forest', title:'Learning among the trees', outdoor:'forest', context:'TC LTD Rwanda extension idea', text:'Small growing beds, birdhouses, a worm farm and a learning table introduce children to agriculture and nature.' }
  ]);
  let active=false,index=0,prior=null,busy=false,returnFocus=null;
  const listeners=new Set();
@@ -111,7 +111,7 @@
   const host=el('main');if(!host)return;
   const card=doc.createElement('section');card.id='hopeGuidedVisit';card.hidden=true;card.tabIndex=-1;
   card.setAttribute('role','region');card.setAttribute('aria-label','Guided school visit');
-  card.innerHTML='<div class="hope-visit-heading"><div aria-live="polite" aria-atomic="true"><small id="hopeVisitCount"></small><h2 id="hopeVisitTitle"></h2></div><button type="button" id="hopeVisitClose" aria-label="Close guided visit">×</button></div><p id="hopeVisitText"></p><p id="hopeVisitFunding" hidden><strong>TC LDT Rwanda extension idea.</strong> HOPE will not finance these additions.</p><p id="hopeVisitError" role="status" hidden></p><progress id="hopeVisitProgress" max="6" value="1" aria-label="Visit progress"></progress><div class="hope-visit-actions"><button type="button" id="hopeVisitBack">← Back</button><button type="button" id="hopeVisitNext">Next stop →</button></div>';
+  card.innerHTML='<div class="hope-visit-heading"><div aria-live="polite" aria-atomic="true"><small id="hopeVisitCount"></small><h2 id="hopeVisitTitle"></h2></div><button type="button" id="hopeVisitClose" aria-label="Close guided visit">×</button></div><p id="hopeVisitText"></p><p id="hopeVisitFunding" hidden><strong>TC LTD Rwanda extension idea.</strong> HOPE will not finance these additions.</p><p id="hopeVisitError" role="status" hidden></p><progress id="hopeVisitProgress" max="6" value="1" aria-label="Visit progress"></progress><div class="hope-visit-actions"><button type="button" id="hopeVisitBack">← Back</button><button type="button" id="hopeVisitNext">Next stop →</button></div>';
   host.appendChild(card);
   el('hopeVisitClose').addEventListener('click',()=>stop());el('hopeVisitBack').addEventListener('click',previous);el('hopeVisitNext').addEventListener('click',next);
   card.addEventListener('keydown',event=>{if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();event.stopPropagation();event.key==='ArrowRight'?next():previous();}});

@@ -30,13 +30,16 @@
   // A18 shows three straight members towards the far wall, rather than the
   // two transverse round bars of the earlier schematic teacher-room patch.
   const oldA=find('EX-A-V48-TEACHER-ROOF-STEEL'),oldB=find('EX-B-V48-TEACHER-ROOF-STEEL');
-  if(oldA&&oldB){
+  const aDivider=find('EX-A-UPPER-PARTITION-INFILL'),bDivider=find('EX-B-V65-UPPER-PARTITION-INFILL');
+  if(oldA&&oldB&&aDivider&&bDivider){
    const rawA=[],rawB=[];
-   for(const x of [56.48,57.47,58.46]){const a=[x,A.at(x)-.044,33.88],b=[x,A.at(x)-.044,37.28];beam(rawA,a,b);steel.push({block:'A',kind:'interior longitudinal member',a,b,width:.052,depth:.062});}
+   // Continue the longitudinal bars just into the existing masonry divider.
+   const dividerA=bounds(aDivider)[5],dividerB=bounds(bDivider)[2];
+   for(const x of [56.48,57.47,58.46]){const a=[x,A.at(x)-.044,dividerA-.006],b=[x,A.at(x)-.044,37.28];beam(rawA,a,b);steel.push({block:'A',kind:'interior longitudinal member',a,b,width:.052,depth:.062});}
    // B19 is viewed towards the X-facing entrance wall. Its prominent bar is
    // transverse in the photograph and longitudinal in the world Z direction.
    for(const [kind,a,b] of [
-    ['interior crossmember',[20.2,B.at(20.2)-.044,8.22],[20.2,B.at(20.2)-.044,11.61]],
+    ['interior crossmember',[20.2,B.at(20.2)-.044,8.22],[20.2,B.at(20.2)-.044,dividerB+.006]],
     ['wall-edge member',[18.85,B.at(18.85)-.044,11.615],[21.63,B.at(21.63)-.044,11.615]]
    ]){beam(rawB,a,b);steel.push({block:'B',kind,a,b,width:.052,depth:.062});}
    mesh('HOPE-PHOTO-A-TEACHER-ROOF-STEEL',rawA,'#80453b',true,'A');
@@ -49,6 +52,20 @@
    mesh('HOPE-PHOTO-'+block+'-TEACHER-PORCH-STEEL-'+i,Array.from(old.raw),'#69483b',true,block);retire(old);
   }
   const edge=[];const ea=[52.62,A.at(52.62)-.044,33.87],eb=[52.62,A.at(52.62)-.044,37.295];beam(edge,ea,eb);mesh('HOPE-PHOTO-A-TEACHER-PORCH-EDGE-STEEL',edge,'#69483b',true,'A');steel.push({block:'A',kind:'porch edge member',a:ea,b:eb,width:.052,depth:.062});
+  const eaveMember=officeEaveMember();
+  function officeEaveMember(){
+   const pier=find('EX-A-OFFICE-END-WALL-PIER');if(!pier)return null;
+   const [front,,z0,,,z1]=bounds(pier),x=A.x0+.009;
+   if(front-x<.25||front-x>.8)return null;
+   // The October tank view and two May close-ups show a narrow red member
+   // between the front eave and the garden-side pier head, across the purlins.
+   const z=(z0+z1)/2,width=.038,depth=.041;
+   const slope=(A.y1-A.y0)/(A.x1-A.x0),setback=.002+depth/2*Math.hypot(1,slope);
+   const point=x=>[x,A.at(x)-setback,z],a=point(x),b=point(front+.008),raw=[];
+   beam(raw,a,b,width,depth);
+   const o=mesh('EX-A-PHOTO-OFFICE-EAVE-MEMBER',raw,'#69483b',true,'A');
+   return {id:o.id,pier:pier.id,a,b,sources:['oct26_office_tank','p_0520_0053','p_0520_0070']};
+  }
   // The retained A interior finish used a guessed roof profile, leaving a
   // narrow open strip and a mismatched seam. Rebuild only the same three
   // inner faces against the exact existing soffit; the aperture wall remains.
@@ -63,7 +80,7 @@
    // This full rear finish also supersedes the earlier separate upper strip.
    retire(find('HOPE-PHOTO-A-TEACHER-UPPER-INTERIOR-REAR'));
   }
-  initialized=true;root.hopePhotoTeacherRepair={made,retired,steel,paint,roofProfiles:{A:{...A,at:undefined},B:{...B,at:undefined}},sources:['wa27_0005','wa27_0006','wa27_0007','wa27_0009','oct26_office_tank'],status:'Photo-observed straight steel and full-height green finish; member sections and spacing remain visual estimates. Source wall apertures, exterior roof and saved cameras are retained.'};
+  initialized=true;root.hopePhotoTeacherRepair={made,retired,steel,paint,eaveMember,roofProfiles:{A:{...A,at:undefined},B:{...B,at:undefined}},sources:['wa27_0005','wa27_0006','wa27_0007','wa27_0009','oct26_office_tank','p_0520_0053','p_0520_0070'],status:'Photo-observed straight steel and full-height green finish; member sections and spacing remain visual estimates. Source wall apertures, exterior roof and saved cameras are retained.'};
   api.refresh?.();return root.hopePhotoTeacherRepair;
  }
  root.HopePhotoTeacherRepair={init};if(root.hopePhotoCorrectionScene)init(root.hopePhotoCorrectionScene);

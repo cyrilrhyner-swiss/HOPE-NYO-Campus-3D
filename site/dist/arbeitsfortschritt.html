@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arbeitsfortschritt · HOPE 3D</title>
+<style>
+:root{color-scheme:light;--ink:#18372d;--muted:#4d655c;--green:#24634d;--track:#dce7df;--paper:#fff;--edge:#d5e1d8;background:#f4f7f3;color:var(--ink);font-family:system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}body{margin:0}main{margin:auto;max-width:62rem;padding:clamp(1rem,4vw,2.75rem) clamp(1rem,4vw,2.75rem) 3.5rem}a{color:#175844;text-underline-offset:.18em}a:focus-visible,summary:focus-visible{outline:3px solid #267259;outline-offset:4px}nav{display:flex;gap:.4rem 1.35rem;flex-wrap:wrap;margin-bottom:1.25rem}nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:650;font-size:.95rem}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,6vw,3.15rem);line-height:1.04;letter-spacing:-.045em}h2{font-size:1.45rem;letter-spacing:-.02em}h3{font-size:1.05rem}p{line-height:1.5}.release{color:var(--muted);margin:.55rem 0 1.25rem}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.metric,.phase{background:var(--paper);border:1px solid var(--edge);border-radius:14px}.metric{padding:1.15rem}.metric strong{display:block;font-size:clamp(2rem,5vw,3rem);letter-spacing:-.05em;line-height:1.1;margin:.4rem 0}.metric small{display:block;color:var(--muted);font-size:.94rem;margin-top:.45rem}progress{display:block;width:100%;height:.72rem;border:0;border-radius:999px;overflow:hidden;appearance:none;background:var(--track);color:var(--green);accent-color:var(--green)}progress::-webkit-progress-bar{background:var(--track)}progress::-webkit-progress-value{background:var(--green);border-radius:999px}progress::-moz-progress-bar{background:var(--green);border-radius:999px}
+.next{margin:1.2rem 0 1.8rem;padding:.82rem 1rem;border-left:3px solid var(--green);background:#e8f0e9}.next strong{display:block;margin-bottom:.14rem}.phase{margin-top:.7rem;padding:.9rem 1rem}.phase summary{cursor:pointer;font-weight:650;display:list-item;min-height:28px}.phase-count{margin-left:.35rem;color:var(--muted);font-size:.92rem;font-weight:600;white-space:nowrap}.phase progress{margin-top:.48rem;height:.48rem}.phase ul{list-style:none;margin:.65rem 0 0;padding:0}.phase li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.45rem 0;border-top:1px solid var(--edge);line-height:1.4}.state{flex:none;color:var(--muted);font-weight:650;font-size:.86rem}.state.done,.state.active{color:#1d6049}.state.waiting{color:#684917}
+@media(max-width:600px){.metrics{grid-template-columns:1fr}.phase li{flex-wrap:wrap;gap:.2rem .75rem}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="HOPE 3D"><a href="./?lang=de">Zum 3D-Modell</a><a href="photo-abgleich.html?lang=de">Fotoabgleich ansehen</a></nav>
+<!-- Progress content start -->
+<header><h1>Arbeitsfortschritt</h1><p class="release">HOPE 3D · Runde 18 · Version 275</p></header>
+<div class="metrics">
+<section class="metric"><h2>Modellarbeiten</h2><strong>44 %</strong>
+<progress value="8" max="18" aria-label="Abgeschlossene Arbeitspakete">8 von 18</progress>
+<small>8 von 18 Arbeitspaketen abgeschlossen · 2 warten auf Referenzen</small>
+<small>Jedes Paket zählt gleich. Massgeblich ist der geprüfte Abschluss.</small></section>
+<section class="metric"><h2>Fotoabgleich</h2><strong>79 %</strong>
+<progress value="62" max="78" aria-label="Bestätigte Fotoansichten">62 von 78</progress>
+<small>62 von 78 Fotoansichten bestätigt</small>
+<small>13 nachzujustieren · 3 noch nicht eindeutig zugeordnet</small></section>
+</div>
+<p class="next"><strong>Als Nächstes</strong>Block B prüfen. In Primary 1–3 die Tisch- und Bankreihen mit den Originalfotos vergleichen und die Wege zu den Türen im Gehmodus testen.</p>
+<section aria-labelledby="phases"><h2 id="phases">Etappen</h2>
+<details class="phase">
+<summary>Geometrie und Zugänge <span class="phase-count">6 von 8</span></summary>
+<progress value="6" max="8" aria-label="Geometrie und Zugänge">6 von 8</progress>
+<ul><li>Block B · Rampe und Stufen am Eingang<span class="state done">Abgeschlossen</span></li>
+<li>Block B · Dach, Stirnwand und RT01<span class="state waiting">Wartet auf Referenz</span></li>
+<li>Block A · Bürozugang und Gartenweg<span class="state done">Abgeschlossen</span></li>
+<li>Block A · drei rückseitige Nursery-Zugänge<span class="state done">Abgeschlossen</span></li>
+<li>Block A · Dachkante und Lage von RT03<span class="state waiting">Wartet auf Referenz</span></li>
+<li>Bestehende Küche · Vordachbereich, Betonweg und Türen<span class="state done">Abgeschlossen</span></li>
+<li>Lager · Zugänge und Weg am RT02<span class="state done">Abgeschlossen</span></li>
+<li>Toiletten, Gartenwege, Gelände und Zaunverlauf<span class="state done">Abgeschlossen</span></li></ul>
+</details>
+<details class="phase" open>
+<summary>Feste Details und Innenräume <span class="phase-count">2 von 3</span></summary>
+<progress value="2" max="3" aria-label="Feste Details und Innenräume">2 von 3</progress>
+<ul><li>Stützen, Dachunterseiten und Bauwerksanschlüsse<span class="state done">Abgeschlossen</span></li>
+<li>Dachrinnen, Leitungen und Entwässerungsdetails<span class="state done">Abgeschlossen</span></li>
+<li>Innenräume, Möblierung und Bewegungsflächen<span class="state active">1 von 3 geprüft</span></li></ul>
+</details>
+<details class="phase">
+<summary>Materialien und Gelände <span class="phase-count">0 von 3</span></summary>
+<progress value="0" max="3" aria-label="Materialien und Gelände">0 von 3</progress>
+<ul><li>Mauerwerk, Anstriche, Blech und Fenster<span class="state planned">Geplant</span></li>
+<li>Betonflächen und Abnutzung<span class="state planned">Geplant</span></li>
+<li>Boden, Vegetation und Übergänge<span class="state planned">Geplant</span></li></ul>
+</details>
+<details class="phase">
+<summary>Rundgang und Bedienung <span class="phase-count">0 von 4</span></summary>
+<progress value="0" max="4" aria-label="Rundgang und Bedienung">0 von 4</progress>
+<ul><li>Intro, Kamerafahrten und Tourstationen<span class="state planned">Geplant</span></li>
+<li>Direkte Fotovergleiche auf grossen und kleinen Bildschirmen<span class="state planned">Geplant</span></li>
+<li>Übergänge zwischen Tour und Simulationen<span class="state planned">Geplant</span></li>
+<li>Bedienung, Qualitätsstufen und Ladezeit<span class="state planned">Geplant</span></li></ul>
+</details>
+</section>
+<!-- Progress content end -->
+</main>
+</body>
+</html>

@@ -115,6 +115,8 @@
     <button type="button" id="hopeSchoolTourNext" class="hope-tour-primary">Next stop</button>
    </div>`;
   doc.body.append(panel);
+  const actions = panel.querySelector('.hope-tour-header-actions');
+  root.hopeLanguage?.mount(actions, actions.firstChild);
   const simulationDock = doc.createElement('nav');
   simulationDock.id = 'hopeSchoolTourSimulationDock';
   simulationDock.hidden = true;
@@ -168,6 +170,7 @@
   let photoOrigin = null;
   let photoReviewOrigin = null;
   let currentPair = 0;
+  let previousPhotoSlot = null;
   let meterTimer = null;
   let guidePreview = null;
 
@@ -198,13 +201,24 @@
   function syncSceneNext(state = tour.get()) {
    const welcome = state.beat?.id === 'campus' && !state.freeCamera;
    sceneNext.hidden = !state.active || state.finished || welcome || state.beat?.guide === 'photos' || !stopsPanel.hidden || !photoFigure.hidden;
-   sceneNext.textContent = byId('Next').textContent;
+   const next = byId('Next');
+   sceneNext.textContent = root.hopeLanguage?.sourceText(next) ?? next.textContent;
    if (sceneNext.hidden && state.active && doc.activeElement === sceneNext) byId('Next').focus({preventScroll:true});
   }
 
   function paintMeter(state) {
    const value = state.finished ? 1 : (state.index + (state.progress || 0)) / state.total;
    meter.value = Math.max(0, Math.min(1, value));
+   if (state.beat?.guide !== 'photos' || !photoPairs.children.length) return;
+   const count = photoPairs.children.length;
+   const elapsed = state.elapsed - state.beat.elapsed;
+   const slot = Math.min(count - 1, Math.floor(count * elapsed / state.beat.duration));
+   // Advance from the visitor's selected pair. Pausing, paging or returning
+   // from the interactive model must not jump back to the first photograph.
+   if (state.playing && previousPhotoSlot !== null && slot > previousPhotoSlot) {
+    selectPhotoPair(currentPair + slot - previousPhotoSlot);
+   }
+   previousPhotoSlot = slot;
   }
 
   function setMeterRunning(running) {
@@ -317,6 +331,7 @@
   }
 
   function showPhotoStage(chapter, restoredKey) {
+   previousPhotoSlot = null;
    photoPairs.replaceChildren();
    if (chapter.guide !== 'photos') return;
    for (const key of chapter.photos) {

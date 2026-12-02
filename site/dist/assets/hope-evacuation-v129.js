@@ -490,6 +490,7 @@ function render(){
  const milestones=evacuationMilestones(model),milestoneText=time=>time===null?'—':time.toFixed(1)+' s';stat('hopeEvacClassroomsCleared',milestoneText(milestones.classroomsCleared));stat('hopeEvacAllAssembled',milestoneText(milestones.allAssembled));
  const inside=a.filter(p=>!p.done&&p.homeBounds&&p.x>p.homeBounds.x0&&p.x<p.homeBounds.x1&&p.z>p.homeBounds.y0&&p.z<p.homeBounds.y1).length;el('hopeEvacMovement').textContent=inside+' in classrooms · '+(a.length-done-inside)+' on campus · '+done+' assembled';for(const [room,node]of roomRows){const members=a.filter(p=>p.room===room);node.textContent=members.filter(p=>p.done).length+' / '+members.length;}el('hopeEvacDoorTotals').textContent='Assigned classroom exits: '+a.filter(p=>p.exit==='courtyard').length+' courtyard · '+a.filter(p=>p.exit==='rear').length+' rear. Coloured groups match the 3D figures.';
  const ctx=el('hopeEvacPlan').getContext('2d');if(ctx){
+  const label=text=>root.hopeLanguage?.translate(text) ?? text;
   const W=640,H=480,x0=-15,z0=-4,x1=64,z1=78,s=5.05,ox=(W-(x1-x0)*s)/2,oz=30;
   const x=v=>ox+(v-x0)*s,z=v=>oz+(v-z0)*s;
   ctx.clearRect(0,0,W,H);ctx.fillStyle='#f6f8f2';ctx.fillRect(0,0,W,H);
@@ -497,17 +498,17 @@ function render(){
   for(let n=-10;n<=60;n+=10){ctx.beginPath();ctx.moveTo(x(n),z(z0));ctx.lineTo(x(n),z(z1));ctx.stroke();}
   for(let n=0;n<=70;n+=10){ctx.beginPath();ctx.moveTo(x(x0),z(n));ctx.lineTo(x(x1),z(n));ctx.stroke();}ctx.setLineDash([]);
   ctx.fillStyle='#e1efdf';ctx.fillRect(x(27),z(14),20*s,21*s);ctx.strokeStyle='#8aae8c';ctx.setLineDash([5,4]);ctx.strokeRect(x(27),z(14),20*s,21*s);ctx.setLineDash([]);
-  ctx.font='12px system-ui';ctx.fillStyle='#5d8360';ctx.textAlign='center';ctx.fillText('Assembly rows',x(37),z(12));ctx.textAlign='left';
+  ctx.font='12px system-ui';ctx.fillStyle='#5d8360';ctx.textAlign='center';ctx.fillText(label('Assembly rows'),x(37),z(12),125);ctx.textAlign='left';
   for(const p of model.plans){
    ctx.fillStyle='#e9e2d5';ctx.fillRect(x(p.bounds.x0),z(p.bounds.y0),(p.bounds.x1-p.bounds.x0)*s,(p.bounds.y1-p.bounds.y0)*s);
    ctx.strokeStyle='#aa9f8d';ctx.lineWidth=1.3;ctx.strokeRect(x(p.bounds.x0),z(p.bounds.y0),(p.bounds.x1-p.bounds.x0)*s,(p.bounds.y1-p.bounds.y0)*s);
-   ctx.font='11px system-ui';ctx.fillStyle='#746b59';ctx.fillText(p.label||('Room '+p.room),x(p.bounds.x0)+3,z(p.bounds.y0)-5);
+   ctx.font='11px system-ui';ctx.fillStyle='#746b59';ctx.fillText(label(p.label||('Room '+p.room)),x(p.bounds.x0)+3,z(p.bounds.y0)-5,Math.max(34,(p.bounds.x1-p.bounds.x0)*s-3));
    ctx.strokeStyle='#4b9b8a44';ctx.lineWidth=1.4;
    for(const person of model.agents.filter(a=>a.room===p.room&&!a.blocked).slice(0,3)){ctx.beginPath();person.path.forEach((g,i)=>{if(i)ctx.lineTo(x(g.x),z(g.z));else ctx.moveTo(x(g.x),z(g.z));});ctx.stroke();}
    ctx.fillStyle='#b5a48e';for(const [a,b,c,d]of p.obstacles)ctx.fillRect(x(a),z(b),(c-a)*s,(d-b)*s);
   }
   for(const person of model.agents){if(person.done&&!person.assembly)continue;ctx.fillStyle=person.blocked?'#ca583e':person.waiting?'#cb9638':person.teacher?'#8b6785':roomColors[(person.room-1)%roomColors.length];ctx.beginPath();ctx.arc(x(person.x),z(person.z),person.teacher?2.6:1.9,0,Math.PI*2);ctx.fill();if(person.teacher){ctx.strokeStyle='#fff';ctx.lineWidth=.8;ctx.stroke();}}
-  ctx.font='11px system-ui';ctx.fillStyle='#83917e';ctx.fillText('Schematic routes · markers enlarged',14,H-12);
+  ctx.font='11px system-ui';ctx.fillStyle='#83917e';ctx.fillText(label('Schematic routes · markers enlarged'),14,H-12,W-28);
  }
 
  scene.paint(a);
@@ -656,5 +657,6 @@ for(const id of ['compareTool','v8Photos'])el(id)?.addEventListener('click',e=>l
 for(const b of doc.querySelectorAll('[data-workspace]'))b.addEventListener('click',e=>leave(e,b.dataset.workspace==='compare'),true);
 doc.addEventListener('visibilitychange',()=>{if(doc.hidden){cancelSetup('Setup paused while tab was hidden · press Reset to prepare routes');cancelComparison('Tab hidden · comparison cancelled');pause();}});root.addEventListener('pagehide',()=>{cancelSetup();cancelComparison();pause();});
 root.hopeEvacuation={open,close,pause,reset,toggleDoor,getSettings,applySettings,compare:startComparison,cancelComparison,getComparison:()=>comparison?.get()||{active:false,phase:'idle',completed:0,total:3},getRuns:()=>runs.map(({matchKey,...r})=>({...r,settings:sanitizeSettings(r.settings),doorUse:{...r.doorUse},rooms:r.rooms?.map(room=>({...room,doorUse:{...room.doorUse},doorQueuePeaks:{...room.doorQueuePeaks}})),matchesCurrent:matchKey===model?.study?.matchKey})),get:()=>({open:scene.get().open,playing,preparing:setupPhase==='preparing',setupPhase,time:model?.time||0,agents:model?.agents.map(({classPupils,assemblyGroup,...a})=>({...a,assemblyGroup:assemblyGroup?{room:assemblyGroup.room,center:{...assemblyGroup.center},teacherTarget:{...assemblyGroup.teacherTarget},entrySide:assemblyGroup.entrySide}:undefined})),plans:model?.plans})};
+root.hopeLanguage?.subscribe(()=>{if(!panel.hidden)render();});
 root.hopeSimulationSessions?.register('evacuation',{isOpen:()=>scene.get().open,close:()=>close(false)});
 })(typeof window!=='undefined'?window:globalThis);

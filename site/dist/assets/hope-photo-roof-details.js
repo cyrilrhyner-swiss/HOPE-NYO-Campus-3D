@@ -12,7 +12,14 @@
  // upper pans in the Middle Class photo (575 intervals, median 0.083 m).
  const nurseryRib=[121, 121, 122, 122, 123, 123, 123, 124, 124, 125, 125, 126, 127, 127, 127, 128, 128, 129, 129, 130, 130, 131, 132, 132, 132, 133, 133, 134, 134, 134, 134, 134, 134, 134, 134, 134, 134, 134, 133, 133, 132, 132, 132, 131, 131, 130, 130, 130, 129, 129, 128, 128, 127, 126, 125, 124, 123, 122, 121, 120, 119, 118, 118, 117];
 
- const sheetProfiles=new Map([[5,{rib:observedRib,pitch:.193}],[6,{rib:nurseryRib,pitch:.083}]]);
+ // WA0084 and WA0081 show flat grey pans separated by fine dark folds.
+ // Both the cross-section shading and the repeat are visual estimates.
+ const bVerandaRib=[92,91,100,118,137,145,142,137,134,132,132,132,132,132,132,132,132,132,132,131,131,131,130,129,128,126,124,121,117,112,106,99];
+ const sheetProfiles=new Map([
+  [5,{rib:observedRib,pitch:.193}],
+  [6,{rib:nurseryRib,pitch:.083}],
+  [7,{rib:bVerandaRib,pitch:.105}]
+ ]);
  for(const sheet of sheetProfiles.values()){
   sheet.samples=Float32Array.from(sheet.rib,value=>value/128);
   sheet.mean=sheet.samples.reduce((sum,value)=>sum+value,0)/sheet.samples.length;
@@ -40,7 +47,7 @@
   const u=[2*inv[2]/width,-2*inv[6]/height,-inv[2]+inv[6]+a*inv[10]+inv[14],b*inv[10]];
   return {u,v:[0,0,0,0],periodU:sheet.pitch,periodV:1,tw:sheet.samples.length,th:1,data:sheet.samples,ridges:true,cycles:1,ridgeMean:sheet.mean};
  }
- root.HopeClassroomRoofSheets={texture:sheetTexture,cpuSurface:sheetSurface};
+ root.HopeClassroomRoofSheets={texture:sheetTexture,cpuSurface:sheetSurface,pitch:kind=>sheetProfiles.get(kind).pitch};
  function init(api){
   if(report)return report;
   if(!api?.meshes||!api.pushRuntimeMesh||!api.addQuad)return null;
@@ -64,6 +71,16 @@
   }
   const profiles={A:profile('A'),B:profile('B')},prepared=[];
   if(!profiles.A||!profiles.B)return null;
+  function dividerFaces(id){
+   const raw=find(id)?.raw||[];
+   const faces=[new Set(),new Set()];
+   for(let i=0;i<raw.length;i+=18){
+    if(raw[i+5]<-.99)faces[0].add(raw[i+2]);
+    if(raw[i+5]>.99)faces[1].add(raw[i+2]);
+   }
+   return faces;
+  }
+  const dividers={A:dividerFaces('EX-A-UPPER-PARTITION-INFILL'),B:dividerFaces('EX-B-V65-UPPER-PARTITION-INFILL')};
   find('EX-B-ROOF-SOFFIT').hopeClassroomSheet=5;
   find('EX-A-ROOF-SOFFIT').hopeClassroomSheet=6;
   for(const [block,id]of targets){
@@ -86,8 +103,20 @@
    for(let first=0;first<parts.length;first+=44){
     const old=parts.slice(first,first+44),next=old.map(m=>({a:m.a.slice(),b:m.b.slice(),r:m.r}));
     const purlinHalf=old[38].r/Math.SQRT2,up=norm(roof.n.map(v=>roof.n[1]<0?-v:v));
-    // Purlin positions and the observed six-member set-out stay exact.
-    for(let i=38;i<44;i++){const m=next[i];m.referenceNormal=up;for(const p of [m.a,m.b])p[1]=roof.at(p[0],p[2])-(roofClearance+m.r/Math.SQRT2)/up[1];}
+    // Keep each of the six stations across the slope. Continue their ends
+    // into the nearest divider where the old room mesh left a short gap.
+    for(let i=38;i<44;i++){
+     const m=next[i];m.referenceNormal=up;
+     for(const [p,direction] of [[m.a,-1],[m.b,1]]){
+      let distance=.25;
+      for(const z of dividers[block][direction<0?1:0]){
+       const gap=(z-p[2])*direction;
+       if(gap>=0&&gap<distance)distance=gap;
+      }
+      if(distance<.25)p[2]+=direction*(distance+.006);
+      p[1]=roof.at(p[0],p[2])-(roofClearance+m.r/Math.SQRT2)/up[1];
+     }
+    }
     const trusses=[];
     for(const start of [0,19]){
      const upper=next[start+1],chordHalf=upper.r/Math.SQRT2,verticalHalf=chordHalf/up[1];
@@ -115,7 +144,7 @@
    for(const key of ['v8Material','v14Building','v14Room','v16NurseryRoofDetail','v37Evidence'])if(o[key]!==undefined)mesh[key]=o[key];
    mesh.hopePhotoRoofDetail=true;made.push(id);o.hidden=true;retired.push(o.id);
   }
-  report={initialized:true,made,retired,rooms,contacts,roofClearance,bearingOverlap,sources:['oct26_a_baby','oct26_a_middle','oct26_b_p1','oct26_b_p2','oct26_b_p3','nursery76','nursery78'],status:'Joined existing classroom steel to the actual roof underside. Roof geometry, rooflights, member sizes/set-out, bottom chords, teacher-room/veranda framing, drainage and saved cameras are retained. P1 and P2 diagonal braces rise towards the high side in the matching photographs. Steel sections and set-out are photo estimates.'};
+  report={initialized:true,made,retired,rooms,contacts,roofClearance,bearingOverlap,sources:['oct26_a_baby','oct26_a_middle','oct26_b_p1','oct26_b_p2','oct26_b_p3','nursery76','nursery78'],status:'Joined existing classroom steel to the actual roof underside and nearby divider faces. Roof geometry, rooflights, member sections and lateral stations, bottom chords, drainage and saved cameras are retained. P1 and P2 diagonal braces rise towards the high side in the matching photographs. Steel sections and set-out are photo estimates.'};
   root.hopePhotoRoofDetails=report;api.refresh?.();return report;
  }
  root.HopePhotoRoofDetails={init};if(root.hopePhotoCorrectionScene)init(root.hopePhotoCorrectionScene);

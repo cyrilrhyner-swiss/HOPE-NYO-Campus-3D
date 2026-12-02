@@ -53,8 +53,8 @@ function setVars(name,rect){for(const [key,value]of Object.entries(rect))main.st
 function syncButtons(){
  const enabledText=enabled?'Standard layout':'Compare photo and model';
  const directionText=placement==='stacked'?'Place side by side':'Stack views';
- if(toggle.textContent!==enabledText)toggle.textContent=enabledText;
- if(stackToggle.textContent!==directionText)stackToggle.textContent=directionText;
+ if((root.hopeLanguage?.sourceText(toggle)??toggle.textContent)!==enabledText)toggle.textContent=enabledText;
+ if((root.hopeLanguage?.sourceText(stackToggle)??stackToggle.textContent)!==directionText)stackToggle.textContent=directionText;
  if(toggle.getAttribute('aria-pressed')!==String(enabled))toggle.setAttribute('aria-pressed',String(enabled));
  if(stackToggle.getAttribute('aria-pressed')!==String(placement==='stacked'))stackToggle.setAttribute('aria-pressed',String(placement==='stacked'));
  stackToggle.hidden=!enabled;

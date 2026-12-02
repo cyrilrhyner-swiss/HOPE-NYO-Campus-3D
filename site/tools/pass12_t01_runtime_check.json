@@ -1,0 +1,19 @@
+{
+  "pass": true,
+  "nominalOpening": [
+    41.596094,
+    43.036094,
+    36.98553
+  ],
+  "originalBuffersRetained": 116,
+  "retiredRecoverable": 23,
+  "outerAndUnrelatedGeometryPreserved": true,
+  "realWidenedOpening": true,
+  "closedAndInwardLeafCollision": true,
+  "normalOpenAngleRestores": 60,
+  "photoAngle": -15,
+  "rigidNormalsPreserved": true,
+  "samePhotoManualChoice": true,
+  "A1AngleHandlerPreserved": true,
+  "savedCamerasAndOriginalPhotoPreserved": true
+}

@@ -52,8 +52,35 @@
     // crosspiece where the existing middle support meets the wall-side beam.
     const middle=xs[1];
     raw.push(...api.boxRaw(middle-.023,top-.052,z-.025,middle+.023,top,wallZ+.025));
-    emit('KITCHEN-CANOPY-STEEL',raw,{col:'#75463d',material:9,roof:true});
-    repairs.canopy={sources:['wa27_0020','wa27_0021','p_0515_0052'],outerAxis:z,wallAxis:wallZ,middlePost:middle,rafters};
+    // WA0021 resolves an open triangular bracket above the middle green
+    // post. Its top chord is the crosspiece above. Seat the wall plate
+    // on the actual masonry between the shutter and the double doorway.
+    const middleBay=find('R28-V36-KITCHEN-FRONT-WALL--8.38');
+    let brace=null;
+    if(middleBay){
+     const [bayLeft,,faceZ,bayRight,bayTop]=bounds(middleBay.raw);
+     if(middle>bayLeft+.05&&middle<bayRight-.05&&top<bayTop&&Math.abs(faceZ-wallZ)<.08){
+      const tipZ=z+.038,backZ=faceZ-.010,tipY=top-.044,backY=top-.219;
+      const slope=(backY-tipY)/(backZ-tipZ);
+      const diagonal=api.boxRaw(middle-.023,-.020,tipZ,middle+.023,.020,backZ);
+      for(let k=0;k<diagonal.length;k+=6){
+       diagonal[k+1]+=tipY+slope*(diagonal[k+2]-tipZ);
+       const nx=diagonal[k+3],ny=diagonal[k+4],nz=diagonal[k+5]-slope*ny;
+       const length=Math.hypot(nx,ny,nz);
+       diagonal[k+3]=nx/length;diagonal[k+4]=ny/length;diagonal[k+5]=nz/length;
+      }
+      raw.push(...diagonal,...api.boxRaw(middle-.043,backY-.039,faceZ-.022,middle+.043,top-.003,faceZ));
+      brace={source:'wa27_0021',wall:middleBay.id,post:posts[1].id,dimensionsEstimated:true};
+     }
+    }
+    const frame=emit('KITCHEN-CANOPY-STEEL',raw,{col:'#75463d',material:9,roof:true});
+    // The gutter-side blue face in WA0021 and WA0020 ends in a narrow
+    // folded lip. Seat it on the exposed edge without changing the collector.
+    const [x0,y0,frontZ,x1]=roof;
+    const hem=emit('KITCHEN-CANOPY-HEM',
+     api.boxRaw(x0,y0-.002,frontZ-.014,x1,y0+.022,frontZ+.012),
+     {cat:canopy.cat,col:'#236c91',material:9,roof:true});
+    repairs.canopy={sources:['wa27_0020','wa27_0021','p_0515_0052'],outerAxis:z,wallAxis:wallZ,middlePost:middle,rafters,mesh:frame.id,brace,hem:hem.id};
    }
   }
 
@@ -512,12 +539,16 @@
   // WA0022 shows cool, worn concrete on both sides of the channel and
   // darker damp sediment at the bottom. Keep the photographed surface
   // palette at all quality levels, with the rectified grain in Full.
-  const cookingFloor=[];
+  const cookingFloor=[],drainEdges=[];
+  const drainEdgePrefix='R28-V47-KITCHEN-DRAIN-EDGE-';
   for(const o of api.meshes){
    if(o.hidden||o.r28Retired)continue;
    if(/^R28-V47-KITCHEN-FLOOR-/.test(o.id))o.col=[.52,.553,.564];
    else if(o.id==='R28-V47-KITCHEN-RAISED-WORK-STRIP')o.col=[.55,.575,.578];
-   else if(/^R28-V47-KITCHEN-DRAIN-EDGE-/.test(o.id))o.col=[.588,.596,.582];
+   else if(o.id.startsWith(drainEdgePrefix)){
+    o.col=[.588,.596,.582];
+    drainEdges.push(o);
+   }
    else if(o.id==='R28-V47-KITCHEN-DRAIN-BOTTOM'){
     o.col=[.38,.373,.334];
     o.hopeKitchenConcrete='kitchenDrain';
@@ -528,6 +559,30 @@
    cookingFloor.push(o.id);
   }
   if(cookingFloor.length)repairs.cookingFloor={source:'wa27_0022',surfaces:cookingFloor};
+  const drain=find('R28-V47-KITCHEN-DRAIN-BOTTOM');
+  if(drain&&api.replaceMesh){
+   // The pale coping in WA0022 catches light above darker, stained sides.
+   // Reassign only the inward faces of the existing rims to keep the
+   // coping, channel opening and slab heights as authored.
+   const [,,near,,,far]=bounds(drain.raw),center=(near+far)/2;
+   const lining=[];
+   for(const edge of drainEdges){
+    const [,,start,,,end]=bounds(edge.raw);
+    const inward=(start+end)/2<center?1:-1;
+    const coping=[],side=[];
+    for(let i=0;i<edge.raw.length;i+=18){
+     const face=edge.raw.slice(i,i+18);
+     (face[5]*inward>.99?side:coping).push(...face);
+    }
+    if(side.length!==36)continue;
+    api.replaceMesh(edge,coping);
+    const face=emit('KITCHEN-DRAIN-INNER-'+edge.id.slice(drainEdgePrefix.length),side,
+     {cat:edge.cat,col:'#827a6e',material:edge.v8Material??2});
+    face.hopeKitchenConcrete='kitchenCement';
+    lining.push(face.id);
+   }
+   if(lining.length)repairs.cookingFloor.lining=lining;
+  }
   const lowerSlab=find('R28-V47-KITCHEN-FLOOR-49.49');
   if(lowerSlab&&api.addQuad){
    // Trace the irregular dark mark between the vessels and the channel,

@@ -1,0 +1,22 @@
+{
+  "pass": 13,
+  "passResult": true,
+  "baselineBlob": "07f728a4f770cd4064eba71c5ddaa314afc70d3b",
+  "meshCountBefore": 5015,
+  "meshCountAfter": 5016,
+  "replacementId": "HOPE-PHOTO-KITCHEN-VERANDA-MIDDLE-PIER",
+  "sourceId": "R28-KITCHEN-VERANDA-POST--6.6",
+  "unchangedOtherMeshCount": 5014,
+  "maxTranslationError": 7.629394538355427e-8,
+  "invariants": [
+    "Every unrelated mesh raw hash and render metadata unchanged",
+    "Original middle source retained hidden with exact raw",
+    "Replacement changes X only; Y/Z/normals/radius retained",
+    "Source category/material/alpha/roof/photoOnly retained",
+    "No copied GPU handle or spatial cache",
+    "No new bracket or mint strip",
+    "All photo records/defaults and four kitchen cameras unchanged",
+    "Complete planting inventory and outer support/opening definitions unchanged"
+  ],
+  "nativeReview": "Required separately; kitchen21 remains needs_work."
+}

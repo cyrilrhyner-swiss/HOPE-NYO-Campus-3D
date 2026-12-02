@@ -4,7 +4,8 @@
   const byId = id => document.getElementById(id);
   const media = window.matchMedia('(max-width:760px), (max-width:1000px) and (max-height:520px)');
   const make = (tag, cls) => Object.assign(document.createElement(tag), {className: cls});
-  const words = (node, text) => { if (node.textContent !== text) node.textContent = text; };
+  const sourceText = node => window.hopeLanguage?.sourceText(node) ?? node.textContent;
+  const words = (node, text) => { if (sourceText(node) !== text) node.textContent = text; };
   function forward(source, value, event = 'change') {
     source.value = value;
     source.dispatchEvent(new Event(event, {bubbles:true}));
@@ -56,7 +57,7 @@
     const target = byId('hopeLightTarget');
     if (power && target) {
       promote(power.parentElement);
-      const control = select('Lighting target', [...target.options].map(option => [option.value, option.textContent]));
+      const control = select('Lighting target', [...target.options].map(option => [option.value, sourceText(option)]));
       power.prepend(control);
       control.addEventListener('change', () => forward(target, control.value));
       const status = make('output', 'phoneEnvReading');
@@ -68,7 +69,7 @@
         control.value = target.value;
         const state = powerOn.getAttribute('aria-pressed') === 'true' ? 'Lights on' :
           powerOff.getAttribute('aria-pressed') === 'true' ? 'Lights off' : 'Mixed lights';
-        words(status, state + ' · ' + dimmer.textContent.trim() + ' dimmer');
+        words(status, state + ' · ' + sourceText(dimmer).trim() + ' dimmer');
       }
       const lightChanges = new MutationObserver(readLight);
       for (const button of [powerOn, powerOff]) lightChanges.observe(button, {attributes:true, attributeFilter:['aria-pressed']});
@@ -106,7 +107,7 @@
     if (support) {
       promote(support);
       const topics = [...panel.querySelectorAll('[data-support-topic]')];
-      const topic = select('Support topic', topics.map(b => [b.dataset.supportTopic, b.textContent.trim()]));
+      const topic = select('Support topic', topics.map(b => [b.dataset.supportTopic, sourceText(b).trim()]));
       const price = support.querySelector('.simQuickPrice');
       const basis = make('button', 'phoneEnvBudgetBasis');
       basis.type = 'button';

@@ -13,8 +13,9 @@
  if(!pier||!foot||runIndex<0||runIndex+1>=boundary.fenceRuns.length)return;
  const runs=boundary.fenceRuns.slice(runIndex,runIndex+2);
  const length=r=>Math.hypot(r.end[0]-r.start[0],r.end[1]-r.start[1]);
- const firstLength=length(runs[0]),postBatch=original('HOPE-BOUNDARY-FENCE-'+runs[0].handle+'-POSTS');
- const center=boundary.entrance.center,axis=boundary.entrance.b.map((v,i)=>(v-center[i])/2);
+ const firstLength=length(runs[0]),entrance=boundary.entrance,halfOpening=entrance.clearWidth/2;
+ const axis=entrance.b.map((value,i)=>(value-entrance.a[i])/entrance.clearWidth);
+ const postStation=halfOpening+Math.hypot(...entrance.fenceConnections.classroomPost.map((value,i)=>value-entrance.b[i]));
  const normal=(a,b,c)=>{
   const u=b.map((v,i)=>v-a[i]),v=c.map((n,i)=>n-a[i]);
   const n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],size=Math.hypot(...n);
@@ -30,20 +31,9 @@
   const o=pushRuntimeMesh(id,'landscape',color,1,raw,false,false);
   o.v8Material=material;o.hopeBoundaryFence=true;return o;
  }
- // A blue intermediate post at the left tie is visible above the fabric. Move
- // the existing post within its own span, leaving the cadastral run untouched.
- if(postBatch){
-  const oldStation=2+firstLength/Math.ceil(firstLength/3),target=3.94;
-  const old=fence(oldStation,0,0),next=fence(target,0,0),raw=Array.from(postBatch.raw);
-  let moved=0;
-  for(let i=0;i<raw.length;i+=6)if(Math.hypot(raw[i]-old[0],raw[i+2]-old[2])<.07){
-   raw[i]+=next[0]-old[0];raw[i+2]+=next[2]-old[2];if(raw[i+1]>1)raw[i+1]=2.03;moved++;
-  }
-  if(moved===36)replaceMesh(postBatch,raw);
- }
  const palette=["#e1e0d3","#d7d6cb","#d3d1c5","#cdcbc1","#d0c3b3","#c2c1b5","#bbb5a9","#caa78e","#a29f96","#898177","#605750"],rows=["9aaaa9999999999aaa963566665689999999aaa8","5899aaaaaaaaaaaaaa9aaaaaa9aa988888888332","2888368999986333002332358615886686861323","1887900253339886688868989993135666513313","1695793001321115555633565688653555135122","1299069530013888886888888635665555651132","89aa936836100115663866556332233355862233","3669aa8aaa685663233353223339aaaaaaaaaaa6","12239a8279714766668642111126544444101223","11053aa7479a7777777977777777777777013323","1125239920269a84446444447774444462223223","1151825992001389986332111212202311133223","12328904a9600013565542211010032121252123","1256288089986136466866202321521324666653","899998a929998000330000024225134234455500","8999aaaaaaaaaa99999a99999998988999998665"],nx=rows[0].length,ny=rows.length;
  const panels=palette.map(()=>[]),rear=[],ties=[];
- const left=4.01,right=6.17;
+ const left=postStation+.07,right=left+2.16;
  function fabric(u,v,back=false){
   const sag=Math.sin(Math.PI*u),station=left+(right-left)*u+.022*v*Math.sin(u*Math.PI);
   const top=1.56-.034*u-.039*sag,bottom=.69-.025*u-.027*sag;
@@ -68,7 +58,7 @@
  }
  batch('HOPE-PHOTO-ENTRANCE-SIGN-REVERSE',rear,'#d7d1bd',0);
  for(const u of [0,1])for(const v of [0,1]){
-  const a=fabric(u,v),b=fence(u?right+.05:3.94,a[1]+(v?-.025:.025),.007);
+  const a=fabric(u,v),b=fence(u?right+.05:postStation,a[1]+(v?-.025:.025),.007);
   ties.push(...v17TubeRaw([a,b],.007,5));
  }
  batch('HOPE-PHOTO-ENTRANCE-SIGN-TIES',ties,'#695c48',0);

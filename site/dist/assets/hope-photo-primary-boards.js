@@ -1,12 +1,14 @@
-/* Chalk on the end walls photographed in the two October doorway views.
-   The visible P1 crop covers ~90% of the board width, P3 ~73%. Beyond
-   the photographed edges only the broad erased tone is continued. */
+/* Chalk on the end walls photographed in the October doorway views.
+   P2 uses an isolated crop from the labelled Primary 2 original. Unseen
+   board edges continue the adjacent erased tone. */
 (function(root){
  'use strict';
  const scene=root.hopePhotoCorrectionScene;
  if(!scene||root.hopePrimaryBoardPrints)return;
  const evidence=root.hopeR28Interiors?.getReport().primaryBoardEvidence||[];
  const samples={"P1":{"colors":["#98a1bc","#7f859a","#717688","#6a6c77","#63646b","#5e5c5e","#58514a","#4c4439"],"rows":["777677776777667776667776","333356545565656656554545","101123223345434444445554","000001111122223223434444","000001001112222112344343","000011113332222111344443"]},"P3":{"colors":["#535666","#44464f","#3d4049","#393b44","#36373c","#2c2d2d","#262725","#222220"],"rows":["777767777676676766667776","124555556555675655555666","001334234434464314322345","000111012122461113211124","000100013011361334323323","001100023121351214312333"]}};
+ const primary2={"colors":["#696b72","#626365","#5d5d5e","#595858","#56514d","#515151","#4c4b49"],"rows":["433343444444446666444344","112212222344444464444344","001121222256666666664444","001111011135566666666666","111110000012355565655666","221100000000112232322355"]};
+ samples.P2=primary2;
  const reports=[];
  for(const row of evidence){
   const sample=samples[row.room];
@@ -47,7 +49,7 @@
    }
   });
   grids.forEach((raw,i)=>{if(raw.length)put('TONE-'+i,raw,sample.colors[i]);});
-  const columns=row.room==='P3'?[.143,.247,.351,.474,.582,.691]:[.28];
+  const columns={P1:[.28],P2:[],P3:[.143,.247,.351,.474,.582,.691]}[row.room];
   const rules=[];
   for(const [i,u] of columns.entries()){
    // The slight off-vertical lean is visible in the rectified chalk rulings.
@@ -55,7 +57,7 @@
    const c=[pos(u-h,.025,.0018),pos(u+h,.025,.0018),pos(u+shift+h,.98,.0018),pos(u+shift-h,.98,.0018)];
    scene.addQuad(rules,...c,normal);
   }
-  put('RULES',rules,row.room==='P3'?'#757681':'#95939b');
+  if(rules.length)put('RULES',rules,row.room==='P3'?'#757681':'#95939b');
   reports.push({room:row.room,source:row.photo,rect,plane,parts,columns});
  }
  root.hopePrimaryBoardPrints=reports;

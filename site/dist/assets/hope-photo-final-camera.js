@@ -5,6 +5,32 @@
  const pilots = root.hopePhotoFitPilots;
  if (!pilots) return;
  const updates = {
+  office: {
+   photoSha256: 'c75cadc1d9a4678424ff90ac60720b8014062283c892313b92c4d4293d0ff24b',
+   pose: {
+    eye: [50.85308523,1.62878192,33.95], yaw: -1.98626197, el: -0.25217601,
+    dist: 3.9092587349988848, fovDeg: 80.24812736, rollDeg: 7, geometryFrame: 'V33'
+   },
+   provisional: true,
+   notes: 'The suggested porch camera keeps the office door and window in view and aligns the wall lamp and sign more closely. The roof and wall junction still differ from the source.',
+   originalRecord: {
+    photoKey: 'office',
+    photoSha256: 'c75cadc1d9a4678424ff90ac60720b8014062283c892313b92c4d4293d0ff24b',
+    photoTitle: 'School office · covered porch',
+    eye: [47.460029445288484,0.8674974704084789,33.96552849605234],
+    yaw: -1.852599999999999, el: -0.2146000000000001, dist: 3.9092587349988848,
+    fovDeg: 70, rollDeg: 0, notes: '',
+    createdAt: '2026-10-23T07:47:00.769Z',
+    updatedAt: '2026-10-23T07:49:58.255Z',
+    photoAspect: 1.3371757925072045,
+    viewport: { width: 1397, height: 1045 },
+    viewState: {
+     roof: true, roofA: true, roofB: true, roofNew: true, trees: true, photo: true,
+     furniture: true, tanks: true,
+     section: { enabled: false, axis: 'y', value: 2.4, reverse: false, includeSite: false }
+    }
+   }
+  },
   b: {
    photoSha256: '16119c4ebc196998f3812db165649132c162dfa28659bb9e0d552b98aa8b4ccf',
    pose: {
@@ -22,13 +48,23 @@
    provisional: true,
    notes: 'Provisional main entrance view fitted to both concrete piers and two distant roof tips. The near roof corner and flowering tree remain out of alignment.'
   },
+  p_0515_0043: {
+   photoSha256: '5f9656eeaa1660653a81bec91053dfc691a25fa5f62632480f1fd8fabdbe5ea6',
+   pose: {
+    eye: [10.05058119, 1.35, -16.56211670], yaw: -3.24895622, el: -0.13214914,
+    fovDeg: 44.24246830, rollDeg: -1.09738422, geometryFrame: 'V33'
+   },
+   provisional: true,
+   notes: 'The two concrete piers, fence banner and far Block B roof edges line up more closely. The near roof and mint corner still appear too far left.'
+  },
   p_0518_0040: {
    photoSha256: '85f9e15cd7c5d36f8d53a0478126a3bdf65f2ebfb69a04a856249eb8ff1eaf48',
    pose: {
-    eye: [62.03026386, 1.66792734, -4.46705205], yaw: 2.76122800, el: -0.05752311,
-    dist: 10.624296123827493, fovDeg: 51.41943030, rollDeg: 0.71624023, geometryFrame: 'V33'
+    eye: [61.64414906831476, 1.5292497684049655, -4.180295076657765],
+    yaw: 2.797974145803688, el: -0.07541308607629428, dist: 10.624296123827493,
+    fovDeg: 55.08059895863018, rollDeg: 0.6417645126849046, geometryFrame: 'V33'
    },
-   notes: 'Provisional storage-frontage view inside the fence. The door and window align more closely; the far roof edge and side pier remain offset.',
+   notes: 'The WA0040 and WA0042 photos show the frontage from nearly the same position. The revised view frames the roof edge and side wall more closely. The side pier, ramp and step still differ from the photo.',
    provisional: true,
    originalRecord: {
     photoKey: 'p_0518_0040',
@@ -48,6 +84,48 @@
     }
    }
   },
+  p_0518_0042: {
+   photoSha256: '2f4af2040f3cedcf2d928e84779acd469f889db744f49cd1e53ad221b6e303e1',
+   pose: {
+    eye: [61.61137990, 1.58151412, -4.17807797], yaw: 2.83367721, el: -0.07480581,
+    dist: 10.273331645048493, fovDeg: 55.60578059, rollDeg: -2.31407712, geometryFrame: 'V33'
+   },
+   notes: 'The porch roof, left window and front pier are closer to the photograph. The doorway, right window and far end of the side wall still show offsets.',
+   provisional: true,
+   originalRecord: {
+    photoKey: 'p_0518_0042',
+    photoSha256: '2f4af2040f3cedcf2d928e84779acd469f889db744f49cd1e53ad221b6e303e1',
+    photoTitle: 'Kitchen frontage / approach · 0518-0042',
+    eye: [59.29009997214203, 1.6767537666611325, -4.711266789898869],
+    yaw: 2.752629929982323, el: -0.09976760559082014, dist: 10.273331645048493,
+    fovDeg: 46, rollDeg: 0, notes: '',
+    createdAt: '2026-10-25T19:07:57.377Z', updatedAt: '2026-10-25T19:07:57.378Z',
+    photoAspect: 2.1658206429780034, viewport: { width: 374, height: 173 },
+    viewState: {
+     roof: true, roofA: true, roofB: true, roofNew: true, trees: true, photo: true,
+     furniture: true, tanks: true,
+     section: { enabled: false, axis: 'y', value: 2.4, reverse: false, includeSite: false }
+    }
+   }
+  },
+  p_0518_0045: {
+   photoSha256: '5b3dcc759cf7195200a2c4da15d86d7da52ba247d3799315e4875f9101eab04d',
+   pose: {
+    eye: [61.23025338,1.25,1.0338649], yaw: 2.5993048, el: -0.12189508,
+    dist: 6.351453572311879, fovDeg: 72.39906029, rollDeg: -0.0476021, geometryFrame: 'V33'
+   },
+   provisional: true,
+   notes: 'The suggested side view brings the former kitchen door, mint band and distant Block A openings closer to the photograph. The central pier, roof and foreground trees remain approximate.'
+  },
+  wa27_0021: {
+   photoSha256: 'ff79e8ce34519ad0b3c63e74b9874f3d674c17f36cd08a10075ceb0f7622ab05',
+   pose: {
+    eye: [-11.43251662, 1.68018085, 42.53685398], yaw: -1.79473797, el: -0.08781978,
+    fovDeg: 82.38830442, rollDeg: 0.21545954, geometryFrame: 'V33'
+   },
+   provisional: true,
+   notes: 'The kitchen canopy edge, blue shutter and outer green post align more closely. The upper roof edge and the head of the middle post still differ from the photo.'
+  },
   oct26_garden: {
    photoSha256: '3513c42d579a2a069b58f5a9cd8ce3de60727e7bc7bcf1e069c1ef5227f21b1b',
    pose: { eye: [51, 1.6, 38.25] },
@@ -57,11 +135,11 @@
   oct26_office_tank: {
    photoSha256: 'ebd03b483ac24446e65895051df0b70318aa29f205d61a437194a1ab97347c98',
    pose: {
-    eye: [50.10566493, 2.07685466, 37.66706096], yaw: -1.67412543, el: -0.13768539,
-    fovDeg: 99.56422939, rollDeg: -0.17422820
+    eye: [50.05340644, 1.89609930, 37.62963509], yaw: -1.68333905, el: -0.17700280,
+    fovDeg: 96.26529462, rollDeg: -1.30468728
    },
    provisional: true,
-   notes: 'Provisional Block A office view refined against the window. The door, wall lamp and plinth outline also align more closely. The eave and tank still need physical references.'
+   notes: 'The office window, doorway and foot of the green corner pier align more closely. The roof slope in the image and the RT03 outline still differ. The view remains provisional.'
   }
  };
  for (const [key, update] of Object.entries(updates)) {

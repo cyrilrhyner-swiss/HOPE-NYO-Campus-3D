@@ -3,6 +3,7 @@
  'use strict';
  const doc=root.document,el=id=>doc.getElementById(id);
  if(!doc||el('hopeSimulationExperience'))return;
+ const sourceText=node=>node?(root.hopeLanguage?.sourceText(node)??node.textContent):'';
  const marker=doc.createElement('meta');marker.id='hopeSimulationExperience';doc.head.appendChild(marker);
  const svg=body=>'<svg viewBox="0 0 240 130" fill="none" aria-hidden="true">'+body+'</svg>';
  const drawings={
@@ -40,8 +41,8 @@
   const button=panel.querySelector('.simMinimizedPlayback');if(!button)return;
   const source=playbackSource(panel),available=!!source&&(panel.id!=='hopeSunPanel'||!!el('hopeSolarControls')?.open);
   button.hidden=!available;if(!available)return;
-  const sourceLabel=source.textContent.trim(),paused=/pause/i.test(sourceLabel),label=/preparing/i.test(sourceLabel)?'Preparing…':paused?'Pause':/replay/i.test(sourceLabel)?'Replay':/resume/i.test(sourceLabel)||panel.id==='hopeRainPanel'?'Resume':'Play';
-  if(button.textContent!==label)button.textContent=label;
+  const sourceLabel=(window.hopeLanguage?.sourceText(source) ?? source.textContent).trim(),paused=/pause/i.test(sourceLabel),label=/preparing/i.test(sourceLabel)?'Preparing…':paused?'Pause':/replay/i.test(sourceLabel)?'Replay':/resume/i.test(sourceLabel)||panel.id==='hopeRainPanel'?'Resume':'Play';
+  if(sourceText(button)!==label)button.textContent=label;
   if(button.disabled!==!!source.disabled)button.disabled=!!source.disabled;
   if(button.getAttribute('aria-label')!==label+' '+title)button.setAttribute('aria-label',label+' '+title);
   if(button.getAttribute('aria-pressed')!==String(paused))button.setAttribute('aria-pressed',String(paused));
@@ -78,7 +79,7 @@
   const quick=doc.createElement('div');quick.className='simMobileQuick simMobileSolar';quick.setAttribute('aria-label','Quick sun and shadow controls');
   quick.innerHTML='<div class="simMobileReading"><strong>Sun &amp; shadow</strong><output aria-label="Time in Rwanda"></output></div><label class="simSolarTime">Time in Rwanda<input type="range" step="1" aria-label="Time in Rwanda"></label><div class="simSolarActions"><button type="button">Play day</button><span></span></div>';
   hub.querySelector('.simHubHero')?.after(quick);
-  const sync=()=>{const state=root.hopeSunSimulation?.get?.();if(!state)return;const slider=quick.querySelector('input');slider.min=Math.ceil(state.sunrise);slider.max=Math.floor(state.sunset);slider.value=state.minutes;quick.querySelector('output').textContent=el('hopeSunTime')?.textContent||'';const play=quick.querySelector('button');play.textContent=state.playing?'Pause':'Play day';play.setAttribute('aria-pressed',String(!!state.playing));quick.querySelector('.simSolarActions span').textContent=state.enabled?'Ngarama · '+state.date:'Press Play or move time';};
+  const sync=()=>{const state=root.hopeSunSimulation?.get?.();if(!state)return;const slider=quick.querySelector('input');slider.min=Math.ceil(state.sunrise);slider.max=Math.floor(state.sunset);slider.value=state.minutes;quick.querySelector('output').textContent=sourceText(el('hopeSunTime'));const play=quick.querySelector('button');play.textContent=state.playing?'Pause':'Play day';play.setAttribute('aria-pressed',String(!!state.playing));quick.querySelector('.simSolarActions span').textContent=state.enabled?'Ngarama · '+state.date:'Press Play or move time';};
   quick.querySelector('button').addEventListener('click',()=>{el('hopeSunPlay')?.click();sync();});
   quick.querySelector('input').addEventListener('input',event=>{const minutes=Number(event.target.value);root.hopeSunSimulation?.pause?.();root.hopeSunSimulation?.set?.({enabled:true,minutes});sync();});
   root.hopeSunSimulation?.subscribe?.(sync);sync();
@@ -104,9 +105,9 @@
   air.querySelector('.simPlayback')?.after(quick);
   const windowOrder=[0,2,1,3];
   const syncQuick=()=>{
-   quick.querySelector('strong').textContent=el('hopeAirPPM').textContent||'420 ppm';
-   quick.querySelector('.simMobileAirBasis').textContent=el('hopeAirSource')?.textContent||'Modelled CO₂ · illustrative ventilation assumptions';
-   quick.querySelector('.simMobileReading span').textContent=el('hopeAirTime').textContent||'0.0 min';
+   quick.querySelector('strong').textContent=sourceText(el('hopeAirPPM'))||'420 ppm';
+   quick.querySelector('.simMobileAirBasis').textContent=sourceText(el('hopeAirSource'))||'Modelled CO₂ · illustrative ventilation assumptions';
+   quick.querySelector('.simMobileReading span').textContent=sourceText(el('hopeAirTime'))||'0.0 min';
    const windows=windowOrder.map(i=>el('hopeAirWindow'+i).getAttribute('aria-pressed')==='true');
    quick.querySelector('.simMobileWindowRow span').textContent=windows.filter(Boolean).length+' of 4 windows open';
    quick.querySelector('.simWindowMinus').disabled=!windows.some(Boolean);
@@ -132,13 +133,13 @@
  for(const id of ['hopeEvacPreset','hopeLivingScenario']){const row=el(id)?.closest?.('label');row?.classList.add('simMobileQuick','simMobileScenario');}
  // The assembly indicator derives from the existing arrival count, not elapsed time.
  const arrivals=el('hopeEvacArrived');
- if(arrivals){const card=doc.createElement('div');card.className='simAssemblyProgress';card.innerHTML='<div><strong>Assembly progress</strong><output>0%</output></div><progress max="100" value="0" aria-label="People at the assembly point"></progress><span class="simAssemblyDetail"></span>';el('hopeEvacPanel').querySelector('.simEvacStats')?.after(card);const sync=()=>{const [done,total]=(arrivals.textContent.match(/\d+/g)||['0','0']).map(Number),percent=total?Math.floor(100*done/total):0;card.querySelector('output').textContent=percent+'%';card.querySelector('progress').value=percent;card.querySelector('.simAssemblyDetail').textContent=done+' / '+total+' assembled · '+(el('hopeEvacElapsed')?.textContent||'0 s');};const observer=new MutationObserver(sync);for(const node of [arrivals,el('hopeEvacElapsed')].filter(Boolean))observer.observe(node,{childList:true,characterData:true,subtree:true});sync();}
+ if(arrivals){const card=doc.createElement('div');card.className='simAssemblyProgress';card.innerHTML='<div><strong>Assembly progress</strong><output>0%</output></div><progress max="100" value="0" aria-label="People at the assembly point"></progress><span class="simAssemblyDetail"></span>';el('hopeEvacPanel').querySelector('.simEvacStats')?.after(card);const sync=()=>{const [done,total]=(sourceText(arrivals).match(/\d+/g)||['0','0']).map(Number),percent=total?Math.floor(100*done/total):0;card.querySelector('output').textContent=percent+'%';card.querySelector('progress').value=percent;card.querySelector('.simAssemblyDetail').textContent=done+' / '+total+' assembled · '+(sourceText(el('hopeEvacElapsed'))||'0 s');};const observer=new MutationObserver(sync);for(const node of [arrivals,el('hopeEvacElapsed')].filter(Boolean))observer.observe(node,{childList:true,characterData:true,subtree:true});sync();}
  // Attendance cards read the actual rendered population.
  const living=el('hopeLivingPanel'),status=el('hopeLivingStatus');
  if(living&&status){const counts=doc.createElement('div');counts.className='simAttendance';counts.innerHTML='<div><strong>0</strong><span>Children</span></div><div><strong>0</strong><span>Teachers</span></div><div><strong>0</strong><span>Visitors</span></div>';living.querySelector('.simPlayback')?.after(counts);function sync(){const agents=root.hopeLivingSchool?.get?.().model?.agents||[],values=[agents.filter(a=>!a.teacher&&!a.visitor).length,agents.filter(a=>a.teacher).length,agents.filter(a=>a.visitor).length];counts.querySelectorAll('strong').forEach((node,i)=>{const value=String(values[i]);if(node.textContent!==value)node.textContent=value;});}new MutationObserver(sync).observe(status,{childList:true,characterData:true,subtree:true});sync();}
  const support=el('hopeSupportPanel');
  if(support){
-  for(const button of support.querySelectorAll('[data-support-item]')){const key=button.dataset.supportItem,title=button.textContent.replace(/^[^A-Za-z]+/,'');button.replaceChildren();const art=doc.createElement('span');art.className='simFurnitureArt';art.innerHTML=svg(drawings[key]);const label=doc.createElement('span');label.textContent=title;button.append(art,label);}
+  for(const button of support.querySelectorAll('[data-support-item]')){const key=button.dataset.supportItem,title=sourceText(button).replace(/^[^A-Za-z]+/,'');button.replaceChildren();const art=doc.createElement('span');art.className='simFurnitureArt';art.innerHTML=svg(drawings[key]);const label=doc.createElement('span');label.textContent=title;button.append(art,label);}
   const art=doc.createElement('div');art.className='simSupportArt';art.innerHTML=svg(drawings.classrooms);support.querySelector('.supportTopics')?.before(art);
   function sync(){const topic=support.querySelector('[data-support-topic][aria-pressed="true"]')?.dataset.supportTopic||'classrooms',item=support.querySelector('[data-support-item][aria-pressed="true"]')?.dataset.supportItem||'desks',key=topic==='furniture'?item:topic;if(art.dataset.art!==key){art.dataset.art=key;art.innerHTML=svg(drawings[key]||drawings.classrooms);}}
   support.addEventListener('click',sync);new MutationObserver(sync).observe(support,{attributes:true,attributeFilter:['hidden']});sync();
@@ -147,11 +148,11 @@
   quick.innerHTML='<div class="simQuickTopics"><button type="button" data-quick-support="classrooms">Classrooms</button><button type="button" data-quick-support="furniture">Furniture</button><button type="button" data-quick-support="services">Water &amp; light</button></div><label class="simQuickSupportItem">Furniture<select aria-label="Furniture to explore"></select></label><label class="simQuickSupportService">Budget item<select aria-label="Water or lighting item"></select></label><div class="simQuickPrice"><span></span><strong></strong><small></small></div><a class="simQuickSupportLink" target="_blank" rel="noopener noreferrer">Support HOPE</a>';
   support.querySelector('.simHeader')?.after(quick);
   const itemSelect=quick.querySelector('.simQuickSupportItem select'),serviceSelect=quick.querySelector('.simQuickSupportService select');
-  for(const source of support.querySelectorAll('[data-support-item]')){const option=doc.createElement('option');option.value=source.dataset.supportItem;option.textContent=source.textContent.trim();itemSelect.appendChild(option);}
-  for(const source of el('hopeSupportService')?.options||[]){const option=doc.createElement('option');option.value=source.value;option.textContent=source.textContent;serviceSelect.appendChild(option);}
+  for(const source of support.querySelectorAll('[data-support-item]')){const option=doc.createElement('option');option.value=source.dataset.supportItem;option.textContent=sourceText(source).trim();itemSelect.appendChild(option);}
+  for(const source of el('hopeSupportService')?.options||[]){const option=doc.createElement('option');option.value=source.value;option.textContent=sourceText(source);serviceSelect.appendChild(option);}
   const originalLink=support.querySelector('.supportLink');if(originalLink)quick.querySelector('a').href=originalLink.href;
-  const setText=(node,value)=>{if(node.textContent!==value)node.textContent=value;};
-  const syncQuick=()=>{const topic=support.querySelector('[data-support-topic][aria-pressed="true"]')?.dataset.supportTopic||'classrooms';for(const button of quick.querySelectorAll('[data-quick-support]'))button.setAttribute('aria-pressed',String(button.dataset.quickSupport===topic));quick.querySelector('.simQuickSupportItem').hidden=topic!=='furniture';quick.querySelector('.simQuickSupportService').hidden=topic!=='services';itemSelect.value=support.querySelector('[data-support-item][aria-pressed="true"]')?.dataset.supportItem||'desks';serviceSelect.value=el('hopeSupportService')?.value||'gutters';setText(quick.querySelector('.simQuickPrice span'),topic==='classrooms'?'Planning budget':el('hopeSupportSelectionTitle')?.textContent||'Project reference');setText(quick.querySelector('.simQuickPrice strong'),el('hopeSupportPrice')?.textContent||'Price to confirm');setText(quick.querySelector('.simQuickPrice small'),(support.querySelector('.supportBudgetTag')?.textContent||'Reference estimate')+' · scope in Show controls');};
+  const setText=(node,value)=>{if(sourceText(node)!==value)node.textContent=value;};
+  const syncQuick=()=>{const topic=support.querySelector('[data-support-topic][aria-pressed="true"]')?.dataset.supportTopic||'classrooms';for(const button of quick.querySelectorAll('[data-quick-support]'))button.setAttribute('aria-pressed',String(button.dataset.quickSupport===topic));quick.querySelector('.simQuickSupportItem').hidden=topic!=='furniture';quick.querySelector('.simQuickSupportService').hidden=topic!=='services';itemSelect.value=support.querySelector('[data-support-item][aria-pressed="true"]')?.dataset.supportItem||'desks';serviceSelect.value=el('hopeSupportService')?.value||'gutters';setText(quick.querySelector('.simQuickPrice span'),topic==='classrooms'?'Planning budget':sourceText(el('hopeSupportSelectionTitle'))||'Project reference');setText(quick.querySelector('.simQuickPrice strong'),sourceText(el('hopeSupportPrice'))||'Price to confirm');setText(quick.querySelector('.simQuickPrice small'),(sourceText(support.querySelector('.supportBudgetTag'))||'Reference estimate')+' · scope in Show controls');};
   quick.addEventListener('click',event=>{const button=event.target.closest('[data-quick-support]');if(button)support.querySelector('[data-support-topic="'+button.dataset.quickSupport+'"]').click();syncQuick();});
   itemSelect.addEventListener('change',()=>{support.querySelector('[data-support-item="'+itemSelect.value+'"]')?.click();syncQuick();});
   serviceSelect.addEventListener('change',()=>{const source=el('hopeSupportService');if(source){source.value=serviceSelect.value;source.dispatchEvent(new Event('change',{bubbles:true}));}syncQuick();});

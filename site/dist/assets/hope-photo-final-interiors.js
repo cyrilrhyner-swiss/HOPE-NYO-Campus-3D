@@ -23,7 +23,7 @@
   made.push(mesh.id);
   return mesh;
  };
- const report={made,teacherB:null,nursery:[],floor:null};
+ const report={made,teacherB:null,nursery:[],floor:null,primaryPanel:null};
 
  // October's Block B room views show darker neutral cement while the porch
  // has lighter concrete. The slab is already separate from the veranda.
@@ -32,6 +32,46 @@
   const previous=Array.from(floor.col);
   floor.col=[.385,.4,.387];
   report.floor={mesh:floor.id,previous,color:Array.from(floor.col),sources:['wa27_0006','wa27_0007','wa27_0009','wa27_0015','wa27_0016','wa27_0017']};
+ }
+
+ // The October P2 view and WA0016 show a separate steel panel in front of
+ // the wide window. The lower sheet crosses the sill and reaches the floor.
+ const p2Window=find('EX-B-V12-REAR-WALL-WINDOW-3-BATCH-MINT');
+ if(floor&&p2Window){
+  const [wallX,,,,,windowEnd]=bounds(p2Window.raw), floorY=bounds(floor.raw)[4];
+  const width=.97,height=2.16,rail=.946,halfDepth=.018;
+  const lean=.192,turn=-.046;
+  const sinLean=Math.sin(lean), cosLean=Math.cos(lean), sinTurn=Math.sin(turn), cosTurn=Math.cos(turn);
+  const along=[sinTurn,0,-cosTurn];
+  const up=[cosTurn*sinLean,cosLean,sinTurn*sinLean];
+  const normal=[cosTurn*cosLean,-sinLean,sinTurn*cosLean];
+  const base=[wallX-.030-height*up[0],floorY+halfDepth*sinLean,windowEnd-.628];
+  function profile(x0,y0,x1,y1,depth){
+   const raw=box(x0,y0,-depth,x1,y1,depth);
+   for(let i=0;i<raw.length;i+=6){
+    const [x,y,z,nx,ny,nz]=raw.slice(i,i+6);
+    for(let j=0;j<3;j++){
+     raw[i+j]=base[j]+x*along[j]+y*up[j]+z*normal[j];
+     raw[i+j+3]=nx*along[j]+ny*up[j]+nz*normal[j];
+    }
+   }
+   return raw;
+  }
+  const stile=.039, top=.043;
+  const frame=profile(0,0,stile,height,halfDepth)
+   .concat(profile(width-stile,0,width,height,halfDepth),
+    profile(stile,0,width-stile,.034,halfDepth),
+    profile(stile,rail-.019,width-stile,rail+.019,halfDepth),
+    profile(stile,height-top,width-stile,height,halfDepth));
+  for(let i=1;i<=6;i++){
+   const x=stile+(width-2*stile)*i/7;
+   frame.push(...profile(x-.008,rail+.019,x+.008,height-top,.008));
+  }
+  const steel=emit('P2-LEANING-PANEL-FRAME','#273945',9,frame,'B','P2');
+  const inset=profile(stile,.034,width-stile,rail-.019,.011);
+  const skin=emit('P2-LEANING-PANEL-SHEET','#2f4452',9,inset,'B','P2');
+  report.primaryPanel={room:'P2',window:p2Window.id,meshes:[steel.id,skin.id],
+   sources:['oct26_b_p2','wa27_0016'],status:'Loose panel shown by the window. Position and dimensions are visual estimates.'};
  }
 
  const electronics=find('HOPE-PHOTO-B-TEACHER-ELECTRONICS');

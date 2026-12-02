@@ -68,6 +68,61 @@
  vertical(plinth01, 'z', right.min[2] - step, right.min[0], right.max[0], .004, .22, -1);
  add('T01-DARK-PLINTH-RETURN', '#30382f', 21, plinth01);
 
+ // WA0098 and the reverse view WA0097 show exposed concrete at the foot
+ // of the wide cubicle. Join it to the retained slab level at both doors.
+ const floor01 = part('R28-T01-FLOOR');
+ const rearPlinth = part('V51-T01-REAR-PLINTH-39.937295');
+ const rearLeftPlinth = part('V51-T01-REAR-PLINTH-34.130857');
+ let concreteEdge = null;
+ let earthApproach = null;
+ if (floor01 && rearPlinth && rearLeftPlinth) {
+  const slab = bounds(floor01);
+  const rearFace = bounds(rearPlinth).max[2];
+  const rearJamb = bounds(rearLeftPlinth).max[0];
+  const width = .11;
+  const outsideX = outer.max[0] + width;
+  const frontZ = right.min[2] - width;
+  const backZ = rearFace + width;
+  const y0 = slab.min[1], y1 = slab.max[1];
+  const edge = scene.boxRaw(left.min[0],y0,frontZ,outsideX,y1,slab.min[2])
+   .concat(scene.boxRaw(slab.max[0],y0,slab.min[2],outsideX,y1,slab.max[2]),
+    scene.boxRaw(rearJamb,y0,slab.max[2],outsideX,y1,backZ));
+  const mesh = add('T01-CONCRETE-SLAB-EDGE', '#9c8d79', floor01.v8Material, edge, floor01.cat);
+  mesh.v11Toilet = true;
+  concreteEdge = {mesh:mesh.id, width, thresholdLevel:y1};
+
+  // The dirt meets the narrow slab edge in both entrance photos. Tie it
+  // into the surrounding courtyard soil using the existing slab levels.
+  const campus = part('site-P_CAMPUS');
+  if (campus) {
+   const grade = y1 - .046;
+   const base = bounds(campus).max[1] + .001;
+   const blendWidth = 1.15;
+   const ring = (margin, y) => [
+    [slab.min[0] - margin, y, frontZ - margin],
+    [slab.min[0] - margin, y, backZ + margin],
+    [outsideX + margin, y, backZ + margin],
+    [outsideX + margin, y, frontZ - margin]
+   ];
+   const inner = ring(0, grade), outer = ring(blendWidth, base);
+   const soil = [];
+   scene.addQuad(soil, ...inner, [0, 1, 0]);
+   for (let i = 0; i < inner.length; i++) {
+    const next = (i + 1) % inner.length;
+    const a = outer[i], b = outer[next], c = inner[next], d = inner[i];
+    const run = b.map((value, j) => value - a[j]);
+    const rise = d.map((value, j) => value - a[j]);
+    const cross = [run[1] * rise[2] - run[2] * rise[1],
+     run[2] * rise[0] - run[0] * rise[2], run[0] * rise[1] - run[1] * rise[0]];
+    const length = Math.hypot(...cross);
+    scene.addQuad(soil, a, b, c, d, cross.map(value => value / length));
+   }
+   const patch = add('T01-EARTH-APPROACH', '#b58d6a', campus.v8Material ?? 4, soil, floor01.cat);
+   patch.col = Array.from(campus.col);
+   earthApproach = {mesh:patch.id, grade, base, blendWidth};
+  }
+ }
+
  // WA0098 looks across an open porch to the recessed children's wall.
  // The old single plane placed a floating strip of brick over the screen.
  // Each upper wall now follows its own footprint up to the sloped soffit.
@@ -243,8 +298,24 @@
  approach.v11Toilet = true;
  approach.v22GardenToilet = true;
  ramp.hidden = true;
+
+ // Fill the exposed strip through the short-end wall to meet the existing
+ // floor. Use the two inner jamb edges for the sill width.
+ const jambs = part('EX-toilet-garden-V22-SHORT-END-DOOR-MINT-WALL-JAMBS');
+ const interior = part('EX-toilet-V26-T02-common-FLOOR');
+ if (jambs && interior) {
+  const jambEdges = [...new Set(Array.from(jambs.raw).filter((_, i) => i % 6 === 2))].sort((a, b) => a - b);
+  const {min: floorMin, max: floorMax} = bounds(interior);
+  if (jambEdges.length === 4 && floorMin[0] > rampMax[0]) {
+   const sill = add('T02-SHORT-END-SILL', '#a2957d', interior.v8Material,
+    scene.boxRaw(rampMax[0], floorMin[1], jambEdges[1], floorMin[0], floorMax[1], jambEdges[2]), ramp.cat);
+   sill.col = Array.from(interior.col);
+   sill.v11Toilet = true;
+   sill.v22GardenToilet = true;
+  }
+ }
  root.hopePhotoFinalToilets = {
-  t01: {sources: ['t01', 'p_0520_0097'], roofJunctions, ventSpan, finish: 'Paint on the front lintels, inner return and existing right plinth.'},
+  t01: {sources: ['t01', 'p_0520_0097'], roofJunctions, ventSpan, concreteEdge, earthApproach, finish: 'Paint on the front lintels, inner return and existing right plinth.'},
   t02: {sources: ['t02', 'p_0520_0099', 'p_0520_0102', 'p_0520_0112', 'p_0520_0114', 'p_0520_0118', 'wa27_0029', 'wa27_0030'],
    approachLength: length,
    previousApproachLength: rampMax[0] - rampMin[0],

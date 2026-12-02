@@ -4,7 +4,6 @@
 
  const doc = root.document;
  const reducedMotion = root.matchMedia('(prefers-reduced-motion: reduce)');
- const seenKey = 'hope.campus.intro.seen.v1';
  const existingHold = 2500;
  const buildTitleHold = 2300;
  const constructionAt = existingHold + buildTitleHold;
@@ -31,6 +30,8 @@
   '[data-action="support-expansion"]',
   '[data-action^="advanced:"]',
   '[data-action="doors"]',
+  '#hopeQuickMeasure',
+  '#hopeQuickSection',
   '#hopeSimpleShare',
   '#tourPlay'
  ].join(',');
@@ -56,27 +57,7 @@
  function eligibleLanding() {
   const location = root.location;
   if (!/^https?:$/.test(location.protocol) || location.hash || doc.getElementById('hopePortableMediaBank')) return false;
-  return [...new URLSearchParams(location.search).keys()].every(key => tracking.test(key));
- }
-
- function hasSeenIntro() {
-  for (const name of ['localStorage', 'sessionStorage']) {
-   try { if (root[name]?.getItem(seenKey) === '1') return true; }
-   catch {} // Storage may be unavailable in private or embedded browsing.
-  }
-  return false;
- }
-
- function rememberIntro() {
-  for (const name of ['localStorage', 'sessionStorage']) {
-   try {
-    const storage = root[name];
-    if (storage) {
-     storage.setItem(seenKey, '1');
-     return;
-    }
-   } catch {} // Fall back to the current tab or the in-page started flag.
-  }
+  return [...new URLSearchParams(location.search).keys()].every(key => key === 'lang' || tracking.test(key));
  }
 
  function scene() {
@@ -267,7 +248,6 @@
   if (!main || !scene() || !root.hopeCampusNavigation?.frameIntro({cut:true})) return false;
   if (reducedMotion.matches) {
    started = true;
-   rememberIntro();
    return true;
   }
   startupFrames = root.hopeRenderStats?.frames;
@@ -284,7 +264,6 @@
   canvas?.addEventListener('wheel', cameraTaken, {passive:true});
   started = true;
   active = true;
-  rememberIntro();
   skipButton = doc.createElement('button');
   skipButton.id = 'hopeConstructionIntroSkip';
   skipButton.type = 'button';
@@ -309,7 +288,7 @@
  }
 
  function start() {
-  return !started && eligibleLanding() && !hasSeenIntro() && play();
+  return !started && eligibleLanding() && play();
  }
 
  function canReplay() {

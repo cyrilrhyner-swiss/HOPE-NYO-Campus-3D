@@ -118,46 +118,72 @@
   shoots.hidden = true;
  }
 
+ function triangle(raw,a,b,c) {
+  const u=b.map((value,i)=>value-a[i]),v=c.map((value,i)=>value-a[i]);
+  const normal=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+  const length=Math.hypot(...normal);
+  if(length<1e-8) return;
+  const direction=normal[1]<0?-1:1,n=normal.map(value=>value*direction/length);
+  for(const point of direction<0?[a,c,b]:[a,b,c]) raw.push(...point,...n);
+ }
+ function strip(raw,a,b,c,d) {
+  triangle(raw,a,b,c);
+  triangle(raw,a,c,d);
+ }
+
+ function finishCourtyardJoin() {
+  const campus=active('site-P_CAMPUS');
+  if(!campus) return null;
+  const [left,entry]=near.leftSoilExtent[0];
+  const right=near.rightMargin[0][0];
+  const start=entry-1.08,base=campus.raw[1]+.001;
+  const ground=[];
+  const low=[[left-.32,base,start],[left,base,start],[right,base,start],[right+.32,base,start]];
+  const high=[[left-.32,base,entry],[left,level,entry],[right,level,entry],[right+.32,base,entry]];
+  for(let i=1;i<low.length;i++) strip(ground,low[i-1],high[i-1],high[i],low[i]);
+  const id='HOPE-PHOTO-GARDEN-PATH-COURTYARD-JOIN';
+  replace(id,ground,campus);
+  return {mesh:id,start,entry,base};
+ }
+
  function finishGardenShoulders() {
   const garden=active('site-P_GARDEN');
   if(!garden) return null;
   const ground=garden.raw[1];
   if(Math.abs(level-ground)<.015||garden.raw.some((v,i)=>i%6===1&&Math.abs(v-ground)>.002)) return null;
+  const lawn=active('V22-T02-GROUND-GRASS-AROUND-PLINTH-AND-LIDS');
+  const end=69.9;
+  const edgeSections=lawn ? sections.concat([[end,farLeft,farRight]]) : sections;
+  const edgeEnd=edgeSections.at(-1)[0];
   const soil=[],verge=[],leaves=[];
-  function triangle(raw,a,b,c) {
-   const u=b.map((v,i)=>v-a[i]),v=c.map((value,i)=>value-a[i]);
-   const normal=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
-   const length=Math.hypot(...normal);
-   if(length<1e-8) return;
-   const direction=normal[1]<0?-1:1,n=normal.map(value=>value*direction/length);
-   for(const point of direction<0?[a,c,b]:[a,b,c]) raw.push(...point,...n);
-  }
-  function strip(raw,a,b,c,d) {triangle(raw,a,b,c);triangle(raw,a,c,d);}
   // WA0029 and WA0031 show a compact track with ragged, low margins.
   // Fill the open edge down to the retained garden surface, without moving
   // the established walking ribbon or changing the flat model datum.
   const stations=[];
-  for(let i=1;i<sections.length;i++) {
-   const [z0,a0,b0]=sections[i-1],[z1,a1,b1]=sections[i];
+  for(let i=1;i<edgeSections.length;i++) {
+   const [z0,a0,b0]=edgeSections[i-1],[z1,a1,b1]=edgeSections[i];
    const count=Math.ceil((z1-z0)/.40);
    for(let j=0;j<count;j++) {
     const t=j/count;
     stations.push([z0+(z1-z0)*t,a0+(a1-a0)*t,b0+(b1-b0)*t]);
    }
   }
-  stations.push(sections.at(-1));
+  stations.push(edgeSections.at(-1));
   for(const side of [-1,1]) {
    const column=side<0?1:2;
    function leafPoint(offset,y,z) {
-    const i=Math.max(1,sections.findIndex(s=>s[0]>=z));
-    const a=sections[i-1],b=sections[i],t=(z-a[0])/(b[0]-a[0]);
+    const i=Math.max(1,edgeSections.findIndex(s=>s[0]>=z));
+    const a=edgeSections[i-1],b=edgeSections[i],t=(z-a[0])/(b[0]-a[0]);
     return [a[column]+(b[column]-a[column])*t+side*offset,y,z];
    }
    const rows=stations.map(([z,left,right],i)=>{
     const x=side<0?left:right;
-    const endTaper=Math.min(1,(z-sections[0][0])/.7,(cut-z)/.8);
+    const endTaper=Math.min(1,(z-edgeSections[0][0])/.7,(edgeEnd-z)/.8);
     const width=(.32+.066*Math.sin(i*1.83+side)+.036*Math.sin(i*.86))*endTaper;
-    const rise=(level-ground)*endTaper;
+    // The far shoulder blends into the higher lawn at the toilet.
+    const blend=lawn ? Math.max(0,Math.min(1,(z-67.8)/1.10)) : 0;
+    const vergeLevel=lawn ? ground+(lawn.raw[1]-ground)*blend : ground;
+    const rise=(level-vergeLevel)*endTaper;
     const soilPoint=[x+side*width*.58,level-rise*.54,z];
     const vergePoint=[x+side*width,level-rise+.003*endTaper,z];
     return {width,inner:[x,level,z],soil:soilPoint,outer:vergePoint};
@@ -191,13 +217,14 @@
    additions.push(id);
    meshIds.push(id);
   }
-  return {sources:['wa27_0029','wa27_0031','oct26_garden'],ground,meshIds:additions};
+  return {sources:['wa27_0029','wa27_0031','oct26_garden'],ground,sections:edgeSections,meshIds:additions};
  }
 
  root.hopePhotoFinalLandscape = {
   sources:['wa27_0029','wa27_0031','oct26_garden'], pathSections:sections, level,
-  replacedPath:path.id, clearedMarkerPairs:cleared, meshIds,shoulders:finishGardenShoulders(),
-  limits:'Approximate mid-garden path margins from the October photos. The graded edge is visual and follows the existing model levels.'
+  replacedPath:path.id, clearedMarkerPairs:cleared, meshIds,
+  courtyardJoin:finishCourtyardJoin(), shoulders:finishGardenShoulders(),
+  limits:'The approach and path margins follow the October photos. The transitions are visual estimates between the existing model levels.'
  };
  scene.refresh?.();
 })(window);

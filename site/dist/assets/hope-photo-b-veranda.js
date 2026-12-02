@@ -79,6 +79,42 @@
     sources:['p_0520_0081','p_0520_0084'],dimensionsEstimated:true};
   }
   const fascia=foldedFascia();
+  function mainRoofVerge(){
+   const source=find('EX-B-ROOF-EDGES'),soffit=find('EX-B-ROOF-SOFFIT');
+   if(!source||!soffit)return null;
+   const [x0,,z0,x1,,z1]=bounds(source),under=bounds(soffit);
+   if([x0,z0,x1,z1].some((v,i)=>Math.abs(v-under[[0,2,3,5][i]])>.002))return null;
+   const returnWidth=.034,hemHeight=.010,ends=[];
+   for(const [z,towards] of [[z0,1],[z1,-1]]){
+    const bottom=[x0,x1].map(x=>{
+     let y=Infinity;
+     for(let i=0;i<source.raw.length;i+=6){
+      if(Math.abs(source.raw[i]-x)<.001&&Math.abs(source.raw[i+2]-z)<.001)y=Math.min(y,source.raw[i+1]);
+     }
+     return [x,y,z];
+    });
+    if(!bottom.every(p=>Number.isFinite(p[1])))return null;
+    const fold=bottom.map(([x,y])=>[x,y,z+towards*returnWidth]);
+    const hem=fold.map(([x,y,z])=>[x,y+hemHeight,z]);
+    ends.push({z,towards,bottom,fold,hem});
+   }
+   // The high-resolution end views show a slim dark return below each
+   // blue face. Use its existing lower edge so the roof silhouette stays exact.
+   const raw=[];
+   function panel(a,b,c,d,outward){
+    let n=unit(cross(sub(b,a),sub(c,a)));
+    if(n.reduce((sum,v,i)=>sum+v*outward[i],0)<0){[b,d]=[d,b];n=mul(n,-1);}
+    quad(raw,a,b,c,d,n);
+   }
+   for(const {towards,bottom,fold,hem} of ends){
+    panel(bottom[0],bottom[1],fold[1],fold[0],[0,-1,0]);
+    panel(fold[0],fold[1],hem[1],hem[0],[0,0,towards]);
+   }
+   const returnMesh=mesh('MAIN-ROOF-VERGE-FOLDS',raw,'#294450',true,source.v8Material??9);
+   return {source:source.id,mesh:returnMesh.id,ends,returnWidth,hemHeight,
+    sources:['p_0518_0057','p_0520_0082','p_0520_0084'],dimensionsEstimated:true};
+  }
+  const mainVerge=mainRoofVerge();
   function gardenLanding(){
    if(!nose||!plan||!api.replaceMesh||!api.clipPolygon)return null;
    // In May 0056, 0081 and 0084 the last support stands on a lower
@@ -141,14 +177,97 @@
   }
   const landing=gardenLanding();
 
+  function classroomApproaches(){
+   const veranda=find('EX-B-PHOTO-VERANDA-FLOOR'),old=find('EX-B-V30-RETAINED-SIDE-APRONS');
+   const foundation=find('EX-Bfoundation'),soil=find('site-P_CAMPUS');
+   const doors=[0,1,2].map(i=>find('EX-B-V21-FRONT-DOOR-'+i+'-MINT-REVEALS'));
+   if(!landing||!veranda||!old||!soil||!foundation||doors.some(o=>!o))return null;
+   const wallX=bounds(foundation)[0],outerX=floor[0],toeX=bounds(old)[0],ground=bounds(soil)[4];
+   const toeY=ground+.016,stripX=outerX-(outerX-toeX)*.64,stripY=landing.low;
+   // WA0063 shows one strip opposite each classroom. WA0081 and WA0084
+   // show them crossing the lower exterior tread as well as the covered slab.
+   // Register the narrow heads to the actual door reveals. Concrete widths,
+   // the break of grade and the toe above the earth are visual estimates.
+   const runs=doors.map((door,i)=>{
+    const [,headY,lowZ,,,highZ]=bounds(door);
+    return {door:door.id,z0:lowZ-.045,z1:i===2?landing.stepZ:highZ+.045,headY};
+   });
+   const retained=[];
+   for(let i=0;i<veranda.raw.length;i+=18){
+    const tri=[0,6,12].map(j=>Array.from(veranda.raw.slice(i+j,i+j+6)));
+    const endFace=tri.every(p=>Math.abs(p[2]-landing.stepZ)<1e-5)&&Math.abs(tri[0][5])>.9;
+    if(tri[0][4]<=.5&&!endFace){retained.push(...tri.flat());continue;}
+    let parts=[tri];
+    if(endFace)parts=api.clipPolygon(tri,[[0,wallX,false]]).outside;
+    else for(const {z0,z1} of runs){
+      parts=parts.flatMap(poly=>api.clipPolygon(poly,[[2,z0,true],[2,z1,false],[0,wallX,false]]).outside);
+    }
+    for(const poly of parts)for(let j=1;j+1<poly.length;j++){
+     const [a,b,c]=[poly[0],poly[j],poly[j+1]];
+     if(Math.hypot(...cross(sub(b,a),sub(c,a)))>1e-8)retained.push(...a,...b,...c);
+    }
+   }
+   api.replaceMesh(veranda,retained);
+   delete veranda.pickBounds;
+   // Get the adjacent floor height from its two original garden grading
+   // triangles so each ramp cheek joins the sloped end bay exactly.
+   const gradeWidth=landing.gradeEdgeX-outerX,gradeLength=landing.stepZ-landing.gradeStartZ;
+   const floorAt=(x,z)=>landing.top+(landing.outerStepTop-landing.top)*
+    Math.max(0,(z-landing.gradeStartZ)/gradeLength-(x-outerX)/gradeWidth);
+   const raw=[],tread=[];
+   function panel(target,a,b,c,d,outward){
+    for(const tri of [[a,b,c],[a,c,d]]){
+     const n=cross(sub(tri[1],tri[0]),sub(tri[2],tri[0]));
+     if(Math.hypot(...n)<1e-8)continue;
+     if(n.reduce((s,v,j)=>s+v*outward[j],0)<0){tri.reverse();for(let j=0;j<3;j++)n[j]*=-1;}
+     const normal=unit(n);for(const p of tri)target.push(...p,...normal);
+    }
+   }
+   const outsideAt=x=>toeY+(landing.top-toeY)*(x-toeX)/(outerX-toeX);
+   for(const {z0,z1,headY} of runs){
+    const height=x=>x<=outerX?outsideAt(x):landing.top+(headY-landing.top)*(x-outerX)/(wallX-outerX);
+    for(const [x0,x1] of [[toeX,outerX],[outerX,wallX]]){
+     panel(raw,[x0,height(x0),z0],[x0,height(x0),z1],[x1,height(x1),z1],[x1,height(x1),z0],[0,1,0]);
+    }
+    panel(raw,[toeX,ground,z0],[toeX,ground,z1],[toeX,toeY,z1],[toeX,toeY,z0],[-1,0,0]);
+    for(const z of [z0,z1]){
+     const outward=[0,0,z===z0?-1:1];
+     const adjacent=(x)=>z===landing.stepZ?landing.low:floorAt(x,z);
+     const gradeBreak=outerX+gradeWidth*Math.max(0,(z-landing.gradeStartZ)/gradeLength);
+     const segments=[[toeX,stripX,()=>ground],[stripX,outerX,()=>z===landing.stepZ?ground:stripY]];
+     const xs=[outerX,...(gradeBreak>outerX&&gradeBreak<wallX?[gradeBreak]:[]),wallX];
+     for(let j=1;j<xs.length;j++)segments.push([xs[j-1],xs[j],adjacent]);
+     for(const [a,b,below] of segments)panel(raw,[a,below(a),z],[b,below(b),z],[b,height(b),z],[a,height(a),z],outward);
+    }
+   }
+   // The foot strip runs between crossings. Leave the existing office
+   // ramp, garden-end landing and its projecting lower tread untouched.
+   let start=floor[2];
+   for(const {z0,z1} of runs){
+    panel(tread,[stripX,stripY,start],[stripX,stripY,z0],[outerX,stripY,z0],[outerX,stripY,start],[0,1,0]);
+    panel(tread,[stripX,ground,start],[stripX,ground,z0],[stripX,stripY,z0],[stripX,stripY,start],[-1,0,0]);
+    start=z1;
+   }
+   panel(tread,[stripX,ground,floor[2]],[stripX,stripY,floor[2]],[outerX,stripY,floor[2]],[outerX,ground,floor[2]],[0,0,-1]);
+   const ramps=mesh('VERANDA-CLASSROOM-APPROACHES',raw,'#aaa89c',false,slab.v8Material??21);
+   const strip=mesh('VERANDA-LOWER-FOOT-STRIP',tread,'#aaa89c',false,slab.v8Material??21);
+   ramps.col=[...old.col];strip.col=[...slab.col];
+   landing.retired.push(old);
+   return {runs,wallX,outerX,toeX,toeY,stripX,stripY,ground,mesh:ramps.id,footStrip:strip.id,dimensionsEstimated:true,
+    sources:['p_0520_0063','p_0520_0081','p_0520_0084']};
+  }
+  const approaches=classroomApproaches();
+
   function apronEdging(){
    const soil=find('site-P_CAMPUS');
    if(!landing||!soil)return null;
    // May 0081, 0082 and 0084 show low stones on the earth just outside the
    // slab edges. Leave a break at the projecting lower tread.
    const ground=bounds(soil)[4],verandaX=floor[0];
+   const outer=approaches?.stripX??verandaX;
    const bands=[
-    {start:[verandaX,landing.gradeStartZ-3.70],end:[verandaX,landing.edgeZ-.13],out:[-1,0],width:.40,spacing:.25},
+    {start:[outer,landing.gradeStartZ-3.70],end:[outer,approaches?approaches.runs[2].z0-.12:landing.edgeZ-.13],out:[-1,0],width:.40,spacing:.25},
+    ...(approaches?[{start:[verandaX,landing.stepZ+.08],end:[verandaX,landing.edgeZ-.13],out:[-1,0],width:.40,spacing:.25}]:[]),
     {start:[landing.tread.x1+.12,landing.edgeZ],end:[landing.returnX-.06,landing.edgeZ],out:[0,1],width:.33,spacing:.22}
    ];
    const colors=['#997959','#ac8b66','#b7946f'],rocks=colors.map(()=>[]);
@@ -215,11 +334,11 @@
    supports.push(...api.boxRaw(x-w/2,foot,z-w/2,x+w/2,top,z+w/2));
    frames.push({x,z,foot,top,end,atWall,atPost,lowWall,webX,source:post.id});
   }
-  // The undulating metal finish already exists in both renderers. Give
-  // its grey lower face the actual roof normal in all ordinary views.
+  // Give the grey sheet its sloped normal and a fold profile that runs
+  // down the slope. Both renderers repeat it across the canopy in Z.
   const lowSkin=Array.from(soffit.raw),undersideNormal=unit([(sheet[4]-sheet[1])/(sheet[3]-sheet[0]),-1,0]);
   for(let i=0;i<lowSkin.length;i+=6){lowSkin[i+3]=undersideNormal[0];lowSkin[i+4]=undersideNormal[1];lowSkin[i+5]=0;}
-  mesh('VERANDA-SHEET-UNDERSIDE',lowSkin,'#b8bab4',true,3);
+  mesh('VERANDA-SHEET-UNDERSIDE',lowSkin,'#b8bab4',true,3).hopeClassroomSheet=7;
   mesh('VERANDA-TRUSSES-AND-RAILS',steel,'#6a3d39',true);
   mesh('VERANDAPOST-SLIM-STEEL',supports,'#31564b',false);
 
@@ -262,7 +381,17 @@
   bar(arms,stem,feed,.027,.027);
   arms.push(...api.v17TubeRaw([feed,add(feed,mul(normal,-.07))],.034,10));
   const apex=point(.035,-height*.32,.23);
-  cable.push(...api.v17TubeRaw([add(feed,mul(right,.015)),apex,face(.035,-height*.49,.012),point(.01,-height*.55,-.06),add(neck,[.04,-.015,0]),[plateX+.042,plateY+.03,endZ+.033]],.004,5));
+  const leadJoin=[plateX+.042,plateY+.03,endZ+.033];
+  cable.push(...api.v17TubeRaw([add(feed,mul(right,.015)),apex,face(.035,-height*.49,.012),point(.01,-height*.55,-.06),add(neck,[.04,-.015,0]),leadJoin],.004,5));
+  // WA0081 and WA0084 show the exposed lead rising over the mint beam to
+  // the corner pier. Follow the visible stretch with an estimated sag.
+  const wallLeadPath=[
+   leadJoin,
+   [plateX-.054,plateY+.073,endZ+.031],
+   [plateX-.192,plateY+.173,endZ+.027],
+   [plateX-.314,bandCenter+.063,endZ+.024],
+   [walls[0]+.118,bandCenter+.421,endZ+.022]
+  ];
   for(const [u,v] of [[-.085,-.04],[.085,-.04],[0,-.25]]){
    const base=face(u,v,.001);fasteners.push(...api.v17TubeRaw([base,add(base,mul(normal,.009))],.008,6));
   }
@@ -293,9 +422,16 @@
   });
   mesh('DISH-REFLECTOR',bowl,'#c8c8c1',false);mesh('DISH-SUPPORT-AND-FEED',arms,'#837f70',false);
   mesh('DISH-LEAD-AND-FIXINGS',cable.concat(fasteners),'#554e42',false);
+  const wallWire=[];
+  const offsetLead=(p,d)=>[p[0]+d,p[1],p[2]];
+  for(let i=1;i<wallLeadPath.length;i++){
+   const a=wallLeadPath[i-1],b=wallLeadPath[i];
+   quad(wallWire,offsetLead(a,-.004),offsetLead(a,.004),offsetLead(b,.004),offsetLead(b,-.004),[0,0,1]);
+  }
+  const wallLead=mesh('DISH-WALL-LEAD',wallWire,'#8c8570',false);
   mesh('DISH-PRINT',stamp,'#252724',false,0);mesh('DISH-LETTERING',lettering,'#e3e4de',false,0);
   const retired=[soffit,...posts,...oldSteel,...oldDish,...(landing?.retired||[])];for(const o of retired)o.hidden=true;
-  const report={created,retired:[...retired.map(o=>o.id),...(fascia?[fascia.old]:[])],frames,runs,edging,fascia,dish:{center,width,height,normal,bandCenter,feed},
+   const report={created,retired:[...retired.map(o=>o.id),...(fascia?[fascia.old]:[])],frames,runs,edging,approaches,fascia,mainVerge,dish:{center,width,height,normal,bandCenter,feed,wallLead:wallLead.id,wallLeadPath},
    landing:landing&&{stepZ:landing.stepZ,upperY:landing.top,lowerY:landing.low,endZ:landing.edgeZ,returnX:landing.returnX,clippedPlanTriangles:landing.clipped,retainedPlan:landing.planId,
     outerGrade:{startZ:landing.gradeStartZ,innerX:landing.gradeEdgeX,stepY:landing.outerStepTop,dimensionsEstimated:true}},
    sources:['p_0515_0056','p_0520_0059','p_0520_0068','p_0520_0081','p_0520_0082','p_0520_0084']};

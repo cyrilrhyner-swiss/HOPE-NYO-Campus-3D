@@ -32,7 +32,7 @@
   }
   return inside && Math.hypot(x-tank[0],z-tank[2])>1.42;
  };
- function addLeaf(raw, p, heading, length, halfWidth, rise) {
+ function addLeaf(raw, p, heading, length, halfWidth, rise, onGround = inGrass) {
   const [x,yy,z]=p, vx=Math.cos(heading),vz=Math.sin(heading);
   const centre=[x+vx*length*.49, yy+rise*.64+.014, z+vz*length*.49];
   const ring=[
@@ -41,7 +41,7 @@
    [x+vx*length,yy+rise,z+vz*length],
    [centre[0]+vz*halfWidth, yy+rise*.46, centre[2]-vx*halfWidth]
   ];
-  if (!ring.every(q=>inGrass(q[0],q[2]))) return;
+  if (!ring.every(q=>onGround(q[0],q[2]))) return;
   for (let i=0;i<ring.length;i++) {
    const a=ring[i], b=ring[(i+1)%ring.length];
    const u=a.map((v,j)=>v-centre[j]), v=b.map((value,j)=>value-centre[j]);
@@ -80,6 +80,28 @@
   Object.assign(mesh,{v8Material:5,v13Tree:true,v14Tree:true,v13TreeRole:'foliage'});
   meshIds.push(id);
  }
- root.hopePhotoRT03Planting={sources:['oct26_garden','wa27_0028','wa27_0031'],bushes,crops,meshIds};
+ // In WA0031 the low growth beneath the west entrance tree reaches the
+ // ground beside the blue post. Keep it behind the open walking edge.
+ const campusGround=scene.meshes.find(mesh=>mesh.id==='site-P_CAMPUS'&&!mesh.hidden);
+ const entrance=[];
+ const x=46.42,z=43.96;
+ if (campusGround) {
+  const ground=campusGround.raw[1];
+  const underTree=(x,z)=>x>=45.25&&x<=47.58&&z>=43.02&&z<=44.92;
+  for(let i=0;i<175;i++){
+   const angle=i*2.39996, radius=Math.sqrt(random(i,34))*.87;
+   const px=x+radius*Math.cos(angle)*1.07;
+   const pz=z+radius*Math.sin(angle)*.87;
+   const py=ground+.018+(1-radius*.52)*random(i,35)*1.50;
+   addLeaf(entrance,[px,py,pz],angle,.16+.23*random(i,36),.048+.052*random(i,37),.08+.19*random(i,38),underTree);
+  }
+ }
+ let gateUndergrowth=null;
+ if(entrance.length){
+  const mesh=scene.pushRuntimeMesh('HOPE-PHOTO-GARDEN-ENTRANCE-LOW-FOLIAGE','trees','#426737',1,entrance,false,false);
+  Object.assign(mesh,{v8Material:5,v13Tree:true,v14Tree:true,v13TreeRole:'foliage'});
+  gateUndergrowth={source:'wa27_0031',mesh:mesh.id,tree:'GARDEN-GATE-WEST'};
+ }
+ root.hopePhotoRT03Planting={sources:['oct26_garden','wa27_0028','wa27_0031'],bushes,crops,meshIds,gateUndergrowth};
  scene.refresh?.();
 })(window);

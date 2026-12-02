@@ -1,5 +1,5 @@
 /* October photos 10–13: raised passage concrete, tapered courtyard apron,
-   lower veranda end tread and narrow storage-side landing. Existing walking
+   lower veranda end tread, narrow storage-side landing and RT02 support tie. Existing walking
    and building floor levels are retained; unmeasured edges are photo estimates. */
 (function(root){'use strict';
  let report=null;
@@ -90,9 +90,28 @@
    face(pad,[[px,padTop,pz],ia,ib],[0,1,0]);face(pad,[ia,a,b,ib],[0,1,0]);face(pad,[a,baseA,baseB,b],[(a[0]+b[0])/2-px,0,(a[2]+b[2])/2-pz]);face(pad,[[px,padGround+.001,pz],baseB,baseA],[0,-1,0]);
   }
   emit('HOPE-PHOTO-RT02-ROUNDED-SUPPORT-PAD',pad,'#9c9788',21,foot.cat);post.hidden=true;foot.hidden=true;retired.push(post.id,foot.id);
+  const route=root.hopeV52RT02Collector;
+  let supportTie=null;
+  if(route&&api.v17TubeRaw){
+   // Two October views show a thin wire secured at the support with unequal
+   // ends above the pipe. Keep the wire on the existing collector centreline.
+   const junction=root.hopePhotoAVerandaRepair?.junction??route.junction;
+   const dx=route.bridge[0]-junction[0],dz=route.bridge[2]-junction[2],length=Math.hypot(dx,dz);
+   const cx=dx/length,cz=dz/length,centre=[px,route.support[1],pz],wireRadius=.0026,wrapRadius=.066;
+   const at=(along,across,up)=>[px+cx*along-cz*across,centre[1]+up,pz+cz*along+cx*across];
+   const loop=Array.from({length:21},(_,i)=>{
+    const t=i/20,angle=t*2*Math.PI;
+    return at(-.009+.018*t,wrapRadius*Math.sin(angle),wrapRadius*Math.cos(angle));
+   });
+   const points=[at(-.194,-.016,.233),at(-.115,-.012,.150),at(-.094,-.010,.111),at(-.030,0,.075),...loop,
+    at(.031,.008,.085),at(.037,.003,.104),at(.072,-.008,.112),at(.142,-.017,.248),at(.178,-.015,.344)];
+   const wire=emit('HOPE-PHOTO-RT02-SUPPORT-WIRE-TIE',api.v17TubeRaw(points,wireRadius,8),'#464944',9,post.cat);
+   wire.v17Rainwater=true;wire.v17Tank='RT02';
+   supportTie={id:wire.id,centre,wireRadius,wrapRadius,ends:[points[0],points.at(-1)],sources:['oct26_passage','oct26_storage_tank']};
+  }
   report={initialized:true,sources:['oct26_a_corner','oct26_passage','oct26_storage_tank','oct26_storage_wide'],created,retired,surfaces,
    sourcePassage:{bounds:old,top:level,width},passage:{clearGap:[sb.hi[2],wb.lo[2]],retainedWidth:width,oldZ:[old.lo[2],old.hi[2]],newZ:[z0,z1],outerApronX:outer},
-   supportPad:{axis:[px,pz],ground:padGround,top:padTop,radius,postBottom,retainedPostTop:pb.hi[1]},
+   supportPad:{axis:[px,pz],ground:padGround,top:padTop,radius,postBottom,retainedPostTop:pb.hi[1]},supportTie,
    unchanged:{verandaWidth:vb.hi[0]-vb.lo[0],verandaTop:vb.hi[1],storageFloorTop:sb.hi[1],terrainTop:ground},
    status:'Photo-supported raised apron, tapered end and lower treads. Existing passage walking Y, measured veranda width, building floors and terrain are exact. The end taper, tread outline, landing width and edge bevel remain visual estimates, not surveyed access-design dimensions.'};
   root.hopePhotoPassageGround=report;api.refresh?.();return report;

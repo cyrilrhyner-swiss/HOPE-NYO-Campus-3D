@@ -137,8 +137,9 @@
  // adjoining doors and a separate, narrower one at the Baby classroom.
  function fitCourtyardApproaches(){
   const mesh=find('EX-A-V25-VERANDA-ACCESS-APRONS');
+  const nosing=find('EX-Averanda_nosing');
   const entrances=[0,1,2].map(i=>find('EX-A-V21-FRONT-DOOR-'+i+'-MINT-REVEALS'));
-  if(!mesh||entrances.some(door=>!door))return null;
+  if(!mesh||!nosing||!foundation||!scene.clipPolygon||entrances.some(door=>!door))return null;
 
   const slab=bounds(mesh);
   let outerLevel=-Infinity;
@@ -149,6 +150,9 @@
   }
   if(!Number.isFinite(outerLevel)||slab.lo[0]>=frontX||slab.hi[0]<frontX)return null;
 
+  const cap=bounds(foundation),headX=cap.lo[0],headY=cap.hi[1];
+  if(headX<=frontX||headX>=verandaBox.hi[0]||headY<=frontY||
+   entrances.some(door=>Math.abs(bounds(door).lo[1]-headY)>.002))return null;
   const raw=[],approaches=[];
   for(const doors of [[entrances[0],entrances[1]],[entrances[2]]]){
    const sides=doors.map(bounds);
@@ -158,24 +162,51 @@
    // Keep the inherited flare and X/height anchors. Use the reveals only
    // to place each approach and distinguish the different widths.
    const shoulder=.15,flare=.25;
-   const top=[[slab.hi[0],slab.hi[1],near-shoulder],
+   const top=[[frontX,frontY,near-shoulder],
     [projection,outerLevel,near-shoulder-flare],
     [projection,outerLevel,far+shoulder+flare],
-    [slab.hi[0],slab.hi[1],far+shoulder]];
+    [frontX,frontY,far+shoulder]];
    const low=top.map(([x,,z])=>[x,groundY,z]);
    topTriangle(raw,top[0],top[1],top[2]);
    topTriangle(raw,top[0],top[2],top[3]);
    scene.addQuad(raw,low[3],low[2],low[1],low[0],[0,-1,0]);
-   top.forEach((p,i)=>{
+   top.slice(0,3).forEach((p,i)=>{
     const j=(i+1)%top.length,q=top[j];
     const dx=q[0]-p[0],dz=q[2]-p[2],length=Math.hypot(dx,dz);
     scene.addQuad(raw,p,low[i],low[j],q,[-dz/length,0,dx/length]);
    });
-   approaches.push({doors:doors.map(door=>door.id),top});
+   // May WA0053 and WA0090 show the raised cheeks from opposite ends.
+   // Each slope continues over the walkway up to the threshold. The
+   // foundation already supplies the level cap from here into the reveals.
+   const z0=top[0][2],z1=top[3][2],h0=[headX,headY,z0],h1=[headX,headY,z1];
+   topTriangle(raw,top[0],h0,h1);topTriangle(raw,top[0],h1,top[3]);
+   raw.push(...top[0],0,0,-1,...h0,0,0,-1,headX,frontY,z0,0,0,-1);
+   raw.push(...top[3],0,0,1,headX,frontY,z1,0,0,1,...h1,0,0,1);
+   approaches.push({doors:doors.map(door=>door.id),top,head:[h0,h1]});
+  }
+  // Both the slab and its overlapping narrow nosing have a flat top.
+  // Remove only the top faces below the covered part of each approach.
+  for(const surface of [veranda,nosing]){
+   const kept=[];
+   for(let i=0;i<surface.raw.length;i+=18){
+    const tri=[0,6,12].map(offset=>Array.from(surface.raw.slice(i+offset,i+offset+6)));
+    if(!tri.every(p=>Math.abs(p[1]-frontY)<.0001)){kept.push(...tri.flat());continue;}
+    let pieces=[tri];
+    for(const {head} of approaches){
+     const planes=[[2,head[0][2],true],[2,head[1][2],false],[0,headX,false]];
+     pieces=pieces.flatMap(p=>scene.clipPolygon(p,planes).outside);
+    }
+    for(const p of pieces)for(let j=1;j+1<p.length;j++){
+     const [a,b,c]=[p[0],p[j],p[j+1]];
+     const area=(b[0]-a[0])*(c[2]-a[2])-(b[2]-a[2])*(c[0]-a[0]);
+     if(Math.abs(area)>1e-8)kept.push(...a,...b,...c);
+    }
+   }
+   scene.replaceMesh(surface,kept);delete surface.pickBounds;
   }
   scene.replaceMesh(mesh,raw);
   delete mesh.pickBounds;
-  return {mesh:mesh.id,sources:['a','oct26_a_overview','oct26_a_corner'],approaches};
+  return {mesh:mesh.id,sources:['a','oct26_a_overview','oct26_a_corner','p_0520_0053','p_0520_0090'],approaches};
  }
  const courtyardApproaches=fitCourtyardApproaches();
 

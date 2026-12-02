@@ -64,6 +64,37 @@
  ids.push(mount('DOWNPIPE-LIP','#a7ada4',9,lip),mount('DOWNPIPE-INTERIOR','#303932',0,interior));
  prior.hidden=true;
 
- root.hopePhotoT01CornerDetails={photos:['t01','WA0097','WA0098'],pipe:route,radius,sourceMesh:prior.id,meshes:ids};
+ // Both views show ribs in the pale roof sheets running down the slope,
+ // across the red crossbars. Use one mesh for the visible undersheet profile.
+ const pitchCount=Math.max(1,Math.round((eave.max[0]-eave.min[0])/.145));
+ const pitch=(eave.max[0]-eave.min[0])/pitchCount;
+ const depth=.014, slope=(eave.max[1]-eave.min[1])/roofDepth;
+ const profile=[[0,0],[.54,0],[.65,depth],[.89,depth],[1,0]];
+ const sheet=[], folds=[];
+ function point(x,z,offset){return [x,eave.min[1]+(z-eave.min[2])*slope-offset,z];}
+ for(let rib=0;rib<pitchCount;rib++){
+  for(let i=1;i<profile.length;i++){
+   const [left,leftDepth]=profile[i-1], [right,rightDepth]=profile[i];
+   const x0=eave.min[0]+(rib+left)*pitch, x1=eave.min[0]+(rib+right)*pitch;
+   const sideSlope=(leftDepth-rightDepth)/(x1-x0), scale=Math.hypot(sideSlope,1,slope);
+   scene.addQuad(leftDepth===rightDepth?sheet:folds,point(x0,eave.min[2],leftDepth),point(x1,eave.min[2],rightDepth),
+    point(x1,eave.max[2],rightDepth),point(x0,eave.max[2],leftDepth),[sideSlope/scale,-1/scale,slope/scale]);
+  }
+ }
+ function roofFace(name, raw, shade) {
+  const mesh=scene.pushRuntimeMesh('HOPE-PHOTO-T01-'+name,roof.cat,'#c3c8bd',roof.alpha,raw,roof.roof,roof.photoOnly);
+  mesh.col=Array.from(roof.col,value=>value*shade);
+  mesh.v8Material=roof.v8Material;
+  return mesh.id;
+ }
+ const soffit=roofFace('CORRUGATED-SOFFIT',sheet,1);
+ // Narrow darker flanks read in Fast mode too, where texture maps are off.
+ const flankMesh=roofFace('SOFFIT-FOLDS',folds,.88);
+ roof.hidden=true;
+
+ root.hopePhotoT01CornerDetails={
+  photos:['t01','WA0097','WA0098'],pipe:route,radius,sourceMesh:prior.id,meshes:ids,
+  soffit:{meshes:[soffit,flankMesh],source:roof.id,pitchCount,pitch,depth}
+ };
  scene.refresh();
 })(window);

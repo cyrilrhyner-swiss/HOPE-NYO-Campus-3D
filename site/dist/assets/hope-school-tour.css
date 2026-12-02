@@ -823,3 +823,13 @@ body.hope-school-touring[data-hope-tour-guide="photos"] #hopeSchoolTourSceneNext
  #hopeSchoolTourPhoto img {max-height: 135px;}
  .hope-tour-controls {padding-top: 6px;}
 }
+
+#hopeSchoolTourPanel :is(h2,h3,button,figcaption,.hope-tour-simulation-card-copy),
+#hopeSchoolTourPhotoStage :is(h3,button,figcaption) {
+ min-width:0; overflow-wrap:anywhere; hyphens:auto;
+}
+#hopeSchoolTourPanel .hope-tour-header-actions {min-width:0; flex-wrap:wrap; justify-content:flex-end;}
+#hopeSchoolTourPanel #hopeSchoolTourProgress {white-space:normal;}
+#hopeSchoolTourPanel #hopeSchoolTourPlanDetail {box-sizing:border-box;}
+#hopeSchoolTourScene {box-sizing:border-box; max-width:calc(100% - 20px); overflow-wrap:anywhere;}
+#hopeSchoolTourSceneNext {box-sizing:border-box; width:max-content; white-space:normal; text-align:center;}

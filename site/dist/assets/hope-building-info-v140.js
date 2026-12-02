@@ -90,7 +90,10 @@
     building.drawings.forEach(id => {
       const drawing = window.HOPEDocuments?.sections?.find(s => s.id === id);
       if (!drawing) return;
-      const a = doc.createElement('a'); a.href = drawing.href; a.target = '_blank'; a.rel = 'noopener';
+      const a = doc.createElement('a'); a.href = drawing.href;
+      a.hreflang = window.HOPEDocuments.language;
+      a.dataset.hopeProjectPdf = drawing.page;
+      a.target = '_blank'; a.rel = 'noopener';
       a.textContent = (titles[id] || drawing.title) + ' ↗';
       a.setAttribute('aria-label', (titles[id] || drawing.title) + ', PDF page ' + drawing.page + ', opens a new tab');
       drawings.appendChild(a);

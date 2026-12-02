@@ -46,7 +46,7 @@
     const kept = new Set(chooseLabels(candidates, blockers, { selected, mobile: root.innerWidth <= 700 }));
     for (const label of labels) {
       label.setAttribute('aria-pressed', String(label.dataset.key === selected));
-      if (!label.title) label.title = label.textContent.trim();
+      if (!label.title) label.title = (root.hopeLanguage?.sourceText(label) ?? label.textContent).trim();
       if (!kept.has(label.dataset.key)) label.style.display = 'none';
     }
   }

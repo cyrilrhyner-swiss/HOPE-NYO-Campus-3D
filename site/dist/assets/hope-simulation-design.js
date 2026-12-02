@@ -40,7 +40,7 @@
     if (!panel || panel.querySelector('.simHeader')) return;
     panel.classList.add('hopeSimPanel'); panel.dataset.simTopic = topic;
     const heading = panel.querySelector('h2');
-    const close = panel.querySelector('[aria-label^="Close"]');
+    const close = panel.querySelector('button[aria-label^="Close"],button[aria-label*="schliessen" i]');
     if (!heading || !close) return;
     const oldHeader = heading.parentElement !== panel ? heading.parentElement : null;
     const header = doc.createElement('header'); header.className = 'simHeader';

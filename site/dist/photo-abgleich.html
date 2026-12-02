@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="de-CH">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Offene Fotoabgleiche · HOPE</title>
+<title>Photo alignment · HOPE</title>
 <style>
 :root{color-scheme:light;font-family:system-ui,-apple-system,sans-serif;color:#183e33;background:#f3f5ef}
 *{box-sizing:border-box}
@@ -29,95 +29,98 @@ dt{font-weight:700}dd{margin:0}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:690px){.cards{grid-template-columns:1fr}.card-head img{width:96px;height:66px}.card-head{min-height:66px}}
 </style>
+<link rel="stylesheet" href="assets/hope-language.css?rev=text-fit-1">
+<script defer src="assets/hope-photo-alignment-labels.js?rev=text-fit-1"></script>
+<script defer src="assets/hope-language.js?rev=text-fit-1"></script>
 </head>
 <body><main>
-<nav aria-label="Campus" class="groups"><a href="./">Zum 3D-Modell</a><a href="photo-geometry.html">Modellabgleich aller 78 Fotos</a></nav>
-<h1>Offene Fotoabgleiche</h1>
-<p class="summary"><strong>16 von 78 Ansichten sind offen.</strong> Jede Karte öffnet direkt den passenden Fotovergleich.</p>
+<nav aria-label="Campus" class="groups"><a data-hope-language-link href="./">Back to the 3D campus</a><a data-hope-language-link href="photo-geometry.html">Compare all 78 photos</a><div data-hope-language-menu></div></nav>
+<h1>Photos awaiting alignment</h1>
+<p class="summary"><strong>16 of 78 views still need alignment.</strong> Each card opens the matching photo and camera view.</p>
 <ol class="steps">
-<li>Öffne eine Ansicht und richte die unter <strong>Start</strong> genannten Fixpunkte aus. In <strong>More options</strong> kannst du den vorgeschlagenen Winkel wählen, falls einer vorliegt.</li>
-<li>Verschiebe die Kamera mit <strong>Move camera</strong> und wähle für Feinarbeit <strong>0,1 m</strong>. Passe den Bildausschnitt unter <strong>Lens angle</strong> an. Prüfe danach den zweiten Bezugspunkt.</li>
-<li>Speichere einen passenden Winkel mit <strong>Save view</strong>. Mit <strong>Download angles</strong> kannst du deine Winkel als JSON sichern.</li>
+<li>Open a comparison and line up the first landmarks. Under “More options”, choose the suggested angle if one is available.</li>
+<li>Move the camera in 0.1 m steps for fine adjustments. Adjust the lens angle, then check the second landmark.</li>
+<li>Choose “Save view” when the landmarks line up. You can download your saved camera angles as a JSON file.</li>
 </ol>
-<nav class="groups" aria-label="Zu den Fotoansichten"><a href="#feinabgleich">Feinabgleich (13)</a><a href="#referenzpunkt">Erst Referenzpunkt klären (3)</a></nav>
-<section id="feinabgleich" aria-labelledby="feinabgleich-title"><h2 id="feinabgleich-title">Feinabgleich</h2><div class="cards"><article id="oct26_office_tank" class="card">
- <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">Oktober · Gartenansicht</p><h3>Büro von Block A und RT03</h3></div></div>
- <dl><dt>Start</dt><dd>Richte die Spitze der oberen blauen Dachkante und den Fuss des mintgrünen Eckpfeilers am dunklen Sockel aus. Nimm die rechte Kante des blauen Bürofensters dazu.</dd><dt>Kontrolle</dt><dd>Fenster, Bürotür und Wandleuchte stimmen im angepassten Blickwinkel besser überein. Für die Dachkante und RT03 helfen Abstände zum Eckpfeiler.</dd></dl>
- <a class="open" href="./?align=oct26_office_tank">Vergleich öffnen<span class="sr-only"> · Büro von Block A und RT03</span></a>
+<nav class="groups" aria-label="Alignment groups"><a href="#feinabgleich">Fine adjustments (13)</a><a href="#referenzpunkt">Identify a landmark first (3)</a></nav>
+<section id="feinabgleich" aria-labelledby="feinabgleich-title"><h2 id="feinabgleich-title">Fine adjustments</h2><div class="cards"><article id="oct26_office_tank" class="card">
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">October garden view</p><h3>Block A office and RT03</h3></div></div>
+ <dl><dt>Align first</dt><dd>Align the tip of the upper blue roof edge and the base of the mint-green corner column where it meets the dark plinth. Then use the right edge of the blue office window.</dd><dt>Then check</dt><dd>The window, office door and wall light line up better from the adjusted viewpoint. Distances to the corner column would help position the roof edge and RT03.</dd></dl>
+ <a class="open" data-hope-language-link href="./?align=oct26_office_tank">Open comparison<span class="sr-only"> · <span>Block A office and RT03</span></span></a>
 </article>
 <article id="wa27_0015" class="card">
- <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0015 · Oktober</p><h3>Klassenzimmer mit Blick zum Wald</h3></div></div>
- <dl><dt>Start</dt><dd>Durch die linken Fenster sieht man Bäume. Richte zuerst diese Waldseite und die Ecke der Wandtafel rechts aus.</dd><dt>Kontrolle</dt><dd>Prüfe den Holzschrank rechts neben der Tafel. Die genaue Klassenraumnummer lässt sich am besten mit einem Foto vom Eingang oder einer Raumangabe bestätigen.</dd></dl>
- <a class="open" href="./?align=wa27_0015">Vergleich öffnen<span class="sr-only"> · Klassenzimmer mit Blick zum Wald</span></a>
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0015 · October</p><h3>Classroom facing the woods</h3></div></div>
+ <dl><dt>Align first</dt><dd>Trees are visible through the windows on the left. First align this side facing the woods and the corner of the blackboard on the right.</dd><dt>Then check</dt><dd>Check the wooden cabinet to the right of the blackboard. A photo of the entrance or a room identifier would be the best way to confirm the exact classroom number.</dd></dl>
+ <a class="open" data-hope-language-link href="./?align=wa27_0015">Open comparison<span class="sr-only"> · <span>Classroom facing the woods</span></span></a>
 </article>
 <article id="wa27_0021" class="card">
- <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0021</p><h3>Kücheneingang mit blauen Türen</h3></div></div>
- <dl><dt>Start</dt><dd>Richte das obere und untere Eck der rechten Türzarge aus. Nimm danach den Fuss der hinteren grünen Vordachstütze dazu.</dd><dt>Kontrolle</dt><dd>Prüfe die Spitzen beider blauen Dachkanten und den mittleren grünen Pfosten. Beide Dachkanten sollen gleichzeitig sichtbar bleiben.</dd></dl>
- <a class="open" href="./?align=wa27_0021">Vergleich öffnen<span class="sr-only"> · Kücheneingang mit blauen Türen</span></a>
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0021</p><h3>Kitchen entrance with blue doors</h3></div></div>
+ <dl><dt>Align first</dt><dd>Align the top and bottom corners of the door frame on the right. Then use the foot of the rear green canopy post.</dd><dt>Then check</dt><dd>Compare the red diagonal brace on the middle green post with the photo. Then check the distance between the two blue roof edges.</dd></dl>
+ <a class="open" data-hope-language-link href="./?align=wa27_0021">Open comparison<span class="sr-only"> · <span>Kitchen entrance with blue doors</span></span></a>
 </article>
 <article id="wa27_0022" class="card">
- <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0022</p><h3>Kücheninnenraum am Ablauf</h3></div></div>
- <dl><dt>Start</dt><dd>Der vorgeschlagene Winkel folgt den beiden Rinnenkanten und der hinteren Bodenfuge. Prüfe zusätzlich den Anschluss der linken Backsteinwand an die Rückwand.</dd><dt>Kontrolle</dt><dd>Für die genaue Lage der beiden blauen Türen braucht es einen zweiten Blickwinkel im Innenraum oder einen vermassten Grundriss.</dd></dl>
- <a class="open" href="./?align=wa27_0022">Vergleich öffnen<span class="sr-only"> · Kücheninnenraum am Ablauf</span></a>
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0022</p><h3>Drain inside the kitchen</h3></div></div>
+ <dl><dt>Align first</dt><dd>The suggested angle follows both channel edges and the floor joint at the back. Also check where the brick wall on the left meets the rear wall.</dd><dt>Then check</dt><dd>A second interior view or a dimensioned floor plan is needed to locate the two blue doors precisely.</dd></dl>
+ <a class="open" data-hope-language-link href="./?align=wa27_0022">Open comparison<span class="sr-only"> · <span>Drain inside the kitchen</span></span></a>
 </article>
 <article id="wa27_0025" class="card">
- <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0025 · Oktober</p><h3>Block A aus dem Garten</h3></div></div>
- <dl><dt>Start</dt><dd>Richte beide Dachspitzen der Backstein-Stirnwand und die Enden ihres dunklen Sockels aus. Prüfe die Oberkante des blauen Bürofensters an der Ecke.</dd><dt>Kontrolle</dt><dd>Bürotür und erstes Vordach der Vorschule sollen sichtbar bleiben. Bei grösserem Abstand kann das WC-Gebäude die Sicht im Modell verdecken.</dd></dl>
- <a class="open" href="./?align=wa27_0025">Vergleich öffnen<span class="sr-only"> · Block A aus dem Garten</span></a>
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0025 · October</p><h3>Block A seen from the garden</h3></div></div>
+ <dl><dt>Align first</dt><dd>Align both roof tips on the brick end wall and the ends of its dark plinth. Check the top edge of the blue office window at the corner.</dd><dt>Then check</dt><dd>The office door and the first preschool canopy should remain visible. From farther away, the toilet building can block the view in the model.</dd></dl>
+ <a class="open" data-hope-language-link href="./?align=wa27_0025">Open comparison<span class="sr-only"> · <span>Block A seen from the garden</span></span></a>
 </article>
 <article id="b" class="card">
- <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">Mai · WA0067</p><h3>Block B mit Treppe und RT01</h3></div></div>
- <dl><dt>Start</dt><dd>Richte Kopf und Fuss des hohen mintgrünen Eckpfeilers aus. Nimm danach die drei sichtbaren Stufenkanten dazu.</dd><dt>Kontrolle</dt><dd>Prüfe die gegenüberliegende blaue Dachkante und den ganzen Steinsockel von RT01. Der vordere Baum soll die Gebäudeecke frei lassen.</dd></dl>
- <a class="open" href="./?align=b">Vergleich öffnen<span class="sr-only"> · Block B mit Treppe und RT01</span></a>
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">May · WA0067</p><h3>Block B steps and RT01</h3></div></div>
+ <dl><dt>Align first</dt><dd>Align the top and base of the tall mint-green corner column. Then use the three visible step edges.</dd><dt>Then check</dt><dd>Check the blue roof edge opposite and the entire stone base of RT01. The tree in the foreground should leave the building corner visible.</dd></dl>
+ <a class="open" data-hope-language-link href="./?align=b">Open comparison<span class="sr-only"> · <span>Block B steps and RT01</span></span></a>
 </article>
 <article id="p_0515_0025" class="card">
- <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0025 · 15. Mai</p><h3>Block B durch die Bepflanzung</h3></div></div>
- <dl><dt>Start</dt><dd>Beginne beim mintgrünen Pfeiler etwa ein Drittel vom linken Bildrand. Gleiche danach die beiden blauen Dachkanten links davon ab.</dd><dt>Kontrolle</dt><dd>Prüfe den Abstand zwischen der kürzeren Vordachkante und dem Pfeiler. Nutze die Pflanzen nur zur Orientierung.</dd></dl>
- <a class="open" href="./?align=p_0515_0025">Vergleich öffnen<span class="sr-only"> · Block B durch die Bepflanzung</span></a>
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0025 · 15 May</p><h3>Block B seen through the plants</h3></div></div>
+ <dl><dt>Align first</dt><dd>Start with the mint-green column about one third of the way across from the left edge of the image. Then match the two blue roof edges to its left.</dd><dt>Then check</dt><dd>Check the distance between the shorter canopy edge and the column. Use the plants only as a guide.</dd></dl>
+ <a class="open" data-hope-language-link href="./?align=p_0515_0025">Open comparison<span class="sr-only"> · <span>Block B seen through the plants</span></span></a>
 </article>
 <article id="p_0515_0039" class="card">
- <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0039 · 15. Mai</p><h3>Haupteingang am offenen Tor</h3></div></div>
- <dl><dt>Start</dt><dd>Beide Betonpfeiler und die beiden weiter entfernten blauen Dachkanten stimmen jetzt besser überein.</dd><dt>Kontrolle</dt><dd>Die vordere Dachspitze sollte rechts ausserhalb des Bildes liegen. Für den weiteren Abgleich helfen Abstände von den Torpfeilern zur mintgrünen Gebäudeecke und zum blühenden Baum.</dd></dl>
- <a class="open" href="./?align=p_0515_0039">Vergleich öffnen<span class="sr-only"> · Haupteingang am offenen Tor</span></a>
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0039 · 15 May</p><h3>Main entrance with the gate open</h3></div></div>
+ <dl><dt>Align first</dt><dd>The two concrete pillars and the two more distant blue roof edges now line up better.</dd><dt>Then check</dt><dd>The nearer roof tip should be outside the frame on the right. Distances from the gate pillars to the mint-green building corner and the flowering tree would help refine the alignment.</dd></dl>
+ <a class="open" data-hope-language-link href="./?align=p_0515_0039">Open comparison<span class="sr-only"> · <span>Main entrance with the gate open</span></span></a>
 </article>
 <article id="p_0515_0043" class="card">
- <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0043 · 15. Mai</p><h3>Eingang mit Blick auf Block B</h3></div></div>
- <dl><dt>Start</dt><dd>Richte die Köpfe und Füsse der beiden Betonpfeiler aus. Prüfe danach den Abstand zwischen ihnen.</dd><dt>Kontrolle</dt><dd>Prüfe Dachspitze und Sockel an der vorderen mintgrünen Gebäudeecke rechts.</dd></dl>
- <a class="open" href="./?align=p_0515_0043">Vergleich öffnen<span class="sr-only"> · Eingang mit Blick auf Block B</span></a>
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0043 · 15 May</p><h3>Block B seen from the entrance</h3></div></div>
+ <dl><dt>Align first</dt><dd>Compare both concrete pillars from top to bottom. Then check the base of the wooden pole and the upper left corner of the banner above the fence.</dd><dt>Then check</dt><dd>The nearer mint-green corner of Block B sits too far to the left in the model. WA0071 shows the same corner from the courtyard. One distance from each pillar base to this corner would help locate it.</dd></dl>
+ <a class="open" data-hope-language-link href="./?align=p_0515_0043">Open comparison<span class="sr-only"> · <span>Block B seen from the entrance</span></span></a>
 </article>
 <article id="p_0515_0058" class="card">
- <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0058 · 15. Mai</p><h3>Erhöhter Blick auf Tor und Block B</h3></div></div>
- <dl><dt>Start</dt><dd>Prüfe gemeinsam die beiden Betonpfeiler links und die mintgrüne Gebäudeecke rechts. Im aktuellen Modellbild liegen die Pfeiler zu weit rechts und zu tief.</dd><dt>Kontrolle</dt><dd>Ein breites Foto von innen mit beiden Pfeilerfüssen, Mastfuss und Gebäudeecke würde den Vergleich präzisieren. Alternativ helfen zwei gemessene Abstände von der Toröffnung zur Gebäudeecke.</dd></dl>
- <a class="open" href="./?align=p_0515_0058">Vergleich öffnen<span class="sr-only"> · Erhöhter Blick auf Tor und Block B</span></a>
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0058 · 15 May</p><h3>Gate and Block B seen from above</h3></div></div>
+ <dl><dt>Align first</dt><dd>The open entrance is visible between the pillars. Use the base of the left pillar and the upper left corner of the banner as reference points. Foliage hides the base of the second pillar.</dd><dt>Then check</dt><dd>A wide photo from inside showing both pillar bases, the pole base and the building corner would refine the comparison. Alternatively, two measured distances from the gate opening to the building corner would help.</dd></dl>
+ <a class="open" data-hope-language-link href="./?align=p_0515_0058">Open comparison<span class="sr-only"> · <span>Gate and Block B seen from above</span></span></a>
 </article>
 <article id="p_0515_0075" class="card">
- <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0075 · 15. Mai</p><h3>Waldkante mit Blick auf ein Dach</h3></div></div>
- <dl><dt>Start</dt><dd>Suche den knorrigen Stumpf, die niedrige dunkle Wurzel rechts davon und den Fuss des mehrstämmigen Baums. Alle drei sind auch auf WA0071 zu sehen.</dd><dt>Kontrolle</dt><dd>Prüfe den schmalen blauen Dachstreifen ganz rechts. Die Positionen der Wurzeln sind im Modell ungefähr.</dd></dl>
- <a class="open" href="./?align=p_0515_0075">Vergleich öffnen<span class="sr-only"> · Waldkante mit Blick auf ein Dach</span></a>
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0075 · 15 May</p><h3>Roof seen from the edge of the woods</h3></div></div>
+ <dl><dt>Align first</dt><dd>Look for the gnarled stump, the low dark root to its right and the base of the multistemmed tree. All three are also visible in WA0071.</dd><dt>Then check</dt><dd>Check the narrow blue strip of roof on the far right. The root positions in the model are approximate.</dd></dl>
+ <a class="open" data-hope-language-link href="./?align=p_0515_0075">Open comparison<span class="sr-only"> · <span>Roof seen from the edge of the woods</span></span></a>
 </article>
 <article id="p_0518_0040" class="card">
- <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0040 · 18. Mai</p><h3>Vorderseite der früheren Küche und des Lagers</h3></div></div>
- <dl><dt>Start</dt><dd>Die Kamera steht jetzt innerhalb des Zauns. Die blaue Tür und das rechte Fenster bilden die besten Fixpunkte.</dd><dt>Kontrolle</dt><dd>Vergleiche Dachkante und Pfeiler der rechten Seitenwand mit WA0042. Ein vermasster Abstand von der vorderen Gebäudeecke zum seitlichen Pfeiler würde den Vergleich präzisieren.</dd></dl>
- <a class="open" href="./?align=p_0518_0040">Vergleich öffnen<span class="sr-only"> · Vorderseite der früheren Küche und des Lagers</span></a>
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0040 · 18 May</p><h3>Front of the former kitchen and storeroom</h3></div></div>
+ <dl><dt>Align first</dt><dd>WA0040 and WA0042 were taken from almost the same spot. Compare the blue door and the window on the right with the second view.</dd><dt>Then check</dt><dd>The lower roof edge and the side plinth line up better. A distance measured from the front corner of the building to the side column would help position the column, ramp and step.</dd></dl>
+ <a class="open" data-hope-language-link href="./?align=p_0518_0040">Open comparison<span class="sr-only"> · <span>Front of the former kitchen and storeroom</span></span></a>
 </article>
 <article id="oct26_video_rt02_trees" class="card">
- <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">Oktober · Standbild aus dem Video</p><h3>RT02 beim Lager mit Baumreihe</h3></div></div>
- <dl><dt>Start</dt><dd>Richte den Fuss des dicken Stamms (TR07) bei rund 62 % der Bildbreite und die linke mintgrüne Ecke des Lagers aus.</dd><dt>Kontrolle</dt><dd>Prüfe die hintere Dachecke und ob Tank und Sockel vollständig sichtbar bleiben.</dd></dl>
- <a class="open" href="./?align=oct26_video_rt02_trees">Vergleich öffnen<span class="sr-only"> · RT02 beim Lager mit Baumreihe</span></a>
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">October video still</p><h3>RT02 by the storeroom and tree line</h3></div></div>
+ <dl><dt>Align first</dt><dd>Align the base of the thick trunk (TR07), about 62% of the way across the image from the left, and the left mint-green corner of the storage building.</dd><dt>Then check</dt><dd>Check the rear roof corner and make sure the tank and its base remain fully visible.</dd></dl>
+ <a class="open" data-hope-language-link href="./?align=oct26_video_rt02_trees">Open comparison<span class="sr-only"> · <span>RT02 by the storeroom and tree line</span></span></a>
 </article></div></section>
-<section id="referenzpunkt" aria-labelledby="referenzpunkt-title"><h2 id="referenzpunkt-title">Erst Referenzpunkt klären</h2><div class="cards"><article id="p_0515_0029" class="card">
- <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0029 · 15. Mai</p><h3>Blaue Dachkanten im Wald</h3></div></div>
- <dl><dt>Start</dt><dd>Identifiziere zuerst das richtige Klassenzimmer an einer zweiten Aufnahme. Gleiche dann die hohe Dachkante und die tiefere blaue Vordachkante rechts ab.</dd><dt>Kontrolle</dt><dd>Mehrere Fensterachsen sehen gleich aus. Ein markiertes Fenster oder ein Übersichtsbild von derselben Stelle würde die Position klären.</dd></dl>
- <a class="open" href="./?align=p_0515_0029">Vergleich öffnen<span class="sr-only"> · Blaue Dachkanten im Wald</span></a>
+<section id="referenzpunkt" aria-labelledby="referenzpunkt-title"><h2 id="referenzpunkt-title">Identify a landmark first</h2><div class="cards"><article id="p_0515_0029" class="card">
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0029 · 15 May</p><h3>Blue roof edges seen from the woods</h3></div></div>
+ <dl><dt>Align first</dt><dd>First identify the correct classroom using a second photograph. Then align the high roof edge and the lower blue canopy edge on the right.</dd><dt>Then check</dt><dd>Several window bays look alike. A marked window or a wider photo from the same spot would clarify the position.</dd></dl>
+ <a class="open" data-hope-language-link href="./?align=p_0515_0029">Open comparison<span class="sr-only"> · <span>Blue roof edges seen from the woods</span></span></a>
 </article>
 <article id="p_0515_0046" class="card">
- <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0046 · 15. Mai</p><h3>Waldrand mit verdeckter Dachkante</h3></div></div>
- <dl><dt>Start</dt><dd>Suche den dunklen Stumpf mit zwei Stammenden rechts der Bildmitte, den glatten Stamm links und die sonnige Bodenlücke darunter.</dd><dt>Kontrolle</dt><dd>Markiere den Standort im Modell oder nimm von dort ein breiteres Bild mit einer klar erkennbaren Gebäudeecke auf.</dd></dl>
- <a class="open" href="./?align=p_0515_0046">Vergleich öffnen<span class="sr-only"> · Waldrand mit verdeckter Dachkante</span></a>
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0046 · 15 May</p><h3>Partly hidden roof at the edge of the woods</h3></div></div>
+ <dl><dt>Align first</dt><dd>Look for the dark stump with two trunk ends to the right of the image centre, the smooth trunk on the left and the sunlit patch of ground below.</dd><dt>Then check</dt><dd>A narrow black ribbed strip is visible between the trunks on the right. A wider photo showing the possible tank together with the roof edge or the fence would help pinpoint the location.</dd></dl>
+ <a class="open" data-hope-language-link href="./?align=p_0515_0046">Open comparison<span class="sr-only"> · <span>Partly hidden roof at the edge of the woods</span></span></a>
 </article>
 <article id="p_0515_0047" class="card">
- <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0047 · 15. Mai</p><h3>Waldzaun mit blauen Pfosten</h3></div></div>
- <dl><dt>Start</dt><dd>Identifiziere den nahen Pfosten mit dem rötlichen Band. Richte seine Kappe sowie den Fuss des mittleren und die Kappe des fernen Pfostens aus.</dd><dt>Kontrolle</dt><dd>Prüfe den braunen Bodenstreifen rechts und die zwei kleinen blauen Dachstreifen links. Ein breiteres Foto nach links kann die Pfostenposition klären.</dd></dl>
- <a class="open" href="./?align=p_0515_0047">Vergleich öffnen<span class="sr-only"> · Waldzaun mit blauen Pfosten</span></a>
+ <div class="card-head"><img alt="" src="assets/media/privacy-photo-omitted.svg" width="160" height="104" loading="lazy" decoding="async"><div><p class="reference">WA0047 · 15 May</p><h3>Woodland fence with blue posts</h3></div></div>
+ <dl><dt>Align first</dt><dd>Align the caps and bases of the three blue posts in front. The reddish mark appears on at least two posts.</dd><dt>Then check</dt><dd>Also check the two blue roof strips on the left. A photo following the fence line to an identifiable corner or building would clarify the exact location.</dd></dl>
+ <a class="open" data-hope-language-link href="./?align=p_0515_0047">Open comparison<span class="sr-only"> · <span>Woodland fence with blue posts</span></span></a>
 </article></div></section>
 </main></body></html>

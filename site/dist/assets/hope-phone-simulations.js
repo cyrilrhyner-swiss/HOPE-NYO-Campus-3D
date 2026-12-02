@@ -57,6 +57,7 @@
   dock.setAttribute('aria-label', 'Simulation controls and view');
   const back = header.querySelector('[data-nav="back"]');
   const camera = header.querySelector('[data-nav="camera"]');
+  window.hopeLanguage?.mount(header, camera);
   const close = header.querySelector('[data-nav="close"]');
   const title = header.querySelector('h2');
   const play = dock.querySelector('[data-nav="play"]');
@@ -180,7 +181,7 @@
   window.addEventListener('hope:phone-escape', event => {
     if (!active) return;
     const share = byId('hopeSharePanel');
-    if (share && !share.hidden) share.querySelector('[aria-label="Close share view"]')?.click();
+    if (share && !share.hidden) share.querySelector('button[data-share-close], div > button')?.click();
     else if (!menu.hidden) closeCamera(true);
     else close.click();
     event.preventDefault();
@@ -219,7 +220,7 @@
     // Leaving solar closes the shared hub as well. Clear its selected tile for the next visit.
     if (active?.panel.id === 'hopeSunPanel' && solar?.open)
       active.panel.querySelector('.simSolarBack')?.click();
-    active?.panel.querySelector('.simClose,.sunClose,[aria-label^="Close"]')?.click();
+    active?.panel.querySelector('.simClose,.sunClose,[aria-label^="Close"],[aria-label*="schliessen" i]')?.click();
   });
   byId('hopeSunPanel')?.addEventListener('click', event => {
     const tile = event.target.closest('.simTile');
@@ -247,7 +248,7 @@
     }
     play.hidden = !source || sheet === 'hub';
     if (play.hidden) return;
-    const native = source.textContent.trim();
+    const native = (window.hopeLanguage?.sourceText(source) ?? source.textContent).trim();
     if (rain && source.dataset.rain) { label = 'Start rain'; glyph = 'play'; }
     else if (/prepar|load/i.test(native)) { label = 'Preparing'; glyph = 'play'; }
     else if (/pause/i.test(native)) { label = 'Pause'; glyph = 'pause'; }

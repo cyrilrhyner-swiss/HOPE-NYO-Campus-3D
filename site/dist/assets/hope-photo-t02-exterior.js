@@ -344,12 +344,45 @@
   const lids=covers.flatMap(({closedMeshId,openMeshId})=>[find(closedMeshId),find(openMeshId)]);
   if(lids.some(o=>!o)) return null;
 
-  const faces=[],edge=[];
-  for(let i=0;i<pad.raw.length;i+=18) {
-   const target=Math.abs(pad.raw[i+4])>.9?faces:edge;
-   target.push(...pad.raw.slice(i,i+18));
+  const [wallX,bottom,z0,frontX,top,z1]=bounds(pad);
+  const faces=[],edge=[],shoulders=[];
+  // WA0102, WA0114 and WA0030 show wear around both free corners.
+  // Keep the slab's depth, bearing plane and wall contact. Relieve just
+  // the exposed edge, including the upper corners beside the lid ends.
+  const profile=[
+   [wallX,z0,0,0,0],
+   [frontX-.053,z0,0,.018,.017],
+   [frontX-.018,z0+.009,-.009,.014,.027],
+   [frontX,z0+.041,-.019,.011,.019],
+   [frontX,z1-.051,-.018,-.012,.023],
+   [frontX-.016,z1-.014,-.013,-.015,.030],
+   [frontX-.057,z1,0,-.017,.021],
+   [wallX,z1,0,0,0]
+  ];
+  const base=profile.map(([x,z])=>[x,bottom,z]);
+  const rim=profile.map(([x,z,,,drop])=>[x,top-drop,z]);
+  const cap=profile.map(([x,z,dx,dz])=>[x+dx,top,z+dz]);
+  const triangle=(raw,a,b,c,normal)=>raw.push(...a,...normal,...b,...normal,...c,...normal);
+  function shoulder(a,b,c) {
+   const u=b.map((n,i)=>n-a[i]),v=c.map((n,i)=>n-a[i]);
+   const n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+   const length=Math.hypot(...n);
+   if(length<1e-10) return;
+   const sign=n[1]<0?-1:1;
+   triangle(shoulders,a,b,c,n.map(value=>sign*value/length));
   }
-  if(!faces.length||!edge.length) return null;
+  for(let i=0;i<base.length;i++) {
+   const j=(i+1)%base.length;
+   const dx=base[j][0]-base[i][0],dz=base[j][2]-base[i][2];
+   const length=Math.hypot(dx,dz),normal=[dz/length,0,-dx/length];
+   scene.addQuad(edge,base[i],base[j],rim[j],rim[i],normal);
+   shoulder(rim[i],rim[j],cap[j]);
+   shoulder(rim[i],cap[j],cap[i]);
+   if(i>0&&j!==0) {
+    triangle(faces,cap[0],cap[j],cap[i],[0,1,0]);
+    triangle(faces,base[0],base[i],base[j],[0,-1,0]);
+   }
+  }
 
   // WA0112 shows fine sandy grain on the trowelled face. Rectify an
   // unoccluded piece of the fixed apron and remove its broad exposure:
@@ -361,20 +394,79 @@
    o.hopeGroundFinish=finish;
   }
 
-  // WA0102 and WA0114 show the outer edge darker and rougher than the
-  // top. Reuse the same vertical faces and leave the lid controls alone.
+  // WA0102 and WA0114 show the outer edge darker and rougher than the top.
   const apronEdge=scene.pushRuntimeMesh('HOPE-PHOTO-T02-COVER-SURROUND-EDGE',pad.cat,
    '#756754',pad.alpha,edge,false,pad.photoOnly);
   apronEdge.v8Material=21;
   apronEdge.v11Toilet=pad.v11Toilet;
   apronEdge.v18Sanitation=pad.v18Sanitation;
+  const eased=scene.pushRuntimeMesh('HOPE-PHOTO-T02-COVER-WORN-RIM',pad.cat,
+   '#95816a',pad.alpha,shoulders,false,pad.photoOnly);
+  eased.v8Material=21;
+  eased.v11Toilet=pad.v11Toilet;
+  eased.v18Sanitation=pad.v18Sanitation;
+  replace(apronEdge,edge);
+  replace(eased,shoulders);
   replace(pad,faces);
 
   const loops=scene.meshes.filter(o=>/^(?:EX-toilet-garden-V18-LID-[12]-LIFT-HANDLE-|V50-T02-OPEN-HANDLE-[12]-)/.test(o.id));
   const rust=[.39,.28,.19];
   for(const loop of loops) loop.col=rust.slice();
-  return {sources:['p_0520_0102','p_0520_0112','p_0520_0114'],
-   edgeId:apronEdge.id,lids:lids.map(o=>o.id),loops:loops.map(o=>o.id)};
+  return {sources:['p_0520_0102','p_0520_0112','p_0520_0114','wa27_0030'],
+   edgeId:apronEdge.id,rimId:eased.id,lids:lids.map(o=>o.id),loops:loops.map(o=>o.id)};
+ }
+
+ function roofJunction() {
+  const soffit=find('EX-toilet-garden-V11-CORRUGATED-SOFFIT');
+  const endWalls=['ENTRY','BLANK'].map(name=>garden('MASONRY-'+name+'-END-SLOPE'));
+  if(!soffit||!endWalls.every(Boolean)) return null;
+  const [px,py,pz,nx,ny,nz]=soffit.raw;
+  if(ny>-.8) return null;
+  const targetY=(x,z)=>py-(nx*(x-px)+nz*(z-pz))/ny-.001;
+  const long=sideWalls.map(o=>({o,b:bounds(o)}));
+  const ends=endWalls.map(o=>({o,b:bounds(o)}));
+  const [x0,,z0,x1,,z1]=bounds(soffit);
+  const underSoffit=({b:[a,,c,d,,f]})=>a>=x0&&d<=x1&&c>=z0&&f<=z1;
+  if(![...long,...ends].every(underSoffit) ||
+   !long.every(({b})=>targetY(b[3],b[5])-b[4]>.005) ||
+   !ends.every(({b})=>targetY(b[0],b[2])-b[4]>.005&&targetY(b[3],b[5])-b[1]>.005)) return null;
+
+  const mint=[],masonry=[];
+  const nTop=[-nx,-ny,-nz];
+  function head(b,lowY,paintSides) {
+   const [a,,c,d,,f]=b;
+   const raw=scene.boxRaw(a,0,c,d,1,f);
+   for(let i=0;i<raw.length;i+=18) {
+    const normalY=raw[i+4];
+    if(normalY<-.99) continue;
+    const material=paintSides&&Math.abs(raw[i+5])<.99?masonry:mint;
+    for(let j=i;j<i+18;j+=6) {
+     const x=raw[j],z=raw[j+2];
+     const top=raw[j+1]>.5;
+     material.push(x,top?targetY(x,z):lowY(z),z,...(normalY>.99?nTop:raw.slice(j+3,j+6)));
+    }
+   }
+  }
+  // The May entrance and blank-end views both show the finished walls rising
+  // to the retained soffit. Match the real roof plane along the four core
+  // edges, leaving the fascia, vent openings and exposed steel in place.
+  for(const {b} of long) head(b,()=>b[4],false);
+  for(const {b} of ends) {
+   const low=z=>b[4]+(b[1]-b[4])*(z-b[2])/(b[5]-b[2]);
+   head(b,low,true);
+  }
+  const pieces=[
+   ['MINT',mint,long[0].o],['BRICK',masonry,ends[0].o]
+  ].map(([kind,raw,source])=>{
+   const upper=scene.pushRuntimeMesh('HOPE-PHOTO-T02-ROOF-JOIN-'+kind,source.cat,'#ffffff',1,raw,false,false);
+   upper.col=Array.from(source.col);
+   upper.v8Material=source.v8Material;
+   upper.v11Toilet=true;
+   upper.v22GardenToilet=true;
+   replace(upper,raw);
+   return upper.id;
+  });
+  return {sources:['t02','p_0520_0099','p_0520_0114','wa27_0030'],soffit:soffit.id,pieces};
  }
 
  const ground=grounds();
@@ -382,7 +474,7 @@
   geometry:{ventOpening:[lo,low,hi,high],ventRecess:.014,doorOpening:[left,right],
    paintedFootHeight:.135,vesselCenter:center},
   grounds:ground,porchEntry:ground&&porchEntry(ground.lawnHeight),rampFinish:ground&&rampFinish(ground.lawnHeight),
-  coverFinish:ground&&coverFinish(ground),
+  coverFinish:ground&&coverFinish(ground),roofJunction:roofJunction(),
   limits:'Vent size, reveal depth and paint height are photo estimates. The loose container position represents the entrance photograph in which it appears.'};
  scene.refresh();
 })(window);

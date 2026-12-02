@@ -4,6 +4,8 @@
 (function(root){
  'use strict';
  const catalog={"t01EndClay":[256,128,""],"boardP1":[512,128,""],"boardP3":[512,128,""],"middleCounting":[64,128,""],"middleFigure":[32,64,""],"middleBoardLeft":[32,32,""],"middleBoardCentre":[32,32,""],"middleBoardRight":[32,32,""],"entryBanner":[256,128,""],"entryPierWoodland":[64,256,""],"entryPierClassroom":[64,256,""],"fieldstone":[512,128,""],"storeBase":[512,128,""],"officeBase":[256,128,""],"primaryPorch":[256,256,""],"primaryClay":[512,256,""],"storeClay":[256,256,""],"passageSlab":[256,256,""],"V9-A-ORIGINAL-PHOTO-CHILDREN-1-L":[32,64,""],"V9-A-ORIGINAL-PHOTO-CHILDREN-1-R":[32,64,""],"V9-A-ORIGINAL-PHOTO-CHILDREN-2":[32,64,""],"V9-A-ORIGINAL-PHOTO-NUMERALS-1-L":[64,32,""],"V9-A-ORIGINAL-PHOTO-NUMERALS-1-R":[64,32,""],"V9-A-ORIGINAL-PHOTO-NUMERALS-2-L":[64,32,""],"V9-A-ORIGINAL-PHOTO-NUMERALS-2-R":[64,32,""],"V9-A-ORIGINAL-PHOTO-NUMERALS-3":[64,32,""],"EX-A-V25-NURSERY-CHALKBOARD-PHOTO-0":[512,128,""],"EX-A-V25-NURSERY-CHALKBOARD-PHOTO-1":[256,32,""],"EX-A-V25-NURSERY-CHALKBOARD-PHOTO-2":[128,32,""],"EX-A-V25-NURSERY-DAYS-SHEET-PHOTO":[128,128,""],"EX-A-V25-NURSERY-DIAGRAM-SHEET-PHOTO":[64,128,""],"EX-A-V25-NURSERY-ABOVE-LEFT-SHEET-PHOTO":[32,64,""],"EX-A-V25-NURSERY-ABOVE-RIGHT-SHEET-PHOTO":[32,64,""],"EX-toilet-garden-V26-PHOTO-BLANK-END-LOW-BRICK":[1024,256,""],"EX-toilet-garden-V26-PHOTO-BLANK-END-UPPER-BRICK":[512,128,""],"EX-toilet-garden-V26-PHOTO-FRONT-SCREEN-BRICK":[1024,512,""],"EX-A-V48-BABY-PHOTO-MURAL":[128,128,""]};
+ // Labelled October Primary 2. Rectified board pigments; unseen edges softened.
+ catalog.boardP2=[512,128,''];
  // October Middle Class. Small unobstructed samples from the two floor covers.
  catalog.nurseryPadWeave=[32,16,""];
  catalog.nurseryPadPlain=[32,16,""];
@@ -12,6 +14,9 @@
  // Low pier surfaces from May 0066 (nursery) and 0053 (primary). The first texel row is ground level.
  catalog.nurseryMintRender=[32,256,''];
  catalog.primaryMintRender=[32,256,''];
+ // May WA0067, sunlit concrete before the office steps. Sample corners in
+ // source pixels: (1150,903), (1252,958), (1440,948), (1338,893).
+ catalog.primaryEntryConcrete=[128,128,''];
  const scene=root.hopePhotoCorrectionScene;
  if(!scene)return;
  const tiles=new Map(),contexts=new WeakMap();
@@ -108,6 +113,10 @@
    attach(o,'primaryClay',1,[1/3.12,1/1.75,0,0]);
   }else if(/^R28-STORAGE-WALL-(?:L|R|HIGH)$/.test(o.id)){
    attach(o,'storeClay',1,[1/1.47,1/1.78,0,0]);
+  }else if(/^EX-B-(?:V30-END-LOW-APRON(?:-RETURN)?|V30-OFFICE-ENTRY-THREE-RISERS|OFFICE-ENTRY-RAMP)$/.test(o.id)){
+   // Use one world-space repeat across the adjoining surfaces, so the
+   // concrete grain stays continuous at the apron, ramp and tread seams.
+   attach(o,'primaryEntryConcrete',2,[1/.74,1/.74,0,0]);
   }else if(o.id==='HOPE-PHOTO-PASSAGE-RAISED-SLAB'||o.id==='HOPE-PHOTO-FINAL-STORAGE-ENTRY-RAMP'){
    attach(o,'passageSlab',2,[1/1.36,1/1.52,0,0]);
   }else if(o.id==='HOPE-PHOTO-RT01-PLINTH-MORTAR'&&tankGeo){

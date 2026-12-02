@@ -1,4 +1,4 @@
-// Separate outdoor concept by TC LDT Rwanda. This geometry is not an approved
+// Separate outdoor concept by TC LTD Rwanda. This geometry is not an approved
 // site set-out, is not included in HOPE funding, and is hidden until selected.
 (function (root) {
   'use strict';
@@ -188,7 +188,7 @@
     for(const [key,b]of batches){if(!b.raw.length)continue;const o=api.pushRuntimeMesh('TD-'+key,'landscape',b.color,1,b.raw,false,false);o.v8Material=b.material;o.hidden=true;o.tdOutdoor=true;o.tdPart=b.part;objects.push(o);meshIds.push(o.id);}
     const enabledParts={pitch:true,seating:true,trees:true,garden:true,learning:true};
     function sync(){for(const o of objects)o.hidden=!(visible&&enabledParts[o.tdPart]);api.refresh?.();}
-    installed={title:'TC LDT Rwanda extension idea',author:'TC LDT Rwanda',funding:'HOPE will not finance these additions.',
+    installed={title:'TC LTD Rwanda extension idea',author:'TC LTD Rwanda',funding:'HOPE will not finance these additions.',
       status:'Garden football area and woodland learning stations; indicative locations, not an approved set-out.',
       placementNote:'The 40 x 20 m football area is in the rear garden/open area. The forest has separate learning stations and shade seating. The layout is indicative: confirm surveyed boundaries, safe clearances, ground conditions and access on site.',
       plantingNote:'Four illustrative woodland trees are proposed for removal to make two small growing and learning pockets. All other trees stay. Exact tree selection and growing light need checking on site.',

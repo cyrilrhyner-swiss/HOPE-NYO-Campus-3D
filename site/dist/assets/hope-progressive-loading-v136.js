@@ -27,7 +27,7 @@
  // Keep the logical path for dependencies. Portable editions supply an
  // embedded source URL for each deferred script, including offline re-exports.
  function entries(scope){
-  const nodes=[...doc.querySelectorAll('script[data-hope-src]')];
+  const nodes=[...doc.querySelectorAll('script[data-hope-src]')].filter(node=>!['language','language-es','language-fr'].includes(node.getAttribute('data-hope-group')));
   const quality=node=>node.getAttribute('data-hope-quality')==='full';
   const scenery=node=>node.getAttribute('data-hope-group')==='scenery';
   if(scope==='quality')return nodes.filter(quality);
