@@ -1,0 +1,122 @@
+/* Optional construction playback controls. Final campus geometry stays in the scene adapter. */
+(function installConstructionControls(root) {
+  'use strict';
+  const doc = root.document, engine = root.hopeConstructionTimeline;
+  if (!doc || !engine || root.hopeConstructionControls) return;
+  const listeners = [];
+  let playing = false, speed = 1, raf = 0, lastAdvance = null, destroyed = false, latest = null;
+  const listen = (node, type, handler, options) => { if (node) { node.addEventListener(type, handler, options); listeners.push([node, type, handler, options]); } };
+  const el = id => doc.getElementById(id);
+  const style = doc.createElement('style');
+  style.textContent = `
+  #hopeSunPanel .constructionEntry{border-bottom:1px solid #d7e1d4;padding:0 0 12px;margin:0 0 12px}#hopeSunPanel .constructionEntry button{width:100%;text-align:left;font-size:12px;background:#edf3e9}#hopeSunPanel .constructionEntry button[aria-expanded=true]{background:#17614b;color:#fff}
+  #hopeConstructionPanel{position:fixed;z-index:124;right:14px;top:70px;width:min(338px,calc(100vw - 24px));max-height:calc(100dvh - 84px);overflow:auto;overscroll-behavior:contain;scroll-padding-top:50px;padding:0 14px 14px;border:1px solid #acc8bc;border-radius:14px;background:#f9fcf8;color:#173a32;box-shadow:0 8px 35px #0004;box-sizing:border-box;font:12px/1.4 system-ui}
+  #hopeConstructionPanel[hidden],#hopeConstructionPanel [hidden]{display:none!important}#hopeConstructionPanel .constructionHeader{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:7px;padding:11px 0 8px;background:#f9fcf8}#hopeConstructionPanel h2{font-size:15px;margin:0}#hopeConstructionPanel button,#hopeConstructionPanel select{border:1px solid #a8beb1;border-radius:8px;color:#174c3d;background:#fff;min-height:40px;padding:8px;font:600 12px system-ui;box-sizing:border-box}#hopeConstructionPanel button{cursor:pointer}#hopeConstructionPanel button:disabled{opacity:.45;cursor:default}#hopeConstructionPanel button[aria-pressed=true]{background:#17614b;color:white}#hopeConstructionPanel button:focus-visible,#hopeConstructionPanel select:focus-visible,#hopeConstructionPanel input:focus-visible{outline:3px solid #d2aa61;outline-offset:2px}#hopeConstructionPanel .constructionClose{font-size:18px;min-width:40px}#hopeConstructionPanel .constructionSmall{font-size:10px;color:#52695e;margin:4px 0 10px}#hopeConstructionPanel .constructionPhase{border-left:3px solid #17614b;background:#edf3e9;border-radius:6px;padding:9px;margin:10px 0}#hopeConstructionPanel .constructionPhase strong{display:block;font-size:13px}#hopeConstructionPanel .constructionPhase p{font-size:11px;margin:4px 0 0;color:#52695e}#hopeConstructionPanel .constructionRow{display:flex;gap:6px;margin-top:8px}#hopeConstructionPanel .constructionRow>*{flex:1;min-width:0}#hopeConstructionPanel .constructionLine{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}#hopeConstructionPanel .constructionLine output{font-weight:650;font-size:17px;font-variant-numeric:tabular-nums;color:#17614b}#hopeConstructionPanel input[type=range]{width:100%;height:30px;accent-color:#17614b;touch-action:pan-y;box-sizing:border-box}#hopeConstructionPanel .constructionCheck{display:flex;align-items:center;gap:8px;margin:12px 0 0}#hopeConstructionPanel input[type=checkbox]{width:17px;height:17px;accent-color:#17614b;margin:0}#hopeConstructionPanel .constructionCameras{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:11px}#hopeConstructionPanel .constructionCameras button{font-size:10px;padding:7px 3px}#hopeConstructionPanel #hopeConstructionMessage{font-size:11px;color:#953e25;margin:9px 0 0}
+  @media(max-width:700px){#hopeConstructionPanel{top:auto;bottom:max(8px,env(safe-area-inset-bottom));right:max(8px,env(safe-area-inset-right));width:calc(100vw - 16px - env(safe-area-inset-left) - env(safe-area-inset-right));max-height:66dvh;padding:0 12px 12px}#hopeConstructionPanel button,#hopeConstructionPanel select{min-height:44px}#hopeConstructionPanel input[type=range]{height:34px}#hopeConstructionPanel .constructionHeader{padding-top:8px}}
+  @media(max-height:480px){#hopeConstructionPanel{top:62px;bottom:auto;width:min(338px,45vw);max-height:calc(100dvh - 70px)}}
+  `;
+  doc.head.appendChild(style);
+  const entry = doc.createElement('section'); entry.className = 'constructionEntry';
+  entry.innerHTML = '<button type="button" id="hopeConstructionStart" aria-controls="hopeConstructionPanel" aria-expanded="false">Construction Timeline →</button>';
+  const simulations = el('hopeSunPanel');
+  if (simulations) { const first = simulations.querySelector('h3'); if (first) simulations.insertBefore(entry, first); else simulations.appendChild(entry); }
+  else (el('hopeSimulationTools') || doc.body).appendChild(entry);
+  const panel = doc.createElement('section'); panel.id = 'hopeConstructionPanel'; panel.hidden = true; panel.setAttribute('aria-label', 'Construction Timeline');
+  panel.innerHTML = `<div class="constructionHeader"><h2>Construction Timeline</h2><button type="button" class="constructionClose" id="hopeConstructionClose" aria-label="Close construction timeline">×</button></div>
+  <p class="constructionSmall">Illustrative sequence · target dates<br>21 Dec 2026 – 15 Feb 2027</p>
+  <div class="constructionPhase"><strong id="hopeConstructionPhase"></strong><p id="hopeConstructionDescription"></p></div>
+  <label class="constructionLine" for="hopeConstructionProgress"><span>Sequence</span><output id="hopeConstructionPercent">0 %</output></label><input id="hopeConstructionProgress" type="range" min="0" max="100" step="0.5" value="0" aria-label="Construction sequence progress">
+  <div class="constructionRow"><button type="button" id="hopeConstructionPrevious">← Phase</button><button type="button" id="hopeConstructionNext">Phase →</button></div>
+  <div class="constructionRow"><button type="button" id="hopeConstructionPlay" aria-pressed="false">Play</button><select id="hopeConstructionSpeed" aria-label="Construction playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+  <div class="constructionRow"><button type="button" data-construction-end="0">Before</button><button type="button" data-construction-end="100">Complete</button></div>
+  <label class="constructionCheck"><input type="checkbox" id="hopeConstructionCutaway">Cutaway</label>
+  <div class="constructionCameras" aria-label="Construction camera views"><button type="button" data-construction-camera="aerial">Aerial</button><button type="button" data-construction-camera="front">Front</button><button type="button" data-construction-camera="side">Side</button><button type="button" data-construction-camera="interior">Inside</button></div><p id="hopeConstructionMessage" role="status" hidden></p>`;
+  doc.body.appendChild(panel);
+  function message(text = '') { const node = el('hopeConstructionMessage'); node.textContent = text; node.hidden = !text; }
+  function stopFrames() { if (raf) root.cancelAnimationFrame(raf); raf = 0; lastAdvance = null; playing = false; }
+  function sync(provided) {
+    if (destroyed) return;
+    const s = provided || engine.get(); if (!s) return; latest = s;
+    if (!s.open) stopFrames();
+    panel.hidden = !s.open; el('hopeConstructionStart').setAttribute('aria-expanded', String(!!s.open));
+    el('hopeConstructionProgress').value = Number(s.progress) || 0; el('hopeConstructionPercent').textContent = Math.round(Number(s.progress) || 0) + ' %';
+    el('hopeConstructionPhase').textContent = (Number(s.phaseIndex) + 1) + ' / 9 · ' + (s.phaseName || 'Construction');
+    el('hopeConstructionDescription').textContent = s.phaseDescription || '';
+    el('hopeConstructionDescription').hidden = !s.phaseDescription;
+    el('hopeConstructionCutaway').checked = !!s.cutaway;
+    el('hopeConstructionPrevious').disabled = Number(s.progress) <= 0; el('hopeConstructionNext').disabled = Number(s.progress) >= 100;
+    el('hopeConstructionPlay').textContent = playing ? 'Pause' : 'Play'; el('hopeConstructionPlay').setAttribute('aria-pressed', String(playing)); el('hopeConstructionSpeed').value = String(speed);
+    panel.querySelectorAll('[data-construction-end]').forEach(b => b.setAttribute('aria-pressed', String(Math.abs(Number(b.dataset.constructionEnd) - Number(s.progress)) < .01)));
+    panel.querySelectorAll('[data-construction-camera]').forEach(b => b.setAttribute('aria-pressed', String(s.camera === b.dataset.constructionCamera)));
+  }
+  function perform(method, ...args) {
+    if (destroyed || typeof engine[method] !== 'function') return;
+    message();
+    try { const result = engine[method](...args); sync(); return result; }
+    catch (e) { stopFrames(); sync(); message(e?.message || 'This action could not be completed.'); }
+  }
+  function pause() { stopFrames(); sync(); return get(); }
+  function open() {
+    if (destroyed) return;
+    stopFrames(); root.hopeSunSimulation?.close?.(); root.hopeSimulationToolbar?.close?.();
+    perform('open'); return get();
+  }
+  function close(focus = false) { if (destroyed) return; stopFrames(); perform('close'); if (focus) el('hopeSimulationsButton')?.focus?.(); return get(); }
+  function frame(now) {
+    if (destroyed || !playing || !engine.get().open || doc.hidden) { pause(); return; }
+    raf = root.requestAnimationFrame(frame);
+    if (lastAdvance === null) { lastAdvance = now; return; }
+    if (now - lastAdvance < 250) return;
+    const dt = Math.min(.75, (now - lastAdvance) / 1000); lastAdvance = now;
+    const value = Math.min(100, engine.get().progress + dt * 5 * speed);
+    if (value >= 100) stopFrames();
+    perform('setProgress', value);
+  }
+  function play(value) {
+    if (destroyed || doc.hidden) return get();
+    if (value !== undefined && [0.5, 1, 2].includes(Number(value))) speed = Number(value);
+    if (!engine.get().open) open();
+    if (!engine.get().open) return get();
+    if (engine.get().progress >= 100) perform('setProgress', 0);
+    stopFrames(); playing = true; sync(); raf = root.requestAnimationFrame(frame); return get();
+  }
+  function stepPhase(direction) {
+    pause(); const s = engine.get(), points = (s.phases || []).map(p => Number(p.start)).filter(Number.isFinite);
+    const point = direction > 0 ? points.find(v => v > s.progress + .01) : points.slice().reverse().find(v => v < s.progress - .01);
+    perform('setProgress', point === undefined ? direction > 0 ? 100 : 0 : point);
+  }
+  function get() { return Object.freeze({ ...(engine.get() || {}), playing, speed }); }
+  listen(el('hopeConstructionStart'), 'click', open);
+  listen(el('hopeConstructionClose'), 'click', () => close(true));
+  listen(el('hopeConstructionProgress'), 'input', e => { const value = Number(e.target.value); pause(); perform('setProgress', value); });
+  listen(el('hopeConstructionPrevious'), 'click', () => stepPhase(-1)); listen(el('hopeConstructionNext'), 'click', () => stepPhase(1));
+  listen(el('hopeConstructionPlay'), 'click', () => playing ? pause() : play());
+  listen(el('hopeConstructionSpeed'), 'change', e => { const value = Number(e.target.value); if ([.5, 1, 2].includes(value)) speed = value; sync(); });
+  listen(el('hopeConstructionCutaway'), 'change', e => perform('setCutaway', e.target.checked));
+  listen(panel, 'click', e => { const target = e.target.closest?.('button'); if (!target) return; if (target.dataset.constructionEnd !== undefined) { pause(); perform('setProgress', Number(target.dataset.constructionEnd)); } if (target.dataset.constructionCamera) perform('setCamera', target.dataset.constructionCamera); });
+  listen(panel, 'keydown', e => e.stopPropagation());
+  listen(root, 'keydown', e => { if (e.key === 'Escape' && engine.get().open) { e.preventDefault(); e.stopImmediatePropagation(); close(true); } }, true);
+  listen(doc, 'visibilitychange', () => { if (doc.hidden) pause(); }); listen(root, 'pagehide', () => { stopFrames(); });
+  function leaveForPhoto(event) {
+    const state = engine.get(); if (!state.open) return;
+    close();
+    // Restoring an already-open Photos panel is the requested destination;
+    // its ordinary toggle must not immediately close it again.
+    if (state.priorPhotoOpen) { event.preventDefault(); event.stopImmediatePropagation(); }
+  }
+  function leaveForPanel() {
+    const state = engine.get(); if (!state.open) return;
+    close();
+    // A different panel was requested, so leave any restored Photos view
+    // before its existing observer can dismiss that destination panel.
+    if (state.priorPhotoOpen) el('closeCompare')?.click?.();
+  }
+  for (const id of ['hopeSimulationsButton', 'hopeRainButton', 'hopeLightButton', 'learnPhotos']) listen(el(id), 'click', leaveForPanel, true);
+  for (const id of ['compareTool', 'v8Photos']) listen(el(id), 'click', leaveForPhoto, true);
+  for (const button of doc.querySelectorAll('[data-workspace]')) if (button.dataset.workspace === 'compare') listen(button, 'click', leaveForPhoto, true);
+  const unsubscribe = engine.subscribe?.(sync);
+  root.hopeConstructionControls = Object.freeze({ get, open, close, play, pause, stepPhase,
+    destroy() { if (destroyed) return; close(); unsubscribe?.(); listeners.forEach(args => args[0].removeEventListener(args[1], args[2], args[3])); destroyed = true; entry.remove(); panel.remove(); style.remove(); }
+  });
+  sync();
+})(typeof window !== 'undefined' ? window : globalThis);
