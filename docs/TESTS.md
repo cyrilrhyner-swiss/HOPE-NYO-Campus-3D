@@ -45,7 +45,7 @@ Bestehende Ausfälle werden angezeigt, aber nicht als Fehler gezählt. Besteht e
 | `assertion-differs` | Eine Aussage im Skript trifft auf den heutigen Stand nicht mehr zu. Kann ein veralteter Test oder eine echte Abweichung sein. | **Einzeln prüfen**, bevor man etwas ändert. Nicht automatisch «anpassen». |
 | `needs-hope-decision` | Das Skript prüft eine fachliche Regel, über die HOPE entscheiden muss (heute: Lehrkraft verlässt den Raum zuletzt, `evacuation_order_v123`). | Entscheid von HOPE, danach Test oder Modell angleichen. |
 
-Ein Skript mit längerer Laufzeit trägt in der Liste `timeoutSeconds` (heute: `evacuation_illustration`, ca. 4 Minuten).
+Ein Skript mit längerer Laufzeit trägt in der Liste `timeoutSeconds` (heute: `evacuation_illustration`, ca. 5 Minuten).
 
 Die Kategorie wird beim Schreiben der Liste automatisch aus der Fehlermeldung vorgeschlagen. Sie ist eine **Arbeitshypothese**, kein Befund.
 
