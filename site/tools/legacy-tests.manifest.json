@@ -1,0 +1,823 @@
+{
+  "about": "Classification of the historical tools/test_*.cjs scripts. Written by tools/run-legacy-tests.cjs --update; categories were proposed automatically and need review.",
+  "tests": {
+    "test_a_veranda_photo_repair.cjs": {
+      "expect": "pass"
+    },
+    "test_a1_cpu_wall_depth.cjs": {
+      "expect": "fail",
+      "category": "needs-original-photos",
+      "note": "reported brown patch is opaque green 0.835,0.44"
+    },
+    "test_adaptive_quality_ui.cjs": {
+      "expect": "pass"
+    },
+    "test_adaptive_quality.cjs": {
+      "expect": "pass"
+    },
+    "test_airflow_activity_v121.cjs": {
+      "expect": "pass"
+    },
+    "test_airflow_calibration.cjs": {
+      "expect": "pass"
+    },
+    "test_airflow_co2_v68.cjs": {
+      "expect": "pass"
+    },
+    "test_airflow_continuous_v120.cjs": {
+      "expect": "pass"
+    },
+    "test_airflow_guided_lesson.cjs": {
+      "expect": "pass"
+    },
+    "test_airflow_other_openings.cjs": {
+      "expect": "pass"
+    },
+    "test_airflow_registered_openings.cjs": {
+      "expect": "pass"
+    },
+    "test_airflow_scenarios.cjs": {
+      "expect": "pass"
+    },
+    "test_airflow_speed_v124.cjs": {
+      "expect": "pass"
+    },
+    "test_architecture_v46.cjs": {
+      "expect": "fail",
+      "category": "harness-outdated",
+      "note": "Render core instrumentation installed"
+    },
+    "test_b_plinth_finish.cjs": {
+      "expect": "fail",
+      "category": "needs-original-photos",
+      "note": "dark paint remnants and pale concrete are present"
+    },
+    "test_b_veranda_photo.cjs": {
+      "expect": "pass"
+    },
+    "test_baby_corner_window.cjs": {
+      "expect": "fail",
+      "category": "needs-git-history",
+      "note": "Command failed: git show d3cb2d705b834e972ca3bca126f78cf1796027a9:dist/index.html"
+    },
+    "test_baby_door_frame_pass8.cjs": {
+      "expect": "pass"
+    },
+    "test_block_a_green_facade.cjs": {
+      "expect": "fail",
+      "category": "harness-outdated",
+      "note": "Cannot read properties of undefined (reading 'v9FacadeRegistration')"
+    },
+    "test_block_a_moved_openings.cjs": {
+      "expect": "fail",
+      "category": "needs-git-history",
+      "note": "Command failed: git show dfc3d681284e6041d110f4e70def8594f9e8ee33:dist/index.html"
+    },
+    "test_block_a_skirt.cjs": {
+      "expect": "pass"
+    },
+    "test_boundary_v168.cjs": {
+      "expect": "pass"
+    },
+    "test_campus_intro_frame.cjs": {
+      "expect": "pass"
+    },
+    "test_classroom_finish_repair.cjs": {
+      "expect": "fail",
+      "category": "needs-original-photos",
+      "note": "roof-grid probes cover broad gray underside"
+    },
+    "test_classroom_photo_palette.cjs": {
+      "expect": "pass"
+    },
+    "test_compare_display_photos.cjs": {
+      "expect": "fail",
+      "category": "assertion-differs",
+      "note": "the online mapping matches the generated asset manifest (photo files are not part of the export)"
+    },
+    "test_construction_engine_v65.cjs": {
+      "expect": "pass"
+    },
+    "test_construction_intro_raster.cjs": {
+      "expect": "pass"
+    },
+    "test_construction_intro_scene.cjs": {
+      "expect": "pass"
+    },
+    "test_construction_intro.cjs": {
+      "expect": "pass"
+    },
+    "test_construction_milestones.cjs": {
+      "expect": "pass"
+    },
+    "test_construction_playback_v127.cjs": {
+      "expect": "pass"
+    },
+    "test_construction_ui_v65.cjs": {
+      "expect": "pass"
+    },
+    "test_cpu_depth_materials.cjs": {
+      "expect": "fail",
+      "category": "needs-original-photos",
+      "note": "the sample retains local variation from the source"
+    },
+    "test_cpu_depth_render.cjs": {
+      "expect": "pass"
+    },
+    "test_cpu_fast_diagonal_edges.cjs": {
+      "expect": "pass"
+    },
+    "test_cpu_sky_sampling.cjs": {
+      "expect": "pass"
+    },
+    "test_cpu_visibility_scene_v126.cjs": {
+      "expect": "pass"
+    },
+    "test_cpu_visibility_v126.cjs": {
+      "expect": "pass"
+    },
+    "test_current_geometry_v121.cjs": {
+      "expect": "fail",
+      "category": "harness-outdated",
+      "note": "Cannot read properties of undefined (reading 'state')"
+    },
+    "test_deferred_geometry_buffers.cjs": {
+      "expect": "pass"
+    },
+    "test_display_photos.cjs": {
+      "expect": "fail",
+      "category": "needs-original-photos",
+      "note": "ENOENT: no such file or directory, open '<site>/dist/assets/media/637fad221e0ac2223a1a6b386b7c04695c996ed347e21866d92ece9ac7b3f5dd.png'"
+    },
+    "test_door_roof_repair.cjs": {
+      "expect": "fail",
+      "category": "harness-outdated",
+      "note": "__audit is not defined"
+    },
+    "test_door_vents_v58.cjs": {
+      "expect": "fail",
+      "category": "harness-outdated",
+      "note": "Cannot read properties of undefined (reading 'meshes')"
+    },
+    "test_evacuation_180s.cjs": {
+      "expect": "fail",
+      "category": "harness-outdated",
+      "note": "Cannot read properties of undefined (reading 'view')"
+    },
+    "test_evacuation_auto_compare_scene.cjs": {
+      "expect": "fail",
+      "category": "assertion-differs",
+      "note": "The expression evaluated to a falsy value:"
+    },
+    "test_evacuation_auto_compare.cjs": {
+      "expect": "pass"
+    },
+    "test_evacuation_campus.cjs": {
+      "expect": "fail",
+      "category": "harness-outdated",
+      "note": "Cannot read properties of undefined (reading 'view')"
+    },
+    "test_evacuation_compact_results_v121.cjs": {
+      "expect": "pass"
+    },
+    "test_evacuation_compact_scene_v121.cjs": {
+      "expect": "pass"
+    },
+    "test_evacuation_comparisons.cjs": {
+      "expect": "fail",
+      "category": "harness-outdated",
+      "note": "Cannot read properties of undefined (reading 'length')"
+    },
+    "test_evacuation_corners.cjs": {
+      "expect": "pass"
+    },
+    "test_evacuation_density.cjs": {
+      "expect": "fail",
+      "category": "harness-outdated",
+      "note": "Cannot read properties of undefined (reading 'view')"
+    },
+    "test_evacuation_door_assignment_scene_v124.cjs": {
+      "expect": "pass"
+    },
+    "test_evacuation_door_assignment_v124.cjs": {
+      "expect": "pass"
+    },
+    "test_evacuation_illustration.cjs": {
+      "expect": "pass",
+      "timeoutSeconds": 600,
+      "note": "takes about 4 minutes on two cores"
+    },
+    "test_evacuation_milestones_v129.cjs": {
+      "expect": "pass"
+    },
+    "test_evacuation_occupied.cjs": {
+      "expect": "pass"
+    },
+    "test_evacuation_open_space.cjs": {
+      "expect": "pass"
+    },
+    "test_evacuation_order_v123.cjs": {
+      "expect": "fail",
+      "category": "needs-hope-decision",
+      "note": "all48: teacher crossed before a pupil in room 7. Test requires the teacher to leave last; HOPE has to say whether that rule applies (docs/ANALYSE-TIEFE-2026-12-02.md, S1)."
+    },
+    "test_evacuation_replay_v127.cjs": {
+      "expect": "fail",
+      "category": "assertion-differs",
+      "note": "Expected values to be strictly equal:"
+    },
+    "test_evacuation_setup_scene_v129.cjs": {
+      "expect": "pass"
+    },
+    "test_evacuation_setup_v129.cjs": {
+      "expect": "pass"
+    },
+    "test_evacuation_spacing.cjs": {
+      "expect": "pass"
+    },
+    "test_evacuation_teachers_visual_v123.cjs": {
+      "expect": "pass"
+    },
+    "test_evacuation_v66.cjs": {
+      "expect": "fail",
+      "category": "harness-outdated",
+      "note": "Cannot read properties of undefined (reading 'view')"
+    },
+    "test_export_failures_v73.cjs": {
+      "expect": "fail",
+      "category": "assertion-differs",
+      "note": "The input did not match the regular expression /inventory is incomplete/i. Input:"
+    },
+    "test_fast_exterior_masonry.cjs": {
+      "expect": "fail",
+      "category": "assertion-differs",
+      "note": "Expected \"actual\" not to be strictly deep-equal to:"
+    },
+    "test_fast_navigation_budget.cjs": {
+      "expect": "pass"
+    },
+    "test_fly_v50.cjs": {
+      "expect": "fail",
+      "category": "harness-outdated",
+      "note": "Cannot read properties of undefined (reading 'setNavigationMode')"
+    },
+    "test_furniture_review_v64.cjs": {
+      "expect": "pass"
+    },
+    "test_garden_lettuce.cjs": {
+      "expect": "pass"
+    },
+    "test_garden_path_pass9.cjs": {
+      "expect": "pass"
+    },
+    "test_gate_photo_context_pass9.cjs": {
+      "expect": "pass"
+    },
+    "test_gate_v48.cjs": {
+      "expect": "fail",
+      "category": "harness-outdated",
+      "note": "Render core instrumentation installed"
+    },
+    "test_green_classroom_interiors.cjs": {
+      "expect": "pass"
+    },
+    "test_ground_v169.cjs": {
+      "expect": "pass"
+    },
+    "test_guided_visit_v134.cjs": {
+      "expect": "pass"
+    },
+    "test_intro_life.cjs": {
+      "expect": "pass"
+    },
+    "test_intro_weather.cjs": {
+      "expect": "pass"
+    },
+    "test_kitchen_double_handing_pass10.cjs": {
+      "expect": "fail",
+      "category": "needs-original-photos",
+      "note": "ENOENT: no such file or directory, open '<site>/dist/assets/media/ff79e8ce34519ad0b3c63e74b9874f3d674c17f36cd08a10075ceb0f7622ab05.jpg'"
+    },
+    "test_kitchen_east_window.cjs": {
+      "expect": "pass"
+    },
+    "test_kitchen_middle_support_pass13.cjs": {
+      "expect": "fail",
+      "category": "needs-git-history",
+      "note": "Command failed: git show 07f728a4f770cd4064eba71c5ddaa314afc70d3b"
+    },
+    "test_kitchen_operable_windows.cjs": {
+      "expect": "fail",
+      "category": "needs-original-photos",
+      "note": "the texture contains local wear from the original photograph"
+    },
+    "test_kitchen_rear_vent.cjs": {
+      "expect": "fail",
+      "category": "needs-original-photos",
+      "note": "the original concrete wear survives rectification"
+    },
+    "test_light_focus_v122.cjs": {
+      "expect": "pass"
+    },
+    "test_light_quick_controls_v121.cjs": {
+      "expect": "pass"
+    },
+    "test_light_switch_v56.cjs": {
+      "expect": "fail",
+      "category": "harness-outdated",
+      "note": "Cannot read properties of undefined (reading 'nav')"
+    },
+    "test_lighting_controls_v44.cjs": {
+      "expect": "fail",
+      "category": "harness-outdated",
+      "note": "MutationObserver is not defined"
+    },
+    "test_lighting_design_v120.cjs": {
+      "expect": "pass"
+    },
+    "test_lighting_paths_v45.cjs": {
+      "expect": "fail",
+      "category": "harness-outdated",
+      "note": "Render core instrumentation installed"
+    },
+    "test_lighting_v124.cjs": {
+      "expect": "fail",
+      "category": "assertion-differs",
+      "note": "13 real T01 vent gaps and nine T02 transoms"
+    },
+    "test_living_campus.cjs": {
+      "expect": "pass"
+    },
+    "test_living_fences_v124.cjs": {
+      "expect": "pass"
+    },
+    "test_living_playback_v129.cjs": {
+      "expect": "pass"
+    },
+    "test_living_school_longrun.cjs": {
+      "expect": "fail",
+      "category": "assertion-differs",
+      "note": "small groups continue trips after settling (needs ~2-5 min to reach the assertion)"
+    },
+    "test_living_school_movement.cjs": {
+      "expect": "fail",
+      "category": "assertion-differs",
+      "note": "Expected values to be strictly deep-equal:"
+    },
+    "test_living_school_v67.cjs": {
+      "expect": "fail",
+      "category": "harness-outdated",
+      "note": "Cannot read properties of undefined (reading 'meshes')"
+    },
+    "test_mobile_controls_v45.cjs": {
+      "expect": "pass"
+    },
+    "test_mobile_experience_dom_v119.cjs": {
+      "expect": "pass"
+    },
+    "test_mobile_experience_v119.cjs": {
+      "expect": "fail",
+      "category": "needs-playwright",
+      "note": "Cannot find module '/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'"
+    },
+    "test_mobile_minimized_playback_v126.cjs": {
+      "expect": "pass"
+    },
+    "test_mobile_navigation_dom_v121.cjs": {
+      "expect": "pass"
+    },
+    "test_mobile_playback_v129.cjs": {
+      "expect": "pass"
+    },
+    "test_mobile_polish_v122.cjs": {
+      "expect": "pass"
+    },
+    "test_mobile_replay_v127.cjs": {
+      "expect": "pass"
+    },
+    "test_model_door_targets.cjs": {
+      "expect": "pass"
+    },
+    "test_model_externalization.cjs": {
+      "expect": "pass"
+    },
+    "test_mouse_v49.cjs": {
+      "expect": "fail",
+      "category": "harness-outdated",
+      "note": "Cannot read properties of undefined (reading 'nav')"
+    },
+    "test_north_compass_v64.cjs": {
+      "expect": "fail",
+      "category": "harness-outdated",
+      "note": "Cannot read properties of undefined (reading 'meshes')"
+    },
+    "test_nursery_photo_v56.cjs": {
+      "expect": "pass"
+    },
+    "test_office_lamp_registration_pass13.cjs": {
+      "expect": "fail",
+      "category": "needs-git-history",
+      "note": "Command failed: git show 93fc6b53bbf95f9cad38139240a72d4c91e6a372:dist/index.html"
+    },
+    "test_opening_touch_feedback.cjs": {
+      "expect": "pass"
+    },
+    "test_orbit_click_vs_hold.cjs": {
+      "expect": "fail",
+      "category": "harness-outdated",
+      "note": "Cannot read properties of undefined (reading 'setNavigationMode')"
+    },
+    "test_people_visuals.cjs": {
+      "expect": "fail",
+      "category": "assertion-differs",
+      "note": "fixed bucket count independent of number of people"
+    },
+    "test_performance_texture_budget.cjs": {
+      "expect": "pass"
+    },
+    "test_phone_classroom_modes.cjs": {
+      "expect": "pass"
+    },
+    "test_photo_accuracy.cjs": {
+      "expect": "pass"
+    },
+    "test_photo_angles.cjs": {
+      "expect": "fail",
+      "category": "harness-outdated",
+      "note": "Cannot read properties of undefined (reading 'openCompare')"
+    },
+    "test_photo_camera_fit_ui.cjs": {
+      "expect": "pass"
+    },
+    "test_photo_camera_fit.cjs": {
+      "expect": "pass"
+    },
+    "test_photo_camera_reviewed.cjs": {
+      "expect": "pass"
+    },
+    "test_photo_classification_v120.cjs": {
+      "expect": "fail",
+      "category": "harness-outdated",
+      "note": "maintained and active source are identical: compares a legacy copy with the file the page loads (docs/REVIEW-2026-12-02.md, A1)"
+    },
+    "test_photo_door_evidence_restore.cjs": {
+      "expect": "pass"
+    },
+    "test_photo_door_evidence.cjs": {
+      "expect": "pass"
+    },
+    "test_photo_drafts_v74.cjs": {
+      "expect": "pass"
+    },
+    "test_photo_entrance_fabric.cjs": {
+      "expect": "pass"
+    },
+    "test_photo_entrance_woodland.cjs": {
+      "expect": "pass"
+    },
+    "test_photo_exterior_bands.cjs": {
+      "expect": "pass"
+    },
+    "test_photo_fit_preview.cjs": {
+      "expect": "pass"
+    },
+    "test_photo_gallery_phone.cjs": {
+      "expect": "fail",
+      "category": "needs-original-photos",
+      "note": "each place shows its photographic cover on a phone"
+    },
+    "test_photo_garden_context.cjs": {
+      "expect": "pass"
+    },
+    "test_photo_identity_registration.cjs": {
+      "expect": "pass"
+    },
+    "test_photo_image_handoff.cjs": {
+      "expect": "fail",
+      "category": "assertion-differs",
+      "note": "Expected \"actual\" to be strictly unequal to:"
+    },
+    "test_photo_landscape_soil.cjs": {
+      "expect": "pass"
+    },
+    "test_photo_layout_v124.cjs": {
+      "expect": "pass"
+    },
+    "test_photo_layout_v126.cjs": {
+      "expect": "pass"
+    },
+    "test_photo_middle_class.cjs": {
+      "expect": "pass"
+    },
+    "test_photo_navigation.cjs": {
+      "expect": "pass"
+    },
+    "test_photo_nursery_displays.cjs": {
+      "expect": "fail",
+      "category": "needs-original-photos",
+      "note": "coloured chart lies inside the close reference pixels with the fixed camera"
+    },
+    "test_photo_nursery_furniture.cjs": {
+      "expect": "pass"
+    },
+    "test_photo_office_landings.cjs": {
+      "expect": "pass"
+    },
+    "test_photo_overlay_shortcuts.cjs": {
+      "expect": "fail",
+      "category": "harness-outdated",
+      "note": "Cannot read properties of undefined (reading 'openCompare')"
+    },
+    "test_photo_passage_ground.cjs": {
+      "expect": "pass"
+    },
+    "test_photo_position_review_pass11.cjs": {
+      "expect": "pass"
+    },
+    "test_photo_primary_furniture.cjs": {
+      "expect": "pass"
+    },
+    "test_photo_rain_visibility.cjs": {
+      "expect": "pass"
+    },
+    "test_photo_refinements_integration.cjs": {
+      "expect": "pass"
+    },
+    "test_photo_roof_details.cjs": {
+      "expect": "pass"
+    },
+    "test_photo_room_cables.cjs": {
+      "expect": "pass"
+    },
+    "test_photo_rt02_pass15.cjs": {
+      "expect": "pass"
+    },
+    "test_photo_storage_bands.cjs": {
+      "expect": "pass"
+    },
+    "test_photo_view_undo.cjs": {
+      "expect": "fail",
+      "category": "harness-outdated",
+      "note": "Cannot read properties of undefined (reading 'openCompare')"
+    },
+    "test_photo_views_pass16.cjs": {
+      "expect": "fail",
+      "category": "needs-input",
+      "note": "Expected a pass 16 photo key"
+    },
+    "test_population_scenarios.cjs": {
+      "expect": "fail",
+      "category": "harness-outdated",
+      "note": "Cannot read properties of undefined (reading 'filter'): the harness no longer finds the evacuation agents; check before reading this as a model fault"
+    },
+    "test_portable_export_v71.cjs": {
+      "expect": "fail",
+      "category": "assertion-differs",
+      "note": "stylesheets work offline"
+    },
+    "test_primary_corner_cabinets.cjs": {
+      "expect": "fail",
+      "category": "needs-original-photos",
+      "note": "panel head falls in the photographed P2 window region"
+    },
+    "test_primary3_photo_reveal.cjs": {
+      "expect": "pass"
+    },
+    "test_progressive_loading_v136.cjs": {
+      "expect": "pass"
+    },
+    "test_project_backup_scene.cjs": {
+      "expect": "pass"
+    },
+    "test_project_backup.cjs": {
+      "expect": "pass"
+    },
+    "test_proposal_facade_v172.cjs": {
+      "expect": "pass"
+    },
+    "test_proposal_variants_v33.cjs": {
+      "expect": "fail",
+      "category": "missing-input-file",
+      "note": "ENOENT: no such file or directory, open '<site>/tools/proposal_test_inputs.json'"
+    },
+    "test_pv_grid_sampling.cjs": {
+      "expect": "pass"
+    },
+    "test_rain_camera_timing_v124.cjs": {
+      "expect": "pass"
+    },
+    "test_rain_clock_v45.cjs": {
+      "expect": "pass"
+    },
+    "test_rain_days_inputs_v121.cjs": {
+      "expect": "pass"
+    },
+    "test_rain_days_v121.cjs": {
+      "expect": "pass"
+    },
+    "test_rain_existing_flow.cjs": {
+      "expect": "pass"
+    },
+    "test_rain_framing_v124.cjs": {
+      "expect": "pass"
+    },
+    "test_rain_inputs.cjs": {
+      "expect": "pass"
+    },
+    "test_rain_pipe_removal.cjs": {
+      "expect": "pass"
+    },
+    "test_rain_routes_v124.cjs": {
+      "expect": "pass"
+    },
+    "test_rain_storage.cjs": {
+      "expect": "pass"
+    },
+    "test_rain_storm_readout.cjs": {
+      "expect": "pass"
+    },
+    "test_rain_v44.cjs": {
+      "expect": "pass"
+    },
+    "test_reference_review_pass10.cjs": {
+      "expect": "fail",
+      "category": "needs-original-photos",
+      "note": "ENOENT: no such file or directory, open '<site>/dist/assets/media/b-reference-registered-hires.svg'"
+    },
+    "test_requested_simulation_changes.cjs": {
+      "expect": "fail",
+      "category": "harness-outdated",
+      "note": "Cannot read properties of undefined (reading 'meshes')"
+    },
+    "test_road_detail_v47.cjs": {
+      "expect": "fail",
+      "category": "harness-outdated",
+      "note": "Render core instrumentation installed"
+    },
+    "test_road_fence_v46.cjs": {
+      "expect": "fail",
+      "category": "harness-outdated",
+      "note": "Render core instrumentation installed"
+    },
+    "test_road_v48.cjs": {
+      "expect": "fail",
+      "category": "harness-outdated",
+      "note": "Render core instrumentation installed"
+    },
+    "test_roof_daylight_positions.cjs": {
+      "expect": "pass"
+    },
+    "test_roof_tree_v59.cjs": {
+      "expect": "pass"
+    },
+    "test_round37_woodland.cjs": {
+      "expect": "fail",
+      "category": "assertion-differs",
+      "note": "The expression evaluated to a falsy value:"
+    },
+    "test_rt03_v56.cjs": {
+      "expect": "pass"
+    },
+    "test_scene_bootstrap_v44.cjs": {
+      "expect": "fail",
+      "category": "harness-outdated",
+      "note": "Render core instrumentation installed"
+    },
+    "test_school_tour_geometry.cjs": {
+      "expect": "pass"
+    },
+    "test_school_tour.cjs": {
+      "expect": "pass"
+    },
+    "test_select_navigation_v59.cjs": {
+      "expect": "pass"
+    },
+    "test_share_view.cjs": {
+      "expect": "pass"
+    },
+    "test_simple_viewer_v134.cjs": {
+      "expect": "pass"
+    },
+    "test_simulation_idle_v71.cjs": {
+      "expect": "fail",
+      "category": "assertion-differs",
+      "note": "construction pagehide label"
+    },
+    "test_simulation_integration_v70.cjs": {
+      "expect": "pass"
+    },
+    "test_simulation_keyboard_v72.cjs": {
+      "expect": "fail",
+      "category": "harness-outdated",
+      "note": "Cannot read properties of undefined (reading 'nav')"
+    },
+    "test_simulation_label_drag_v121.cjs": {
+      "expect": "fail",
+      "category": "needs-playwright",
+      "note": "Cannot find module '/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'"
+    },
+    "test_simulation_navigation_v121.cjs": {
+      "expect": "pass"
+    },
+    "test_solar_math_v62.cjs": {
+      "expect": "pass"
+    },
+    "test_storage_partition_v46.cjs": {
+      "expect": "pass"
+    },
+    "test_sun_fallback_v124.cjs": {
+      "expect": "pass"
+    },
+    "test_sun_lighting_handoff_v126.cjs": {
+      "expect": "pass"
+    },
+    "test_sun_render_v62.cjs": {
+      "expect": "pass"
+    },
+    "test_sun_scene_v124.cjs": {
+      "expect": "pass"
+    },
+    "test_sun_simulation_v62.cjs": {
+      "expect": "pass"
+    },
+    "test_sun_suspend_v126.cjs": {
+      "expect": "pass"
+    },
+    "test_support_budget_scope.cjs": {
+      "expect": "pass"
+    },
+    "test_support_labels_v127.cjs": {
+      "expect": "pass"
+    },
+    "test_support_room_walk.cjs": {
+      "expect": "pass"
+    },
+    "test_support_school_v69.cjs": {
+      "expect": "pass"
+    },
+    "test_t01_aperture_pass12.cjs": {
+      "expect": "fail",
+      "category": "needs-original-photos",
+      "note": "ENOENT: no such file or directory, open '<site>/dist/assets/media/fd67477f3f953d50983599bd8977b42df960480dac068f49ee017b40367717ed.jpg'"
+    },
+    "test_t01_photo_context_pass9.cjs": {
+      "expect": "fail",
+      "category": "needs-original-photos",
+      "note": "ENOENT: no such file or directory, open '<site>/dist/assets/media/fd67477f3f953d50983599bd8977b42df960480dac068f49ee017b40367717ed.jpg'"
+    },
+    "test_t02_relocation_v57.cjs": {
+      "expect": "fail",
+      "category": "needs-original-photos",
+      "note": "the ramp gains visible aggregate tones"
+    },
+    "test_tank_profile_quality.cjs": {
+      "expect": "pass"
+    },
+    "test_td_outdoor_export.cjs": {
+      "expect": "pass"
+    },
+    "test_td_outdoor_geometry.cjs": {
+      "expect": "pass"
+    },
+    "test_td_outdoor_session.cjs": {
+      "expect": "pass"
+    },
+    "test_teacher_b_photo_reveal.cjs": {
+      "expect": "pass"
+    },
+    "test_teacher_photo_furniture.cjs": {
+      "expect": "pass"
+    },
+    "test_teacher_photo_repair.cjs": {
+      "expect": "pass"
+    },
+    "test_teacher_upper_finish.cjs": {
+      "expect": "pass"
+    },
+    "test_tree_filters_v55.cjs": {
+      "expect": "pass"
+    },
+    "test_tree_quality_profiles.cjs": {
+      "expect": "pass"
+    },
+    "test_trees_v49.cjs": {
+      "expect": "pass"
+    },
+    "test_veranda_concrete.cjs": {
+      "expect": "fail",
+      "category": "needs-original-photos",
+      "note": "each classroom block uses its own original photograph"
+    },
+    "test_walk_doorways_v56.cjs": {
+      "expect": "pass"
+    },
+    "test_walk_v49.cjs": {
+      "expect": "pass"
+    },
+    "test_west_boundary_v60.cjs": {
+      "expect": "fail",
+      "category": "assertion-differs",
+      "note": "Expected values to be strictly equal:"
+    }
+  }
+}
