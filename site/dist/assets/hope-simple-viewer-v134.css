@@ -123,7 +123,7 @@ body.hope-simple :is(#cadMeasurePanel,#cadCutPanel) :focus-visible {outline:3px 
 
 .hope-header-quality{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;box-sizing:border-box;min-width:102px;padding:3px 8px;border:1px solid #d2ddd3;border-radius:10px;background:#fff}
 .hope-header-quality span{font-size:9px;line-height:10px;color:#587164}
-.hope-header-quality select{display:block;width:100%;min-height:18px;margin:0;padding:0;border:0;color:#235c49;background:transparent;line-height:1.1;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.hope-header-quality select{display:block;width:100%;min-height:24px;margin:0;padding:0;border:0;color:#235c49;background:transparent;line-height:1.1;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
 .hope-header-quality:focus-within{outline:3px solid #b39a55;outline-offset:2px}
 @media(max-width:820px){.hope-header-actions{min-width:0}.hope-header-actions #hopeSimpleReset span{display:none}.hope-header-quality{min-width:88px;padding:2px 5px}.hope-header-quality span{font-size:9px}}
 @media(min-width:701px) and (max-width:880px){.hope-header-inner{gap:8px}.hope-simple-brand{min-width:110px}.hope-projects button{padding:8px}}

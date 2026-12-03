@@ -816,6 +816,7 @@ window.hopeFrenchLabels = Object.freeze({
   "Drag the model to look around.": "Faites glisser le modèle pour regarder autour de vous.",
   "Drag the model to turn. Right-drag to move. Scroll or pinch to zoom. Use the buttons for small position changes.": "Faites glisser la maquette pour la faire pivoter. Maintenez le bouton droit enfoncé pour la déplacer. Zoomez avec la molette ou en pinçant l’écran. Utilisez les boutons pour ajuster finement la position.",
   "Drag to look around": "Faites glisser pour regarder autour de vous",
+  "Drag to look around, and zoom with the wheel or two fingers. In Walk and Fly modes, move with W A S D or the arrow keys. The ? button lists every camera control.": "Faites glisser pour regarder autour de vous et zoomez avec la molette ou en pinçant l’écran. Dans les modes « À pied » et « En vol », déplacez-vous avec W A S D ou les flèches. Le bouton ? liste toutes les commandes de la caméra.",
   "Drag to move in any direction": "Faites glisser pour vous déplacer dans toutes les directions",
   "Drag to move the model across the screen": "Faites glisser pour déplacer la maquette à l’écran",
   "Drag to move · two fingers to move & zoom": "Faites glisser pour déplacer la vue · Déplacez et zoomez avec deux doigts",

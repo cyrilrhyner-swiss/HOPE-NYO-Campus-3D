@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <link rel="icon" type="image/svg+xml" href="assets/hope-icon.svg">
@@ -19,7 +20,7 @@ body.hope-booting #app{visibility:hidden}#hopeStartupStatus{position:fixed;z-ind
 #v58HighQuality{display:block;width:100%;padding:8px 10px;border:1px solid #b9d0be;border-radius:10px;background:#eef5ed;color:#185a42;text-align:left;font:650 11px/1.3 system-ui,sans-serif;cursor:pointer}
 #v58HighQuality:hover{background:#dfeddf}
 #v58HighQuality[aria-pressed="true"]{background:#17614b;border-color:#17614b;color:#fff}
-#v58HighQuality:focus-visible{outline:2px solid #326f53;outline-offset:2px}
+#v58HighQuality:focus-visible{outline:2px solid #326f53;outline-offset:2px}.hope-visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}#view:focus-visible{outline:3px solid #f7d9aa;outline-offset:-3px}
 :root{--ink:#e8f1ed;--muted:#9aafa9;--accent:#ecbf76;--mint:#a5d9ca;--panel:#10292fef;--panel2:#19363be8;--stroke:#ffffff22;--faint:#ffffff10;--shadow:0 16px 55px #0a1a1c52;--sans:Inter,"Segoe UI",Roboto,Arial,sans-serif}
 *{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:var(--sans);background:#d9e5dc;color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased}button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid #f0c481;outline-offset:3px}a{color:var(--mint)}
 #app{height:100%;display:flex;flex-direction:column;overflow:hidden}header{height:74px;min-height:74px;display:flex;align-items:center;padding:0 33px;gap:19px;background:#10282c;color:#fff;position:relative;z-index:30;border-bottom:1px solid #ffffff15;box-shadow:0 8px 20px #0e323127}
@@ -418,7 +419,7 @@ main.v15-photo-frame.v15-compact #photoComparePanel>figure figcaption{font-size:
   <div class="header-right"><button class="icon-btn" id="togglePanels" title="Show or hide controls" aria-label="Show or hide controls">☰</button><span class="header-tag">NOVEMBER 2026</span><button class="icon-btn" id="openSources" title="Original drawings and files">☷   Drawings</button><button class="icon-btn" id="goFullscreen" title="Fullscreen">⛶</button></div>
 </header>
 <main id="main" data-panel="explore">
- <div id="v15PhotoOverlay" hidden aria-hidden="true"><img id="v15OverlayImage" alt=""></div><canvas id="view" role="img" aria-label="Interactive 3D reconstruction of the HOPE / NYO school campus"></canvas>
+ <div id="v15PhotoOverlay" hidden aria-hidden="true"><img id="v15OverlayImage" alt=""></div><canvas id="view" role="application" tabindex="0" aria-describedby="hopeCanvasHint" aria-label="Interactive 3D reconstruction of the HOPE / NYO school campus"></canvas><p id="hopeCanvasHint" class="hope-visually-hidden">Drag to look around, and zoom with the wheel or two fingers. In Walk and Fly modes, move with W A S D or the arrow keys. The ? button lists every camera control.</p>
  <canvas id="cadOverlay" aria-hidden="true"></canvas>
  <div id="label-layer"></div>
  <div class="loading" id="loading"><span></span>Building the campus from CAD geometry…</div>
@@ -5116,7 +5117,7 @@ const verticalButtons=[['freeUp',1],['freeDown',-1]];
 for(const [id,v]of verticalButtons){const b=document.getElementById(id);b.addEventListener('pointerdown',e=>{if(nav.mode!=='fly')return;e.preventDefault();nav.vertical=v;b.setPointerCapture(e.pointerId)});for(const eventName of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(eventName,()=>{if(nav.vertical===v)nav.vertical=0})}
 // After a pointer click, send keyboard navigation to the scene so Space can
 // jump immediately. Keyboard users retain focus on the button itself.
-function focusNavigationAfterPointer(e){if(e.detail>0){canvas.tabIndex=-1;canvas.focus({preventScroll:true})}}
+function focusNavigationAfterPointer(e){if(e.detail>0){canvas.focus({preventScroll:true})}}
 navBar.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',e=>{setNavigationMode(b.dataset.nav);focusNavigationAfterPointer(e)}));
 const quickNavigationButtons=navActions.querySelectorAll('[data-quick-nav]');
 function syncQuickNavigation(){quickNavigationButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.quickNav===nav.mode)));}
@@ -19390,9 +19391,9 @@ window.hopePhotoPlacesBridge = (() => {
 })();
 
 })();</script>
-<script type="application/x-hope-lazy" data-hope-group="language" data-hope-src="assets/hope-de.js?rev=veranda-corner-47"></script>
-<script type="application/x-hope-lazy" data-hope-group="language-es" data-hope-src="assets/hope-es.js?rev=veranda-corner-47"></script>
-<script type="application/x-hope-lazy" data-hope-group="language-fr" data-hope-src="assets/hope-fr.js?rev=veranda-corner-47"></script>
+<script type="application/x-hope-lazy" data-hope-group="language" data-hope-src="assets/hope-de.js?rev=review-1203"></script>
+<script type="application/x-hope-lazy" data-hope-group="language-es" data-hope-src="assets/hope-es.js?rev=review-1203"></script>
+<script type="application/x-hope-lazy" data-hope-group="language-fr" data-hope-src="assets/hope-fr.js?rev=review-1203"></script>
 <script defer src="assets/hope-language.js?rev=text-fit-1"></script>
 <script defer src="assets/hope-sun-shadow-fallback-v124.js?rev=construction-depth-1"></script>
 <script defer src="assets/hope-cpu-visibility-v126.js?rev=construction-region-1"></script>
@@ -19507,7 +19508,7 @@ window.hopePhotoPlacesBridge = (() => {
 <script defer src="assets/hope-guided-visit-v134.js?rev=tc-ltd"></script>
 <link rel="stylesheet" href="assets/hope-visual-clarity-v134.css">
 <script defer src="assets/hope-visual-clarity-v134.js?rev=136-de-en"></script>
-<link rel="stylesheet" href="assets/hope-simple-viewer-v134.css?rev=fullscreen-opening">
+<link rel="stylesheet" href="assets/hope-simple-viewer-v134.css?rev=review-1203">
 <style>
 /* Keep the renderer, its hit targets and the projected campus labels in the
    same rectangle as the unobscured phone scene. Sheets live outside #main. */
