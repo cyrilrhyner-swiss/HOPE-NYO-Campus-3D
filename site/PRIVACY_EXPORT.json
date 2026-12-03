@@ -20,7 +20,8 @@
     "Replaced original photos, compact copies and photo-derived material pixel arrays with export placeholders or constant-color values.",
     "Removed direct private Drive references and access metadata and anonymised private source attributions.",
     "Checked original content signatures, private file IDs, encoded image payloads, credentials and personal contact patterns.",
-    "The file list covers the contents of site/ apart from this manifest."
+    "The file list covers the contents of site/ apart from this manifest.",
+    "Checksums refreshed on 2026-12-03 for review branch claude/review-2026-12-02 (visitor texts, WebGL buffer, favicon, CSP, accessibility, 61 unused module files moved to site/archive/unused-assets, test tooling). Original photos, photo-derived data and CAD geometry were not touched; counts and the geometry checksum above are from the export."
   ],
   "files": [
     {
@@ -32,6 +33,316 @@
       "path": "site/README.md",
       "bytes": 7931,
       "sha256": "621e7eaf4f7b9710cbbc7df379c6775e095d826287ffd584c4e995c81283bbed"
+    },
+    {
+      "path": "site/archive/unused-assets/README.md",
+      "bytes": 994,
+      "sha256": "197898ec497f2ba34c36d2ef08683b70c912e3c1c70416a096d4f88f56a70724"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-airflow-co2-v118.js",
+      "bytes": 37086,
+      "sha256": "4f6f485d11ea3114e773c235e533e58b32a3e6a1011292c2eb4d1ec1289f4472"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-airflow-co2-v119.js",
+      "bytes": 39517,
+      "sha256": "fe010a09fd4de4d7d1a8b67f0ea5fcdcafb79e4990ca8354037878d1167010c6"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-airflow-co2-v120.js",
+      "bytes": 39517,
+      "sha256": "fe010a09fd4de4d7d1a8b67f0ea5fcdcafb79e4990ca8354037878d1167010c6"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-airflow-co2-v121.js",
+      "bytes": 42851,
+      "sha256": "e2388d8fc69b7d81bb3a4f65d19c3d2c3f509620f74a11fb43491e320bdffd38"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-airflow-co2-v124.js",
+      "bytes": 43453,
+      "sha256": "1c5741426ce1a14eb6fdb59994c45385e2f1dac23359ac9f4ccddc0f8c078919"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-building-info-v136.js",
+      "bytes": 6951,
+      "sha256": "a119a1e9165a5dd2a2330dafc6777a1a1339982ef73ab6b5be858b6b1f66f625"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-building-info-v139.js",
+      "bytes": 7066,
+      "sha256": "1f1dbdbbde28a39c72569a06499ba26074b5b7915077902bfc76959ca60cf1da"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-construction-timeline-v119.js",
+      "bytes": 27005,
+      "sha256": "6d1dac372cf2911b13edf8b94b04cb6aa397115a1f6157ff130247618c23dadd"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-construction-timeline-v120.js",
+      "bytes": 27005,
+      "sha256": "6d1dac372cf2911b13edf8b94b04cb6aa397115a1f6157ff130247618c23dadd"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-construction-timeline-v121.js",
+      "bytes": 27005,
+      "sha256": "6d1dac372cf2911b13edf8b94b04cb6aa397115a1f6157ff130247618c23dadd"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-construction-timeline-v127.js",
+      "bytes": 27923,
+      "sha256": "bea09efe44ce9dca36fd9fccc7dcffbc1c59826b7acf7c7de57893d803c250b6"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-cpu-depth.js",
+      "bytes": 8010,
+      "sha256": "1ce3bbbbe8204e391382e8f33b09e8f1932d6ff997b603046ec5162bcb5297b4"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-environment-visuals-v119.js",
+      "bytes": 10182,
+      "sha256": "d2aa0bfabc0cfbbd5f8cf49139d8da368eb313c11f0ad7220d3f1d6cfcb5a73f"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-environment-visuals-v120.js",
+      "bytes": 10743,
+      "sha256": "808b232b417009e8e00db703dc3b93321e00c302f4b901be6698e9e83473603b"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-environment-visuals.js",
+      "bytes": 10743,
+      "sha256": "808b232b417009e8e00db703dc3b93321e00c302f4b901be6698e9e83473603b"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-evacuation-v118.js",
+      "bytes": 58594,
+      "sha256": "c107693bb417f97fcf811e5947371bd645deb4f3b6fb8c06b657fe176da2df75"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-evacuation-v119.js",
+      "bytes": 68439,
+      "sha256": "cd01d37810c83b1991658f1a095020d47cd6eeb5cbeb832559768f72eea20b52"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-evacuation-v120.js",
+      "bytes": 68439,
+      "sha256": "cd01d37810c83b1991658f1a095020d47cd6eeb5cbeb832559768f72eea20b52"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-evacuation-v121.js",
+      "bytes": 72511,
+      "sha256": "3d3f6d2261b28a3088ebe3c234cd9d73652d74439e1a7fd39eb2339ee440c021"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-evacuation-v124.js",
+      "bytes": 78016,
+      "sha256": "98bc264bdfb331073ffe780fa3c77ce71702d38d21f7097fe5a5190289f689f4"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-evacuation-v127.js",
+      "bytes": 78404,
+      "sha256": "5fad7055d058d31f2f02a32a83acaa80138d4493f48283b89b920fffacdcb469"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-light-quick-controls-v121.css",
+      "bytes": 1539,
+      "sha256": "e3d4cc9941c273550dc8b53e9ce32b9d093d900eebf92383e979600663af4386"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-light-quick-controls-v121.js",
+      "bytes": 6468,
+      "sha256": "5e438722eec8c4742c05bc962ecd69f6d74a9c3d0fef38b237e640ff47becfc6"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-light-quick-controls-v122.css",
+      "bytes": 1922,
+      "sha256": "3e456470add0020270971a78651f72a61827012af24b30caa7904bdf5854a013"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-light-quick-controls-v122.js",
+      "bytes": 7765,
+      "sha256": "99c451673351a87275b829fd9a9638fcd929fe31b72c749abe9e6b0f244aa0c5"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-light-quick-controls.css",
+      "bytes": 2406,
+      "sha256": "413e4bb49a55ba53105968e1196e21d4b7e912d70559f2aecbd5dfd89963037d"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-living-school-v119.js",
+      "bytes": 36040,
+      "sha256": "5a049a5aaf24fc08125ee3865fc09e81657410c2c9b51111210b3c0b04712053"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-living-school-v120.js",
+      "bytes": 36040,
+      "sha256": "5a049a5aaf24fc08125ee3865fc09e81657410c2c9b51111210b3c0b04712053"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-living-school-v121.js",
+      "bytes": 36047,
+      "sha256": "051bfc86de1827c2602640d08bac546fa0f2940422954f8ab28db2dde71e7771"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-living-school-v124.js",
+      "bytes": 40097,
+      "sha256": "4a341d364532a9c9f92dbe8b2a7725532f482d3163ee508c903417452fab99eb"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-model-price-labels.css",
+      "bytes": 2004,
+      "sha256": "269d3aa9c72ec718620c956ad69980f3270acca29c5e424c3b728a8a6b19c1dc"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-photo-layout-v124.css",
+      "bytes": 4240,
+      "sha256": "96384992896b127eb5c1c09a593853d6943738914a871753f989c0cb43b307f8"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-photo-layout-v124.js",
+      "bytes": 4057,
+      "sha256": "7b844cb3035d801b9fb03f4c2e88af63d9dbfe4575b88d8fa0efbe3f24f2f6ce"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-photo-layout.css",
+      "bytes": 6913,
+      "sha256": "62c52caa45ded24b81608962e87b256843742c8e8206d87807f7e7791af5a1e9"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-photo-review-v119.css",
+      "bytes": 2760,
+      "sha256": "af2fbdb41d4ce84fa44c4c69e39c5d88ed582b3a66ebe436aff913b34f044110"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-photo-review-v119.js",
+      "bytes": 25951,
+      "sha256": "d456dca55b3cd9f3fa53d8c1a2ef842a10f6d01a8d9a921c58bb06605809f629"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-photo-review-v120.css",
+      "bytes": 2760,
+      "sha256": "af2fbdb41d4ce84fa44c4c69e39c5d88ed582b3a66ebe436aff913b34f044110"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-photo-review-v120.js",
+      "bytes": 25951,
+      "sha256": "d456dca55b3cd9f3fa53d8c1a2ef842a10f6d01a8d9a921c58bb06605809f629"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-project-data-v119.js",
+      "bytes": 6727,
+      "sha256": "621af12ba38062973f085724c99432d1db52c8ef526176cab411778b7f49f8f3"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-project-data-v120.js",
+      "bytes": 6727,
+      "sha256": "621af12ba38062973f085724c99432d1db52c8ef526176cab411778b7f49f8f3"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-share-view-v119.js",
+      "bytes": 11283,
+      "sha256": "9dfb00ed7aee5854757819d6ba6c0681fd12241a8b6e846a07bab3081840869f"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-share-view-v120.js",
+      "bytes": 11472,
+      "sha256": "b219a028caf6174ada83e479ad006a9b4d4ff7fa858976a275ac96f5ff5b451c"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-share-view-v121.js",
+      "bytes": 11896,
+      "sha256": "51acf845cf2802e59476044cf962a873065af235ddccdbce26757ef3989fc950"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-share-view-v122.js",
+      "bytes": 13337,
+      "sha256": "2f5a0058ae2ee2e7e79d9d2567c357c19d02c1e37f0011ec36266a5a039d485e"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-share-view-v124.js",
+      "bytes": 13338,
+      "sha256": "4bbe4f2ed263d7918fa8c83a095b3641e32b0ffae785be97122e79befb9e1937"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-simulation-experience-mobile-v119.css",
+      "bytes": 18046,
+      "sha256": "6e0929bb3dcf8b6c451c6c41724493299d8e9b1222f8111968c52750b4399045"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-simulation-experience-mobile-v119.js",
+      "bytes": 22535,
+      "sha256": "33e8b481f5b4ebd17de687558b752b74ecb1ad43e14b8a493df57822a151436c"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-simulation-experience-mobile-v120.css",
+      "bytes": 18046,
+      "sha256": "6e0929bb3dcf8b6c451c6c41724493299d8e9b1222f8111968c52750b4399045"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-simulation-experience-mobile-v120.js",
+      "bytes": 22535,
+      "sha256": "33e8b481f5b4ebd17de687558b752b74ecb1ad43e14b8a493df57822a151436c"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-simulation-experience-mobile-v121.css",
+      "bytes": 22105,
+      "sha256": "cdfe422fc6605b8554f5653fa800103aac29d2fb13be282bd46a4ca453202b69"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-simulation-experience-mobile-v121.js",
+      "bytes": 25313,
+      "sha256": "a22b79c1e99b7c7c5ec74334881dd79bf1b51a30870267fe6d671f9bec076fd1"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-simulation-experience-mobile-v122.css",
+      "bytes": 26260,
+      "sha256": "9629ca8d4a429738c56a544a3769511aa9558c1be92a3fbc8f4363ac34377be1"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-simulation-experience-mobile-v122.js",
+      "bytes": 26706,
+      "sha256": "efa7c4388fdf92054d7b7becddf0197a4ee079d0bc35041577b0aa0d2c4cb662"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-simulation-experience-mobile-v126.js",
+      "bytes": 28803,
+      "sha256": "49e7362b94d28a7d86d52ec93152028749eda0df377eb634a7c24c5b0a10a652"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-simulation-experience-mobile-v127.js",
+      "bytes": 28900,
+      "sha256": "7e3b8b542f85fe9ea0a511bd9bbbc543b076bf836be1c12944c5aef1c63dae71"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-simulation-experience-mobile.css",
+      "bytes": 12660,
+      "sha256": "8ed758e861e9a2e1bb6769c7e97f8da76c04fd828c8efb83ea3ca5adb7047d8a"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-simulation-experience-mobile.js",
+      "bytes": 16167,
+      "sha256": "cbc02d22a921a04a2b78fd00bb3a9400154fc4261f8b05861c392a2d832a3e4b"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-sun-simulation-v126.js",
+      "bytes": 17281,
+      "sha256": "389d5b56346fd2724a42a2e822237b162b2372e6ce1e1c8f905087638c1d51e9"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-sun-simulation-v139.js",
+      "bytes": 17526,
+      "sha256": "dc1fb4a6bdfaa46fbc5c43920cacbc5c58595d15d844f8b4acbfd087ac56af7a"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-support-school-v119.js",
+      "bytes": 15416,
+      "sha256": "cb8a1f2699f79ed82aeea10f151527e638b73bb1f852b347dbc74a37701803b8"
+    },
+    {
+      "path": "site/archive/unused-assets/hope-support-school-v120.js",
+      "bytes": 15416,
+      "sha256": "cb8a1f2699f79ed82aeea10f151527e638b73bb1f852b347dbc74a37701803b8"
     },
     {
       "path": "site/dist/arbeitsfortschritt.html",
@@ -52,31 +363,6 @@
       "path": "site/dist/assets/hope-adaptive-quality.js",
       "bytes": 6878,
       "sha256": "f3eaeef454edb352fa4742976ed3bb2466e44c47a676250f014860f07a617bf9"
-    },
-    {
-      "path": "site/dist/assets/hope-airflow-co2-v118.js",
-      "bytes": 37086,
-      "sha256": "4f6f485d11ea3114e773c235e533e58b32a3e6a1011292c2eb4d1ec1289f4472"
-    },
-    {
-      "path": "site/dist/assets/hope-airflow-co2-v119.js",
-      "bytes": 39517,
-      "sha256": "fe010a09fd4de4d7d1a8b67f0ea5fcdcafb79e4990ca8354037878d1167010c6"
-    },
-    {
-      "path": "site/dist/assets/hope-airflow-co2-v120.js",
-      "bytes": 39517,
-      "sha256": "fe010a09fd4de4d7d1a8b67f0ea5fcdcafb79e4990ca8354037878d1167010c6"
-    },
-    {
-      "path": "site/dist/assets/hope-airflow-co2-v121.js",
-      "bytes": 42851,
-      "sha256": "e2388d8fc69b7d81bb3a4f65d19c3d2c3f509620f74a11fb43491e320bdffd38"
-    },
-    {
-      "path": "site/dist/assets/hope-airflow-co2-v124.js",
-      "bytes": 43453,
-      "sha256": "1c5741426ce1a14eb6fdb59994c45385e2f1dac23359ac9f4ccddc0f8c078919"
     },
     {
       "path": "site/dist/assets/hope-airflow-co2-v198.js",
@@ -104,16 +390,6 @@
       "sha256": "df078e744e52ff422213d1a36a6a914b8406c32e352515c952e7c50344a9de5a"
     },
     {
-      "path": "site/dist/assets/hope-building-info-v136.js",
-      "bytes": 6951,
-      "sha256": "a119a1e9165a5dd2a2330dafc6777a1a1339982ef73ab6b5be858b6b1f66f625"
-    },
-    {
-      "path": "site/dist/assets/hope-building-info-v139.js",
-      "bytes": 7066,
-      "sha256": "1f1dbdbbde28a39c72569a06499ba26074b5b7915077902bfc76959ca60cf1da"
-    },
-    {
       "path": "site/dist/assets/hope-building-info-v140.js",
       "bytes": 7770,
       "sha256": "402cc825cad67a14be728cc4e20595b77d9b91bb31f4f17093e3e38f1497c66e"
@@ -134,26 +410,6 @@
       "sha256": "359aca60523a40305769cc1147c251b29be34529c7aa2a625a3d58fd8b904814"
     },
     {
-      "path": "site/dist/assets/hope-construction-timeline-v119.js",
-      "bytes": 27005,
-      "sha256": "6d1dac372cf2911b13edf8b94b04cb6aa397115a1f6157ff130247618c23dadd"
-    },
-    {
-      "path": "site/dist/assets/hope-construction-timeline-v120.js",
-      "bytes": 27005,
-      "sha256": "6d1dac372cf2911b13edf8b94b04cb6aa397115a1f6157ff130247618c23dadd"
-    },
-    {
-      "path": "site/dist/assets/hope-construction-timeline-v121.js",
-      "bytes": 27005,
-      "sha256": "6d1dac372cf2911b13edf8b94b04cb6aa397115a1f6157ff130247618c23dadd"
-    },
-    {
-      "path": "site/dist/assets/hope-construction-timeline-v127.js",
-      "bytes": 27923,
-      "sha256": "bea09efe44ce9dca36fd9fccc7dcffbc1c59826b7acf7c7de57893d803c250b6"
-    },
-    {
       "path": "site/dist/assets/hope-construction-timeline-v142.js",
       "bytes": 27928,
       "sha256": "f9eab4969b9077b7482bb248eb1dd24a3d0022db5b64c52a4d1eba312441ebc3"
@@ -169,11 +425,6 @@
       "sha256": "de3beac29f0f49500ec5e3c914c51b760404ef9f8c843dc97c8bfefe6887c390"
     },
     {
-      "path": "site/dist/assets/hope-cpu-depth.js",
-      "bytes": 8010,
-      "sha256": "1ce3bbbbe8204e391382e8f33b09e8f1932d6ff997b603046ec5162bcb5297b4"
-    },
-    {
       "path": "site/dist/assets/hope-cpu-visibility-v126.js",
       "bytes": 6166,
       "sha256": "67d0923cab2f82650993604bddc6c07adab171c9316639bbef140b14a318b916"
@@ -185,23 +436,13 @@
     },
     {
       "path": "site/dist/assets/hope-de.js",
-      "bytes": 389239,
-      "sha256": "ab654d1e0077fb51910199313b4ff8ab06a11a1a26acde51a377bc7c007c00dc"
+      "bytes": 389813,
+      "sha256": "c89aca6c798749feefe6500a9ce9b94b70d4f7f2c2000366d9682770bcb9193f"
     },
     {
       "path": "site/dist/assets/hope-document-catalog-v134.js",
       "bytes": 3962,
       "sha256": "744e2ca5180cf6239471204e6a11e785112367b44b59edc31560581ab49c63a1"
-    },
-    {
-      "path": "site/dist/assets/hope-environment-visuals-v119.js",
-      "bytes": 10182,
-      "sha256": "d2aa0bfabc0cfbbd5f8cf49139d8da368eb313c11f0ad7220d3f1d6cfcb5a73f"
-    },
-    {
-      "path": "site/dist/assets/hope-environment-visuals-v120.js",
-      "bytes": 10743,
-      "sha256": "808b232b417009e8e00db703dc3b93321e00c302f4b901be6698e9e83473603b"
     },
     {
       "path": "site/dist/assets/hope-environment-visuals-v121.js",
@@ -214,49 +455,14 @@
       "sha256": "b81d7c5184eeec785cf0e3546704220959137ca0d62e82fcf3085ca8eee88ae7"
     },
     {
-      "path": "site/dist/assets/hope-environment-visuals.js",
-      "bytes": 10743,
-      "sha256": "808b232b417009e8e00db703dc3b93321e00c302f4b901be6698e9e83473603b"
-    },
-    {
       "path": "site/dist/assets/hope-es.js",
-      "bytes": 402010,
-      "sha256": "ff1d6adc409e35fd1fa195394c8fb3ea7d35346708b5776b97db935c2fd30701"
-    },
-    {
-      "path": "site/dist/assets/hope-evacuation-v118.js",
-      "bytes": 58594,
-      "sha256": "c107693bb417f97fcf811e5947371bd645deb4f3b6fb8c06b657fe176da2df75"
-    },
-    {
-      "path": "site/dist/assets/hope-evacuation-v119.js",
-      "bytes": 68439,
-      "sha256": "cd01d37810c83b1991658f1a095020d47cd6eeb5cbeb832559768f72eea20b52"
-    },
-    {
-      "path": "site/dist/assets/hope-evacuation-v120.js",
-      "bytes": 68439,
-      "sha256": "cd01d37810c83b1991658f1a095020d47cd6eeb5cbeb832559768f72eea20b52"
-    },
-    {
-      "path": "site/dist/assets/hope-evacuation-v121.js",
-      "bytes": 72511,
-      "sha256": "3d3f6d2261b28a3088ebe3c234cd9d73652d74439e1a7fd39eb2339ee440c021"
+      "bytes": 402622,
+      "sha256": "952c146b50028973aaba36a464c92dc78ea538b3801cba7ca8ffe01fd9a9306b"
     },
     {
       "path": "site/dist/assets/hope-evacuation-v123.js",
       "bytes": 77047,
       "sha256": "a6614ac9a6ea3b4b5047c60f4a111f0be41ae3d66a02bd8ee440465bf7bfa854"
-    },
-    {
-      "path": "site/dist/assets/hope-evacuation-v124.js",
-      "bytes": 78016,
-      "sha256": "98bc264bdfb331073ffe780fa3c77ce71702d38d21f7097fe5a5190289f689f4"
-    },
-    {
-      "path": "site/dist/assets/hope-evacuation-v127.js",
-      "bytes": 78404,
-      "sha256": "5fad7055d058d31f2f02a32a83acaa80138d4493f48283b89b920fffacdcb469"
     },
     {
       "path": "site/dist/assets/hope-evacuation-v129.js",
@@ -270,8 +476,8 @@
     },
     {
       "path": "site/dist/assets/hope-fr.js",
-      "bytes": 415252,
-      "sha256": "5868cf6c6f7b1b3497e761143e61ffc1dad1db40cbb2777614c17320988fc00d"
+      "bytes": 415891,
+      "sha256": "9c0fa582c7a88ac8aeed96f2fca4f5d66792db75579d6c2a1e1ee3b1b71a5e53"
     },
     {
       "path": "site/dist/assets/hope-geo-reference.js",
@@ -299,6 +505,11 @@
       "sha256": "2c47d77a5de5efd7dd5519ecb1b693d366169d938012c23eb5fdfa4a7c805ea2"
     },
     {
+      "path": "site/dist/assets/hope-icon.svg",
+      "bytes": 247,
+      "sha256": "bc508f4341d282c562b79bc580ef4e61253b4e29dd99ccb9c18d9485e1a6cad6"
+    },
+    {
       "path": "site/dist/assets/hope-intro-airflow.js",
       "bytes": 1411,
       "sha256": "5085a37a072ea359cbf75008c81956ee85f20bfb1cfda00fede97e0084f795be"
@@ -324,26 +535,6 @@
       "sha256": "fc2c67d07a7884c57ea1fa9c7717d0a2c1d6f04b34b18aa50f21bc93e17fdf03"
     },
     {
-      "path": "site/dist/assets/hope-light-quick-controls-v121.css",
-      "bytes": 1539,
-      "sha256": "e3d4cc9941c273550dc8b53e9ce32b9d093d900eebf92383e979600663af4386"
-    },
-    {
-      "path": "site/dist/assets/hope-light-quick-controls-v121.js",
-      "bytes": 6468,
-      "sha256": "5e438722eec8c4742c05bc962ecd69f6d74a9c3d0fef38b237e640ff47becfc6"
-    },
-    {
-      "path": "site/dist/assets/hope-light-quick-controls-v122.css",
-      "bytes": 1922,
-      "sha256": "3e456470add0020270971a78651f72a61827012af24b30caa7904bdf5854a013"
-    },
-    {
-      "path": "site/dist/assets/hope-light-quick-controls-v122.js",
-      "bytes": 7765,
-      "sha256": "99c451673351a87275b829fd9a9638fcd929fe31b72c749abe9e6b0f244aa0c5"
-    },
-    {
       "path": "site/dist/assets/hope-light-quick-controls-v124.css",
       "bytes": 2406,
       "sha256": "413e4bb49a55ba53105968e1196e21d4b7e912d70559f2aecbd5dfd89963037d"
@@ -354,34 +545,9 @@
       "sha256": "1666237cae27b8906bba747a1a581600ef6395a2b0993601fb3861214d3c76d9"
     },
     {
-      "path": "site/dist/assets/hope-light-quick-controls.css",
-      "bytes": 2406,
-      "sha256": "413e4bb49a55ba53105968e1196e21d4b7e912d70559f2aecbd5dfd89963037d"
-    },
-    {
       "path": "site/dist/assets/hope-light-quick-controls.js",
       "bytes": 8318,
       "sha256": "1666237cae27b8906bba747a1a581600ef6395a2b0993601fb3861214d3c76d9"
-    },
-    {
-      "path": "site/dist/assets/hope-living-school-v119.js",
-      "bytes": 36040,
-      "sha256": "5a049a5aaf24fc08125ee3865fc09e81657410c2c9b51111210b3c0b04712053"
-    },
-    {
-      "path": "site/dist/assets/hope-living-school-v120.js",
-      "bytes": 36040,
-      "sha256": "5a049a5aaf24fc08125ee3865fc09e81657410c2c9b51111210b3c0b04712053"
-    },
-    {
-      "path": "site/dist/assets/hope-living-school-v121.js",
-      "bytes": 36047,
-      "sha256": "051bfc86de1827c2602640d08bac546fa0f2940422954f8ab28db2dde71e7771"
-    },
-    {
-      "path": "site/dist/assets/hope-living-school-v124.js",
-      "bytes": 40097,
-      "sha256": "4a341d364532a9c9f92dbe8b2a7725532f482d3163ee508c903417452fab99eb"
     },
     {
       "path": "site/dist/assets/hope-living-school-v129.js",
@@ -407,11 +573,6 @@
       "path": "site/dist/assets/hope-model-price-labels-v127.js",
       "bytes": 5099,
       "sha256": "cca27bf2cf8b115f18f02c8230c76cbf3611870d2235e5cf0d9bd492a650e1e8"
-    },
-    {
-      "path": "site/dist/assets/hope-model-price-labels.css",
-      "bytes": 2004,
-      "sha256": "269d3aa9c72ec718620c956ad69980f3270acca29c5e424c3b728a8a6b19c1dc"
     },
     {
       "path": "site/dist/assets/hope-model-price-labels.js",
@@ -639,16 +800,6 @@
       "sha256": "f38277f66bd564136ef6cc83ab1c134ed8309a2507c3f3d0b7d861788b46fa00"
     },
     {
-      "path": "site/dist/assets/hope-photo-layout-v124.css",
-      "bytes": 4240,
-      "sha256": "96384992896b127eb5c1c09a593853d6943738914a871753f989c0cb43b307f8"
-    },
-    {
-      "path": "site/dist/assets/hope-photo-layout-v124.js",
-      "bytes": 4057,
-      "sha256": "7b844cb3035d801b9fb03f4c2e88af63d9dbfe4575b88d8fa0efbe3f24f2f6ce"
-    },
-    {
       "path": "site/dist/assets/hope-photo-layout-v126.css",
       "bytes": 8053,
       "sha256": "1ed898443373743ee4b7b67810d6175f7aee257d615c0c77c0ec0e05d31de876"
@@ -657,11 +808,6 @@
       "path": "site/dist/assets/hope-photo-layout-v126.js",
       "bytes": 6730,
       "sha256": "7ec67587fa75334918e59e4e9067d79f294309325ee163ddf4b703d508135499"
-    },
-    {
-      "path": "site/dist/assets/hope-photo-layout.css",
-      "bytes": 6913,
-      "sha256": "62c52caa45ded24b81608962e87b256843742c8e8206d87807f7e7791af5a1e9"
     },
     {
       "path": "site/dist/assets/hope-photo-layout.js",
@@ -732,26 +878,6 @@
       "path": "site/dist/assets/hope-photo-primary3-reveal.js",
       "bytes": 3092,
       "sha256": "181cd5d5d0de65bb5955a16a658e6151c02548d1d6cc1d5828592bd463389080"
-    },
-    {
-      "path": "site/dist/assets/hope-photo-review-v119.css",
-      "bytes": 2760,
-      "sha256": "af2fbdb41d4ce84fa44c4c69e39c5d88ed582b3a66ebe436aff913b34f044110"
-    },
-    {
-      "path": "site/dist/assets/hope-photo-review-v119.js",
-      "bytes": 25951,
-      "sha256": "d456dca55b3cd9f3fa53d8c1a2ef842a10f6d01a8d9a921c58bb06605809f629"
-    },
-    {
-      "path": "site/dist/assets/hope-photo-review-v120.css",
-      "bytes": 2760,
-      "sha256": "af2fbdb41d4ce84fa44c4c69e39c5d88ed582b3a66ebe436aff913b34f044110"
-    },
-    {
-      "path": "site/dist/assets/hope-photo-review-v120.js",
-      "bytes": 25951,
-      "sha256": "d456dca55b3cd9f3fa53d8c1a2ef842a10f6d01a8d9a921c58bb06605809f629"
     },
     {
       "path": "site/dist/assets/hope-photo-review-v121.css",
@@ -869,16 +995,6 @@
       "sha256": "69ae5a20516fbcf898a291f98cc2c611fddabc19c11a031fbf5580cae1b53362"
     },
     {
-      "path": "site/dist/assets/hope-project-data-v119.js",
-      "bytes": 6727,
-      "sha256": "621af12ba38062973f085724c99432d1db52c8ef526176cab411778b7f49f8f3"
-    },
-    {
-      "path": "site/dist/assets/hope-project-data-v120.js",
-      "bytes": 6727,
-      "sha256": "621af12ba38062973f085724c99432d1db52c8ef526176cab411778b7f49f8f3"
-    },
-    {
       "path": "site/dist/assets/hope-project-data-v121.js",
       "bytes": 6719,
       "sha256": "574e9b2a488b728ba1d42f92e337b1fe7287e256e437b01a9f2898afaf7a87d4"
@@ -914,31 +1030,6 @@
       "sha256": "9a0b722308dab15510ca13293a43c90a2d97c768ecca8be17429fc6a824cac1a"
     },
     {
-      "path": "site/dist/assets/hope-share-view-v119.js",
-      "bytes": 11283,
-      "sha256": "9dfb00ed7aee5854757819d6ba6c0681fd12241a8b6e846a07bab3081840869f"
-    },
-    {
-      "path": "site/dist/assets/hope-share-view-v120.js",
-      "bytes": 11472,
-      "sha256": "b219a028caf6174ada83e479ad006a9b4d4ff7fa858976a275ac96f5ff5b451c"
-    },
-    {
-      "path": "site/dist/assets/hope-share-view-v121.js",
-      "bytes": 11896,
-      "sha256": "51acf845cf2802e59476044cf962a873065af235ddccdbce26757ef3989fc950"
-    },
-    {
-      "path": "site/dist/assets/hope-share-view-v122.js",
-      "bytes": 13337,
-      "sha256": "2f5a0058ae2ee2e7e79d9d2567c357c19d02c1e37f0011ec36266a5a039d485e"
-    },
-    {
-      "path": "site/dist/assets/hope-share-view-v124.js",
-      "bytes": 13338,
-      "sha256": "4bbe4f2ed263d7918fa8c83a095b3641e32b0ffae785be97122e79befb9e1937"
-    },
-    {
       "path": "site/dist/assets/hope-share-view-v198.js",
       "bytes": 14369,
       "sha256": "c030b79596d3cea82dedf92d1d7717a90bc3a722d5d604115f79aec387120b3a"
@@ -951,7 +1042,7 @@
     {
       "path": "site/dist/assets/hope-simple-viewer-v134.css",
       "bytes": 23267,
-      "sha256": "39b5c5c8aaf111310acd2b4b92ccb9535d2331e4b5fd4fd39dcc57a5cd6f01e8"
+      "sha256": "38d44744ad55dfae80c118bccc97224b670b1697ae1b06f9b21a461dd4ff5634"
     },
     {
       "path": "site/dist/assets/hope-simple-viewer-v134.js",
@@ -979,74 +1070,14 @@
       "sha256": "bf23f80b676998e29d58d3649f2aeb27d3c5729f50cfcd30371cebf6fe8a5e80"
     },
     {
-      "path": "site/dist/assets/hope-simulation-experience-mobile-v119.css",
-      "bytes": 18046,
-      "sha256": "6e0929bb3dcf8b6c451c6c41724493299d8e9b1222f8111968c52750b4399045"
-    },
-    {
-      "path": "site/dist/assets/hope-simulation-experience-mobile-v119.js",
-      "bytes": 22535,
-      "sha256": "33e8b481f5b4ebd17de687558b752b74ecb1ad43e14b8a493df57822a151436c"
-    },
-    {
-      "path": "site/dist/assets/hope-simulation-experience-mobile-v120.css",
-      "bytes": 18046,
-      "sha256": "6e0929bb3dcf8b6c451c6c41724493299d8e9b1222f8111968c52750b4399045"
-    },
-    {
-      "path": "site/dist/assets/hope-simulation-experience-mobile-v120.js",
-      "bytes": 22535,
-      "sha256": "33e8b481f5b4ebd17de687558b752b74ecb1ad43e14b8a493df57822a151436c"
-    },
-    {
-      "path": "site/dist/assets/hope-simulation-experience-mobile-v121.css",
-      "bytes": 22105,
-      "sha256": "cdfe422fc6605b8554f5653fa800103aac29d2fb13be282bd46a4ca453202b69"
-    },
-    {
-      "path": "site/dist/assets/hope-simulation-experience-mobile-v121.js",
-      "bytes": 25313,
-      "sha256": "a22b79c1e99b7c7c5ec74334881dd79bf1b51a30870267fe6d671f9bec076fd1"
-    },
-    {
-      "path": "site/dist/assets/hope-simulation-experience-mobile-v122.css",
-      "bytes": 26260,
-      "sha256": "9629ca8d4a429738c56a544a3769511aa9558c1be92a3fbc8f4363ac34377be1"
-    },
-    {
-      "path": "site/dist/assets/hope-simulation-experience-mobile-v122.js",
-      "bytes": 26706,
-      "sha256": "efa7c4388fdf92054d7b7becddf0197a4ee079d0bc35041577b0aa0d2c4cb662"
-    },
-    {
       "path": "site/dist/assets/hope-simulation-experience-mobile-v126.css",
       "bytes": 28388,
       "sha256": "c9e18f34f042691a5235018345b1f71efc81c320eb005275c834767dd7794ac0"
     },
     {
-      "path": "site/dist/assets/hope-simulation-experience-mobile-v126.js",
-      "bytes": 28803,
-      "sha256": "49e7362b94d28a7d86d52ec93152028749eda0df377eb634a7c24c5b0a10a652"
-    },
-    {
-      "path": "site/dist/assets/hope-simulation-experience-mobile-v127.js",
-      "bytes": 28900,
-      "sha256": "7e3b8b542f85fe9ea0a511bd9bbbc543b076bf836be1c12944c5aef1c63dae71"
-    },
-    {
       "path": "site/dist/assets/hope-simulation-experience-mobile-v129.js",
       "bytes": 29105,
       "sha256": "e8b4f4d56cc775d87af0737a8aacecf5dd1c8de872944ba72e02e1119a300fe9"
-    },
-    {
-      "path": "site/dist/assets/hope-simulation-experience-mobile.css",
-      "bytes": 12660,
-      "sha256": "8ed758e861e9a2e1bb6769c7e97f8da76c04fd828c8efb83ea3ca5adb7047d8a"
-    },
-    {
-      "path": "site/dist/assets/hope-simulation-experience-mobile.js",
-      "bytes": 16167,
-      "sha256": "cbc02d22a921a04a2b78fd00bb3a9400154fc4261f8b05861c392a2d832a3e4b"
     },
     {
       "path": "site/dist/assets/hope-simulation-sessions.js",
@@ -1084,16 +1115,6 @@
       "sha256": "23d3c420d126fdeb91bc1e7ca2d483919315a9e80325860182a6ac76c4620094"
     },
     {
-      "path": "site/dist/assets/hope-sun-simulation-v126.js",
-      "bytes": 17281,
-      "sha256": "389d5b56346fd2724a42a2e822237b162b2372e6ce1e1c8f905087638c1d51e9"
-    },
-    {
-      "path": "site/dist/assets/hope-sun-simulation-v139.js",
-      "bytes": 17526,
-      "sha256": "dc1fb4a6bdfaa46fbc5c43920cacbc5c58595d15d844f8b4acbfd087ac56af7a"
-    },
-    {
       "path": "site/dist/assets/hope-sun-simulation-v140.js",
       "bytes": 17641,
       "sha256": "de4f236ff3398ee383825b5364509424c612c9c1f85d3233e457d9ba41357195"
@@ -1102,16 +1123,6 @@
       "path": "site/dist/assets/hope-sun-simulation.js",
       "bytes": 17281,
       "sha256": "389d5b56346fd2724a42a2e822237b162b2372e6ce1e1c8f905087638c1d51e9"
-    },
-    {
-      "path": "site/dist/assets/hope-support-school-v119.js",
-      "bytes": 15416,
-      "sha256": "cb8a1f2699f79ed82aeea10f151527e638b73bb1f852b347dbc74a37701803b8"
-    },
-    {
-      "path": "site/dist/assets/hope-support-school-v120.js",
-      "bytes": 15416,
-      "sha256": "cb8a1f2699f79ed82aeea10f151527e638b73bb1f852b347dbc74a37701803b8"
     },
     {
       "path": "site/dist/assets/hope-support-school-v121.js",
@@ -1195,8 +1206,8 @@
     },
     {
       "path": "site/dist/index.html",
-      "bytes": 2067970,
-      "sha256": "78bcf10dd696f7548161943ddaaebfdba8695758912531dab7336a24827e306d"
+      "bytes": 2068659,
+      "sha256": "ebfccafd61a2e3fb24d4c2c65bfbb495b8444801f8b3354831eaa1c817c27914"
     },
     {
       "path": "site/dist/photo-abgleich.html",
@@ -1769,6 +1780,11 @@
       "sha256": "f1af95fcba8efd5d0216337e4700b836cd9516fe958a01cb0c4cf8e4998e5dfc"
     },
     {
+      "path": "site/package.json",
+      "bytes": 365,
+      "sha256": "25d39ce48142efded4b229b800580a16f9fc3d63609e084834ba9302cd4715c4"
+    },
+    {
       "path": "site/tests/building-info-v136.test.cjs",
       "bytes": 6687,
       "sha256": "7d2517c27da1bfc88fc24d1ec07b4e204430f8354dd7442a94229cc93812a3d4"
@@ -1787,6 +1803,11 @@
       "path": "site/tests/photo-page-language.test.cjs",
       "bytes": 7102,
       "sha256": "8dca050af85c7b9d9f6476b91fc8ee90cde88ecd4536ff1c470a43aa41129655"
+    },
+    {
+      "path": "site/tests/review-2026-12-02.test.cjs",
+      "bytes": 5454,
+      "sha256": "0352e7d925a5df0ff46ca94ad48dc0d88fab5b04494929fa075bdee574122321"
     },
     {
       "path": "site/tests/visual-clarity-v134.test.cjs",
@@ -1922,6 +1943,16 @@
       "path": "site/tools/install-rain-days-v121.cjs",
       "bytes": 9890,
       "sha256": "8ff94c0d8e22ff43e927ca9170992cea90151feacb5da782056b39d720930917"
+    },
+    {
+      "path": "site/tools/legacy-tests.manifest.json",
+      "bytes": 24046,
+      "sha256": "c8eb6623972b9c2643527d44035328d6d0ebe7320ffb1c6f5f11843a79f32efa"
+    },
+    {
+      "path": "site/tools/list-unreferenced-assets.cjs",
+      "bytes": 1624,
+      "sha256": "2b0bfb7b5888076368b475f7782445a6d5fb86a25229cfabf98b1c03f47f94bd"
     },
     {
       "path": "site/tools/model-geometry-reader.js",
@@ -2977,6 +3008,11 @@
       "path": "site/tools/rt03_camera_audit.json",
       "bytes": 5588,
       "sha256": "226c5354eb855e6554017dee7e7f40e0e6f94c7cf9ff32e6902799a13c00dd17"
+    },
+    {
+      "path": "site/tools/run-legacy-tests.cjs",
+      "bytes": 8188,
+      "sha256": "a4e1844a7678d0b1abd25d664d41db9717bbefb82cbbb68da16382d8d995e96d"
     },
     {
       "path": "site/tools/t01_angle_api_patch_pass12.js",

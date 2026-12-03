@@ -1,0 +1,8 @@
+ - dist/assets/hope-icon.svg: opaque/visual asset — manual content review required
+ - dist/assets/hope-portable-photos.json: embedded image reference/type
+ - dist/assets/manifest.json: embedded image reference/type
+ - dist/assets/media/privacy-material.svg: opaque/visual asset — manual content review required
+ - dist/assets/media/privacy-photo-omitted.svg: opaque/visual asset — manual content review required
+ - dist/index.html: embedded image reference/type
+ - tools/display-photo-manifest.json: embedded image reference/type
+ - tools/td-outdoor-controller.js: embedded image reference/type

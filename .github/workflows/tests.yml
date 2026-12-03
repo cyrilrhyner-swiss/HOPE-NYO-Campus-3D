@@ -27,7 +27,16 @@ jobs:
         run: node tools/run-legacy-tests.cjs --timeout 300 --json legacy-report.json
 
       - name: Privacy gate for the sanitised export
-        run: python3 scripts/audit_export.py site
+        # audit_export.py always asks for a manual review (it does not recognise .cjs files),
+        # so its exit code is ignored. This step fails when a raster image appears or when a
+        # finding appears that scripts/audit_known_findings.txt does not list. A new vector
+        # image, embedded image data or photo reference therefore needs a person to look at
+        # it and add it to that file on purpose.
+        run: |
+          python3 scripts/audit_export.py site > audit.txt || true
+          if grep -q "raster image" audit.txt; then grep "raster image" audit.txt; echo "A raster image is part of the export."; exit 1; fi
+          grep -v "unrecognised file type" audit.txt | grep "^ - " | LC_ALL=C sort > findings.txt
+          diff scripts/audit_known_findings.txt findings.txt
 
       - name: Keep the script report
         if: always()
