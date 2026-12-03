@@ -44,7 +44,34 @@ The reviewed GitHub exports use placeholders for original school photos and proj
 
 | Date | GitHub export |
 | --- | --- |
-| 2026-12-02 | [V317](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/4b1be91e0204f543c15ca07dfbf633573d0d418d) |
-| 2026-12-01 | [V311](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/372de4474fced787777c71aa6f90fa23d26be09b) |
-| 2026-11-30 | [V309](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/fe0dfde1a426cfab668d09573e8a0cee2b0a4be2) |
-| 2026-11-29 | [V308](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/5df23f847a792f8a077be8ffaa5765b11dc951df) |
+| 2026-12-02 | [V317](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/c30893d0d768e0c88728872470a46b8a09e764a7) |
+| 2026-12-01 | [V311](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/499fecb2455fc4c880d6df6f155b17529e4d6b72) |
+| 2026-11-30 | [V309](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/1a402634c2dd789a14c7109d1e971bd6d096e85b) |
+| 2026-11-29 | [V308](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/263001fe934c11b645c4cb1d22ae44dfac36782e) |
+| 2026-11-28 | [V295](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/591ec3d431b18268d0085c3d2661bacc2371d49a) |
+| 2026-11-27 | [V275](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/604a343f9e874f020d882dda96afcb6f2880ec16) |
+| 2026-11-25 | [V234](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/dfd496131a41eb863e8d84066050894222d70fdc) |
+| 2026-11-24 | [V230](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/605751d18f8f88c1d4d7465f30d086f1ebf5de2a) |
+| 2026-11-23 | [V211](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/c694216f3fb64803cc3848aa2cd51f9bf93c8790) |
+| 2026-11-22 | [V210](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/8dbda10920b0e0e833c63d59ef7a82b171f6bc86) |
+| 2026-11-21 | [V201](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/4ce80a1e66795bf7f84e4fdc4d7ee40c879bf651) |
+| 2026-11-20 | [V198](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/6a3e54911bc923336e806896cdf172a88f1f743a) |
+| 2026-11-19 | [V191](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/b2f9cbb8c2f3f1a8bc4104d897b1af6c7c7689c2) |
+| 2026-11-18 | [V178](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/538d9471b9180601f334b42148561bfda096d565) |
+| 2026-11-17 | [V174](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/c9ab5e49bdb1cd64aec9bfd2d1171a26a21ce4ab) |
+| 2026-11-16 | [source checkpoint](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/56ecc9a79c34e3d5b6b67d76faa2989214a820fd) |
+| 2026-11-13 | [V142](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/defec101506565a5366f425cb098ed9eeab453ea) |
+| 2026-11-12 | [V138](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/18f9309059dad445676d3fba41c57a3cec2f34ed) |
+| 2026-11-11 | [V133](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/49f06a1b310493e934a98c113b937e207bca9d15) |
+| 2026-11-10 | [V125](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/fc8b7d4820fbf59254051f5375af2dc30b46f3c1) |
+| 2026-11-09 | [V122](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/46fbb913df80e4dadbbac407268454919f547bd1) |
+| 2026-11-08 | [V118](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/cd3966456ab12dbd40070219944f7aa851bb0c64) |
+| 2026-11-06 | [V114](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/828997cdab95f5bec5048baf882e96ccffdc6113) |
+| 2026-11-03 | [V113](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/dfb5edf7f7ef906efae3360457d581e2357f82e4) |
+| 2026-11-02 | [V107](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/f59270aa64ebfab8f55e715f720856f5412c3813) |
+| 2026-11-01 | [V89](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/aeb0273df0b7f6d28a6762478a5952ff91516b3e) |
+| 2026-10-31 | [V65](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/c83d115f67ec1651e2fb98ec4df5bf79621534f9) |
+| 2026-10-30 | [V45](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/ac57713d1b7c6c3fe76edc0fe5c68b9d806d34eb) |
+| 2026-10-29 | [V26](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/bfd9fcdaab07ed3fd60edec742a6665b0801898b) |
+| 2026-10-28 | [V9](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/eaea00b030e02a2084572f60004cfc555c76a1ae) |
+| 2026-10-27 | [V1](https://github.com/cyrilrhyner-swiss/HOPE-NYO-Campus-3D/commit/157e880cdff4cf5b29c5cb1ed2334e7d3fb9400c) |
