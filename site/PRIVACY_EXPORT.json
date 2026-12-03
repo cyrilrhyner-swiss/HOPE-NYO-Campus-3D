@@ -1946,8 +1946,8 @@
     },
     {
       "path": "site/tools/legacy-tests.manifest.json",
-      "bytes": 24046,
-      "sha256": "c8eb6623972b9c2643527d44035328d6d0ebe7320ffb1c6f5f11843a79f32efa"
+      "bytes": 24105,
+      "sha256": "4e49c17517acb95bcf2237f447b8a776626dafc1d790ef98c7b784ab71a01290"
     },
     {
       "path": "site/tools/list-unreferenced-assets.cjs",
@@ -3011,8 +3011,8 @@
     },
     {
       "path": "site/tools/run-legacy-tests.cjs",
-      "bytes": 8188,
-      "sha256": "a4e1844a7678d0b1abd25d664d41db9717bbefb82cbbb68da16382d8d995e96d"
+      "bytes": 8567,
+      "sha256": "5147b724bb023799b2f50b5e1742be852c899522e13931055ed4658bc3a3f550"
     },
     {
       "path": "site/tools/t01_angle_api_patch_pass12.js",

@@ -26,7 +26,7 @@ Ergänzt `docs/REVIEW-2026-12-02.md`. Geometrie, Masse und Ingenieurentscheide w
 | Standardqualität | **„Fast“**: Pixelverhältnis max. 1,25, keine Schatten, reduzierte Detailstufe. Schatten und volle Auflösung gibt es nur nach manuellem Wechsel. |
 | Ladeweg (Export) | `index.html` 2,07 MB (0,61 MB gzip), 143 Dateien, zusammen ca. 1,6 MB gzip. 119 Skriptdateien, davon **48 blockierend**, 14 Stylesheets. ~~Alle drei Sprachkataloge laden sofort.~~ **Korrigiert:** Beim Start (Englisch) wird keine Sprachdatei geladen; beim Umschalten kommt genau die gewählte (im Browser geprüft: 94 Anfragen beim Start, danach `hope-de.js` allein). Die Zahl 143 Dateien zählt alle im HTML genannten Dateien, auch die erst bei Bedarf geladenen. Die frühere Angabe „93 Anfragen“ war für den Start richtig. |
 | Codebasis | `index.html` 19 540 Zeilen, Hauptskript 17 974 Zeilen, 982 Funktionsdefinitionen, 82 ungenutzte Asset-Dateien (1,9 MB). |
-| Tests | `npm test`: 27 von 27 bestehen (Stand 3. Dezember). `tools/test_*.cjs`: **157 von 226 bestehen**, 69 scheitern (siehe 2.3). Die erste Zählung (151/75) fiel in einem Lauf an, in dem der Rechner zugleich anderes erledigte; dadurch brachen acht langsame Skripte ab. |
+| Tests | `npm test`: 27 von 27 bestehen (Stand 3. Dezember). `tools/test_*.cjs`: **156 von 226 bestehen sicher**, 1 ist zu langsam, um es zu erzwingen, 69 scheitern (siehe 2.3). Die erste Zählung (151/75) fiel in einem Lauf an, in dem der Rechner zugleich anderes erledigte; dadurch brachen acht langsame Skripte ab. |
 
 ## 2. Befunde
 

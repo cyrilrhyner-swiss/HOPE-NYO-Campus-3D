@@ -17,7 +17,7 @@ Sie prüfen die ausgelieferte Seite (`site/dist`): Sprachumschaltung, Tageslicht
 
 ## 2. Historische Prüfskripte: `site/tools/test_*.cjs`
 
-226 Skripte aus der Entwicklungszeit (Geometrie, Simulationen, Fotos, Evakuierung …). Sie laden den Code in einer simulierten Umgebung und dauern zusammen ca. 15 bis 25 Minuten auf zwei Prozessorkernen. Stand 3. Dezember 2026: **157 bestehen, 69 nicht** (Liste: `site/tools/legacy-tests.manifest.json`).
+226 Skripte aus der Entwicklungszeit (Geometrie, Simulationen, Fotos, Evakuierung …). Sie laden den Code in einer simulierten Umgebung und dauern zusammen ca. 15 bis 25 Minuten auf zwei Prozessorkernen. Stand 3. Dezember 2026: **156 bestehen, 69 nicht, 1 ist zu langsam, um es zu erzwingen** (Liste: `site/tools/legacy-tests.manifest.json`).
 
 ```
 cd site
@@ -45,7 +45,7 @@ Bestehende Ausfälle werden angezeigt, aber nicht als Fehler gezählt. Besteht e
 | `assertion-differs` | Eine Aussage im Skript trifft auf den heutigen Stand nicht mehr zu. Kann ein veralteter Test oder eine echte Abweichung sein. | **Einzeln prüfen**, bevor man etwas ändert. Nicht automatisch «anpassen». |
 | `needs-hope-decision` | Das Skript prüft eine fachliche Regel, über die HOPE entscheiden muss (heute: Lehrkraft verlässt den Raum zuletzt, `evacuation_order_v123`). | Entscheid von HOPE, danach Test oder Modell angleichen. |
 
-Ein Skript mit längerer Laufzeit trägt in der Liste `timeoutSeconds` (heute: `evacuation_illustration`, ca. 5 Minuten).
+Ein Skript, dessen Laufzeit je nach Rechner stark schwankt, steht in der Liste als `expect: "slow"`: Sein Ergebnis wird angezeigt, aber nicht erzwungen (heute: `evacuation_illustration`, ca. 5 Minuten auf zwei Kernen, auf einem GitHub-Rechner über 10). Ein Skript, das bestehen soll und länger als `--timeout` braucht, kann `timeoutSeconds` tragen.
 
 Die Kategorie wird beim Schreiben der Liste automatisch aus der Fehlermeldung vorgeschlagen. Sie ist eine **Arbeitshypothese**, kein Befund.
 

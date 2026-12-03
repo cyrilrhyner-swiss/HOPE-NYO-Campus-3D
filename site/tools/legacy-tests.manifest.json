@@ -203,9 +203,8 @@
       "expect": "pass"
     },
     "test_evacuation_illustration.cjs": {
-      "expect": "pass",
-      "timeoutSeconds": 600,
-      "note": "takes about 5 minutes on two cores"
+      "expect": "slow",
+      "note": "passes after about 5 minutes on two cores but exceeded 10 minutes on a GitHub runner; the result is shown and not enforced"
     },
     "test_evacuation_milestones_v129.cjs": {
       "expect": "pass"

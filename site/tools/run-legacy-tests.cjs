@@ -11,6 +11,7 @@
 //   privacy-sanitised export, outdated harness, ...) are listed but do not fail the run.
 //
 // A manifest entry may carry timeoutSeconds for a script that needs longer than --timeout.
+// expect "slow" marks a script whose duration varies too much between machines to enforce.
 // Usage: node tools/run-legacy-tests.cjs [--jobs N] [--timeout SECONDS] [--only REGEX]
 //                                         [--json FILE] [--update] [--strict]
 //   --update  rewrite the manifest from the current results (keeps notes already written)
@@ -114,7 +115,8 @@ function runOne(workRoot, name, limitMs) {
   await Promise.all(Array.from({length: jobs}, async () => {
     while (next < selected.length) {
       const name = selected[next++];
-      const own = Number((manifest.tests || {})[name]?.timeoutSeconds) || 0;
+      const entry = (manifest.tests || {})[name];
+      const own = entry?.expect === 'pass' ? Number(entry.timeoutSeconds) || 0 : 0;
       const result = await runOne(work, name, Math.max(timeoutMs, own * 1000));
       results.push(result);
       console.log(`${result.status.toUpperCase().padEnd(7)} ${String(result.seconds).padStart(6)} s  ${name}`);
@@ -131,6 +133,8 @@ function runOne(workRoot, name, limitMs) {
   for (const result of results) {
     const expected = known[result.name];
     if (!expected) { problems.push(`${result.name}: not in the manifest (run with --update, then review it)`); continue; }
+    // 'slow' scripts take very different times on different machines; their result is shown but not enforced.
+    if (expected.expect === 'slow') continue;
     if (expected.expect === 'pass' && result.status !== 'pass') problems.push(`${result.name}: expected to pass, now ${result.status}`);
     if (expected.expect !== 'pass' && result.status === 'pass') {
       (strict ? problems : notices).push(`${result.name}: now passes (manifest says ${expected.expect}: ${expected.category})`);
@@ -154,6 +158,7 @@ function runOne(workRoot, name, limitMs) {
     const tests = only ? {...known} : {};
     for (const result of results) {
       const old = known[result.name] || {};
+      if (old.expect === 'slow') { tests[result.name] = old; continue; }
       tests[result.name] = result.status === 'pass'
         ? {expect: 'pass', ...(old.timeoutSeconds ? {timeoutSeconds: old.timeoutSeconds} : {}), ...(old.timeoutSeconds && old.note ? {note: old.note} : {})}
         : {expect: result.status, category: old.category || classify(result.status, result.text), note: old.note || noteFrom(result.text) || undefined};
