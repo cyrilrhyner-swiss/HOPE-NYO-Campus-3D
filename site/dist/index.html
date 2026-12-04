@@ -1773,7 +1773,7 @@ const surfaceDerivatives=gl?.getExtension?.('OES_standard_derivatives');
 const FS=`${surfaceDerivatives?'#extension GL_OES_standard_derivatives : enable\n':''}precision ${fragmentPrecision} float;
 uniform vec4 uColor;uniform vec4 uCut;uniform float uCutOn;uniform float uMaterial;uniform float uDetail;uniform float uHighQuality;
 uniform float uRainFinish;uniform sampler2D uRainShelter;uniform vec3 uEye;uniform vec3 uKeyLight;uniform float uSolarDirect;uniform sampler2D uShadow;uniform float uShadowOn;uniform vec2 uShadowTexel;
-uniform float uClassroomExposure;uniform sampler2D uClassroomLightmap;uniform vec4 uClassroomLightState;uniform float uClassroomSurface;
+uniform float uClassroomExposure;uniform sampler2D uClassroomLightmap;uniform vec4 uClassroomLightState;uniform float uClassroomSurface;uniform float uRooflightUnderside;uniform vec2 uKitchenRearFinish;uniform float uStorageMasonry;
 uniform vec4 uFootprints[8];uniform float uFootprintCount;
 uniform float uSceneDaylight;uniform vec3 uRoomA;uniform vec4 uRoomB;uniform vec3 uRoomNew;uniform vec3 uExtraRooms;uniform vec4 uLampXY;uniform vec3 uLampSettings;uniform float uLampDesign;uniform vec3 uAuxRooms;uniform float uLampMesh;
 uniform float uReferenceSky;uniform float uMeasuredMode;uniform sampler2D uPhotoTex;uniform float uClassroomFinish;uniform float uPhotoUse;uniform float uEarthUse;uniform vec4 uPhotoRect;varying vec3 vPhotoCoord;
@@ -1878,10 +1878,29 @@ void main(){
   gl_FragColor=vec4(foliage.rgb*illumination,uColor.a);return;
  }
  vec3 base=uColor.rgb;float roughness=.88;vec3 photoColor=vec3(1.0);float photoWeight=1.0;
+ // Exterior kitchen rear brick is visibly pale in WA0024; individual tones
+ // are an illustrative approximation, not a record of each actual brick.
+ if(uKitchenRearFinish.x>.5){
+  if(vN.z>.9&&abs(vP.z-uKitchenRearFinish.y)<.003)base=vec3(.7725,.7333,.6627);
+  // The reveal faces of the through-openings are shaded in the reference.
+  else if(abs(vN.z)<.1&&uEye.z>uKitchenRearFinish.y)base=vec3(.35,.34,.31);
+ }
  if(uPhotoUse>.5){vec2 uv=vPhotoCoord.xy/vPhotoCoord.z;if(uv.x<0.0||uv.x>1.0||uv.y<0.0||uv.y>1.0)discard;photoColor=texture2D(uPhotoTex,uv).rgb;vec2 local=(uv-uPhotoRect.xy)/max(uPhotoRect.zw-uPhotoRect.xy,vec2(.00001));float edge=min(min(local.x,1.0-local.x),min(local.y,1.0-local.y));photoWeight=smoothstep(0.0,.055,edge);}
  vec2 wallUV=abs(n.x)>abs(n.z)?vP.zy:vP.xy;
  vec2 wallPixel=abs(n.x)>abs(n.z)?worldPixel.zy:worldPixel.xy;
- if(uMeasuredMode>.5&&((uMeasuredMode>1.5&&uMeasuredMode<2.5)?abs(vN.y)>.65:abs(vN.y)<.65)){
+ if(uStorageMasonry>.5&&vN.x<-.9){
+  // The photograph records light irregular fired bricks and dark mortar; this
+  // procedural approximation preserves the existing wall and avoids the
+  // aliasing of its photo swatch at the fast renderer's small pixel footprint.
+  float row=floor(wallUV.y/.09),bx=wallUV.x+mod(row,2.0)*.115;
+  vec2 cell=vec2(fract(bx/.23)*.23,fract(wallUV.y/.09)*.09);
+  vec2 edges=min(cell,vec2(.23,.09)-cell);
+  float mortar=brickJoint(edges,.002,.010,wallPixel);
+  float tone=hash(vec2(floor(bx/.23),row));
+  vec3 face=vec3(.71,.60,.50)*(.86+.25*tone);
+  float contrast=patternContrast(max(wallPixel.x/.23,wallPixel.y/.09));
+  base=mix(face,vec3(.29,.28,.25),mortar*contrast);roughness=.98;
+ }else if(uMeasuredMode>.5&&((uMeasuredMode>1.5&&uMeasuredMode<2.5)?abs(vN.y)>.65:abs(vN.y)<.65)){
   vec2 uv=wallUV*vec2(uPhotoRect.x,-uPhotoRect.y);
   if(uMeasuredMode>6.5){
    // A single turn registers the worn face of the RT02 plinth to its outlet.
@@ -2324,6 +2343,13 @@ void main(){
  vec3 lit=linearBase*(lighting*pow(roomGain,vec3(2.2))*contact*uSceneDaylight+lampLight)+vec3(spec*uSceneDaylight);
  vec3 outColor=pow(max(lit,vec3(.0001)),vec3(1.0/2.2));
  outColor+=vec3(.0784,.1176,.1529)*classroomSheen*sqrt(clamp(uSceneDaylight,0.0,1.0));
+ // A translucent roof sheet transmits sky light even when the fast profile
+ // disables the more expensive classroom light-map pass. This is a visual
+ // approximation only, not a measured illuminance.
+ if(uRooflightUnderside>.001){
+  vec3 skyGlow=vec3(.97,.95,.89)*sqrt(clamp((uRooflightUnderside-.10)/.90,0.0,1.0));
+  outColor=mix(outColor,max(outColor,skyGlow),.80);
+ }
  // Matte carbon-black polyethylene retains a broad, low-energy reflection
  // of the actual surroundings. The prefiltered capture is local to each tank.
  if(uMaterial>67.5&&uMaterial<68.5){
@@ -2570,7 +2596,7 @@ function v25DrawCpuSky(ctx){
 let program=null,aPos=null,aNorm=null,uVP=null,uColor=null,uCut=null,uCutOn=null,uSolarDirect=null;
 let uRainFinish=null,uRainShelter=null,rainMaskTexture=null,uploadedRainMask=null,lastRainFinish=NaN;
 let uOpeningResponse=null,uFastMasonryBounds=null;
-let uOpeningSky=null,uOpeningWeather=null;let uLightVP=null,uEye=null,uKeyLight=null,uMaterial=null,uDetail=null,uHighQuality=null,uShadow=null,uShadowOn=null,uShadowTexel=null,uFootprints=null,uFootprintCount=null;let uClassroomExposure=null,uClassroomSurface=null,uClassroomLightmap=null,uClassroomLightState=null;let uSceneDaylight=null,uRoomA=null,uRoomB=null,uRoomNew=null,uExtraRooms=null,uLampXY=null,uLampSettings=null,uLampDesign=null,uAuxRooms=null,uLampMesh=null;let uReferenceSky=null,uMeasuredMode=null,aPhotoCoord=null,uPhotoTex=null,uClassroomFinish=null,uPhotoUse=null,uEarthUse=null,uPhotoRect=null;
+let uOpeningSky=null,uOpeningWeather=null;let uLightVP=null,uEye=null,uKeyLight=null,uMaterial=null,uDetail=null,uHighQuality=null,uShadow=null,uShadowOn=null,uShadowTexel=null,uFootprints=null,uFootprintCount=null;let uClassroomExposure=null,uClassroomSurface=null,uClassroomLightmap=null,uClassroomLightState=null,uRooflightUnderside=null,uKitchenRearFinish=null,uStorageMasonry=null;let uSceneDaylight=null,uRoomA=null,uRoomB=null,uRoomNew=null,uExtraRooms=null,uLampXY=null,uLampSettings=null,uLampDesign=null,uAuxRooms=null,uLampMesh=null;let uReferenceSky=null,uMeasuredMode=null,aPhotoCoord=null,uPhotoTex=null,uClassroomFinish=null,uPhotoUse=null,uEarthUse=null,uPhotoRect=null;
 if(gl){
  program=v8Program(VS,FS);gl.useProgram(program);
  aPos=gl.getAttribLocation(program,'aPos');aNorm=gl.getAttribLocation(program,'aNorm');
@@ -2582,6 +2608,9 @@ if(gl){
  uOpeningResponse=gl.getUniformLocation(program,'uOpeningResponse');
  uFastMasonryBounds=gl.getUniformLocation(program,'uFastMasonryBounds');
  uClassroomExposure=gl.getUniformLocation(program,'uClassroomExposure');uClassroomSurface=gl.getUniformLocation(program,'uClassroomSurface');uClassroomLightmap=gl.getUniformLocation(program,'uClassroomLightmap');uClassroomLightState=gl.getUniformLocation(program,'uClassroomLightState');
+ uRooflightUnderside=gl.getUniformLocation(program,'uRooflightUnderside');
+ uKitchenRearFinish=gl.getUniformLocation(program,'uKitchenRearFinish');
+ uStorageMasonry=gl.getUniformLocation(program,'uStorageMasonry');
  uSceneDaylight=gl.getUniformLocation(program,'uSceneDaylight');uRoomA=gl.getUniformLocation(program,'uRoomA');uRoomB=gl.getUniformLocation(program,'uRoomB');uRoomNew=gl.getUniformLocation(program,'uRoomNew');uExtraRooms=gl.getUniformLocation(program,'uExtraRooms');uLampXY=gl.getUniformLocation(program,'uLampXY');uLampSettings=gl.getUniformLocation(program,'uLampSettings');uLampDesign=gl.getUniformLocation(program,'uLampDesign');uAuxRooms=gl.getUniformLocation(program,'uAuxRooms');uLampMesh=gl.getUniformLocation(program,'uLampMesh');
  uShadow=gl.getUniformLocation(program,'uShadow');uShadowOn=gl.getUniformLocation(program,'uShadowOn');uShadowTexel=gl.getUniformLocation(program,'uShadowTexel');uFootprints=gl.getUniformLocation(program,'uFootprints[0]');uFootprintCount=gl.getUniformLocation(program,'uFootprintCount');
 }
@@ -2727,6 +2756,9 @@ function openingReflectionLayers(){return !state.xray&&!section.enabled&&state.r
 function v9PhotoMaterial(o){
  const detailed=renderQuality!=='low';
  gl.uniform1f(uClassroomSurface,detailed?(o.hopeClassroomDaylight||0):0);
+ gl.uniform1f(uRooflightUnderside,renderQuality==='low'&&o.v36DaylightRoof&&o.id.includes('UNDERSIDE')?hopeEffectiveDaylight():0);
+ gl.uniform2f(uKitchenRearFinish,Number.isFinite(o.hopeKitchenRearOuterZ)?1:0,o.hopeKitchenRearOuterZ||0);
+ gl.uniform1f(uStorageMasonry,renderQuality==='low'&&(o.id==='R28-STORAGE-WALL-L'||o.id==='V55-STORAGE-ROOF-WALL-INFILL-LEFT')?1:0);
  gl.uniform1f(uMeasuredMode,0);
  const measured=o.hopeMeasuredSurface;
  if(detailed&&measured&&measured.mode!==4&&v9TexturesEnabled){
@@ -3305,7 +3337,8 @@ function createTreeBuilder(fast){
   const broad=s.type==='broad',levels=broad?[0,.30,.68]:[0,.34,.66,.955],near=v51TreeNear(s);
   const knots=levels.map(t=>trunkPoint(t,s));
   for(let i=1;i<knots.length;i++)tube('bark',knots[i-1],knots[i],s.trunkRadius*(1-levels[i-1]),Math.max(.011,s.trunkRadius*(1-levels[i])),near?6:4);
-  const arms=near?19:14,rotation=rand(index,17)*2*Math.PI;
+  const gardenFine=s.id==='GARDEN-RT03-FORK';
+  const arms=gardenFine?22:(near?19:14),rotation=rand(index,17)*2*Math.PI;
   for(let j=0;j<arms;j++){
    const seed=(index+1)*193+j*43,angle=rotation+j*2.399963+(rand(seed,3)-.5)*.54,t=(j+.45)/arms;
    const frac=(broad?.33:.32)+(broad?.40:.61)*t;
@@ -3327,6 +3360,20 @@ function createTreeBuilder(fast){
     }
     const tone=Math.floor(rand(seed,k+89)*4);
     for(let i=0;i<n;i++)tri('leaf'+(i%4===0?(tone+1)%4:tone),hub,ring[(i+1)%n],ring[i]);
+   }
+   // The photographed tree beside RT03 has many fine leaf clusters. These
+   // representative leaflets stay on the existing boughs; the trunk position,
+   // tree count and crown dimensions are not survey measurements.
+   if(gardenFine){
+    for(let k=0;k<2;k++){
+     const a=angle+(k?1:-1)*(.36+.24*rand(seed,k+171));
+     const origin=add(base,mul(sub(tip,base),.45+.25*k));
+     const dir=[Math.cos(a),.09,Math.sin(a)],side=[-dir[2],0,dir[0]],len=r*1.65;
+     for(let j=0;j<5;j++)for(const sign of[-1,1]){
+      const p=add(origin,mul(dir,len*(.18+j*.15)));
+      leaf('leaf'+(j+k)%4,p,add(mul(dir,.45),mul(side,sign)),len*.32,len*.075,.02,sign*.4);
+     }
+    }
    }
   }
  }
@@ -5481,7 +5528,10 @@ function cpuColor(o,nx,ny,nz,x,y,z,daylightOnly=false){
  const solar=hopeCpuSolar,L=solar?solar.direction:null;
  const light=solar?Math.max(0,nx*L[0]+ny*L[1]+nz*L[2])*solar.direct:Math.max(0,nx*(v24LightingMode==='courtyard'?.42:-.42)+ny*.80+nz*.52),faceShade=solar?.reference===1?.67+.56*Math.min(1,light)+.055*Math.max(0,ny):solar?.reference===-1?.82+.26*Math.min(1,light)+.065*Math.max(0,ny):.67+.28*Math.min(1,light)+.08*Math.max(0,ny),day=Math.pow(solar?solar.daylight:hopeSceneDaylight,.45);
  const s=window.hopeVisualClarity?.cpuShade(o,faceShade,x,y,z,hopeCpuEye)??faceShade;
- const baseCol=v50GrayTree(o)?[.58,.58,.58]:(o.hopePVFinish?hopePVColor(o):o.hopeGroundFinish?.color||o.col),col=window.hopeVisualClarity?.color(o,baseCol,active)||baseCol;
+ const storageOuter=renderQuality==='low'&&v9TexturesEnabled&&nx<-.9&&(o.id==='R28-STORAGE-WALL-L'||o.id==='V55-STORAGE-ROOF-WALL-INFILL-LEFT');
+ const kitchenOuter=Number.isFinite(o.hopeKitchenRearOuterZ)&&nz>.9&&Math.abs(z-o.hopeKitchenRearOuterZ)<.003;
+ const kitchenReveal=Number.isFinite(o.hopeKitchenRearOuterZ)&&Math.abs(nz)<.1&&hopeCpuEye[2]>o.hopeKitchenRearOuterZ;
+ const baseCol=storageOuter?[.71,.60,.50]:kitchenOuter?[.7725,.7333,.6627]:kitchenReveal?[.35,.34,.31]:v50GrayTree(o)?[.58,.58,.58]:(o.hopePVFinish?hopePVColor(o):o.hopeGroundFinish?.color||o.col),col=window.hopeVisualClarity?.color(o,baseCol,active)||baseCol;
  let intensity=null;if(!daylightOnly&&!o.roof&&['existing','proposed','furniture','details'].includes(o.cat)){
   const orient=(nx*(hopeCpuEye[0]-x)+ny*(hopeCpuEye[1]-y)+nz*(hopeCpuEye[2]-z))>=0?1:-1;
   const proposalArea=x>=25.9&&x<=47.05&&z>=1.35&&z<=10.32;
@@ -5499,6 +5549,12 @@ function cpuColor(o,nx,ny,nz,x,y,z,daylightOnly=false){
  }
  if(power>0){const blend=(.18+.58*(1-(solar?solar.daylight:hopeSceneDaylight)))*Math.min(1,power),glow=[255,201,117];for(let i=0;i<3;i++)rgb[i]=rgb[i]*(1-blend)+glow[i]*blend;}
  if(hopeCpuShadow&&!window.HopeCpuDepth&&!o.hopeFixture){const shade=hopeCpuShadow.sample(x,y,z);for(let i=0;i<3;i++)rgb[i]*=shade;}
+ // Approximate daylight passing through the existing translucent strips.
+ // Keep artificial lamp contributions and ordinary roof surfaces intact.
+ if(renderQuality==='low'&&o.v36DaylightRoof&&o.id.includes('UNDERSIDE')){
+  const day=Math.sqrt(Math.max(0,Math.min(1,((hopeCpuSolar?.daylight??hopeSceneDaylight)-.10)/.90)));
+  [247,242,227].forEach((c,i)=>{rgb[i]=Math.max(rgb[i],.2*rgb[i]+.8*c*day)});
+ }
  return 'rgb('+rgb.map(Math.round).join(',')+')';
 }
 

@@ -1,6 +1,6 @@
 # HOPE – NYO Campus 3D
 
-Private source-control repository for the interactive campus model of Help Organization Pro Education (HOPE) and its partner school in Ngarama, Gatsibo District, Rwanda.
+Public, privacy-reviewed source-control repository for the interactive campus model of Help Organization Pro Education (HOPE) and its partner school in Ngarama, Gatsibo District, Rwanda.
 
 **Live model:** https://hope-nyo-campus-3d.cyrilrhyner.chatgpt.site/
 
@@ -10,12 +10,12 @@ Private source-control repository for the interactive campus model of Help Organ
 - HOPE covers administrative costs privately, so 100% of donations support project work.
 
 ## Status
-The `site/` folder contains the reviewed GitHub export of **Site version 308**, published on 29 November 2026. Its source commit is `602e1ee1ba6a76a0cb4ab203e5d30dcc2f870083`. The export includes the interactive campus model, simulations and language files. The original photos and project PDFs are kept separately. See the [V308 import record](docs/IMPORT_V308.md) for the scope and checks.
+The `site/` folder is based on the reviewed export of **Site version 308**, published on 29 November 2026, with selected rendering improvements from versions 318–321 backported on 4 December. It is not a complete mirror of the live Site, which is version 321 at the time of this update. The V308 source commit is `602e1ee1ba6a76a0cb4ab203e5d30dcc2f870083`. Original photos and project PDFs remain separate. See the [V308 import record](docs/IMPORT_V308.md) and [backport record](docs/BACKPORT_2026-12-04.md) for scope and checks.
 
 Run `python3 -m http.server 8000 --directory site/dist` from this repository and open `http://localhost:8000` in a browser.
 
 ## Structure
-- `site/` — V308 HTML, CSS, JavaScript, model data, source tools, tests and export placeholders.
+- `site/` — V308-based HTML, CSS, JavaScript, model data, source tools, tests and export placeholders, with selected later rendering changes.
 - `docs/` — engineering notes, simulation assumptions and reviewed technical decisions.
 - `site/PRIVACY_EXPORT.json` — source provenance, exclusions and SHA-256 checksums.
 - `CHANGELOG.md` — recorded releases and validated improvements.

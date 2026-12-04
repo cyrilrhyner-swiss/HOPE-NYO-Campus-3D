@@ -165,8 +165,8 @@
     },
     {
       "path": "site/dist/assets/hope-cpu-depth-v124.js",
-      "bytes": 34312,
-      "sha256": "de3beac29f0f49500ec5e3c914c51b760404ef9f8c843dc97c8bfefe6887c390"
+      "bytes": 34579,
+      "sha256": "f545ff3725d5321a0626d80b497059e7e7fcaf7eac173c87710867fbf4f1af16"
     },
     {
       "path": "site/dist/assets/hope-cpu-depth.js",
@@ -470,8 +470,8 @@
     },
     {
       "path": "site/dist/assets/hope-photo-building-details.js",
-      "bytes": 6867,
-      "sha256": "c90fe600e7f02a3178beb44367226b318604e017fac156d36a43ea5e4330e88e"
+      "bytes": 7137,
+      "sha256": "fc4cf9e2fbb7450f7c02e8fec7c696cc2efe1d1dc086fb7d9e1d785767f543f1"
     },
     {
       "path": "site/dist/assets/hope-photo-camera-fit-ui.js",
@@ -1195,8 +1195,8 @@
     },
     {
       "path": "site/dist/index.html",
-      "bytes": 2067970,
-      "sha256": "78bcf10dd696f7548161943ddaaebfdba8695758912531dab7336a24827e306d"
+      "bytes": 2071837,
+      "sha256": "be71ab9943989381d397e97302f6eedf0b13d481bb19384d18952c97e75cdb80"
     },
     {
       "path": "site/dist/photo-abgleich.html",
@@ -1295,13 +1295,13 @@
     },
     {
       "path": "site/docs/HOPE-3D-Arbeitspakete.json",
-      "bytes": 9774,
-      "sha256": "a438485ab46336a927b6d4429a7b3a5bb0d1b601410c377a96059b13f62069a6"
+      "bytes": 10025,
+      "sha256": "b313aafa1c9681d00a09ef3cf80a600b780ab193ea68b73477dd9993f78164e9"
     },
     {
       "path": "site/docs/HOPE-3D-Arbeitsplan.md",
-      "bytes": 44944,
-      "sha256": "c9a31800d5b1fdf5b0d1b01946fabe4eca41e98b4cd653722a9ea6769eaf39c7"
+      "bytes": 45802,
+      "sha256": "a0f4b3cfb804b43004a4a312b5014f9ae719150262e07c7603ba4a3fc099324c"
     },
     {
       "path": "site/docs/IMPROVEMENTS-V119.md",
@@ -4152,6 +4152,14 @@
       "path": "site/tools/v33_metadata_identity_test.json",
       "bytes": 85,
       "sha256": "f21c5b64b1fbf4c9a1671e0ffbc4bfb9fe3a7263fc7152487d9de8c3b8806429"
+    }
+  ],
+  "post_export_backports": [
+    {
+      "date": "2026-12-04",
+      "live_site_version": 321,
+      "live_site_commit": "5148c094b5bb630cfab12c068fe90ad1a405440d",
+      "scope": "Selected rendering changes only; source baseline remains version 308; original media and private references remain excluded."
     }
   ]
 }

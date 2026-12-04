@@ -39,6 +39,8 @@ Die Zahlen beziehen sich auf die letzte visuelle Prüfung. Durch die Kameraimpor
 
 ## Fortschrittsprotokoll
 
+**GitHub-Rückport · 04.12.2026:** Die datenschutzbereinigte Version-308-Basis erhielt ausgewählte Darstellungsänderungen aus der Live-Site 318–321 für Dachlicht, Küchenwand, Gartenbaum und Lagerwand. Die Veröffentlichung auf GitHub ist kein vollständiger Abgleich mit Site 321; Originalfotos und Fotopixel bleiben ausgeschlossen. Die 18 Repositorytests sowie Prüfungen für Dach- und Lagergeometrie, Bäume, Canvas und Regenwasser bestanden. Zwei fototexturabhängige Tests scheitern auch auf dem unveränderten bereinigten Ausgangsstand. 18 von 18 Modellpaketen bleiben abgeschlossen; das vorhandene Fotoleger zählt 65 bestätigte, 10 vorläufige und 3 ungeklärte Ansichten von 78. Als Nächstes weitere Änderungen anhand einer datenschutzgeprüften Exportmethode übertragen und WA0021 mit einer zusätzlichen unverdeckten Referenz prüfen.
+
 | Runde | Fokus | Erledigt und geprüft | Offen und als Nächstes |
 | --- | --- | --- | --- |
 | Ausgangslage · Version 255 | Block B, Eingang | Betonoberfläche am Vorplatz, auf der Rampe und den Trittflächen anhand von WA0067 angepasst. | Der Vergleich bleibt vorläufig. Dachkante, Gebäudeecke und RT01 passen im Bild noch nicht gemeinsam. |

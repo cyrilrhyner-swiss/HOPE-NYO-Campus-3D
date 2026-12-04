@@ -131,13 +131,13 @@ function fastClay(f,frame,dx,dy){
  return {u,v,periodU:s.period[0],periodV:-s.period[1],tw:64>>level,th:32>>level,data:fastClayLevels(s)[level],grid:true,mirror:true,rgb:true};
 }
 
-function surface(f,options,w,h,materials){
- if(f[7].hopeMeasuredSurface){const measured=root.HopeMeasuredMaterials?.cpu(f,options,w,h);if(measured)return measured;}
+function surface(f,options,w,h,materials,storageBrick=false){
+ if(!storageBrick&&f[7].hopeMeasuredSurface){const measured=root.HopeMeasuredMaterials?.cpu(f,options,w,h);if(measured)return measured;}
  if(f[7].hopeCanopy)return root.HopeCampusCanopies?.cpuSurface(f,options,w,h)||null;
  if(f[7].hopeGroundFinish)return root.HopeGroundFinishes?.cpuSurface(f,options,w,h)||null;
  if(f[7].hopeRoomFinish && options?.materialTextures!==false)return root.HopeRoomSurfaces?.cpu(f,options,w,h)||null;
  if(!options?.inverseVP||!options.material)return null;
- const o=f[7];let m=materials.get(o);if(m===undefined){m=options.material(o);materials.set(o,m);}
+ const o=f[7];let m=materials.get(o);if(m===undefined){m=options.material(o);materials.set(o,m);}if(storageBrick)m=17;
  if(o.hopeExteriorFinish){const finish=root.HopeClassroomExteriorFinishes?.cpuSurface(f,options,w,h);if(finish)return finish;}
  const brick=[1,11,17,20].includes(m)&&Math.abs(f[9])<.65,metal=[3,15].includes(m)||(m===2&&o.roof&&/soffit|underside/i.test(o.id));
  const chalk=m===33&&Math.abs(f[10])>.95;
@@ -349,7 +349,8 @@ function render(ctx,w,h,sw,sh,faces,alpha,color,options){
   const d0=1/f[15],d1=1/f[16],d2=1/f[17],inv=1/det,du=(y1-y2)*inv,dv=(y2-y0)*inv;
   const invDepthDx=(d0-d2)*du+(d1-d2)*dv,invDepthDy=((d0-d2)*(x2-x1)+(d1-d2)*(x0-x2))*inv;
   const mesh=f[7],rainGround=exposedGround&&Math.abs(f[9])>.58&&(mesh.hopeGroundFinish||mesh.cat==='terrain'&&/^site-P_(?:CAMPUS|GRASS|FOREST)$/i.test(mesh.id));
-  const finish=fast&&f[7].hopeFastClay&&Math.abs(det)>1.5?fastClay(f,fast,invDepthDx,invDepthDy):detailedFinish;
+  const storageBrick=options?.fast&&options.materialTextures!==false&&f[8]<-.9&&(mesh.id==='R28-STORAGE-WALL-L'||mesh.id==='V55-STORAGE-ROOF-WALL-INFILL-LEFT');
+  const finish=storageBrick?surface(f,options,w,h,materials,true):fast&&f[7].hopeFastClay&&Math.abs(det)>1.5?fastClay(f,fast,invDepthDx,invDepthDy):detailedFinish;
   if(options?.fast&&!finish&&writeDepth&&pixels&&!shadow&&right-left>=24&&bottom-top>=8){
    fastSolidTriangle(f,left,right,top,bottom,du,dv,inv,invDepthDx,rainGround);
    return;

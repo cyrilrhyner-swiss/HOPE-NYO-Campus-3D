@@ -2,6 +2,7 @@
   "version": 308,
   "round": 47,
   "next": "Als Nächstes Höhe und Überstand der unteren blauen Vordachkante von Block A im Hofbild und im Foto vom Durchgang zum Lager vergleichen.",
+  "githubBackport": {"date": "2026-12-04", "liveVersion": 321, "liveCommit": "5148c094b5bb630cfab12c068fe90ad1a405440d", "scope": "Ausgewählte Darstellungsverbesserungen auf der bereinigten Version-308-Basis; kein vollständiger Versionsabgleich."},
   "latestPhoto": {"key": "oct26_a_corner", "label": "Die Verandaecke von Block A mit der Oktoberaufnahme vergleichen"},
   "survey": [
     {

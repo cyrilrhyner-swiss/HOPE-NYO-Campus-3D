@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-04 — Selected rendering improvements
+
+- Backported the existing rooflight, kitchen-wall, garden-tree and storage-wall rendering improvements from Site versions 318–321 to the privacy-reviewed V308 baseline.
+- Preserved photo placeholders and neutralised photo-derived material samples. This is a partial backport, not a complete version-321 export; see the [backport record](docs/BACKPORT_2026-12-04.md).
+
 ## 2026-11-30 — V308 campus model export
 
 - Updated the GitHub model under `site/` from V83 to V308. The published source commit is `602e1ee1ba6a76a0cb4ab203e5d30dcc2f870083`.

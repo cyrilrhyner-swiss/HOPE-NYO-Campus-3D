@@ -71,6 +71,10 @@
     const wall=api.pushRuntimeMesh('HOPE-PHOTO-KITCHEN-REAR-VENTED-WALL',rear.cat,color,rear.alpha,raw,!!rear.roof,false);
     wall.v8Material=rear.v8Material;
     wall.hopePhotoBuildingDetail=true;wall.hopePhotoRearVent=true;
+    // WA0024 shows the outer face as pale, weathered brick with grey joints.
+    // Keep the wall object and its inside finish intact; this identifies only
+    // its photographed outer plane for a renderer-side colour approximation.
+    wall.hopeKitchenRearOuterZ=z1;
     // The same photograph shows a mint band immediately above the vents.
     // Continue the existing side-band height around this rear elevation.
     const band=api.pushRuntimeMesh('HOPE-PHOTO-KITCHEN-REAR-MINT-BAND',rear.cat,'#96c8a8',1,
