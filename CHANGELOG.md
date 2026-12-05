@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-05 — RT02 pipe finish
+
+- Backported the verified darker finish for the existing RT02 collector connection from Site version 322. Pipe geometry, routes and the lighter gutter connection remain unchanged.
+- The colour is a visual approximation. The privacy-reviewed V308-based repository remains a partial backport, not a full export of the live site. See [the backport record](docs/BACKPORT_2026-12-05.md).
+
 ## 2026-12-04 — Selected rendering improvements
 
 - Backported the existing rooflight, kitchen-wall, garden-tree and storage-wall rendering improvements from Site versions 318–321 to the privacy-reviewed V308 baseline.

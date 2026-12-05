@@ -106,7 +106,7 @@
   // outlet centre; do not infer it from an axis-aligned tube bounding box.
   for(let j=0;j<14;j++)for(let k=0;k<3;k++)mainStart[k]+=originalMain.raw[j*36+k]/14;
   const routes=[['V17-RT02-MAIN-ROOF-COLLECTOR',[mainStart,[mainStart[0],3.20,8.58],junction],.063,.08],['V46-RT02-COLLECTOR-CONNECTION',[junction,[...route.support],[...route.bridge]],.063,.01],['V52-RT02-VERANDA-GUTTER-ELBOW',drop,.067,.035]];
-  for(const [id,points,r,bend] of routes){const old=source[id],next=mesh('HOPE-PHOTO-A-VERANDA-'+id,api.v17TubeRaw(rounded(points,bend),r,14),color(old),!!old.roof,old.cat,old.v8Material,old);next.v17Rainwater=true;next.v17Tank='RT02';retire(old);drainage.push({source:id,id:next.id,points,radius:r});}
+  for(const [id,points,r,bend] of routes){const old=source[id],next=mesh('HOPE-PHOTO-A-VERANDA-'+id,api.v17TubeRaw(rounded(points,bend),r,14),id==='V46-RT02-COLLECTOR-CONNECTION'?'#555954':color(old),!!old.roof,old.cat,old.v8Material,old);next.v17Rainwater=true;next.v17Tank='RT02';retire(old);drainage.push({source:id,id:next.id,points,radius:r});}
   initialized=true;root.hopePhotoAVerandaRepair={made,retired,frames,rails,drainage,canopy:{oldOuter,outer,inner,postX,overhang:.28,scale,soffit:profile,slabTop},junction,support:[...route.support],bridge:[...route.bridge],sources:['p_0520_0055','oct26_a_overview','oct26_a_oblique','oct26_a_corner','oct26_passage','oct26_office_tank'],status:'Seven visible posts carry the canopy. Intermediate spacing, steel sections, sheet profile and the 0.28 m overhang are visual estimates.'};
   api.refresh?.();return root.hopePhotoAVerandaRepair;
  }
