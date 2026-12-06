@@ -1,5 +1,10 @@
 /* Spanish display text for the campus, tours, photo references and simulations. */
 window.hopeSpanishLabels = Object.freeze({
+  "Overflow now (L/h)": "Rebose actual (L/h)",
+  "Daily water balance across all tanks": "Balance diario de todos los depósitos",
+  "Rain (mm)": "Lluvia (mm)",
+  "End storage (L)": "Reserva al final del día (L)",
+  "Excess (L)": "Excedente (L)",
   "The red line is an approximate planning reference based on the adjusted parcel plan. The blue fence and gate follow the campus photos and marked views.": "La línea roja es una referencia aproximada basada en el plano parcelario ajustado. La valla azul y el portón siguen las fotos y las vistas marcadas.",
   "The fence and gate follow the annotated campus view near RT01. The red line shows the parcel plan used for reference.": "Junto a RT01, la valla y el portón siguen el trazado marcado. La línea roja muestra el plano de parcela de referencia.",
   "In this May comparison, the two foreground fence sections are hidden so you can see RT01 and the classroom wall.": "En esta vista de mayo se ocultan los dos tramos de valla en primer plano para que se vean RT01 y la fachada de las aulas.",
@@ -2421,6 +2426,11 @@ window.hopeSpanishLabels = Object.freeze({
   "Slow down": "Reducir la velocidad",
   "Small growing beds, birdhouses, a worm farm and a learning table introduce children to agriculture and nature.": "Los niños descubren la agricultura y la naturaleza con pequeños canteros de cultivo, casas para aves, un criadero de lombrices y una mesa de trabajo.",
   "Soil explorers": "Explorar el suelo",
+  "Shadow of a 1 m post": "Sombra de un poste de 1 m",
+  "Vertical post on level ground under clear skies.": "Poste vertical sobre suelo llano con cielo despejado.",
+  "Go to solar noon": "Ir al mediodía solar",
+  "Sun below horizon": "Sol bajo el horizonte",
+  "· Bearing": "· Rumbo",
   "Solar altitude": "Altura solar",
   "Solar energy": "Energía solar",
   "Solar panels": "Paneles solares",

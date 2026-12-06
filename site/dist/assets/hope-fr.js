@@ -1,5 +1,10 @@
 /* French display text for the NYO school campus. Keys are the English source labels. */
 window.hopeFrenchLabels = Object.freeze({
+  "Overflow now (L/h)": "Trop-plein actuel (L/h)",
+  "Daily water balance across all tanks": "Bilan quotidien de tous les réservoirs",
+  "Rain (mm)": "Pluie (mm)",
+  "End storage (L)": "Stock en fin de journée (L)",
+  "Excess (L)": "Excédent (L)",
   "The red line is an approximate planning reference based on the adjusted parcel plan. The blue fence and gate follow the campus photos and marked views.": "La ligne rouge est un repère indicatif basé sur le plan parcellaire ajusté. La clôture bleue et le portail suivent les photos et les vues annotées.",
   "The fence and gate follow the annotated campus view near RT01. The red line shows the parcel plan used for reference.": "Près de RT01, la clôture et le portail suivent le tracé annoté. La ligne rouge montre le plan parcellaire de référence.",
   "In this May comparison, the two foreground fence sections are hidden so you can see RT01 and the classroom wall.": "Dans cette vue de mai, les deux tronçons de clôture au premier plan sont masqués pour laisser voir RT01 et la façade des classes.",
@@ -2277,6 +2282,11 @@ window.hopeFrenchLabels = Object.freeze({
   "Slow down": "Ralentir",
   "Small growing beds, birdhouses, a worm farm and a learning table introduce children to agriculture and nature.": "De petits carrés de culture, des nichoirs, un élevage de vers de terre et une table d’activités permettent aux enfants de découvrir l’agriculture et la nature.",
   "Soil explorers": "À la découverte du sol",
+  "Shadow of a 1 m post": "Ombre d’un poteau de 1 m",
+  "Vertical post on level ground under clear skies.": "Poteau vertical sur un sol plat par ciel dégagé.",
+  "Go to solar noon": "Aller au midi solaire",
+  "Sun below horizon": "Soleil sous l’horizon",
+  "· Bearing": "· Azimut",
   "Solar altitude": "Hauteur du soleil",
   "Solar energy": "Énergie solaire",
   "Solar panels": "Panneaux solaires",

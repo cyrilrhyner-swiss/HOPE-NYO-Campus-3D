@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-06 — Sun and rain simulations
+
+- Adapted selected live-site sun and rain simulation improvements to the privacy-reviewed V308-based export, including a one-metre reference shadow, solar-noon shortcut, instantaneous overflow rate and a seven-day water-balance table.
+- The public repository remains a partial backport; see [the backport record](docs/BACKPORT_2026-12-06.md) for assumptions, checks and excluded material.
+
 ## 2026-12-05 — RT02 pipe finish
 
 - Backported the verified darker finish for the existing RT02 collector connection from Site version 322. Pipe geometry, routes and the lighter gutter connection remain unchanged.

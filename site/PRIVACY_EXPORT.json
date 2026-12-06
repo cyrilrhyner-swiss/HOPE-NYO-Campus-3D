@@ -185,8 +185,8 @@
     },
     {
       "path": "site/dist/assets/hope-de.js",
-      "bytes": 389239,
-      "sha256": "ab654d1e0077fb51910199313b4ff8ab06a11a1a26acde51a377bc7c007c00dc"
+      "bytes": 389786,
+      "sha256": "63c58ca21b29c66fe11f3879274450675ca2eb9be035cbf76b07d218b439cbbe"
     },
     {
       "path": "site/dist/assets/hope-document-catalog-v134.js",
@@ -220,8 +220,8 @@
     },
     {
       "path": "site/dist/assets/hope-es.js",
-      "bytes": 402010,
-      "sha256": "ff1d6adc409e35fd1fa195394c8fb3ea7d35346708b5776b97db935c2fd30701"
+      "bytes": 402547,
+      "sha256": "e0de6d218d0d61ebda2b51c9ef6fd3b0829a15e1a4d217acd5591fee1ac65662"
     },
     {
       "path": "site/dist/assets/hope-evacuation-v118.js",
@@ -270,8 +270,8 @@
     },
     {
       "path": "site/dist/assets/hope-fr.js",
-      "bytes": 415252,
-      "sha256": "5868cf6c6f7b1b3497e761143e61ffc1dad1db40cbb2777614c17320988fc00d"
+      "bytes": 415793,
+      "sha256": "cee389a41d4c1bc6932b8b5afbd015491aef82fef2491ef77c60b692d9d7206a"
     },
     {
       "path": "site/dist/assets/hope-geo-reference.js",
@@ -1070,8 +1070,8 @@
     },
     {
       "path": "site/dist/assets/hope-solar-math.js",
-      "bytes": 6893,
-      "sha256": "3a082e4d0154d77b37d489bb3f34154bdb2eb9fadc632757ffdb04b10eca14d8"
+      "bytes": 7291,
+      "sha256": "075598f70d4e19ddb5204906416d0c73e60188e091aad0cf91b09cc851a9d61a"
     },
     {
       "path": "site/dist/assets/hope-sun-shadow-fallback-v124.js",
@@ -1095,8 +1095,8 @@
     },
     {
       "path": "site/dist/assets/hope-sun-simulation-v140.js",
-      "bytes": 17641,
-      "sha256": "de4f236ff3398ee383825b5364509424c612c9c1f85d3233e457d9ba41357195"
+      "bytes": 20523,
+      "sha256": "bc7052bed64c4493a9e33866097e05b2cca41addb08e09abbd6ee43533904289"
     },
     {
       "path": "site/dist/assets/hope-sun-simulation.js",
@@ -1195,8 +1195,8 @@
     },
     {
       "path": "site/dist/index.html",
-      "bytes": 2071837,
-      "sha256": "be71ab9943989381d397e97302f6eedf0b13d481bb19384d18952c97e75cdb80"
+      "bytes": 2072837,
+      "sha256": "a8f10fb8974e12964b5c107a243cd6a2c889a8c493ced791c09113840309bf64"
     },
     {
       "path": "site/dist/photo-abgleich.html",
@@ -3990,8 +3990,8 @@
     },
     {
       "path": "site/tools/test_solar_math_v62.cjs",
-      "bytes": 7240,
-      "sha256": "d049f4f0dfc45f8ec4ce60d7bf5aaed706459d6fd2e051ff512d8b06481a3e56"
+      "bytes": 8250,
+      "sha256": "9f8684d28c52e5bd75bb1664f688884ce8dc03caab7d94dbcd664aec40f10b43"
     },
     {
       "path": "site/tools/test_storage_partition_v46.cjs",
@@ -4152,6 +4152,21 @@
       "path": "site/tools/v33_metadata_identity_test.json",
       "bytes": 85,
       "sha256": "f21c5b64b1fbf4c9a1671e0ffbc4bfb9fe3a7263fc7152487d9de8c3b8806429"
+    },
+    {
+      "path": "site/tools/test_rain_overflow_rate.cjs",
+      "bytes": 2109,
+      "sha256": "2b3a84d14401f6ac7a7ec9e1699d1dac265b055c1392e7f737182d04fee46592"
+    },
+    {
+      "path": "site/tools/test_active_sun_panel.cjs",
+      "bytes": 8452,
+      "sha256": "06b1fc56bfa8449c1f8b85f3ab7d5665cebec5bbf60bef38dc32707ea7b34f7f"
+    },
+    {
+      "path": "site/tools/test_active_rain_panel.cjs",
+      "bytes": 12386,
+      "sha256": "4aa291cff37dba30e3f4b7c17c57d2ef5aad5438dbc20bf0ef1c01c15a70d216"
     }
   ],
   "post_export_backports": [

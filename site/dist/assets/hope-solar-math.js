@@ -109,5 +109,11 @@
       date: options.date, minutes, latitude, longitude, timeZone,
       method: 'NOAA/Meeus solar geometry; level horizon; standard sunrise refraction' }, events);
   }
-  return Object.freeze({ position, version: '1.0.0', source: 'https://gml.noaa.gov/grad/solcalc/calcdetails.html' });
+  // A vertical reference metre on a level surface, using the geometric solar centre.
+  function referenceShadow(altitude, azimuth) {
+    if (!Number.isFinite(altitude) || !Number.isFinite(azimuth) || altitude <= 0 || altitude > 90) return null;
+    const length = 1 / Math.tan(altitude * RAD);
+    return { length, bearing: length < 0.005 ? null : wrap(azimuth + 180, 360) };
+  }
+  return Object.freeze({ position, referenceShadow, version: '1.0.0', source: 'https://gml.noaa.gov/grad/solcalc/calcdetails.html' });
 });

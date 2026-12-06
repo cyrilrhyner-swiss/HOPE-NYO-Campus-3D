@@ -86,10 +86,21 @@
   @media(max-width:700px){#hopeSimulationTools #hopeSimulationsButton{position:static!important;inset:auto!important;pointer-events:auto;margin:0;padding:8px 10px;font-size:14px;min-height:48px}#hopeSunPanel{top:auto;bottom:max(8px,env(safe-area-inset-bottom));right:max(8px,env(safe-area-inset-right));width:calc(100vw - 16px - env(safe-area-inset-left) - env(safe-area-inset-right));max-height:74dvh;padding:14px}#hopeSunPanel button,#hopeSunPanel select,#hopeSunPanel input[type=date],#hopeSunPanel input[type=number]{min-height:44px}}
   @media(prefers-reduced-motion:reduce){#hopeSunPanel *{scroll-behavior:auto}}
   `;
+  style.textContent += `
+  #hopeSunPanel .sunFieldStudy{margin:12px 0;padding:12px;border:1px solid #c2d6c9;border-radius:10px}
+  #hopeSunPanel .sunFieldStudy h3{margin:0 0 6px;font-size:15px}
+  #hopeSunPanel .sunGroundReading{display:flex;align-items:center;gap:12px}
+  #hopeSunPanel .sunGroundReading p{margin:3px 0}
+  #hopeSunPanel .sunCompass{position:relative;flex:0 0 54px;height:54px;border:1px solid #9bb9a9;border-radius:50%;background:#eef4ed;color:#234b38;text-align:center;font:600 10px/14px system-ui}
+  #hopeSunPanel .sunCompass::before{content:"";position:absolute;left:calc(50% - 3px);top:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:#254e3a}
+  #hopeSunPanel .sunCompass i{position:absolute;left:calc(50% - 2px);bottom:50%;width:4px;height:17px;background:#396c51;transform-origin:center bottom;border-radius:4px}
+  #hopeSunPanel .sunCompass i::after{content:"";position:absolute;left:-3px;top:-2px;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:7px solid #396c51}
+  #hopeSunPanel .sunFieldStudy button{margin-top:7px}
+  `;
   doc.head.appendChild(style);
   const button = doc.createElement('button'); button.type = 'button'; button.id = 'hopeSimulationsButton'; button.textContent = '🧪 Simulations'; button.setAttribute('aria-controls', 'hopeSunPanel'); button.setAttribute('aria-expanded', 'false');
   const panel = doc.createElement('section'); panel.id = 'hopeSunPanel'; panel.hidden = true; panel.setAttribute('aria-label', 'Simulations');
-  panel.innerHTML = `<button class="sunClose" type="button" aria-label="Close simulations">×</button><h2>🧪 Simulations</h2><h3 hidden>Simulations</h3><div class="sunMenuLinks"><button type="button" data-sun-open="hopeRainButton">💧 Rainwater</button><button type="button" data-sun-open="hopeLightButton">💡 Lighting</button></div><details class="solarControls"><summary>☀️ Sun &amp; Shadow</summary><label class="sunToggle"><input id="hopeSunEnabled" type="checkbox">Enable solar simulation</label><p class="sunNotice">Ngarama · UTC+2</p><p class="sunNotice"><strong>Existing solar PV · Block B</strong><br>8 panels are visible in the photos; installed rating and total capacity need confirmation. The January 2025 paid invoice lists 4 × 540 W (2.16 kWp). Roof position and dimensions are approximate. Sun &amp; Shadow shows sunlight and shadows; it does not calculate electricity generation.</p><label class="sunLine">Date<input id="hopeSunDate" aria-label="Solar simulation date" type="date" min="1900-01-01" max="2100-12-31"></label><label><span class="sunLine"><span>Time in Rwanda</span><output class="sunTime" id="hopeSunTime"></output></span><input id="hopeSunTimeSlider" type="range" step="1" aria-label="Time in Rwanda"><span class="sunLine sunSmall"><span id="hopeSunRise"></span><span id="hopeSunSet"></span></span></label><div class="sunActions" aria-label="Time presets"><button type="button" data-sun-time="480">08:00</button><button type="button" data-sun-time="720">12:00</button><button type="button" data-sun-time="900">15:00</button><button type="button" data-sun-time="1020">17:00</button></div><div class="sunActions"><button id="hopeSunPlay" type="button">Play day</button><select id="hopeSunSpeed" aria-label="Day playback speed"><option value="5">5 min / second</option><option value="15">15 min / second</option><option value="30">30 min / second</option></select></div><label class="sunToggle"><input id="hopeSunShadows" type="checkbox">Shadows</label><p id="hopeSunCapability" class="sunNotice"></p><div class="sunMetrics"><div><span class="sunSmall">Solar altitude</span><strong id="hopeSunAltitude"></strong></div><div><span class="sunSmall">Azimuth · from north</span><strong id="hopeSunAzimuth"></strong></div></div><details><summary>North alignment</summary><p class="sunNotice sunCalibration">Satellite north ±2° · fine-tune if needed.</p><label class="sunLine">North offset<input id="hopeSunNorth" aria-label="North offset in degrees" type="number" min="-180" max="180" step="1" style="width:94px"></label><p class="sunNotice">Location approximate.</p><button type="button" id="hopeSunReset">Reset solar view</button></details><p id="hopeSunError" role="status" class="sunNotice" hidden></p></details>`;
+  panel.innerHTML = `<button class="sunClose" type="button" aria-label="Close simulations">×</button><h2>🧪 Simulations</h2><h3 hidden>Simulations</h3><div class="sunMenuLinks"><button type="button" data-sun-open="hopeRainButton">💧 Rainwater</button><button type="button" data-sun-open="hopeLightButton">💡 Lighting</button></div><details class="solarControls"><summary>☀️ Sun &amp; Shadow</summary><label class="sunToggle"><input id="hopeSunEnabled" type="checkbox">Enable solar simulation</label><p class="sunNotice">Ngarama · UTC+2</p><p class="sunNotice"><strong>Existing solar PV · Block B</strong><br>8 panels are visible in the photos; installed rating and total capacity need confirmation. The January 2025 paid invoice lists 4 × 540 W (2.16 kWp). Roof position and dimensions are approximate. Sun &amp; Shadow shows sunlight and shadows; it does not calculate electricity generation.</p><label class="sunLine">Date<input id="hopeSunDate" aria-label="Solar simulation date" type="date" min="1900-01-01" max="2100-12-31"></label><label><span class="sunLine"><span>Time in Rwanda</span><output class="sunTime" id="hopeSunTime"></output></span><input id="hopeSunTimeSlider" type="range" step="1" aria-label="Time in Rwanda"><span class="sunLine sunSmall"><span id="hopeSunRise"></span><span id="hopeSunSet"></span></span></label><div class="sunActions" aria-label="Time presets"><button type="button" data-sun-time="480">08:00</button><button type="button" data-sun-time="720">12:00</button><button type="button" data-sun-time="900">15:00</button><button type="button" data-sun-time="1020">17:00</button></div><div class="sunActions"><button id="hopeSunPlay" type="button">Play day</button><select id="hopeSunSpeed" aria-label="Day playback speed"><option value="5">5 min / second</option><option value="15">15 min / second</option><option value="30">30 min / second</option></select></div><label class="sunToggle"><input id="hopeSunShadows" type="checkbox">Shadows</label><p id="hopeSunCapability" class="sunNotice"></p><div class="sunMetrics"><div><span class="sunSmall">Solar altitude</span><strong id="hopeSunAltitude"></strong></div><div><span class="sunSmall">Azimuth · from north</span><strong id="hopeSunAzimuth"></strong></div></div><section class="sunFieldStudy"><h3>Shadow of a 1 m post</h3><div class="sunGroundReading"><div class="sunCompass" aria-hidden="true">N<i id="hopeSunShadowPointer" hidden></i></div><div><p><strong id="hopeSunShadowLength"></strong> <span id="hopeSunShadowDirection"><span>· Bearing</span> <span id="hopeSunShadowBearing"></span></span></p><p>Vertical post on level ground under clear skies.</p></div></div><button id="hopeSunNoon" type="button"><span>Go to solar noon</span> · <span id="hopeSunNoonTime"></span></button></section><details><summary>North alignment</summary><p class="sunNotice sunCalibration">Satellite north ±2° · fine-tune if needed.</p><label class="sunLine">North offset<input id="hopeSunNorth" aria-label="North offset in degrees" type="number" min="-180" max="180" step="1" style="width:94px"></label><p class="sunNotice">Location approximate.</p><button type="button" id="hopeSunReset">Reset solar view</button></details><p id="hopeSunError" role="status" class="sunNotice" hidden></p></details>`;
   (doc.getElementById('hopeSimulationTools') || doc.body).appendChild(button); doc.body.appendChild(panel);
   const el = id => doc.getElementById(id);
   function showError(message) { const out = el('hopeSunError'); out.textContent = message; out.hidden = !message; }
@@ -103,6 +114,21 @@
     el('hopeSunSpeed').value = snapshot.speed; el('hopeSunShadows').checked = snapshot.shadows; el('hopeSunNorth').value = snapshot.northOffset;
     el('hopeSunAltitude').textContent = snapshot.altitude.toFixed(1) + '°'; el('hopeSunAzimuth').textContent = snapshot.azimuth.toFixed(1) + '°';
     panel.querySelectorAll('[data-sun-time]').forEach(b => b.setAttribute('aria-pressed', String(Math.abs(Number(b.dataset.sunTime) - snapshot.minutes) < 1)));
+    const shadow = !snapshot.error && root.HopeSolarMath?.referenceShadow?.(snapshot.altitude, snapshot.azimuth);
+    const pointer = el('hopeSunShadowPointer');
+    const bearing = shadow?.bearing;
+    const language = root.hopeLanguage?.get?.() || doc.documentElement?.lang || 'en';
+    const length = shadow?.length;
+    const distance = snapshot.error ? '—' : length == null ? (root.hopeLanguage?.translate?.('Sun below horizon') || 'Sun below horizon') : length.toLocaleString(language, {
+      minimumFractionDigits: length < 10 ? 2 : 0, maximumFractionDigits: length < 10 ? 2 : 0
+    }) + ' m';
+    el('hopeSunShadowLength').textContent = distance;
+    el('hopeSunShadowDirection').hidden = bearing == null;
+    el('hopeSunShadowBearing').textContent = bearing == null ? '' : (Math.round(bearing) % 360) + '°';
+    pointer.hidden = bearing == null;
+    if (bearing != null) pointer.style.transform = 'rotate(' + bearing + 'deg)';
+    el('hopeSunNoon').disabled = !Number.isFinite(snapshot.solarNoon);
+    el('hopeSunNoonTime').textContent = Number.isFinite(snapshot.solarNoon) ? timeText(snapshot.solarNoon) : '—';
     const renderer = root.hopeSunRender?.get?.();
     el('hopeSunCapability').textContent = renderer?.status || 'Shadows require WebGL';
     showError(snapshot.error);
@@ -118,6 +144,10 @@
     const target = event.target.closest('button'); if (!target) return;
     if (target.classList.contains('sunClose')) return closePanel(true);
     if (target.dataset.sunTime !== undefined) { stopAnimation(); set({ enabled: true, minutes: Number(target.dataset.sunTime) }); }
+    if (target.id === 'hopeSunNoon') {
+      stopAnimation();
+      set({ enabled: true, minutes: snapshot.solarNoon });
+    }
     if (target.id === 'hopeSunPlay') snapshot.playing ? pause() : play();
     if (target.id === 'hopeSunReset') reset();
     if (target.dataset.sunOpen) { const existing = doc.getElementById(target.dataset.sunOpen); closePanel(); existing?.click?.(); }

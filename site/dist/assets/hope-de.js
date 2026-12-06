@@ -1,5 +1,10 @@
 /* German display strings for the NYO campus. Keys are the English source labels. */
 window.hopeGermanLabels = Object.freeze({
+  "Overflow now (L/h)": "Überlauf jetzt (L/h)",
+  "Daily water balance across all tanks": "Tägliche Wasserbilanz aller Tanks",
+  "Rain (mm)": "Regen (mm)",
+  "End storage (L)": "Vorrat am Tagesende (L)",
+  "Excess (L)": "Überschuss (L)",
   "The red line is an approximate planning reference based on the adjusted parcel plan. The blue fence and gate follow the campus photos and marked views.": "Die rote Prüflinie wurde aus dem angepassten Parzellenplan abgeleitet. Der blaue Zaun und das Tor folgen den Fotos und Markierungen.",
   "The fence and gate follow the annotated campus view near RT01. The red line shows the parcel plan used for reference.": "Bei RT01 folgen Zaun und Tor der eingezeichneten Linie. Die rote Linie zeigt den Parzellenplan als Referenz.",
   "In this May comparison, the two foreground fence sections are hidden so you can see RT01 and the classroom wall.": "Für diesen Mai-Vergleich sind die beiden vorderen Zaunabschnitte ausgeblendet. So siehst du RT01 und die Klassenraumfassade.",
@@ -2333,6 +2338,11 @@ window.hopeGermanLabels = Object.freeze({
   "Slow down": "Verlangsamen",
   "Small growing beds, birdhouses, a worm farm and a learning table introduce children to agriculture and nature.": "Kleine Beete, Nistkästen, eine Wurmfarm und ein Arbeitstisch machen Landwirtschaft und Natur für die Kinder erlebbar.",
   "Soil explorers": "Den Boden erforschen",
+  "Shadow of a 1 m post": "Schatten eines 1 m hohen Pfostens",
+  "Vertical post on level ground under clear skies.": "Senkrechter Pfosten auf ebenem Boden bei klarem Himmel.",
+  "Go to solar noon": "Zum Sonnenhöchststand",
+  "Sun below horizon": "Sonne unter dem Horizont",
+  "· Bearing": "· Richtung",
   "Solar altitude": "Sonnenhöhe",
   "Solar energy": "Solarenergie",
   "Solar panels": "Solarmodule",

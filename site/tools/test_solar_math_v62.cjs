@@ -185,3 +185,20 @@ assert.equal(typeof browser.window.HopeSolarMath.position,'function');
 assert.equal(browser.window.HopeSolarMath.position({...base,date:'2026-06-21',minutes:720}).azimuth,june.azimuth);
 console.log('PASS solar math: 16 NOAA reference samples, seasonal bearings, sunrise/set, UTC+2 conversion, midnight rollover, polar cases, valid dates/input bounds and browser export.');
 
+
+// A vertical metre on a horizontal receiver; compass angles increase clockwise.
+assert(Math.abs(solar.referenceShadow(45, 90).length - 1) < 1e-10);
+assert.equal(solar.referenceShadow(45, 90).bearing, 270);
+assert.equal(solar.referenceShadow(45, 270).bearing, 90);
+assert.equal(solar.referenceShadow(60, 180).bearing, 0);
+assert.equal(solar.referenceShadow(90, 120).bearing, null);
+for (const altitude of [0, -0.5, -30, NaN]) assert.equal(solar.referenceShadow(altitude, 0), null);
+for (const date of ['2026-03-20','2026-06-21','2026-12-21']) {
+  const input = {date, latitude:-1.54, longitude:30.24, timeZone:2};
+  const at = minutes => solar.position({...input, minutes});
+  const noon = at(720).solarNoon;
+  const lengthAt = minutes => solar.referenceShadow(at(minutes).altitude, at(minutes).azimuth).length;
+  assert(lengthAt(noon) < lengthAt(480));
+  assert(lengthAt(noon) < lengthAt(900));
+}
+console.log('Reference post: right triangle, true bearing, zenith, horizon and seasonal noon checks passed.');

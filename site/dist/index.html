@@ -755,7 +755,7 @@ function assignedArea(id,choice){
  return routes.filter(r=>(r.intendedTank||r.tank)===id&&r.area>0).reduce((area,r)=>area+r.area,0);
 }
 function storageResult(id,mm,progress=1,choice=variant){
- if(!tanks[id])return {area:0,capacity:0,initial:0,inflow:0,stored:0,excess:0,used:0,unmet:0,potential:true};
+ if(!tanks[id])return {area:0,capacity:0,initial:0,inflow:0,stored:0,excess:0,overflowRate:0,used:0,unmet:0,potential:true};
  const area=assignedArea(id,choice),p=bounded(progress,0,1,0),capacity=tanks[id].capacity,initial=capacity*storage.initial[id]/100;
  const total=area*Math.max(0,mm)*storage.runoff,use=storage.dailyByTank[id]*storage.hours/24;
  // The net fill rate can change sign on the rising and falling limbs.
@@ -769,7 +769,9 @@ function storageResult(id,mm,progress=1,choice=variant){
   excess+=Math.max(0,balance-capacity);unmet+=Math.max(0,-balance);
   stored=Math.max(0,Math.min(capacity,balance));previous=end;inflow=received;
  }
- return {area,capacity,initial,inflow,stored,excess,used:use*p-unmet,unmet,potential:true};
+ // At capacity only the net inflow at this instant leaves the tank (L/h).
+ const overflowRate=stored===capacity?Math.max(0,(total*stormProfile(p).rate-use)/storage.hours):0;
+ return {area,capacity,initial,inflow,stored,excess,overflowRate,used:use*p-unmet,unmet,potential:true};
 }
 function sequenceResult(choice=variant){
  const input={runoff:storage.runoff,rainDays:[...storage.rainDays],tanks:{}};
@@ -1154,10 +1156,10 @@ function tickWeather(now){
    for(let j=0;j<pieces;j++){const a=rim(j,radius),b=rim(j+1,radius),c=rim(j+1,radius+thick),e=rim(j,radius+thick);splash.push(...a,...b,...c,...a,...c,...e);}
   }
  }
- // Only show potential overflow after this assumed event exceeds capacity.
+ // A full tank discharges only while inflow exceeds withdrawal at this instant.
  // This does not assert a surveyed, connected or safe discharge route.
  for(const id of ['RT01','RT02','RT03']){
-  if(storageResult(id,rainAmount,eventProgress).excess<=0)continue;
+  if(storageResult(id,rainAmount,eventProgress).overflowRate<=0)continue;
   const r=model.variants[variant].routes.find(r=>r.id==='overflow-'+id);if(!r||r.drawingAbsent)continue;const p=r.points.at(-1);
   for(let i=0;i<3;i++){const u=(seconds*2+i/3)%1;raw.push(...api.v17TubeRaw([[p[0]+u*.16,p[1]*(1-u),p[2]],[p[0]+u*.16,p[1]*(1-u)+.09,p[2]]],.025,5));}
  }
@@ -1245,6 +1247,8 @@ function init(api){
   return `<span class="rain-status ${status[0]}">${status[1]}</span> <strong>${esc(r.name||r.id)}</strong><br><span class="rain-note">${num(m.length3d)} m pipe · ${esc(r.intendedTank||r.tank||'destination undecided')} · ${r.modelledConnection?'concept modelled to tank · not verified on site':connected?'connection modelled':'segment without complete connection'}</span>`}
  function refreshDays(){
   const result=window.HopeRainModel.sequenceResult(variant),n=value=>num(value,0),days=value=>value===null?'No use set':num(value,1),summary=panel.querySelector('[data-rain-week-summary]'),details=panel.querySelector('[data-rain-week-results]');
+  const daily=panel.querySelector('[data-rain-day-results]');
+  if(daily)daily.innerHTML=result.days.map(day=>`<tr><th scope="row">${day.day}</th><td>${num(day.rain,1)}</td><td>${n(day.stored)}</td><td>${n(day.excess)}</td><td>${n(day.unmet)}</td></tr>`).join('');
   if(summary)summary.textContent='7-day scenario: '+n(result.totals.stored)+' l stored'+(result.totals.unmet>0?' · '+n(result.totals.unmet)+' l shortfall':'')+(result.dryDaysLeft===null?' · set daily use for days left':' · all demands covered for '+num(result.dryDaysLeft,1)+' more dry days');
   if(details)details.innerHTML='<table><thead><tr><th>Tank</th><th>Day 7 (L)</th><th>Shortfall (L)</th><th>Dry days left</th></tr></thead><tbody>'+result.tanks.map(t=>'<tr><th>'+t.id+'</th><td>'+n(t.stored)+'</td><td>'+n(t.unmet)+'</td><td>'+days(t.dryDaysLeft)+'</td></tr>').join('')+'</tbody></table><p class="rain-note">Potential inflow '+n(result.totals.inflow)+' L · supplied '+n(result.totals.supplied)+' L · potential excess '+n(result.totals.excess)+' L. Areas, connections, weather and use are assumed.</p>';
  }
@@ -1263,6 +1267,7 @@ function init(api){
    if(bar)bar.value=level;
    if(label)label.textContent=Math.round(level)+'%';
    const stormInflow=progress===1?result.inflow:window.HopeRainModel.storageResult(id,rain,1,variant).inflow;
+   setReadout('[data-rain-overflow-rate="'+id+'"]',num(result.overflowRate,0));
    totalInflow+=stormInflow;
    setReadout('[data-rain-inflow="'+id+'"]',litres(stormInflow)+' L inflow');
   }
@@ -1278,7 +1283,7 @@ function init(api){
   const storage=window.HopeRainModel.getStorage();
   let tankRows='';for(const id of ['RT01','RT02','RT03']){
    const result=window.HopeRainModel.storageResult(id,rain,progress,variant);
-   tankRows+=`<tr><th>${id.replace('RT0','RT-0')}</th><td>${num(result.area,1)} m²<br>${num(result.capacity,0)} l assumed</td><td><span data-rain-scenario="${id}">${num(result.stored,0)} l stored / ${num(result.excess,0)} l excess</span></td></tr>`;
+   tankRows+=`<tr><th>${id.replace('RT0','RT-0')}</th><td>${num(result.area,1)} m²<br>${num(result.capacity,0)} l assumed</td><td><span data-rain-scenario="${id}">${num(result.stored,0)} l stored / ${num(result.excess,0)} l excess</span></td><td data-rain-overflow-rate="${id}">${num(result.overflowRate,0)}</td></tr>`;
   }
   const storageInputs=['RT01','RT02','RT03'].map(id=>`<div class="rain-storage-row"><strong>${id}</strong><label>Capacity (l)<input type="number" min="100" max="100000" step="100" data-rain-capacity="${id}" value="${storage.capacities[id]}"></label><label>Initially full (%)<input type="number" min="0" max="100" step="5" data-rain-initial="${id}" value="${storage.initial[id]}"></label><label>Use (l/day)<input type="number" min="0" max="50000" step="50" data-rain-demand="${id}" value="${storage.dailyByTank[id]}"></label></div>`).join('');
   const comparison=['A','B'].map(k=>{const all=d.variants?.[k]?.routes||[],candidates=all.filter(x=>x.kind==='candidate'),roof=all.filter(x=>!x.drawingAbsent&&Number(x.area)>0&&!candidates.some(c=>c.id===x.id+'-candidate')),study=[...candidates,...roof],length=study.reduce((t,x)=>t+pointsMetrics(x).length3d,0),bends=study.reduce((t,x)=>t+Math.max(0,(x.points||[]).length-2),0);return `<tr><th>${k}</th><td>${num(length)} m</td><td>${bends}</td></tr>`}).join('');
@@ -1305,14 +1310,16 @@ function init(api){
    <label class="rain-note">Block A main roof to RT-03 (${d.blockAMainShare??60}% assumed). The rest goes to RT-01.<input type="range" data-rain-split min="0" max="100" step="5" value="${d.blockAMainShare??60}" style="width:100%"></label>
    ${storageInputs}
    <div class="rain-storage-row"><label>Runoff fraction<input type="number" min="0" max="1" step="0.05" data-rain-storage="runoff" value="${storage.runoff}"></label><label>Event duration (h)<input type="number" min="0.1" max="168" step="0.5" data-rain-storage="hours" value="${storage.hours}"></label><label>Total use (L/day)<input type="number" min="0" max="150000" step="50" data-rain-storage="dailyUse" value="${storage.dailyUse}"></label></div>
-   <table><thead><tr><th>Tank</th><th>Assigned area / capacity</th><th>Potential result</th></tr></thead><tbody>${tankRows}</tbody></table>
+   <table><thead><tr><th>Tank</th><th>Assigned area / capacity</th><th>Potential result</th><th>Overflow now (L/h)</th></tr></thead><tbody>${tankRows}</tbody></table>
    <p class="rain-note" data-rain-total></p><p class="rain-note">Excess is the volume above estimated tank capacity. Editing total use divides it equally across the tanks. Use the individual fields to set different amounts.</p>
    <div data-rain-storage-graphic></div>
    <h3>Rainy and dry days</h3><p class="rain-note">Enter example rainfall for a separate seven-day scenario. The calculation starts from the initial tank levels above.</p>
    <div class="rain-row"><button type="button" data-rain-days-preset="rain-dry">20 mm rain, then 6 dry days</button><button type="button" data-rain-days-preset="dry">7 dry days</button></div>
    <div class="rain-day-grid">${storage.rainDays.map((mm,i)=>`<label>Day ${i+1} (mm)<input type="number" min="0" max="250" step="1" data-rain-day="${i}" value="${mm}"></label>`).join('')}</div>
    <p class="rain-note">Each tank captures rain up to capacity, loses excess, then supplies its daily use. Tanks are calculated independently. Days left assumes dry weather and the same daily use.</p>
-   <div data-rain-week-results></div><button type="button" data-act="storage-defaults">Restore founder estimates</button>
+   <div data-rain-week-results></div>
+   <table><caption>Daily water balance across all tanks</caption><thead><tr><th scope="col">Day</th><th scope="col">Rain (mm)</th><th scope="col">End storage (L)</th><th scope="col">Excess (L)</th><th scope="col">Shortfall (L)</th></tr></thead><tbody data-rain-day-results></tbody></table>
+   <button type="button" data-act="storage-defaults">Restore founder estimates</button>
   </details>
   <details id="hopeRainPipes"><summary>Pipes and elevation profile</summary><p class="rain-warn">Levels and connections unverified.</p><p class="rain-note">A: Main roof → RT-02; Veranda → RT-01. B: main roof split; veranda destination undecided.</p>
   ${drawn.map(x=>`<button type="button" class="rain-route" data-route="${esc(x.id)}" aria-pressed="${x.id===selected}">${summary(x)}</button>`).join('')}
@@ -19445,9 +19452,9 @@ window.hopePhotoPlacesBridge = (() => {
 })();
 
 })();</script>
-<script type="application/x-hope-lazy" data-hope-group="language" data-hope-src="assets/hope-de.js?rev=veranda-corner-47"></script>
-<script type="application/x-hope-lazy" data-hope-group="language-es" data-hope-src="assets/hope-es.js?rev=veranda-corner-47"></script>
-<script type="application/x-hope-lazy" data-hope-group="language-fr" data-hope-src="assets/hope-fr.js?rev=veranda-corner-47"></script>
+<script type="application/x-hope-lazy" data-hope-group="language" data-hope-src="assets/hope-de.js?rev=field-simulation-61"></script>
+<script type="application/x-hope-lazy" data-hope-group="language-es" data-hope-src="assets/hope-es.js?rev=field-simulation-61"></script>
+<script type="application/x-hope-lazy" data-hope-group="language-fr" data-hope-src="assets/hope-fr.js?rev=field-simulation-61"></script>
 <script defer src="assets/hope-language.js?rev=text-fit-1"></script>
 <script defer src="assets/hope-sun-shadow-fallback-v124.js?rev=construction-depth-1"></script>
 <script defer src="assets/hope-cpu-visibility-v126.js?rev=construction-region-1"></script>
@@ -19521,8 +19528,8 @@ window.hopePhotoPlacesBridge = (() => {
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-photo-review-v121.js?rev=text-fit-1" data-hope-group="photos"></script>
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-photo-position-review.js?rev=r39-camera-import" data-hope-group="photos"></script>
 <script defer src="assets/hope-geo-reference.js"></script>
-<script defer src="assets/hope-solar-math.js"></script>
-<script type="application/x-hope-lazy" data-hope-src="assets/hope-sun-simulation-v140.js"></script>
+<script defer src="assets/hope-solar-math.js?rev=sun-rain-20261206"></script>
+<script type="application/x-hope-lazy" data-hope-src="assets/hope-sun-simulation-v140.js?rev=sun-rain-20261206"></script>
 <script defer src="assets/hope-simulation-sessions.js?rev=openings-1"></script>
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-construction-timeline-v142.js"></script>
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-evacuation-v129.js?rev=text-fit-1"></script>
