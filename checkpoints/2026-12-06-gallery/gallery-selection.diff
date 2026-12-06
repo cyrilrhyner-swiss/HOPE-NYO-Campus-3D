@@ -1,0 +1,31 @@
+diff --git a/dist/assets/hope-photo-places-data.js b/dist/assets/hope-photo-places-data.js
+index 0fd5d4b..6496de0 100644
+--- a/dist/assets/hope-photo-places-data.js
++++ b/dist/assets/hope-photo-places-data.js
+@@ -101 +101 @@
+-        'p_0515_0025', 'p_0515_0029', 'p_0515_0046', 'p_0515_0047'
++        'p_0515_0025'
+@@ -116 +116 @@
+-        'p_0515_0039', 'p_0515_0043', 'p_0515_0047', 'p_0515_0058', 'p_0515_0071', 'p_0515_0075'
++        'p_0515_0039', 'p_0515_0043', 'p_0515_0058', 'p_0515_0071', 'p_0515_0075'
+diff --git a/dist/index.html b/dist/index.html
+index 7b04f15..8f89d84 100644
+--- a/dist/index.html
++++ b/dist/index.html
+@@ -15518 +15518 @@ v28ReadRecovery();
+- const removed=new Set(["oct26_video_a_baby","oct26_video_a_middle","oct26_video_a_top_door","oct26_video_a_top_room","oct26_video_b_p1","oct26_video_b_p2","oct26_video_b_p3","wa27_0008","wa27_0018","wa27_0019","wa27_0032","oct26_kitchen_cooking","oct26_kitchen_flues"]);
++ const removed=new Set(["oct26_video_a_baby","oct26_video_a_middle","oct26_video_a_top_door","oct26_video_a_top_room","oct26_video_b_p1","oct26_video_b_p2","oct26_video_b_p3","wa27_0008","wa27_0018","wa27_0019","wa27_0032","oct26_kitchen_cooking","oct26_kitchen_flues","p_0515_0029","p_0515_0046","p_0515_0047"]);
+@@ -19702 +19702 @@ window.hopePhotoPlacesBridge = (() => {
+-<script type="application/x-hope-lazy" data-hope-src="assets/hope-photo-places-data.js" data-hope-group="photos"></script>
++<script type="application/x-hope-lazy" data-hope-src="assets/hope-photo-places-data.js?rev=r60-photo-selection" data-hope-group="photos"></script>
+@@ -19707 +19707 @@ window.hopePhotoPlacesBridge = (() => {
+-<script type="application/x-hope-lazy" data-hope-src="assets/hope-photo-position-review.js?rev=r39-camera-import" data-hope-group="photos"></script>
++<script type="application/x-hope-lazy" data-hope-src="assets/hope-photo-position-review.js?rev=r60-photo-selection" data-hope-group="photos"></script>
+diff --git a/tools/test_photo_gallery_phone.cjs b/tools/test_photo_gallery_phone.cjs
+index 19491cc..b206cd0 100644
+--- a/tools/test_photo_gallery_phone.cjs
++++ b/tools/test_photo_gallery_phone.cjs
+@@ -159 +159,2 @@ const allKeys=review.getKeys();
+-assert.equal(allKeys.length,78);
++assert.equal(allKeys.length,75);
++for (const key of ["p_0515_0029","p_0515_0046","p_0515_0047"]) assert(!Array.from(allKeys).includes(key), key);
