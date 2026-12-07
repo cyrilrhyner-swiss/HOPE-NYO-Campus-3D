@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — RT01 fieldstone base
+
+- Backported the photo-informed RT01 fieldstone pattern from Site version 326, retaining the tank position and support dimensions. The individual stones and their colours are illustrative.
+- This is a selective update to the public, V308-based export; see the [backport record](docs/BACKPORT_2026-12-07.md) for checks and limitations.
+
 ## 2026-12-06 — Sun and rain simulations
 
 - Adapted selected live-site sun and rain simulation improvements to the privacy-reviewed V308-based export, including a one-metre reference shadow, solar-noon shortcut, instantaneous overflow rate and a seven-day water-balance table.

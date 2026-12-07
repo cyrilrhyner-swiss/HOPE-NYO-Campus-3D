@@ -38,7 +38,7 @@
  const normal = a => [Math.cos(a),0,Math.sin(a)];
  const put = (raw,a,b,c,n) => raw.push(...a,...n,...b,...n,...c,...n);
  const lower=-.20, count=56, full=2*Math.PI;
- const stoneColors=['#867961','#9b846a','#765d46','#a0896d','#675b4c','#8e694d'];
+ const stoneColors=['#98795d','#ad8766','#845e48','#af9172','#756252','#95694e'];
  const renderColors=['#756d60','#6e665a','#625c52','#817565','#5e6350'];
 
  function plinth(tank,centre,top,topRadius,baseRadius,capDepth,fieldstone) {
@@ -57,19 +57,45 @@
    scene.addQuad(cap,up,A,B,nextUp,n);
   }
   if (fieldstone) {
-   const rows=3,stones=33,dy=(capBottom-lower)/rows,da=full/stones;
-   for (let j=0;j<rows;j++) for (let i=0;i<stones;i++) {
-    const k=j*stones+i,c=da*(i+j*.51+.13*Math.sin(k*14.21));
-    const h=lower+(j+.53+.08*Math.cos(k*6.43))*dy;
-    const w=da*(.30+.10*Math.sin(k*5.73)**2), v=dy*(.33+.095*Math.cos(k*8.31)**2);
-    const edge=[[-w,-v*.68],[-w*.19,-v],[w*.69,-v*.76],[w,v*.27],[w*.36,v],[-w*.81,v*.66]];
-    const p=point(c,h,.022), n=normal(c), raw=patches[(i*13+j*17)%patches.length];
-    edge.forEach(([a,y],l)=>{
-     const [b,z]=edge[(l+1)%edge.length];
-     put(raw,p,point(c+b,h+z,.012),point(c+a,h+y,.012),n);
-    });
+   // WA0057 and the October RT01 view show broad, angular faces fitted
+   // into dark joints. The individual stone positions are illustrative.
+   const stones=24, step=full/stones, height=capBottom-lower;
+   const middle=a=>lower+height*(.53+.16*Math.sin(5*a)+.08*Math.sin(11*a+.7));
+   for (let row=0;row<2;row++) {
+    const edge=i=>{
+     const angle=i*step;
+     return step*(i+row*.49+.14*Math.sin(7*angle+row)+.09*Math.cos(5*angle-row));
+    };
+    for (let i=0;i<stones;i++) {
+     const left=edge(i),right=edge(i+1),k=i+row*stones;
+     const facePoint=(u,v,offset)=>{
+      const a=left+(right-left)*u, seam=middle(a);
+      const lo=row?seam:lower,hi=row?capBottom:seam;
+      return point(a,lo+(hi-lo)*v,offset);
+     };
+     // Some gaps contain two smaller stones. Their shared joint may slope.
+     const pieces=(i+row*2)%5===1?2:1;
+     const n=normal((left+right)/2);
+     for (let part=0;part<pieces;part++) {
+      const seed=k+part*37, corner=.07+.13*Math.sin(seed*2.31)**2;
+      const outline=[[.025,.22],[corner,.04],[.48,.025],[.81+.06*Math.sin(seed),.065],
+       [.97,.21],[.955,.71],[1-corner,.95],[.52,.97],[.09+.11*Math.cos(seed)**2,.89],[.035,.64]];
+      const surface=(u,v,offset)=>{
+       const split=.39+.19*u+.075*Math.sin(k);
+       const t=pieces===1?v:part===0?v*split:split+v*(1-split);
+       return facePoint(u,t,offset);
+      };
+      const centre=surface(.51,.52,.022);
+      const tone=(i*7+row*3+part*2+Math.floor(i/5))%patches.length;
+      outline.forEach(([u,v],j)=>{
+       const [u2,v2]=outline[(j+1)%outline.length];
+       const facet=(seed%3===1&&(j===6||j===7))?[1,0,5,1,2,2][tone]:tone;
+       put(patches[facet],centre,surface(u2,v2,.012),surface(u,v,.012),n);
+      });
+     }
+    }
    }
-   emit('HOPE-PHOTO-'+tank+'-PLINTH-MORTAR','#51483b',21,skin);
+   emit('HOPE-PHOTO-'+tank+'-PLINTH-MORTAR','#463b31',21,skin);
   } else {
    // Fine patches share boundary points so the render has no visible courses.
    const rings=6;
