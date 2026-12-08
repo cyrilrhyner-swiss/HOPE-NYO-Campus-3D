@@ -1779,7 +1779,7 @@ function hopeShaderRoomLighting(){
 const surfaceDerivatives=gl?.getExtension?.('OES_standard_derivatives');
 const FS=`${surfaceDerivatives?'#extension GL_OES_standard_derivatives : enable\n':''}precision ${fragmentPrecision} float;
 uniform vec4 uColor;uniform vec4 uCut;uniform float uCutOn;uniform float uMaterial;uniform float uDetail;uniform float uHighQuality;
-uniform float uRainFinish;uniform sampler2D uRainShelter;uniform vec3 uEye;uniform vec3 uKeyLight;uniform float uSolarDirect;uniform sampler2D uShadow;uniform float uShadowOn;uniform vec2 uShadowTexel;
+uniform float uGroundSun;uniform float uRainFinish;uniform sampler2D uRainShelter;uniform vec3 uEye;uniform vec3 uKeyLight;uniform float uSolarDirect;uniform sampler2D uShadow;uniform float uShadowOn;uniform vec2 uShadowTexel;
 uniform float uClassroomExposure;uniform sampler2D uClassroomLightmap;uniform vec4 uClassroomLightState;uniform float uClassroomSurface;uniform float uRooflightUnderside;uniform vec2 uKitchenRearFinish;uniform float uStorageMasonry;
 uniform vec4 uFootprints[8];uniform float uFootprintCount;
 uniform float uSceneDaylight;uniform vec3 uRoomA;uniform vec4 uRoomB;uniform vec3 uRoomNew;uniform vec3 uExtraRooms;uniform vec4 uLampXY;uniform vec3 uLampSettings;uniform float uLampDesign;uniform vec3 uAuxRooms;uniform float uLampMesh;
@@ -2311,6 +2311,12 @@ void main(){
  }
  if(uReferenceSky<-.5)ambient*=1.34;
  vec3 lighting=ambient*shelter+vec3(1.0,.96,.87)*sun*(uReferenceSky>.5?1.04:.71)*shadow;
+ // Redistribute the clear-sky contribution on outdoor soil and vegetation.
+ // Full sunlight keeps its original exposure.
+ if(uGroundSun>.5&&uMaterial>49.5&&uMaterial<55.5&&n.y>.7){
+  float clear=smoothstep(.38,.95,uSolarDirect)*smoothstep(.06,.45,sun);
+  lighting-=ambient*shelter*(.64*clear*(1.0-shadow));
+ }
  // A restrained direct-light response on High helps exterior materials read
  // in depth. Daylight/weather and the existing measured-photo mix stay intact.
  lighting*=1.0+uHighQuality*.10*(sun-.5)*shadow;
@@ -2603,14 +2609,14 @@ function v25DrawCpuSky(ctx){
 let program=null,aPos=null,aNorm=null,uVP=null,uColor=null,uCut=null,uCutOn=null,uSolarDirect=null;
 let uRainFinish=null,uRainShelter=null,rainMaskTexture=null,uploadedRainMask=null,lastRainFinish=NaN;
 let uOpeningResponse=null,uFastMasonryBounds=null;
-let uOpeningSky=null,uOpeningWeather=null;let uLightVP=null,uEye=null,uKeyLight=null,uMaterial=null,uDetail=null,uHighQuality=null,uShadow=null,uShadowOn=null,uShadowTexel=null,uFootprints=null,uFootprintCount=null;let uClassroomExposure=null,uClassroomSurface=null,uClassroomLightmap=null,uClassroomLightState=null,uRooflightUnderside=null,uKitchenRearFinish=null,uStorageMasonry=null;let uSceneDaylight=null,uRoomA=null,uRoomB=null,uRoomNew=null,uExtraRooms=null,uLampXY=null,uLampSettings=null,uLampDesign=null,uAuxRooms=null,uLampMesh=null;let uReferenceSky=null,uMeasuredMode=null,aPhotoCoord=null,uPhotoTex=null,uClassroomFinish=null,uPhotoUse=null,uEarthUse=null,uPhotoRect=null;
+let uOpeningSky=null,uOpeningWeather=null;let uLightVP=null,uEye=null,uKeyLight=null,uMaterial=null,uDetail=null,uHighQuality=null,uGroundSun=null,uShadow=null,uShadowOn=null,uShadowTexel=null,uFootprints=null,uFootprintCount=null;let uClassroomExposure=null,uClassroomSurface=null,uClassroomLightmap=null,uClassroomLightState=null,uRooflightUnderside=null,uKitchenRearFinish=null,uStorageMasonry=null;let uSceneDaylight=null,uRoomA=null,uRoomB=null,uRoomNew=null,uExtraRooms=null,uLampXY=null,uLampSettings=null,uLampDesign=null,uAuxRooms=null,uLampMesh=null;let uReferenceSky=null,uMeasuredMode=null,aPhotoCoord=null,uPhotoTex=null,uClassroomFinish=null,uPhotoUse=null,uEarthUse=null,uPhotoRect=null;
 if(gl){
  program=v8Program(VS,FS);gl.useProgram(program);
  aPos=gl.getAttribLocation(program,'aPos');aNorm=gl.getAttribLocation(program,'aNorm');
  uVP=gl.getUniformLocation(program,'uVP');uColor=gl.getUniformLocation(program,'uColor');uCut=gl.getUniformLocation(program,'uCut');uCutOn=gl.getUniformLocation(program,'uCutOn');
  uRainFinish=gl.getUniformLocation(program,'uRainFinish');uRainShelter=gl.getUniformLocation(program,'uRainShelter');
  uReferenceSky=gl.getUniformLocation(program,'uReferenceSky');uMeasuredMode=gl.getUniformLocation(program,'uMeasuredMode');aPhotoCoord=gl.getAttribLocation(program,'aPhotoCoord');uPhotoTex=gl.getUniformLocation(program,'uPhotoTex');uClassroomFinish=gl.getUniformLocation(program,'uClassroomFinish');uPhotoUse=gl.getUniformLocation(program,'uPhotoUse');uEarthUse=gl.getUniformLocation(program,'uEarthUse');uPhotoRect=gl.getUniformLocation(program,'uPhotoRect');
- uLightVP=gl.getUniformLocation(program,'uLightVP');uEye=gl.getUniformLocation(program,'uEye');uKeyLight=gl.getUniformLocation(program,'uKeyLight');uSolarDirect=gl.getUniformLocation(program,'uSolarDirect');uMaterial=gl.getUniformLocation(program,'uMaterial');uDetail=gl.getUniformLocation(program,'uDetail');uHighQuality=gl.getUniformLocation(program,'uHighQuality');
+ uLightVP=gl.getUniformLocation(program,'uLightVP');uEye=gl.getUniformLocation(program,'uEye');uKeyLight=gl.getUniformLocation(program,'uKeyLight');uSolarDirect=gl.getUniformLocation(program,'uSolarDirect');uGroundSun=gl.getUniformLocation(program,'uGroundSun');uMaterial=gl.getUniformLocation(program,'uMaterial');uDetail=gl.getUniformLocation(program,'uDetail');uHighQuality=gl.getUniformLocation(program,'uHighQuality');
  uOpeningSky=gl.getUniformLocation(program,'uOpeningSky');uOpeningWeather=gl.getUniformLocation(program,'uOpeningWeather');
  uOpeningResponse=gl.getUniformLocation(program,'uOpeningResponse');
  uFastMasonryBounds=gl.getUniformLocation(program,'uFastMasonryBounds');
@@ -5779,7 +5785,7 @@ function draw(){
  const visible=cameraFrustum?enabled.filter(cameraFrustum.intersects):enabled;
  renderStats.cameraMeshes=visible.length;renderStats.offscreenMeshes=enabled.length-visible.length;
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.enable(gl.DITHER);gl.viewport(0,0,w,h);gl.useProgram(program);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);v25DrawSky();gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.uniformMatrix4fv(uVP,false,vp);
- bindRainShelter();gl.uniform1f(uHighQuality,renderQuality==='high'?1:0);gl.uniform1f(uSolarDirect,hopeSolarDirect());gl.uniform1f(uReferenceSky,hopeSunRenderState()?0:photoIllumination()?.mode||0);
+ bindRainShelter();gl.uniform1f(uHighQuality,renderQuality==='high'?1:0);gl.uniform1f(uSolarDirect,hopeSolarDirect());gl.uniform1f(uGroundSun,hopeSunRenderState()?1:0);gl.uniform1f(uReferenceSky,hopeSunRenderState()?0:photoIllumination()?.mode||0);
  gl.uniformMatrix4fv(uLightVP,false,shadowState.matrix||new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]));gl.uniform3fv(uEye,navEyeFromOrbit());gl.uniform3fv(uKeyLight,v24KeyLight());gl.uniform1f(uDetail,renderQuality==='low'?.48:1);gl.uniform1f(uSceneDaylight,hopeSceneDaylight);gl.uniform3f(uRoomA,hopeRoomPowers[0]*state.existing,hopeRoomPowers[1]*state.existing,hopeRoomPowers[2]*state.existing);gl.uniform4f(uRoomB,hopeRoomPowers[3]*state.existing,hopeRoomPowers[4]*state.existing,hopeRoomPowers[5]*state.existing,hopeRoomPowers[9]*state.existing);gl.uniform3f(uRoomNew,hopeRoomPowers[6]*state.proposed,hopeRoomPowers[7]*state.proposed,hopeRoomPowers[8]*state.proposed);const aLamp=hopeLampGeometry.A1[0]||[55.733709,2.65],bLamp=hopeLampGeometry.B1[0]||[18.425,2.65],teacherLamp=hopeLampGeometry.teacherB[0]||[20.2,2.65];gl.uniform4f(uLampXY,aLamp[0],aLamp[1],bLamp[0],bLamp[1]);gl.uniform3f(uLampSettings,window.hopeLightSettings.lumens/1500,window.hopeLightSettings.dimmer,window.hopeLightSettings.count);gl.uniform1f(uLampDesign,window.hopeLightSettings.layout==='design'?1:0);gl.uniform3f(uAuxRooms,hopeRoomPowers[12]*state.existing,hopeRoomPowers[13]*state.existing,hopeRoomPowers[14]*state.existing);gl.uniform3f(uExtraRooms,hopeRoomPowers[10]*state.existing,hopeRoomPowers[11]*state.existing,teacherLamp[1]);
  gl.uniform1f(uSceneDaylight,hopeEffectiveDaylight());
  const openingSky=campusSkySource(campusSkyProfile());

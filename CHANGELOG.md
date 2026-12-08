@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-08 — Ground shadows
+
+- Backported the clear-sky ground shadow response from Site version 334. The sun simulation continues to control the direction of shadows.
+- This is a selective update to the public V308-based export. See the [backport record](docs/BACKPORT_2026-12-08.md).
+
 ## 2026-12-07 — RT01 fieldstone base
 
 - Backported the photo-informed RT01 fieldstone pattern from Site version 326, retaining the tank position and support dimensions. The individual stones and their colours are illustrative.
