@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-09 — Passage colour
+
+- Backported the adjusted colour of the raised passage from Site version 335. The public export retains its existing simplified surface.
+- The public repository remains a selective, privacy-reviewed export. See the [backport record](docs/BACKPORT_2026-12-09.md).
+
 ## 2026-12-08 — Ground shadows
 
 - Backported the clear-sky ground shadow response from Site version 334. The sun simulation continues to control the direction of shadows.

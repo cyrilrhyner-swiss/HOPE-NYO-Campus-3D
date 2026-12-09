@@ -695,8 +695,8 @@
     },
     {
       "path": "site/dist/assets/hope-photo-passage-ground.js",
-      "bytes": 10556,
-      "sha256": "bbe92486774bc24fae25c65810ba97ce90dca589944b7002bdd8e5331f89d4cc"
+      "bytes": 10702,
+      "sha256": "206df128541727c7bf250f1a75bf44a7320925be9b2ff785434a1f60ec7bd75a"
     },
     {
       "path": "site/dist/assets/hope-photo-places-data.js",

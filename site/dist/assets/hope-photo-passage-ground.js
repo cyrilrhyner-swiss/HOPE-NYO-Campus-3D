@@ -55,7 +55,12 @@
     face(raw,[[cx,top,cz],inner[i],inner[j]],[0,1,0]);face(raw,[inner[i],edge[i],edge[j],inner[j]],[0,1,0]);
     face(exposedEdges,[edge[i],base[i],base[j],edge[j]],mid);face(raw,[[cx,bottom,cz],base[j],base[i]],[0,-1,0]);
    }
-   emit(id,raw,color(veranda),21);surfaces.push({id,polygon:polygon.map(p=>p.slice()),top,bottom,bevel});return raw;
+   const surface=emit(id,raw,color(veranda),21);
+   if(id==='HOPE-PHOTO-PASSAGE-RAISED-SLAB'){
+    surface.col[0]=Math.min(1,surface.col[0]*1.18);
+    surface.col[2]*=.85;
+   }
+   surfaces.push({id,polygon:polygon.map(p=>p.slice()),top,bottom,bevel});return raw;
   }
   const retained=emit('site-P_SLAB-HOPE-PHOTO-RETAINED',kept,color(plan),plan.v8Material??2,plan.cat);
   retained.hopePhotoPassageSource=plan.id;plan.hidden=true;retired.push(plan.id);
