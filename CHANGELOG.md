@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-12 — Planting in front of Block A
+
+- Added three taller plants to the existing beds and tested the surrounding walkways.
+- Preserved the two public SVG placeholders byte for byte on Windows so the offline export can verify its assets. See the [backport record](docs/BACKPORT_2026-12-12.md).
+
 ## 2026-12-09 — Passage colour
 
 - Backported the adjusted colour of the raised passage from Site version 335. The public export retains its existing simplified surface.

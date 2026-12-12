@@ -1195,8 +1195,8 @@
     },
     {
       "path": "site/dist/index.html",
-      "bytes": 2073295,
-      "sha256": "6c37f6b164948a7a7caf3102d26ff65232dfefbc036c4d684931adc0e83d9d3f"
+      "bytes": 2073457,
+      "sha256": "dfaa08795b28af28b51ef756c8957c81b701ee1a2f1cf80ceea6e19e9b6d58e3"
     },
     {
       "path": "site/dist/photo-abgleich.html",
@@ -3785,8 +3785,8 @@
     },
     {
       "path": "site/tools/test_portable_export_v71.cjs",
-      "bytes": 22825,
-      "sha256": "2e1f4ff5cc473ed6d0cc7d1bf8533617ca53a5c5179a870321b53eadb5fa161d"
+      "bytes": 23536,
+      "sha256": "7d18dd19598a663f2133c04a2893f1cd22479b14b98c24c25a896a10351cfbe3"
     },
     {
       "path": "site/tools/test_primary3_photo_reveal.cjs",
@@ -4167,6 +4167,21 @@
       "path": "site/tools/test_active_rain_panel.cjs",
       "bytes": 12386,
       "sha256": "4aa291cff37dba30e3f4b7c17c57d2ef5aad5438dbc20bf0ef1c01c15a70d216"
+    },
+    {
+      "path": "site/.gitattributes",
+      "bytes": 166,
+      "sha256": "00debabc50151f8175865ad66f5ade169d9f8fbf93a34a1a7f03a3bcd5327a63"
+    },
+    {
+      "path": "site/dist/assets/hope-a-court-planting.js",
+      "bytes": 5726,
+      "sha256": "e190472407c3d30166b35ec2c44ef43064c0b01014d2fb933576c8396548677e"
+    },
+    {
+      "path": "site/tools/test_a_court_planting.cjs",
+      "bytes": 3510,
+      "sha256": "0d95b7cb796dd2f7b224736c9cd160101141788c1d34ad2d0481debfd606a110"
     }
   ],
   "post_export_backports": [
@@ -4175,6 +4190,12 @@
       "live_site_version": 321,
       "live_site_commit": "5148c094b5bb630cfab12c068fe90ad1a405440d",
       "scope": "Selected rendering changes only; source baseline remains version 308; original media and private references remain excluded."
+    },
+    {
+      "date": "2026-12-12",
+      "live_site_version": 353,
+      "live_site_commit": "36c02b573439dd9fdc7596d99aec40cf08ce5818",
+      "scope": "Block A courtyard planting geometry and public offline export checks. The source baseline remains version 308. No media added."
     }
   ]
 }

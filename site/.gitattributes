@@ -1,0 +1,3 @@
+# The offline builder verifies exact byte lengths and SHA-256 digests.
+dist/assets/media/privacy-photo-omitted.svg -text
+dist/assets/media/privacy-material.svg -text

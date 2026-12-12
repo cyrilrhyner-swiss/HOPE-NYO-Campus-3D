@@ -5434,6 +5434,7 @@ document.getElementById('cadCloseCut').addEventListener('click',()=>{toolPanel(n
 cutSliderSync();toolPanel(null);
 
 function canRender(o){
+ if(o.hopeACourtPlant&&(state.xray||state.cad||section.enabled||cadTool.mode))return false;
  if((o.v48EntranceGate||o.hopeIllustrativeGateHardware)&&window.hopePhotoDoorEvidence?.showingClearGatePassage)return false;
  if(o.hopeMayEntranceBanner&&!comparePanel.hidden&&currentPhoto==='oct26_b_tank')return false;
  // The saved May RT01 eye sits outside the October fence. Cut only the two bays between it and Block B.
@@ -19518,6 +19519,7 @@ window.hopePhotoPlacesBridge = (() => {
 <script defer src="assets/hope-photo-t01-corner-details.js?rev=corrugated-soffit"></script>
 <script defer src="assets/hope-photo-classroom-palette.js"></script>
 <script defer src="assets/hope-photo-veranda-concrete.js?rev=veranda-end-joint"></script>
+<script defer src="assets/hope-a-court-planting.js?rev=353"></script>
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-room-surface-swatches.js?rev=block-b-plinth" data-hope-quality="full"></script>
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-photo-room-materials.js?rev=block-b-plinth" data-hope-quality="full"></script>
 <script type="application/x-hope-lazy" data-hope-src="assets/hope-photo-classroom-daylight.js?rev=nursery-rooflights" data-hope-quality="full"></script>

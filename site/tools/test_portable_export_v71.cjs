@@ -119,7 +119,16 @@ assert(!portable.includes('id="hopeCompareDisplayPhotos"'),'online comparison so
 assert(!portable.includes('compare-registered-'),'registered Block A previews have no hosted dependency offline');
 const saved=JSON.parse(portable.match(/<script[^>]*id="hopePhotoCalibrationData"[^>]*>([\s\S]*?)<\/script>/)[1]);assert.deepEqual(saved.views,before.views,'saved cameras round trip into portable source');
 assert(!portable.includes('id="hopeHostedAssets"'),'offline re-export needs no hosted inventory');
-assert.equal(manifest.retiredAssets.assets.length,26);assert.equal(manifest.photos.filter(p=>p.status==='removed-at-user-request').length,13);
+const privacyExport=manifest.privacySafe===true;
+if(privacyExport){
+ assert.deepEqual(manifest.assets.map(a=>a.url).sort(),[
+  'assets/media/privacy-material.svg','assets/media/privacy-photo-omitted.svg'
+ ]);
+ assert(manifest.assets.every(a=>a.mime==='image/svg+xml'&&!a.displayOnly));
+ assert(files.some(src=>src.split('?')[0]==='assets/hope-a-court-planting.js'));
+}else{
+ assert.equal(manifest.retiredAssets.assets.length,26);assert.equal(manifest.photos.filter(p=>p.status==='removed-at-user-request').length,13);
+}
 const assets=manifest.assets.filter(a=>!a.displayOnly),derivatives=edition==='compact'?JSON.parse(fs.readFileSync(diskFile('assets/hope-portable-photos.json'))):{};
 const packed=new Map([...portable.matchAll(/<script id="hopeMedia-(\d+)" type="application\/x-hope-media">([^<]+)<\/script>/g)].map(m=>[Number(m[1]),m[2]]));
 assert.equal(packed.size,assets.length);
@@ -128,10 +137,15 @@ for(const [i,asset] of assets.entries()){
  assert.equal(uri.slice(0,uri.indexOf(',')),'data:'+expected.mime+';base64');
  assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),expected.sha256,'embedded image identity: '+asset.url);
  assert.equal(bytes.length,expected.bytes);
+ if(privacyExport){
+  assert(bytes.equals(fs.readFileSync(diskFile(asset.url))));
+  assert(!/<(?:image|script|foreignObject)\b|(?:href\s*=|data:|base64,)/i.test(bytes.toString()),'public placeholders must stay self-contained');
+ }
 }
 assert(portable.includes("window.hopeCampusNavigation?.view('photoB')"),'Block B default preserved offline');
 assert.equal(/<div id="hopePortableMediaBank" hidden data-edition="([^"]+)"/.exec(portable)[1],edition);
 assert.equal([...portable.matchAll(/hope-media:(\d+)/g)].every(m=>packed.has(Number(m[1]))),true,'every media use resolves to an embedded resource');
+if(!privacyExport){
 // The registered high-resolution wrapper must survive offline, including both
 // untouched originals within the SVG rather than an online image dependency.
 const wrapperUrl='assets/media/b-reference-registered-hires.svg',wrapperAsset=manifest.assets.find(a=>a.url===wrapperUrl);
@@ -147,6 +161,7 @@ for(const [i,key]of ['b','p_0518_0067'].entries()){
  const decoded=Buffer.from(encoded.split(',')[1],'base64'),original=fs.readFileSync(diskFile(source.originalSrc));
  assert(decoded.equals(original),'registered wrapper preserves exact original bytes: '+key);
  assert.equal(crypto.createHash('sha256').update(decoded).digest('hex'),source.originalSha256,'registered wrapper preserves source identity: '+key);
+}
 }
 for(const [o,raw]of geometry)assert.equal(o.raw,raw);assert.deepEqual(plain(api.exportObject()).views,before.views,'export never changes saved views');
 // Reopen the actual portable resource DOM and exercise the production capture,
@@ -169,7 +184,7 @@ personalKitchen.eye[1]+=.15;
 const local={document:localDocument,URL,Blob,Uint8Array,atob,addEventListener(){},v15Store:{exportObject:()=>edited},fetch:()=>{throw Error('offline export attempted a network request')}};
 local.window=local;vm.runInNewContext(portableCore+'\n'+serializer+'\nwindow.resolvePhoto=hopeAssetSource;',local);
 assert(attached,'the packed bank is restored before the first photo request');
-for(const i of [0,31,84,assets.length-1]){
+for(const i of privacyExport?assets.keys():[0,31,84,assets.length-1]){
  const resolved=local.resolvePhoto('hope-media:'+i);
  assert(resolved.startsWith('blob:'));assert.equal(resolved,local.resolvePhoto('hope-media:'+i),'reuse decoded photo');
  const unpacked=await require('node:buffer').resolveObjectURL(resolved).arrayBuffer();
@@ -182,5 +197,6 @@ const roundTrip=JSON.parse(exportedAgain.match(/<script[^>]*id="hopePhotoCalibra
 assert.deepEqual(roundTrip.views,edited.views,'fresh edits and existing 85 angles survive network-free re-export');
 assert.equal(exportedAgain.match(publishedScript)?.[0],publishedSource[0],'offline re-export keeps the published angle separate from the personal edit');
 assert.equal(authoredNodes(exportedAgain).length,localScripts.length,'embedded optional scripts survive re-export');
-fs.writeFileSync(process.env.HOPE_PORTABLE_OUTPUT||'/tmp/hope-portable-qa.html',portable);console.log(JSON.stringify({pass:true,edition,previews:Object.keys(derivatives).length,scripts:files.length,queryScriptUrls:files.filter(src=>src.includes('?')).length,stylesheets:styleFiles.length,images:manifest.assets.filter(asset=>!asset.displayOnly).length,onlineDisplayImages:manifest.assets.filter(asset=>asset.displayOnly).length,portableBytes:Buffer.byteLength(portable),savedViews:saved.views.length,fetchCalls:calls,bytesAndOrderPreserved:true,registeredSvgWrapperEmbedded:true,wrapperOriginalImageBytesPreserved:true}));
+fs.writeFileSync(process.env.HOPE_PORTABLE_OUTPUT||path.join(require('node:os').tmpdir(),'hope-portable-qa.html'),portable);
+console.log(JSON.stringify({pass:true,edition,previews:Object.keys(derivatives).length,scripts:files.length,queryScriptUrls:files.filter(src=>src.includes('?')).length,stylesheets:styleFiles.length,images:assets.length,onlineDisplayImages:manifest.assets.filter(asset=>asset.displayOnly).length,portableBytes:Buffer.byteLength(portable),savedViews:saved.views.length,fetchCalls:calls,bytesAndOrderPreserved:true,publicPlaceholdersVerified:privacyExport,registeredSvgWrapperEmbedded:!privacyExport,wrapperOriginalImageBytesPreserved:!privacyExport}));
 })().catch(e=>{console.error(e.stack);process.exitCode=1});

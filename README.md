@@ -10,7 +10,7 @@ Public, privacy-reviewed source-control repository for the interactive campus mo
 - HOPE covers administrative costs privately, so 100% of donations support project work.
 
 ## Status
-The `site/` folder is based on the reviewed export of **Site version 308**, published on 29 November 2026, with selected rendering and simulation improvements from later versions backported on 4–9 December. It is not a complete mirror of the live Site, which is version 336 at the time of this update. The V308 source commit is `602e1ee1ba6a76a0cb4ab203e5d30dcc2f870083`. Original photos and project PDFs remain separate. The [V308 import record](docs/IMPORT_V308.md) and the dated backport records in [docs](docs/) describe the scope and checks.
+The `site/` folder is based on the reviewed export of **Site version 308**, published on 29 November 2026 from commit `602e1ee1ba6a76a0cb4ab203e5d30dcc2f870083`. It includes selected rendering and simulation improvements through 12 December. The latest addition is the [planting in front of Block A](docs/BACKPORT_2026-12-12.md) from live Site version 353. Original photos, generated material samples and project PDFs remain separate. The [V308 import record](docs/IMPORT_V308.md) and dated records in [docs](docs/) describe the scope and checks.
 
 Run `python3 -m http.server 8000 --directory site/dist` from this repository and open `http://localhost:8000` in a browser.
 
