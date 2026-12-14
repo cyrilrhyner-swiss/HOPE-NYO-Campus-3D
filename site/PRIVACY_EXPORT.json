@@ -1195,8 +1195,8 @@
     },
     {
       "path": "site/dist/index.html",
-      "bytes": 2073457,
-      "sha256": "dfaa08795b28af28b51ef756c8957c81b701ee1a2f1cf80ceea6e19e9b6d58e3"
+      "bytes": 2076555,
+      "sha256": "e9fdf7f4abbdb85c9309d6870dcdeeeadfe931a0dda381542436f560ffff4575"
     },
     {
       "path": "site/dist/photo-abgleich.html",
@@ -3225,8 +3225,8 @@
     },
     {
       "path": "site/tools/test_door_vents_v58.cjs",
-      "bytes": 8357,
-      "sha256": "593116a478b920b92aa0925ea18e3588573894cfcded89b86bbfed7bd84e13de"
+      "bytes": 8393,
+      "sha256": "a05c2de2f0bbe3e5cb657301abb4ec6c77dde5224a5b69bbea1c49d62f520e03"
     },
     {
       "path": "site/tools/test_evacuation_180s.cjs",
@@ -4182,6 +4182,16 @@
       "path": "site/tools/test_a_court_planting.cjs",
       "bytes": 3510,
       "sha256": "0d95b7cb796dd2f7b224736c9cd160101141788c1d34ad2d0481debfd606a110"
+    },
+    {
+      "path": "site/tools/test_a_veranda_shade.cjs",
+      "bytes": 3193,
+      "sha256": "59dd3b77d959c75ff3a72386d8889fce1c8862340bbada35dbfaf5f93778776b"
+    },
+    {
+      "path": "site/tools/test_airflow_tracers.cjs",
+      "bytes": 5049,
+      "sha256": "39df597c58ab669446c8f11f2e4022a083b729304d34f816ed8be5026a388b9d"
     }
   ],
   "post_export_backports": [
@@ -4196,6 +4206,12 @@
       "live_site_version": 353,
       "live_site_commit": "36c02b573439dd9fdc7596d99aec40cf08ce5818",
       "scope": "Block A courtyard planting geometry and public offline export checks. The source baseline remains version 308. No media added."
+    },
+    {
+      "date": "2026-12-14",
+      "live_site_version": 354,
+      "live_site_commit": "bf60b9fab624ad85f10f1139ed4579394417552e",
+      "scope": "Block A veranda shade, airflow direction markers and associated tests. The source baseline remains version 308. No media added."
     }
   ]
 }

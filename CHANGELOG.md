@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-14 — Veranda shade and airflow arrows
+
+- Shaded the courtyard wall and eight ventilation bands beneath the Block A roof.
+- Made the direction of airflow easier to see over desks and floors. See the [comparison and test results](docs/BACKPORT_2026-12-14.md).
+
 ## 2026-12-12 — Planting in front of Block A
 
 - Added three taller plants to the existing beds and tested the surrounding walkways.

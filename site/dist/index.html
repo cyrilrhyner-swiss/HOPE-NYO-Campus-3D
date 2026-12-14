@@ -1779,6 +1779,7 @@ function hopeShaderRoomLighting(){
 const surfaceDerivatives=gl?.getExtension?.('OES_standard_derivatives');
 const FS=`${surfaceDerivatives?'#extension GL_OES_standard_derivatives : enable\n':''}precision ${fragmentPrecision} float;
 uniform vec4 uColor;uniform vec4 uCut;uniform float uCutOn;uniform float uMaterial;uniform float uDetail;uniform float uHighQuality;
+uniform vec3 uAVeranda;
 uniform float uGroundSun;uniform float uRainFinish;uniform sampler2D uRainShelter;uniform vec3 uEye;uniform vec3 uKeyLight;uniform float uSolarDirect;uniform sampler2D uShadow;uniform float uShadowOn;uniform vec2 uShadowTexel;
 uniform float uClassroomExposure;uniform sampler2D uClassroomLightmap;uniform vec4 uClassroomLightState;uniform float uClassroomSurface;uniform float uRooflightUnderside;uniform vec2 uKitchenRearFinish;uniform float uStorageMasonry;
 uniform vec4 uFootprints[8];uniform float uFootprintCount;
@@ -1854,23 +1855,35 @@ void main(){
   bool wake=uMaterial>70.5&&!vent;
   float time=uPhotoRect.x*(vent ? .59 : 1.0);
   float along=vN.z-time, t=clamp(vN.y,0.0,1.0);
-  float roll=.17*sin(along*2.13+3.2*t)+.09*sin(along*4.07-5.1*t);
+  // One clearly oriented moving crest per packet. Two intersecting planes
+  // share the same phase so each crest reads in plan and at desk height.
+  float roll=.10*sin(along*2.13+3.2*t)+.05*sin(along*4.07-5.1*t);
   float lateral=vN.x-roll*sin(3.14159*t);
-  float edge=1.0-smoothstep(.62,1.0,abs(vN.x));
-  float core=exp(-lateral*lateral*(wake ? 4.0 : 16.0));
-  float plume=exp(-lateral*lateral*2.5);
-  float packet=fract(along*.64);
-  float tail=smoothstep(.04,.80,packet)*(1.0-smoothstep(.80,.98,packet));
-  float tip=(packet-.82)*11.0;
-  float fleck=exp(-tip*tip-lateral*lateral*63.0);
-  float modulation=.78+.22*sin(along*3.1+t*5.0);
-  float fade=.48+.52*smoothstep(.0,.07,min(t,1.0-t));
-  float strength=wake ? plume*(.30+.64*tail)*modulation : core*(.50+.76*tail)+.24*plume*tail;
-  float alpha=min(.91,edge*fade*(strength+.39*fleck)*uColor.a);
+  float r=abs(lateral), edge=1.0-smoothstep(.67,1.0,abs(vN.x));
+  float packet=fract(along*.43);
+  float tail=smoothstep(.06,.78,packet)*(1.0-smoothstep(.78,.92,packet));
+  float core=exp(-r*r*(wake ? 5.0 : 49.0-32.0*tail));
+  float plume=exp(-r*r*3.1);
+  float crest=abs((packet-.82)*8.8+.92*r);
+  float head=wake ? 0.0 : (1.0-smoothstep(.10,.32,crest))*(1.0-smoothstep(.59,.86,r));
+  float fade=.48+.52*smoothstep(0.0,.07,min(t,1.0-t));
+  float strength=wake ? core*(.44+.71*tail) : core*(.49+.72*tail)+plume*(.08+.26*tail)+1.52*head;
+  float alpha=min(.95,edge*fade*strength*uColor.a);
+  // Change hue through mint, avoiding a grey patch over the centre desks.
+  vec3 colour=mix(vec3(.0,.64,.89),vec3(.11,.88,.73),smoothstep(.24,.52,t));
+  colour=mix(colour,vec3(1.0,.54,.09),smoothstep(.52,.72,t));
+  if(vent)colour=mix(vec3(.28,.68,.78),vec3(.87,.79,.51),t);
+  colour=mix(colour,vec3(.95,1.0,.98),.12*core*tail+.72*head);
+  // A narrow tonal edge behind the two main air ribbons keeps their
+  // direction legible across pale desks without changing the flow paths.
+  if(uPhotoRect.y>.5){
+   float stem=smoothstep(.16,.30,r)*(1.-smoothstep(.40+.06*tail,.57+.06*tail,r));
+   float tip=(1.-smoothstep(.38,.65,crest))*(1.-smoothstep(.65,.94,r));
+   float rim=.88*edge*fade*max(stem,tip)*(1.-alpha);
+   colour*=1.-.93*rim/max(.001,alpha+rim);
+   alpha+=rim;
+  }
   if(alpha<.009)discard;
-  vec3 colour=mix(vec3(.025,.71,.84),vec3(1.0,.56,.18),smoothstep(.38,.73,t));
-  if(vent)colour=mix(vec3(.28,.70,.76),vec3(.83,.81,.58),t);
-  colour=mix(colour,vec3(.88,1.0,.98),clamp(.50*fleck+.16*core*tail,0.0,.68));
   gl_FragColor=vec4(colour,alpha);return;
  }
  vec3 n=normalize(vN),V=normalize(uEye-vP),L=normalize(uKeyLight);
@@ -2311,6 +2324,25 @@ void main(){
  }
  if(uReferenceSky<-.5)ambient*=1.34;
  vec3 lighting=ambient*shelter+vec3(1.0,.96,.87)*sun*(uReferenceSky>.5?1.04:.71)*shadow;
+ // Block A, courtyard face only. The three facade views show a strong
+ // falloff towards the soffit. Approximate the visible sky opening by
+ // clearance / projection. Keep glass, photo panels and lamps independent.
+ // The eight open breeze-block bands also receive shade on the sides
+ // of the holes. Fade this contribution out when seen from indoors.
+ bool ventFace=abs(uMaterial-2.125)<.01;
+ bool wallFace=(abs(uMaterial-20.)<.5||abs(uMaterial-14.)<.5||abs(uMaterial-9.)<.5)
+    &&abs(vP.x-uAVeranda.x)<.10&&n.x<-.55;
+ if(uAVeranda.z>0.0&&uPhotoUse<.5&&uMeasuredMode==0.0&&
+    (ventFace||wallFace)&&vP.z>8.99&&vP.z<33.845){
+  float clearance=uAVeranda.y-vP.y;
+  float opening=smoothstep(.045,.89,clearance/uAVeranda.z);
+  float covered=smoothstep(-.025,.025,clearance);
+  // At the two open ends the sky is also visible from the side.
+  float side=min(vP.z-8.55,34.01-vP.z);
+  float enclosure=mix(.84,1.,smoothstep(0.,.70*uAVeranda.z,side));
+  if(ventFace)enclosure*=smoothstep(0.,.30,uAVeranda.x-uEye.x);
+  lighting*=1.-.942*enclosure*covered*(1.-opening);
+ }
  // Redistribute the clear-sky contribution on outdoor soil and vegetation.
  // Full sunlight keeps its original exposure.
  if(uGroundSun>.5&&uMaterial>49.5&&uMaterial<55.5&&n.y>.7){
@@ -2607,12 +2639,14 @@ function v25DrawCpuSky(ctx){
 }
 
 let program=null,aPos=null,aNorm=null,uVP=null,uColor=null,uCut=null,uCutOn=null,uSolarDirect=null;
+let uAVeranda=null;
 let uRainFinish=null,uRainShelter=null,rainMaskTexture=null,uploadedRainMask=null,lastRainFinish=NaN;
 let uOpeningResponse=null,uFastMasonryBounds=null;
 let uOpeningSky=null,uOpeningWeather=null;let uLightVP=null,uEye=null,uKeyLight=null,uMaterial=null,uDetail=null,uHighQuality=null,uGroundSun=null,uShadow=null,uShadowOn=null,uShadowTexel=null,uFootprints=null,uFootprintCount=null;let uClassroomExposure=null,uClassroomSurface=null,uClassroomLightmap=null,uClassroomLightState=null,uRooflightUnderside=null,uKitchenRearFinish=null,uStorageMasonry=null;let uSceneDaylight=null,uRoomA=null,uRoomB=null,uRoomNew=null,uExtraRooms=null,uLampXY=null,uLampSettings=null,uLampDesign=null,uAuxRooms=null,uLampMesh=null;let uReferenceSky=null,uMeasuredMode=null,aPhotoCoord=null,uPhotoTex=null,uClassroomFinish=null,uPhotoUse=null,uEarthUse=null,uPhotoRect=null;
 if(gl){
  program=v8Program(VS,FS);gl.useProgram(program);
  aPos=gl.getAttribLocation(program,'aPos');aNorm=gl.getAttribLocation(program,'aNorm');
+ uAVeranda=gl.getUniformLocation(program,'uAVeranda');
  uVP=gl.getUniformLocation(program,'uVP');uColor=gl.getUniformLocation(program,'uColor');uCut=gl.getUniformLocation(program,'uCut');uCutOn=gl.getUniformLocation(program,'uCutOn');
  uRainFinish=gl.getUniformLocation(program,'uRainFinish');uRainShelter=gl.getUniformLocation(program,'uRainShelter');
  uReferenceSky=gl.getUniformLocation(program,'uReferenceSky');uMeasuredMode=gl.getUniformLocation(program,'uMeasuredMode');aPhotoCoord=gl.getAttribLocation(program,'aPhotoCoord');uPhotoTex=gl.getUniformLocation(program,'uPhotoTex');uClassroomFinish=gl.getUniformLocation(program,'uClassroomFinish');uPhotoUse=gl.getUniformLocation(program,'uPhotoUse');uEarthUse=gl.getUniformLocation(program,'uEarthUse');uPhotoRect=gl.getUniformLocation(program,'uPhotoRect');
@@ -2773,6 +2807,9 @@ function v9PhotoMaterial(o){
  gl.uniform2f(uKitchenRearFinish,Number.isFinite(o.hopeKitchenRearOuterZ)?1:0,o.hopeKitchenRearOuterZ||0);
  gl.uniform1f(uStorageMasonry,renderQuality==='low'&&(o.id==='R28-STORAGE-WALL-L'||o.id==='V55-STORAGE-ROOF-WALL-INFILL-LEFT')?1:0);
  gl.uniform1f(uMeasuredMode,0);
+ if(o.v18NurseryDetail&&o.v8Material===2&&(o.v18VentId?.startsWith('FRONT-')||o.id.startsWith('EX-A-OPEN-COURTYARD-VENT-'))){
+  gl.uniform1f(uMaterial,2.125);
+ }
  const measured=o.hopeMeasuredSurface;
  if(detailed&&measured&&measured.mode!==4&&v9TexturesEnabled){
   gl.activeTexture(gl.TEXTURE1);
@@ -5497,7 +5534,7 @@ function color(o,opacity){
  const wet=window.hopeRainWeatherState?.wetness||0,finish=wet&&!o.hopeAirRibbon?wet*rainFinish(o):0;
  if(finish!==lastRainFinish){gl.uniform1f(uRainFinish,finish);lastRainFinish=finish;}
  if(o.hopeAirRibbon){
-  gl.uniform1f(uMaterial,o.hopeAirRibbon);gl.uniform4f(uPhotoRect,o.airPhase||0,0,0,0);
+  gl.uniform1f(uMaterial,o.hopeAirRibbon);gl.uniform4f(uPhotoRect,o.airPhase||0,o.hopeAirRibbon===70&&!o.hopeIntroAirflow?1:0,0,0);
   gl.uniform4f(uColor,o.col[0],o.col[1],o.col[2],opacity);return;
  }
  const baseCol=v50GrayTree(o)?[.58,.58,.58]:(o.hopePVFinish?hopePVColor(o):o.hopeGroundFinish?.color||o.col),col=window.hopeVisualClarity?.color(o,baseCol,active)||baseCol;gl.uniform1f(uLampMesh,o.hopeLightSpill?4:hopeWindowPower(o)>0?3:o.hopeFixture?2:/(?:V49-[AB][123]-PENDANT-\d+-LAMP|R60-TWELVE-ILLUSTRATIVE-PENDANTS|V52-B-TEACHER-BARE-BULB)/.test(o.id)?2:!o.roof&&['existing','proposed','furniture','details'].includes(o.cat)?1:0);gl.uniform4f(uColor,col[0],col[1],col[2],opacity);gl.uniform1f(uMaterial,o.kind==='line'||v50GrayTree(o)?0:materialFor(o));v9PhotoMaterial(o);}
@@ -5772,6 +5809,16 @@ function v8ContactFootprints(visible){
  for(const id of ids){const o=visible.find(m=>m.id===id);if(!o)continue;const b=v8Bounds(o);values.push(b.min[0],b.min[2],b.max[0],b.max[2]);}
  const count=values.length/4;while(values.length<32)values.push(0);gl.uniform4fv(uFootprints,new Float32Array(values));gl.uniform1f(uFootprintCount,count);
 }
+function bindAVeranda(){
+ const p=window.hopePhotoAVerandaRepair?.canopy?.soffit;
+ if(!p||!state.existing||!state.roof||!state.roofA||state.cad||state.xray||section.enabled||
+    !v9TexturesEnabled||hopeSunRenderState()||window.hopeRainWeatherActive||v24LightingMode!=='default'){
+  gl.uniform3f(uAVeranda,0,0,0);return;
+ }
+ // Use the existing attachment plane and the corrected outer roof edge.
+ const wall=p.x1-.20,depth=wall-p.x0;
+ gl.uniform3f(uAVeranda,wall,p.y0+(p.y1-p.y0)*depth/(p.x1-p.x0),depth);
+}
 function draw(){
  if(!v37SceneReady||canvas.clientWidth<2||canvas.clientHeight<2)return;
  if(renderStats.phoneSimulation&&document.body.dataset.hopePhoneSheet==='hub')return;
@@ -5787,6 +5834,7 @@ function draw(){
  renderStats.cameraMeshes=visible.length;renderStats.offscreenMeshes=enabled.length-visible.length;
  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.enable(gl.DITHER);gl.viewport(0,0,w,h);gl.useProgram(program);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);v25DrawSky();gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.uniformMatrix4fv(uVP,false,vp);
  bindRainShelter();gl.uniform1f(uHighQuality,renderQuality==='high'?1:0);gl.uniform1f(uSolarDirect,hopeSolarDirect());gl.uniform1f(uGroundSun,hopeSunRenderState()?1:0);gl.uniform1f(uReferenceSky,hopeSunRenderState()?0:photoIllumination()?.mode||0);
+ bindAVeranda();
  gl.uniformMatrix4fv(uLightVP,false,shadowState.matrix||new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]));gl.uniform3fv(uEye,navEyeFromOrbit());gl.uniform3fv(uKeyLight,v24KeyLight());gl.uniform1f(uDetail,renderQuality==='low'?.48:1);gl.uniform1f(uSceneDaylight,hopeSceneDaylight);gl.uniform3f(uRoomA,hopeRoomPowers[0]*state.existing,hopeRoomPowers[1]*state.existing,hopeRoomPowers[2]*state.existing);gl.uniform4f(uRoomB,hopeRoomPowers[3]*state.existing,hopeRoomPowers[4]*state.existing,hopeRoomPowers[5]*state.existing,hopeRoomPowers[9]*state.existing);gl.uniform3f(uRoomNew,hopeRoomPowers[6]*state.proposed,hopeRoomPowers[7]*state.proposed,hopeRoomPowers[8]*state.proposed);const aLamp=hopeLampGeometry.A1[0]||[55.733709,2.65],bLamp=hopeLampGeometry.B1[0]||[18.425,2.65],teacherLamp=hopeLampGeometry.teacherB[0]||[20.2,2.65];gl.uniform4f(uLampXY,aLamp[0],aLamp[1],bLamp[0],bLamp[1]);gl.uniform3f(uLampSettings,window.hopeLightSettings.lumens/1500,window.hopeLightSettings.dimmer,window.hopeLightSettings.count);gl.uniform1f(uLampDesign,window.hopeLightSettings.layout==='design'?1:0);gl.uniform3f(uAuxRooms,hopeRoomPowers[12]*state.existing,hopeRoomPowers[13]*state.existing,hopeRoomPowers[14]*state.existing);gl.uniform3f(uExtraRooms,hopeRoomPowers[10]*state.existing,hopeRoomPowers[11]*state.existing,teacherLamp[1]);
  gl.uniform1f(uSceneDaylight,hopeEffectiveDaylight());
  const openingSky=campusSkySource(campusSkyProfile());
@@ -17934,7 +17982,7 @@ const hopeSimulationPeople=(()=>{
  const meshStyles=[
   ['HOPE-AIRFLOW-SCHEMATIC','#22cdd9',.62],
   ['HOPE-AIRFLOW-OUTGOING','#f5a453',.62],
-  ['HOPE-AIRFLOW-GUIDES','#89dbd9',.22],
+  ['HOPE-AIRFLOW-GUIDES','#89dbd9',.31],
   ['HOPE-AIRFLOW-BACKGROUND','#76bfc7',.45],
   ['HOPE-AIRFLOW-WAKE','#8ecbcb',.16],
   ['HOPE-AIRFLOW-TRACER-HALO','#a4d5dc',.25]
@@ -17948,10 +17996,10 @@ const hopeSimulationPeople=(()=>{
    mesh.hopeAirflow=true;mesh.hopeIntroAirflow=!!prefix;mesh.hidden=true;
    if(gl)mesh.hopeAirRibbon=i===3?72:i===2?71:70;
    else if(i===2||i>=4){
-    mesh.alpha=i===2?.62:i===4?.18:.26;
+    mesh.alpha=i===2?.54:i===4?.14:.24;
     mesh.airTracePalette=Array.from({length:32},(_,j)=>{
-     const t=j/31,f=clamp((t-.32)/.42,0,1),w=f*f*(3-2*f);
-     return 'rgb('+Math.round(16+231*w)+','+Math.round(182-33*w)+','+Math.round(215-165*w)+')';
+     const t=j/31,f=clamp((t-.24)/.28,0,1),g=clamp((t-.52)/.20,0,1),a=f*f*(3-2*f),b=g*g*(3-2*g);
+     return 'rgb('+Math.round(28*a+227*b)+','+Math.round(163+61*a-86*b)+','+Math.round(227-41*a-163*b)+')';
     });
    }else{
     mesh.airTraceInk=['rgb(31,226,243)','rgb(255,184,73)',null,'rgb(123,194,200)'][i];
@@ -18005,29 +18053,32 @@ const hopeSimulationPeople=(()=>{
   const raw=[[],[],[],[]],full=!compact&&renderQuality==='high',fast=compact||renderQuality==='low';
   for(const [index,flow] of flows.entries()){
    const vent=flow.kind==='background',volume=flow.kind==='volume';
-   const count=vent||volume?1:full?7:fast?3:5,steps=fast?20:full?44:30;
+   // Primary paths carry the motion. The outer filaments show volume only,
+   // so they never duplicate a direction marker when the camera turns.
+   const count=vent||volume?1:full?5:fast?1:3,steps=fast?20:full?44:30;
    for(let strand=0;strand<count;strand++){
     const points=ribbonStations(flow,strand,count,steps,room),seed=index*1.71+strand*.83;
-    const width=vent?.092:volume?.115:strand===0?.21:.13;
-    addRibbon(raw,points,width,flow.length,seed,.32+strand*.95,vent);
-    if(strand===0&&!volume){
-     // A second plane carries the wake when the camera sees the first edge-on.
-     addRibbon(raw,points,vent?.068:.29,flow.length,seed+.13,1.84,vent,!vent);
-    }
+    const guide=volume||strand>0,width=vent?.10:guide?.106:flow.kind==='local'?.18:.23;
+    addRibbon(raw,points,width,flow.length,seed,guide?.32+strand*.95:0,vent,guide);
+    if(!guide)addRibbon(raw,points,width,flow.length,seed,Math.PI/2,vent);
    }
   }
   return raw;
  }
  // Canvas uses the campus depth renderer and a small set of tapered streaks.
  // These also preserve a visible preview on devices without shader support.
+ // The Canvas fallback uses the same eight quads as before. Concentrating
+ // stations at the leading end gives the main paths a readable swept tip.
+ const cpuCrest=[0,.18,.36,.53,.69,.77,.80,.90,1];
+ const cpuProfile=[.04,.15,.22,.28,.34,.36,1,.56,.02];
  function cpuStreak(raw,flow,head,length,width,target){
-  const start=Math.max(0,head-length/flow.length),steps=8;
+  const start=Math.max(0,head-length/flow.length),steps=8,primary=target<2&&flow.kind!=='volume';
   let previous=null;
   for(let j=0;j<=steps;j++){
-   const f=j/steps,t=start+(head-start)*f,p=flow.at(t);
+   const f=primary?cpuCrest[j]:j/steps,t=start+(head-start)*f,p=flow.at(t);
    const tangent=v17VecUnit(v17VecSub(flow.at(Math.min(1,t+.008)),flow.at(Math.max(0,t-.008))));
    const side=v17VecUnit(v17Cross(tangent,[0,1,0])),up=v17Cross(tangent,side);
-   const radius=width*(.05+.95*Math.sin(Math.pow(f,1.8)*Math.PI));
+   const radius=primary?width*cpuProfile[j]*Math.min(1,head*flow.length/.28):width*(.05+.95*Math.sin(Math.pow(f,1.8)*Math.PI));
    const shift=side.map((v,k)=>(v*.86+up[k]*.5)*radius);
    const pair=[-1,1].map(s=>[p[0]+s*shift[0],p[1]+s*shift[1],p[2]+s*shift[2],0,t,0]);
    if(previous)raw[target].push(...previous[0],...previous[1],...pair[1],...previous[0],...pair[1],...pair[0]);
@@ -18076,7 +18127,7 @@ const hopeSimulationPeople=(()=>{
    for(let k=0;k<count;k++){
     const f=(k/count+.031+i*.117+phase*(vent?.59:1)/flow.length)%1;
     if(!vent)cpuStreak(raw,flow,f,volume?1.14:1.82,volume?.10:.16,5);
-    cpuStreak(raw,flow,f,vent?.58:volume?.75:1.19,vent?.044:volume?.036:.052,vent?3:f<.5?0:1);
+    cpuStreak(raw,flow,f,vent?.58:volume?.75:1.19,vent?.044:volume?.036:.154,vent?3:f<.5?0:1);
    }
   }
   return raw;
