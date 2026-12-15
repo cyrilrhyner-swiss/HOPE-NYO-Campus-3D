@@ -39,6 +39,19 @@
   // existing exterior surface and stops above the retained black plinth.
   const west=Math.min(...boxes.map(b=>b.lo[0])),pierZ=4.25,pierWidth=.20;
   slopedPaint('HOPE-PHOTO-STORAGE-RT02-WALL-PIER',west,.13,pierZ-pierWidth/2,west+.006,pierZ+pierWidth/2,corners[0]);
+  // Use the underside at the projecting edge, including its slope. Tag just
+  // the west wall, its infill, and the painted uprights and corner returns.
+  const edge=bounds(roof).lo;
+  const eave=[edge[0],roofY(edge[0],edge[2]),edge[2],-plane.n[2]/plane.n[1]];
+  if(edge[0]<west&&eave.every(Number.isFinite)){
+   for(const o of api.meshes){
+    if(o.hidden||!o.raw?.length)continue;
+    if(o.id==='R28-STORAGE-WALL-L'||o.id==='V55-STORAGE-ROOF-WALL-INFILL-LEFT'||
+       o.id==='HOPE-PHOTO-STORAGE-RT02-WALL-PIER'||
+       ((o.id.startsWith('R28-V36-STORE-CORNER-')||o.id.startsWith('HOPE-PHOTO-STORAGE-CORNER-TOP-'))&&
+        Math.abs(bounds(o).lo[0]-west)<.001))o.hopeStorageEave=eave;
+   }
+  }
   // The dark span and the finer line underneath are visible in May 0069.
   // The October photographs show the same main span below the rain collector
   // in the frame. Anchor it to the high masonry and under the storage eave.

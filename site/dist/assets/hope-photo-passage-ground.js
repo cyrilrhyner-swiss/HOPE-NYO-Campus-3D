@@ -57,6 +57,21 @@
    }
    const surface=emit(id,raw,color(veranda),21);
    if(id==='HOPE-PHOTO-PASSAGE-RAISED-SLAB'){
+    // Light enters this gap from the open ends. Use the retained high wall
+    // and underside of the storage eave, not the displaced plan strip.
+    const roof=find('R28-STORAGE-ROOF'),rear=find('R28-STORAGE-WALL-HIGH');
+    if(roof&&rear){
+     const wallZ=bounds(rear).hi[2],eaveZ=bounds(roof).hi[2];
+     let start=Infinity,end=-Infinity,eaveY=Infinity;
+     for(let i=0;i<roof.raw.length;i+=6){
+      if(roof.raw[i+4]>-.8||roof.raw[i+2]<eaveZ-.001)continue;
+      start=Math.min(start,roof.raw[i]);end=Math.max(end,roof.raw[i]);
+      eaveY=Math.min(eaveY,roof.raw[i+1]);
+     }
+     if(start<end&&eaveY>top&&wallZ<eaveZ&&eaveZ<z1){
+      surface.hopePassageEave=[start,end,eaveZ,eaveY];
+     }
+    }
     surface.col[0]=Math.min(1,surface.col[0]*1.18);
     surface.col[2]*=.85;
    }

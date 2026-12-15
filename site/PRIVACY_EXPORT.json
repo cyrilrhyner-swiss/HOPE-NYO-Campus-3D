@@ -695,8 +695,8 @@
     },
     {
       "path": "site/dist/assets/hope-photo-passage-ground.js",
-      "bytes": 10702,
-      "sha256": "206df128541727c7bf250f1a75bf44a7320925be9b2ff785434a1f60ec7bd75a"
+      "bytes": 11410,
+      "sha256": "a00132c8e5ef9e29e07192be8eed9db1d82c5e736aee0c637bcdb1600baa84e6"
     },
     {
       "path": "site/dist/assets/hope-photo-places-data.js",
@@ -800,8 +800,8 @@
     },
     {
       "path": "site/dist/assets/hope-photo-storage-bands.js",
-      "bytes": 5360,
-      "sha256": "8c02e3080ff9d3498b5f9670e7c7ee21fe2f4f4e2703bdfad42427dc6fd93e00"
+      "bytes": 6059,
+      "sha256": "7e5404a0fde6e0257f4b2ffe613192548eeaab619060de6f0e8c809ff8be0d64"
     },
     {
       "path": "site/dist/assets/hope-photo-t01-corner-details.js",
@@ -820,8 +820,8 @@
     },
     {
       "path": "site/dist/assets/hope-photo-tank-plinths.js",
-      "bytes": 13491,
-      "sha256": "51a0876e321f04e4c831f023c715305016ee90205862cd81955e06dcc7251c32"
+      "bytes": 13576,
+      "sha256": "d39761a7877c2975635ecd9c7a8790bb981fd5d188de3d550319f3ca1db76671"
     },
     {
       "path": "site/dist/assets/hope-photo-tank-profiles.js",
@@ -1195,8 +1195,8 @@
     },
     {
       "path": "site/dist/index.html",
-      "bytes": 2076555,
-      "sha256": "e9fdf7f4abbdb85c9309d6870dcdeeeadfe931a0dda381542436f560ffff4575"
+      "bytes": 2079137,
+      "sha256": "ccc6092656de63356ea446c0afca70ef66ea0a88bcc8b7b416b1f70bce10b356"
     },
     {
       "path": "site/dist/photo-abgleich.html",
@@ -3999,6 +3999,11 @@
       "sha256": "da6f29f79aed1f0449d37637ff45e54afb3b35d4f7182a69e4e59c4a6cac2d14"
     },
     {
+      "path": "site/tools/test_storage_shade.cjs",
+      "bytes": 3342,
+      "sha256": "92fa4c38340e114ee717f7470898fd3c75f50fa0e74390f94ce418972d5ec911"
+    },
+    {
       "path": "site/tools/test_sun_fallback_v124.cjs",
       "bytes": 4142,
       "sha256": "70fccfadfe9fe71a56c3c3265f4cb98fe8cec5655bde7d40360e75a87ec74be8"
@@ -4212,6 +4217,12 @@
       "live_site_version": 354,
       "live_site_commit": "bf60b9fab624ad85f10f1139ed4579394417552e",
       "scope": "Block A veranda shade, airflow direction markers and associated tests. The source baseline remains version 308. No media added."
+    },
+    {
+      "date": "2026-12-15",
+      "live_site_version": 354,
+      "live_site_commit": "bf60b9fab624ad85f10f1139ed4579394417552e",
+      "scope": "Selected changes from verified local rounds 93 and 94 based on Site 354, still unpublished on the hosted Site. Storage wall and passage shade, RT02 outlet colour and tests. No media added. The public export remains based on version 308."
     }
   ]
 }

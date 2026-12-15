@@ -166,7 +166,8 @@
    // Both October storage views distinguish the pale sleeve, a reduced
    // metal joint, and the downturned tip beyond the concrete edge.
    const joint=length*.67;
-   part('','#c2c0af',tube([point(.018,y),point(joint,y-.008)],.018));
+   // Pale in both views against the weathered plinth. Keep the metal ends separate.
+   part('','#fcf7df',tube([point(.018,y),point(joint,y-.008)],.018));
    const coupling=part('-COUPLING','#888070',tube([point(joint-.018,y-.007),point(joint+.023,y-.009)],.024));
    const tip=point(length+.021,end-.043);
    const bend=tube([point(joint+.019,y-.009),axis,point(length+.015,end-.010),

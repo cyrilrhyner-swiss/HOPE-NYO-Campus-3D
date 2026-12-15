@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-15 — Shade under the storage roof
+
+- Matched the shade on the west wall and the raised passage to the existing sloping roof. Lightened the sleeve on the RT02 outlet.
+- These changes come from verified local work based on Site version 354. See the [public export comparison and exclusions](docs/BACKPORT_2026-12-15.md).
+
 ## 2026-12-14 — Veranda shade and airflow arrows
 
 - Shaded the courtyard wall and eight ventilation bands beneath the Block A roof.
